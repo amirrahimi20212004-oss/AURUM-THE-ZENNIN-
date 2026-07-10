@@ -23,3 +23,18 @@ def test_invalid_environment_is_rejected() -> None:
 def test_invalid_port_is_rejected() -> None:
     with pytest.raises(ValueError, match="AURUM_PORT"):
         Settings(port=0)
+
+
+def test_default_database_urls_are_per_module_and_distinct() -> None:
+    settings = Settings()
+    urls = {
+        settings.registry_database_url,
+        settings.audit_database_url,
+        settings.decisions_database_url,
+    }
+    assert len(urls) == 3, "each module must have its own connection URL/role"
+
+
+def test_non_postgres_database_url_is_rejected() -> None:
+    with pytest.raises(ValueError, match="registry_database_url"):
+        Settings(registry_database_url="sqlite:///not-allowed.db")

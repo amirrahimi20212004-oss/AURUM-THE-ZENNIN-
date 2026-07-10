@@ -1,0 +1,13 @@
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.mypy_cache/
+**/.pytest_cache/
+**/.ruff_cache/
+**/*.egg-info/
+.git/
+.github/
+docs/
+infra/grafana/
+infra/prometheus/
+node_modules/

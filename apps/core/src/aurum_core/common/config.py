@@ -20,9 +20,11 @@ _ENV_PREFIX = "AURUM_"
 class Settings:
     """Process-wide configuration.
 
-    Kept deliberately minimal for the Phase 1 skeleton: no database, cache,
-    or vendor credentials exist here because no component in this ticket
-    requires them at startup (docs/05 Phase 1 scope).
+    Database URLs are per-module (docs/02 P-10: "distinct DB roles per
+    module schema with least privilege"): `registry`, `audit`, and
+    `pipeline` each connect with a different, schema-scoped Postgres role
+    — there is deliberately no single shared "database_url" a bug could
+    use to reach another module's schema.
     """
 
     environment: str = "dev"
@@ -30,6 +32,15 @@ class Settings:
     port: int = 8000
     log_level: str = "INFO"
     log_format: str = "json"
+    registry_database_url: str = (
+        "postgresql+psycopg://aurum_registry:aurum_registry@localhost:5432/aurum"
+    )
+    audit_database_url: str = (
+        "postgresql+psycopg://aurum_audit:aurum_audit@localhost:5432/aurum"
+    )
+    decisions_database_url: str = (
+        "postgresql+psycopg://aurum_pipeline:aurum_pipeline@localhost:5432/aurum"
+    )
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -51,6 +62,16 @@ class Settings:
                 f"{_ENV_PREFIX}LOG_FORMAT must be one of "
                 f"{sorted(_VALID_LOG_FORMATS)}, got {self.log_format!r}"
             )
+        for field_name in (
+            "registry_database_url",
+            "audit_database_url",
+            "decisions_database_url",
+        ):
+            value = getattr(self, field_name)
+            if not value.startswith("postgresql+psycopg://"):
+                raise ValueError(
+                    f"{field_name} must be a postgresql+psycopg:// URL, got {value!r}"
+                )
 
 
 def _load_env_file(path: str = ".env") -> dict[str, str]:
@@ -87,10 +108,26 @@ def _read_int(name: str, default: int, env_file_values: dict[str, str]) -> int:
 def get_settings() -> Settings:
     """Return the process-wide Settings singleton (cached; read once per process)."""
     env_file_values = _load_env_file()
+    defaults = Settings()
     return Settings(
         environment=_read(f"{_ENV_PREFIX}ENVIRONMENT", "dev", env_file_values),
         host=_read(f"{_ENV_PREFIX}HOST", "0.0.0.0", env_file_values),
         port=_read_int(f"{_ENV_PREFIX}PORT", 8000, env_file_values),
         log_level=_read(f"{_ENV_PREFIX}LOG_LEVEL", "INFO", env_file_values),
         log_format=_read(f"{_ENV_PREFIX}LOG_FORMAT", "json", env_file_values),
+        registry_database_url=_read(
+            f"{_ENV_PREFIX}REGISTRY_DATABASE_URL",
+            defaults.registry_database_url,
+            env_file_values,
+        ),
+        audit_database_url=_read(
+            f"{_ENV_PREFIX}AUDIT_DATABASE_URL",
+            defaults.audit_database_url,
+            env_file_values,
+        ),
+        decisions_database_url=_read(
+            f"{_ENV_PREFIX}DECISIONS_DATABASE_URL",
+            defaults.decisions_database_url,
+            env_file_values,
+        ),
     )

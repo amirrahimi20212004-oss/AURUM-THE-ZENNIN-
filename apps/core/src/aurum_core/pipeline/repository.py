@@ -1,0 +1,85 @@
+"""Persistence for the `decisions` schema (pipeline's own records —
+docs/03 §3). Public interface; other code imports from
+`aurum_core.pipeline`, never `aurum_core.pipeline.models`/`db` directly.
+"""
+
+from datetime import UTC, datetime
+
+from aurum_core.pipeline.db import session_scope
+from aurum_core.pipeline.fingerprint import ReproducibilityFingerprint
+from aurum_core.pipeline.models import FingerprintRow, NoTradeRecordRow
+
+
+def record_no_trade(
+    *, record_id: str, correlation_id: str, reason_codes: tuple[str, ...]
+) -> None:
+    with session_scope() as session:
+        session.add(
+            NoTradeRecordRow(
+                record_id=record_id,
+                correlation_id=correlation_id,
+                reason_codes=list(reason_codes),
+                recorded_at=datetime.now(UTC),
+            )
+        )
+
+
+def record_fingerprint(fingerprint: ReproducibilityFingerprint) -> None:
+    with session_scope() as session:
+        session.add(
+            FingerprintRow(
+                correlation_id=fingerprint.correlation_id,
+                clock_mode=fingerprint.clock_mode,
+                evaluation_time=fingerprint.evaluation_time,
+                source_candle_ids=list(fingerprint.source_candle_ids),
+                configuration_version=fingerprint.configuration_version,
+                dataset_versions=fingerprint.dataset_versions,
+                application_commit_hash=fingerprint.application_commit_hash,
+                strategy_version=fingerprint.strategy_version,
+                risk_profile_version=fingerprint.risk_profile_version,
+                feature_definition_version=fingerprint.feature_definition_version,
+                feature_engine_version=fingerprint.feature_engine_version,
+                feature_schema_version=fingerprint.feature_schema_version,
+                feature_vector_schema_version=fingerprint.feature_vector_schema_version,
+                feature_configuration_version=fingerprint.feature_configuration_version,
+                news_calendar_version=fingerprint.news_calendar_version,
+                rng_seed=fingerprint.rng_seed,
+                recorded_at=datetime.now(UTC),
+            )
+        )
+
+
+def get_fingerprint(correlation_id: str) -> ReproducibilityFingerprint:
+    """Read a persisted fingerprint back — used by the replay-determinism
+    test (T-REPLAY) to prove two runs on the same fixture produce
+    byte-identical fingerprints."""
+    with session_scope() as session:
+        row = session.get(FingerprintRow, correlation_id)
+        if row is None:
+            raise LookupError(f"no fingerprint for correlation_id {correlation_id!r}")
+        return ReproducibilityFingerprint(
+            correlation_id=row.correlation_id,
+            clock_mode=row.clock_mode,
+            evaluation_time=row.evaluation_time,
+            source_candle_ids=tuple(row.source_candle_ids),
+            configuration_version=row.configuration_version,
+            dataset_versions=row.dataset_versions,
+            application_commit_hash=row.application_commit_hash,
+            strategy_version=row.strategy_version,
+            risk_profile_version=row.risk_profile_version,
+            feature_definition_version=row.feature_definition_version,
+            feature_engine_version=row.feature_engine_version,
+            feature_schema_version=row.feature_schema_version,
+            feature_vector_schema_version=row.feature_vector_schema_version,
+            feature_configuration_version=row.feature_configuration_version,
+            news_calendar_version=row.news_calendar_version,
+            rng_seed=row.rng_seed,
+        )
+
+
+def get_no_trade_reason_codes(record_id: str) -> tuple[str, ...]:
+    with session_scope() as session:
+        row = session.get(NoTradeRecordRow, record_id)
+        if row is None:
+            raise LookupError(f"no no_trade_record for record_id {record_id!r}")
+        return tuple(row.reason_codes)

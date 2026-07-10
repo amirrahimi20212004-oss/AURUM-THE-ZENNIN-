@@ -1,17 +1,26 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 1 — Repository and Tooling
-Setup (docs/05), Sprint 1 Ticket 1 complete.** Strategy/market/AI/risk logic remains gated by the
-Documentation Completion Checklist (docs/05 §8) and the blocker register B-01…B-14 (docs/01 §7);
-Phase 1 is scaffold-only by design (DOC-05 Phase 1 rule: no placeholder logic that pretends to work).
+Setup (docs/05), Sprint 1 Milestone 1 implemented.** Strategy/market/AI/risk logic remains gated by
+the Documentation Completion Checklist (docs/05 §8) and the blocker register B-01…B-14 (docs/01 §7);
+Phase 1 is walking-skeleton-only by design (DOC-05 Phase 1 rule: no placeholder logic that pretends
+to work).
+
+**Verification limitation, stated plainly:** Milestone 1 was implemented in a sandbox with no
+Docker, no system package manager, and no installable PostgreSQL binary. Every check not requiring
+a live database was run for real and passes; the database-dependent tests (integration, replay,
+schema-grant enforcement) skip cleanly with an explicit reason rather than being falsely reported as
+passing. See `apps/core/README.md` "Status" for the exact breakdown, and run `make up && make test`
+(or push to CI) to execute them for real before treating Phase 1 as exit-criteria-complete.
 
 ## What this repository contains right now
 
 - `docs/` — the approved documentation set (see `docs/README.md` for index, status, and reading order)
-- `docs/adr/` — Architecture Decision Records (ADR-0001, 0002, 0004 approved; ADR-0003 open; ADR-0005 candidate — see `docs/adr/README.md`)
-- `apps/core/` — a working Python package (`aurum_core`): `pyproject.toml`, env-driven config, structured JSON logging, and a FastAPI app exposing `/health` and `/ready`. Every submodule beyond `common`/`api` is still an empty, docstring-only package — see `apps/core/README.md`
-- Remaining module skeleton directories with README ownership notes — **structure only, no implementations,
-  no placeholders that pretend to work** (DOC-05 Phase 1 rule)
+- `docs/adr/` — Architecture Decision Records (ADR-0001, 0002, 0004, 0006, 0007 approved; ADR-0003 open; ADR-0005, 0008 candidate — see `docs/adr/README.md`)
+- `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding for the five Phase 1 events (`CandleClosed`, `RunCompleted`, `NoTradeRecorded`, `SystemHalted`, `SystemResumed`)
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common` (config, structured logging, Clock, event bus, identifiers, build info), `registry`, `audit`, `pipeline` (Ultron Coordinator walking skeleton: fixture `CandleClosed` -> persisted, fingerprinted `NoTradeRecorded`, full audit trail), `api` (health/readiness). `strategies`/`risk`/`intelligence`/`marketdata`/`ai_gateway`/`signals`/`learning`/`research` remain empty, docstring-only packages — see `apps/core/README.md`
+- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders (see each directory's README "Status" section)
+- MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
 
 ## Governing constraints (read before contributing anything)
 
@@ -31,7 +40,11 @@ Phase 1 is scaffold-only by design (DOC-05 Phase 1 rule: no placeholder logic th
     scripts/     backfill, snapshot, restore drills
     docs/        all project documentation
 
-`apps/core/pyproject.toml` now exists (Sprint 1 Ticket 1). Remaining build tooling — Makefile, CI
-workflows, import-linter config, Docker/Compose, Alembic migrations, `packages/contracts` schemas —
-arrives in later Sprint 1 tickets and must satisfy docs/05 Phase 1 exit criteria before Phase 1 is
-declared complete.
+Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
+`import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
+`[tool.importlinter]` (13 contracts mirroring docs/03 §4, all currently kept), `infra/docker/core.Dockerfile`,
+`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (3 Alembic migrations: registry,
+audit, decisions schemas + their least-privilege roles and grants). docs/05 Phase 1 exit criteria are
+**not** marked complete in docs/05 itself — `make up && make test` green from a clean clone has not
+been observed end-to-end in this implementation environment (see the verification-limitation note
+above); that box stays unchecked until it has.

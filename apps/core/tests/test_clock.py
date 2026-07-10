@@ -1,11 +1,12 @@
 """Proves RealClock satisfies Clock and always returns aware UTC datetimes.
 
 Also documents (without implementing) the interface any future
-SimulatedClock must satisfy: `test_minimal_object_satisfying_now_method_
-is_a_clock` shows the Clock Protocol requires nothing beyond a bare
-`now() -> datetime` method — the exact shape docs/03 §5.1 describes for
+SimulatedClock must satisfy: `test_minimal_object_satisfying_clock_shape_
+is_a_clock` shows the Clock Protocol requires exactly `now() -> datetime`
+and a `mode` property — the exact shape docs/03 §5.1 describes for
 SimulatedClock ("advanced by the replayer to each historical event's
-timestamp").
+timestamp"), with `mode == "simulated"` (docs/02 P-03's "logged,
+read-only flag").
 """
 
 from datetime import UTC, datetime, timedelta
@@ -19,12 +20,20 @@ def test_real_clock_returns_aware_utc_datetime() -> None:
     assert value.utcoffset() == timedelta(0)
 
 
+def test_real_clock_mode_is_real() -> None:
+    assert RealClock().mode == "real"
+
+
 def test_real_clock_satisfies_clock_protocol() -> None:
     assert isinstance(RealClock(), Clock)
 
 
-def test_minimal_object_satisfying_now_method_is_a_clock() -> None:
+def test_minimal_object_satisfying_clock_shape_is_a_clock() -> None:
     class _MinimalClock:
+        @property
+        def mode(self) -> str:
+            return "simulated"
+
         def now(self) -> datetime:
             return datetime(2026, 7, 10, 12, 0, tzinfo=UTC)
 

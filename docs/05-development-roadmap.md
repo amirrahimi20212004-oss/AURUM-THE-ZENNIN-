@@ -58,6 +58,15 @@ Exit criteria:
 - [ ] Import matrix and schema grants machine-verified (AC-03-1, AC-03-2).
 - [ ] No placeholder module is reachable from pipeline configuration; unimplemented paths fail explicitly.
 
+**Implementation status (Sprint 1 Milestone 1, 2026-07-10):** all four deliverables above are
+implemented — see `apps/core/README.md` "Status" for the module-by-module breakdown. Boxes remain
+unchecked deliberately: the implementation environment had no Docker/Postgres available, so
+`make up && make test` and the schema-grant machine-verification have not been *observed* passing,
+only reasoned through and statically verified (Black/Ruff/MyPy/import-linter all pass; the
+DB-dependent tests skip with an explicit reason rather than reporting a false pass). Import-matrix
+verification (AC-03-1) *is* independently confirmed — import-linter ran for real, 13/13 contracts
+kept. Check these boxes only after `make up && make test` has actually been run to completion.
+
 Tests introduced: T-UNIT, T-IMPORT, T-SCHEMA, first T-INT, first T-REPLAY (fixture skeleton).
 
 ### Phase 2 — Data foundation

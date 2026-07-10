@@ -10,6 +10,9 @@ dependencies = [
     "uvicorn[standard]>=0.32,<1.0",
     "pydantic>=2.9,<3.0",
     "aurum-contracts",
+    "sqlalchemy>=2.0,<2.1",
+    "psycopg[binary]>=3.2,<4.0",
+    "alembic>=1.13,<2.0",
 ]
 
 [project.optional-dependencies]
@@ -19,6 +22,7 @@ dev = [
     "mypy>=1.13,<2.0",
     "pytest>=8.3,<9.0",
     "httpx>=0.27,<1.0",
+    "import-linter>=2.0,<3.0",
 ]
 
 [project.scripts]
@@ -57,10 +61,115 @@ line-length = 88
 [tool.mypy]
 python_version = "3.12"
 strict = true
-mypy_path = "src"
+mypy_path = "src:tests"
 explicit_package_bases = true
 files = ["src", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+
+# Mirrors docs/03 §4's import matrix exactly (T-IMPORT). Only "forbidden"
+# contracts are declared — "everything not listed is forbidden" per §4's
+# own preamble, but import-linter's forbidden-contract type is additive
+# (it flags forbidden imports, it does not need every allowed import
+# spelled out), so this config expresses precisely the negative space §4
+# defines, without inventing an allow-list mechanism the matrix doesn't
+# itself use.
+[tool.importlinter]
+root_packages = ["aurum_core"]
+
+[[tool.importlinter.contracts]]
+name = "common is stdlib-only"
+type = "forbidden"
+source_modules = ["aurum_core.common"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+]
+
+[[tool.importlinter.contracts]]
+name = "marketdata may not reach strategies/risk/ai_gateway"
+type = "forbidden"
+source_modules = ["aurum_core.marketdata"]
+forbidden_modules = ["aurum_core.strategies", "aurum_core.risk", "aurum_core.ai_gateway"]
+
+[[tool.importlinter.contracts]]
+name = "intelligence may not reach strategies/risk/ai_gateway"
+type = "forbidden"
+source_modules = ["aurum_core.intelligence"]
+forbidden_modules = ["aurum_core.strategies", "aurum_core.risk", "aurum_core.ai_gateway"]
+
+[[tool.importlinter.contracts]]
+name = "strategies may not reach ai_gateway/api/risk/marketdata internals"
+type = "forbidden"
+source_modules = ["aurum_core.strategies"]
+forbidden_modules = ["aurum_core.ai_gateway", "aurum_core.api", "aurum_core.risk", "aurum_core.marketdata"]
+
+[[tool.importlinter.contracts]]
+name = "risk may not reach ai_gateway/api/strategies"
+type = "forbidden"
+source_modules = ["aurum_core.risk"]
+forbidden_modules = ["aurum_core.ai_gateway", "aurum_core.api", "aurum_core.strategies"]
+
+[[tool.importlinter.contracts]]
+name = "pipeline may not reach api"
+type = "forbidden"
+source_modules = ["aurum_core.pipeline"]
+forbidden_modules = ["aurum_core.api"]
+
+[[tool.importlinter.contracts]]
+name = "signals may not reach ai_gateway/strategies/pipeline (ADR-0006 split)"
+type = "forbidden"
+source_modules = ["aurum_core.signals"]
+forbidden_modules = ["aurum_core.ai_gateway", "aurum_core.strategies", "aurum_core.pipeline"]
+
+[[tool.importlinter.contracts]]
+name = "learning may not reach ai_gateway internals (public interface only)"
+type = "forbidden"
+source_modules = ["aurum_core.learning"]
+forbidden_modules = ["aurum_core.ai_gateway.internal"]
+
+[[tool.importlinter.contracts]]
+name = "research may not reach api/ai_gateway"
+type = "forbidden"
+source_modules = ["aurum_core.research"]
+forbidden_modules = ["aurum_core.api", "aurum_core.ai_gateway"]
+
+[[tool.importlinter.contracts]]
+name = "registry is stdlib+common-only"
+type = "forbidden"
+source_modules = ["aurum_core.registry"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.audit", "aurum_core.ai_gateway",
+]
+
+[[tool.importlinter.contracts]]
+name = "audit is stdlib+common-only"
+type = "forbidden"
+source_modules = ["aurum_core.audit"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.ai_gateway",
+]
+
+[[tool.importlinter.contracts]]
+name = "ai_gateway may not reach risk/signals/pipeline/marketdata internals"
+type = "forbidden"
+source_modules = ["aurum_core.ai_gateway"]
+forbidden_modules = ["aurum_core.risk", "aurum_core.signals", "aurum_core.pipeline", "aurum_core.marketdata"]
+
+[[tool.importlinter.contracts]]
+name = "api may not reach module internals directly (public interfaces only)"
+type = "forbidden"
+source_modules = ["aurum_core.api"]
+forbidden_modules = [
+    "aurum_core.registry.models", "aurum_core.audit.models", "aurum_core.pipeline.models",
+]

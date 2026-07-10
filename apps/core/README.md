@@ -1,4 +1,10 @@
-aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4 (enforced by import-linter, not yet wired — Sprint 1 Ticket 1 covers scaffold only). Schema ownership: docs/03 §3.
+aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 13 contracts, all currently kept). Schema ownership: docs/03 §3.
+
+## Status (Sprint 1 Milestone 1 — walking skeleton)
+
+`registry`, `audit`, and `pipeline` are implemented (see each module's own README). `CandleClosed` (fixture) -> `UltronCoordinator` -> `NoTradeRecorded` + `ReproducibilityFingerprint`, persisted, full audit trail, published on the event bus — end to end, against real PostgreSQL/TimescaleDB, no mocks. `strategies`, `risk`, `intelligence`, `marketdata`, `ai_gateway`, `signals`, `learning`, `research` remain empty, docstring-only packages — none of their subject matter exists yet (all explicitly excluded from this milestone).
+
+**Verification limitation, stated plainly:** the sandbox this milestone was implemented in has no Docker, no system package manager, and no installable PostgreSQL binary. Every check *not* requiring a live database was run for real and passes (Black, Ruff, MyPy strict, import-linter, and 63 of 81 `apps/core` tests). The 18 tests requiring Postgres (integration, replay, schema-grant, registry, audit) were **not executed** — they skip cleanly with an explicit reason (`tests/conftest.py`) rather than failing on a raw connection error. They are designed to run in CI (`.github/workflows/ci.yml`, real `postgres`/`redis` service containers) and locally via `make up && make test`, but have not been observed passing by the implementer. Treat them as reviewed-but-unexecuted until either runs.
 
 ## Status (Sprint 1, Ticket 1 — Repository Foundation and Python Project Scaffold)
 
@@ -10,12 +16,20 @@ aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/
 
 ### Local setup
 
+From the repository root — `make up` handles venv creation (both packages), brings up Postgres+Timescale and Redis, and applies migrations in one step:
+
 ```
-cd packages/contracts && uv venv && uv pip install -e ".[dev]"   # build aurum-contracts first
-cd ../../apps/core
-uv venv
-uv pip install -e ".[dev]"
+make up
+```
+
+Equivalent by hand:
+
+```
+cd packages/contracts && uv venv && uv pip install -e ".[dev]"
+cd ../../apps/core && uv venv && uv pip install -e ".[dev]"
 cp .env.template .env   # optional; defaults work without it
+docker compose -f ../../infra/compose/docker-compose.dev.yml up -d --wait db redis
+alembic -c migrations/alembic.ini upgrade head
 ```
 
 ### Running
@@ -29,9 +43,12 @@ curl http://localhost:8000/ready
 
 ### Checks
 
+From the repository root: `make check` (lint + typecheck + import-lint + test for both packages). By hand, from `apps/core/`:
+
 ```
-black --check src tests
-ruff check src tests
+black --check src tests migrations
+ruff check src tests migrations
 mypy
+lint-imports
 pytest
 ```

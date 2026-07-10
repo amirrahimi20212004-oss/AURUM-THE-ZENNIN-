@@ -24,7 +24,18 @@ from typing import Protocol, runtime_checkable
 @runtime_checkable
 class Clock(Protocol):
     """Supplies the current instant. The only time source decision logic
-    may use (docs/02 P-01)."""
+    may use (docs/02 P-01).
+
+    `mode` is the "logged, read-only flag" P-03 permits strategy code to
+    observe instead of detecting live-vs-backtest by any other means —
+    it is recorded on the reproducibility fingerprint (`clock_mode`,
+    docs/04 §9), never branched on to change decision logic.
+    """
+
+    @property
+    def mode(self) -> str:
+        """Either "real" or "simulated"."""
+        ...
 
     def now(self) -> datetime:
         """Return the current instant as a timezone-aware UTC datetime."""
@@ -39,6 +50,10 @@ class RealClock:
     call contract and aware-UTC output shape never vary) even though its
     wall-clock *output* naturally varies between calls, by definition.
     """
+
+    @property
+    def mode(self) -> str:
+        return "real"
 
     def now(self) -> datetime:
         return datetime.now(UTC)

@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  contracts:
+    name: contracts (lint, type-check, unit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.11.*"
+      - run: uv venv --python 3.12 packages/contracts/.venv
+      - run: cd packages/contracts && uv pip install --python .venv/bin/python -e ".[dev]"
+      - run: cd packages/contracts && .venv/bin/black --check src tests
+      - run: cd packages/contracts && .venv/bin/ruff check src tests
+      - run: cd packages/contracts && .venv/bin/mypy
+      - run: cd packages/contracts && .venv/bin/pytest -v
+
+  core:
+    name: core (lint, type-check, import-boundary, unit, integration, replay, schema-boundary)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: timescale/timescaledb:latest-pg16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: aurum
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d aurum"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      AURUM_MIGRATOR_DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/aurum
+      AURUM_REGISTRY_DATABASE_URL: postgresql+psycopg://aurum_registry:aurum_registry@localhost:5432/aurum
+      AURUM_AUDIT_DATABASE_URL: postgresql+psycopg://aurum_audit:aurum_audit@localhost:5432/aurum
+      AURUM_DECISIONS_DATABASE_URL: postgresql+psycopg://aurum_pipeline:aurum_pipeline@localhost:5432/aurum
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.11.*"
+
+      - run: uv venv --python 3.12 packages/contracts/.venv
+      - run: cd packages/contracts && uv pip install --python .venv/bin/python -e ".[dev]"
+
+      - run: uv venv --python 3.12 apps/core/.venv
+      - run: cd apps/core && uv pip install --python .venv/bin/python -e ".[dev]"
+
+      - name: Black
+        run: cd apps/core && .venv/bin/black --check src tests
+      - name: Ruff
+        run: cd apps/core && .venv/bin/ruff check src tests
+      - name: MyPy strict
+        run: cd apps/core && .venv/bin/mypy
+      - name: import-linter (T-IMPORT)
+        run: cd apps/core && .venv/bin/lint-imports
+
+      - name: Alembic migrations (schema + roles + grants)
+        run: cd apps/core && .venv/bin/alembic -c migrations/alembic.ini upgrade head
+
+      - name: pytest (unit, T-INT, T-REPLAY, T-SCHEMA)
+        run: cd apps/core && .venv/bin/pytest -v
