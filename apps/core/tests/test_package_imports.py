@@ -9,6 +9,8 @@ SUBMODULES = [
     "aurum_core.common",
     "aurum_core.common.config",
     "aurum_core.common.logging",
+    "aurum_core.common.time",
+    "aurum_core.common.clock",
     "aurum_core.api",
     "aurum_core.api.app",
     "aurum_core.api.routes.health",
