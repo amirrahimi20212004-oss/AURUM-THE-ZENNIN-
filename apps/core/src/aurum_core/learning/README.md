@@ -1,1 +1,1 @@
-learning — outcome tracking, 2x2 decision/outcome quality classification, strategy health, drift detection. Owns schema: learning. docs/02 P-12.
+learning — outcome tracking, 2x2 decision/outcome quality classification, strategy health, drift detection. Owns schema: learning. May import ai_gateway's public advisory interface only, never its internals (docs/03 §4); AI narrative stays text+enum, never numeric. docs/02 P-12.

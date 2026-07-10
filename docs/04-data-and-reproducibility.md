@@ -86,7 +86,11 @@ Persisted for **every** completed pipeline run (signal, veto, or No Trade) befor
 | `configuration_version` | registry |
 | `risk_profile_version` | registry |
 | `dataset_versions` | snapshot manifest ID (research) or the live layer-version tuple in effect (live) |
+| `feature_definition_version` | registry |
 | `feature_engine_version` | registry |
+| `feature_schema_version` | registry |
+| `feature_vector_schema_version` | registry |
+| `feature_configuration_version` | registry |
 | `evaluation_time` | pipeline (UTC instant of the triggering candle close) |
 | `source_candle_ids` | MarketView access capture (exact candles served) |
 | `news_calendar_version` | registry |
@@ -95,6 +99,8 @@ Persisted for **every** completed pipeline run (signal, veto, or No Trade) befor
 | `rng_seed` (where any seeded randomness participated) | pipeline |
 
 Replay contract: re-executing with the fingerprint's versions and data must reproduce the identical decision record (T-REPLAY: CI on fixtures; scheduled weekly samples of live runs). Any mismatch is Sev-1 per P-01.
+
+The five `feature_*_version` fields (ADR-0004, approved 2026-07-10) replace what was originally a single `feature_engine_version` field; all five must match for two runs to be considered on identical feature-computation versions. This is distinct from the `feature_engine_version` used as the L3 layer's own version key in §1/§7 — that field identifies which engine-code version produced a given L3 row for lineage/rebuild purposes, a narrower concept than this fingerprint tuple.
 
 ## 10. Backups and Restore
 

@@ -139,7 +139,7 @@ All arithmetic uses the deterministic feature values captured in the fingerprint
 
 ## 11. Parameters and Allowed Ranges [PROPOSED]
 
-Defaults are starting points for validation, not tuned values. Robustness testing (DOC-05 P5) must perturb across the allowed range; performance cliffs at range edges are a validation red flag per DOC-18 (B-11).
+Defaults are starting points for validation, not tuned values. Robustness testing (DOC-05 P5) must perturb across the allowed range; performance cliffs at range edges are a validation red flag per `docs/27` (B-11; renumbered from displaced `docs/18` per ADR-0001).
 
 | Parameter | Default | Allowed range | Unit / note |
 |---|---|---|---|
@@ -166,7 +166,7 @@ No position sizing, no exposure checks, no daily/weekly loss awareness, no black
 
 ## 13. Validation Requirements (pre-promotion)
 
-Per DOC-05 Phase 5 and DOC-18 (B-11, thresholds pending): in-sample/OOS split, walk-forward, parameter perturbation across §11 ranges, seeded Monte Carlo on trade sequence, stress scenarios (data-gap injections, spread shocks per fill model), regime-conditional breakdown. Report must state trade counts per regime and per year; verdicts: `promote-to-shadow`, `revise`, or `insufficient evidence`. This spec makes no performance prediction.
+Per DOC-05 Phase 5 and `docs/27` (B-11, thresholds pending; renumbered from displaced `docs/18` per ADR-0001): in-sample/OOS split, walk-forward, parameter perturbation across §11 ranges, seeded Monte Carlo on trade sequence, stress scenarios (data-gap injections, spread shocks per fill model), regime-conditional breakdown. Report must state trade counts per regime and per year; verdicts: `promote-to-shadow`, `revise`, or `insufficient evidence`. This spec makes no performance prediction.
 
 ## 14. Non-Goals (this spec, v0.1)
 

@@ -66,14 +66,16 @@ One schema per module; ownership is machine-audited (T-SCHEMA).
 | `intelligence` | Versioned feature engine, regime engine, structure/levels, economic-calendar ingest, blackout predicate | `intelligence` | L3 | Regime thresholds blocked by B-06 |
 | `strategies` | Strategy framework + one package per strategy | `strategies` (specs/state metadata only) | strategy metadata | No storage clients; consumes MarketView only. Rules blocked by B-07/B-08 |
 | `risk` | Risk Engine: sizing, limits, veto; risk-state ledger | `risk` | risk state, approval records | No imports from `ai_gateway`, `api` |
-| `pipeline` | Ultron Coordinator: per-candle state machine, health gates, MarketView construction | `decisions` | runs, candidates, No Trade records, fingerprints | Deterministic; never an LLM |
-| `signals` | Signal Publisher, live signal state machine, delivery adapters | `decisions` (signal tables) | signal records, state transitions | Publication requires risk-approval FK (P-05). Channel blocked by B-12 |
+| `pipeline` | Ultron Coordinator: per-candle state machine, health gates, MarketView construction | `decisions` | evaluation runs, setup candidates, No Trade decisions, veto decision records (reference the Risk Engine's own approval/veto artifact by ID/hash — not a duplicate ledger), reproducibility fingerprints, pipeline run state | Deterministic; never an LLM. Sole owner of `decisions`; `signals` does not write here (ADR-referenced split, see §3 note below) |
+| `signals` | Signal Publisher, live signal state machine, delivery adapters | `signals` | approved published signal records, signal lifecycle state, publication records, status transitions | Publication requires risk-approval FK (P-05). Receives publish instructions only through `pipeline`'s declared public interface; may not read or write `pipeline`'s `decisions` tables directly (P-10). Channel blocked by B-12 |
 | `learning` | Outcome tracking, 2×2 classification, strategy health, drift detection | `learning` | outcomes, classifications | AI narrative stored via `ai_advisory`, referenced not embedded |
 | `research` | Event-driven backtester, replayer, experiment tracking, validation reports | `research` | experiments, reports | Reads only snapshot manifests (DOC-04 §6), never live tables |
 | `registry` | Immutable strategy/config/risk-profile versions, promotion states | `registry` | insert-only versions | P-06 |
 | `audit` | Append-only event/audit log, correlation IDs | `audit` | append-only | No role has UPDATE/DELETE |
 | `ai_gateway` | All LLM calls, prompt versioning, opinion/summary/hypothesis records, redaction | `ai_advisory` | text + enum records only | See §7 |
 | `api` | AuthN/Z, REST/WS for frontend | `platform` | sessions, UI prefs | Auth model blocked by B-13 |
+
+**Schema-ownership note (`pipeline` / `signals` split):** `pipeline` and `signals` are separate schema-owning modules — `decisions` (pipeline) and `signals` (signals) — each with exactly one owner, per P-10. `pipeline` records that a candidate was vetoed (a *decision outcome*, part of its own run bookkeeping) without owning the Risk Engine's internal risk-state ledger or hash-bound approval/veto artifact, which remains solely `risk`'s (schema `risk`). Call direction is `pipeline` → `signals`: `pipeline` invokes `signals`' own declared public interface (a publish call) to send publication instructions; `signals` never imports `pipeline` or reads `pipeline`'s `decisions` tables directly (§4).
 
 ## 4. Import Dependency Rules (normative matrix)
 
@@ -87,14 +89,16 @@ One schema per module; ownership is machine-audited (T-SCHEMA).
 | `strategies` | `common`, strategy-framework types (MarketView, Regime, SetupCandidate) | **any storage client, `marketdata` internals, `ai_gateway`, `api`, `risk`** |
 | `risk` | `common`, `registry`, `audit` | **`ai_gateway`, `api`, `strategies` internals** |
 | `pipeline` | `common`, `marketdata`, `intelligence`, `strategies` (framework), `risk`, `ai_gateway` (advisory interface), `registry`, `audit`, `signals` | `api` |
-| `signals` | `common`, `risk` (approval-record types), `registry`, `audit` | `ai_gateway`, `strategies` |
-| `learning` | `common`, `signals` (record types), `registry`, `audit` | `ai_gateway` internals (uses its public advisory-read interface) |
+| `signals` | `common`, `risk` (approval-record types), `registry`, `audit` | `ai_gateway`, `strategies`, `pipeline` (any form — `signals` is invoked by `pipeline`'s publish call, it never imports `pipeline`; no direct access to `decisions` tables) |
+| `learning` | `common`, `signals` (record types), `registry`, `audit`, `ai_gateway` (public advisory-read interface only) | `ai_gateway` internals |
 | `research` | `common`, `pipeline`, `intelligence`, `strategies` (framework), `risk`, `registry` | `api`, `ai_gateway` |
 | `registry`, `audit` | `common` | everything else |
 | `ai_gateway` | `common`, `registry` (version metadata), read-only context interfaces | **`risk`, `signals`, `pipeline` internals, `marketdata` internals** |
 | `api` | public interfaces of any module | module internals; direct DB access outside `platform` |
 
 Consequences (P-04): there is no import path by which AI output types reach `risk` or `strategies`; there is no import path by which strategies query stores and defeat MarketView time-bounding (P-02).
+
+**`learning` ↔ `ai_gateway` (normative, resolves prior ambiguity):** `learning` MAY import `ai_gateway`'s documented public advisory-read interface (to attach recorded AI narrative to 2×2 records, per P-12 and §3's "AI narrative stored via `ai_advisory`, referenced not embedded"). `learning` MUST NOT import `ai_gateway` internals. In both cases, AI outputs remain restricted to free text and predefined enumerated classifications (§7.3); no AI output may influence any numeric trading, risk, eligibility, or execution field, in `learning` or anywhere else (P-04).
 
 ## 5. Event-Driven Core and Dual Clocks
 

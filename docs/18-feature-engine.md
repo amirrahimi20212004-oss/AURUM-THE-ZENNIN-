@@ -9,7 +9,7 @@
 | Version | 0.1.0 |
 | Authority | The Feature Engine is the **only authoritative source of engineered market features**. No strategy, AI agent, learning module, backtest, or live component may calculate its own features. |
 | Module home | `intelligence/features` (DOC-03 §3); producer of layer L3 (DOC-04 §1) |
-| Numbering note | DOC-05 §8 previously reserved `docs/18` for validation-and-promotion gates; that document renumbers to `docs/27` (extends the pending DOC-05 amendment ADR). All prior references to "DOC-18 (B-11)" resolve to docs/27. |
+| Numbering note | DOC-05 §8 previously reserved `docs/18` for validation-and-promotion gates; that document renumbers to `docs/27` (adopted via ADR-0001, 2026-07-10). All prior references to "DOC-18 (B-11)" resolve to docs/27. |
 
 Conventions: P-xx (DOC-02), B-xx (DOC-01 §7), T-xx (DOC-02 §4), L0–L3 (DOC-04), MarketView (DOC-03 §6), regime engine + RP-xx (DOC-17), epistemic tiers [F]/[E]/[C]/[H] (DOC-16 §0).
 
@@ -176,7 +176,7 @@ Five independently versioned artifacts, all registry-recorded, all immutable onc
 | Vector schema version | Included feature set or their bound definition versions change |
 | Engine configuration version | Any FP-xx value change |
 
-**Every recorded decision — and therefore every trade — records the full tuple** (already mandated by the reproducibility fingerprint, DOC-04 §9: `feature_engine_version` expands to this tuple; amendment to DOC-04 field list flagged in §16). Version bumps trigger historical recomputation as *new streams* (DOC-17 §9 pattern); experiment comparability is scoped to one tuple (DOC-15 §9.1).
+**Every recorded decision — and therefore every trade — records the full tuple** (mandated by the reproducibility fingerprint, DOC-04 §9: the five `feature_*_version` fields, expanded from the original single `feature_engine_version` field per ADR-0004, approved 2026-07-10). Version bumps trigger historical recomputation as *new streams* (DOC-17 §9 pattern); experiment comparability is scoped to one tuple (DOC-15 §9.1).
 
 # 11. Testing
 
@@ -234,14 +234,14 @@ Enforcement is structural (P-04): no import path from `ai_gateway` into `intelli
 - [ ] AC-18-5: T-LOOKAHEAD sampling green, including HTF mid-candle honesty cases.
 - [ ] AC-18-6: Consumer-compatibility contract tests wired for regime engine + first strategy manifests; dangling bindings fail CI.
 - [ ] AC-18-7: Numeric determinism policy (§8.3) decided by ADR and verified by cross-platform hash test before Phase 3 exit (DOC-05).
-- [ ] AC-18-8: DOC-04 §9 fingerprint field list amended to the five-version tuple (§10) by ADR.
+- [x] AC-18-8: DOC-04 §9 fingerprint field list amended to the five-version tuple (§10) — ADR-0004 (2026-07-10).
 - [ ] AC-18-9: No AI path exists into the engine (T-IMPORT + T-SCHEMA assertions specific to `intelligence`).
 
 # 16. Open Research Questions
 
 Unresolved; deliberately unanswered here:
 
-1. All FP-xx values and allowed ranges (subsumes DOC-14 §11 defaults reconciliation and DOC-17 RP-01…21 mapping) — owned by B-06/B-07 threshold work and docs/27 gates.
+1. All FP-xx values and allowed ranges (subsumes DOC-14 §11 defaults reconciliation and DOC-17 RP-01…21 mapping) — owned by B-06/B-07 threshold work and docs/27 gates. The unification of DOC-14/17/18 parameter numbering into one registry is recorded as ADR-0005 (candidate, not yet approved — requirement recorded, mechanism undecided; see docs/adr).
 2. Which features are vector-included vs on-demand-only (vector bloat vs completeness trade-off).
 3. Store-vs-recompute split for L3 (§8.2 storage) — cost/latency/reproducibility trade study needed.
 4. Numeric representation: IEEE-754 bit-equality vs fixed-precision decimal (§8.3) — ADR required.
@@ -281,12 +281,14 @@ Intermarket (DXY, 2y/10y, GC basis, SGE premium — B-01); volume/depth (B-03); 
 
 ## 3. Outstanding Architectural Decisions
 
-Numeric determinism representation (ADR, §8.3); L3 store-vs-recompute (§16.3); vector inclusion policy (§16.2); FP/RP register unification across DOC-14/17/18 (§16.1); fingerprint field amendment (AC-18-8); warm-up-after-halt policy (§16.8); DOC-05 renumbering amendment covering docs/15–18 → gates doc at docs/27.
+Numeric determinism representation — **ADR-0003, OPEN**, decision deferred pending a determinism + performance benchmark (§8.3); L3 store-vs-recompute (§16.3); vector inclusion policy (§16.2); FP/RP register unification across DOC-14/17/18 — **ADR-0005, candidate**, requirement recorded, mechanism not yet decided (§16.1); warm-up-after-halt policy (§16.8).
+
+Resolved: fingerprint field amendment — ADR-0004, approved (AC-18-8). DOC-05 renumbering amendment covering docs/15–18 → gates doc at docs/27 — ADR-0001, approved.
 
 ## 4. Implementation Readiness Checklist
 
-- [ ] DOC-05 renumbering ADR approved (15–18 assignments + docs/27).
-- [ ] Numeric determinism ADR approved (AC-18-7).
+- [x] DOC-05 renumbering ADR approved — ADR-0001 (2026-07-10) — 15–18 assignments + docs/27.
+- [ ] Numeric determinism ADR approved (AC-18-7) — ADR-0003 remains OPEN; do not select IEEE-754/Decimal/fixed-point until the §8.3 benchmark closes it.
 - [ ] FP register schema defined; DOC-14/DOC-17 parameters reconciled into it.
 - [ ] Registry schema in `packages/contracts`; lifecycle states implemented in `registry` module.
 - [ ] Golden fixture datasets curated (incl. DST windows, gaps, flash-event episode GM-16).

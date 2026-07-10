@@ -1,1 +1,1 @@
-signals — Signal Publisher (requires risk-approval FK), live signal state machine, delivery adapters (channel: B-12). Writes decisions signal tables.
+signals — Signal Publisher (requires risk-approval FK), live signal state machine, delivery adapters (channel: B-12). Owns schema `signals` (separate from pipeline's `decisions` schema, docs/03 §3). Receives publish instructions only through pipeline's declared public interface; no direct access to pipeline's tables.

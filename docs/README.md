@@ -8,28 +8,34 @@ Status snapshot: 2026-07-10
 | `02-engineering-principles.md` | Engineering Principles (P-01…P-14, test taxonomy T-xx) | APPROVED-DRAFT |
 | `03-system-architecture.md` | System Architecture (modules, import matrix, events, MarketView, AI plane, Risk Engine veto) | APPROVED-DRAFT |
 | `04-data-and-reproducibility.md` | Data and Reproducibility (L0–L3 layers, lineage, snapshot manifests, fingerprint) | APPROVED-DRAFT |
-| `05-development-roadmap.md` | Development Roadmap (Phases 0–9, Documentation Completion Checklist) | APPROVED-DRAFT — **renumbering amendment pending, see below** |
+| `05-development-roadmap.md` | Development Roadmap (Phases 0–9, Documentation Completion Checklist) | APPROVED-DRAFT (renumbering amendment adopted — ADR-0001) |
 | `14-strategy-trend-pullback.md` | Trend Pullback Strategy Spec | **PROPOSED — UNAPPROVED** (B-07 open; §16 approval checklist unsigned) |
 | `15-research-framework.md` | Research Framework (hypothesis lifecycle, anti-overfitting, promotion governance) | APPROVED-DRAFT (thresholds pending B-11) |
 | `16-gold-market-behaviour.md` | Gold Market Behaviour knowledge base (epistemic tiers, claim register GM-xx) | RESEARCH KNOWLEDGE BASE (staleness review 2027-01) |
-| `17-market-regime-engine.md` | Market Regime Engine Spec (10-regime taxonomy, RP-01…21) | IMPLEMENTATION-READY STRUCTURE (thresholds unset; taxonomy ADR pending) |
-| `18-feature-engine.md` | Feature Engine Spec (registry, vector, FP register) | IMPLEMENTATION-READY STRUCTURE (parameters unset; 3 ADRs pending) |
+| `17-market-regime-engine.md` | Market Regime Engine Spec (10-regime taxonomy, RP-01…21) | IMPLEMENTATION-READY STRUCTURE (taxonomy adopted — ADR-0002; RP-xx thresholds unset, owned by `docs/10`, not yet written) |
+| `18-feature-engine.md` | Feature Engine Spec (registry, vector, FP register) | IMPLEMENTATION-READY STRUCTURE (parameters unset; fingerprint tuple adopted — ADR-0004; numeric-determinism ADR-0003 OPEN; parameter-registry unification recorded as ADR-0005 candidate) |
 
-Companion file: `00-architecture-foundation.md` — the original 20-section architectural foundation from which docs 01–05 were derived.
+Companion file: `00-architecture-foundation.md` — the original 20-section architectural foundation from which docs 01–05 were derived. It is historical/companion, not independently versioned going forward; where it conflicts with 01–05 or 14–18, the later, living document governs.
 
-## Pending renumbering amendment (ADR required)
+## Renumbering amendment (adopted — ADR-0001)
 
-DOC-05 §8 originally reserved 14–18 as: 14 trend-pullback, 15 failed-breakout, 16 opening-drive, 17 range-reversion, 18 validation-and-promotion-gates. Slots 15–18 have since been assigned to the research framework, market-behaviour knowledge base, regime engine, and feature engine. Displaced documents renumber to:
+DOC-05 §8 originally reserved 14–18 as: 14 trend-pullback, 15 failed-breakout, 16 opening-drive, 17 range-reversion, 18 validation-and-promotion-gates. Slots 15–18 were assigned instead to the research framework, market-behaviour knowledge base, regime engine, and feature engine. Per ADR-0001, the displaced documents are renumbered to:
 
 - `docs/24-strategy-failed-breakout.md`
 - `docs/25-strategy-opening-drive.md`
 - `docs/26-strategy-range-reversion.md`
-- `docs/27-validation-and-promotion-gates.md` (owns B-11; all references to "DOC-18 (B-11)" in docs 14–15 resolve here)
+- `docs/27-validation-and-promotion-gates.md` (owns B-11; all references to "DOC-18 (B-11)" in docs 14–15 now resolve here)
+
+`docs/05` §8 has been updated to use these canonical filenames directly. None of the four documents above exist yet — their filenames are reserved, not authored.
+
+## DOC-10 vs DOC-17 (regime engine) — scope split
+
+`docs/10-regime-definitions.md` (not yet written) and `docs/17-market-regime-engine.md` (written) are both required and are not duplicates. DOC-17 owns engine architecture: interfaces, state machine, hysteresis mechanism, failure behaviour, testing requirements. DOC-10 owns: the approved regime taxonomy *configuration* (activating ADR-0002's taxonomy), validated RP parameter values, regime reason codes, validation evidence references, and per-regime activation status (Tier A active / Tier B disabled). DOC-10 must not restate DOC-17's architecture.
 
 ## Reading order for a new engineer
 
-01 → 02 → 03 → 04 → 05, then 16 (market knowledge), 17 → 18 (intelligence engines), 15 (research governance), 14 (first strategy proposal).
+01 → 02 → 03 → 04 → 05, then 16 (market knowledge), 17 → 18 (intelligence engines), 15 (research governance), 14 (first strategy proposal). See also `docs/adr/README.md` for approved and open architecture decisions.
 
 ## Open blockers
 
-See `01-vision-and-scope.md` §7 (B-01…B-14) — none are resolved yet. No strategy implementation may begin (DOC-05 §8 gate).
+See `01-vision-and-scope.md` §7 (B-01…B-14). ADR-0002 has settled the regime *taxonomy structure* referenced by B-06, but B-06 remains open pending RP-xx threshold values and the DOC-10 validation campaign. No other blocker is resolved yet. No strategy implementation may begin (DOC-05 §8 gate).

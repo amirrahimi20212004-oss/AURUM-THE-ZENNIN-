@@ -5,10 +5,11 @@
 | Field | Value |
 |---|---|
 | Document ID | DOC-17 |
-| Status | IMPLEMENTATION-READY STRUCTURE; all thresholds are research parameters (RP-xx) pending B-06 — **no threshold in this document is decided** |
+| Status | IMPLEMENTATION-READY STRUCTURE; taxonomy adopted via ADR-0002 (2026-07-10); all RP-xx thresholds remain pending B-06 / `docs/10` — **no threshold in this document is decided** |
 | Version | 0.1.0 |
 | Authority | The Regime Engine is the **single source of truth for market state**. No strategy, agent, experiment, backtest, or signal may compute its own regime. |
-| Numbering note | Extends the DOC-05 renumbering amendment already flagged in DOC-15 (strategy specs 15–17 → 24–26) |
+| Numbering note | Implements the DOC-05 renumbering adopted via ADR-0001 (docs/15's strategy specs 15–17 → 24–26) |
+| Scope split | This document owns engine architecture: interfaces, state machine, hysteresis mechanism, failure behaviour, testing requirements. `docs/10-regime-definitions.md` (not yet written) owns the approved taxonomy *configuration*: validated RP-xx values, regime reason codes, validation evidence references, and per-regime activation status. `docs/10` must not duplicate this document. |
 
 Conventions: P-xx (DOC-02), B-xx (DOC-01 §7), T-xx (DOC-02 §4), data layers L0–L3 and lineage (DOC-04), epistemic tiers [F]/[E]/[C]/[H] and claims GM-xx (DOC-16).
 
@@ -46,7 +47,7 @@ Conventions: P-xx (DOC-02), B-xx (DOC-01 §7), T-xx (DOC-02 §4), data layers L0
 - **Tier A (v1 active)** — eight regimes, classifiable by deterministic rules with reasonable confidence.
 - **Tier B (defined, disabled)** — two regimes whose deterministic detectability is unproven; they exist in the taxonomy (stable IDs, schema slots) but the v1 classifier never emits them. Enabling either requires a DOC-15 validation campaign and a new engine version.
 
-**[DECISION FLAG]** This 10-regime taxonomy supersedes the six-regime list in DOC-01 §Planned-regimes (which lacked the expansion split, Compression, Distribution, Accumulation). Requires an ADR amending DOC-01 before implementation. The mapping is backward-compatible: the old six are expressible as a projection of the new ten.
+**Adopted via ADR-0002 (2026-07-10).** This 10-regime taxonomy supersedes the six-regime sketch in `docs/00` §4 FR-INTEL-02 — a historical/companion document, not the living DOC-01 (DOC-01 itself contains no regime taxonomy section; the prior citation to "DOC-01 §Planned-regimes" was in error and is corrected here). DOC-01 §7 B-06 has been reworded accordingly. The mapping is backward-compatible: the old six are expressible as a projection of the new ten.
 
 ### 3.2 Regime definitions
 
@@ -214,8 +215,8 @@ What validation must NOT claim: that any regime is profitable to trade — the e
 
 ## 13. Unresolved Decisions
 
-- All RP-01…RP-21 values and allowed ranges (B-06 core).
-- Taxonomy ADR: adopt 10-regime scheme superseding DOC-01's six (§3.1 flag).
+- All RP-01…RP-21 values and allowed ranges (B-06 core; owned by `docs/10`).
+- ~~Taxonomy ADR: adopt 10-regime scheme~~ — resolved: ADR-0002 approved 2026-07-10 (§3.1).
 - Precedence order (RP-16) design: strict priority list [PROPOSED] vs scoring-with-tie-breaks.
 - Labelled-episode set: who labels, how many episodes, blind-labelling protocol (must precede threshold tuning to avoid circularity).
 - Whether Opening Drive is compatible with Trend regimes, Expansion regimes, neither, or its own gate (interacts with B-08).
@@ -233,7 +234,7 @@ No trading rules or strategy logic; no prediction claims (RE-P10); no ML in v1 (
 - [ ] AC-17-2: All §11 test families green, including the manifest cross-check and golden episodes for all eight Tier-A regimes.
 - [ ] AC-17-3: Every RP referenced in config carries definition, era-safe unit, and allowed range; registry rejects configs with missing/violating RPs.
 - [ ] AC-17-4: §12 validation campaign completed with recorded verdict before live activation; distribution and stability reports published to the experiment tracker.
-- [ ] AC-17-5: Taxonomy ADR approved (DOC-01 amendment) before implementation starts.
+- [x] AC-17-5: Taxonomy ADR approved — ADR-0002 (2026-07-10) — before implementation starts.
 - [ ] AC-17-6: `REGIME_UNAVAILABLE` vs `Uncertain` distinction implemented and exercised by T-FAIL.
 - [ ] AC-17-7: No consumer anywhere computes an independent market-state judgment (review checklist item + T-IMPORT support).
 

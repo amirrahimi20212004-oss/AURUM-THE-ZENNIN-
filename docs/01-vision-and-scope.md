@@ -113,7 +113,7 @@ Every other document references these IDs rather than restating them.
 | B-03 | Spread / bid-ask availability (historical and live) | Backtest fill model; spread monitor thresholds |
 | B-04 | Broker contract specifications (lot conventions, margin, quote basis) | Sizing arithmetic spec |
 | B-05 | Account and sizing model (nominal account vs read-only broker link vs prop profile; currency) | Risk Engine specification |
-| B-06 | Regime thresholds and exact deterministic definitions of the six regimes | Regime Engine implementation |
+| B-06 | RP-xx threshold values and validation campaign for the ten-regime, two-tier taxonomy (structure adopted by ADR-0002; see DOC-17 §3, `docs/10` not yet written) | Regime Engine implementation |
 | B-07 | All four deterministic strategy specifications | Any strategy implementation |
 | B-08 | Opening Drive session definition (London open, New York open, or both) | Opening Drive spec |
 | B-09 | Backtest fill model (spread source, slippage, stop/limit fill rules) | Backtester acceptance |

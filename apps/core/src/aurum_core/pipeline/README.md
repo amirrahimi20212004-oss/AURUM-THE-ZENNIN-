@@ -1,1 +1,1 @@
-pipeline — Ultron Coordinator: per-candle state machine, health gates, MarketView construction, reproducibility fingerprints. Owns schema: decisions. docs/03 §5.3.
+pipeline — Ultron Coordinator: per-candle state machine, health gates, MarketView construction, reproducibility fingerprints. Owns schema: decisions (pipeline-only; signals owns its own `signals` schema, docs/03 §3). docs/03 §5.3.

@@ -8,9 +8,9 @@
 | Status | APPROVED-DRAFT (thresholds pending B-11; every threshold below is [PROPOSED]) |
 | Version | 0.1.0 |
 | Normative for | How edges are discovered, tested, promoted, and retired. Defines process and standards only — **no trading strategy content appears in this document.** |
-| Numbering note | DOC-05 §8 previously reserved `docs/15` for the Failed Breakout spec. This document takes 15; strategy specs 15–17 renumber to 24–26. Requires a DOC-05 amendment (ADR) — flagged, not yet applied. |
+| Numbering note | DOC-05 §8 previously reserved `docs/15` for the Failed Breakout spec. This document takes 15; strategy specs 15–17 renumber to 24–26. Adopted via ADR-0001 (2026-07-10); DOC-05 §8 updated accordingly. |
 
-Conventions: principles P-xx (DOC-02), blockers B-xx (DOC-01 §7), tests T-xx (DOC-02 §4), snapshot manifests (DOC-04 §6), fingerprints (DOC-04 §9), promotion-gates doc = DOC-18 (B-11).
+Conventions: principles P-xx (DOC-02), blockers B-xx (DOC-01 §7), tests T-xx (DOC-02 §4), snapshot manifests (DOC-04 §6), fingerprints (DOC-04 §9), promotion-gates doc = `docs/27` (B-11; renumbered from displaced `docs/18` per ADR-0001).
 
 ---
 
@@ -22,7 +22,7 @@ This framework exists to make edge discovery *survive contact with statistics*. 
 
 In scope: hypothesis lifecycle, pre-registration, anti-overfitting controls, statistical standards, the validation battery, experiment tracking, promotion/demotion governance, AI roles in research.
 
-Non-goals: this document defines **no** entry rules, indicators, thresholds, or market opinions; it does not replace DOC-18 (which will fix numeric gates, B-11); it does not permit ML strategy generation (NG-03 stands — the framework governs rule-based candidates until an ADR says otherwise); it makes no claim that the process guarantees discovery of any edge (P-14).
+Non-goals: this document defines **no** entry rules, indicators, thresholds, or market opinions; it does not replace `docs/27` (which will fix numeric gates, B-11); it does not permit ML strategy generation (NG-03 stands — the framework governs rule-based candidates until an ADR says otherwise); it makes no claim that the process guarantees discovery of any edge (P-14).
 
 ## 3. Research Lifecycle
 
@@ -43,7 +43,7 @@ flowchart TD
     SPEC -->|owner approval| IMPL[Implementation + full\nDOC-05 P5 validation battery]
     IMPL --> HOLD[Final holdout: ONE read]
     HOLD --> SHADOW[Shadow campaign]
-    SHADOW --> PROM{Promotion decision\nhuman, gated by DOC-18}
+    SHADOW --> PROM{Promotion decision\nhuman, gated by docs/27}
     PROM -->|promote| LIVE[Live champion/challenger]
     PROM -->|reject| DEAD
     LIVE --> MON[Health monitoring, drift detection] --> SRC
@@ -89,21 +89,21 @@ Per P-04: the agent produces hypothesis *documents* (text + schema fields) into 
 |---|---|---|
 | In-sample (IS) | Exploration, parameter search | Unlimited within trial budget |
 | Out-of-sample (OOS) | First honest test | Read-only for evaluation; **never** for tuning. An OOS-informed change = new registered hypothesis in the same family (counts against budget) |
-| Walk-forward windows | Temporal stability | Generated procedurally; window scheme fixed in DOC-18 |
+| Walk-forward windows | Temporal stability | Generated procedurally; window scheme fixed in `docs/27` |
 | **Final holdout** | Last gate before shadow | See §5.4 |
 
-Partition boundaries are set per snapshot manifest and recorded in DOC-18 [PROPOSED: holdout = most recent ~18 months, never less than 12; confirm in B-11].
+Partition boundaries are set per snapshot manifest and recorded in `docs/27` [PROPOSED: holdout = most recent ~18 months, never less than 12; confirm in B-11].
 
 ### 5.2 Trial accounting and multiplicity
 
 - Every experiment run is counted against its `family_id`. The tracker stores the family's cumulative trial count `N`.
-- Verdict statistics must be adjusted for `N` (multiplicity correction). [PROPOSED: report both raw and multiplicity-adjusted results; adjustment method — e.g., deflated performance metrics / White's reality-check-style resampling — selected in DOC-18.]
+- Verdict statistics must be adjusted for `N` (multiplicity correction). [PROPOSED: report both raw and multiplicity-adjusted results; adjustment method — e.g., deflated performance metrics / White's reality-check-style resampling — selected in `docs/27`.]
 - Exceeding the trial budget freezes the family pending review; the review may extend the budget only with a written justification (audited).
 - **All runs are reported** — failed variants appear in the family's final report. Survivorship inside the research process is itself an overfitting mechanism (P-14: honest reporting applies to research, not just live results).
 
 ### 5.3 Complexity budget
 
-[PROPOSED, ratios finalized in DOC-18] A candidate's free parameters must be small relative to its IS trade count (e.g., ≥ 30 trades per free parameter); rule count and feature count are recorded and reviewed; when two variants tie within confidence bounds, the simpler one proceeds. Parameter acceptance requires **plateaus, not peaks**: performance must degrade gracefully across each parameter's allowed range; a cliff at a tuned value is a rejection signal.
+[PROPOSED, ratios finalized in `docs/27`] A candidate's free parameters must be small relative to its IS trade count (e.g., ≥ 30 trades per free parameter); rule count and feature count are recorded and reviewed; when two variants tie within confidence bounds, the simpler one proceeds. Parameter acceptance requires **plateaus, not peaks**: performance must degrade gracefully across each parameter's allowed range; a cliff at a tuned value is a rejection signal.
 
 ### 5.4 Final holdout protocol
 
@@ -125,13 +125,13 @@ All statistics are computed by deterministic code (P-04); AI agents may *discuss
 
 | Requirement | Standard |
 |---|---|
-| Minimum evidence | Minimum trade counts per verdict tier [PROPOSED: ≥ 100 IS / ≥ 40 OOS; final in DOC-18]. Below minimum ⇒ `insufficient evidence`, not a weaker pass |
+| Minimum evidence | Minimum trade counts per verdict tier [PROPOSED: ≥ 100 IS / ≥ 40 OOS; final in `docs/27`]. Below minimum ⇒ `insufficient evidence`, not a weaker pass |
 | Uncertainty | Every headline metric (expectancy, drawdown, hit rate) reported with resampled confidence intervals (seeded bootstrap / Monte Carlo over trade sequences) — point estimates alone are non-conforming |
 | Multiplicity | §5.2 adjustment applied and disclosed alongside family trial count `N` |
 | Regime conditioning | Metrics broken down per regime and per year; an edge concentrated in one regime must be claimed *as such* by the hypothesis, or the concentration is a red flag |
 | Temporal stability | Walk-forward efficiency (OOS-window vs IS-window performance ratio) reported; monotone degradation across time is a rejection signal |
 | Drawdown realism | Monte Carlo distribution of drawdowns, not just the historical path |
-| No target metrics | The framework defines *how* to measure, DOC-18 defines pass/fail lines. Nothing here or there may be phrased as an expected-return promise (P-14) |
+| No target metrics | The framework defines *how* to measure, `docs/27` defines pass/fail lines. Nothing here or there may be phrased as an expected-return promise (P-14) |
 
 ## 7. Validation Battery (stage standards)
 
@@ -142,12 +142,12 @@ Stages run in order; each stage's runs are experiments under §5. Exit verdicts 
 | Feasibility | Is it testable at all? | Data exists (`verified`, depth per B-02); falsifiable; budgeted |
 | IS exploration | Does the effect exist anywhere? | Effect present with costs (§5.6); complexity within budget (§5.3) |
 | OOS | Does it survive unseen data? | Pre-registered metrics on untouched partition |
-| Walk-forward | Is it temporally stable? | Window scheme per DOC-18; efficiency ratio reported |
+| Walk-forward | Is it temporally stable? | Window scheme per `docs/27`; efficiency ratio reported |
 | Robustness | Is it a plateau? | Parameter perturbation across full allowed ranges; seeded Monte Carlo; stress scenarios (gaps, spread shocks, regime-transition windows) |
 | Research review | Would a hostile reviewer sign it? | Devil's Advocate critique (structured objections, §9.3) answered in writing |
 | Spec + implementation | Is it deterministic? | DOC-13-template spec; DOC-05 P5 acceptance criteria; T-LOOKAHEAD/T-REPLAY green |
 | Holdout | One honest final read | §5.4 protocol |
-| Shadow | Does it survive the present? | Full pipeline, no publication, duration per DOC-18 [PROPOSED ≥ 4 weeks and ≥ minimum shadow trade count] |
+| Shadow | Does it survive the present? | Full pipeline, no publication, duration per `docs/27` [PROPOSED ≥ 4 weeks and ≥ minimum shadow trade count] |
 
 ## 8. Promotion, Demotion, Rollback
 
@@ -157,7 +157,7 @@ Stages run in order; each stage's runs are experiments under §5. Exit verdicts 
 
 ### 8.2 Promotion criteria
 
-Numeric gates live in DOC-18 (B-11). This framework fixes the *invariants*: promotion requires every §7 stage verdict = `proceed`; a written review answering the Devil's Advocate critique; disclosure of family trial count and multiplicity-adjusted results; a human approval recorded with identity (NG-06 — no autonomous promotion, ever); Risk Engine compatibility check (the candidate's declared risk profile validates against PD-12 rules).
+Numeric gates live in `docs/27` (B-11). This framework fixes the *invariants*: promotion requires every §7 stage verdict = `proceed`; a written review answering the Devil's Advocate critique; disclosure of family trial count and multiplicity-adjusted results; a human approval recorded with identity (NG-06 — no autonomous promotion, ever); Risk Engine compatibility check (the candidate's declared risk profile validates against PD-12 rules).
 
 ### 8.3 Champion/Challenger
 
@@ -202,7 +202,7 @@ Every research review is recorded: critique, responses, decision, dissent if any
 
 ## 11. Unresolved Decisions
 
-- All numeric gates → DOC-18 (B-11): minimum trade counts, OOS degradation tolerance, walk-forward scheme and efficiency floor, robustness bounds, shadow duration/trade minimum, holdout length.
+- All numeric gates → `docs/27` (B-11): minimum trade counts, OOS degradation tolerance, walk-forward scheme and efficiency floor, robustness bounds, shadow duration/trade minimum, holdout length.
 - Multiplicity adjustment method selection (§5.2) and complexity-budget ratios (§5.3).
 - Trial-budget defaults per family and review cadence.
 - Definition boundaries of a hypothesis *family* (when is a variant a new family?) — proposal: same mechanism statement = same family; confirm.
@@ -218,7 +218,7 @@ Every research review is recorded: critique, responses, decision, dissent if any
 - [ ] AC-15-4: Promotion API requires human identity + all-stage `proceed` verdicts (T-VETO-style adversarial test: promotion without them must be impossible).
 - [ ] AC-15-5: AI research roles write only DOC-03 §7.3 record types (T-SCHEMA).
 - [ ] AC-15-6: A dry-run of the full lifecycle on a deliberately null hypothesis (known no-effect fixture) ends in `reject`/`insufficient evidence` — the framework must be demonstrated capable of saying no before it is trusted to say yes.
-- [ ] AC-15-7: DOC-18 exists and fixes every [PROPOSED] threshold before any promotion decision.
+- [ ] AC-15-7: `docs/27` exists and fixes every [PROPOSED] threshold before any promotion decision.
 
 ## 13. Traceability
 

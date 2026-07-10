@@ -220,15 +220,15 @@ Every document still required before strategy implementation (Phase 5) begins, p
 | 2 | `docs/07-sessions-and-time.md` — session definitions, DST cases, Opening Drive session definition | B-08 (+DOC-04 §5 note) | P2 (sessions), P5 (Opening Drive spec dependency) |
 | 3 | `docs/08-broker-and-account-model.md` — contract specs, quote basis, account/sizing model, currency | B-04, B-05 | P4 (risk sizing) |
 | 4 | `docs/09-risk-rules.md` — final deterministic rule set from PD-12 defaults; prop-firm profile placeholder structure | B-05 (with #3) | P4 |
-| 5 | `docs/10-regime-definitions.md` — exact deterministic definitions and thresholds for all six regimes | B-06 | P4 |
+| 5 | `docs/10-regime-definitions.md` — approved regime taxonomy configuration (activates ADR-0002's ten-regime, two-tier scheme), validated RP parameter values, regime reason codes, validation evidence references, per-regime activation status (Tier A active / Tier B disabled). Does not restate DOC-17's engine architecture. | B-06 | P4 |
 | 6 | `docs/11-backtest-execution-model.md` — spread source, slippage, stop/limit fill rules, parity tolerance | B-09 | P4 |
 | 7 | `docs/12-news-blackout-rules.md` — event classes, tiers, windows; calendar vendor | B-10 | P4 |
 | 8 | `docs/13-strategy-spec-template.md` — mandatory template (regimes, conditions, invalidation, stop/target rules, parameters + ranges, required data, validation criteria) | prerequisite for B-07 | P5 |
 | 9 | `docs/14-strategy-trend-pullback.md` | B-07 | P5 |
-| 10 | `docs/15-strategy-failed-breakout.md` | B-07 | P5/P8 |
-| 11 | `docs/16-strategy-opening-drive.md` (requires #2) | B-07, B-08 | P5/P8 |
-| 12 | `docs/17-strategy-range-reversion.md` | B-07 | P5/P8 |
-| 13 | `docs/18-validation-and-promotion-gates.md` — min trades, OOS tolerance, walk-forward/robustness/Monte Carlo criteria, holdout policy, shadow duration, rollback triggers | B-11 | P5 |
+| 10 | `docs/24-strategy-failed-breakout.md` (renumbered from displaced `docs/15` per ADR-0001) | B-07 | P5/P8 |
+| 11 | `docs/25-strategy-opening-drive.md` (requires #2; renumbered from displaced `docs/16` per ADR-0001) | B-07, B-08 | P5/P8 |
+| 12 | `docs/26-strategy-range-reversion.md` (renumbered from displaced `docs/17` per ADR-0001) | B-07 | P5/P8 |
+| 13 | `docs/27-validation-and-promotion-gates.md` — min trades, OOS tolerance, walk-forward/robustness/Monte Carlo criteria, holdout policy, shadow duration, rollback triggers (renumbered from displaced `docs/18` per ADR-0001) | B-11 | P5 |
 
 ### Blocking live operation (before Phase 6 exit)
 
