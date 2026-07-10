@@ -1,14 +1,16 @@
 # Project Aurum
 
-AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 0 — Documentation (DOC-05).**
-No production code exists yet, deliberately: implementation is gated by the Documentation
-Completion Checklist (docs/05 §8) and the blocker register B-01…B-14 (docs/01 §7).
+AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 1 — Repository and Tooling
+Setup (docs/05), Sprint 1 Ticket 1 complete.** Strategy/market/AI/risk logic remains gated by the
+Documentation Completion Checklist (docs/05 §8) and the blocker register B-01…B-14 (docs/01 §7);
+Phase 1 is scaffold-only by design (DOC-05 Phase 1 rule: no placeholder logic that pretends to work).
 
 ## What this repository contains right now
 
 - `docs/` — the approved documentation set (see `docs/README.md` for index, status, and reading order)
-- `docs/adr/` — pending Architecture Decision Records (none approved yet)
-- Module skeleton directories with README ownership notes — **structure only, no implementations,
+- `docs/adr/` — Architecture Decision Records (ADR-0001, 0002, 0004 approved; ADR-0003 open; ADR-0005 candidate — see `docs/adr/README.md`)
+- `apps/core/` — a working Python package (`aurum_core`): `pyproject.toml`, env-driven config, structured JSON logging, and a FastAPI app exposing `/health` and `/ready`. Every submodule beyond `common`/`api` is still an empty, docstring-only package — see `apps/core/README.md`
+- Remaining module skeleton directories with README ownership notes — **structure only, no implementations,
   no placeholders that pretend to work** (DOC-05 Phase 1 rule)
 
 ## Governing constraints (read before contributing anything)
@@ -29,5 +31,7 @@ Completion Checklist (docs/05 §8) and the blocker register B-01…B-14 (docs/01
     scripts/     backfill, snapshot, restore drills
     docs/        all project documentation
 
-Build tooling (Makefile, CI workflows, pyproject) arrives in Phase 1 — Repository and tooling
-setup — and must satisfy docs/05 Phase 1 exit criteria from its first commit.
+`apps/core/pyproject.toml` now exists (Sprint 1 Ticket 1). Remaining build tooling — Makefile, CI
+workflows, import-linter config, Docker/Compose, Alembic migrations, `packages/contracts` schemas —
+arrives in later Sprint 1 tickets and must satisfy docs/05 Phase 1 exit criteria before Phase 1 is
+declared complete.
