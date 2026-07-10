@@ -1,0 +1,1 @@
+risk — Risk Engine: sizing, limits, hash-bound approval/veto records, risk-state ledger. Final veto authority; no override path may ever be added (P-05). Owns schema: risk. Sizing arithmetic blocked by B-04/B-05; until resolved the engine must deterministically refuse approval (docs/05 Phase 4).

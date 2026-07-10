@@ -1,0 +1,1 @@
+CI arrives in Phase 1: lint, mypy --strict, import-linter (docs/03 §4 matrix), unit, integration, look-ahead audit, schema-grant audit. A pipeline that fakes green is worse than none — do not add placeholder workflows.

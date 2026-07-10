@@ -1,0 +1,267 @@
+# /docs/03-system-architecture.md
+
+# Project Aurum — System Architecture
+
+| Field | Value |
+|---|---|
+| Document ID | DOC-03 |
+| Status | APPROVED-DRAFT |
+| Version | 0.1.0 |
+| Normative for | Module layout, import rules, schema ownership, event model, AI plane contract |
+
+Principles referenced as P-xx (DOC-02); blockers as B-xx (DOC-01); data layers as L0–L3 (DOC-04).
+
+---
+
+## 1. Architectural Style
+
+Approved: a **modular monolith** — one Python 3.12+/FastAPI deployable (`aurum_core`) containing strictly bounded modules, a separate Next.js frontend, and an **AI Agent Plane** reachable only through the `ai_gateway` module. Boundaries are enforced by import-linter (P-09) and per-schema DB roles (P-10), keeping later service extraction safe. Temporal is deferred to Phase 7 (PD-11); v1 orchestration is a persisted synchronous state machine per candle-close.
+
+## 2. Module Map
+
+```mermaid
+flowchart TD
+    subgraph CORE["aurum_core (deterministic plane)"]
+        COM[common\nevent bus, clocks, typed time]
+        MD[marketdata\ningest, candles, integrity,\nsessions, spread]
+        INTEL[intelligence\nfeature engine, regime,\nstructure, levels, calendar]
+        PIPE[pipeline\nUltron Coordinator\nstate machine]
+        STRAT[strategies\nframework + 4 modules]
+        RISK[risk\nRisk Engine - VETO]
+        SIG[signals\npublisher, trade states]
+        LEARN[learning\noutcomes, health, drift]
+        RES[research\nbacktester, replayer,\nexperiments]
+        REG[registry\nversions, configs]
+        AUD[audit\nappend-only log]
+        API[api\nREST + WebSocket]
+        AIG[ai_gateway\nonly LLM egress]
+    end
+    WEB[web\nNext.js frontend]
+    LLM[(External LLM APIs)]
+    VENDOR[(Market data vendor)]
+
+    VENDOR -->|ticks/quotes| MD
+    MD -->|CandleClosed| INTEL
+    INTEL -->|features, regime| PIPE
+    PIPE --> STRAT
+    PIPE --> RISK
+    PIPE --> AIG
+    AIG --> LLM
+    PIPE --> SIG
+    SIG --> LEARN
+    RES -.->|same events,\nsimulated clock| PIPE
+    WEB --> API
+```
+
+Arrows show runtime data flow, not import permission (imports: §4).
+
+## 3. Module Responsibilities and Schema Ownership
+
+One schema per module; ownership is machine-audited (T-SCHEMA).
+
+| Module | Responsibility | Owned schema | Writes | Notable rule |
+|---|---|---|---|---|
+| `common` | Event bus abstraction, Clock interface, typed time, config loading | — (stateless) | none | No business logic |
+| `marketdata` | Vendor adapters, idempotent ingest, candle builder, integrity states, session service, spread monitor | `marketdata` | L0–L2 (DOC-04) | Only module touching vendor SDKs |
+| `intelligence` | Versioned feature engine, regime engine, structure/levels, economic-calendar ingest, blackout predicate | `intelligence` | L3 | Regime thresholds blocked by B-06 |
+| `strategies` | Strategy framework + one package per strategy | `strategies` (specs/state metadata only) | strategy metadata | No storage clients; consumes MarketView only. Rules blocked by B-07/B-08 |
+| `risk` | Risk Engine: sizing, limits, veto; risk-state ledger | `risk` | risk state, approval records | No imports from `ai_gateway`, `api` |
+| `pipeline` | Ultron Coordinator: per-candle state machine, health gates, MarketView construction | `decisions` | runs, candidates, No Trade records, fingerprints | Deterministic; never an LLM |
+| `signals` | Signal Publisher, live signal state machine, delivery adapters | `decisions` (signal tables) | signal records, state transitions | Publication requires risk-approval FK (P-05). Channel blocked by B-12 |
+| `learning` | Outcome tracking, 2×2 classification, strategy health, drift detection | `learning` | outcomes, classifications | AI narrative stored via `ai_advisory`, referenced not embedded |
+| `research` | Event-driven backtester, replayer, experiment tracking, validation reports | `research` | experiments, reports | Reads only snapshot manifests (DOC-04 §6), never live tables |
+| `registry` | Immutable strategy/config/risk-profile versions, promotion states | `registry` | insert-only versions | P-06 |
+| `audit` | Append-only event/audit log, correlation IDs | `audit` | append-only | No role has UPDATE/DELETE |
+| `ai_gateway` | All LLM calls, prompt versioning, opinion/summary/hypothesis records, redaction | `ai_advisory` | text + enum records only | See §7 |
+| `api` | AuthN/Z, REST/WS for frontend | `platform` | sessions, UI prefs | Auth model blocked by B-13 |
+
+## 4. Import Dependency Rules (normative matrix)
+
+"May import" means direct Python import of the target's public interface. Everything not listed is forbidden. Enforced by import-linter in CI (T-IMPORT).
+
+| Module | May import | Explicitly forbidden |
+|---|---|---|
+| `common` | (stdlib only) | everything else |
+| `marketdata` | `common`, `registry`, `audit` | `strategies`, `risk`, `ai_gateway` |
+| `intelligence` | `common`, `marketdata` (interfaces), `registry`, `audit` | `strategies`, `risk`, `ai_gateway` |
+| `strategies` | `common`, strategy-framework types (MarketView, Regime, SetupCandidate) | **any storage client, `marketdata` internals, `ai_gateway`, `api`, `risk`** |
+| `risk` | `common`, `registry`, `audit` | **`ai_gateway`, `api`, `strategies` internals** |
+| `pipeline` | `common`, `marketdata`, `intelligence`, `strategies` (framework), `risk`, `ai_gateway` (advisory interface), `registry`, `audit`, `signals` | `api` |
+| `signals` | `common`, `risk` (approval-record types), `registry`, `audit` | `ai_gateway`, `strategies` |
+| `learning` | `common`, `signals` (record types), `registry`, `audit` | `ai_gateway` internals (uses its public advisory-read interface) |
+| `research` | `common`, `pipeline`, `intelligence`, `strategies` (framework), `risk`, `registry` | `api`, `ai_gateway` |
+| `registry`, `audit` | `common` | everything else |
+| `ai_gateway` | `common`, `registry` (version metadata), read-only context interfaces | **`risk`, `signals`, `pipeline` internals, `marketdata` internals** |
+| `api` | public interfaces of any module | module internals; direct DB access outside `platform` |
+
+Consequences (P-04): there is no import path by which AI output types reach `risk` or `strategies`; there is no import path by which strategies query stores and defeat MarketView time-bounding (P-02).
+
+## 5. Event-Driven Core and Dual Clocks
+
+### 5.1 Clock abstraction
+
+A single `Clock` interface supplies time to all decision logic. Two implementations: **RealClock** (live/shadow — wraps system UTC time, injected, never called statically) and **SimulatedClock** (research — advanced by the replayer to each historical event's timestamp). Strategy, regime, risk, and pipeline code receive time only from the event context (P-01, P-03). Direct wall-clock calls in these modules are lint-banned.
+
+### 5.2 Event catalogue (v1)
+
+| Event | Producer | Consumers | Payload essentials |
+|---|---|---|---|
+| `TickReceived` | marketdata ingest | candle builder, spread monitor, integrity | vendor ts, received ts, price/quote, vendor ID |
+| `CandleClosed(tf)` | candle builder / replayer | intelligence, pipeline (5m entry point) | candle ID, tf, OHLC, close time |
+| `DataQualityChanged` | integrity service | pipeline (halt gate) | old→new state, reasons |
+| `RegimeUpdated` | regime engine | pipeline | regime, inputs ref, version |
+| `CalendarWindowChanged` | intelligence | pipeline (blackout gate) | window ID, event class, open/close |
+| `RunCompleted` | pipeline | audit, learning | correlation ID, outcome, fingerprint ref |
+| `SignalPublished` / `SignalVetoed` / `NoTradeRecorded` | signals / pipeline | learning, api (WS) | record IDs, reason codes |
+| `SignalStateChanged` | signals monitor | learning, api | pending→active→stopped/target/expired/cancelled |
+| `SystemHalted` / `SystemResumed` | pipeline | api, alerting | deterministic reasons |
+
+The bus is in-process in v1 (Redis pub/sub fan-out to the API for WS updates only). The same event types drive live and replay paths — this equivalence is what T-PARITY tests.
+
+### 5.3 Decision sequence (5m close, live mode)
+
+```mermaid
+sequenceDiagram
+    participant CB as CandleBuilder
+    participant UC as Pipeline (Coordinator)
+    participant IN as Intelligence
+    participant ST as Strategy
+    participant AG as ai_gateway
+    participant RK as RiskEngine
+    participant SP as SignalPublisher
+    participant AU as Audit
+
+    CB->>UC: CandleClosed(5m)
+    UC->>AU: run opened (correlation ID)
+    UC->>UC: gates: data verified? spread ok? blackout? halted?
+    alt any gate fails
+        UC->>AU: NoTrade / halt (reason codes)
+    else gates pass
+        UC->>IN: regime + features (versioned, time-bounded)
+        UC->>ST: evaluate(MarketView, regime, config)
+        ST-->>UC: SetupCandidate or NoTrade
+        opt candidate exists
+            UC->>AG: advisory review (structured objections)
+            AG-->>UC: opinion record (text + enums only)
+            UC->>RK: validate(candidate, risk state)
+            alt approved
+                RK-->>UC: approval record (hash of exact params)
+                UC->>SP: publish
+                SP->>AU: immutable signal record
+            else vetoed
+                RK-->>UC: veto (reason codes)
+                UC->>AU: SignalVetoed record
+            end
+        end
+        UC->>AU: run closed + reproducibility fingerprint
+    end
+```
+
+Advisory review (step AG) can flag/hold per deterministic configured rules only; it is not a gate the Risk Engine depends on, and its latency budget is unresolved (B-relevant: DOC-01 §7 note under B-12/AI placement — tracked in §11 below).
+
+## 6. MarketView Contract (behavioural specification)
+
+MarketView is the only market-data access surface for strategy and indicator code.
+
+- Constructed by `pipeline` (or the backtester through the same factory) with an immutable `evaluation_time`.
+- Serves only candles with `close_time <= evaluation_time`, only from `verified` datasets (DOC-04 §7), for the timeframes declared by the strategy version's manifest.
+- Exposes session levels, structure primitives, and features **by version** — a strategy requests `feature(name, version)`; unversioned access does not exist.
+- Provides no vendor identifiers, no mode flag (except the logged read-only flag of P-03), no wall clock, no mutation.
+- Partial/live-forming candles are exposed only via a separate `PartialCandleView` type that closed-candle logic cannot accept (type-level separation, P-02).
+- Every MarketView construction records the exact source candle IDs served — these become part of the reproducibility fingerprint (DOC-04 §9).
+
+Acceptance for MarketView implementation: T-LOOKAHEAD passes with sampled future-data deletion; T-UNIT covers the `close_time == evaluation_time` boundary; T-IMPORT proves strategies have no other data path.
+
+## 7. AI Agent Plane
+
+### 7.1 Position
+
+The plane consists of agent roles (Devil's Advocate, News Summariser, Mistake Investigator, Hypothesis Generator, User Communicator) executed via external LLM APIs. All traffic passes through `ai_gateway` — the only module with LLM egress. Model ID, prompt version, token cost, and latency are recorded per call (P-13).
+
+### 7.2 Read contract (core → AI)
+
+`ai_gateway` may read purpose-built, redacted context snapshots: candidate summary (direction, rationale codes, regime — numbers included *as display text within a rendered context document*, never as a writable channel back), recent performance aggregates, news items, closed-trade records. It never receives credentials, secrets, or raw DB rows.
+
+### 7.3 Write contract (AI → core)
+
+AI-writable record types, all in schema `ai_advisory`, all append-only:
+
+| Record | Fields | Consumed by |
+|---|---|---|
+| ObjectionRecord | free text + objection categories (fixed enum) + confidence bucket (fixed enum) | pipeline hold-rules (deterministic, configured); UI |
+| NewsSummary | free text + event refs | UI; attached to runs |
+| MistakeClassification | fixed mistake-taxonomy enum + narrative text | learning (as *labels for review*, not metrics inputs) |
+| HypothesisDocument | structured text document | human review → research pipeline |
+| UserMessage | rendered text for UI/alerts | api |
+
+No AI-writable record contains a price, size, level, threshold, or boolean that the decision path evaluates, other than fixed enums consumed by *configured deterministic* hold-rules (P-04). T-SCHEMA asserts this property over the contract definitions in `packages/contracts`.
+
+### 7.4 Failure conditions
+
+LLM timeout/error ⇒ advisory step is recorded as `unavailable` and the pipeline proceeds (advisory absence never blocks the Risk Engine or fabricates an opinion). Repeated failures raise an alert. Prompt-injection posture: agent outputs are data; nothing parses agent text into actions beyond the fixed enums above.
+
+## 8. Risk Engine Placement and Veto Mechanics
+
+- Runs last, after AI advisory, immediately before publication (§5.3).
+- Deterministic inputs only: candidate parameters, versioned risk profile (registry), current risk-state ledger (its own schema), spread/data health predicates, blackout predicate.
+- Emits either an **approval record** — content-hash bound to the exact candidate parameters; any tampering invalidates the FK relationship — or a **veto record** with machine-readable reason codes.
+- Sizing arithmetic spec is blocked by B-04/B-05; the engine's structure (rule evaluation → approval/veto record) is not.
+- Change control: risk profiles are registry versions (P-06); activation of a new profile is an audited operator action.
+
+Verification: T-VETO adversarial suite is a release gate (P-05). Recommended (open): independent dual computation of size at publication time — decision pending cost review (§11).
+
+## 9. Registry and Audit (cross-cutting)
+
+`registry` holds immutable versions: strategy code versions (git commit + package hash), configuration versions, risk-profile versions, feature-engine versions, dataset snapshot manifests (with DOC-04), prompt versions. `audit` holds the ordered, append-only record of everything with correlation IDs. Both are required dependencies of the pipeline — unavailability of either is a halt condition (P-08).
+
+## 10. Failure Conditions and Degraded Modes
+
+| Condition | Detection | Response | Verified by |
+|---|---|---|---|
+| Feed stale / gap / spike | integrity service thresholds | `DataQualityChanged(suspect|bad)` → halt, alert | T-FAIL |
+| Spread above threshold | spread monitor | entries blocked (risk predicate), recorded | T-VETO, T-FAIL |
+| Audit log unwritable | write failure | immediate halt | T-FAIL |
+| Registry unreachable | dependency check at run start | halt | T-FAIL |
+| LLM unavailable | gateway timeout | proceed without advisory, record `unavailable` | T-INT |
+| Redis down | health check | WS updates degraded; pipeline halts only if risk-state cache is authoritative — it is not (Postgres is) | T-FAIL |
+| Replay mismatch | scheduled T-REPLAY | auto-disable affected strategy, Sev-1 | T-REPLAY |
+| Process crash mid-run | run state persisted per step | on restart: run marked `aborted`, never resumed into publication; halt until operator clears | T-FAIL |
+
+## 11. Unresolved Decisions (architecture-scoped)
+
+- B-01/B-03: vendor adapter concrete implementation; whether quotes (bid/ask) or last-trade prices drive candles.
+- B-05/B-04: Risk Engine sizing arithmetic spec.
+- B-06: regime engine v1 thresholds.
+- B-12: delivery channel adapter; B-13: auth mechanism for `api`.
+- AI advisory latency budget and whether advisory review is mandatory-before-publish or parallel-and-attached in MVLS.
+- Dual independent size computation at publication (recommended, unconfirmed).
+- Exact Redis role boundaries (cache vs bus) — proposed above as non-authoritative; confirm during Phase 1.
+
+## 12. Explicit Non-Goals
+
+No microservices, no Kubernetes, no Kafka, no Temporal (until Phase 7 gate), no multi-region, no horizontal scaling in v1 (NG-09). No component exists to serve NG-01–NG-08 (reviewer check per AC-01-5). The event bus is an internal abstraction — not a public integration surface.
+
+## 13. Acceptance Criteria for This Document
+
+- [ ] AC-03-1: Import matrix (§4) is implemented 1:1 in import-linter config; T-IMPORT green.
+- [ ] AC-03-2: Schema ownership table (§3) is implemented 1:1 in DB roles/grants; T-SCHEMA green.
+- [ ] AC-03-3: Every event in §5.2 has a versioned schema in `packages/contracts`.
+- [ ] AC-03-4: MarketView behavioural spec (§6) has a corresponding test plan covering every bullet, mapped to T-LOOKAHEAD/T-UNIT/T-IMPORT.
+- [ ] AC-03-5: AI write contract (§7.3) contract-tested to contain no decision-path numerics (T-SCHEMA).
+- [ ] AC-03-6: Walking skeleton (DOC-05 Phase 1 exit) demonstrates §5.3 end-to-end on fixtures producing No Trade records with fingerprints.
+- [ ] AC-03-7: Every failure condition in §10 has an implemented T-FAIL case before MVLS.
+
+## 14. Traceability
+
+| Section | Tests | Principles |
+|---|---|---|
+| §4 imports | T-IMPORT | P-09, P-04 |
+| §3 ownership | T-SCHEMA | P-10 |
+| §5 events/clocks | T-PARITY, T-REPLAY | P-01, P-03 |
+| §6 MarketView | T-LOOKAHEAD, T-UNIT | P-02 |
+| §7 AI plane | T-SCHEMA, T-IMPORT | P-04 |
+| §8 Risk Engine | T-VETO | P-05 |
+| §10 failures | T-FAIL | P-08 |
+
+---
+*End of DOC-03.*

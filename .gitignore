@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+# Node
+node_modules/
+.next/
+# Env & secrets — never commit (docs/03 §11 pattern)
+.env
+.env.*
+!.env.template
+# Artifacts
+dist/
+build/
+*.egg-info/
+mlruns/
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

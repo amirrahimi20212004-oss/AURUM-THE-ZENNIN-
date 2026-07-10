@@ -1,0 +1,1 @@
+marketdata — vendor adapters, idempotent ingest (L0/L1), candle builder (L2), integrity states, session service, spread monitor. Owns schema: marketdata. Blocked by B-01/B-02/B-03 for vendor specifics. docs/04.

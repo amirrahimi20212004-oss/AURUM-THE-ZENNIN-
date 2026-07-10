@@ -1,0 +1,1 @@
+ai_gateway — ONLY module with LLM egress. Prompt versioning, redaction, advisory records (text + fixed enums only, docs/03 §7.3). May never import risk/signals/pipeline internals (P-04). Owns schema: ai_advisory.

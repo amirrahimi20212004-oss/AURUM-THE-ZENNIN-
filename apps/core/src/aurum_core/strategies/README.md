@@ -1,0 +1,1 @@
+strategies — strategy framework + one package per strategy. NO storage clients, NO ai_gateway, NO risk imports (docs/03 §4). Consumes MarketView only. Implementation gated: docs/05 §8; specs must be approved first (B-07).
