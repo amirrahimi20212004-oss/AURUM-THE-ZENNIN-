@@ -147,7 +147,7 @@ The canonical Feature Vector is the schema-versioned, ordered collection of all 
 
 ### 8.3 Numeric determinism policy
 
-Bit-stable reproducibility (FE-P1) requires an explicit floating-point policy: single implementation (no dual numeric backends), pinned dependency versions, order-invariant or fixed-order aggregation, no parallel non-deterministic reductions, and documented rounding at serialization boundaries. Whether values are stored as IEEE-754 doubles with exact bit equality, or as fixed-precision decimals, is an **outstanding architectural decision** (§16 / end-matter #3) — the requirement (byte-identical replay) is fixed; the mechanism is not.
+Bit-stable reproducibility (FE-P1) requires an explicit floating-point policy: single implementation (no dual numeric backends), pinned dependency versions, order-invariant or fixed-order aggregation, no parallel non-deterministic reductions, and documented rounding at serialization boundaries. **Resolved for exact, vendor-sourced prices** (ADR-0003, approved): integer mantissa + explicit decimal scale, never a binary float (`aurum_contracts.price.Price`). **Still open for derived/computed feature values** (moving averages, ATR, RSI, regime scores, etc.) — those may have different, still-open tradeoffs and are targeted for a follow-up decision when Phase 3 feature-engine work begins; the requirement (byte-identical replay) is fixed for both, the mechanism for computed values is not.
 
 # 9. Consumers
 
@@ -233,7 +233,7 @@ Enforcement is structural (P-04): no import path from `ai_gateway` into `intelli
 - [ ] AC-18-4: Byte-identical double-computation of the full research period (historical replay) and hash-stable T-REPLAY samples in CI.
 - [ ] AC-18-5: T-LOOKAHEAD sampling green, including HTF mid-candle honesty cases.
 - [ ] AC-18-6: Consumer-compatibility contract tests wired for regime engine + first strategy manifests; dangling bindings fail CI.
-- [ ] AC-18-7: Numeric determinism policy (§8.3) decided by ADR and verified by cross-platform hash test before Phase 3 exit (DOC-05).
+- [ ] AC-18-7: Numeric determinism policy (§8.3) decided by ADR and verified by cross-platform hash test before Phase 3 exit (DOC-05). **Partially satisfied**: ADR-0003 decides the representation for exact prices (approved); computed-feature values still need their own decision, and no cross-platform hash test has run yet for either — box stays unchecked until both are done.
 - [x] AC-18-8: DOC-04 §9 fingerprint field list amended to the five-version tuple (§10) — ADR-0004 (2026-07-10).
 - [ ] AC-18-9: No AI path exists into the engine (T-IMPORT + T-SCHEMA assertions specific to `intelligence`).
 
@@ -281,14 +281,14 @@ Intermarket (DXY, 2y/10y, GC basis, SGE premium — B-01); volume/depth (B-03); 
 
 ## 3. Outstanding Architectural Decisions
 
-Numeric determinism representation — **ADR-0003, OPEN**, decision deferred pending a determinism + performance benchmark (§8.3); L3 store-vs-recompute (§16.3); vector inclusion policy (§16.2); FP/RP register unification across DOC-14/17/18 — **ADR-0005, candidate**, requirement recorded, mechanism not yet decided (§16.1); warm-up-after-halt policy (§16.8).
+Numeric determinism representation for computed feature values — still open, targeted for Phase 3 (§8.3; resolved for exact prices by ADR-0003, Approved); L3 store-vs-recompute (§16.3); vector inclusion policy (§16.2); FP/RP register unification across DOC-14/17/18 — **ADR-0005, candidate**, requirement recorded, mechanism not yet decided (§16.1); warm-up-after-halt policy (§16.8).
 
 Resolved: fingerprint field amendment — ADR-0004, approved (AC-18-8). DOC-05 renumbering amendment covering docs/15–18 → gates doc at docs/27 — ADR-0001, approved.
 
 ## 4. Implementation Readiness Checklist
 
 - [x] DOC-05 renumbering ADR approved — ADR-0001 (2026-07-10) — 15–18 assignments + docs/27.
-- [ ] Numeric determinism ADR approved (AC-18-7) — ADR-0003 remains OPEN; do not select IEEE-754/Decimal/fixed-point until the §8.3 benchmark closes it.
+- [x] Numeric determinism ADR approved for exact prices (ADR-0003, 2026-07-10) — mantissa+scale, never float. Still open for computed feature values (moving averages, ATR, etc.); revisit before Phase 3 exit.
 - [ ] FP register schema defined; DOC-14/DOC-17 parameters reconciled into it.
 - [ ] Registry schema in `packages/contracts`; lifecycle states implemented in `registry` module.
 - [ ] Golden fixture datasets curated (incl. DST windows, gaps, flash-event episode GM-16).

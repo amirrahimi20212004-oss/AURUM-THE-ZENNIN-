@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "candle_closed.v1.schema.json",
+  "title": "CandleClosed",
+  "description": "A candle has closed for one timeframe (docs/03 §5.2, §5.4). open/high/low/close use the exact mantissa+scale price representation decided by ADR-0003 — never a binary float. Amended in place (schema_version stays 1.0.0) per the Sprint 1 Ticket 3 correction: this schema had not been committed/released when OHLC was added, so no version bump was needed — see packages/contracts/README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_type", "schema_version", "candle_id", "timeframe", "open", "high", "low", "close", "close_time"],
+  "$defs": {
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mantissa", "scale"],
+      "properties": {
+        "mantissa": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "description": "Strictly positive (ADR-0003 rule 2: negative/zero prices are structurally invalid, rejected)."
+        },
+        "scale": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18,
+          "description": "Number of implied decimal places. Value = mantissa * 10^-scale. No global fixed scale (ADR-0003) — carried per price, preserving whatever precision the vendor reported."
+        }
+      },
+      "description": "Exact decimal price (ADR-0003): mantissa * 10^-scale. Never a JSON number/float, never a decimal string — always this structured object, to prevent a careless consumer from silently reintroducing float via Number()/parseFloat()."
+    }
+  },
+  "properties": {
+    "event_type": {
+      "const": "CandleClosed"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "candle_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque identifier (ADR-0008, candidate — format not yet decided). docs/04 §1 requires it to be stable/deterministically reproducible from its inputs; the producer (candle builder) is responsible for that, not this schema."
+    },
+    "timeframe": {
+      "type": "string",
+      "enum": ["1m", "5m", "15m", "1h", "4h", "D"],
+      "description": "docs/01 §3.2, docs/04 §1 L2 timeframe set."
+    },
+    "open": { "$ref": "#/$defs/price" },
+    "high": { "$ref": "#/$defs/price" },
+    "low": { "$ref": "#/$defs/price" },
+    "close": { "$ref": "#/$defs/price" },
+    "close_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC, timezone-aware (docs/04 §5). The one defining instant of this event (ADR-0007)."
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run_completed.v1.schema.json",
+  "title": "RunCompleted",
+  "description": "A pipeline run has finished (docs/03 §5.2, §5.4).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_type", "schema_version", "correlation_id", "evaluation_time", "outcome", "fingerprint_ref"],
+  "properties": {
+    "event_type": {
+      "const": "RunCompleted"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque identifier (ADR-0008, candidate — format not yet decided). Required per docs/02 P-13 (as narrowed by ADR-0006) — this is a pipeline-run-scoped event."
+    },
+    "evaluation_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC close time of the triggering candle (docs/04 §9; ADR-0007). Denormalised from the fingerprint for independent ordering — the fingerprint remains the full-detail source."
+    },
+    "outcome": {
+      "type": "string",
+      "enum": ["no_trade", "vetoed", "published"],
+      "description": "The three terminal completions docs/03 §5.2 groups on one row (SignalPublished/SignalVetoed/NoTradeRecorded)."
+    },
+    "fingerprint_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque identifier (ADR-0008, candidate — format not yet decided). Points at the run's reproducibility fingerprint (docs/04 §9); not duplicated here."
+    }
+  }
+}

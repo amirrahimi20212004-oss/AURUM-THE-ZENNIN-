@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "system_halted.v1.schema.json",
+  "title": "SystemHalted",
+  "description": "Signal production has halted (docs/01 §6; docs/03 §5.2, §5.4).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_type", "schema_version", "halt_id", "occurred_at", "reasons"],
+  "properties": {
+    "event_type": {
+      "const": "SystemHalted"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "halt_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque identifier (ADR-0006, new; ADR-0008 candidate for format). Not a pipeline correlation_id — a system-wide condition is not attributable to one run. Shared with the SystemResumed event that clears this halt."
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC instant the system detected/emitted this event (ADR-0007) — the halt condition and response are computed together, so no separate 'effective' instant exists."
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "description": "docs/03 §5.2 'deterministic reasons'. No fixed enum documented — opaque strings."
+    }
+  }
+}

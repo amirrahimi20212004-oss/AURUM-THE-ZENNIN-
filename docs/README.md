@@ -13,7 +13,7 @@ Status snapshot: 2026-07-10
 | `15-research-framework.md` | Research Framework (hypothesis lifecycle, anti-overfitting, promotion governance) | APPROVED-DRAFT (thresholds pending B-11) |
 | `16-gold-market-behaviour.md` | Gold Market Behaviour knowledge base (epistemic tiers, claim register GM-xx) | RESEARCH KNOWLEDGE BASE (staleness review 2027-01) |
 | `17-market-regime-engine.md` | Market Regime Engine Spec (10-regime taxonomy, RP-01…21) | IMPLEMENTATION-READY STRUCTURE (taxonomy adopted — ADR-0002; RP-xx thresholds unset, owned by `docs/10`, not yet written; **§8's `correlation_id` field conflicts with ADR-0006 — flagged, unresolved, see below**) |
-| `18-feature-engine.md` | Feature Engine Spec (registry, vector, FP register) | IMPLEMENTATION-READY STRUCTURE (parameters unset; fingerprint tuple adopted — ADR-0004; numeric-determinism ADR-0003 OPEN; parameter-registry unification recorded as ADR-0005 candidate) |
+| `18-feature-engine.md` | Feature Engine Spec (registry, vector, FP register) | IMPLEMENTATION-READY STRUCTURE (parameters unset; fingerprint tuple adopted — ADR-0004; numeric-determinism for exact prices adopted — ADR-0003, scoped to raw prices only, computed-feature representation remains open for Phase 3; parameter-registry unification recorded as ADR-0005 candidate) |
 
 Companion file: `00-architecture-foundation.md` — the original 20-section architectural foundation from which docs 01–05 were derived. It is historical/companion, not independently versioned going forward; where it conflicts with 01–05 or 14–18, the later, living document governs.
 

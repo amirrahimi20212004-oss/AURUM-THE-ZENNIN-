@@ -9,6 +9,7 @@ dependencies = [
     "fastapi>=0.115,<1.0",
     "uvicorn[standard]>=0.32,<1.0",
     "pydantic>=2.9,<3.0",
+    "aurum-contracts",
 ]
 
 [project.optional-dependencies]
@@ -29,6 +30,12 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/aurum_core"]
+
+[tool.uv.sources]
+# aurum-contracts (packages/contracts) is the authoritative event-contracts
+# source; aurum_core consumes it as a local editable dependency (Sprint 1
+# Ticket 3) — never a hand-duplicated copy in aurum_core.common.
+aurum-contracts = { path = "../../packages/contracts", editable = true }
 
 [tool.ruff]
 target-version = "py312"

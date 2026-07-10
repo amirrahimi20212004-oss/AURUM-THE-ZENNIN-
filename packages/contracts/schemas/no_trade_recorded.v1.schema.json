@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "no_trade_recorded.v1.schema.json",
+  "title": "NoTradeRecorded",
+  "description": "A pipeline run concluded with a No Trade decision (docs/03 §5.2, §5.4; docs/02 P-12).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_type", "schema_version", "correlation_id", "evaluation_time", "record_id", "reason_codes"],
+  "properties": {
+    "event_type": {
+      "const": "NoTradeRecorded"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque identifier (ADR-0008, candidate — format not yet decided). Required per docs/02 P-13 (as narrowed by ADR-0006)."
+    },
+    "evaluation_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC close time of the triggering candle (docs/04 §9; ADR-0007)."
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque identifier (ADR-0008, candidate — format not yet decided). docs/03 §5.2 'record IDs'."
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "description": "docs/03 §5.2 'reason codes'. No fixed platform-level taxonomy is documented yet (only unapproved per-strategy proposals, e.g. docs/14 §7) — represented as opaque strings, not an enum."
+    }
+  }
+}
