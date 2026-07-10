@@ -163,6 +163,27 @@ sequenceDiagram
 
 Advisory review (step AG) can flag/hold per deterministic configured rules only; it is not a gate the Risk Engine depends on, and its latency budget is unresolved (B-relevant: DOC-01 §7 note under B-12/AI placement — tracked in §11 below).
 
+### 5.4 Canonical Event Metadata Matrix
+
+Normative for every event in §5.2. Decided by ADR-0006 (correlation/identifier semantics) and ADR-0007 (timestamp semantics); this table is their consolidated, canonical reference — amend it only via a superseding ADR. Four lifecycle categories (ADR-0006): **Source/context** (precedes and is consumed by pipeline runs), **Pipeline-run** (one coordinator-orchestrated run's own journey and terminal outcome), **Signal-lifecycle** (a published signal's post-run state transitions), **System-wide** (platform-level conditions not attributable to one run). A fifth concept, **persisted records** (fingerprints, decision rows, signal rows, incident rows), is not an event category — it is what `*_ref`/`*_id` columns below point to; records carry full detail, events carry only what's needed to identify, order, and locate one.
+
+| Event | Producer | Consumers | Lifecycle category | Correlation/run identifier | Timestamp field(s) | Referenced record ID(s) | Schema owner | Earliest phase (docs/05) |
+|---|---|---|---|---|---|---|---|---|
+| `TickReceived` | marketdata ingest | candle builder, spread monitor, integrity | Source/context | None | `vendor_ts`, `received_ts` | L0 natural key (vendor, instrument, vendor_ts, sequence/hash — docs/04 §3) | `packages/contracts` (not yet built) | Phase 2 |
+| `CandleClosed` | candle builder / replayer | intelligence, pipeline (5m entry point) | Source/context | None (causally precedes any run's correlation ID) | `close_time` | `candle_id` (self-identifying) | `packages/contracts` (not yet built) | Phase 1 (fixture-driven); Phase 2 (live) |
+| `DataQualityChanged` | integrity service | pipeline (halt gate) | Source/context | None (not attributable to one run) | `occurred_at` | Affected data region (docs/04 §4); field name deferred to implementation | `packages/contracts` (not yet built) | Phase 2 |
+| `RegimeUpdated` | regime engine | pipeline | Source/context | None as an event — **see ADR-0006 "Conflict discovered" re: docs/17 §8's Regime Record** | `evaluation_time` | `feature_vector_ref` (docs/17 §8) | `packages/contracts` (not yet built) | Phase 4 |
+| `CalendarWindowChanged` | intelligence | pipeline (blackout gate) | Source/context | None | `effective_at` | `window_id` | `packages/contracts` (not yet built) | Phase 4 |
+| `RunCompleted` | pipeline | audit, learning | Pipeline-run | **Required** (`correlation_id`) | `evaluation_time` | `fingerprint_ref` | `packages/contracts` (not yet built) | Phase 1 |
+| `SignalPublished` | signals | learning, api (WS) | Pipeline-run (terminal) | **Required** (`correlation_id`) + new `signal_id` | `evaluation_time` | `signal_id`; originating run reachable via `correlation_id` | `packages/contracts` (not yet built) | Phase 4 (structural/shadow); Phase 6 (live) |
+| `SignalVetoed` | pipeline (risk veto) | learning, api (WS) | Pipeline-run (terminal) | **Required** (`correlation_id`) | `evaluation_time` | Risk Engine's veto record + `fingerprint_ref` | `packages/contracts` (not yet built) | Phase 4 |
+| `NoTradeRecorded` | pipeline | learning, api (WS) | Pipeline-run (terminal) | **Required** (`correlation_id`) | `evaluation_time` | `record_id` | `packages/contracts` (not yet built) | Phase 1 |
+| `SignalStateChanged` | signals monitor | learning, api | Signal-lifecycle | `signal_id` (not `correlation_id` — P-13's span ends at publication) | `effective_at` | `signal_id` | `packages/contracts` (not yet built) | Phase 6 |
+| `SystemHalted` | pipeline | api, alerting | System-wide | New `halt_id` (not `correlation_id`) | `occurred_at` | `halt_id` | `packages/contracts` (not yet built) | Phase 1 (structural); Phase 6 (full T-FAIL suite in staging) |
+| `SystemResumed` | pipeline | api, alerting | System-wide | Same `halt_id` as the `SystemHalted` it clears | `occurred_at` | `halt_id` | `packages/contracts` (not yet built) | Phase 1 (structural); Phase 6 |
+
+All timestamp fields must be sourced from the active `Clock` (§5.1), never a hardcoded wall-clock call — see ADR-0007 "Ordering and deterministic replay" for why this is a correctness requirement, not a style preference, in `SimulatedClock` mode.
+
 ## 6. MarketView Contract (behavioural specification)
 
 MarketView is the only market-data access surface for strategy and indicator code.
@@ -240,6 +261,7 @@ Verification: T-VETO adversarial suite is a release gate (P-05). Recommended (op
 - AI advisory latency budget and whether advisory review is mandatory-before-publish or parallel-and-attached in MVLS.
 - Dual independent size computation at publication (recommended, unconfirmed).
 - Exact Redis role boundaries (cache vs bus) — proposed above as non-authoritative; confirm during Phase 1.
+- **Unresolved cross-document conflict (flagged by ADR-0006, not fixed here):** `docs/17` §8's Regime Record schema includes a `correlation_id` field, but §5.4 above establishes that `RegimeUpdated` (source/context, not a pipeline-run event) should not carry a pipeline correlation ID. `docs/17` is outside this document's amendment authority for this fix — needs a dedicated follow-up amending `docs/17` §8 to rename or reinterpret that field.
 
 ## 12. Explicit Non-Goals
 
@@ -249,7 +271,7 @@ No microservices, no Kubernetes, no Kafka, no Temporal (until Phase 7 gate), no 
 
 - [ ] AC-03-1: Import matrix (§4) is implemented 1:1 in import-linter config; T-IMPORT green.
 - [ ] AC-03-2: Schema ownership table (§3) is implemented 1:1 in DB roles/grants; T-SCHEMA green.
-- [ ] AC-03-3: Every event in §5.2 has a versioned schema in `packages/contracts`.
+- [ ] AC-03-3: Every event in §5.2 has a versioned schema in `packages/contracts`, matching the identifiers and timestamp fields fixed in §5.4 (ADR-0006, ADR-0007).
 - [ ] AC-03-4: MarketView behavioural spec (§6) has a corresponding test plan covering every bullet, mapped to T-LOOKAHEAD/T-UNIT/T-IMPORT.
 - [ ] AC-03-5: AI write contract (§7.3) contract-tested to contain no decision-path numerics (T-SCHEMA).
 - [ ] AC-03-6: Walking skeleton (DOC-05 Phase 1 exit) demonstrates §5.3 end-to-end on fixtures producing No Trade records with fingerprints.

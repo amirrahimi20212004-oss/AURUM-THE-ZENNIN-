@@ -61,6 +61,7 @@ Every dataset region (instrument × time range × layer) carries an integrity st
 - Europe/London (PD-03) is applied only at the UI/reporting boundary via the IANA tz database — never hand-rolled offsets.
 - Session boundaries (Asia/London/New York) are computed in the session service against exchange/city local time, then stored as UTC instants. DST transition dates (both US and UK, which diverge for ~2–3 weeks yearly) are explicit T-PROP test cases: session levels, candle bucketing, and blackout windows must be correct through every transition since the start of the research period.
 - Candle bucketing is defined on UTC boundaries. **[Note: whether daily candles cut at 00:00 UTC, 22:00 UTC (NY 5pm), or London midnight is a consequential open sub-decision — folded into B-01/B-09 since it depends on vendor convention and fill model. It must be decided in the vendor decision record.]**
+- Which timestamp term applies to which event (`close_time`, `evaluation_time`, `effective_at`, `occurred_at`) is fixed by DOC-03 §5.4 (ADR-0007) — this section governs their common UTC/aware *format* only, not per-event placement.
 
 ## 6. Dataset Versioning and Snapshot Manifests
 
@@ -101,6 +102,8 @@ Persisted for **every** completed pipeline run (signal, veto, or No Trade) befor
 Replay contract: re-executing with the fingerprint's versions and data must reproduce the identical decision record (T-REPLAY: CI on fixtures; scheduled weekly samples of live runs). Any mismatch is Sev-1 per P-01.
 
 The five `feature_*_version` fields (ADR-0004, approved 2026-07-10) replace what was originally a single `feature_engine_version` field; all five must match for two runs to be considered on identical feature-computation versions. This is distinct from the `feature_engine_version` used as the L3 layer's own version key in §1/§7 — that field identifies which engine-code version produced a given L3 row for lineage/rebuild purposes, a narrower concept than this fingerprint tuple.
+
+`correlation_id` here is pipeline-run-scoped per DOC-02 P-13 as narrowed by ADR-0006 — this fingerprint is itself a pipeline-run record, so it always carries one. `evaluation_time` (this table) is the same field `RunCompleted`/`SignalPublished`/`SignalVetoed`/`NoTradeRecorded` denormalize onto themselves per DOC-03 §5.4 (ADR-0007) for independent ordering — the fingerprint remains the single full-detail source; the event copy is not a second authority.
 
 ## 10. Backups and Restore
 

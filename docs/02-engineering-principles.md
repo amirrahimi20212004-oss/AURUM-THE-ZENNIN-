@@ -105,7 +105,7 @@ Failure condition: unclassifiable trades queue for operator review; they never s
 ### P-13 Auditability end-to-end
 
 Rule: every pipeline run carries a correlation ID from data event to publication/halt; every manual action records operator identity; every AI contribution records model ID and prompt version.
-Enforcement: correlation ID is a required field on every event and record; the audit module refuses records without it.
+Enforcement: correlation ID is a required field on every **pipeline-run-scoped** event and record — the run's own journey from its triggering data event through its terminal outcome (published, vetoed, or no-trade). Source/context events that causally precede a run's opening, and system-wide operational events not tied to one run, are identified per DOC-03 §5.4 instead (e.g. `candle_id`, `window_id`, `halt_id`, `signal_id`) — never a pipeline correlation ID (ADR-0006). The audit module refuses pipeline-run-scoped records lacking their correlation ID.
 Verification: T-INT (audit completeness assertions on full-pipeline fixture runs), T-LINEAGE.
 Failure condition: unwritable audit log halts the pipeline (P-08).
 

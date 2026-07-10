@@ -5,14 +5,14 @@ Status snapshot: 2026-07-10
 | File | Title | Status |
 |---|---|---|
 | `01-vision-and-scope.md` | Vision and Scope (goals G-xx, provisional decisions PD-xx, non-goals NG-xx, blocker register B-01…B-14) | APPROVED-DRAFT |
-| `02-engineering-principles.md` | Engineering Principles (P-01…P-14, test taxonomy T-xx) | APPROVED-DRAFT |
-| `03-system-architecture.md` | System Architecture (modules, import matrix, events, MarketView, AI plane, Risk Engine veto) | APPROVED-DRAFT |
+| `02-engineering-principles.md` | Engineering Principles (P-01…P-14, test taxonomy T-xx) | APPROVED-DRAFT (P-13 Enforcement clause narrowed — ADR-0006) |
+| `03-system-architecture.md` | System Architecture (modules, import matrix, events, MarketView, AI plane, Risk Engine veto) | APPROVED-DRAFT (§5.4 canonical event metadata matrix added — ADR-0006, ADR-0007) |
 | `04-data-and-reproducibility.md` | Data and Reproducibility (L0–L3 layers, lineage, snapshot manifests, fingerprint) | APPROVED-DRAFT |
 | `05-development-roadmap.md` | Development Roadmap (Phases 0–9, Documentation Completion Checklist) | APPROVED-DRAFT (renumbering amendment adopted — ADR-0001) |
 | `14-strategy-trend-pullback.md` | Trend Pullback Strategy Spec | **PROPOSED — UNAPPROVED** (B-07 open; §16 approval checklist unsigned) |
 | `15-research-framework.md` | Research Framework (hypothesis lifecycle, anti-overfitting, promotion governance) | APPROVED-DRAFT (thresholds pending B-11) |
 | `16-gold-market-behaviour.md` | Gold Market Behaviour knowledge base (epistemic tiers, claim register GM-xx) | RESEARCH KNOWLEDGE BASE (staleness review 2027-01) |
-| `17-market-regime-engine.md` | Market Regime Engine Spec (10-regime taxonomy, RP-01…21) | IMPLEMENTATION-READY STRUCTURE (taxonomy adopted — ADR-0002; RP-xx thresholds unset, owned by `docs/10`, not yet written) |
+| `17-market-regime-engine.md` | Market Regime Engine Spec (10-regime taxonomy, RP-01…21) | IMPLEMENTATION-READY STRUCTURE (taxonomy adopted — ADR-0002; RP-xx thresholds unset, owned by `docs/10`, not yet written; **§8's `correlation_id` field conflicts with ADR-0006 — flagged, unresolved, see below**) |
 | `18-feature-engine.md` | Feature Engine Spec (registry, vector, FP register) | IMPLEMENTATION-READY STRUCTURE (parameters unset; fingerprint tuple adopted — ADR-0004; numeric-determinism ADR-0003 OPEN; parameter-registry unification recorded as ADR-0005 candidate) |
 
 Companion file: `00-architecture-foundation.md` — the original 20-section architectural foundation from which docs 01–05 were derived. It is historical/companion, not independently versioned going forward; where it conflicts with 01–05 or 14–18, the later, living document governs.
@@ -31,6 +31,10 @@ DOC-05 §8 originally reserved 14–18 as: 14 trend-pullback, 15 failed-breakout
 ## DOC-10 vs DOC-17 (regime engine) — scope split
 
 `docs/10-regime-definitions.md` (not yet written) and `docs/17-market-regime-engine.md` (written) are both required and are not duplicates. DOC-17 owns engine architecture: interfaces, state machine, hysteresis mechanism, failure behaviour, testing requirements. DOC-10 owns: the approved regime taxonomy *configuration* (activating ADR-0002's taxonomy), validated RP parameter values, regime reason codes, validation evidence references, and per-regime activation status (Tier A active / Tier B disabled). DOC-10 must not restate DOC-17's architecture.
+
+## Event metadata semantics (ADR-0006, ADR-0007)
+
+Every one of the 12 named v1 events (`docs/03` §5.2) now has a decided correlation/identifier requirement and timestamp field, consolidated in `docs/03` §5.4. Source/context events (`TickReceived`, `CandleClosed`, `DataQualityChanged`, `RegimeUpdated`, `CalendarWindowChanged`) never carry a pipeline correlation ID; pipeline-run events (`RunCompleted`, `SignalPublished`, `SignalVetoed`, `NoTradeRecorded`) require one; `SignalStateChanged` and `SystemHalted`/`SystemResumed` use new purpose-built identifiers (`signal_id`, `halt_id`) instead of overloading pipeline correlation semantics. **Unresolved:** `docs/17` §8's Regime Record still has its own `correlation_id` field, which conflicts with this resolution; `docs/17` was outside ADR-0006's amendment authority (`docs/02`/`docs/03`/`docs/04` only) and needs a dedicated follow-up.
 
 ## Reading order for a new engineer
 
