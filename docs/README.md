@@ -9,6 +9,9 @@ Status snapshot: 2026-07-10
 | `03-system-architecture.md` | System Architecture (modules, import matrix, events, MarketView, AI plane, Risk Engine veto) | APPROVED-DRAFT (§5.4 canonical event metadata matrix added — ADR-0006, ADR-0007) |
 | `04-data-and-reproducibility.md` | Data and Reproducibility (L0–L3 layers, lineage, snapshot manifests, fingerprint) | APPROVED-DRAFT |
 | `05-development-roadmap.md` | Development Roadmap (Phases 0–9, Documentation Completion Checklist) | APPROVED-DRAFT (renumbering amendment adopted — ADR-0001) |
+| `06-market-data-vendor-decision.md` | Market Data Vendor Decision Record | APPROVED-DRAFT (B-01 partially resolved — Milestone 3) |
+| `07-sessions-and-time.md` | Sessions and Time (session/DST/weekend-closure definitions) | APPROVED-DRAFT (B-08 partially resolved — Milestone 3; Opening Drive still open) |
+| `11-backtest-execution-model.md` | Deterministic Backtest Execution Model (fill rules, cost model, ambiguity policy) | APPROVED-DRAFT (B-09 partially resolved — Milestone 4; numeric spread/slippage magnitudes and parity tolerance still open) |
 | `14-strategy-trend-pullback.md` | Trend Pullback Strategy Spec | **PROPOSED — UNAPPROVED** (B-07 open; §16 approval checklist unsigned) |
 | `15-research-framework.md` | Research Framework (hypothesis lifecycle, anti-overfitting, promotion governance) | APPROVED-DRAFT (thresholds pending B-11) |
 | `16-gold-market-behaviour.md` | Gold Market Behaviour knowledge base (epistemic tiers, claim register GM-xx) | RESEARCH KNOWLEDGE BASE (staleness review 2027-01) |
@@ -42,4 +45,4 @@ Every one of the 12 named v1 events (`docs/03` §5.2) now has a decided correlat
 
 ## Open blockers
 
-See `01-vision-and-scope.md` §7 (B-01…B-14). ADR-0002 has settled the regime *taxonomy structure* referenced by B-06, but B-06 remains open pending RP-xx threshold values and the DOC-10 validation campaign. No other blocker is resolved yet. No strategy implementation may begin (DOC-05 §8 gate).
+See `01-vision-and-scope.md` §7 (B-01…B-14). ADR-0002 has settled the regime *taxonomy structure* referenced by B-06, but B-06 remains open pending RP-xx threshold values and the DOC-10 validation campaign. `docs/06` (Milestone 3) and `docs/07` (Milestone 3) partially resolve B-01 and B-08 respectively; `docs/11` (Milestone 4) partially resolves B-09. No blocker is fully resolved yet. No strategy implementation may begin (DOC-05 §8 gate).

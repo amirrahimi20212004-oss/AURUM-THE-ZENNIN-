@@ -68,3 +68,69 @@ def test_registry_role_cannot_read_research_schema() -> None:
     ):
         connection.execute(text("SELECT * FROM research.hypotheses"))
     engine.dispose()
+
+
+def test_research_role_cannot_update_experiments() -> None:
+    engine = create_engine(get_settings().research_database_url)
+    experiment_id = f"grant-test-exp-{uuid4().hex[:12]}"
+    with engine.connect() as connection:
+        connection.execute(
+            text(
+                "INSERT INTO research.experiments "
+                "(experiment_id, hypothesis_id, family_id, strategy_id, strategy_version, "
+                "parameter_set_version, dataset_manifest_id, manifest_regions_read, "
+                "feature_engine_version, feature_vector_schema_version, regime_taxonomy_version, "
+                "regime_engine_version, execution_model_version, risk_profile_version, "
+                "application_commit_hash, random_seed, partition, trial_number, is_frictionless, "
+                "outcome_status, metrics, created_at) "
+                "VALUES (:id, 'h', 'f', 's', 'v1', 'v1', 'm', '{}', 'v1', 'fv-v1', 'v1', 'v1', "
+                "'v1', 'v1', 'deadbeef', 1, 'in_sample', 1, false, 'pending', '{}'::jsonb, :now)"
+            ),
+            {"id": experiment_id, "now": datetime.now(UTC)},
+        )
+        connection.commit()
+        with pytest.raises(ProgrammingError, match="permission denied"):
+            connection.execute(
+                text(
+                    "UPDATE research.experiments SET outcome_status = 'invalid' WHERE experiment_id = :id"
+                ),
+                {"id": experiment_id},
+            )
+            connection.commit()
+    engine.dispose()
+
+
+def test_research_role_cannot_delete_trades() -> None:
+    engine = create_engine(get_settings().research_database_url)
+    with (
+        engine.connect() as connection,
+        pytest.raises(ProgrammingError, match="permission denied"),
+    ):
+        connection.execute(text("DELETE FROM research.trades"))
+        connection.commit()
+    engine.dispose()
+
+
+def test_research_role_cannot_update_reports() -> None:
+    engine = create_engine(get_settings().research_database_url)
+    report_id = f"grant-test-report-{uuid4().hex[:12]}"
+    with engine.connect() as connection:
+        connection.execute(
+            text(
+                "INSERT INTO research.reports "
+                "(report_id, experiment_id, verdict, reasons, failed_checks, "
+                "contamination_status, document, created_at) "
+                "VALUES (:id, 'e', 'insufficient_evidence', '{}', '{}', 'clean', '{}'::jsonb, :now)"
+            ),
+            {"id": report_id, "now": datetime.now(UTC)},
+        )
+        connection.commit()
+        with pytest.raises(ProgrammingError, match="permission denied"):
+            connection.execute(
+                text(
+                    "UPDATE research.reports SET verdict = 'proceed' WHERE report_id = :id"
+                ),
+                {"id": report_id},
+            )
+            connection.commit()
+    engine.dispose()

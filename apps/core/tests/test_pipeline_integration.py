@@ -3,10 +3,16 @@
 `NoTradeRecorded` + reproducibility fingerprint, full audit trail,
 published events (docs/05 Phase 1 exit: AC-03-6).
 
-Requires a real Postgres (docs/00 §13: "dockerized Postgres/Redis... full
-pipeline run against fixture data... asserting audit-log completeness")
-— no mocked database. Run via `make test` after `make up`, or in CI
-against a postgres service container.
+Milestone 4: the coordinator now genuinely reads `marketdata.MarketView`
+(the data-availability gate) before deciding anything, so these tests
+seed real, verified 5m candles at the exact `close_time`s the fixture
+`CandleClosed` events use (`support.verified_candles.prepare_verified_candles`)
+— the fixture events' own OHLC/candle_id need not match those rows
+exactly; the gate only checks that *some* verified candle exists for
+the instrument/timeframe/time-range, exactly like `marketdata.MarketView`
+itself.
+
+Requires a real Postgres (docs/00 §13) — no mocked database.
 """
 
 from datetime import UTC, datetime
@@ -25,11 +31,22 @@ from aurum_core.pipeline import (
     get_no_trade_reason_codes,
 )
 from aurum_core.registry import ensure_dataset_snapshot_manifest
+from aurum_core.risk import AlwaysVetoRiskEvaluator
 from support.fixture_candles import (
     FIXTURE_CANDLES,
     fixture_dataset_content_hash,
     to_candle_closed_event,
 )
+from support.verified_candles import prepare_verified_candles
+
+_INSTRUMENT = "XAUUSD"
+
+
+class _NeverCalledTradeSink:
+    def handle_approved_candidate(self, **_kwargs: object) -> None:
+        raise AssertionError(
+            "trade_sink must not be called when no candidate is approved"
+        )
 
 
 @pytest.fixture
@@ -39,8 +56,13 @@ def bus() -> EventBus:
 
 @pytest.fixture
 def dataset_manifest_id() -> str:
+    prepare_verified_candles(
+        _INSTRUMENT,
+        datetime(2026, 7, 10, 12, 0, tzinfo=UTC),
+        datetime(2026, 7, 10, 12, 10, tzinfo=UTC),
+    )
     return ensure_dataset_snapshot_manifest(
-        instrument="XAUUSD",
+        instrument=_INSTRUMENT,
         content_hash=fixture_dataset_content_hash(),
         row_count=len(FIXTURE_CANDLES),
         created_by="test-fixture",
@@ -50,7 +72,13 @@ def dataset_manifest_id() -> str:
 @pytest.fixture
 def coordinator(bus: EventBus, dataset_manifest_id: str) -> UltronCoordinator:
     return UltronCoordinator(
-        clock=RealClock(), bus=bus, dataset_manifest_id=dataset_manifest_id
+        clock=RealClock(),
+        bus=bus,
+        dataset_manifest_id=dataset_manifest_id,
+        instrument=_INSTRUMENT,
+        strategy_registry={},
+        risk_evaluator=AlwaysVetoRiskEvaluator(),
+        trade_sink=_NeverCalledTradeSink(),
     )
 
 
@@ -73,6 +101,7 @@ def test_fixture_candle_produces_persisted_fingerprinted_no_trade(
 
     no_trade = coordinator.handle_candle_closed(event)
 
+    assert no_trade is not None
     assert no_trade.reason_codes == ("NO_STRATEGIES_ENABLED",)
     assert get_no_trade_reason_codes(no_trade.record_id) == ("NO_STRATEGIES_ENABLED",)
 
@@ -81,10 +110,10 @@ def test_fixture_candle_produces_persisted_fingerprinted_no_trade(
     assert fingerprint.source_candle_ids == (event.candle_id,)
     assert fingerprint.clock_mode == "real"
     assert fingerprint.correlation_id == no_trade.correlation_id
-    # Honest absence, not a fake value — strategies/risk/features don't exist yet.
+    # Honest absence, not a fake value — no strategy/risk profile was
+    # ever consulted on the NO_STRATEGIES_ENABLED path.
     assert fingerprint.strategy_version is None
     assert fingerprint.risk_profile_version is None
-    assert fingerprint.feature_engine_version is None
     assert fingerprint.news_calendar_version is None
 
 
@@ -102,6 +131,7 @@ def test_run_publishes_no_trade_and_run_completed_events(
     assert received_no_trade == [result]
     assert len(received_run_completed) == 1
     assert received_run_completed[0].outcome == "no_trade"
+    assert result is not None
     assert received_run_completed[0].correlation_id == result.correlation_id
     # fingerprint_ref and correlation_id are distinct opaque NewTypes
     # (ADR-0006/ADR-0008) that happen to share the same underlying string
@@ -116,6 +146,7 @@ def test_audit_trail_is_complete_for_a_run(coordinator: UltronCoordinator) -> No
 
     no_trade = coordinator.handle_candle_closed(event)
 
+    assert no_trade is not None
     assert _audit_event_types_for(no_trade.correlation_id) == [
         "RunOpened",
         "HealthGatesEvaluated",
@@ -137,6 +168,8 @@ def test_replay_produces_identical_decision_relevant_fingerprint_fields(
     first = coordinator.handle_candle_closed(event)
     second = coordinator.handle_candle_closed(event)
 
+    assert first is not None
+    assert second is not None
     assert first.reason_codes == second.reason_codes
 
     fp1 = get_fingerprint(first.correlation_id)
@@ -150,17 +183,46 @@ def test_replay_produces_identical_decision_relevant_fingerprint_fields(
     assert fp1.strategy_version == fp2.strategy_version is None
 
 
-def test_nonempty_enabled_strategies_fails_explicitly(
+def test_data_unavailable_gate_produces_distinct_no_trade_reason(
+    bus: EventBus, dataset_manifest_id: str
+) -> None:
+    """The data-availability gate (Milestone 4) fires distinctly from
+    `NO_STRATEGIES_ENABLED` when no verified candle exists at all for
+    the event's instrument/timeframe/close_time."""
+    coordinator = UltronCoordinator(
+        clock=RealClock(),
+        bus=bus,
+        dataset_manifest_id=dataset_manifest_id,
+        instrument=_INSTRUMENT,
+        strategy_registry={},
+        risk_evaluator=AlwaysVetoRiskEvaluator(),
+        trade_sink=_NeverCalledTradeSink(),
+    )
+    event = CandleClosed(
+        candle_id=CandleId("fixture-no-data-test"),
+        timeframe="5m",
+        open=Price.from_str("1900.00"),
+        high=Price.from_str("1900.00"),
+        low=Price.from_str("1900.00"),
+        close=Price.from_str("1900.00"),
+        close_time=datetime(
+            2019, 1, 1, 0, 0, tzinfo=UTC
+        ),  # far outside any seeded data
+    )
+
+    no_trade = coordinator.handle_candle_closed(event)
+
+    assert no_trade is not None
+    assert no_trade.reason_codes == ("DATA_UNAVAILABLE",)
+
+
+def test_enabled_strategy_not_in_registry_fails_explicitly(
     monkeypatch: pytest.MonkeyPatch, bus: EventBus, dataset_manifest_id: str
 ) -> None:
-    """docs/05 Phase 1 exit: "unimplemented paths fail explicitly." If the
-    registry's configuration ever has enabled strategies, the coordinator
-    must refuse loudly rather than silently pretending to evaluate them —
-    strategy invocation is not built (Milestone 1 scope). Simulated here
-    by patching the registry lookup the coordinator calls, rather than
-    mutating the real seeded config (which every other test depends on
-    staying empty).
-    """
+    """docs/05 Phase 1 exit: "unimplemented paths fail explicitly." An
+    enabled strategy_id with no matching entry in the injected
+    `strategy_registry` is a configuration error and must raise loudly,
+    never silently skip the strategy."""
     monkeypatch.setattr(
         coordinator_module,
         "ensure_phase1_empty_configuration_version",
@@ -172,17 +234,15 @@ def test_nonempty_enabled_strategies_fails_explicitly(
         lambda _version: {"enabled_strategies": ["not-a-real-strategy"]},
     )
     coordinator = UltronCoordinator(
-        clock=RealClock(), bus=bus, dataset_manifest_id=dataset_manifest_id
+        clock=RealClock(),
+        bus=bus,
+        dataset_manifest_id=dataset_manifest_id,
+        instrument=_INSTRUMENT,
+        strategy_registry={},
+        risk_evaluator=AlwaysVetoRiskEvaluator(),
+        trade_sink=_NeverCalledTradeSink(),
     )
-    event = CandleClosed(
-        candle_id=CandleId("fixture-poison-test"),
-        timeframe="5m",
-        open=Price.from_str("1900.00"),
-        high=Price.from_str("1900.00"),
-        low=Price.from_str("1900.00"),
-        close=Price.from_str("1900.00"),
-        close_time=datetime(2026, 7, 10, 12, 0, tzinfo=UTC),
-    )
+    event = to_candle_closed_event(FIXTURE_CANDLES[0])
 
-    with pytest.raises(NotImplementedError, match="strategy invocation"):
+    with pytest.raises(KeyError, match="not-a-real-strategy"):
         coordinator.handle_candle_closed(event)

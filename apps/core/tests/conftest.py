@@ -35,6 +35,15 @@ _DB_DEPENDENT_FILES = {
     "test_research_hypotheses.py",
     "test_research_snapshots.py",
     "test_research_schema_grants.py",
+    "test_risk_persistence.py",
+    "test_risk_schema_grants.py",
+    "test_risk_migration.py",
+    "test_pipeline_strategy_invocation.py",
+    "test_pipeline_parity.py",
+    "test_research_backtest.py",
+    "test_research_experiments.py",
+    "test_research_validation.py",
+    "test_research_reports.py",
 }
 
 

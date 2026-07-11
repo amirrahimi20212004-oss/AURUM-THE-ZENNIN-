@@ -12,6 +12,7 @@ from aurum_core.marketdata import (
     ingest_historical_bars,
     normalise_raw_bars,
 )
+from aurum_core.marketdata.adapters.base import HistoricalBar
 from aurum_core.marketdata.db import session_scope
 from aurum_core.marketdata.identity import compute_data_region_ref
 from aurum_core.marketdata.models import DataQualityState
@@ -20,20 +21,31 @@ from support.marketdata_window import IngestWindow
 
 
 def prepare_verified_candles(
-    instrument: str, start: datetime, end: datetime, *, target_timeframe: str = "5m"
+    instrument: str,
+    start: datetime,
+    end: datetime,
+    *,
+    target_timeframe: str = "5m",
+    bars: list[HistoricalBar] | None = None,
 ) -> None:
     """Ingest, normalise, and build `target_timeframe` candles for
     `instrument` in `[start, end)`, then mark that L2 region `verified`
     directly (simulating a confirmed, non-synthetic vendor — see
     `test_market_view.py`'s module docstring for why this bypasses the
-    real integrity pipeline)."""
+    real integrity pipeline). `bars` defaults to `generate_1m_bars`'s
+    flat, content-doesn't-matter fixture; pass an explicit list of 1m
+    `HistoricalBar`s for tests that need genuine price movement (e.g. to
+    actually trigger a stop/target in an execution-simulation test)."""
     window: IngestWindow = {
         "instrument": instrument,
         "resolution": "1m",
         "start": start,
         "end": end,
     }
-    adapter = FakeAdapter(generate_1m_bars(instrument, start, end), is_synthetic=False)
+    adapter = FakeAdapter(
+        bars if bars is not None else generate_1m_bars(instrument, start, end),
+        is_synthetic=False,
+    )
     ingest_historical_bars(adapter, **window)
     normalise_raw_bars(**window)
     build_candles(

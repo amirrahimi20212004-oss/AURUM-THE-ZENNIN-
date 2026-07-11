@@ -53,6 +53,9 @@ class Settings:
     research_database_url: str = (
         "postgresql+psycopg://aurum_research:aurum_research@localhost:5432/aurum"
     )
+    risk_database_url: str = (
+        "postgresql+psycopg://aurum_risk:aurum_risk@localhost:5432/aurum"
+    )
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -81,6 +84,7 @@ class Settings:
             "marketdata_database_url",
             "intelligence_database_url",
             "research_database_url",
+            "risk_database_url",
         ):
             value = getattr(self, field_name)
             if not value.startswith("postgresql+psycopg://"):
@@ -171,6 +175,11 @@ def get_settings() -> Settings:
         research_database_url=_read(
             f"{_ENV_PREFIX}RESEARCH_DATABASE_URL",
             defaults.research_database_url,
+            env_file_values,
+        ),
+        risk_database_url=_read(
+            f"{_ENV_PREFIX}RISK_DATABASE_URL",
+            defaults.risk_database_url,
             env_file_values,
         ),
     )

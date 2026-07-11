@@ -3,15 +3,19 @@ alone (docs/03 §3 note: "Sole owner of `decisions`; `signals` does not
 write here" — ADR-0006).
 
 Append-only: the `aurum_pipeline` Postgres role has INSERT/SELECT only.
-`veto decision records` (docs/03 §3) and `setup candidates` are not
-modelled yet — risk and strategies do not exist (excluded from this
-milestone). Only `no_trade_records` and `fingerprints` are real for a
-walking skeleton with zero enabled strategies.
+
+Milestone 4 adds `setup_candidates` (a strategy's proposed order, kept
+regardless of what risk/execution later decide) and `risk_decision_refs`
+— docs/03 §3's "veto decision records (reference the Risk Engine's own
+approval/veto artifact by ID/hash — not a duplicate ledger)": this table
+stores only the reference (`candidate_params_hash` +
+`risk_profile_version`, `risk`'s own natural key), never the reasons or
+sizing themselves, which remain solely `risk`'s (schema `risk`, P-10).
 """
 
 from datetime import datetime
 
-from sqlalchemy import ARRAY, DateTime, Integer, String
+from sqlalchemy import ARRAY, BigInteger, DateTime, Integer, SmallInteger, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -60,6 +64,58 @@ class FingerprintRow(Base):
     )
     news_calendar_version: Mapped[str | None] = mapped_column(String, nullable=True)
     rng_seed: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    recorded_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+
+
+class SetupCandidateRow(Base):
+    """A strategy's proposed order (docs/03 §3: "setup candidates"),
+    persisted regardless of what risk/execution later decide — the
+    candidate itself is a fact about what the strategy proposed, not an
+    outcome (mirrors P-12's "decisions != outcomes")."""
+
+    __tablename__ = "setup_candidates"
+    __table_args__ = {"schema": "decisions"}  # noqa: RUF012
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    correlation_id: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    strategy_id: Mapped[str] = mapped_column(String, nullable=False)
+    strategy_version: Mapped[str] = mapped_column(String, nullable=False)
+    direction: Mapped[str] = mapped_column(String, nullable=False)
+    entry_type: Mapped[str] = mapped_column(String, nullable=False)
+    entry_price_mantissa: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    entry_price_scale: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    stop_price_mantissa: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    stop_price_scale: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    target_price_mantissa: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    target_price_scale: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    trigger_candle_id: Mapped[str] = mapped_column(String, nullable=False)
+    source_candle_ids: Mapped[list[str]] = mapped_column(ARRAY(String), nullable=False)
+    rule_trace: Mapped[list[str]] = mapped_column(ARRAY(String), nullable=False)
+    candidate_params_hash: Mapped[str] = mapped_column(
+        String, nullable=False, index=True
+    )
+    recorded_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+
+
+class RiskDecisionRefRow(Base):
+    """A reference to `risk`'s own approval/veto artifact — never a
+    duplicate ledger (docs/03 §3's explicit note). `decision` is
+    denormalised here purely so pipeline-side queries/reports don't need
+    a cross-schema read to know approved-vs-vetoed at a glance; the
+    reasons/sizing themselves are not copied."""
+
+    __tablename__ = "risk_decision_refs"
+    __table_args__ = {"schema": "decisions"}  # noqa: RUF012
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    correlation_id: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    candidate_params_hash: Mapped[str] = mapped_column(String, nullable=False)
+    risk_profile_version: Mapped[str] = mapped_column(String, nullable=False)
+    decision: Mapped[str] = mapped_column(String, nullable=False)
     recorded_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False
     )

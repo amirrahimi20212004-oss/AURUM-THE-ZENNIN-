@@ -56,6 +56,7 @@ jobs:
       AURUM_MARKETDATA_ADAPTER: fixture
       AURUM_INTELLIGENCE_DATABASE_URL: postgresql+psycopg://aurum_intelligence:aurum_intelligence@localhost:5432/aurum
       AURUM_RESEARCH_DATABASE_URL: postgresql+psycopg://aurum_research:aurum_research@localhost:5432/aurum
+      AURUM_RISK_DATABASE_URL: postgresql+psycopg://aurum_risk:aurum_risk@localhost:5432/aurum
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3

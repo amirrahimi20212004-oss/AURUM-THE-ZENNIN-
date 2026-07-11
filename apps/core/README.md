@@ -1,4 +1,21 @@
-aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 14 contracts, all currently kept). Schema ownership: docs/03 §3.
+aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 14 contracts, all currently kept; Milestone 4's `strategies`/`risk` decoupling needed no new contract — the existing "strategies may not reach ...risk" and "risk may not reach ...strategies" entries already anticipated it). Schema ownership: docs/03 §3.
+
+## Status (Milestone 4 — Deterministic Backtesting, Research Validation, and Experiment Infrastructure)
+
+`strategies.framework`, `risk`, and `research`'s backtest/validation infrastructure are now implemented (see each module's own README). Summary:
+
+- **Backtest engine, operational:** `research.run_backtest` drives the *exact* live decision code path (`pipeline.UltronCoordinator` — strategy invocation, feature/regime consultation, risk evaluation are all real now) over historical data via `SimulatedClock`, with `research.execution.ExecutionSimulator` standing in for a live Signal Publisher (the one documented live/backtest divergence point, P-03). No separate research-only strategy path exists.
+- **Strategy framework, operational; no strategy content:** `strategies.framework.StrategyInterface`/`StrategyContext`/`SetupCandidate`/`NoTrade` are real. `MarketViewLike`/`FeatureViewLike`/`CandidateLike` structural `Protocol`s let `strategies`/`risk` accept the real `marketdata`/`intelligence`/`strategies` objects without importing those modules (docs/03 §4). No strategy is implemented anywhere in production code (B-07 open) — only test fixtures.
+- **Execution model (DOC-11), newly written:** `docs/11-backtest-execution-model.md` defines market/stop/limit fill rules, the stop-priority ambiguity policy, gap handling, and a three-component cost model — every ambiguous case resolved conservatively (never in the simulated trader's favour). Concrete spread/slippage magnitudes remain unset (B-03 unresolved).
+- **Risk engine, infrastructure only, not operational:** `risk.AlwaysVetoRiskEvaluator` vetoes every candidate unconditionally — B-04/B-05/DOC-09 are open, so there is no approved sizing model. Hash-bound approval/veto persistence (P-05) is real and tested.
+- **Research validation pipeline (DOC-15 §7):** every currently-specified stage is implemented, but since B-11 (numeric promotion gates) is open, the realistic terminal verdict is always `insufficient_evidence` or `reject` — never `proceed`. Demonstrated against a null-effect fixture (AC-15-6) and a deliberately overfit fixture (rejected by the holdout gate).
+- **Experiment registry, metrics, walk-forward, robustness, reports:** all real, deterministic, and seeded where randomness is involved (`common.rng.SeededRng`). All trial variants are persisted, not just winners.
+
+**Blocked/partial, by design, not oversight:**
+- B-03 (spread data), B-04/B-05 (account/sizing model), B-09 (execution-model numeric magnitudes and parity tolerance), B-11 (validation/promotion numeric gates): all remain open — this milestone builds the *mechanism* each blocks, never fabricates the missing number.
+- B-07 (strategy specs): open — no strategy exists anywhere in production code.
+
+See the Milestone 4 completion report for the full file-by-file summary and acceptance-criterion checklist.
 
 ## Status (Milestone 3 — Deterministic Analytics, Feature Engine Foundation, and Market Regime Research Infrastructure)
 

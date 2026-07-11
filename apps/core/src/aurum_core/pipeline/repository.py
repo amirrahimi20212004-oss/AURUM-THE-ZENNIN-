@@ -5,9 +5,18 @@ docs/03 §3). Public interface; other code imports from
 
 from datetime import UTC, datetime
 
+from sqlalchemy import select
+
 from aurum_core.pipeline.db import session_scope
 from aurum_core.pipeline.fingerprint import ReproducibilityFingerprint
-from aurum_core.pipeline.models import FingerprintRow, NoTradeRecordRow
+from aurum_core.pipeline.models import (
+    FingerprintRow,
+    NoTradeRecordRow,
+    RiskDecisionRefRow,
+    SetupCandidateRow,
+)
+from aurum_core.risk import compute_candidate_params_hash
+from aurum_core.strategies.framework import SetupCandidate
 
 
 def record_no_trade(
@@ -83,3 +92,89 @@ def get_no_trade_reason_codes(record_id: str) -> tuple[str, ...]:
         if row is None:
             raise LookupError(f"no no_trade_record for record_id {record_id!r}")
         return tuple(row.reason_codes)
+
+
+def record_setup_candidate(*, correlation_id: str, candidate: SetupCandidate) -> None:
+    with session_scope() as session:
+        session.add(
+            SetupCandidateRow(
+                correlation_id=correlation_id,
+                strategy_id=candidate.strategy_id,
+                strategy_version=candidate.strategy_version,
+                direction=candidate.direction,
+                entry_type=candidate.entry_type,
+                entry_price_mantissa=candidate.entry_price.mantissa,
+                entry_price_scale=candidate.entry_price.scale,
+                stop_price_mantissa=candidate.stop_price.mantissa,
+                stop_price_scale=candidate.stop_price.scale,
+                target_price_mantissa=candidate.target_price.mantissa,
+                target_price_scale=candidate.target_price.scale,
+                trigger_candle_id=candidate.trigger_candle_id,
+                source_candle_ids=list(candidate.source_candle_ids),
+                rule_trace=list(candidate.rule_trace),
+                candidate_params_hash=compute_candidate_params_hash(candidate),
+                recorded_at=datetime.now(UTC),
+            )
+        )
+
+
+def get_setup_candidate(correlation_id: str) -> dict[str, object]:
+    with session_scope() as session:
+        row = session.execute(
+            select(SetupCandidateRow).where(
+                SetupCandidateRow.correlation_id == correlation_id
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            raise LookupError(
+                f"no setup_candidate for correlation_id {correlation_id!r}"
+            )
+        return {
+            "correlation_id": row.correlation_id,
+            "strategy_id": row.strategy_id,
+            "strategy_version": row.strategy_version,
+            "direction": row.direction,
+            "entry_type": row.entry_type,
+            "trigger_candle_id": row.trigger_candle_id,
+            "source_candle_ids": tuple(row.source_candle_ids),
+            "rule_trace": tuple(row.rule_trace),
+            "candidate_params_hash": row.candidate_params_hash,
+        }
+
+
+def record_risk_decision_ref(
+    *,
+    correlation_id: str,
+    candidate_params_hash: str,
+    risk_profile_version: str,
+    decision: str,
+) -> None:
+    with session_scope() as session:
+        session.add(
+            RiskDecisionRefRow(
+                correlation_id=correlation_id,
+                candidate_params_hash=candidate_params_hash,
+                risk_profile_version=risk_profile_version,
+                decision=decision,
+                recorded_at=datetime.now(UTC),
+            )
+        )
+
+
+def get_risk_decision_ref(correlation_id: str) -> dict[str, object]:
+    with session_scope() as session:
+        row = session.execute(
+            select(RiskDecisionRefRow).where(
+                RiskDecisionRefRow.correlation_id == correlation_id
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            raise LookupError(
+                f"no risk_decision_ref for correlation_id {correlation_id!r}"
+            )
+        return {
+            "correlation_id": row.correlation_id,
+            "candidate_params_hash": row.candidate_params_hash,
+            "risk_profile_version": row.risk_profile_version,
+            "decision": row.decision,
+        }
