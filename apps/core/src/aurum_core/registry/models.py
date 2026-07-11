@@ -53,6 +53,33 @@ class ConfigurationVersion(Base):
     )
 
 
+class TransformationVersion(Base):
+    """An immutable, named transformation version (docs/04 §7: "Every
+    transformation (normaliser, candle builder, each feature/indicator,
+    regime classifier, blackout derivation) has an explicit version
+    registered in `registry` and stamped on every row it produces.").
+
+    Added Milestone 2 for `marketdata`'s normaliser and candle builder —
+    the first two real transformations to register here (feature/regime
+    transformations remain later-phase, out of this milestone's scope).
+    Insert-only, keyed by `(module, transformation_name, version)` so a
+    given version string is only ever registered once, with a stable
+    surrogate id for foreign-key-style references from other tables.
+    """
+
+    __tablename__ = "transformation_versions"
+    __table_args__ = {"schema": "registry"}  # noqa: RUF012
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    module: Mapped[str] = mapped_column(String, nullable=False)
+    transformation_name: Mapped[str] = mapped_column(String, nullable=False)
+    version: Mapped[str] = mapped_column(String, nullable=False)
+    description: Mapped[str] = mapped_column(String, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+
+
 class DatasetSnapshotManifest(Base):
     """An immutable snapshot manifest (docs/04 §6): "Research never runs
     against 'the live tables now'." Milestone 1 seeds one manifest for

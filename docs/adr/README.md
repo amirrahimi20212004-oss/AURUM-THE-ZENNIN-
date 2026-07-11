@@ -10,6 +10,7 @@
 | [ADR-0006](adr-0006-correlation-id-and-event-identifier-semantics.md) | Correlation-ID and event-identifier semantics (12 named v1 events) | **Approved** | 2026-07-10 |
 | [ADR-0007](adr-0007-event-timestamp-semantics.md) | Event timestamp semantics (`close_time`/`evaluation_time`/`effective_at`/`occurred_at`) | **Approved** | 2026-07-10 |
 | [ADR-0008](adr-0008-identifier-formats.md) | Identifier formats (`correlation_id`, `halt_id`, `candle_id`, `record_id`, `fingerprint_ref`) | **Candidate** — requirement recorded, no format chosen; does not block Sprint 1 Ticket 3 | opened 2026-07-10 |
+| [ADR-0009](adr-0009-marketdata-identifier-construction.md) | Marketdata identifier construction (`candle_id`, `DataRegionRef`) — resolves ADR-0008's producer-owned follow-up for these two | **Proposed** — not self-ratified; revisit alongside `docs/06` | opened 2026-07-10 |
 
 Format: one file per ADR, `adr-NNNN-title.md`. An ADR becomes immutable once its status is **Approved** (DOC-02 P-06 spirit); ADRs in **OPEN** or **Candidate** status are still subject to revision.
 

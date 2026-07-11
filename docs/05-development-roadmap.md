@@ -84,6 +84,31 @@ Exit criteria:
 
 Tests introduced: T-LINEAGE, T-PROP (candles/sessions), T-FAIL (data conditions of DOC-04 §11).
 
+**Implementation status (Milestone 2, 2026-07-10):** data adapter interface, fixture/file adapter,
+historical ingestion (idempotent, resumable), candle generation (1m/5m/15m/1h/4h — not "D", see
+below), and integrity service (`verified`/`suspect`/`bad`) are implemented and verified against a
+real PostgreSQL+TimescaleDB — see `apps/core/src/aurum_core/marketdata/README.md` and the Milestone 2
+completion report. Boxes below remain unchecked deliberately:
+
+- Full research period ingestion is not done — B-02 (purchasable history depth) is unresolved, and
+  the only reachable adapter is the synthetic fixture one (B-01). "Full research period" has no
+  answer until a real vendor is confirmed.
+- L2 candles cannot become `verified` from any adapter registered today: the fixture adapter is
+  P-11-tagged `synthetic`, structurally excluded from `verified`; the vendor adapter
+  (`LondonStrategicEdgeAdapter`) is boundary-only and never returns data. Double-ingestion
+  idempotency (AC-04-1) and the lineage walk (AC-04-2) **are** demonstrated, on fixtures, per this
+  milestone's explicit instructions.
+- Session service / DST-safe boundaries: **not implemented at all** — `docs/07-sessions-and-time.md`
+  (B-08) does not exist; DST property tests (AC-04-5) accordingly do not exist either. This is a
+  reported blocker, not a gap in this milestone's effort.
+- Spread capture: not implemented — B-03 (bid/ask availability) is unresolved and no adapter in this
+  milestone supplies bid/ask.
+- Vendor adapter swap test: both adapters conform to the same `HistoricalMarketDataAdapter` protocol
+  (proven) and the fixture adapter's actual data is exercised end-to-end; the vendor adapter's
+  *data-shape* equivalence cannot be demonstrated because it cannot fetch any data (B-01).
+- Daily (`"D"`) candles are out of scope this milestone: the daily-boundary convention (docs/04 §5)
+  depends on the same unresolved vendor decision record.
+
 ### Phase 3 — Deterministic analytics core
 
 Objective: the versioned computation layer strategies will consume.

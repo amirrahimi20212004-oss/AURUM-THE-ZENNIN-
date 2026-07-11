@@ -9,6 +9,13 @@ these identifiers except a partial constraint on `candle_id` (docs/04
 §1: "stable" — deterministically reproducible from its inputs, which is
 the *producer's* responsibility, not this type's). See this package's
 README and ADR-0008 for the proposed (non-blocking) follow-up decision.
+
+`DataRegionRef` (Milestone 2 / `DataQualityChanged`) identifies the
+dataset region an integrity-state transition applies to — ADR-0006
+explicitly deferred this field's name to "the marketdata/integrity
+implementation ticket" (docs/03 §5.4); its concrete construction is
+recorded by ADR-0009, owned by `marketdata` (the producer), same pattern
+as `candle_id`.
 """
 
 from typing import NewType
@@ -18,6 +25,7 @@ HaltId = NewType("HaltId", str)
 CandleId = NewType("CandleId", str)
 RecordId = NewType("RecordId", str)
 FingerprintRef = NewType("FingerprintRef", str)
+DataRegionRef = NewType("DataRegionRef", str)
 
 
 def require_nonempty_identifier(value: str, *, field_name: str) -> str:

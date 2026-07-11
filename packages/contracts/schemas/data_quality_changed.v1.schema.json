@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "data_quality_changed.v1.schema.json",
+  "title": "DataQualityChanged",
+  "description": "A dataset region's integrity state has transitioned (docs/03 §5.2, §5.4; docs/04 §4). Producer: marketdata integrity service. No correlation_id (ADR-0006, source/context event). Milestone 2 addition.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_type", "schema_version", "data_region", "layer", "previous_state", "new_state", "reasons", "occurred_at"],
+  "properties": {
+    "event_type": {
+      "const": "DataQualityChanged"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "data_region": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque identifier of the affected dataset region (instrument, layer, timeframe/resolution, time range) — construction owned by marketdata, the producer (ADR-0009)."
+    },
+    "layer": {
+      "type": "string",
+      "enum": ["L0", "L1", "L2"],
+      "description": "docs/04 §1 data layer this state applies to."
+    },
+    "previous_state": {
+      "type": "string",
+      "enum": ["verified", "suspect", "bad"],
+      "description": "docs/04 §4 integrity states."
+    },
+    "new_state": {
+      "type": "string",
+      "enum": ["verified", "suspect", "bad"]
+    },
+    "reasons": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "description": "Machine-readable reason codes for the transition."
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC, timezone-aware (docs/04 §5). Detection instant (ADR-0007) — no documented basis for a distinct true-onset instant."
+    }
+  }
+}

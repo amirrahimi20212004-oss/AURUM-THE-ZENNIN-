@@ -8,17 +8,22 @@ wiring exists (a later ticket).
 
 RealClock is the live/shadow implementation, injected wherever time is
 needed (docs/03 §5.1). SimulatedClock (research — advanced by the
-replayer to each historical event's timestamp) is deliberately NOT
-implemented here: the roadmap places the event-driven backtester and
-replayer at docs/05 Phase 3/4, which do not exist yet, and this ticket's
-scope is Clock + the five core event contracts only. The interface
-SimulatedClock must satisfy is documented and enforced by
-tests/test_clock.py (any object exposing `now() -> datetime` satisfies
-`Clock`) without adding placeholder behaviour for it.
+replayer to each historical event's timestamp, docs/03 §5.1) is
+implemented below as of Milestone 2: `marketdata`'s historical replayer
+(docs/03 §5.2 "CandleClosed | candle builder / replayer") is this
+milestone's first real consumer of simulated time, ahead of the
+roadmap's docs/05 Phase 3/4 full backtester/research placement — the
+Milestone 2 task explicitly folds "Deterministic Replay" into this
+milestone's scope (see its title), and the Clock/SimulatedClock split
+itself was already fully specified by docs/03 §5.1 in Phase 1, so
+implementing it here is completing an already-approved interface, not
+inventing new architecture.
 """
 
 from datetime import UTC, datetime
 from typing import Protocol, runtime_checkable
+
+from aurum_core.common.time import require_utc
 
 
 @runtime_checkable
@@ -57,3 +62,47 @@ class RealClock:
 
     def now(self) -> datetime:
         return datetime.now(UTC)
+
+
+class SimulatedClock:
+    """Research/replay implementation (docs/03 §5.1): advanced explicitly
+    by the replayer to each historical event's timestamp — never reads
+    the system clock.
+
+    `now()` returns whatever instant was last set via `advance_to()`;
+    calling `now()` before the first `advance_to()` raises rather than
+    returning an arbitrary default (fail-closed, docs/02 P-08) — a
+    simulated clock with no set instant is a programming error, not a
+    valid "start of time".
+
+    Monotonic by construction: `advance_to()` refuses to move backwards
+    (ADR-0007 "Ordering and deterministic replay" — literal wall-clock
+    time must never leak in, and simulated time must not un-order
+    events either).
+    """
+
+    def __init__(self) -> None:
+        self._current: datetime | None = None
+
+    @property
+    def mode(self) -> str:
+        return "simulated"
+
+    def now(self) -> datetime:
+        if self._current is None:
+            raise RuntimeError(
+                "SimulatedClock.now() called before any advance_to() — "
+                "a simulated clock has no default instant"
+            )
+        return self._current
+
+    def advance_to(self, instant: datetime) -> None:
+        """Set the clock to `instant` (must be timezone-aware UTC, and
+        not earlier than the current instant, if one is set)."""
+        require_utc(instant, field_name="instant")
+        if self._current is not None and instant < self._current:
+            raise ValueError(
+                f"SimulatedClock cannot move backwards: current={self._current!r}, "
+                f"requested={instant!r}"
+            )
+        self._current = instant

@@ -1,3 +1,95 @@
-"""marketdata — vendor adapters, idempotent ingest, candle builder,
-integrity states, session service, spread monitor (docs/03 §3, docs/04).
-See README.md. Not implemented: arrives Phase 2; blocked by B-01/B-02/B-03."""
+"""marketdata — vendor adapters, idempotent historical ingestion, L0/L1/L2
+data layers, integrity, MarketView, deterministic replay (docs/03 §3;
+docs/04). Owns schema `marketdata`. See README.md for the Milestone 2
+scope and its vendor/session blockers.
+
+Public interface — import from here, not the submodules directly.
+"""
+
+from aurum_core.marketdata.adapters import (
+    SUPPORTED_TIMEFRAMES,
+    AdapterCapabilities,
+    FixtureFileAdapter,
+    HistoricalBar,
+    HistoricalMarketDataAdapter,
+    LondonStrategicEdgeAdapter,
+    LondonStrategicEdgeConfig,
+    VendorAdapterUnavailableError,
+)
+from aurum_core.marketdata.candles import (
+    CURRENT_CANDLE_BUILD_VERSION,
+    TIMEFRAME_SECONDS,
+    CandleBuildSummary,
+    build_candles,
+)
+from aurum_core.marketdata.ingestion import (
+    ImportBatchSummary,
+    UnsupportedTimeframeError,
+    get_batch_status,
+    ingest_historical_bars,
+)
+from aurum_core.marketdata.integrity import (
+    IntegrityFinding,
+    IntegrityReport,
+    check_duplicate_candles,
+    check_invalid_ohlc_candles,
+    check_missing_intervals,
+    check_out_of_order_arrivals,
+    check_stale_data,
+    check_unsupported_timeframe,
+    check_vendor_precision_inconsistency,
+    run_integrity_checks,
+    validate_utc_timestamp,
+)
+from aurum_core.marketdata.lineage import LineageWalk, walk_candle_lineage
+from aurum_core.marketdata.market_view import (
+    MarketView,
+    ServedCandle,
+    build_market_view,
+)
+from aurum_core.marketdata.normalisation import (
+    CURRENT_NORMALISATION_VERSION,
+    NormalisationSummary,
+    normalise_raw_bars,
+)
+from aurum_core.marketdata.replay import HistoricalReplayer, ReplaySummary
+
+__all__ = [
+    "CURRENT_CANDLE_BUILD_VERSION",
+    "CURRENT_NORMALISATION_VERSION",
+    "SUPPORTED_TIMEFRAMES",
+    "TIMEFRAME_SECONDS",
+    "AdapterCapabilities",
+    "CandleBuildSummary",
+    "FixtureFileAdapter",
+    "HistoricalBar",
+    "HistoricalMarketDataAdapter",
+    "HistoricalReplayer",
+    "ImportBatchSummary",
+    "IntegrityFinding",
+    "IntegrityReport",
+    "LineageWalk",
+    "LondonStrategicEdgeAdapter",
+    "LondonStrategicEdgeConfig",
+    "MarketView",
+    "NormalisationSummary",
+    "ReplaySummary",
+    "ServedCandle",
+    "UnsupportedTimeframeError",
+    "VendorAdapterUnavailableError",
+    "build_candles",
+    "build_market_view",
+    "check_duplicate_candles",
+    "check_invalid_ohlc_candles",
+    "check_missing_intervals",
+    "check_out_of_order_arrivals",
+    "check_stale_data",
+    "check_unsupported_timeframe",
+    "check_vendor_precision_inconsistency",
+    "get_batch_status",
+    "ingest_historical_bars",
+    "normalise_raw_bars",
+    "run_integrity_checks",
+    "validate_utc_timestamp",
+    "walk_candle_lineage",
+]

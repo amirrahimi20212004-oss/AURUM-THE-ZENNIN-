@@ -22,7 +22,7 @@ jobs:
       - run: cd packages/contracts && .venv/bin/pytest -v
 
   core:
-    name: core (lint, type-check, import-boundary, unit, integration, replay, schema-boundary)
+    name: core (lint, type-check, import-boundary, unit, integration, replay, lineage, look-ahead, schema-boundary)
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -52,6 +52,8 @@ jobs:
       AURUM_REGISTRY_DATABASE_URL: postgresql+psycopg://aurum_registry:aurum_registry@localhost:5432/aurum
       AURUM_AUDIT_DATABASE_URL: postgresql+psycopg://aurum_audit:aurum_audit@localhost:5432/aurum
       AURUM_DECISIONS_DATABASE_URL: postgresql+psycopg://aurum_pipeline:aurum_pipeline@localhost:5432/aurum
+      AURUM_MARKETDATA_DATABASE_URL: postgresql+psycopg://aurum_marketdata:aurum_marketdata@localhost:5432/aurum
+      AURUM_MARKETDATA_ADAPTER: fixture
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
@@ -76,5 +78,5 @@ jobs:
       - name: Alembic migrations (schema + roles + grants)
         run: cd apps/core && .venv/bin/alembic -c migrations/alembic.ini upgrade head
 
-      - name: pytest (unit, T-INT, T-REPLAY, T-SCHEMA)
+      - name: pytest (unit, T-INT, T-REPLAY, T-SCHEMA, T-LOOKAHEAD, T-LINEAGE)
         run: cd apps/core && .venv/bin/pytest -v

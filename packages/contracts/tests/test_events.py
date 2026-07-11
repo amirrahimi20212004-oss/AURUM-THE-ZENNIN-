@@ -10,6 +10,7 @@ import pytest
 
 from aurum_contracts.events import (
     CandleClosed,
+    DataQualityChanged,
     NoTradeRecorded,
     RunCompleted,
     SystemHalted,
@@ -19,6 +20,7 @@ from aurum_contracts.events import (
 from aurum_contracts.identifiers import (
     CandleId,
     CorrelationId,
+    DataRegionRef,
     FingerprintRef,
     HaltId,
     RecordId,
@@ -84,12 +86,28 @@ def _make_system_resumed(**overrides: object) -> SystemResumed:
     return SystemResumed(**defaults)  # type: ignore[arg-type]
 
 
+def _make_data_quality_changed(**overrides: object) -> DataQualityChanged:
+    defaults: dict[str, object] = {
+        "data_region": DataRegionRef(
+            "XAU/USD|L2|5m|2026-07-10T00:00:00+00:00/2026-07-10T12:00:00+00:00"
+        ),
+        "layer": "L2",
+        "previous_state": "verified",
+        "new_state": "suspect",
+        "reasons": ("MISSING_INTERVAL",),
+        "occurred_at": _CLOSE_TIME,
+    }
+    defaults.update(overrides)
+    return DataQualityChanged(**defaults)  # type: ignore[arg-type]
+
+
 _FACTORIES = (
     _make_candle_closed,
     _make_run_completed,
     _make_no_trade_recorded,
     _make_system_halted,
     _make_system_resumed,
+    _make_data_quality_changed,
 )
 
 
@@ -143,6 +161,7 @@ def test_every_event_has_a_schema_version(factory: object) -> None:
         (_make_no_trade_recorded, "NoTradeRecorded"),
         (_make_system_halted, "SystemHalted"),
         (_make_system_resumed, "SystemResumed"),
+        (_make_data_quality_changed, "DataQualityChanged"),
     ],
 )
 def test_every_event_has_a_stable_event_type(
@@ -365,3 +384,71 @@ def test_system_resumed_rejects_non_utc_occurred_at() -> None:
     non_utc = datetime(2026, 7, 10, 12, 5, tzinfo=timezone(timedelta(hours=-5)))
     with pytest.raises(ValueError, match="must be UTC"):
         _make_system_resumed(occurred_at=non_utc)
+
+
+# --- DataQualityChanged (Milestone 2) --------------------------------------
+
+
+def test_data_quality_changed_constructs_with_valid_fields() -> None:
+    event = _make_data_quality_changed()
+    assert event.event_type == "DataQualityChanged"
+    assert event.layer == "L2"
+    assert event.previous_state == "verified"
+    assert event.new_state == "suspect"
+
+
+def test_data_quality_changed_is_immutable() -> None:
+    event = _make_data_quality_changed()
+    with pytest.raises(dataclasses.FrozenInstanceError):
+        event.new_state = "bad"  # type: ignore[misc]
+
+
+def test_data_quality_changed_rejects_empty_data_region() -> None:
+    with pytest.raises(ValueError, match="data_region"):
+        _make_data_quality_changed(data_region=DataRegionRef(""))
+
+
+def test_data_quality_changed_rejects_invalid_layer() -> None:
+    with pytest.raises(ValueError, match="layer"):
+        _make_data_quality_changed(layer="L4")
+
+
+def test_data_quality_changed_rejects_invalid_previous_state() -> None:
+    with pytest.raises(ValueError, match="previous_state"):
+        _make_data_quality_changed(previous_state="unknown")
+
+
+def test_data_quality_changed_rejects_invalid_new_state() -> None:
+    with pytest.raises(ValueError, match="new_state"):
+        _make_data_quality_changed(new_state="unknown")
+
+
+def test_data_quality_changed_rejects_identical_previous_and_new_state() -> None:
+    with pytest.raises(ValueError, match="must differ"):
+        _make_data_quality_changed(previous_state="verified", new_state="verified")
+
+
+def test_data_quality_changed_rejects_empty_reasons() -> None:
+    with pytest.raises(ValueError, match="reasons"):
+        _make_data_quality_changed(reasons=())
+
+
+def test_data_quality_changed_rejects_naive_occurred_at() -> None:
+    with pytest.raises(ValueError, match="timezone-aware"):
+        _make_data_quality_changed(occurred_at=datetime(2026, 7, 10, 12, 5))
+
+
+def test_data_quality_changed_rejects_non_utc_occurred_at() -> None:
+    non_utc = datetime(2026, 7, 10, 12, 5, tzinfo=timezone(timedelta(hours=1)))
+    with pytest.raises(ValueError, match="must be UTC"):
+        _make_data_quality_changed(occurred_at=non_utc)
+
+
+def test_data_quality_changed_rejects_missing_required_field() -> None:
+    with pytest.raises(TypeError):
+        DataQualityChanged(data_region=DataRegionRef("x"), layer="L2")  # type: ignore[call-arg]
+
+
+def test_data_quality_changed_rejects_unknown_field() -> None:
+    with pytest.raises(TypeError):
+        _make_data_quality_changed(not_a_real_field="nope")

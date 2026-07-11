@@ -11,9 +11,17 @@ Documentary basis: docs/03 §§5.2-5.4, docs/04 §§5 and 9, ADR-0003
 (numeric determinism representation), ADR-0006 (correlation-ID/identifier
 semantics), ADR-0007 (timestamp semantics).
 
-Scope: exactly these five events (docs/03 §5.4 "Earliest phase" = Phase
-1). The other seven named v1 events are not implemented here — no
-producer or consumer exists yet for any of them.
+Scope: these five Phase 1 events plus `DataQualityChanged` (docs/03 §5.4
+"Earliest phase" = Phase 2, added Milestone 2 for the marketdata
+integrity service). The remaining six named v1 events are not
+implemented here — no producer or consumer exists yet for any of them.
+`TickReceived` is deliberately also not implemented: Milestone 2's
+ingestion path is OHLC-bar-shaped (FR-DATA-03 sanctions building candles
+"from stored ticks/lower-timeframe data" — the latter is what every
+adapter in this milestone actually supplies), not tick-shaped, and no
+confirmed vendor tick contract exists to bind a schema to (see the
+Milestone 2 completion report for the full B-01 vendor-blocker
+discussion).
 
 `CandleClosed.open/high/low/close` are `Price`-typed (ADR-0003, Approved
 — integer mantissa + explicit decimal scale, never a binary float).
@@ -27,6 +35,7 @@ from typing import Literal, get_args
 from aurum_contracts.identifiers import (
     CandleId,
     CorrelationId,
+    DataRegionRef,
     FingerprintRef,
     HaltId,
     RecordId,
@@ -40,6 +49,12 @@ _TIMEFRAME_VALUES = frozenset(get_args(_Timeframe))
 
 _RunOutcome = Literal["no_trade", "vetoed", "published"]
 _RUN_OUTCOME_VALUES = frozenset(get_args(_RunOutcome))
+
+_IntegrityState = Literal["verified", "suspect", "bad"]
+_INTEGRITY_STATE_VALUES = frozenset(get_args(_IntegrityState))
+
+_DataLayer = Literal["L0", "L1", "L2"]
+_DATA_LAYER_VALUES = frozenset(get_args(_DataLayer))
 
 _SCHEMA_VERSION = "1.0.0"
 
@@ -247,8 +262,68 @@ class SystemResumed:
         _require_nonempty_str_tuple(self.reasons, field_name="reasons")
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class DataQualityChanged:
+    """A dataset region's integrity state has transitioned (docs/03 §5.2,
+    §5.4; docs/04 §4).
+
+    Producer: marketdata integrity service. Consumer: pipeline (halt
+    gate). No `correlation_id` (ADR-0006): a source/context event, not
+    attributable to one pipeline run — a single state transition can gate
+    many runs. Identified by `data_region` (ADR-0006 left this field's
+    exact name/construction to "the marketdata/integrity implementation
+    ticket" — resolved by ADR-0009). Timestamp is `occurred_at`
+    (ADR-0007): no documented basis for a distinct "true onset" instant
+    separate from detection.
+    """
+
+    event_type: Literal["DataQualityChanged"] = "DataQualityChanged"
+    schema_version: str = _SCHEMA_VERSION
+    data_region: DataRegionRef
+    layer: _DataLayer
+    previous_state: _IntegrityState
+    new_state: _IntegrityState
+    reasons: tuple[str, ...]
+    occurred_at: datetime
+
+    def __post_init__(self) -> None:
+        _validate_envelope(
+            event_type=self.event_type,
+            expected_event_type="DataQualityChanged",
+            schema_version=self.schema_version,
+        )
+        require_nonempty_identifier(self.data_region, field_name="data_region")
+        if self.layer not in _DATA_LAYER_VALUES:
+            raise ValueError(
+                f"layer must be one of {sorted(_DATA_LAYER_VALUES)}, "
+                f"got {self.layer!r}"
+            )
+        if self.previous_state not in _INTEGRITY_STATE_VALUES:
+            raise ValueError(
+                f"previous_state must be one of {sorted(_INTEGRITY_STATE_VALUES)}, "
+                f"got {self.previous_state!r}"
+            )
+        if self.new_state not in _INTEGRITY_STATE_VALUES:
+            raise ValueError(
+                f"new_state must be one of {sorted(_INTEGRITY_STATE_VALUES)}, "
+                f"got {self.new_state!r}"
+            )
+        if self.previous_state == self.new_state:
+            raise ValueError(
+                "previous_state and new_state must differ — this event "
+                "represents a transition, not a steady state"
+            )
+        _require_nonempty_str_tuple(self.reasons, field_name="reasons")
+        require_utc(self.occurred_at, field_name="occurred_at")
+
+
 AurumEvent = (
-    CandleClosed | RunCompleted | NoTradeRecorded | SystemHalted | SystemResumed
+    CandleClosed
+    | RunCompleted
+    | NoTradeRecorded
+    | SystemHalted
+    | SystemResumed
+    | DataQualityChanged
 )
 
 

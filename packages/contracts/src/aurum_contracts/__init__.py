@@ -13,6 +13,7 @@ never a submodule path.
 from aurum_contracts.events import (
     AurumEvent,
     CandleClosed,
+    DataQualityChanged,
     NoTradeRecorded,
     RunCompleted,
     SystemHalted,
@@ -22,6 +23,7 @@ from aurum_contracts.events import (
 from aurum_contracts.identifiers import (
     CandleId,
     CorrelationId,
+    DataRegionRef,
     FingerprintRef,
     HaltId,
     RecordId,
@@ -33,6 +35,8 @@ __all__ = [
     "CandleClosed",
     "CandleId",
     "CorrelationId",
+    "DataQualityChanged",
+    "DataRegionRef",
     "FingerprintRef",
     "HaltId",
     "NoTradeRecorded",

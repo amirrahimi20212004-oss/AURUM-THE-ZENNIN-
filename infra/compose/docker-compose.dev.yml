@@ -49,6 +49,8 @@ services:
       AURUM_REGISTRY_DATABASE_URL: postgresql+psycopg://aurum_registry:aurum_registry@db:5432/aurum
       AURUM_AUDIT_DATABASE_URL: postgresql+psycopg://aurum_audit:aurum_audit@db:5432/aurum
       AURUM_DECISIONS_DATABASE_URL: postgresql+psycopg://aurum_pipeline:aurum_pipeline@db:5432/aurum
+      AURUM_MARKETDATA_DATABASE_URL: postgresql+psycopg://aurum_marketdata:aurum_marketdata@db:5432/aurum
+      AURUM_MARKETDATA_ADAPTER: fixture
     ports:
       - "8000:8000"
 

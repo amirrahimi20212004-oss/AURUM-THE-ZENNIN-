@@ -1,26 +1,31 @@
 # Project Aurum
 
-AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 1 — Repository and Tooling
-Setup (docs/05), Sprint 1 Milestone 1 implemented.** Strategy/market/AI/risk logic remains gated by
-the Documentation Completion Checklist (docs/05 §8) and the blocker register B-01…B-14 (docs/01 §7);
-Phase 1 is walking-skeleton-only by design (DOC-05 Phase 1 rule: no placeholder logic that pretends
-to work).
+AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
+Milestone 2 (XAU/USD Market Data Foundation and Deterministic Replay) implemented.** Strategy/AI/risk
+logic remains gated by the Documentation Completion Checklist (docs/05 §8) and the blocker register
+B-01…B-14 (docs/01 §7); this milestone is market-data/replay-only by design — no strategies, feature
+engine, regime engine, risk engine, signal scoring, AI agents, frontend, or broker execution.
 
-**Verification limitation, stated plainly:** Milestone 1 was implemented in a sandbox with no
-Docker, no system package manager, and no installable PostgreSQL binary. Every check not requiring
-a live database was run for real and passes; the database-dependent tests (integration, replay,
-schema-grant enforcement) skip cleanly with an explicit reason rather than being falsely reported as
-passing. See `apps/core/README.md` "Status" for the exact breakdown, and run `make up && make test`
-(or push to CI) to execute them for real before treating Phase 1 as exit-criteria-complete.
+**Verified end-to-end:** unlike Milestone 1 (implemented in a sandbox with no Docker), Milestone 2
+was verified against a real, running PostgreSQL+TimescaleDB and Redis (`make up`), with all Alembic
+migrations applied and the full test suite (unit, integration, replay, look-ahead, lineage,
+schema-grant) executed for real — see `apps/core/README.md` "Status" and the Milestone 2 completion
+report for the full breakdown, including what remains genuinely blocked (vendor access, session
+definitions) rather than implemented.
 
 ## What this repository contains right now
 
 - `docs/` — the approved documentation set (see `docs/README.md` for index, status, and reading order)
-- `docs/adr/` — Architecture Decision Records (ADR-0001, 0002, 0004, 0006, 0007 approved; ADR-0003 open; ADR-0005, 0008 candidate — see `docs/adr/README.md`)
-- `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding for the five Phase 1 events (`CandleClosed`, `RunCompleted`, `NoTradeRecorded`, `SystemHalted`, `SystemResumed`)
-- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common` (config, structured logging, Clock, event bus, identifiers, build info), `registry`, `audit`, `pipeline` (Ultron Coordinator walking skeleton: fixture `CandleClosed` -> persisted, fingerprinted `NoTradeRecorded`, full audit trail), `api` (health/readiness). `strategies`/`risk`/`intelligence`/`marketdata`/`ai_gateway`/`signals`/`learning`/`research` remain empty, docstring-only packages — see `apps/core/README.md`
+- `docs/adr/` — Architecture Decision Records (ADR-0001–0004, 0006, 0007 approved; ADR-0005, 0008 candidate; ADR-0009 proposed — see `docs/adr/README.md`)
+- `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding for six events (the five Phase 1 events plus `DataQualityChanged`, added Milestone 2)
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common` (config, structured logging, Clock incl. `SimulatedClock`, event bus, identifiers, build info), `registry` (versions + Milestone 2's `transformation_versions`), `audit`, `pipeline` (Ultron Coordinator walking skeleton), `api` (health/readiness), and now `marketdata` (vendor adapters, idempotent historical ingestion, L0/L1/L2 layers, integrity checks, `MarketView`, deterministic replay — see `apps/core/src/aurum_core/marketdata/README.md`). `strategies`/`risk`/`intelligence`/`ai_gateway`/`signals`/`learning`/`research` remain empty, docstring-only packages — see `apps/core/README.md`
 - `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders (see each directory's README "Status" section)
 - MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
+
+## Known blockers carried forward
+
+- **B-01 (confirmed data vendor):** unresolved. `docs/06-vendor-decision-record.md` does not exist. PD-08 (docs/01) explicitly states nothing may depend on "London Strategic Edge." `marketdata`'s `LondonStrategicEdgeAdapter` is an adapter-boundary stub only — see its module docstring for the exact technical blocker (undocumented endpoints, unverified numeric precision).
+- **B-08 (sessions/DST):** unresolved. `docs/07-sessions-and-time.md` does not exist. No session/calendar/DST logic exists anywhere in `marketdata`.
 
 ## Governing constraints (read before contributing anything)
 
@@ -43,8 +48,9 @@ passing. See `apps/core/README.md` "Status" for the exact breakdown, and run `ma
 Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
 `import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
 `[tool.importlinter]` (13 contracts mirroring docs/03 §4, all currently kept), `infra/docker/core.Dockerfile`,
-`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (3 Alembic migrations: registry,
-audit, decisions schemas + their least-privilege roles and grants). docs/05 Phase 1 exit criteria are
-**not** marked complete in docs/05 itself — `make up && make test` green from a clean clone has not
-been observed end-to-end in this implementation environment (see the verification-limitation note
-above); that box stays unchecked until it has.
+`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (5 Alembic migrations: registry,
+audit, decisions, registry-transformation-versions, and marketdata schemas + their least-privilege
+roles and grants). `make up && make test` has been run against a real Postgres+Timescale/Redis stack
+for this milestone — see the Milestone 2 completion report for exact pass counts. docs/05 Phase 1 and
+Phase 2 exit-criteria checkboxes remain unchecked in docs/05 itself pending a documentation-owner
+sign-off pass, not because verification is outstanding.

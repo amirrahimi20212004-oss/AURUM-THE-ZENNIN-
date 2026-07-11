@@ -15,6 +15,16 @@ _DB_DEPENDENT_FILES = {
     "test_schema_grants.py",
     "test_registry.py",
     "test_audit.py",
+    "test_registry_transformation_versions.py",
+    "test_marketdata_ingestion.py",
+    "test_marketdata_normalisation.py",
+    "test_marketdata_candles.py",
+    "test_marketdata_integrity.py",
+    "test_marketdata_replay.py",
+    "test_market_view.py",
+    "test_marketdata_lineage.py",
+    "test_marketdata_schema_grants.py",
+    "test_marketdata_migration.py",
 }
 
 

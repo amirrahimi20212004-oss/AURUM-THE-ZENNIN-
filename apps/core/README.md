@@ -1,5 +1,17 @@
 aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 13 contracts, all currently kept). Schema ownership: docs/03 §3.
 
+## Status (Milestone 2 — XAU/USD Market Data Foundation and Deterministic Replay)
+
+`marketdata` is now implemented (see `src/aurum_core/marketdata/README.md` for the full module-level status). Summary: vendor-neutral adapter interface + a fully functional synthetic `FixtureFileAdapter` + a `LondonStrategicEdgeAdapter` adapter-boundary-only stub (blocked — see below); idempotent L0→L1→L2 historical ingestion with exact `Price` precision (ADR-0003, never float) and full lineage; deterministic candle identity (ADR-0009); data integrity checks including structural exclusion of synthetic data from `verified` status (docs/02 P-11); `MarketView` with physically-enforced look-ahead prevention; `HistoricalReplayer` driving a new `SimulatedClock` (`common/clock.py`) over the same `EventBus`/contract types live processing would use. `registry` gained `transformation_versions` (docs/04 §7). `intelligence`, `strategies`, `risk`, `signals`, `learning`, `research`, `ai_gateway` remain untouched, empty, docstring-only packages — none of their subject matter exists yet (all explicitly excluded from this milestone).
+
+**Blocked, by design, not oversight:**
+- Live/real vendor data: B-01 unresolved (`docs/06` doesn't exist); PD-08 explicitly forbids depending on "London Strategic Edge"; that adapter's data-fetching methods always raise `VendorAdapterUnavailableError`. Every ingestion test in this repo runs through `FixtureFileAdapter` (synthetic, P-11-tagged) instead.
+- Sessions/calendar boundaries, DST handling, market-closure-vs-unexplained-gap classification: `docs/07-sessions-and-time.md` (B-08) doesn't exist. Zero session logic was written — implementing any would mean inventing an unapproved convention.
+- Daily (`"D"`) candles: the daily-boundary convention is an open sub-decision (docs/04 §5) tied to the same unresolved vendor decision. Only `1m, 5m, 15m, 1h, 4h` are built.
+- `TickReceived`: not implemented — every adapter this milestone supplies is bar-shaped, not tick-shaped.
+
+See the Milestone 2 completion report (delivered alongside this change) for the full file-by-file summary, documentation deviations, and acceptance-criterion checklist.
+
 ## Status (Sprint 1 Milestone 1 — walking skeleton)
 
 `registry`, `audit`, and `pipeline` are implemented (see each module's own README). `CandleClosed` (fixture) -> `UltronCoordinator` -> `NoTradeRecorded` + `ReproducibilityFingerprint`, persisted, full audit trail, published on the event bus — end to end, against real PostgreSQL/TimescaleDB, no mocks. `strategies`, `risk`, `intelligence`, `marketdata`, `ai_gateway`, `signals`, `learning`, `research` remain empty, docstring-only packages — none of their subject matter exists yet (all explicitly excluded from this milestone).

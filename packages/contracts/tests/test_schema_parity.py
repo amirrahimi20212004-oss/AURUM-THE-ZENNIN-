@@ -19,6 +19,7 @@ import pytest
 
 from aurum_contracts.events import (
     CandleClosed,
+    DataQualityChanged,
     NoTradeRecorded,
     RunCompleted,
     SystemHalted,
@@ -28,6 +29,7 @@ from aurum_contracts.events import (
 from aurum_contracts.identifiers import (
     CandleId,
     CorrelationId,
+    DataRegionRef,
     FingerprintRef,
     HaltId,
     RecordId,
@@ -80,6 +82,19 @@ _CASES = [
             halt_id=HaltId("halt-1"),
             occurred_at=_CLOSE_TIME,
             reasons=("FEED_RESTORED",),
+        ),
+    ),
+    (
+        "data_quality_changed.v1.schema.json",
+        DataQualityChanged(
+            data_region=DataRegionRef(
+                "XAU/USD|L2|5m|2026-07-10T00:00:00+00:00/2026-07-10T12:00:00+00:00"
+            ),
+            layer="L2",
+            previous_state="verified",
+            new_state="suspect",
+            reasons=("MISSING_INTERVAL",),
+            occurred_at=_CLOSE_TIME,
         ),
     ),
 ]

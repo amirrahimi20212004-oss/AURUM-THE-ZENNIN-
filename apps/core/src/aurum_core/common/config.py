@@ -12,6 +12,7 @@ from functools import lru_cache
 _VALID_ENVIRONMENTS = frozenset({"dev", "staging", "prod"})
 _VALID_LOG_LEVELS = frozenset({"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"})
 _VALID_LOG_FORMATS = frozenset({"json", "console"})
+_VALID_MARKETDATA_ADAPTERS = frozenset({"fixture", "london_strategic_edge"})
 
 _ENV_PREFIX = "AURUM_"
 
@@ -41,6 +42,11 @@ class Settings:
     decisions_database_url: str = (
         "postgresql+psycopg://aurum_pipeline:aurum_pipeline@localhost:5432/aurum"
     )
+    marketdata_database_url: str = (
+        "postgresql+psycopg://aurum_marketdata:aurum_marketdata@localhost:5432/aurum"
+    )
+    marketdata_adapter: str = "fixture"
+    marketdata_lse_api_key: str | None = None
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -66,12 +72,18 @@ class Settings:
             "registry_database_url",
             "audit_database_url",
             "decisions_database_url",
+            "marketdata_database_url",
         ):
             value = getattr(self, field_name)
             if not value.startswith("postgresql+psycopg://"):
                 raise ValueError(
                     f"{field_name} must be a postgresql+psycopg:// URL, got {value!r}"
                 )
+        if self.marketdata_adapter not in _VALID_MARKETDATA_ADAPTERS:
+            raise ValueError(
+                f"{_ENV_PREFIX}MARKETDATA_ADAPTER must be one of "
+                f"{sorted(_VALID_MARKETDATA_ADAPTERS)}, got {self.marketdata_adapter!r}"
+            )
 
 
 def _load_env_file(path: str = ".env") -> dict[str, str]:
@@ -129,5 +141,18 @@ def get_settings() -> Settings:
             f"{_ENV_PREFIX}DECISIONS_DATABASE_URL",
             defaults.decisions_database_url,
             env_file_values,
+        ),
+        marketdata_database_url=_read(
+            f"{_ENV_PREFIX}MARKETDATA_DATABASE_URL",
+            defaults.marketdata_database_url,
+            env_file_values,
+        ),
+        marketdata_adapter=_read(
+            f"{_ENV_PREFIX}MARKETDATA_ADAPTER",
+            defaults.marketdata_adapter,
+            env_file_values,
+        ),
+        marketdata_lse_api_key=(
+            _read(f"{_ENV_PREFIX}MARKETDATA_LSE_API_KEY", "", env_file_values) or None
         ),
     )
