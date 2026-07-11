@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | ADR ID | ADR-0009 |
-| Status | **Proposed** — recorded by the implementing engineering session per ADR-0008's explicit request for a producer-owned follow-up; not self-approved. Revisit/ratify alongside the vendor decision record (`docs/06`). |
+| Status | **Approved** (ratified 2026-07-11). Originally recorded per ADR-0008's explicit request for a producer-owned follow-up, held as Proposed pending the vendor decision record. `docs/06-market-data-vendor-decision.md` now exists and confirms nothing about the vendor changes this construction (candle_id/DataRegionRef depend only on instrument/timeframe/timestamps/versions, not vendor internals) — ratified without changes. |
 | Date | 2026-07-10 |
 | Amends | Nothing directly; resolves the open item ADR-0008 left for "the actual *producers*" of `candle_id` and (per ADR-0006) the `data_region` field name/construction. |
 | Concerns | `packages/contracts.identifiers` (`CandleId`, new `DataRegionRef`); `apps/core/src/aurum_core/marketdata` (Milestone 2) |

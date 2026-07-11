@@ -10,40 +10,75 @@ requirement): application code does `from aurum_contracts import X`,
 never a submodule path.
 """
 
+from aurum_contracts.decimal_value import FEATURE_DECIMAL_CONTEXT, DecimalValue
 from aurum_contracts.events import (
     AurumEvent,
     CandleClosed,
     DataQualityChanged,
     NoTradeRecorded,
+    RegimeUpdated,
     RunCompleted,
     SystemHalted,
     SystemResumed,
     serialize_event,
 )
+from aurum_contracts.feature_vector import (
+    FeatureStatus,
+    FeatureValue,
+    FeatureValueEntry,
+    FeatureVector,
+    serialize_feature_vector,
+)
 from aurum_contracts.identifiers import (
     CandleId,
+    ClassificationRef,
     CorrelationId,
     DataRegionRef,
+    FeatureId,
+    FeatureVectorRef,
     FingerprintRef,
     HaltId,
+    ParameterId,
     RecordId,
 )
 from aurum_contracts.price import Price
+from aurum_contracts.regime import (
+    TIER_B_REGIMES,
+    RegimeId,
+    RegimeRecord,
+    serialize_regime_record,
+)
 
 __all__ = [
+    "FEATURE_DECIMAL_CONTEXT",
+    "TIER_B_REGIMES",
     "AurumEvent",
     "CandleClosed",
     "CandleId",
+    "ClassificationRef",
     "CorrelationId",
     "DataQualityChanged",
     "DataRegionRef",
+    "DecimalValue",
+    "FeatureId",
+    "FeatureStatus",
+    "FeatureValue",
+    "FeatureValueEntry",
+    "FeatureVector",
+    "FeatureVectorRef",
     "FingerprintRef",
     "HaltId",
     "NoTradeRecorded",
+    "ParameterId",
     "Price",
     "RecordId",
+    "RegimeId",
+    "RegimeRecord",
+    "RegimeUpdated",
     "RunCompleted",
     "SystemHalted",
     "SystemResumed",
     "serialize_event",
+    "serialize_feature_vector",
+    "serialize_regime_record",
 ]

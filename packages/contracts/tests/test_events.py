@@ -12,6 +12,7 @@ from aurum_contracts.events import (
     CandleClosed,
     DataQualityChanged,
     NoTradeRecorded,
+    RegimeUpdated,
     RunCompleted,
     SystemHalted,
     SystemResumed,
@@ -19,8 +20,10 @@ from aurum_contracts.events import (
 )
 from aurum_contracts.identifiers import (
     CandleId,
+    ClassificationRef,
     CorrelationId,
     DataRegionRef,
+    FeatureVectorRef,
     FingerprintRef,
     HaltId,
     RecordId,
@@ -101,6 +104,19 @@ def _make_data_quality_changed(**overrides: object) -> DataQualityChanged:
     return DataQualityChanged(**defaults)  # type: ignore[arg-type]
 
 
+def _make_regime_updated(**overrides: object) -> RegimeUpdated:
+    defaults: dict[str, object] = {
+        "regime": "bull_trend",
+        "evaluation_time": _CLOSE_TIME,
+        "feature_vector_ref": FeatureVectorRef("XAU/USD|2026-07-10T12:05:00+00:00|v1"),
+        "classification_ref": ClassificationRef(
+            "XAU/USD|v1|2026-07-10T12:05:00+00:00|v1|v1"
+        ),
+    }
+    defaults.update(overrides)
+    return RegimeUpdated(**defaults)  # type: ignore[arg-type]
+
+
 _FACTORIES = (
     _make_candle_closed,
     _make_run_completed,
@@ -108,6 +124,7 @@ _FACTORIES = (
     _make_system_halted,
     _make_system_resumed,
     _make_data_quality_changed,
+    _make_regime_updated,
 )
 
 
@@ -162,6 +179,7 @@ def test_every_event_has_a_schema_version(factory: object) -> None:
         (_make_system_halted, "SystemHalted"),
         (_make_system_resumed, "SystemResumed"),
         (_make_data_quality_changed, "DataQualityChanged"),
+        (_make_regime_updated, "RegimeUpdated"),
     ],
 )
 def test_every_event_has_a_stable_event_type(
@@ -452,3 +470,74 @@ def test_data_quality_changed_rejects_missing_required_field() -> None:
 def test_data_quality_changed_rejects_unknown_field() -> None:
     with pytest.raises(TypeError):
         _make_data_quality_changed(not_a_real_field="nope")
+
+
+# --- RegimeUpdated (Milestone 3) --------------------------------------------
+
+
+def test_regime_updated_constructs_with_valid_fields() -> None:
+    event = _make_regime_updated()
+    assert event.event_type == "RegimeUpdated"
+    assert event.regime == "bull_trend"
+
+
+def test_regime_updated_accepts_every_taxonomy_id_including_tier_b() -> None:
+    """Schema-level: Tier B (accumulation/distribution) occupies a stable
+    schema slot (ADR-0002) — the *contract* must accept it structurally.
+    Only the engine (intelligence.regime) enforces it is never actually
+    emitted; that is a separate, engine-level test."""
+    for regime_id in (
+        "bull_trend",
+        "bear_trend",
+        "bull_expansion",
+        "bear_expansion",
+        "balanced_range",
+        "compression",
+        "transition",
+        "uncertain",
+        "accumulation",
+        "distribution",
+    ):
+        assert _make_regime_updated(regime=regime_id).regime == regime_id
+
+
+def test_regime_updated_is_immutable() -> None:
+    event = _make_regime_updated()
+    with pytest.raises(dataclasses.FrozenInstanceError):
+        event.regime = "bear_trend"  # type: ignore[misc]
+
+
+def test_regime_updated_rejects_invalid_regime() -> None:
+    with pytest.raises(ValueError, match="regime"):
+        _make_regime_updated(regime="not_a_real_regime")
+
+
+def test_regime_updated_rejects_naive_evaluation_time() -> None:
+    with pytest.raises(ValueError, match="timezone-aware"):
+        _make_regime_updated(evaluation_time=datetime(2026, 7, 10, 12, 5))
+
+
+def test_regime_updated_rejects_non_utc_evaluation_time() -> None:
+    non_utc = datetime(2026, 7, 10, 12, 5, tzinfo=timezone(timedelta(hours=1)))
+    with pytest.raises(ValueError, match="must be UTC"):
+        _make_regime_updated(evaluation_time=non_utc)
+
+
+def test_regime_updated_rejects_empty_feature_vector_ref() -> None:
+    with pytest.raises(ValueError, match="feature_vector_ref"):
+        _make_regime_updated(feature_vector_ref=FeatureVectorRef(""))
+
+
+def test_regime_updated_rejects_empty_classification_ref() -> None:
+    with pytest.raises(ValueError, match="classification_ref"):
+        _make_regime_updated(classification_ref=ClassificationRef(""))
+
+
+def test_regime_updated_rejects_missing_required_field() -> None:
+    with pytest.raises(TypeError):
+        RegimeUpdated(regime="bull_trend", evaluation_time=_CLOSE_TIME)  # type: ignore[call-arg]
+
+
+def test_regime_updated_rejects_unknown_field() -> None:
+    with pytest.raises(TypeError):
+        _make_regime_updated(not_a_real_field="nope")

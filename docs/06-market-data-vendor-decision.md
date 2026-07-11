@@ -1,0 +1,117 @@
+# /docs/06-market-data-vendor-decision.md
+
+# Project Aurum — Market Data Vendor Decision Record
+
+| Field | Value |
+|---|---|
+| Document ID | DOC-06 |
+| Status | APPROVED-DRAFT — **B-01 partially resolved** (see §8: vendor identity/candidacy confirmed; live integration NOT confirmed) |
+| Version | 0.1.0 |
+| Resolves | B-01 (partially — see §8 acceptance steps for what remains), informs B-02, B-03 |
+| Written | 2026-07-11, during Milestone 3, as the pre-milestone blocker-resolution item its task required |
+
+Conventions: P-xx (DOC-02), B-xx (DOC-01 §7), PD-xx (DOC-01 §4), ADR-0003 (numeric determinism), docs/04 §2 (vendor adapter contract), `marketdata.adapters` (Milestone 2 implementation).
+
+---
+
+## 1. Purpose
+
+DOC-01 §7 B-01 ("Confirmed data vendor — live + historical XAU/USD; licensing") has blocked Phase 2 exit criteria since the roadmap was written. Milestone 2 built the vendor-neutral adapter architecture and a boundary-only `LondonStrategicEdgeAdapter` stub, explicitly deferring the vendor-confirmation question to this document. This document performs that evaluation, states plainly what is and is not verifiable without credentials, and resolves B-01 to the extent the evidence permits — no further, and no fabrication to close the gap artificially.
+
+## 2. The Naming Collision (resolve first, before any evaluation)
+
+Two entirely unrelated things share the phrase "London Strategic Edge" in this project's own history, and conflating them would corrupt this record:
+
+1. **PD-08** (`docs/01-vision-and-scope.md` §4): *"'London Strategic Edge' concept — Provisional only — not confirmed; nothing may depend on it."* Cross-referenced in `docs/14-strategy-trend-pullback.md` §14: *"no session filter (any London/NY-open bias — including the provisional 'London Strategic Edge', PD-08 — must arrive as evidence through validation, not assumption)."* **This is a trading-bias hypothesis** — an unconfirmed idea that price action around the London session open carries some exploitable directional tendency. It is a strategy-research concept, epistemic tier [H] in DOC-16 terms, and PD-08's "nothing may depend on it" is about **not assuming a session-open trading edge**, not about a data vendor.
+2. **The market-data vendor** evaluated in this document: `londonstrategicedge.com`, a real, independently operated market-data platform with a public REST/WebSocket API and an MIT-licensed Python client (`lse-data` on PyPI). This is the "intended v1 provider" this document's task explicitly names.
+
+These are unrelated by subject matter (a trading hypothesis vs. a data vendor) and unrelated by evidence (PD-08 has zero supporting research; the vendor is a real, verifiable company). The coincidence is almost certainly just that: a company trading under a name that also describes a folk-hypothesis about the London session. **This document does not resolve or touch PD-08.** PD-08 remains exactly as recorded — an unconfirmed trading-bias concept that "nothing may depend on it" — and any future strategy spec citing a London-open effect must still earn that citation through DOC-15 registration and validation, never by pointing at this vendor's name as if it were evidence.
+
+**Recommendation to the documentation owner:** rename PD-08's label (e.g., to "session-open directional bias hypothesis") to remove the string collision entirely. Left as-is only because renaming an existing PD entry is a documentation-governance decision this milestone's author should not make unilaterally without confirming the rename doesn't break any existing cross-reference silently.
+
+## 3. Vendor Overview (what is publicly confirmable, no credentials required)
+
+Source: `londonstrategicedge.com` (landing/data/API-documentation pages) and the `lse-data` PyPI package (MIT license, published by London Strategic Edge), independently verified during this and the prior milestone's research — not asserted from training-data memory.
+
+- **What it is**: a market-data platform ("Open Market Data and API") publishing REST + WebSocket access to a claimed 133 billion ticks across ~118,000 datasets: stocks, options (with greeks), forex, crypto, futures, ETFs, commodities, indices, government bond yields, and macro-economic series for 100+ countries.
+- **Coverage breadth stated**: 3,979 stocks with tick history, options prints across 3,186 US underlyings, 62 currency pairs, 58 cryptocurrencies, 54 futures, 25 ETFs, **23 commodities**, 19 indices, 202 government bond yield series, 14,640 macro series.
+- **Historical depth stated (by asset class, not instrument-specific)**: "US stocks back to 2003, FX to 2009, crypto to 2017, options prints to 2014, and 14,000+ economics series, some reaching back over a century." **No commodities-specific depth figure is published anywhere found** — XAU/USD's actual available history is not stated (see §5).
+- **Access tier**: one free API key; free tier permits "10 databank downloads per hour at up to 1,000,000 rows each," plus REST API and live WebSocket access. No paid-tier details are published anywhere found (existence, price, or what it adds).
+- **Client library**: `lse-data` (PyPI, MIT license): `from lse import LSE; client = LSE(api_key=...)`. Confirmed real methods/behaviour from its README: `client.stream(symbols)` (live ticks over WebSocket), `client.candles(symbol, resolution, start=...)` (OHLCV), `client.history(symbol)` (raw tick tape, whole-range pull), symbol format `"XAU/USD"`-style (slash-separated, confirmed via `"BTC/USD"`, `"EUR/USD"` examples), resolutions **"1s, 5s, 15s, 30s, 1m, 3m, 5m, 15m, 30m, 1h, 4h, 1d, 1w, 1mo"** (14 — matches the site's "fourteen resolutions" claim independently, a useful cross-check), tick object fields `symbol, price, bid, ask, volume, timestamp (ISO 8601), name, replay`, errors raised as `LSEError` with `.status`/`.message`, pagination via `start`/`end` windowing or `history()` for a full pull, and a `GET /vault/usage` endpoint mentioned in prose for checking quota (no host/scheme given).
+
+## 4. Required Credentials
+
+- **One API key** signs every call (`LSE(api_key=...)` or `LSE_API_KEY` environment variable). Obtained via a free signup at `londonstrategicedge.com/data`.
+- No credential of any kind is available in this implementation environment. Every statement below about "what the API actually returns" is therefore unverified — see §5.
+
+## 5. What Cannot Be Verified Without Credentials (stated exactly, per this document's mandate)
+
+Even with an API key in hand, the following are **not resolvable from public documentation alone** and would need live testing:
+
+1. **Base URL and REST endpoint paths.** No page found publishes them. The only concrete path fragment anywhere is `/vault/usage`, with no scheme/host. The `lse-data` SDK presumably knows its own base URL internally, but that is SDK-internal, not documented API surface a hand-rolled HTTP client could target without either using the SDK itself or reverse-engineering it from its source (not attempted — reverse-engineering an undisclosed API surface from decompiled/read SDK source and calling it "documented" would be exactly the fabrication this milestone prohibits).
+2. **Response JSON schema and field-level types for candles specifically.** The README states candles return "OHLCV format" and describes tick fields precisely, but never shows a literal example JSON payload for a candle response. Field names (`open`/`o`, `high`/`h`, etc.), presence/absence of a sequence number, and — critically —
+3. **Wire-level numeric precision.** Whether prices arrive as JSON numbers (parsed to native float by any standard JSON decoder), decimal strings, or something else is not stated anywhere public. This is the single most consequential unknown for Aurum: ADR-0003 requires exact, never-float price representation. If the vendor's wire format is a bare JSON number, a naive client integration would silently violate ADR-0003 the moment `json.loads` parses it. This can only be resolved by inspecting a real raw HTTP response body with valid credentials — not by reading documentation, because the documentation doesn't say.
+4. **Whether XAU/USD specifically is covered, at what resolutions, and how far back.** The site advertises "23 commodities" generically; gold is not named as an example anywhere found. The `symbol_format_example` used throughout Aurum's adapter code (`"XAU/USD"`) is an assumption based on the confirmed pattern for other instruments (`"BTC/USD"`, `"EUR/USD"`), not a confirmed gold-specific example.
+5. **Rate limits beyond the free tier's stated 10 downloads/hour, 1M rows/download.** No per-second/per-minute REST call rate is published; no WebSocket connection/subscription limits are published; no paid-tier rate schedule is published (existence of a paid tier itself is unconfirmed).
+6. **Whether ticks are genuinely available for XAU/USD**, as opposed to only OHLCV bars. The README shows tick examples for `"BTC/USD"`/`"EUR/USD"`-class instruments and states coverage spans forex and commodities together, but no example ties tick availability to commodities specifically.
+7. **SLA, uptime, support channel, and licensing terms for redistribution/commercial use** of downloaded data — not published anywhere found. "Free" is stated; the terms attached to that word are not.
+8. **Historical daily-candle boundary convention** (00:00 UTC vs. NY 5pm vs. some other cutover) — not published for any instrument. This is exactly the gap `docs/04` §5 flagged as depending on "vendor convention." Aurum has separately adopted its own internal convention for this (`docs/07-sessions-and-time.md` §9), which may or may not match whatever this vendor actually does internally — reconciliation requires the same live verification as items above.
+
+## 6. Symbols, Timeframes, Timestamp Semantics, Pricing Precision, Rate Limits, Historical Depth — Summary Table
+
+| Attribute | Status | Value / finding |
+|---|---|---|
+| Symbol format | Confirmed (by pattern, not gold-specific example) | Slash-separated, e.g. `"BTC/USD"`, `"EUR/USD"` → assumed `"XAU/USD"` for gold |
+| Timeframes/resolutions | Confirmed | `1s, 5s, 15s, 30s, 1m, 3m, 5m, 15m, 30m, 1h, 4h, 1d, 1w, 1mo` (14) |
+| Tick fields | Confirmed | `symbol, price, bid, ask, volume, timestamp (ISO 8601), name, replay` |
+| Timestamp format | Confirmed (string format only) | ISO 8601 string; UTC vs. offset-carrying not shown in any example; must be verified live |
+| Pricing precision (wire format) | **Not verifiable without credentials** | Unknown whether numeric JSON or decimal string (§5.3) — the ADR-0003-critical unknown |
+| Rate limits (free tier) | Confirmed | 10 databank downloads/hour, ≤1,000,000 rows/download |
+| Rate limits (REST/WebSocket call cadence) | Not published | Unknown |
+| Historical depth (asset-class general) | Confirmed | FX "to 2009"; no commodities-specific figure |
+| Historical depth (XAU/USD specific) | **Not published** | Unknown |
+| XAU/USD coverage at all | **Not published** | Assumed present ("23 commodities" claimed) but not demonstrated |
+| Authentication | Confirmed | Single API key, constructor arg or `LSE_API_KEY` env var |
+| Base URL / REST paths | **Not published** | Unknown — SDK-internal only |
+| Licensing / redistribution terms | Not published | Unknown |
+
+## 7. Adapter Architecture Consequence (already implemented, unchanged by this document)
+
+Per docs/04 §2 (vendor adapter contract) and PD-09 ("vendor adapter must be replaceable behind a stable interface"), Aurum's core never depends on this vendor directly. `marketdata.adapters.HistoricalMarketDataAdapter` is the only interface the rest of the system consumes; `LondonStrategicEdgeAdapter` (Milestone 2) implements that interface, declares capabilities sourced from §6 above, and **every data-fetching method raises `VendorAdapterUnavailableError` rather than guessing an endpoint or a payload shape** — this document's findings are exactly why that adapter is structured that way, and change nothing about that design. `FixtureFileAdapter` remains the only adapter any test or ingestion path actually exercises. This document does not propose changing that.
+
+**Explicit prohibition, restated for this document's own scope:** nothing in this record may be read as license to hardcode a guessed base URL, guessed endpoint path, or guessed response schema into `LondonStrategicEdgeAdapter` or anywhere else. Where §5 says "not verifiable without credentials," the correct engineering response is exactly what Milestone 2 already did — build the boundary, fail closed and explicitly, wait for real verification.
+
+## 8. B-01 Resolution
+
+**Partially resolved.** Specifically:
+
+- **RESOLVED**: London Strategic Edge is confirmed as a real, operating market-data vendor (not a fabrication, not confused with PD-08), with a public API and an official, MIT-licensed Python client. It is designated **Aurum's intended v1 provider candidate** — the vendor the project will attempt to integrate first when the acceptance steps below are satisfied. This is a real narrowing of B-01 (from "no vendor identified" to "one specific, named, real vendor with a credible integration path"), and directly informs PD-06/PD-07 (source resolution: the vendor's own resolution list, §6, is now a known constraint rather than an unknown).
+- **NOT RESOLVED**: B-01 cannot be marked fully closed because "confirmed" per DOC-01 §7's own definition ("Confirmed data vendor — live + historical XAU/USD; licensing") requires knowing that XAU/USD is actually served, at what depth, under what license, and — the hard architectural gate — with what numeric precision on the wire. None of those four are answerable from public documentation (§5 items 3, 4, 7, plus the base-URL gap that blocks even attempting to answer them).
+
+### Acceptance steps to fully resolve B-01 (explicit, actionable, none require guessing)
+
+1. Obtain a free API key (`londonstrategicedge.com/data`) and configure it via `AURUM_MARKETDATA_LSE_API_KEY` (already wired, Milestone 2).
+2. Using the official `lse-data` SDK (not a hand-rolled client against a guessed endpoint), request `candles("XAU/USD", "1d", start=...)` for a short recent window and **inspect the raw HTTP response body** (not just the SDK's parsed objects) to determine: (a) does XAU/USD resolve at all; (b) exact field names; (c) whether price fields are JSON numbers or strings on the wire.
+3. If prices arrive as decimal strings (or the raw bytes can be intercepted before any float-parsing layer): implement `LondonStrategicEdgeAdapter.fetch_historical_bars` for real, parsing via `Price.from_str`-compatible logic, never touching a parsed float. If prices arrive only as JSON numbers with no accompanying exact-string field: **this blocks direct integration** under ADR-0003 as currently written; escalate as a new blocker (a possible resolution would be a documented, explicitly-flagged precision-loss acceptance for this one vendor, which requires its own ADR amendment — not silently done here).
+4. Query `GET /vault/usage`-equivalent (via the SDK) to determine actual observed rate limits and confirm the 10/hour, 1M-row figures published are accurate and sufficient for the preferred research depth (PD-04: 2018-01-01 onward).
+5. Confirm actual XAU/USD historical depth by requesting the earliest available data and recording the true start date — update PD-04/PD-05 confidence accordingly.
+6. Record the vendor's actual daily-bar boundary convention (if daily bars are used) and reconcile against `docs/07-sessions-and-time.md` §9's Aurum-internal convention; amend either document if they conflict.
+7. Only after steps 2–6 succeed: flip `LondonStrategicEdgeAdapter`'s capability declaration and implement its data-fetching methods for real, with contract tests proving schema-identical L0 output versus `FixtureFileAdapter` (the Milestone 2 roadmap exit criterion). Until then, the adapter remains boundary-only by design, not by oversight.
+
+## 9. Consequences
+
+- DOC-01 §7 B-01 is updated: "vendor identity" sub-question resolved (this document); "confirmed... licensing" sub-question remains open pending §8's acceptance steps.
+- PD-06/PD-07 (source resolution) gain a concrete constraint: if London Strategic Edge is used, the finest available resolution is `1s` per §6 (pending XAU/USD-specific confirmation) — finer than PD-06's "tick or 1-second" preference would need the vendor's raw tick feed, whose commodities coverage is unconfirmed (§5.6).
+- No code changes result from this document. `marketdata.adapters.london_strategic_edge` remains exactly as Milestone 2 built it; this document is the evaluation Milestone 2 deferred, not a trigger for new adapter work.
+- PD-08 is explicitly untouched (§2) — a rename recommendation is recorded, not executed.
+
+## 10. Acceptance Criteria for This Document
+
+- [x] AC-06-1: London Strategic Edge evaluated as the intended v1 provider, with confirmed vs. unconfirmed facts separated explicitly (§3–§6).
+- [x] AC-06-2: The PD-08 naming collision is documented and distinguished; PD-08 itself is not modified (§2).
+- [x] AC-06-3: Every item in §5 states plainly that it cannot be verified without credentials — no guessed endpoint or response schema appears anywhere in this document.
+- [x] AC-06-4: The provider-neutral adapter architecture (docs/04 §2, PD-09) is restated as unchanged and binding (§7).
+- [x] AC-06-5: B-01 is resolved only to the extent evidence permits, with explicit, actionable acceptance steps for the remainder (§8) rather than a forced full closure.
+
+---
+*End of DOC-06.*

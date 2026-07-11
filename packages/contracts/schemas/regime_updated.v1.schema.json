@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "regime_updated.v1.schema.json",
+  "title": "RegimeUpdated",
+  "description": "A new regime classification has been produced (docs/03 §5.2, §5.4; DOC-17 §6, §8; Milestone 3). No correlation_id (ADR-0006, source/context event). classification_ref points at the full RegimeRecord (ADR-0011).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_type", "schema_version", "regime", "evaluation_time", "feature_vector_ref", "classification_ref"],
+  "properties": {
+    "event_type": { "const": "RegimeUpdated" },
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "regime": {
+      "type": "string",
+      "enum": ["bull_trend", "bear_trend", "bull_expansion", "bear_expansion", "balanced_range", "compression", "transition", "uncertain", "accumulation", "distribution"],
+      "description": "ADR-0002 ten-regime taxonomy. accumulation/distribution are Tier B (defined, disabled) — schema allows them, the v1 engine never emits them (enforced at the engine, not this schema)."
+    },
+    "evaluation_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC close time of the triggering 15m candle (ADR-0007)."
+    },
+    "feature_vector_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque identifier of the feature vector this classification consumed."
+    },
+    "classification_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "This engine's own internal audit identifier for the classification (ADR-0011) — not a pipeline correlation ID."
+    }
+  }
+}

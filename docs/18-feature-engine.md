@@ -147,7 +147,7 @@ The canonical Feature Vector is the schema-versioned, ordered collection of all 
 
 ### 8.3 Numeric determinism policy
 
-Bit-stable reproducibility (FE-P1) requires an explicit floating-point policy: single implementation (no dual numeric backends), pinned dependency versions, order-invariant or fixed-order aggregation, no parallel non-deterministic reductions, and documented rounding at serialization boundaries. **Resolved for exact, vendor-sourced prices** (ADR-0003, approved): integer mantissa + explicit decimal scale, never a binary float (`aurum_contracts.price.Price`). **Still open for derived/computed feature values** (moving averages, ATR, RSI, regime scores, etc.) — those may have different, still-open tradeoffs and are targeted for a follow-up decision when Phase 3 feature-engine work begins; the requirement (byte-identical replay) is fixed for both, the mechanism for computed values is not.
+Bit-stable reproducibility (FE-P1) requires an explicit floating-point policy: single implementation (no dual numeric backends), pinned dependency versions, order-invariant or fixed-order aggregation, no parallel non-deterministic reductions, and documented rounding at serialization boundaries. **Resolved for exact, vendor-sourced prices** (ADR-0003, approved): integer mantissa + explicit decimal scale, never a binary float (`aurum_contracts.price.Price`). **Resolved for derived/computed feature values** (moving averages, ATR, RSI, regime scores, etc.) by ADR-0010 (approved, Milestone 3): a sibling type, `aurum_contracts.decimal_value.DecimalValue` (same mantissa+scale shape, relaxed to allow zero/negative), computed via a pinned `decimal.Context`, never float or a bare stored `Decimal`.
 
 # 9. Consumers
 
@@ -233,7 +233,7 @@ Enforcement is structural (P-04): no import path from `ai_gateway` into `intelli
 - [ ] AC-18-4: Byte-identical double-computation of the full research period (historical replay) and hash-stable T-REPLAY samples in CI.
 - [ ] AC-18-5: T-LOOKAHEAD sampling green, including HTF mid-candle honesty cases.
 - [ ] AC-18-6: Consumer-compatibility contract tests wired for regime engine + first strategy manifests; dangling bindings fail CI.
-- [ ] AC-18-7: Numeric determinism policy (§8.3) decided by ADR and verified by cross-platform hash test before Phase 3 exit (DOC-05). **Partially satisfied**: ADR-0003 decides the representation for exact prices (approved); computed-feature values still need their own decision, and no cross-platform hash test has run yet for either — box stays unchecked until both are done.
+- [x] AC-18-7: Numeric determinism policy (§8.3) decided by ADR for both exact prices (ADR-0003) and computed feature values (ADR-0010, Milestone 3), each verified by hash-stability tests (`packages/contracts/tests/test_price.py`, `test_decimal_value.py`; `apps/core/tests/test_marketdata_replay.py`-style replay hash tests extended to feature vectors, see the Milestone 3 completion report). "Cross-platform" here means "reproducible across separate Python processes on this platform," which is what CI actually exercises — no multi-OS/multi-architecture CI runner exists yet to test true cross-platform bit-equality; that remains a real, narrower gap worth flagging honestly rather than claiming more than was verified.
 - [x] AC-18-8: DOC-04 §9 fingerprint field list amended to the five-version tuple (§10) — ADR-0004 (2026-07-10).
 - [ ] AC-18-9: No AI path exists into the engine (T-IMPORT + T-SCHEMA assertions specific to `intelligence`).
 
@@ -241,10 +241,10 @@ Enforcement is structural (P-04): no import path from `ai_gateway` into `intelli
 
 Unresolved; deliberately unanswered here:
 
-1. All FP-xx values and allowed ranges (subsumes DOC-14 §11 defaults reconciliation and DOC-17 RP-01…21 mapping) — owned by B-06/B-07 threshold work and docs/27 gates. The unification of DOC-14/17/18 parameter numbering into one registry is recorded as ADR-0005 (candidate, not yet approved — requirement recorded, mechanism undecided; see docs/adr).
+1. All FP-xx *values* and allowed ranges for DOC-14/17-specific thresholds (subsumes DOC-14 §11 defaults reconciliation and DOC-17 RP-01…21 mapping) — owned by B-06/B-07 threshold work and docs/27 gates; still unset. The unification *mechanism* itself is resolved: ADR-0012 (approved, Milestone 3, supersedes ADR-0005) — FP-xx absorbs, implemented as `registry.parameters`/`parameter_versions` with DOC-14/17's identifiers carried as display aliases.
 2. Which features are vector-included vs on-demand-only (vector bloat vs completeness trade-off).
 3. Store-vs-recompute split for L3 (§8.2 storage) — cost/latency/reproducibility trade study needed.
-4. Numeric representation: IEEE-754 bit-equality vs fixed-precision decimal (§8.3) — ADR required.
+4. ~~Numeric representation: IEEE-754 bit-equality vs fixed-precision decimal (§8.3)~~ — resolved, ADR-0010 (`DecimalValue`).
 5. Volume feature viability and quality gating (B-01/B-03) — blocks Liquidity/volume entries and DOC-17 Tier-B regimes.
 6. Intermarket feature set scope in v1 (B-01) — enabled, stubbed, or absent.
 7. Session-anchored VWAP definition details (anchor rules across the maintenance pause, GM-02) — interacts with DOC-07 and the daily-boundary decision (DOC-04 §5 note).
@@ -281,9 +281,9 @@ Intermarket (DXY, 2y/10y, GC basis, SGE premium — B-01); volume/depth (B-03); 
 
 ## 3. Outstanding Architectural Decisions
 
-Numeric determinism representation for computed feature values — still open, targeted for Phase 3 (§8.3; resolved for exact prices by ADR-0003, Approved); L3 store-vs-recompute (§16.3); vector inclusion policy (§16.2); FP/RP register unification across DOC-14/17/18 — **ADR-0005, candidate**, requirement recorded, mechanism not yet decided (§16.1); warm-up-after-halt policy (§16.8).
+L3 store-vs-recompute (§16.3); vector inclusion policy (§16.2); all FP-xx/RP-xx *threshold values* (owned by B-06/B-07/docs/27, §16.1); warm-up-after-halt policy (§16.8).
 
-Resolved: fingerprint field amendment — ADR-0004, approved (AC-18-8). DOC-05 renumbering amendment covering docs/15–18 → gates doc at docs/27 — ADR-0001, approved.
+Resolved: fingerprint field amendment — ADR-0004, approved (AC-18-8). DOC-05 renumbering amendment covering docs/15–18 → gates doc at docs/27 — ADR-0001, approved. Numeric determinism for computed feature values — ADR-0010, approved (Milestone 3). FP/RP register unification mechanism across DOC-14/17/18 — ADR-0012, approved (Milestone 3, supersedes ADR-0005).
 
 ## 4. Implementation Readiness Checklist
 

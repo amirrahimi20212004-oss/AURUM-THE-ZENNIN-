@@ -1,4 +1,23 @@
-aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 13 contracts, all currently kept). Schema ownership: docs/03 §3.
+aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 14 contracts, all currently kept). Schema ownership: docs/03 §3.
+
+## Status (Milestone 3 — Deterministic Analytics, Feature Engine Foundation, and Market Regime Research Infrastructure)
+
+`intelligence` and `research` are now implemented (see each module's own README for full status). Summary:
+
+- **Feature engine (DOC-18), operational:** the authoritative `(feature_id, version)` registry, ten mechanical foundational features (candle return, true range, rolling range, candle body/wicks, distance from previous extrema, session context, rolling data availability), `FeatureEngine` orchestration producing immutable, content-hashed, lineage-bearing `FeatureVector`s (idempotent on `feature_vector_ref`, T-REPLAY-safe), and `FeatureView` for read-only time-bounded access to already-persisted values.
+- **Regime engine (DOC-17), infrastructure only, not operational:** `RegimeEngine.classify` implements the exact documented pure-function interface but always returns `"uncertain"` — B-06 (every RP-xx threshold) is open, so there is no condition set to evaluate. Tier B (`accumulation`/`distribution`) is structurally unreachable, not merely disabled.
+- **Numeric determinism:** ADR-0010 introduces `DecimalValue` (mantissa+scale, exact decimal arithmetic under a pinned `Context`) for computed feature/regime values, extending ADR-0003's determinism discipline from raw vendor prices to derived analytics without touching `Price` itself.
+- **Parameter registry:** ADR-0012 unifies DOC-14/17/18's FP-xx/RP-xx/bare-name parameter references into one `registry.parameters`/`parameter_versions` mechanism (supersedes ADR-0005). Only mechanical computation parameters (rolling-window length) are actually valued this milestone — no trading threshold is set.
+- **Research substrate:** `research` implements DOC-15 §4's hypothesis registration and an immutable, content-hashed dataset-snapshot mechanism (`intelligence.snapshots`, re-exported from `research` — building a snapshot needs `marketdata` access, which the import matrix does not grant `research` directly) plus a holdout-region read gate (DOC-15 §5.4). No experiment tracker, trial accounting, or promotion governance — nothing exists yet for those to attach to.
+- **Sessions/time (docs/07):** full mechanical `zoneinfo`-based session/DST implementation in `intelligence.sessions` — London/NY/Asian windows, overlap, weekend closure, daily-candle boundary (Aurum's own convention, pending vendor reconciliation). Zero trading-edge claims.
+
+**Blocked/partial, by design, not oversight:**
+- B-01 (vendor): partially resolved by `docs/06` — public-documentation facts only; credential-gated details remain unverified.
+- B-06 (regime thresholds): open — this is *why* the regime engine has no condition logic at all.
+- B-08 (sessions/DST): partially resolved by `docs/07`; the Opening Drive research question is explicitly left open (docs/07 §11).
+- Import matrix gap discovered and fixed: `apps/core/pyproject.toml`'s import-linter contracts did not previously forbid `marketdata` from reaching `intelligence` (now added to an existing contract), nor `research` from directly importing `marketdata` (now a new, direct-imports-only contract — `research` legitimately reaches `marketdata` *transitively* through `intelligence`, which the matrix does allow it to import; docs/03 §4 itself is otherwise unchanged).
+
+See the Milestone 3 completion report for the full file-by-file summary, documentation decisions, and acceptance-criterion checklist.
 
 ## Status (Milestone 2 — XAU/USD Market Data Foundation and Deterministic Replay)
 

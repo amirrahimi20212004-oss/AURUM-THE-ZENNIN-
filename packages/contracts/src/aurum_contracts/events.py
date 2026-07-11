@@ -11,17 +11,20 @@ Documentary basis: docs/03 §§5.2-5.4, docs/04 §§5 and 9, ADR-0003
 (numeric determinism representation), ADR-0006 (correlation-ID/identifier
 semantics), ADR-0007 (timestamp semantics).
 
-Scope: these five Phase 1 events plus `DataQualityChanged` (docs/03 §5.4
-"Earliest phase" = Phase 2, added Milestone 2 for the marketdata
-integrity service). The remaining six named v1 events are not
-implemented here — no producer or consumer exists yet for any of them.
-`TickReceived` is deliberately also not implemented: Milestone 2's
-ingestion path is OHLC-bar-shaped (FR-DATA-03 sanctions building candles
-"from stored ticks/lower-timeframe data" — the latter is what every
-adapter in this milestone actually supplies), not tick-shaped, and no
-confirmed vendor tick contract exists to bind a schema to (see the
-Milestone 2 completion report for the full B-01 vendor-blocker
-discussion).
+Scope: these five Phase 1 events, plus `DataQualityChanged` (Milestone
+2, marketdata integrity service), plus `RegimeUpdated` (Milestone 3,
+regime research infrastructure — docs/03 §5.4 "Earliest phase" = Phase
+4, built ahead of that placement for the same reason Milestone 2 built
+`SimulatedClock`/replay ahead of its roadmap slot: this milestone's task
+explicitly scopes regime *infrastructure*). The remaining five named v1
+events are not implemented here — no producer or consumer exists yet for
+any of them. `TickReceived` is deliberately also not implemented:
+Milestone 2's ingestion path is OHLC-bar-shaped (FR-DATA-03 sanctions
+building candles "from stored ticks/lower-timeframe data" — the latter
+is what every adapter in this milestone actually supplies), not
+tick-shaped, and no confirmed vendor tick contract exists to bind a
+schema to (see the Milestone 2 completion report for the full B-01
+vendor-blocker discussion).
 
 `CandleClosed.open/high/low/close` are `Price`-typed (ADR-0003, Approved
 — integer mantissa + explicit decimal scale, never a binary float).
@@ -34,14 +37,17 @@ from typing import Literal, get_args
 
 from aurum_contracts.identifiers import (
     CandleId,
+    ClassificationRef,
     CorrelationId,
     DataRegionRef,
+    FeatureVectorRef,
     FingerprintRef,
     HaltId,
     RecordId,
     require_nonempty_identifier,
 )
 from aurum_contracts.price import Price
+from aurum_contracts.regime import RegimeId
 from aurum_contracts.time import require_utc
 
 _Timeframe = Literal["1m", "5m", "15m", "1h", "4h", "D"]
@@ -55,6 +61,8 @@ _INTEGRITY_STATE_VALUES = frozenset(get_args(_IntegrityState))
 
 _DataLayer = Literal["L0", "L1", "L2"]
 _DATA_LAYER_VALUES = frozenset(get_args(_DataLayer))
+
+_REGIME_ID_VALUES = frozenset(get_args(RegimeId))
 
 _SCHEMA_VERSION = "1.0.0"
 
@@ -317,6 +325,51 @@ class DataQualityChanged:
         require_utc(self.occurred_at, field_name="occurred_at")
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class RegimeUpdated:
+    """A new regime classification has been produced (docs/03 §5.2, §5.4;
+    DOC-17 §6, §8; Milestone 3).
+
+    Producer: regime engine (`intelligence.regime`). Consumer: pipeline
+    (strategy gating — not wired in this milestone, no strategies exist).
+    No `correlation_id` (ADR-0006): a source/context event, causally
+    precedes any pipeline run that consults it, and is not itself
+    produced by one. `classification_ref` (ADR-0011) points at the full
+    `RegimeRecord`; this event carries only what is needed to identify,
+    order, and locate that record (ADR-0006's "records carry full
+    detail, events carry only what's needed" principle) — `regime` is
+    included directly since consumers gating on it (a future pipeline)
+    need it without a second lookup, mirroring how `outcome` is inlined
+    on `RunCompleted` alongside its own `fingerprint_ref`.
+    """
+
+    event_type: Literal["RegimeUpdated"] = "RegimeUpdated"
+    schema_version: str = _SCHEMA_VERSION
+    regime: RegimeId
+    evaluation_time: datetime
+    feature_vector_ref: FeatureVectorRef
+    classification_ref: ClassificationRef
+
+    def __post_init__(self) -> None:
+        _validate_envelope(
+            event_type=self.event_type,
+            expected_event_type="RegimeUpdated",
+            schema_version=self.schema_version,
+        )
+        if self.regime not in _REGIME_ID_VALUES:
+            raise ValueError(
+                f"regime must be one of {sorted(_REGIME_ID_VALUES)}, "
+                f"got {self.regime!r}"
+            )
+        require_utc(self.evaluation_time, field_name="evaluation_time")
+        require_nonempty_identifier(
+            self.feature_vector_ref, field_name="feature_vector_ref"
+        )
+        require_nonempty_identifier(
+            self.classification_ref, field_name="classification_ref"
+        )
+
+
 AurumEvent = (
     CandleClosed
     | RunCompleted
@@ -324,6 +377,7 @@ AurumEvent = (
     | SystemHalted
     | SystemResumed
     | DataQualityChanged
+    | RegimeUpdated
 )
 
 

@@ -25,6 +25,16 @@ _DB_DEPENDENT_FILES = {
     "test_marketdata_lineage.py",
     "test_marketdata_schema_grants.py",
     "test_marketdata_migration.py",
+    "test_intelligence_feature_registry.py",
+    "test_intelligence_engine.py",
+    "test_intelligence_feature_view.py",
+    "test_intelligence_regime_persistence.py",
+    "test_intelligence_schema_grants.py",
+    "test_intelligence_migration.py",
+    "test_registry_parameters.py",
+    "test_research_hypotheses.py",
+    "test_research_snapshots.py",
+    "test_research_schema_grants.py",
 }
 
 

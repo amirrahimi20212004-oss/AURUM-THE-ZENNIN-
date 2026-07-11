@@ -47,6 +47,12 @@ class Settings:
     )
     marketdata_adapter: str = "fixture"
     marketdata_lse_api_key: str | None = None
+    intelligence_database_url: str = (
+        "postgresql+psycopg://aurum_intelligence:aurum_intelligence@localhost:5432/aurum"
+    )
+    research_database_url: str = (
+        "postgresql+psycopg://aurum_research:aurum_research@localhost:5432/aurum"
+    )
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -73,6 +79,8 @@ class Settings:
             "audit_database_url",
             "decisions_database_url",
             "marketdata_database_url",
+            "intelligence_database_url",
+            "research_database_url",
         ):
             value = getattr(self, field_name)
             if not value.startswith("postgresql+psycopg://"):
@@ -154,5 +162,15 @@ def get_settings() -> Settings:
         ),
         marketdata_lse_api_key=(
             _read(f"{_ENV_PREFIX}MARKETDATA_LSE_API_KEY", "", env_file_values) or None
+        ),
+        intelligence_database_url=_read(
+            f"{_ENV_PREFIX}INTELLIGENCE_DATABASE_URL",
+            defaults.intelligence_database_url,
+            env_file_values,
+        ),
+        research_database_url=_read(
+            f"{_ENV_PREFIX}RESEARCH_DATABASE_URL",
+            defaults.research_database_url,
+            env_file_values,
         ),
     )

@@ -168,7 +168,7 @@ stateDiagram-v2
 | `condition_trace` | Machine-readable reason codes: which conditions fired/failed per candidate regime (RE-P3) |
 | `scores` | Per-regime rule-satisfaction summary (explainability aid; **not** a probability — RE-P10 language rule) |
 | `previous_regime`, `dwell_count`, `from_regime` (if Transition) | Hysteresis state |
-| `correlation_id` | Audit |
+| `classification_ref` | Audit — this engine's own internal, deterministically-constructed identifier for this classification (not a pipeline correlation ID; the field was renamed from `correlation_id` — see ADR-0006's "Conflict discovered" note and ADR-0011, which resolves it) |
 
 Consumers: pipeline (strategy gating), strategy inputs (read-only record), research (conditioning variable), UI regime panel, AI agents (read-only context — may *explain* the condition trace, never influence it, P-04).
 

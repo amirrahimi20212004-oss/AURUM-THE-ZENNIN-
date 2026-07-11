@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | ADR ID | ADR-0005 |
-| Status | **Candidate — not approved.** Requirement recorded; numbering/implementation approach not yet decided. |
+| Status | **Superseded by ADR-0012 (2026-07-11)** for the "which mechanism" question — FP-xx absorbs, implemented as `registry.parameters`/`parameter_versions`. Retained as the historical record of the requirement (DOC-02 P-06 spirit: ADRs are not rewritten). |
 | Date opened | 2026-07-10 |
 | Concerns | `docs/14-strategy-trend-pullback.md` §11 (strategy parameters); `docs/17-market-regime-engine.md` §4.3 (RP-xx register); `docs/18-feature-engine.md` §5 (FP-xx register) |
 

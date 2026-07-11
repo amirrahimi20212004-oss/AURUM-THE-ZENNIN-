@@ -16,6 +16,18 @@ explicitly deferred this field's name to "the marketdata/integrity
 implementation ticket" (docs/03 §5.4); its concrete construction is
 recorded by ADR-0009, owned by `marketdata` (the producer), same pattern
 as `candle_id`.
+
+`FeatureId` (Milestone 3, DOC-18 §5) is a feature's stable registry
+identifier, e.g. `"F-VOL-001"` — never reused, even after deprecation.
+`FeatureVectorRef` (Milestone 3, DOC-18 §8.1) identifies one assembled
+feature vector `(instrument, evaluation_time, vector_schema_version)`;
+construction is owned by `intelligence` (the producer), same pattern as
+`candle_id` (ADR-0009). `ClassificationRef` (Milestone 3, ADR-0011)
+identifies one Regime Record — the regime engine's own internal audit
+identifier, renamed from the `correlation_id` `docs/17` §8 originally
+(incorrectly) used; it is not a pipeline correlation ID (ADR-0006).
+`ParameterId` (Milestone 3, ADR-0012) is a parameter's stable global
+identifier in the unified FP-xx registry, e.g. `"FP-0001"`.
 """
 
 from typing import NewType
@@ -26,6 +38,10 @@ CandleId = NewType("CandleId", str)
 RecordId = NewType("RecordId", str)
 FingerprintRef = NewType("FingerprintRef", str)
 DataRegionRef = NewType("DataRegionRef", str)
+FeatureId = NewType("FeatureId", str)
+FeatureVectorRef = NewType("FeatureVectorRef", str)
+ClassificationRef = NewType("ClassificationRef", str)
+ParameterId = NewType("ParameterId", str)
 
 
 def require_nonempty_identifier(value: str, *, field_name: str) -> str:
