@@ -8,8 +8,15 @@ Public interface — import from here, not the submodules directly.
 """
 
 from aurum_core.intelligence.engine import (
+    ATR_PERIOD_PARAMETER_ID,
+    ATR_PERIOD_PARAMETER_VERSION,
     CURRENT_FEATURE_ENGINE_VERSION,
+    DEFAULT_ATR_PERIOD,
+    DEFAULT_EMA_PERIOD,
     DEFAULT_ROLLING_LOOKBACK,
+    EMA_BURN_IN_MULTIPLE,
+    EMA_PERIOD_PARAMETER_ID,
+    EMA_PERIOD_PARAMETER_VERSION,
     FEATURE_IDS_IN_CANONICAL_ORDER,
     FEATURE_VECTOR_SCHEMA_VERSION,
     ROLLING_LOOKBACK_PARAMETER_ID,
@@ -31,6 +38,13 @@ from aurum_core.intelligence.feature_view import (
 from aurum_core.intelligence.identity import (
     compute_classification_ref,
     compute_feature_vector_ref,
+)
+from aurum_core.intelligence.news import (
+    EMPTY_CALENDAR,
+    EventSeverity,
+    NewsContext,
+    NewsEvent,
+    evaluate_news_context,
 )
 from aurum_core.intelligence.regime import (
     CURRENT_REGIME_ENGINE_VERSION,
@@ -61,11 +75,19 @@ from aurum_core.intelligence.snapshots import create_feature_regime_snapshot
 
 __all__ = [
     "ASIAN_SESSION",
+    "ATR_PERIOD_PARAMETER_ID",
+    "ATR_PERIOD_PARAMETER_VERSION",
     "CURRENT_FEATURE_ENGINE_VERSION",
     "CURRENT_REGIME_ENGINE_VERSION",
     "CURRENT_TAXONOMY_VERSION",
     "DAILY_CANDLE_BOUNDARY_LOCAL_TIME",
+    "DEFAULT_ATR_PERIOD",
+    "DEFAULT_EMA_PERIOD",
     "DEFAULT_ROLLING_LOOKBACK",
+    "EMA_BURN_IN_MULTIPLE",
+    "EMA_PERIOD_PARAMETER_ID",
+    "EMA_PERIOD_PARAMETER_VERSION",
+    "EMPTY_CALENDAR",
     "FEATURE_IDS_IN_CANONICAL_ORDER",
     "FEATURE_VECTOR_SCHEMA_VERSION",
     "LONDON_SESSION",
@@ -75,9 +97,12 @@ __all__ = [
     "ROLLING_LOOKBACK_PARAMETER_ID",
     "ROLLING_LOOKBACK_PARAMETER_VERSION",
     "UNCONFIGURED_REGIME_CONFIG_VERSION",
+    "EventSeverity",
     "FeatureEngine",
     "FeatureRegistrationError",
     "FeatureView",
+    "NewsContext",
+    "NewsEvent",
     "RegimeEngine",
     "ServedFeatureValue",
     "SessionId",
@@ -89,6 +114,7 @@ __all__ = [
     "compute_feature_vector_ref",
     "create_feature_regime_snapshot",
     "daily_candle_boundary_utc",
+    "evaluate_news_context",
     "get_feature_definition",
     "get_latest_regime_record",
     "is_weekend_closure",

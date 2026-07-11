@@ -1,21 +1,23 @@
 """Ultron Coordinator: per-candle state machine (docs/03 §5.3).
 
-Milestone 4 makes strategy invocation and risk evaluation real (Milestone
-1's `NotImplementedError` guard for a nonempty strategy registry is
-gone): `CandleClosed` -> run opened (audit) -> data-availability gate ->
-strategy invocation (one evaluation per enabled strategy, first
-`SetupCandidate` wins) -> risk evaluation -> either `NoTradeRecorded` /
-`CandidateVetoed` (audit-only, no dedicated bus event — `signals` does
-not exist) / `CandidateApproved` -> `trade_sink` -> reproducibility
-fingerprint -> run closed (audit) -> `RunCompleted` published.
+Milestone 5 makes this the **multi-strategy Opportunity Engine**:
+`CandleClosed` -> run opened (audit) -> data-availability gate ->
+Strategy Eligibility Engine (`pipeline.eligibility`, one decision per
+*registered* strategy, always with reason codes) -> strategy invocation
+(every eligible strategy evaluates independently — no "first wins"
+short-circuit) -> Candidate Validation (`pipeline.validation`, every
+candidate persisted regardless of outcome) -> Opportunity Ranking
+Engine (`pipeline.ranking`, at most one winner) -> risk evaluation on
+the winner only -> `NoTradeRecorded` / `CandidateVetoed` / trade_sink ->
+reproducibility fingerprint -> run closed (audit) -> `RunCompleted`.
 
-This is the *one* code path live and backtest processing share (P-03) —
-`research.backtest` drives this exact class over `HistoricalReplayer`
-+ `SimulatedClock`; nothing here branches on `clock.mode` to change a
-decision. What legitimately differs between live and backtest is
-injected: `trade_sink` (§ `pipeline.trade_sink.TradeSink`) is a Signal
-Publisher live (not built — out of scope) and
-`research.execution.ExecutionSimulator` in backtests.
+This is still the *one* code path live and backtest processing share
+(P-03) — `research.backtest` drives this exact class over
+`HistoricalReplayer` + `SimulatedClock`; nothing here branches on
+`clock.mode` to change a decision, except the one place the Eligibility
+Engine is *designed* to: `clock.mode == "real"` is what makes a
+research-only `activation_state` (Trend Pullback's, permanently) fail
+closed, never a branch in this file.
 
 AI advisory review (docs/03 §5.3's `AG` step) is not implemented:
 `ai_gateway` does not exist and is unreachable from this module by
@@ -25,6 +27,7 @@ pass, exactly like Milestone 1's original health-gates comment.
 
 from collections.abc import Mapping
 from datetime import timedelta
+from typing import Any, cast
 
 from aurum_contracts import (
     CandleClosed,
@@ -43,25 +46,45 @@ from aurum_core.common.eventbus import EventBus
 from aurum_core.common.identifiers import new_id
 from aurum_core.intelligence import (
     CURRENT_FEATURE_ENGINE_VERSION,
+    EMPTY_CALENDAR,
     FEATURE_VECTOR_SCHEMA_VERSION,
     FeatureEngine,
     RegimeEngine,
     build_feature_view,
+    classify_session,
+    evaluate_news_context,
     get_latest_regime_record,
     persist_regime_record,
 )
 from aurum_core.marketdata import TIMEFRAME_SECONDS, build_market_view
+from aurum_core.pipeline.candidates import (
+    EvaluatedSetupCandidate,
+    evaluate_candidate_reference,
+)
+from aurum_core.pipeline.eligibility import (
+    EligibilityContext,
+    EligibilityResult,
+    evaluate_eligibility,
+)
 from aurum_core.pipeline.fingerprint import ReproducibilityFingerprint
+from aurum_core.pipeline.ranking import RankingCandidateInput, rank_opportunities
 from aurum_core.pipeline.repository import (
+    list_setup_candidates_for_strategy,
+    record_eligibility_result,
     record_fingerprint,
     record_no_trade,
+    record_ranking_result,
     record_risk_decision_ref,
     record_setup_candidate,
+    record_validation_result,
 )
 from aurum_core.pipeline.trade_sink import TradeSink
+from aurum_core.pipeline.validation import ValidationContext, validate_candidate
 from aurum_core.registry import (
     ensure_phase1_empty_configuration_version,
     get_configuration_version_payload,
+    get_latest_strategy_state,
+    get_strategy,
 )
 from aurum_core.risk import RiskApproval, RiskEvaluator, RiskVeto, persist_risk_decision
 from aurum_core.strategies.framework import NoTrade, StrategyContext, StrategyInterface
@@ -173,9 +196,18 @@ class UltronCoordinator:
         )
         persist_regime_record(record=regime_record, instrument=self._instrument)
 
-        candidate = None
+        session_id = classify_session(event.close_time)
+        news_context = evaluate_news_context(
+            evaluation_time=event.close_time, calendar=EMPTY_CALENDAR
+        )
+        regime_id = regime_record.regime
+
+        eligible_candidates: list[EvaluatedSetupCandidate] = []
+        ranking_inputs: list[RankingCandidateInput] = []
+        no_trade_reason_codes: list[str] = []
         last_strategy_ref = ""
-        no_trade_reason_codes: tuple[str, ...] = ()
+        known_setup_ids_this_run: set[str] = set()
+
         for strategy_id in enabled_strategy_ids:
             if strategy_id not in self._strategy_registry:
                 raise KeyError(
@@ -184,6 +216,77 @@ class UltronCoordinator:
                 )
             strategy = self._strategy_registry[strategy_id]
             last_strategy_ref = f"{strategy.strategy_id}:{strategy.strategy_version}"
+
+            registration: Mapping[str, Any] | None
+            state: Mapping[str, Any] | None
+            try:
+                registration = get_strategy(
+                    strategy_id=strategy.strategy_id, version=strategy.strategy_version
+                )
+            except LookupError:
+                registration = None
+                state = None
+                eligibility = EligibilityResult(
+                    strategy_id=strategy.strategy_id,
+                    strategy_version=strategy.strategy_version,
+                    status="unavailable",
+                    reason_codes=("NOT_REGISTERED",),
+                )
+            else:
+                state = get_latest_strategy_state(
+                    strategy_id=strategy.strategy_id, version=strategy.strategy_version
+                )
+                feature_statuses = {
+                    feature_id: (
+                        served.entry.status
+                        if (
+                            served := feature_view.feature(
+                                feature_id=feature_id,
+                                version="v1",
+                                instrument=self._instrument,
+                            )
+                        )
+                        is not None
+                        else "UNAVAILABLE"
+                    )
+                    for feature_id in registration["required_features"]
+                }
+                eligibility = evaluate_eligibility(
+                    registration=registration,
+                    state=state,
+                    clock_mode=self._clock.mode,
+                    context=EligibilityContext(
+                        regime=regime_id,
+                        session=session_id,
+                        feature_statuses=feature_statuses,
+                        data_quality_ok=True,
+                        news_context=news_context,
+                    ),
+                )
+
+            record_eligibility_result(
+                correlation_id=correlation_id,
+                strategy_id=eligibility.strategy_id,
+                strategy_version=eligibility.strategy_version,
+                status=eligibility.status,
+                reason_codes=eligibility.reason_codes,
+            )
+            audit.record_event(
+                correlation_id=correlation_id,
+                event_type="EligibilityEvaluated",
+                payload={
+                    "strategy_id": eligibility.strategy_id,
+                    "status": eligibility.status,
+                    "reason_codes": list(eligibility.reason_codes),
+                },
+            )
+            if eligibility.status != "eligible":
+                no_trade_reason_codes.extend(eligibility.reason_codes)
+                continue
+            assert (
+                registration is not None and state is not None
+            )  # guaranteed by "eligible"
+
             context = StrategyContext(
                 instrument=self._instrument,
                 evaluation_time=event.close_time,
@@ -195,21 +298,118 @@ class UltronCoordinator:
             )
             output = strategy.evaluate(context)
             if isinstance(output, NoTrade):
-                no_trade_reason_codes = output.reason_codes
+                no_trade_reason_codes.extend(output.reason_codes)
                 continue
-            candidate = output
-            break
 
-        if candidate is None:
+            candidate = output
+            evaluated = evaluate_candidate_reference(
+                candidate=candidate, correlation_id=correlation_id
+            )
+
+            # DOC-14 C-08/OD-6's "one attempt per leg" is a *cross-cycle*
+            # check (has this leg ever produced a candidate before?) — the
+            # strategy itself is stateless (DOC-14 §6 P-01), so this
+            # history is its only memory. Exact-hash duplicates
+            # (`known_setup_ids`), by contrast, are only checked *within
+            # this run* (candidates proposed by earlier strategies in
+            # this same cycle) — an identical price setup recurring in a
+            # later, independent cycle is a new opportunity, not a
+            # duplicate of one from the past.
+            prior_leg_refs = [
+                cast("tuple[str, ...]", row["source_candle_ids"])
+                for row in list_setup_candidates_for_strategy(strategy.strategy_id)
+            ]
+            known_leg_keys = frozenset(
+                (strategy.strategy_id, leg_refs[0], leg_refs[1])
+                for leg_refs in prior_leg_refs
+                if len(leg_refs) >= 2
+            )
+            record_setup_candidate(correlation_id=correlation_id, candidate=candidate)
+
+            validation = validate_candidate(
+                candidate=evaluated,
+                registration=registration,
+                context=ValidationContext(
+                    current_time=event.close_time,
+                    regime=regime_id,
+                    session=session_id,
+                    feature_statuses=feature_statuses,
+                    data_quality_ok=True,
+                    news_context=news_context,
+                    account_restricted=False,
+                    risk_profile_version=self._risk_evaluator.risk_profile_version,
+                    known_setup_ids=frozenset(known_setup_ids_this_run),
+                    known_leg_keys=known_leg_keys,
+                ),
+            )
+            known_setup_ids_this_run.add(evaluated.setup_id)
+            record_validation_result(
+                correlation_id=correlation_id,
+                setup_id=validation.setup_id,
+                strategy_id=validation.strategy_id,
+                strategy_version=validation.strategy_version,
+                status=validation.status,
+                reason_codes=validation.reason_codes,
+            )
+            if validation.status != "accepted":
+                no_trade_reason_codes.extend(validation.reason_codes)
+                continue
+
+            eligible_candidates.append(evaluated)
+            ranking_inputs.append(
+                RankingCandidateInput(
+                    evaluated=evaluated,
+                    validation_status=state["validation_status"],
+                    health_state=state["health_state"],
+                    news_in_blackout=news_context.in_blackout,
+                )
+            )
+
+        ranking_result = rank_opportunities(
+            candidates=ranking_inputs, evaluation_time=event.close_time
+        )
+        for ranked in ranking_result.ranked_candidates:
+            record_ranking_result(
+                correlation_id=correlation_id,
+                setup_id=ranked.setup_id,
+                strategy_id=ranked.strategy_id,
+                strategy_version=ranked.strategy_version,
+                status=ranked.status,
+                rank=ranked.rank,
+                reason_codes=ranked.reason_codes,
+                ranking_policy_version=ranking_result.ranking_policy_version,
+            )
+        audit.record_event(
+            correlation_id=correlation_id,
+            event_type="OpportunityRanked",
+            payload={
+                "winner_setup_id": (
+                    ranking_result.winner.setup_id if ranking_result.winner else None
+                ),
+                "candidates_considered": len(ranking_result.ranked_candidates),
+            },
+        )
+
+        if ranking_result.winner is None:
             return self._finish_no_trade(
                 correlation_id=correlation_id,
                 event=event,
-                reason_codes=(_STRATEGY_NO_TRADE_REASON, *no_trade_reason_codes),
+                reason_codes=(
+                    _STRATEGY_NO_TRADE_REASON,
+                    *no_trade_reason_codes,
+                    *ranking_result.no_trade_reason_codes,
+                ),
                 config_version=config_version,
                 strategy_version=last_strategy_ref,
             )
 
-        record_setup_candidate(correlation_id=correlation_id, candidate=candidate)
+        winner_evaluated = next(
+            c
+            for c in eligible_candidates
+            if c.setup_id == ranking_result.winner.setup_id
+        )
+        candidate = winner_evaluated.raw
+
         risk_decision = self._risk_evaluator.evaluate(
             candidate, evaluation_time=event.close_time
         )
@@ -233,7 +433,9 @@ class UltronCoordinator:
                 correlation_id=correlation_id,
                 event=event,
                 config_version=config_version,
-                strategy_version=last_strategy_ref,
+                strategy_version=candidate.strategy_id
+                + ":"
+                + candidate.strategy_version,
                 risk_profile_version=risk_decision.risk_profile_version,
             )
             audit.record_event(
@@ -265,7 +467,7 @@ class UltronCoordinator:
             correlation_id=correlation_id,
             event=event,
             config_version=config_version,
-            strategy_version=last_strategy_ref,
+            strategy_version=candidate.strategy_id + ":" + candidate.strategy_version,
             risk_profile_version=risk_decision.risk_profile_version,
         )
         audit.record_event(

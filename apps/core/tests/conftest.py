@@ -44,6 +44,10 @@ _DB_DEPENDENT_FILES = {
     "test_research_experiments.py",
     "test_research_validation.py",
     "test_research_reports.py",
+    "test_registry_strategies.py",
+    "test_registry_strategies_migration.py",
+    "test_pipeline_coordinator_multistrategy.py",
+    "test_pipeline_decisions_schema_grants.py",
 }
 
 

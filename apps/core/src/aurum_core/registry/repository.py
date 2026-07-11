@@ -17,10 +17,39 @@ from aurum_core.registry.models import (
     DatasetSnapshotManifest,
     Parameter,
     ParameterVersion,
+    StrategyRegistration,
+    StrategyStateEvent,
     TransformationVersion,
 )
 
 PHASE1_EMPTY_CONFIGURATION_VERSION = "phase1-empty-config-v1"
+
+_VALID_IMPLEMENTATION_STATUSES = frozenset({"not_implemented", "implemented"})
+_VALID_VALIDATION_STATUSES = frozenset(
+    {
+        "not_yet_validated",
+        "registered",
+        "validated",
+        "shadow",
+        "challenger",
+        "champion",
+        "rejected",
+        "insufficient_evidence",
+        "retired",
+        "rolled_back",
+    }
+)
+_VALID_RESEARCH_STATUSES = frozenset(
+    {
+        "not_yet_researched",
+        "research_in_progress",
+        "insufficient_evidence",
+        "candidate_for_shadow_research",
+        "reject",
+    }
+)
+_VALID_HEALTH_STATES = frozenset({"healthy", "watch", "degraded", "suspended"})
+_VALID_ACTIVATION_STATES = frozenset({"unavailable", "research_only", "live_eligible"})
 
 
 def ensure_phase1_empty_configuration_version() -> str:
@@ -306,3 +335,188 @@ def get_parameter_value(*, parameter_id: str, version: str) -> DecimalValue:
                 f"version={version!r}"
             )
         return DecimalValue(mantissa=row.value_mantissa, scale=row.value_scale)
+
+
+def register_strategy(
+    *,
+    strategy_id: str,
+    version: str,
+    implementation_status: str,
+    supported_regimes: list[str],
+    prohibited_regimes: list[str],
+    supported_sessions: list[str],
+    required_features: list[str],
+    required_market_context: list[str],
+    required_news_context: list[str],
+) -> str:
+    """Idempotently register a strategy's structural catalogue entry
+    (Milestone 5 Strategy Registry). Natural key `(strategy_id,
+    version)`: registering the same pair twice is a no-op read, never a
+    second row — a genuine requirement change is always a new version.
+    """
+    if implementation_status not in _VALID_IMPLEMENTATION_STATUSES:
+        raise ValueError(
+            f"implementation_status must be one of {sorted(_VALID_IMPLEMENTATION_STATUSES)}, "
+            f"got {implementation_status!r}"
+        )
+    with session_scope() as session:
+        existing = session.execute(
+            select(StrategyRegistration).where(
+                StrategyRegistration.strategy_id == strategy_id,
+                StrategyRegistration.version == version,
+            )
+        ).scalar_one_or_none()
+        if existing is not None:
+            return existing.id
+        row_id = new_id()
+        session.add(
+            StrategyRegistration(
+                id=row_id,
+                strategy_id=strategy_id,
+                version=version,
+                implementation_status=implementation_status,
+                supported_regimes=supported_regimes,
+                prohibited_regimes=prohibited_regimes,
+                supported_sessions=supported_sessions,
+                required_features=required_features,
+                required_market_context=required_market_context,
+                required_news_context=required_news_context,
+                created_at=datetime.now(UTC),
+            )
+        )
+        session.flush()
+        return row_id
+
+
+def get_strategy(*, strategy_id: str, version: str) -> dict[str, Any]:
+    with session_scope() as session:
+        row = session.execute(
+            select(StrategyRegistration).where(
+                StrategyRegistration.strategy_id == strategy_id,
+                StrategyRegistration.version == version,
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            raise LookupError(
+                f"no strategy_registration for strategy_id={strategy_id!r}, version={version!r}"
+            )
+        return _strategy_row_to_dict(row)
+
+
+def list_strategies() -> list[dict[str, Any]]:
+    with session_scope() as session:
+        rows = (
+            session.execute(
+                select(StrategyRegistration).order_by(StrategyRegistration.strategy_id)
+            )
+            .scalars()
+            .all()
+        )
+        return [_strategy_row_to_dict(row) for row in rows]
+
+
+def _strategy_row_to_dict(row: StrategyRegistration) -> dict[str, Any]:
+    return {
+        "strategy_id": row.strategy_id,
+        "version": row.version,
+        "implementation_status": row.implementation_status,
+        "supported_regimes": list(row.supported_regimes),
+        "prohibited_regimes": list(row.prohibited_regimes),
+        "supported_sessions": list(row.supported_sessions),
+        "required_features": list(row.required_features),
+        "required_market_context": list(row.required_market_context),
+        "required_news_context": list(row.required_news_context),
+        "created_at": row.created_at,
+    }
+
+
+def record_strategy_state_event(
+    *,
+    strategy_id: str,
+    version: str,
+    validation_status: str,
+    research_status: str,
+    health_state: str,
+    activation_state: str,
+    note: str,
+) -> int:
+    """Append-only operational-status transition (Milestone 5): the
+    *current* state is always the latest event for this `(strategy_id,
+    version)` — never a mutation of a prior event or of
+    `StrategyRegistration` itself."""
+    if validation_status not in _VALID_VALIDATION_STATUSES:
+        raise ValueError(
+            f"validation_status must be one of {sorted(_VALID_VALIDATION_STATUSES)}, "
+            f"got {validation_status!r}"
+        )
+    if research_status not in _VALID_RESEARCH_STATUSES:
+        raise ValueError(
+            f"research_status must be one of {sorted(_VALID_RESEARCH_STATUSES)}, "
+            f"got {research_status!r}"
+        )
+    if health_state not in _VALID_HEALTH_STATES:
+        raise ValueError(
+            f"health_state must be one of {sorted(_VALID_HEALTH_STATES)}, got {health_state!r}"
+        )
+    if activation_state not in _VALID_ACTIVATION_STATES:
+        raise ValueError(
+            f"activation_state must be one of {sorted(_VALID_ACTIVATION_STATES)}, "
+            f"got {activation_state!r}"
+        )
+    with session_scope() as session:
+        if (
+            session.execute(
+                select(StrategyRegistration).where(
+                    StrategyRegistration.strategy_id == strategy_id,
+                    StrategyRegistration.version == version,
+                )
+            ).scalar_one_or_none()
+            is None
+        ):
+            raise LookupError(
+                f"cannot record a state event for unregistered strategy "
+                f"strategy_id={strategy_id!r}, version={version!r} — call register_strategy first"
+            )
+        event = StrategyStateEvent(
+            strategy_id=strategy_id,
+            version=version,
+            validation_status=validation_status,
+            research_status=research_status,
+            health_state=health_state,
+            activation_state=activation_state,
+            note=note,
+            occurred_at=datetime.now(UTC),
+        )
+        session.add(event)
+        session.flush()
+        return event.id
+
+
+def get_latest_strategy_state(
+    *, strategy_id: str, version: str
+) -> dict[str, Any] | None:
+    """The most recent operational-status event for `(strategy_id,
+    version)`, or `None` if no state has ever been recorded (a
+    freshly-registered strategy with no state event yet)."""
+    with session_scope() as session:
+        row = session.execute(
+            select(StrategyStateEvent)
+            .where(
+                StrategyStateEvent.strategy_id == strategy_id,
+                StrategyStateEvent.version == version,
+            )
+            .order_by(
+                StrategyStateEvent.occurred_at.desc(), StrategyStateEvent.id.desc()
+            )
+            .limit(1)
+        ).scalar_one_or_none()
+        if row is None:
+            return None
+        return {
+            "validation_status": row.validation_status,
+            "research_status": row.research_status,
+            "health_state": row.health_state,
+            "activation_state": row.activation_state,
+            "note": row.note,
+            "occurred_at": row.occurred_at,
+        }

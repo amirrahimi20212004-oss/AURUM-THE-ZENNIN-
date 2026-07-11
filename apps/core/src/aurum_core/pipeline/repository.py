@@ -10,10 +10,13 @@ from sqlalchemy import select
 from aurum_core.pipeline.db import session_scope
 from aurum_core.pipeline.fingerprint import ReproducibilityFingerprint
 from aurum_core.pipeline.models import (
+    EligibilityResultRow,
     FingerprintRow,
     NoTradeRecordRow,
+    RankingResultRow,
     RiskDecisionRefRow,
     SetupCandidateRow,
+    ValidationResultRow,
 )
 from aurum_core.risk import compute_candidate_params_hash
 from aurum_core.strategies.framework import SetupCandidate
@@ -140,6 +143,203 @@ def get_setup_candidate(correlation_id: str) -> dict[str, object]:
             "rule_trace": tuple(row.rule_trace),
             "candidate_params_hash": row.candidate_params_hash,
         }
+
+
+def list_setup_candidates(correlation_id: str) -> list[dict[str, object]]:
+    """All candidates proposed during one run (Milestone 5: many
+    strategies may each propose one per cycle) — unlike
+    `get_setup_candidate`, never assumes exactly one row."""
+    with session_scope() as session:
+        rows = (
+            session.execute(
+                select(SetupCandidateRow).where(
+                    SetupCandidateRow.correlation_id == correlation_id
+                )
+            )
+            .scalars()
+            .all()
+        )
+        return [
+            {
+                "correlation_id": row.correlation_id,
+                "strategy_id": row.strategy_id,
+                "strategy_version": row.strategy_version,
+                "direction": row.direction,
+                "entry_type": row.entry_type,
+                "trigger_candle_id": row.trigger_candle_id,
+                "source_candle_ids": tuple(row.source_candle_ids),
+                "rule_trace": tuple(row.rule_trace),
+                "candidate_params_hash": row.candidate_params_hash,
+            }
+            for row in rows
+        ]
+
+
+def list_setup_candidates_for_strategy(strategy_id: str) -> list[dict[str, object]]:
+    """Every candidate ever proposed by `strategy_id`, across every run —
+    used to enforce DOC-14 C-08/OD-6's "one attempt per leg" at the
+    pipeline layer (see `pipeline.validation`'s module docstring): the
+    strategy itself is stateless (DOC-14 §6 P-01), so *this* history is
+    the only place "have we already tried this leg" can be answered."""
+    with session_scope() as session:
+        rows = (
+            session.execute(
+                select(SetupCandidateRow).where(
+                    SetupCandidateRow.strategy_id == strategy_id
+                )
+            )
+            .scalars()
+            .all()
+        )
+        return [
+            {
+                "strategy_id": row.strategy_id,
+                "source_candle_ids": tuple(row.source_candle_ids),
+                "candidate_params_hash": row.candidate_params_hash,
+            }
+            for row in rows
+        ]
+
+
+def record_eligibility_result(
+    *,
+    correlation_id: str,
+    strategy_id: str,
+    strategy_version: str,
+    status: str,
+    reason_codes: tuple[str, ...],
+) -> None:
+    with session_scope() as session:
+        session.add(
+            EligibilityResultRow(
+                correlation_id=correlation_id,
+                strategy_id=strategy_id,
+                strategy_version=strategy_version,
+                status=status,
+                reason_codes=list(reason_codes),
+                recorded_at=datetime.now(UTC),
+            )
+        )
+
+
+def list_eligibility_results(correlation_id: str) -> list[dict[str, object]]:
+    with session_scope() as session:
+        rows = (
+            session.execute(
+                select(EligibilityResultRow).where(
+                    EligibilityResultRow.correlation_id == correlation_id
+                )
+            )
+            .scalars()
+            .all()
+        )
+        return [
+            {
+                "strategy_id": row.strategy_id,
+                "strategy_version": row.strategy_version,
+                "status": row.status,
+                "reason_codes": tuple(row.reason_codes),
+            }
+            for row in rows
+        ]
+
+
+def record_validation_result(
+    *,
+    correlation_id: str,
+    setup_id: str,
+    strategy_id: str,
+    strategy_version: str,
+    status: str,
+    reason_codes: tuple[str, ...],
+) -> None:
+    with session_scope() as session:
+        session.add(
+            ValidationResultRow(
+                correlation_id=correlation_id,
+                setup_id=setup_id,
+                strategy_id=strategy_id,
+                strategy_version=strategy_version,
+                status=status,
+                reason_codes=list(reason_codes),
+                recorded_at=datetime.now(UTC),
+            )
+        )
+
+
+def list_validation_results(correlation_id: str) -> list[dict[str, object]]:
+    with session_scope() as session:
+        rows = (
+            session.execute(
+                select(ValidationResultRow).where(
+                    ValidationResultRow.correlation_id == correlation_id
+                )
+            )
+            .scalars()
+            .all()
+        )
+        return [
+            {
+                "setup_id": row.setup_id,
+                "strategy_id": row.strategy_id,
+                "strategy_version": row.strategy_version,
+                "status": row.status,
+                "reason_codes": tuple(row.reason_codes),
+            }
+            for row in rows
+        ]
+
+
+def record_ranking_result(
+    *,
+    correlation_id: str,
+    setup_id: str,
+    strategy_id: str,
+    strategy_version: str,
+    status: str,
+    rank: int | None,
+    reason_codes: tuple[str, ...],
+    ranking_policy_version: str,
+) -> None:
+    with session_scope() as session:
+        session.add(
+            RankingResultRow(
+                correlation_id=correlation_id,
+                setup_id=setup_id,
+                strategy_id=strategy_id,
+                strategy_version=strategy_version,
+                status=status,
+                rank=rank,
+                reason_codes=list(reason_codes),
+                ranking_policy_version=ranking_policy_version,
+                recorded_at=datetime.now(UTC),
+            )
+        )
+
+
+def list_ranking_results(correlation_id: str) -> list[dict[str, object]]:
+    with session_scope() as session:
+        rows = (
+            session.execute(
+                select(RankingResultRow).where(
+                    RankingResultRow.correlation_id == correlation_id
+                )
+            )
+            .scalars()
+            .all()
+        )
+        return [
+            {
+                "setup_id": row.setup_id,
+                "strategy_id": row.strategy_id,
+                "strategy_version": row.strategy_version,
+                "status": row.status,
+                "rank": row.rank,
+                "reason_codes": tuple(row.reason_codes),
+                "ranking_policy_version": row.ranking_policy_version,
+            }
+            for row in rows
+        ]
 
 
 def record_risk_decision_ref(

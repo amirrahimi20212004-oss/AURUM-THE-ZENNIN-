@@ -22,7 +22,10 @@ from aurum_core.risk import AlwaysVetoRiskEvaluator, RiskApproval
 from aurum_core.strategies.framework import SetupCandidate
 from support.fixture_candles import fixture_dataset_content_hash
 from support.fixture_risk import AlwaysApproveRiskEvaluator
-from support.fixture_strategies import NullEffectStrategy
+from support.fixture_strategies import (
+    NullEffectStrategy,
+    ensure_fixture_strategy_registered,
+)
 from support.verified_candles import prepare_verified_candles
 
 _INSTRUMENT = "XAU/USD-PIPELINE-STRATEGY-TEST"
@@ -79,6 +82,7 @@ def _seed(start: datetime, end: datetime) -> str:
 def _enable_null_effect_strategy(
     monkeypatch: pytest.MonkeyPatch, config_version: str
 ) -> None:
+    ensure_fixture_strategy_registered("fixture-null-effect")
     monkeypatch.setattr(
         coordinator_module,
         "ensure_phase1_empty_configuration_version",

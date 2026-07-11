@@ -12,24 +12,88 @@ Public interface (import from here, not `aurum_core.pipeline.models`/
 `db`/`repository` directly):
 """
 
+from aurum_core.pipeline.candidates import (
+    EvaluatedSetupCandidate,
+    evaluate_candidate_reference,
+)
 from aurum_core.pipeline.coordinator import UltronCoordinator
+from aurum_core.pipeline.eligibility import (
+    EligibilityContext,
+    EligibilityResult,
+    EligibilityStatus,
+    evaluate_eligibility,
+)
 from aurum_core.pipeline.fingerprint import ReproducibilityFingerprint
+from aurum_core.pipeline.ranking import (
+    RANKING_POLICY_VERSION,
+    OpportunityRankingResult,
+    RankedCandidate,
+    RankingCandidateInput,
+    RankingOutcomeStatus,
+    rank_opportunities,
+)
 from aurum_core.pipeline.replay_runner import run_replay
 from aurum_core.pipeline.repository import (
     get_fingerprint,
     get_no_trade_reason_codes,
     get_risk_decision_ref,
     get_setup_candidate,
+    list_eligibility_results,
+    list_ranking_results,
+    list_setup_candidates,
+    list_setup_candidates_for_strategy,
+    list_validation_results,
+    record_eligibility_result,
+    record_ranking_result,
+    record_validation_result,
+)
+from aurum_core.pipeline.strategy_bootstrap import (
+    bootstrap_strategy_registry,
+    bootstrap_trend_pullback_parameters,
+    build_strategy_registry,
+    resolve_trend_pullback_parameters,
 )
 from aurum_core.pipeline.trade_sink import TradeSink
+from aurum_core.pipeline.validation import (
+    ValidationContext,
+    ValidationResult,
+    validate_candidate,
+)
 
 __all__ = [
+    "RANKING_POLICY_VERSION",
+    "EligibilityContext",
+    "EligibilityResult",
+    "EligibilityStatus",
+    "EvaluatedSetupCandidate",
+    "OpportunityRankingResult",
+    "RankedCandidate",
+    "RankingCandidateInput",
+    "RankingOutcomeStatus",
     "ReproducibilityFingerprint",
     "TradeSink",
     "UltronCoordinator",
+    "ValidationContext",
+    "ValidationResult",
+    "bootstrap_strategy_registry",
+    "bootstrap_trend_pullback_parameters",
+    "build_strategy_registry",
+    "evaluate_candidate_reference",
+    "evaluate_eligibility",
     "get_fingerprint",
     "get_no_trade_reason_codes",
     "get_risk_decision_ref",
     "get_setup_candidate",
+    "list_eligibility_results",
+    "list_ranking_results",
+    "list_setup_candidates",
+    "list_setup_candidates_for_strategy",
+    "list_validation_results",
+    "rank_opportunities",
+    "record_eligibility_result",
+    "record_ranking_result",
+    "record_validation_result",
+    "resolve_trend_pullback_parameters",
     "run_replay",
+    "validate_candidate",
 ]

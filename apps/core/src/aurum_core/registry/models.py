@@ -18,7 +18,7 @@ now would be exactly the "no placeholder" this project forbids.
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import DateTime, String
+from sqlalchemy import ARRAY, BigInteger, DateTime, String
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -176,3 +176,61 @@ class DatasetSnapshotManifest(Base):
     has no holdout carve-out (e.g. Milestone 1's fixture manifest).
     `research.snapshots.assert_not_holdout` refuses reads at/after this
     instant outside an explicit, logged unlock."""
+
+
+class StrategyRegistration(Base):
+    """The Strategy Registry's immutable catalogue entry (Milestone 5) —
+    docs/03 §3's "Immutable strategy... versions" extended to a
+    strategy's own structural declaration: what regimes/sessions it
+    supports, what it requires from Feature/Regime/News. Natural key
+    `(strategy_id, version)`: a change to any structural field is always
+    a new version row, never an edit of this one (P-06). Operational
+    status (validation/research/health/activation) lives separately in
+    `StrategyStateEvent` — those change over time without becoming a new
+    version.
+    """
+
+    __tablename__ = "strategy_registrations"
+    __table_args__ = {"schema": "registry"}  # noqa: RUF012
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    strategy_id: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    version: Mapped[str] = mapped_column(String, nullable=False)
+    implementation_status: Mapped[str] = mapped_column(String, nullable=False)
+    supported_regimes: Mapped[list[str]] = mapped_column(ARRAY(String), nullable=False)
+    prohibited_regimes: Mapped[list[str]] = mapped_column(ARRAY(String), nullable=False)
+    supported_sessions: Mapped[list[str]] = mapped_column(ARRAY(String), nullable=False)
+    required_features: Mapped[list[str]] = mapped_column(ARRAY(String), nullable=False)
+    required_market_context: Mapped[list[str]] = mapped_column(
+        ARRAY(String), nullable=False
+    )
+    required_news_context: Mapped[list[str]] = mapped_column(
+        ARRAY(String), nullable=False
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+
+
+class StrategyStateEvent(Base):
+    """Append-only operational-status transition log for one
+    `(strategy_id, version)` — `validation_status`, `research_status`,
+    `health_state`, `activation_state` all change here, never by
+    mutating `StrategyRegistration` (mirrors
+    `research.models.HypothesisStatusEvent`'s pattern). The *current*
+    state is always "the latest event for this (strategy_id, version)"."""
+
+    __tablename__ = "strategy_state_events"
+    __table_args__ = {"schema": "registry"}  # noqa: RUF012
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    strategy_id: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    version: Mapped[str] = mapped_column(String, nullable=False)
+    validation_status: Mapped[str] = mapped_column(String, nullable=False)
+    research_status: Mapped[str] = mapped_column(String, nullable=False)
+    health_state: Mapped[str] = mapped_column(String, nullable=False)
+    activation_state: Mapped[str] = mapped_column(String, nullable=False)
+    note: Mapped[str] = mapped_column(String, nullable=False)
+    occurred_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )

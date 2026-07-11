@@ -101,6 +101,73 @@ class SetupCandidateRow(Base):
     )
 
 
+class EligibilityResultRow(Base):
+    """One strategy's Strategy Eligibility Engine outcome for one
+    evaluation cycle (Milestone 5) — recorded for *every* registered
+    strategy considered, not only the ones that went on to evaluate,
+    so an ineligible/unavailable/suspended strategy's reason is never
+    silently lost (mirrors `SetupCandidateRow`'s own "the candidate
+    itself is a fact" framing, one layer upstream)."""
+
+    __tablename__ = "eligibility_results"
+    __table_args__ = {"schema": "decisions"}  # noqa: RUF012
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    correlation_id: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    strategy_id: Mapped[str] = mapped_column(String, nullable=False)
+    strategy_version: Mapped[str] = mapped_column(String, nullable=False)
+    status: Mapped[str] = mapped_column(String, nullable=False)
+    reason_codes: Mapped[list[str]] = mapped_column(ARRAY(String), nullable=False)
+    recorded_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+
+
+class ValidationResultRow(Base):
+    """One candidate's Candidate Validation outcome (Milestone 5) —
+    persisted regardless of accept/reject ("nothing disappears"),
+    keyed by `setup_id` (the same deterministic candidate-parameters
+    hash `SetupCandidateRow.candidate_params_hash` already uses)."""
+
+    __tablename__ = "validation_results"
+    __table_args__ = {"schema": "decisions"}  # noqa: RUF012
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    correlation_id: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    setup_id: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    strategy_id: Mapped[str] = mapped_column(String, nullable=False)
+    strategy_version: Mapped[str] = mapped_column(String, nullable=False)
+    status: Mapped[str] = mapped_column(String, nullable=False)
+    reason_codes: Mapped[list[str]] = mapped_column(ARRAY(String), nullable=False)
+    recorded_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+
+
+class RankingResultRow(Base):
+    """One candidate's Opportunity Ranking Engine outcome (Milestone 5):
+    `published` (the one winner), `superseded`, `suppressed_duplicate`,
+    or `stale` — every validation-accepted candidate gets a row, so
+    "why didn't candidate X get published" is always answerable from
+    this table alone."""
+
+    __tablename__ = "ranking_results"
+    __table_args__ = {"schema": "decisions"}  # noqa: RUF012
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    correlation_id: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    setup_id: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    strategy_id: Mapped[str] = mapped_column(String, nullable=False)
+    strategy_version: Mapped[str] = mapped_column(String, nullable=False)
+    status: Mapped[str] = mapped_column(String, nullable=False)
+    rank: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    reason_codes: Mapped[list[str]] = mapped_column(ARRAY(String), nullable=False)
+    ranking_policy_version: Mapped[str] = mapped_column(String, nullable=False)
+    recorded_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+
+
 class RiskDecisionRefRow(Base):
     """A reference to `risk`'s own approval/veto artifact — never a
     duplicate ledger (docs/03 §3's explicit note). `decision` is

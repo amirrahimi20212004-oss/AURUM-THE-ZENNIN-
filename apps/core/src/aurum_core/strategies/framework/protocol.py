@@ -2,11 +2,18 @@
 function: `(MarketView, regime, config) -> SetupCandidate | NoTrade`").
 
 Exactly one implementation per strategy version (P-03: "separate 'live
-rewrites' of strategy logic are prohibited by module structure"); no
-strategy in this milestone implements this Protocol in production code —
-`strategies/trend_pullback` and its siblings remain `DO NOT IMPLEMENT`
-stubs (B-07 open). Only test fixtures (`tests/support/fixture_strategies.py`)
-implement it, to exercise the pipeline/backtest code path end-to-end.
+rewrites' of strategy logic are prohibited by module structure").
+Milestone 5 gives this Protocol its first real, production
+implementation — `strategies.trend_pullback.TrendPullbackStrategy` — as
+an explicitly **research-only** hypothesis (docs/14 §16 remains
+unsigned, B-07 remains open; see that module's docstring). Its three
+siblings (`failed_breakout`, `opening_drive`, `range_reversion`) remain
+`DO NOT IMPLEMENT` stubs — registered in `registry.strategy_registrations`
+as `implementation_status="not_implemented"` so the Strategy Registry
+can report their absence honestly, never a fake pass. Test fixtures
+(`tests/support/fixture_strategies.py`) also implement this Protocol,
+independently of any real strategy, to exercise the pipeline/backtest
+code path end-to-end without depending on trading logic being real.
 """
 
 from typing import Protocol

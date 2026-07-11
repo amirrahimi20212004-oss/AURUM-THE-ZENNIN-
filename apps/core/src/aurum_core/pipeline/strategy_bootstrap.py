@@ -1,0 +1,148 @@
+"""Strategy Registry + parameter bootstrap for the four Milestone 5
+strategy families. Lives in `pipeline` (never in `strategies`) because
+registering `registry.parameters`/`registry.strategy_registrations`
+rows requires importing `registry`, and `strategies.trend_pullback`
+deliberately does not (its own `parameters.py` docstring: "a strategy
+never reads a registry parameter directly, only through
+`StrategyContext.parameters`").
+
+Mirrors `intelligence.engine.bootstrap_feature_registry()`'s pattern:
+idempotent inserts, safe to call every process start (docs/02 P-06);
+not a migration, catalogue data any environment can (re-)seed
+identically.
+"""
+
+from collections.abc import Mapping
+
+from aurum_contracts import DecimalValue
+
+from aurum_core.registry import (
+    ensure_parameter,
+    get_parameter_value,
+    record_strategy_state_event,
+    register_parameter_version,
+    register_strategy,
+)
+from aurum_core.strategies.framework import StrategyInterface
+from aurum_core.strategies.trend_pullback import (
+    PARAMETER_SPECS,
+    PARAMETER_VERSION,
+    STRATEGY_ID,
+    STRATEGY_VERSION,
+    TrendPullbackStrategy,
+)
+
+_UNSPECIFIED_VERSION = "v0-no-spec"
+"""The same "real, deliberate empty state" convention `intelligence.
+regime.UNCONFIGURED_REGIME_CONFIG_VERSION` and `risk.reference.
+NO_APPROVED_RISK_PROFILE_VERSION` use — for the three strategy families
+that have no spec document at all yet (docs/24-26 do not exist)."""
+
+_UNIMPLEMENTED_STRATEGY_IDS = ("failed_breakout", "opening_drive", "range_reversion")
+
+
+def bootstrap_trend_pullback_parameters() -> None:
+    """Idempotently register DOC-14 §11's 12 `FP-11xx` parameters (see
+    `strategies.trend_pullback.parameters` for why `atr_period`/
+    `ema_period` are not among them) at their §11 defaults."""
+    for spec in PARAMETER_SPECS:
+        ensure_parameter(
+            parameter_id=spec.parameter_id,
+            display_alias=spec.display_alias,
+            owner_module="strategies.trend_pullback",
+            description=spec.description,
+            unit=spec.unit,
+            allowed_min=DecimalValue.from_str(spec.allowed_min),
+            allowed_max=DecimalValue.from_str(spec.allowed_max),
+        )
+        register_parameter_version(
+            parameter_id=spec.parameter_id,
+            version=PARAMETER_VERSION,
+            value=DecimalValue.from_str(spec.default),
+            description=f"DOC-14 §11 default for {spec.display_alias}.",
+        )
+
+
+def resolve_trend_pullback_parameters() -> Mapping[str, DecimalValue]:
+    """The resolved `FP-11xx -> value` mapping a `StrategyContext` needs
+    — reads back exactly what `bootstrap_trend_pullback_parameters`
+    registered, never a literal."""
+    bootstrap_trend_pullback_parameters()
+    return {
+        spec.parameter_id: get_parameter_value(
+            parameter_id=spec.parameter_id, version=PARAMETER_VERSION
+        )
+        for spec in PARAMETER_SPECS
+    }
+
+
+def bootstrap_strategy_registry() -> None:
+    """Idempotently register all four Milestone 5 strategy families.
+    Only Trend Pullback has executable logic (`implementation_status=
+    "implemented"`); the other three are catalogued honestly as
+    `"not_implemented"`, `activation_state="unavailable"` — real
+    registry rows, never a fabricated pass (task scope: "Do not create
+    fake implementations")."""
+    register_strategy(
+        strategy_id=STRATEGY_ID,
+        version=STRATEGY_VERSION,
+        implementation_status="implemented",
+        supported_regimes=["bull_trend", "bear_trend"],
+        prohibited_regimes=[
+            "uncertain",
+            "balanced_range",
+            "compression",
+            "transition",
+            "bull_expansion",
+            "bear_expansion",
+            "accumulation",
+            "distribution",
+        ],
+        supported_sessions=[],
+        required_features=["atr", "ema_close_1h"],
+        required_market_context=["regime_record"],
+        required_news_context=[],
+    )
+    record_strategy_state_event(
+        strategy_id=STRATEGY_ID,
+        version=STRATEGY_VERSION,
+        validation_status="not_yet_validated",
+        research_status="research_in_progress",
+        health_state="healthy",
+        activation_state="research_only",
+        note=(
+            "Milestone 5 research-only implementation of docs/14 (PROPOSED, "
+            "§16 unsigned). Permanently research_only pending B-06/B-07."
+        ),
+    )
+    for strategy_id in _UNIMPLEMENTED_STRATEGY_IDS:
+        register_strategy(
+            strategy_id=strategy_id,
+            version=_UNSPECIFIED_VERSION,
+            implementation_status="not_implemented",
+            supported_regimes=[],
+            prohibited_regimes=[],
+            supported_sessions=[],
+            required_features=[],
+            required_market_context=[],
+            required_news_context=[],
+        )
+        record_strategy_state_event(
+            strategy_id=strategy_id,
+            version=_UNSPECIFIED_VERSION,
+            validation_status="not_yet_validated",
+            research_status="not_yet_researched",
+            health_state="healthy",
+            activation_state="unavailable",
+            note="No spec document exists yet — registry entry only, no executable logic.",
+        )
+
+
+def build_strategy_registry() -> Mapping[str, StrategyInterface]:
+    """The `UltronCoordinator(strategy_registry=...)` mapping — only
+    strategies with real executable logic ever go in here; the three
+    unimplemented families are registry-only (`bootstrap_strategy_
+    registry`) and never appear in this mapping, so `enabled_strategies`
+    can never accidentally invoke one (`coordinator.py`'s `KeyError`
+    guard would fire first, loudly, instead)."""
+    return {STRATEGY_ID: TrendPullbackStrategy()}

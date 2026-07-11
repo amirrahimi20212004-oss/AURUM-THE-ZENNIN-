@@ -16,7 +16,10 @@ from aurum_core.common.eventbus import EventBus
 from aurum_core.pipeline import UltronCoordinator, get_setup_candidate
 from aurum_core.registry import ensure_dataset_snapshot_manifest
 from aurum_core.risk import AlwaysVetoRiskEvaluator
-from support.fixture_strategies import NullEffectStrategy
+from support.fixture_strategies import (
+    NullEffectStrategy,
+    ensure_fixture_strategy_registered,
+)
 from support.marketdata_fake_adapter import generate_1m_bars
 from support.verified_candles import prepare_verified_candles
 
@@ -42,6 +45,7 @@ def test_decision_is_identical_regardless_of_clock_type(
         row_count=1,
         created_by="test-suite",
     )
+    ensure_fixture_strategy_registered("fixture-null-effect")
     monkeypatch.setattr(
         coordinator_module,
         "ensure_phase1_empty_configuration_version",

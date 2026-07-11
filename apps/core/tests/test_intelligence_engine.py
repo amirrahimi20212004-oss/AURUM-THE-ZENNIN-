@@ -5,6 +5,7 @@ a real Postgres with migrations applied.
 """
 
 from datetime import UTC, datetime, timedelta
+from uuid import uuid4
 
 from sqlalchemy import select
 
@@ -60,7 +61,7 @@ def test_feature_engine_first_candle_ever_is_warmup_for_multi_candle_features() 
 
 
 def test_feature_engine_is_idempotent_on_repeated_evaluation() -> None:
-    instrument = "XAU/USD-FE-IDEMPOTENT-TEST"
+    instrument = f"XAU/USD-FE-IDEMPOTENT-TEST-{uuid4().hex[:8]}"
     start = datetime(2026, 1, 5, 2, 0, tzinfo=UTC)
     end = start + timedelta(minutes=30)
     prepare_verified_candles(instrument, start, end)
@@ -132,7 +133,7 @@ def test_feature_engine_look_ahead_prevention() -> None:
 
 
 def test_feature_engine_lineage_resolves_to_real_persisted_rows() -> None:
-    instrument = "XAU/USD-FE-LINEAGE-TEST"
+    instrument = f"XAU/USD-FE-LINEAGE-TEST-{uuid4().hex[:8]}"
     start = datetime(2026, 1, 5, 4, 0, tzinfo=UTC)
     end = start + timedelta(minutes=15)
     prepare_verified_candles(instrument, start, end)

@@ -24,7 +24,7 @@ Not implemented here, by task scope: nothing in this module reads
 `intelligence.regime` for the (non-operational) regime side.
 """
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
@@ -56,13 +56,14 @@ from aurum_core.registry import (
 )
 
 CURRENT_FEATURE_ENGINE_VERSION = "v1"
-FEATURE_VECTOR_SCHEMA_VERSION = "fv-v1"
+FEATURE_VECTOR_SCHEMA_VERSION = "fv-v2"
 """DOC-18 §8.1's "vector schema version": the *canonical ordering* of
 `_FEATURE_SPECS` below, plus the `(feature_id, version)` set it binds —
 any change to either (a new feature added to the vector, a reorder, a
 feature version bump) is a new vector schema version, never a silent
 edit of this one (docs/04 §8's append-only convention, applied to
-schemas)."""
+schemas). Milestone 5 bumped `fv-v1` -> `fv-v2` when `atr`/`ema_close_1h`
+were added for DOC-14 (Trend Pullback)."""
 
 ROLLING_LOOKBACK_PARAMETER_ID = "FP-0001"
 """The one rolling-window length this milestone's foundational features
@@ -71,6 +72,27 @@ real `registry.parameters` entry (ADR-0012), not a literal, so a future
 change is a new parameter *version*, never a silent edit."""
 ROLLING_LOOKBACK_PARAMETER_VERSION = "v1"
 DEFAULT_ROLLING_LOOKBACK = 20
+
+ATR_PERIOD_PARAMETER_ID = "FP-0002"
+"""`atr`'s true-range averaging window (Milestone 5, DOC-14 §11's own
+`atr_period` default/range — not invented here, only registered here as
+the mechanical computation parameter the *feature* is bound to; DOC-14's
+own `atr_period` config value happens to equal this)."""
+ATR_PERIOD_PARAMETER_VERSION = "v1"
+DEFAULT_ATR_PERIOD = 14
+
+EMA_PERIOD_PARAMETER_ID = "FP-0003"
+"""`ema_close_1h`'s smoothing window (Milestone 5, DOC-14 §11's own
+`ema_period` default)."""
+EMA_PERIOD_PARAMETER_VERSION = "v1"
+DEFAULT_EMA_PERIOD = 50
+EMA_BURN_IN_MULTIPLE = 12
+"""Bounded burn-in window size, in multiples of `ema_period`, before the
+EMA recursion starts — DOC-14 §4's own lookback formula
+("`ema_period x 12`") states this exact multiple; it is not invented
+here. A bounded burn-in (rather than Wilder-style unbounded exponential
+memory) keeps this feature stateless-recomputable from `MarketView`
+alone at every evaluation (P-01)."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -85,7 +107,12 @@ class _FeatureSpec:
     units: str
     parameters: list[str]
     epistemic_tier: str
-    compute: Callable[[Sequence[ServedCandle], int], ComputedFeature]
+    compute: Callable[[Sequence[ServedCandle], Mapping[str, int]], ComputedFeature]
+    timeframe: str = "primary"
+    """`"primary"` (the `FeatureEngine`'s own `timeframe`, e.g. `5m`) or
+    an explicit timeframe string (e.g. `"1h"`) for features that need a
+    different candle series than the primary one — Milestone 5's
+    `ema_close_1h` is the first feature to need this."""
 
 
 _FEATURE_SPECS: tuple[_FeatureSpec, ...] = (
@@ -132,8 +159,8 @@ _FEATURE_SPECS: tuple[_FeatureSpec, ...] = (
         units="price",
         parameters=[ROLLING_LOOKBACK_PARAMETER_ID],
         epistemic_tier="F",
-        compute=lambda candles, lookback: feature_fns.rolling_range(
-            candles, lookback=lookback
+        compute=lambda candles, params: feature_fns.rolling_range(
+            candles, lookback=params[ROLLING_LOOKBACK_PARAMETER_ID]
         ),
     ),
     _FeatureSpec(
@@ -237,8 +264,51 @@ _FEATURE_SPECS: tuple[_FeatureSpec, ...] = (
         units="ratio",
         parameters=[ROLLING_LOOKBACK_PARAMETER_ID],
         epistemic_tier="F",
-        compute=lambda candles, lookback: feature_fns.rolling_data_availability(
-            candles, lookback=lookback
+        compute=lambda candles, params: feature_fns.rolling_data_availability(
+            candles, lookback=params[ROLLING_LOOKBACK_PARAMETER_ID]
+        ),
+    ),
+    _FeatureSpec(
+        feature_id="atr",
+        version="v1",
+        name="Average True Range",
+        purpose="Rolling volatility measure (DOC-14 §4/§11's `atr_period`).",
+        description=(
+            "Simple moving average of true range over the trailing FP-0002 "
+            "candles. Requires atr_period + 1 candles; WARMUP otherwise. See "
+            "intelligence.features.average_true_range for why this uses a "
+            "bounded SMA rather than Wilder's unbounded exponential smoothing."
+        ),
+        inputs=["candle.high", "candle.low", "previous_candle.close"],
+        output_type="decimal",
+        units="price",
+        parameters=[ATR_PERIOD_PARAMETER_ID],
+        epistemic_tier="F",
+        timeframe="primary",
+        compute=lambda candles, params: feature_fns.average_true_range(
+            candles, period=params[ATR_PERIOD_PARAMETER_ID]
+        ),
+    ),
+    _FeatureSpec(
+        feature_id="ema_close_1h",
+        version="v1",
+        name="EMA of Close (1h)",
+        purpose="Trend-following smoothed close level, 1h timeframe (DOC-14 §4/§11's `ema_period`).",
+        description=(
+            "Exponential moving average of close over a bounded "
+            "ema_period * 12 candle burn-in window on the 1h timeframe. "
+            "Requires ema_period * 12 1h candles; WARMUP otherwise."
+        ),
+        inputs=["candle.close (1h)"],
+        output_type="decimal",
+        units="price",
+        parameters=[EMA_PERIOD_PARAMETER_ID],
+        epistemic_tier="F",
+        timeframe="1h",
+        compute=lambda candles, params: feature_fns.ema_close(
+            candles,
+            period=params[EMA_PERIOD_PARAMETER_ID],
+            burn_in_multiple=EMA_BURN_IN_MULTIPLE,
         ),
     ),
 )
@@ -272,6 +342,43 @@ def bootstrap_feature_registry() -> None:
         version=ROLLING_LOOKBACK_PARAMETER_VERSION,
         value=DecimalValue.from_str(str(DEFAULT_ROLLING_LOOKBACK)),
         description="Initial default rolling lookback for Milestone 3's foundational features.",
+    )
+    ensure_parameter(
+        parameter_id=ATR_PERIOD_PARAMETER_ID,
+        display_alias="atr_period",
+        owner_module="intelligence",
+        description=(
+            "True-range averaging window (candles) for the `atr` feature "
+            "(Milestone 5, DOC-14 §11's own default/range) — a mechanical "
+            "computation parameter, not a trading threshold (ADR-0012)."
+        ),
+        unit="candles",
+        allowed_min=DecimalValue.from_str("1"),
+        allowed_max=DecimalValue.from_str("500"),
+    )
+    register_parameter_version(
+        parameter_id=ATR_PERIOD_PARAMETER_ID,
+        version=ATR_PERIOD_PARAMETER_VERSION,
+        value=DecimalValue.from_str(str(DEFAULT_ATR_PERIOD)),
+        description="Initial default atr_period, matching DOC-14 §11's own default.",
+    )
+    ensure_parameter(
+        parameter_id=EMA_PERIOD_PARAMETER_ID,
+        display_alias="ema_period",
+        owner_module="intelligence",
+        description=(
+            "EMA smoothing window (1h candles) for the `ema_close_1h` "
+            "feature (Milestone 5, DOC-14 §11's own default/range)."
+        ),
+        unit="candles",
+        allowed_min=DecimalValue.from_str("1"),
+        allowed_max=DecimalValue.from_str("500"),
+    )
+    register_parameter_version(
+        parameter_id=EMA_PERIOD_PARAMETER_ID,
+        version=EMA_PERIOD_PARAMETER_VERSION,
+        value=DecimalValue.from_str(str(DEFAULT_EMA_PERIOD)),
+        description="Initial default ema_period, matching DOC-14 §11's own default.",
     )
     for spec in _FEATURE_SPECS:
         register_feature(
@@ -333,29 +440,61 @@ class FeatureEngine:
             return existing
 
         bootstrap_feature_registry()
-        lookback = get_parameter_value(
-            parameter_id=ROLLING_LOOKBACK_PARAMETER_ID,
-            version=ROLLING_LOOKBACK_PARAMETER_VERSION,
+        params: dict[str, int] = {
+            ROLLING_LOOKBACK_PARAMETER_ID: int(
+                get_parameter_value(
+                    parameter_id=ROLLING_LOOKBACK_PARAMETER_ID,
+                    version=ROLLING_LOOKBACK_PARAMETER_VERSION,
+                ).to_decimal()
+            ),
+            ATR_PERIOD_PARAMETER_ID: int(
+                get_parameter_value(
+                    parameter_id=ATR_PERIOD_PARAMETER_ID,
+                    version=ATR_PERIOD_PARAMETER_VERSION,
+                ).to_decimal()
+            ),
+            EMA_PERIOD_PARAMETER_ID: int(
+                get_parameter_value(
+                    parameter_id=EMA_PERIOD_PARAMETER_ID,
+                    version=EMA_PERIOD_PARAMETER_VERSION,
+                ).to_decimal()
+            ),
+        }
+        # +1: rolling_range/rolling_data_availability/atr need exactly their
+        # own window, but true_range/distance_from_prev_* additionally need
+        # one candle *before* the window to serve as "previous" for the
+        # earliest entry in it — fetch one extra so those never WARMUP
+        # needlessly at the edge of an otherwise-full window.
+        primary_candle_count = (
+            max(params[ROLLING_LOOKBACK_PARAMETER_ID], params[ATR_PERIOD_PARAMETER_ID])
+            + 1
         )
-        lookback_int = int(lookback.to_decimal())
-        # +1: rolling_range/rolling_data_availability need exactly lookback_int
-        # candles, but true_range/distance_from_prev_* additionally need one
-        # candle *before* the window to serve as "previous" for the earliest
-        # entry in it — fetch one extra so those two never WARMUP needlessly
-        # at the edge of an otherwise-full window.
-        window_candle_count = lookback_int + 1
-        window_start = self._evaluation_time - _window_span(
-            self._timeframe, window_candle_count
+        primary_window_start = self._evaluation_time - _window_span(
+            self._timeframe, primary_candle_count
         )
-        candles = self._market_view.candles(
-            instrument=self._instrument, timeframe=self._timeframe, start=window_start
+        primary_candles = self._market_view.candles(
+            instrument=self._instrument,
+            timeframe=self._timeframe,
+            start=primary_window_start,
         )
+
+        needs_1h = any(spec.timeframe == "1h" for spec in _FEATURE_SPECS)
+        candles_1h: tuple[ServedCandle, ...] = ()
+        if needs_1h:
+            hourly_candle_count = params[EMA_PERIOD_PARAMETER_ID] * EMA_BURN_IN_MULTIPLE
+            hourly_window_start = self._evaluation_time - _window_span(
+                "1h", hourly_candle_count
+            )
+            candles_1h = self._market_view.candles(
+                instrument=self._instrument, timeframe="1h", start=hourly_window_start
+            )
 
         entries: list[FeatureValueEntry] = []
         value_row_ids: list[int] = []
         with session_scope() as session:
             for spec in _FEATURE_SPECS:
-                result = spec.compute(candles, lookback_int)
+                spec_candles = candles_1h if spec.timeframe == "1h" else primary_candles
+                result = spec.compute(spec_candles, params)
                 entries.append(
                     FeatureValueEntry(
                         feature_id=FeatureId(spec.feature_id),

@@ -29,7 +29,11 @@ from aurum_core.research.validation import (
     check_multiplicity,
 )
 from support.fixture_risk import AlwaysApproveRiskEvaluator
-from support.fixture_strategies import NullEffectStrategy, OverfitStrategy
+from support.fixture_strategies import (
+    NullEffectStrategy,
+    OverfitStrategy,
+    ensure_fixture_strategy_registered,
+)
 from support.marketdata_fake_adapter import generate_1m_bars
 from support.verified_candles import prepare_verified_candles
 
@@ -176,6 +180,7 @@ def test_null_effect_dry_run_never_reaches_proceed(
         row_count=1,
         created_by="test-suite",
     )
+    ensure_fixture_strategy_registered("fixture-null-effect")
     monkeypatch.setattr(
         coordinator_module,
         "ensure_phase1_empty_configuration_version",
@@ -239,6 +244,7 @@ def test_overfit_strategy_cannot_read_into_holdout_region(
         created_by="test-suite",
         holdout_start=holdout_start,
     )
+    ensure_fixture_strategy_registered("fixture-overfit")
     monkeypatch.setattr(
         coordinator_module,
         "ensure_phase1_empty_configuration_version",

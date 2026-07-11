@@ -7,8 +7,9 @@
 | Document ID | DOC-14 |
 | Strategy ID | `trend_pullback` |
 | Spec version | 0.1.0-PROPOSED |
-| Status | **PROPOSED — UNAPPROVED. Every rule in this document is a candidate. B-07 remains OPEN until the approval checklist in §16 is fully signed. No implementation may begin from this document (DOC-05 §8 gate).** |
-| Approval procedure | Owner signs each item in §16; spec version becomes 1.0.0; registry records it; only then may implementation start |
+| Status | **PROPOSED — UNAPPROVED. Every rule in this document is a candidate. B-07 remains OPEN until the approval checklist in §16 is fully signed. No *live* implementation may begin from this document (DOC-05 §8 gate).** |
+| Milestone 5 note | Milestone 5's task explicitly directed a **research-only** implementation of this spec ahead of §16 sign-off, so the hypothesis can be run through the Milestone 4 validation pipeline. This is not an approval: §16 remains fully unsigned, B-07 remains open, spec version stays `0.1.0-PROPOSED`, and `registry.strategies` records `trend_pullback`'s `activation_state` as permanently non-live-eligible while B-06 (regime thresholds) and B-07 remain open. Every rule below was implemented exactly as written, including its still-open items (§15); nothing was tuned, resolved, or silently strengthened to make implementation easier. |
+| Approval procedure | Owner signs each item in §16; spec version becomes 1.0.0; registry records it; only then may **live** implementation start |
 | No-profit clause | This spec asserts a testable hypothesis only. Nothing here claims or implies profitability (P-14). "Insufficient evidence" is an acceptable validation outcome. |
 
 Conventions: principles P-xx (DOC-02), blockers B-xx (DOC-01 §7), tests T-xx (DOC-02 §4), MarketView contract (DOC-03 §6). All conditions evaluate on **closed candles only** via MarketView; all rule IDs are stable for tests and audit reason codes.

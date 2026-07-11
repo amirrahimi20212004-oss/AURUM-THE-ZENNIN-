@@ -27,6 +27,20 @@ Full mechanical implementation of `docs/07-sessions-and-time.md`: London/New Yor
 
 No trading strategies, entry/exit rules, risk sizing, live signals, AI agents, broker execution, frontend, profitability scoring, automatic feature selection, ML classifiers, or any RP-xx/regime threshold value. `docs/14` remains unapproved (B-07); nothing here reads it.
 
+## Status (Milestone 5 — Multi-Strategy Opportunity Engine and First Strategy Candidate)
+
+### Two new real-time Feature Engine features, for DOC-14 (Trend Pullback)
+
+- **`atr`** (`v1`): simple moving average of true range over the trailing `atr_period` (`FP-0002`, default 14) candles on the engine's primary timeframe. Deliberately a bounded SMA rather than Wilder's unbounded exponential smoothing — see `average_true_range`'s docstring for why (P-01: stateless recomputation from `MarketView` at every evaluation).
+- **`ema_close_1h`** (`v1`): EMA of `close` on the **1h** timeframe, seeded by an SMA over a bounded `ema_period x 12`-candle burn-in window (`FP-0003`, default 50; the "x12" is DOC-14 §4's own stated lookback multiple, not invented here). The first Feature Engine feature computed from a *different* timeframe than the engine's own primary one — `FeatureEngine.evaluate()` now fetches a second, `"1h"`-timeframe candle window whenever any registered feature declares `timeframe="1h"`.
+- `FEATURE_VECTOR_SCHEMA_VERSION` bumped `fv-v1` -> `fv-v2` (a new feature was added to the canonical set — this module's own documented convention for what constitutes a new vector schema version).
+
+### News Context (`news.py`)
+
+Deterministic interfaces for blackout windows, event severity, and minutes-until/since-event (docs/03 §3: intelligence owns "economic-calendar ingest, blackout predicate"). `evaluate_news_context` is a pure function of `(evaluation_time, calendar)`; the production default `calendar=EMPTY_CALENDAR` is an honest absence (no calendar vendor exists, B-10 open), never a fabricated "confirmed no news" signal. Consumed by `pipeline.eligibility`/`.validation` — never by a strategy directly, and never by an LLM to determine eligibility (task's explicit constraint).
+
+DOC-14's own swing-point/impulse-leg/pullback-depth logic (§5) deliberately does **not** live here — see `strategies.trend_pullback.rules`'s module docstring for why (a bounded historical scan this module's single-current-value `FeatureView` interface can't serve, and a strategy-specific rule, not a shared cross-strategy descriptor).
+
 ### Local setup
 
 Uses the same `make up` / `make check` entry points as the rest of the monorepo. Requires `AURUM_INTELLIGENCE_DATABASE_URL` (defaults to the `aurum_intelligence` role, seeded by its own migration) in addition to `AURUM_MARKETDATA_DATABASE_URL` and `AURUM_REGISTRY_DATABASE_URL` (this module reads both).

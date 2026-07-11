@@ -20,7 +20,10 @@ from aurum_core.marketdata.adapters.base import HistoricalBar
 from aurum_core.registry import ensure_dataset_snapshot_manifest
 from aurum_core.research import CostModel, compute_metrics, run_backtest
 from support.fixture_risk import AlwaysApproveRiskEvaluator
-from support.fixture_strategies import NullEffectStrategy
+from support.fixture_strategies import (
+    NullEffectStrategy,
+    ensure_fixture_strategy_registered,
+)
 from support.verified_candles import prepare_verified_candles
 
 _INSTRUMENT = "XAU/USD-BACKTEST-TEST"
@@ -84,6 +87,7 @@ def _seed_and_manifest(start: datetime, end: datetime, *, suffix: str) -> str:
 
 
 def _enable_null_effect(monkeypatch: pytest.MonkeyPatch, config_version: str) -> None:
+    ensure_fixture_strategy_registered("fixture-null-effect")
     monkeypatch.setattr(
         coordinator_module,
         "ensure_phase1_empty_configuration_version",

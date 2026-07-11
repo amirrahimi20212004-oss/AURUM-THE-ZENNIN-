@@ -1,5 +1,22 @@
 aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 14 contracts, all currently kept; Milestone 4's `strategies`/`risk` decoupling needed no new contract — the existing "strategies may not reach ...risk" and "risk may not reach ...strategies" entries already anticipated it). Schema ownership: docs/03 §3.
 
+## Status (Milestone 5 — Multi-Strategy Opportunity Engine and First Strategy Candidate)
+
+Project Aurum is now a multi-strategy platform, not a single-strategy pipeline. Summary (see each module's own README for full detail):
+
+- **Strategy Registry** (`registry`): `strategy_registrations`/`strategy_state_events` — four families registered (`trend_pullback` implemented; `failed_breakout`/`opening_drive`/`range_reversion` honestly `not_implemented`, no fake logic).
+- **Strategy Eligibility Engine** (`pipeline.eligibility`): deterministic `eligible`/`unavailable`/`suspended`/`ineligible`, always with reason codes, checked *before* any strategy's `evaluate()` runs.
+- **Candidate Validation** (`pipeline.validation`): feature completeness, data quality, regime/session compatibility, news restrictions, staleness, duplicate/leg suppression (DOC-14 C-08/OD-6, enforced here since the strategy itself is stateless), execution viability, geometry, account restrictions, risk preconditions — every outcome persisted, nothing silently dropped.
+- **Opportunity Ranking Engine** (`pipeline.ranking`), "the heart of Project Aurum": a deterministic tie-break chain (never a fabricated weighted score) resolving same-direction/opposite-direction conflicts, duplicate suppression, leg supersession, and staleness down to at most one published winner, or No Trade.
+- **News Context** (`intelligence.news`): deterministic blackout/severity/minutes-until-since interfaces; `EMPTY_CALENDAR` is the honest default (no vendor exists, B-10 open).
+- **Historical Similarity** (`research.similarity`): infrastructure only, matching on strategy/regime/session/volatility-class/feature-distance; never a probability or edge claim; not wired into live ranking (`pipeline` cannot import `research`).
+- **Trend Pullback** (`strategies.trend_pullback`): DOC-14 implemented exactly as written, including its still-open items, as an explicitly **research-only** hypothesis (`STRATEGY_VERSION="0.1.0-research"`, `activation_state="research_only"` permanently) — never an approval of docs/14 §16. Two new real-time Feature Engine features (`atr`, `ema_close_1h`) were added to `intelligence.engine` to serve it; swing/leg/pullback-depth logic is computed directly over `MarketView`-served candles (not a Feature Engine feature — see `rules.py`'s docstring for why).
+- **Regime status, honestly reported:** B-06 remains open, so `RegimeEngine.classify()` always returns `"uncertain"`, which is outside Trend Pullback's `supported_regimes` — the Eligibility Engine rejects it structurally in every real pipeline run, independent of `activation_state`. Two independent fail-closed mechanisms, not one relying on the other.
+
+**Blocked/partial, by design, not oversight:** B-06 (regime thresholds), B-07 (docs/14 §16 unsigned), B-10 (no calendar vendor) all remain open — this milestone builds every mechanism each blocks without fabricating the missing threshold, calendar, or approval.
+
+See the Milestone 5 completion report for the full file-by-file summary and honest research outcome.
+
 ## Status (Milestone 4 — Deterministic Backtesting, Research Validation, and Experiment Infrastructure)
 
 `strategies.framework`, `risk`, and `research`'s backtest/validation infrastructure are now implemented (see each module's own README). Summary:

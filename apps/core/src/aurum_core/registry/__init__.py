@@ -14,10 +14,15 @@ from aurum_core.registry.repository import (
     ensure_transformation_version,
     get_configuration_version_payload,
     get_dataset_snapshot_manifest,
+    get_latest_strategy_state,
     get_parameter,
     get_parameter_value,
+    get_strategy,
     get_transformation_version,
+    list_strategies,
+    record_strategy_state_event,
     register_parameter_version,
+    register_strategy,
 )
 
 __all__ = [
@@ -28,8 +33,13 @@ __all__ = [
     "ensure_transformation_version",
     "get_configuration_version_payload",
     "get_dataset_snapshot_manifest",
+    "get_latest_strategy_state",
     "get_parameter",
     "get_parameter_value",
+    "get_strategy",
     "get_transformation_version",
+    "list_strategies",
+    "record_strategy_state_event",
     "register_parameter_version",
+    "register_strategy",
 ]

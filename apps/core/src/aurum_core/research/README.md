@@ -16,6 +16,10 @@ research — hypothesis registration, reproducible dataset snapshots, backtest e
 - **Validation pipeline** (`validation.py`, DOC-15 §7): every stage this document currently specifies — feasibility, in-sample, out-of-sample, walk-forward, robustness, multiplicity accounting, holdout gate, contamination detection. **B-11 is open**, so no stage invents a numeric gate — the realistic terminal verdict is always `insufficient_evidence` or `reject`, never `proceed`. A frictionless (zero-cost) run is refused past feasibility (docs/15 §5.6).
 - **Reports** (`reports.py`): `generate_report`/`render_markdown` — machine-readable (persisted JSON) and human-readable (Markdown) reports generated only from already-persisted tracker records, never hand-assembled or recomputed.
 
+## Status (Milestone 5 — Multi-Strategy Opportunity Engine and First Strategy Candidate)
+
+- **Historical Similarity** (`similarity.py`): infrastructure for future similarity analysis only, per task scope — `find_similar_samples` matches an explicitly-supplied pool of `HistoricalSample`s on strategy/regime/session/volatility-class, ranks them by feature distance, and reports only counts/distances/references, never a probability or edge claim (`SimilarityResult` has no field that could carry one — see the module's structural test). Deliberately **not** wired into live `pipeline.ranking`: `pipeline` cannot import `research` (docs/03 §4's import matrix is one-directional), so `RankingCandidateInput.historical_similarity_score` stays `None`/neutral in every live/backtest run this milestone — an honest absence, not a fabricated neutral-means-good claim.
+
 ### Not implemented (out of Milestone 4 scope, by direct instruction)
 
 Real trading strategy, live account sizing, live signals, broker execution, AI agents, automatic strategy generation/promotion, ML strategy models, any profitability claim. `docs/27` (B-11, numeric validation/promotion gates) does not exist — nothing here fabricates its thresholds.

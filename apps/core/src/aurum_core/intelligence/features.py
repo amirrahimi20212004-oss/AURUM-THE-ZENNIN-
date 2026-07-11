@@ -176,6 +176,67 @@ def rolling_range(candles: Sequence[ServedCandle], *, lookback: int) -> Computed
     return _decimal_result(high_d - low_d, tuple(c.candle_id for c in window))
 
 
+def average_true_range(
+    candles: Sequence[ServedCandle], *, period: int
+) -> ComputedFeature:
+    """Simple moving average of Wilder's true range over the trailing
+    `period` candles (needs `period + 1` candles total: `period` true-range
+    values, each of which itself needs one prior close). A deliberate
+    simplification of Wilder's classic *exponential* smoothing — that
+    variant has effectively infinite memory (every past candle keeps a
+    fading influence forever), which conflicts with this engine's bounded,
+    stateless-recomputation-from-`MarketView` model (P-01: no hidden
+    memory across evaluations). DOC-14 §11 does not mandate a specific
+    smoothing method for `atr_period`, only a period length, so this is a
+    research-only implementation detail, not a fabricated threshold — and
+    it is exactly the fixed-window convention `rolling_range` already
+    uses."""
+    if period <= 0:
+        raise ValueError(f"period must be positive, got {period}")
+    if len(candles) < period + 1:
+        return _warmup(required=period + 1, available=len(candles))
+    window = candles[-(period + 1) :]
+    true_ranges = []
+    for i in range(1, len(window)):
+        previous, current = window[i - 1], window[i]
+        high_d = _price_to_decimal(current.high)
+        low_d = _price_to_decimal(current.low)
+        prev_close_d = _price_to_decimal(previous.close)
+        true_ranges.append(
+            max(high_d - low_d, abs(high_d - prev_close_d), abs(low_d - prev_close_d))
+        )
+    value = sum(true_ranges, Decimal(0)) / Decimal(period)
+    return _decimal_result(value, tuple(c.candle_id for c in window))
+
+
+def ema_close(
+    candles: Sequence[ServedCandle], *, period: int, burn_in_multiple: int
+) -> ComputedFeature:
+    """Exponential moving average of `close`, seeded by a simple average
+    of the first `period` closes in a bounded `period * burn_in_multiple`
+    -candle burn-in window, then recursed forward
+    (`ema = (close - ema) * 2/(period+1) + ema`). Bounded and
+    stateless-recomputable for the same reason `average_true_range` uses
+    a simple rather than exponential window — DOC-14 §4's own lookback
+    formula ("`ema_period x 12`") is precisely this burn-in convention,
+    so `burn_in_multiple=12` is the spec's own stated value, not an
+    invented one."""
+    if period <= 0:
+        raise ValueError(f"period must be positive, got {period}")
+    if burn_in_multiple <= 0:
+        raise ValueError(f"burn_in_multiple must be positive, got {burn_in_multiple}")
+    required = period * burn_in_multiple
+    if len(candles) < required:
+        return _warmup(required=required, available=len(candles))
+    window = candles[-required:]
+    closes = [_price_to_decimal(c.close) for c in window]
+    ema = sum(closes[:period], Decimal(0)) / Decimal(period)
+    multiplier = Decimal(2) / Decimal(period + 1)
+    for close_d in closes[period:]:
+        ema = (close_d - ema) * multiplier + ema
+    return _decimal_result(ema, tuple(c.candle_id for c in window))
+
+
 def rolling_data_availability(
     candles: Sequence[ServedCandle], *, lookback: int
 ) -> ComputedFeature:
