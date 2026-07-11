@@ -11,3 +11,11 @@ strategies — strategy framework + one package per strategy. NO storage clients
 `rules.py` implements DOC-14 §5's swing-point/impulse-leg/pullback-depth primitives directly over `MarketView`-served candles rather than through the Feature Engine — see that module's docstring for why (a bounded historical scan `FeatureView`'s single-current-value interface can't serve, and a strategy-specific rule set, not a shared cross-strategy descriptor). Two new Feature Engine features it *does* consume as real-time quantities — `atr`, `ema_close_1h` — were added to `intelligence.engine` for this milestone.
 
 `failed_breakout`/`opening_drive`/`range_reversion` remain exactly what they were: `DO NOT IMPLEMENT`, no spec approved, no executable logic — now additionally registered in `registry.strategy_registrations` as `implementation_status="not_implemented"` so the Strategy Registry (and the Opportunity Engine built on it) can report their absence honestly rather than by their mere absence from a Python mapping.
+
+## Status (Milestone 6 — Real Data Provider Activation, Failed Breakout Strategy, and Expanded Opportunity Selection)
+
+`failed_breakout` now has a real, research-only implementation of DOC-24 (`0.1.0-PROPOSED`) — same posture as Milestone 5's Trend Pullback: `STRATEGY_VERSION = "0.1.0-research"`, `activation_state="research_only"` permanently. See `failed_breakout/strategy.py`'s module docstring for the two independent reasons it can never become live-eligible, and `failed_breakout/README.md` for the file-by-file summary.
+
+Deliberately regime-disjoint from `trend_pullback` (DOC-24 §3): Trend Pullback is trend-continuation only; Failed Breakout is range-boundary/reversion only (`balanced_range`/`compression`). Both are now real entries in `registry.strategy_registrations`/`build_strategy_registry()` (`pipeline.strategy_bootstrap`), so the Opportunity Engine (`pipeline.eligibility`/`.validation`/`.ranking`) genuinely compares two independent strategies' candidates — no change was needed to that engine itself to support a second strategy (Milestone 5 built it strategy-count-agnostic from the start).
+
+`opening_drive`/`range_reversion` remain exactly what they were: `DO NOT IMPLEMENT`, no spec approved, no executable logic (out of Milestone 6 scope by direct instruction).

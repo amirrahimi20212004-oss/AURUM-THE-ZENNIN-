@@ -24,3 +24,18 @@ Not implemented (genuinely out of this milestone's scope, per its own instructio
 ### Local setup
 
 Uses the same `make up` / `make check` entry points as the rest of the monorepo — see the repository root `README.md` and `Makefile`. Requires `AURUM_MARKETDATA_DATABASE_URL` (defaults to the `aurum_marketdata` role, seeded by migration `0005`) and, only if ever exercising `LondonStrategicEdgeAdapter`'s boundary/config wiring, `AURUM_MARKETDATA_LSE_API_KEY` (unused today — every data-fetching call on that adapter raises `VendorAdapterUnavailableError` regardless of whether a key is set).
+
+## Status (Milestone 6 — Real Data Provider Activation attempt)
+
+Milestone 6 re-verified London Strategic Edge for real (live web research this time, not just public-documentation review): `londonstrategicedge.com`, the `lse-data` PyPI package, and its GitHub repository (`londonstrategicedge/lse-data`) are all genuinely reachable — this is not a fabricated vendor. The real README confirms concrete method signatures (`candles(symbol, timeframe, start=None, end=None, limit=None, order=None)`, `history(symbol, timeframe=None, start=None)`, `LSEError` with `.status`/`.message`, a `catalog()` instrument listing, a CLI (`lse auth`, `lse stream`)) not previously on record — `LondonStrategicEdgeAdapter`'s module docstring is updated with these.
+
+**Still genuinely blocked**, exactly as `docs/06` (Milestone 3) already found, confirmed again by this milestone's own re-verification rather than assumed stale:
+
+- No base URL or REST endpoint path is published anywhere (site or SDK docs).
+- No wire-level example response ties a JSON candle payload to concrete field types — whether prices arrive as JSON numbers or decimal strings (the ADR-0003-critical unknown) remains unanswered.
+- **New finding this milestone**: the vendor's own README shows a confirmed commodities symbol example — `GC` (gold, via its Commitment-of-Traders endpoint) — never `"XAU/USD"`. Aurum's adapter has assumed `"XAU/USD"` (a forex-pair-style spot convention) since Milestone 2 by pattern inference from `BTC/USD`/`EUR/USD`; this is now flagged as a *specifically unconfirmed* assumption, not merely "gold coverage in general is unconfirmed" as previously stated — `GC`-style COT data is not necessarily the same product as a spot/candle feed at all.
+- No API key exists in this environment, and signing up for one (a real external account, on the user's behalf) is outside what this milestone authorizes without explicit confirmation.
+
+Given the above, `fetch_historical_bars` remains adapter-boundary-only (`VendorAdapterUnavailableError`, unchanged behavior) — implementing real HTTP calls now would mean guessing a base URL and a response schema, exactly what this project's own conventions and this milestone's instructions prohibit. **Data reconciliation** (`reconciliation.py`, new this milestone) is real, tested infrastructure that does not depend on live vendor access: it compares any two already-fetched `HistoricalBar` sequences (e.g. two adapters, or a future real vendor vs. `FixtureFileAdapter`) for duplicate timestamps, price mismatches, precision mismatches, and bars missing from either side — and never merges or silently repairs a conflict. Spread reconciliation is not implemented: `HistoricalBar` has no bid/ask field (B-03 remains open).
+
+No real historical XAU/USD snapshot was imported this milestone — vendor access is unavailable, and fabricating one would be exactly the "fake real-data research result" this milestone's instructions prohibit. See the Milestone 6 completion report and `docs/06`'s own §8 acceptance steps for exactly what unblocking this requires.

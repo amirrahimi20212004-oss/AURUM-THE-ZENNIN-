@@ -23,6 +23,19 @@ from aurum_core.registry import (
     register_parameter_version,
     register_strategy,
 )
+from aurum_core.strategies.failed_breakout import (
+    PARAMETER_SPECS as FAILED_BREAKOUT_PARAMETER_SPECS,
+)
+from aurum_core.strategies.failed_breakout import (
+    PARAMETER_VERSION as FAILED_BREAKOUT_PARAMETER_VERSION,
+)
+from aurum_core.strategies.failed_breakout import (
+    STRATEGY_ID as FAILED_BREAKOUT_STRATEGY_ID,
+)
+from aurum_core.strategies.failed_breakout import (
+    STRATEGY_VERSION as FAILED_BREAKOUT_STRATEGY_VERSION,
+)
+from aurum_core.strategies.failed_breakout import FailedBreakoutStrategy
 from aurum_core.strategies.framework import StrategyInterface
 from aurum_core.strategies.trend_pullback import (
     PARAMETER_SPECS,
@@ -35,10 +48,12 @@ from aurum_core.strategies.trend_pullback import (
 _UNSPECIFIED_VERSION = "v0-no-spec"
 """The same "real, deliberate empty state" convention `intelligence.
 regime.UNCONFIGURED_REGIME_CONFIG_VERSION` and `risk.reference.
-NO_APPROVED_RISK_PROFILE_VERSION` use — for the three strategy families
-that have no spec document at all yet (docs/24-26 do not exist)."""
+NO_APPROVED_RISK_PROFILE_VERSION` use — for the two strategy families
+that have no spec document at all yet (docs/25-26 do not exist).
+`failed_breakout` graduated out of this set in Milestone 6 (docs/24 now
+exists, `implementation_status="implemented"` below)."""
 
-_UNIMPLEMENTED_STRATEGY_IDS = ("failed_breakout", "opening_drive", "range_reversion")
+_UNIMPLEMENTED_STRATEGY_IDS = ("opening_drive", "range_reversion")
 
 
 def bootstrap_trend_pullback_parameters() -> None:
@@ -76,13 +91,48 @@ def resolve_trend_pullback_parameters() -> Mapping[str, DecimalValue]:
     }
 
 
+def bootstrap_failed_breakout_parameters() -> None:
+    """Idempotently register DOC-24 §11's 14 `FP-12xx` parameters at
+    their §11 defaults — the identical pattern
+    `bootstrap_trend_pullback_parameters` established."""
+    for spec in FAILED_BREAKOUT_PARAMETER_SPECS:
+        ensure_parameter(
+            parameter_id=spec.parameter_id,
+            display_alias=spec.display_alias,
+            owner_module="strategies.failed_breakout",
+            description=spec.description,
+            unit=spec.unit,
+            allowed_min=DecimalValue.from_str(spec.allowed_min),
+            allowed_max=DecimalValue.from_str(spec.allowed_max),
+        )
+        register_parameter_version(
+            parameter_id=spec.parameter_id,
+            version=FAILED_BREAKOUT_PARAMETER_VERSION,
+            value=DecimalValue.from_str(spec.default),
+            description=f"DOC-24 §11 default for {spec.display_alias}.",
+        )
+
+
+def resolve_failed_breakout_parameters() -> Mapping[str, DecimalValue]:
+    """The resolved `FP-12xx -> value` mapping a `StrategyContext` needs
+    — reads back exactly what `bootstrap_failed_breakout_parameters`
+    registered, never a literal."""
+    bootstrap_failed_breakout_parameters()
+    return {
+        spec.parameter_id: get_parameter_value(
+            parameter_id=spec.parameter_id, version=FAILED_BREAKOUT_PARAMETER_VERSION
+        )
+        for spec in FAILED_BREAKOUT_PARAMETER_SPECS
+    }
+
+
 def bootstrap_strategy_registry() -> None:
-    """Idempotently register all four Milestone 5 strategy families.
-    Only Trend Pullback has executable logic (`implementation_status=
-    "implemented"`); the other three are catalogued honestly as
-    `"not_implemented"`, `activation_state="unavailable"` — real
-    registry rows, never a fabricated pass (task scope: "Do not create
-    fake implementations")."""
+    """Idempotently register all four strategy families. Trend Pullback
+    (Milestone 5) and Failed Breakout (Milestone 6) have executable
+    logic (`implementation_status="implemented"`); the other two are
+    catalogued honestly as `"not_implemented"`, `activation_state=
+    "unavailable"` — real registry rows, never a fabricated pass (task
+    scope: "Do not create fake implementations")."""
     register_strategy(
         strategy_id=STRATEGY_ID,
         version=STRATEGY_VERSION,
@@ -115,6 +165,38 @@ def bootstrap_strategy_registry() -> None:
             "§16 unsigned). Permanently research_only pending B-06/B-07."
         ),
     )
+    register_strategy(
+        strategy_id=FAILED_BREAKOUT_STRATEGY_ID,
+        version=FAILED_BREAKOUT_STRATEGY_VERSION,
+        implementation_status="implemented",
+        supported_regimes=["balanced_range", "compression"],
+        prohibited_regimes=[
+            "uncertain",
+            "bull_trend",
+            "bear_trend",
+            "transition",
+            "bull_expansion",
+            "bear_expansion",
+            "accumulation",
+            "distribution",
+        ],
+        supported_sessions=[],
+        required_features=["atr"],
+        required_market_context=["regime_record"],
+        required_news_context=[],
+    )
+    record_strategy_state_event(
+        strategy_id=FAILED_BREAKOUT_STRATEGY_ID,
+        version=FAILED_BREAKOUT_STRATEGY_VERSION,
+        validation_status="not_yet_validated",
+        research_status="research_in_progress",
+        health_state="healthy",
+        activation_state="research_only",
+        note=(
+            "Milestone 6 research-only implementation of docs/24 (PROPOSED, "
+            "§16 unsigned). Permanently research_only pending B-06/B-07."
+        ),
+    )
     for strategy_id in _UNIMPLEMENTED_STRATEGY_IDS:
         register_strategy(
             strategy_id=strategy_id,
@@ -140,9 +222,12 @@ def bootstrap_strategy_registry() -> None:
 
 def build_strategy_registry() -> Mapping[str, StrategyInterface]:
     """The `UltronCoordinator(strategy_registry=...)` mapping — only
-    strategies with real executable logic ever go in here; the three
+    strategies with real executable logic ever go in here; the two
     unimplemented families are registry-only (`bootstrap_strategy_
     registry`) and never appear in this mapping, so `enabled_strategies`
     can never accidentally invoke one (`coordinator.py`'s `KeyError`
     guard would fire first, loudly, instead)."""
-    return {STRATEGY_ID: TrendPullbackStrategy()}
+    return {
+        STRATEGY_ID: TrendPullbackStrategy(),
+        FAILED_BREAKOUT_STRATEGY_ID: FailedBreakoutStrategy(),
+    }

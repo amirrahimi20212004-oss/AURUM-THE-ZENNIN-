@@ -52,6 +52,11 @@ from aurum_core.marketdata.normalisation import (
     NormalisationSummary,
     normalise_raw_bars,
 )
+from aurum_core.marketdata.reconciliation import (
+    Discrepancy,
+    ReconciliationReport,
+    reconcile,
+)
 from aurum_core.marketdata.replay import HistoricalReplayer, ReplaySummary
 
 __all__ = [
@@ -61,6 +66,7 @@ __all__ = [
     "TIMEFRAME_SECONDS",
     "AdapterCapabilities",
     "CandleBuildSummary",
+    "Discrepancy",
     "FixtureFileAdapter",
     "HistoricalBar",
     "HistoricalMarketDataAdapter",
@@ -73,6 +79,7 @@ __all__ = [
     "LondonStrategicEdgeConfig",
     "MarketView",
     "NormalisationSummary",
+    "ReconciliationReport",
     "ReplaySummary",
     "ServedCandle",
     "UnsupportedTimeframeError",
@@ -89,6 +96,7 @@ __all__ = [
     "get_batch_status",
     "ingest_historical_bars",
     "normalise_raw_bars",
+    "reconcile",
     "run_integrity_checks",
     "validate_utc_timestamp",
     "walk_candle_lineage",

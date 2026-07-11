@@ -113,5 +113,17 @@ Per docs/04 §2 (vendor adapter contract) and PD-09 ("vendor adapter must be rep
 - [x] AC-06-4: The provider-neutral adapter architecture (docs/04 §2, PD-09) is restated as unchanged and binding (§7).
 - [x] AC-06-5: B-01 is resolved only to the extent evidence permits, with explicit, actionable acceptance steps for the remainder (§8) rather than a forced full closure.
 
+## 11. Milestone 6 Re-Verification Addendum (2026-07-11)
+
+Milestone 6's task required re-verifying this vendor with actual live web research (not relying on this document's prior findings as still-current) before attempting real adapter activation. Findings:
+
+- `londonstrategicedge.com`, `pypi.org/project/lse-data`, and `github.com/londonstrategicedge/lse-data` are all genuinely reachable, real pages — §3's original evaluation is reconfirmed, not merely repeated.
+- The `lse-data` README (fetched live) discloses concrete method signatures beyond what §3 originally recorded: `candles(symbol, timeframe, start=None, end=None, limit=None, order=None)`, `history(symbol, timeframe=None, start=None)` (bulk Parquet/DataFrame export with resume), `stream`/`stream_async`/`subscribe`/`unsubscribe`/`connect` (WebSocket), `catalog(category=None)` (22,000+ instrument listing), `dataset`/`economics`/`series`/`economic_calendar`/`insider_trades`/`dividends`/`splits`/`cot`/`financial_reports`/`company_profiles`/`fundamentals`/`bond_yields`, an options surface, and a CLI (`lse auth <key>`, `lse stream <symbols>`). None of this changes §5's core findings below.
+- §5's items 1–3 (base URL, response JSON schema, wire-level numeric precision) remain **exactly as unconfirmed** as originally recorded — re-verified as still-true, not assumed stale.
+- **New, more specific finding on §5 item 4** (XAU/USD coverage): the README's only confirmed commodities symbol example is `"GC"` (gold, via the `cot()` Commitment-of-Traders endpoint) — never `"XAU/USD"`. §5.4 previously stated gold-specific coverage was simply unconfirmed; it is now additionally clear that the one confirmed gold-adjacent symbol convention (`"GC"`, futures/COT-positioning-shaped) is not evidence that a forex-pair-style spot/candle symbol (`"XAU/USD"`) is served at all — these could be different products entirely. `marketdata.adapters.london_strategic_edge`'s `symbol_format_example="XAU/USD"` is flagged in its own module docstring as this specifically unconfirmed assumption, not fabricated but not verified either.
+- No API key exists in this milestone's environment (§4 unchanged); this milestone did not attempt to create one, since signing up for a real third-party account is an action with real-world consequences outside what "verify the vendor" authorizes without explicit confirmation.
+
+**B-01 resolution status is unchanged by this addendum**: still partially resolved per §8, for the same reasons §8 already states. §8's acceptance steps remain the exact path to full resolution; none of them were completed this milestone (no credentials available). `marketdata.reconciliation` (new, Milestone 6) is unrelated to vendor confirmation — it is cross-source comparison infrastructure usable once a second real source exists, built and tested against the existing adapter-neutral `HistoricalBar` shape.
+
 ---
 *End of DOC-06.*

@@ -26,12 +26,18 @@ and this vendor are the same referent, and if so, update PD-08's wording
    names capabilities ("historical candles at fourteen resolutions...")
    but discloses no base URL, no REST endpoint paths, no response JSON
    schema, no rate limits, no pagination cursor mechanics, and no error
-   envelope. The `lse-data` PyPI package's own README additionally
-   confirms: resolution strings (`1s,5s,15s,30s,1m,3m,5m,15m,30m,1h,4h,
-   1d,1w,1mo`), `LSE(api_key=...)`/`LSE_API_KEY` auth, `LSEError` with
-   `.status`/`.message`, and tick fields (`symbol, price, bid, ask,
-   volume, timestamp, name, replay`) — but not a single raw HTTP
-   endpoint path or the wire-level JSON field types behind them.
+   envelope. The `lse-data` PyPI package's own README (re-verified for
+   real, Milestone 6 — live web fetch, not assumed stale) additionally
+   confirms concrete method signatures: `candles(symbol, timeframe,
+   start=None, end=None, limit=None, order=None)`, `history(symbol,
+   timeframe=None, start=None)` (bulk Parquet/DataFrame export),
+   `stream(symbols, start=None)`/`stream_async`/`subscribe`/`unsubscribe`
+   (WebSocket), `catalog(category=None)` (22,000+ instrument listing),
+   `LSEError` with `.status`/`.message`, a CLI (`lse auth <key>`, `lse
+   stream <symbols>`), resolution strings (`1s,5s,15s,30s,1m,3m,5m,15m,
+   30m,1h,4h,1d,1w,1mo`), and `LSE(api_key=...)`/`LSE_API_KEY` auth —
+   but still not a single raw HTTP endpoint path or the wire-level JSON
+   field types behind any of these methods.
 3. Critically for ADR-0003 ("no float anywhere in a Price's construction
    path"): whether the vendor's raw JSON represents prices as decimal
    *strings* (safe to parse exactly) or the `lse-data` SDK's own parsed
@@ -40,10 +46,23 @@ and this vendor are the same referent, and if so, update PD-08's wording
    guarantee risks silently violating ADR-0003; building raw HTTP calls
    against a guessed base URL/path would be fabricating an endpoint,
    which this milestone's instructions explicitly forbid.
-4. No API key is available in this environment — nothing here could be
-   integration-tested against the live service even if 1-3 were resolved.
+4. **New finding, Milestone 6**: the README's only confirmed commodities
+   symbol example is `"GC"` (gold, via the Commitment-of-Traders `cot()`
+   endpoint) — never `"XAU/USD"`. This adapter's own
+   `symbol_format_example` below has assumed `"XAU/USD"` since Milestone
+   2, by pattern inference from confirmed forex-pair examples
+   (`"BTC/USD"`, `"EUR/USD"`), not from any gold-specific example. `GC`
+   -style COT positioning data is not necessarily the same product as a
+   spot/candle price feed at all — this is now a *specifically*
+   unconfirmed assumption, not merely "gold coverage in general is
+   unconfirmed" as previously recorded.
+5. No API key is available in this environment — nothing here could be
+   integration-tested against the live service even if 1-4 were
+   resolved, and creating a real account on a third-party service on
+   the user's behalf is outside what this milestone authorizes without
+   explicit confirmation.
 
-Given 1-4, this module implements the adapter *boundary* only (satisfies
+Given 1-5, this module implements the adapter *boundary* only (satisfies
 `HistoricalMarketDataAdapter`, declares real capabilities sourced from
 the public docs above) and fails closed, loudly and specifically, on
 every data-fetching call — never a silent fallback, never a fabricated
@@ -73,11 +92,15 @@ _BLOCKED_REASON = (
     "'lse-data' SDK's numeric precision (float vs exact decimal string) is "
     "not publicly documented and cannot be verified without live "
     "credentials, risking an ADR-0003 (no-float) violation if assumed; "
-    "(4) no API key is configured/available in this environment. Building "
-    "an HTTP client against a guessed endpoint or trusting unverified SDK "
-    "float parsing would both violate this milestone's 'do not fabricate "
-    "endpoints or payloads' instruction. See the Milestone 2 completion "
-    "report for the full analysis and what unblocking this requires."
+    "(4) the only confirmed commodities symbol example is 'GC' (Milestone "
+    "6 re-verification), never 'XAU/USD' — this adapter's own "
+    "symbol_format_example is an unconfirmed assumption, not a verified "
+    "gold spot-feed convention; (5) no API key is configured/available in "
+    "this environment. Building an HTTP client against a guessed endpoint "
+    "or trusting unverified SDK float parsing would both violate this "
+    "project's 'do not fabricate endpoints or payloads' instruction. See "
+    "the Milestone 2 and Milestone 6 completion reports for the full "
+    "analysis and what unblocking this requires."
 )
 
 
@@ -129,6 +152,11 @@ class LondonStrategicEdgeAdapter:
                 "1w",
                 "1mo",
             ),
+            # Unconfirmed (module docstring point 4): pattern-inferred
+            # from confirmed forex examples, never a verified gold-
+            # specific example. The vendor's only confirmed commodities
+            # example is "GC" (COT positioning data, not necessarily the
+            # same product as a spot/candle feed).
             symbol_format_example="XAU/USD",
             is_synthetic=False,
         )
