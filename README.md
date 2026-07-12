@@ -1,36 +1,37 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
-Milestone 6 (Real Data Provider Activation, Failed Breakout Strategy, and Expanded Opportunity
-Selection) implemented.** Strategy/AI/risk logic remains gated by the Documentation Completion
-Checklist (docs/05 §8) and the blocker register B-01…B-14 (docs/01 §7); Trend Pullback (`docs/14`) and
-Failed Breakout (`docs/24`, new this milestone) both now have real implementations run through the
-Milestone 4 research pipeline, but both are **research-only hypotheses**, never an approval of either
-spec's own §16 — no real trading strategy is live-eligible, the London Strategic Edge market-data
-adapter remains boundary-only (real vendor, but no credentials and no published wire format), and there
-is still no live account sizing, live signals, AI agents, broker execution, frontend, automatic
-strategy promotion, or profitability claim anywhere in this repository.
+Milestone 7 (Provider Redundancy, Health, Selection, and Failover) implemented.** Strategy/AI/risk
+logic remains gated by the Documentation Completion Checklist (docs/05 §8) and the blocker register
+B-01…B-14 (docs/01 §7); Trend Pullback (`docs/14`) and Failed Breakout (`docs/24`, Milestone 6) both
+have real implementations run through the Milestone 4 research pipeline, but both are **research-only
+hypotheses**, never an approval of either spec's own §16 — no real trading strategy is live-eligible,
+every market-data provider (London Strategic Edge plus six new Milestone 7 research candidates) remains
+adapter-boundary-only (no credentials, and for most, no published wire format either), and there is
+still no live account sizing, live signals, AI agents, broker execution, frontend, automatic strategy
+promotion, or profitability claim anywhere in this repository.
 
-**Verified end-to-end:** like Milestones 2–5, Milestone 6 was verified against a real, running
+**Verified end-to-end:** like Milestones 2–6, Milestone 7 was verified against a real, running
 PostgreSQL+TimescaleDB and Redis (`make up`), with all Alembic migrations applied (no new migration
-was needed this milestone) and the full test suite executed for real, twice, to confirm idempotency —
-see `apps/core/README.md` "Status" and the Milestone 6 completion report for the full breakdown,
-including what remains genuinely blocked or infrastructure-only rather than implemented (real vendor
-data B-01, regime thresholds B-06, strategy-spec approval B-07).
+was needed this milestone — every provider decision enters the existing `audit` event log) and the
+full test suite executed for real, twice, to confirm idempotency — see `apps/core/README.md` "Status"
+and the Milestone 7 completion report for the full breakdown, including what remains genuinely blocked
+or infrastructure-only rather than implemented (real vendor data B-01, regime thresholds B-06,
+strategy-spec approval B-07).
 
 ## What this repository contains right now
 
-- `docs/` — the approved documentation set, now including `docs/24` (Failed Breakout strategy spec, new this milestone, `PROPOSED`/unapproved) alongside `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
+- `docs/` — the approved documentation set, now including `docs/28` (Market Data Provider Research and Comparison Record, new this milestone) alongside `docs/24` (Failed Breakout strategy spec, Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
 - `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0012 approved; ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
 - `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding (unchanged this milestone — no new wire events were needed)
-- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (Strategy Registry now carries two implemented strategy families), `audit`, `pipeline` (Opportunity Engine unchanged in code — `eligibility.py`/`.candidates`/`.validation`/`.ranking` needed no modification to support a second strategy; `strategy_bootstrap.py` now registers both), `api`, `marketdata` (now including `reconciliation.py` — cross-source `HistoricalBar` comparison, new this milestone), `intelligence` (unchanged this milestone), `research` (unchanged in code; both real strategies run through its unchanged validation pipeline), `strategies.framework` (unchanged), `strategies.trend_pullback` (unchanged, Milestone 5), `strategies.failed_breakout` (**new**: a real, research-only DOC-24 implementation — `parameters.py`/`rules.py`/`strategy.py`), and `risk` (unchanged; still vetoes everything, B-04/B-05/DOC-09 open). `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
-- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; no new migration or import-linter contract was needed this milestone (see each directory's README "Status" section)
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry`, `audit`, `pipeline`, `api`, `marketdata` (now including `providers/` — health/latency/outages/quality/selection/synchronization/streaming/snapshots/benchmarks/bootstrap, new this milestone — plus four new boundary-only adapters: `oanda.py`, `twelve_data.py`, `massive.py`, `finnhub.py`), `intelligence` (unchanged this milestone), `research` (unchanged), `strategies.framework`/`.trend_pullback`/`.failed_breakout` (unchanged), and `risk` (unchanged; still vetoes everything, B-04/B-05/DOC-09 open). `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
+- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; no new migration or import-linter contract was needed this milestone (every provider decision enters the existing `audit` event log; `ProviderRegistry` is deliberately in-memory, not persisted — see each directory's README "Status" section)
 - MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
 
 ## Known blockers carried forward
 
-- **B-01 (confirmed data vendor):** partially resolved (Milestone 3), re-verified for real this milestone with the same result — London Strategic Edge is confirmed real (live web research: `londonstrategicedge.com`, `lse-data` on PyPI/GitHub), but base URL, response JSON schema, wire-level numeric precision, and XAU/USD-specific symbol/coverage all remain unpublished; no API key exists in this environment.
-- **B-03 (spread/bid-ask availability):** open. `docs/11`'s cost model has no built-in default spread/slippage — a run must supply real values explicitly or is tagged `frictionless_diagnostic_only` and refused past feasibility by the validation pipeline. `marketdata.reconciliation` (new) does not reconcile spread either — `HistoricalBar` has no bid/ask field yet.
+- **B-01 (confirmed data vendor):** further informed, not resolved (Milestone 3/6 partial resolution unchanged; `docs/28`, new this milestone, widens the candidate set to seven researched providers). OANDA is recommended primary and Twelve Data recommended failover — the only two whose own documentation confirms string-encoded, never-float wire prices — but no credential exists in this environment for any of the seven, so none is live-integrated.
+- **B-03 (spread/bid-ask availability):** open. `docs/11`'s cost model has no built-in default spread/slippage — a run must supply real values explicitly or is tagged `frictionless_diagnostic_only` and refused past feasibility by the validation pipeline. Neither `marketdata.reconciliation` nor the new `providers.quality` drift/precision checks reconcile spread either — `HistoricalBar` has no bid/ask field yet.
 - **B-04/B-05 (account/sizing model):** open. `risk.AlwaysVetoRiskEvaluator` vetoes every candidate unconditionally — there is no approved arithmetic to size a position with.
 - **B-06 (regime thresholds):** open. `intelligence.RegimeEngine.classify` always returns `"uncertain"` — independently keeping *both* Trend Pullback and Failed Breakout ineligible in any real coordinator run, verified end-to-end this milestone (not just asserted): a real `UltronCoordinator` run for either strategy resolves every cycle to `NoTradeRecorded`, confirmed `ineligible` at the regime check.
 - **B-07 (strategy specs):** partially addressed at the implementation layer — Trend Pullback (`docs/14`, Milestone 5) and Failed Breakout (`docs/24`, this milestone) are both fully implemented per their own §5–§9 as **research-only** hypotheses (`activation_state="research_only"`, permanent for these versions) — but the blocker itself (§16 approval sign-off, for either spec) remains open, and `opening_drive`/`range_reversion` remain unimplemented, honestly registered as `implementation_status="not_implemented"`.
@@ -58,17 +59,94 @@ data B-01, regime thresholds B-06, strategy-spec approval B-07).
 
 Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
 `import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
-`[tool.importlinter]` (14 contracts mirroring docs/03 §4 — unchanged this milestone; `strategies`'s
-existing contracts already permit reaching `intelligence` — used this milestone for
-`strategies.failed_breakout`'s session-window computation — so no new contract was required),
-`infra/docker/core.Dockerfile`, `infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/`
-(13 Alembic migrations, unchanged from Milestone 5 — Failed Breakout's registry/parameter rows reuse
-the existing `strategy_registrations`/`strategy_state_events`/`parameters` tables; no schema change was
-needed). `make up && make check` has been run against a real Postgres+Timescale/Redis stack for this
-milestone, twice, to confirm idempotency: 583 `apps/core` tests + 208 `packages/contracts` tests, both
-runs identical — see the Milestone 6 completion report for the full breakdown. docs/05 Phase 1 and
-Phase 2 exit-criteria checkboxes remain unchecked in docs/05 itself pending a documentation-owner
-sign-off pass, not because verification is outstanding.
+`[tool.importlinter]` (14 contracts mirroring docs/03 §4 — unchanged this milestone; the new
+`marketdata.providers` package and its four new adapters live entirely inside `marketdata`'s existing
+boundary, so no new contract was required), `infra/docker/core.Dockerfile`,
+`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (13 Alembic migrations, unchanged
+from Milestone 5 — every Milestone 7 provider decision enters the existing `audit` event log rather
+than a new table; `ProviderRegistry` itself is deliberately in-memory, not persisted). `make up && make
+check` has been run against a real Postgres+Timescale/Redis stack for this milestone, twice, to confirm
+idempotency: 691 `apps/core` tests + 208 `packages/contracts` tests, both runs identical — see the
+Milestone 7 completion report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria
+checkboxes remain unchecked in docs/05 itself pending a documentation-owner sign-off pass, not because
+verification is outstanding.
+
+## Milestone 7 completion report
+
+**Recovery context**: this milestone's implementation was interrupted mid-session (usage limit) after
+the `marketdata.providers` package (Part B/C/D/E/F/G infrastructure — health, latency, outages,
+quality, selection, synchronization, streaming, snapshots, benchmarks) had already been written, real
+and complete (no `TODO`/`NotImplementedError`/placeholder bodies), but before Part A's research
+document (`docs/28`, referenced by `streaming.py`'s own docstring but never authored) and any concrete
+provider adapters existed to register into that infrastructure. Recovery did not restart or rewrite any
+of the inherited Part B-G code — only two mechanical formatting fixes (`black`) and two import-order
+fixes (`ruff`) were needed there, plus one genuine, previously-latent bug (below). Everything else
+below is new work completing the milestone's remaining scope.
+
+**Part A (provider research, `docs/28`):** live web research (not training-data recall — every claim
+sourced, re-verified the same way Milestones 3/6 verified London Strategic Edge) on seven new
+candidates: **OANDA** (base URL, candles endpoint, and string-encoded `DecimalNumber`/`PriceValue` wire
+precision all confirmed from OANDA's own v20 API reference — the only candidate, across this milestone
+or `docs/06`, whose documentation directly answers the ADR-0003 precision question), **Twelve Data**
+(confirmed `XAU/USD` listing, confirmed string-encoded `/time_series` prices), **Massive.com**
+(previously unrecorded finding: Polygon.io renamed to Massive.com 2025-10-30; confirmed endpoint and
+ticker convention, but confirmed JSON-**number** prices — ADR-0003-unfavorable), **Finnhub** (confirmed
+endpoint, but a redistributor proxying OANDA/IC Markets with unconfirmed precision and a pattern-
+inferred gold symbol), **dxFeed** (real, but enterprise-sales-gated — no self-serve pricing or symbol
+data published at all), **Databento** (real, transparent pricing, but confirmed gold coverage is CME
+`GC`/`MGC` **futures**, not spot XAU/USD — a product-type mismatch, not a credentials gap), and
+**MetaTrader 5** (real, official MetaQuotes package, but PyPI's own wheel listing confirms Windows-only
+builds — an architectural mismatch with this service's containerized Linux deployment, not a
+credentials gap). **Recommendation: OANDA primary, Twelve Data failover** — both resolve the wire-
+precision blocker that has kept London Strategic Edge open since Milestone 3; B-01 is further informed,
+not resolved (no credential exists in this environment for any of the seven).
+
+**Boundary-only adapters** (`marketdata/adapters/oanda.py`, `.twelve_data.py`, `.massive.py`,
+`.finnhub.py`) — the same "structurally present, real declared capabilities, fails closed on every
+data-fetching call" pattern `london_strategic_edge.py` established, applied to the four candidates with
+enough confirmed capability data to populate `AdapterCapabilities` honestly. dxFeed, Databento, and
+MetaTrader 5 deliberately did **not** receive adapter modules — fabricating a `supported_resolutions`
+tuple or symbol convention for dxFeed (nothing published), or an adapter that silently implied CME
+futures and spot XAU/USD are interchangeable (Databento), or one that papered over an architecture-level
+platform mismatch (MT5), would each have been exactly the kind of fabrication this project's
+conventions prohibit — see `docs/28` §7-9 for the full reasoning per candidate.
+
+**`marketdata/providers/bootstrap.py`** (new) assembles the default `ProviderRegistry` from all six
+adapters that do exist (fixture + London Strategic Edge + the four new ones), with every
+`ProviderMetadata`/`ProviderCapabilities` field sourced from `docs/06`/`docs/28` and every unconfirmed
+field left `None`, and `default_provider_priorities()` encoding `docs/28` §11's OANDA-primary/Twelve-
+Data-failover ranking for `providers.selection` to consume.
+
+**A genuine bug found and fixed**: `providers.base.fetch_historical_bars_safely` is documented to
+"never raise," but its `try`/`except` originally wrapped only the *call* to `adapter.
+fetch_historical_bars(...)` — since every boundary-only adapter raises from inside a generator function
+(a `yield` after the `raise` keeps it a generator, `docs/04` §2's `Iterator[HistoricalBar]` return
+type), calling it never executes the function body at all; the exception only fires once a caller
+actually iterates the result. The function's own contract was false for every boundary-only adapter
+until fixed (now eagerly materializes to a `list` inside the `try`). Found by this milestone's own new
+test suite, not by inspection — see `apps/core/src/aurum_core/marketdata/providers/base.py` and
+`tests/test_marketdata_providers_base.py`.
+
+**Test coverage completed**: 9 provider-package modules had no tests at all when recovery began
+(`quality`, `outages`, `latency`, `benchmarks`, `snapshots`, `streaming`, `base`, `registry`, and the
+new `bootstrap`) alongside the 3 modules (`health`, `selection`, `synchronization`) that already did;
+all are now covered, plus a dedicated contract-test file for the four new adapters. Two more genuine
+bugs surfaced while writing these tests (both in the new test code itself, not production code): a
+`QuotedBar` helper that set every OHLC field to the same value, making a single-field precision-mismatch
+assertion count four mismatches instead of one; and a `zip()`/`dict()` lint fix. All fixed; 691
+`apps/core` tests pass (208 new this milestone), full suite run twice against real Postgres with
+identical results.
+
+**File-by-file**: 4 new adapter modules, 1 new `docs/28`, 1 new `providers/bootstrap.py`, 9 new provider
+test files, 1 new adapter-contract test file, and README updates (`marketdata/README.md`,
+`docs/README.md`, this file) — no migration, no import-linter contract change. See `git status`/`git
+diff --stat` for the exact list.
+
+**Every remaining blocker before live activation** (any strategy or any real market data): B-01 (real
+vendor data — credentials + wire-format confirmation for whichever of OANDA/Twelve Data/London
+Strategic Edge is pursued first), B-03 (spread), B-04/B-05 (account sizing), B-06 (regime thresholds),
+B-07 (§16 approval sign-off), B-09 (fill-model magnitudes), B-10 (news calendar), B-11
+(validation/promotion numeric gates). None resolved this milestone; none fabricated either.
 
 ## Milestone 6 completion report
 

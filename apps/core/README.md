@@ -1,5 +1,19 @@
 aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 14 contracts, all currently kept; Milestone 4's `strategies`/`risk` decoupling needed no new contract — the existing "strategies may not reach ...risk" and "risk may not reach ...strategies" entries already anticipated it). Schema ownership: docs/03 §3.
 
+## Status (Milestone 7 — Provider Redundancy, Health, Selection, and Failover)
+
+`marketdata` gains a provider-management layer, independent of (never a replacement for) the Milestone 2 vendor-adapter architecture. Summary (see `marketdata/README.md`'s own Status section for full detail):
+
+- **`marketdata.providers`** (new package): `ProviderRegistry` (in-memory, deliberately not database-backed), heartbeat-derived health classification, priority-based selection with failover/recovery events, clock-alignment synchronization, cross-provider precision/gap/drift quality checks (extends, not duplicates, `marketdata.reconciliation`), partial-outage/late-bar detection, a streaming connection-manager state machine (no concrete streaming adapter exists — no candidate has a verified credential-free streaming endpoint), pre-ingestion snapshot manifests, and real (non-fabricated) performance benchmarking. Every health/failover/stream-state transition and every snapshot creation enters the existing `audit` event log — no new migration.
+- **`docs/28`** (new): live web research on seven candidate providers beyond `docs/06`'s London Strategic Edge. **OANDA recommended primary, Twelve Data recommended failover** — the only two whose own documentation confirms string-encoded (never-float) wire prices, resolving the ADR-0003 unknown that has blocked London Strategic Edge since Milestone 3. B-01 further informed, not resolved.
+- **Four new boundary-only adapters** (`marketdata.adapters.oanda`/`.twelve_data`/`.massive`/`.finnhub`), mirroring `london_strategic_edge.py`'s pattern exactly — structurally present, real declared capabilities, fail closed on every data-fetching call. dxFeed, Databento, and MetaTrader 5 deliberately did not get adapters (enterprise sales gate / futures-vs-spot product mismatch / Windows-only architecture mismatch respectively — `docs/28` §7-9).
+- **`providers/bootstrap.py`** assembles the default registry from all six existing adapters (fixture + London Strategic Edge + the four new ones) with real capability data sourced from `docs/06`/`docs/28`.
+- **A genuine bug found and fixed**: `providers.base.fetch_historical_bars_safely`'s "never raises" contract was false for every boundary-only adapter (its `try` wrapped a generator-function *call*, which never executes the function body — only iteration does) until this milestone's own new tests caught it.
+
+**Blocked/partial, by design, not oversight:** B-01 remains open for every provider researched — no credential exists in this environment for any of the seven. No live streaming adapter exists (no verified credential-free endpoint). No spread/bid-ask quality check reports a guessed value where a source has no such field (B-03 open).
+
+See the Milestone 7 completion report (root `README.md`) for the full file-by-file summary.
+
 ## Status (Milestone 5 — Multi-Strategy Opportunity Engine and First Strategy Candidate)
 
 Project Aurum is now a multi-strategy platform, not a single-strategy pipeline. Summary (see each module's own README for full detail):
