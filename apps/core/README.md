@@ -1,5 +1,19 @@
 aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 14 contracts, all currently kept; Milestone 4's `strategies`/`risk` decoupling needed no new contract — the existing "strategies may not reach ...risk" and "risk may not reach ...strategies" entries already anticipated it). Schema ownership: docs/03 §3.
 
+## Status (Milestone 9 — Regime Engine Activation)
+
+`intelligence.RegimeEngine` is real and operational for the first time. Summary (see `intelligence/README.md`'s own Status section for full detail):
+
+- **`docs/10-regime-definitions.md`** (new): the taxonomy-configuration document `docs/17` always deferred to — every Tier-A/Tier-B regime, transition rules, priority order, classification inputs, thresholds (all `[RESEARCH DEFAULT — UNVALIDATED]`), a confidence model, and an honest list of which `docs/17` §4.1 inputs remain genuinely unimplemented (deferred, not fabricated).
+- **`intelligence.regime`** rewritten: `classify()` evaluates a real, deterministic, priority-ordered condition set (6 Tier-A regimes with genuine rules, `balanced_range` a disclosed residual) plus a full DOC-17 §7 hysteresis state machine (dwell suppression, hard-exit bypass, `transition` emission/resolution) — no longer structurally confined to `"uncertain"`. Tier B remains structurally unreachable, now proven by a dedicated defensive test.
+- **One new feature**: `close_price` (`intelligence.features`/`.engine`, `FEATURE_VECTOR_SCHEMA_VERSION` `fv-v2` -> `fv-v3`) — the only new input needed; every other classification input already existed (`atr`, `true_range`, `rolling_range`, `rolling_data_availability`, `ema_close_1h`). No external API, no credential, no invented market data.
+- **All three real strategies verified against the real engine**, not a fake: `tests/test_intelligence_regime_strategy_integration.py` feeds `RegimeEngine.classify()`'s genuine output into `TrendPullbackStrategy`/`FailedBreakoutStrategy`/`OpeningDriveStrategy` and confirms correct accept/reject behavior — including that Trend Pullback and Opening Drive, which deliberately share `bull_trend`/`bear_trend` (`docs/25` §3), both genuinely accept the identical real record.
+- **A genuine bug found and fixed**: the hysteresis suppression path originally could echo back a structurally-impossible previous regime (e.g. Tier B) verbatim rather than defensively routing it through the same "nothing stable to protect" path already used for `uncertain`/`transition` — caught by a T-PROP test sweeping previous-regime values, not by inspection.
+
+**Blocked/partial, by design, not oversight:** every threshold is a research default (B-06 further resolved, not closed — full resolution needs the `docs/17` §12 validation campaign against real data, blocked on B-01). `activation_state="research_only"` is unchanged for all three strategies (`pipeline.strategy_bootstrap`) — nothing here is live-eligible; B-07 remains open independently. `docs/17` §4.1's full multi-timeframe structure/persistence/efficiency/volume/macro-proximity catalogue remains genuinely unimplemented (`docs/10` §3.4).
+
+See the Milestone 9 completion report (root `README.md`) for the full file-by-file summary.
+
 ## Status (Milestone 8 — Opening Drive Strategy)
 
 `strategies` gains its third real strategy family. Summary (see `strategies/README.md` and `pipeline/README.md`'s own Status sections for full detail):

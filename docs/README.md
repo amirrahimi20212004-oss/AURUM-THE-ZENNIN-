@@ -11,6 +11,7 @@ Status snapshot: 2026-07-10
 | `05-development-roadmap.md` | Development Roadmap (Phases 0–9, Documentation Completion Checklist) | APPROVED-DRAFT (renumbering amendment adopted — ADR-0001) |
 | `06-market-data-vendor-decision.md` | Market Data Vendor Decision Record | APPROVED-DRAFT (B-01 partially resolved — Milestone 3) |
 | `07-sessions-and-time.md` | Sessions and Time (session/DST/weekend-closure definitions) | APPROVED-DRAFT (B-08 partially resolved — Milestone 3; Opening Drive still open) |
+| `10-regime-definitions.md` | Regime Definitions (Tier-A/B regimes, RP-06/07/08/12/16-22 v1 values, hysteresis) | APPROVED-DRAFT (B-06 further resolved — real classifier activated, Milestone 9; thresholds are research defaults, not validated — see §9) |
 | `11-backtest-execution-model.md` | Deterministic Backtest Execution Model (fill rules, cost model, ambiguity policy) | APPROVED-DRAFT (B-09 partially resolved — Milestone 4; numeric spread/slippage magnitudes and parity tolerance still open) |
 | `14-strategy-trend-pullback.md` | Trend Pullback Strategy Spec | **PROPOSED — UNAPPROVED** (B-07 open; §16 approval checklist unsigned) |
 | `15-research-framework.md` | Research Framework (hypothesis lifecycle, anti-overfitting, promotion governance) | APPROVED-DRAFT (thresholds pending B-11) |
@@ -36,7 +37,7 @@ DOC-05 §8 originally reserved 14–18 as: 14 trend-pullback, 15 failed-breakout
 
 ## DOC-10 vs DOC-17 (regime engine) — scope split
 
-`docs/10-regime-definitions.md` (not yet written) and `docs/17-market-regime-engine.md` (written) are both required and are not duplicates. DOC-17 owns engine architecture: interfaces, state machine, hysteresis mechanism, failure behaviour, testing requirements. DOC-10 owns: the approved regime taxonomy *configuration* (activating ADR-0002's taxonomy), validated RP parameter values, regime reason codes, validation evidence references, and per-regime activation status (Tier A active / Tier B disabled). DOC-10 must not restate DOC-17's architecture.
+`docs/10-regime-definitions.md` (**written, Milestone 9**) and `docs/17-market-regime-engine.md` (written) are both required and are not duplicates. DOC-17 owns engine architecture: interfaces, state machine, hysteresis mechanism, failure behaviour, testing requirements. DOC-10 owns: the approved regime taxonomy *configuration* (activating ADR-0002's taxonomy), RP parameter values (labelled research-default, not yet validated — B-01 blocks real validation data), regime reason codes, and per-regime activation status (Tier A active / Tier B disabled). DOC-10 does not restate DOC-17's architecture.
 
 ## Event metadata semantics (ADR-0006, ADR-0007)
 
@@ -48,4 +49,4 @@ Every one of the 12 named v1 events (`docs/03` §5.2) now has a decided correlat
 
 ## Open blockers
 
-See `01-vision-and-scope.md` §7 (B-01…B-14). ADR-0002 has settled the regime *taxonomy structure* referenced by B-06, but B-06 remains open pending RP-xx threshold values and the DOC-10 validation campaign. `docs/06` (Milestone 3) and `docs/07` (Milestone 3) partially resolve B-01 and B-08 respectively; `docs/11` (Milestone 4) partially resolves B-09; `docs/25` (Milestone 8) further informs B-08's research half (a concrete, testable session-selection proposal) without resolving it — resolution still needs the DOC-15 validation campaign against real data; `docs/28` (Milestone 7) further informs B-01 with a widened, ranked candidate set (OANDA/Twelve Data recommended) without resolving it. No blocker is fully resolved yet. No strategy implementation may begin (DOC-05 §8 gate).
+See `01-vision-and-scope.md` §7 (B-01…B-14). ADR-0002 has settled the regime *taxonomy structure* referenced by B-06; `docs/10` (Milestone 9) further resolves B-06 by activating a real, deterministic v1 classifier with research-default (unvalidated) thresholds — full resolution still needs the DOC-17 §12 validation campaign against real data, blocked on B-01. `docs/06` (Milestone 3) and `docs/07` (Milestone 3) partially resolve B-01 and B-08 respectively; `docs/11` (Milestone 4) partially resolves B-09; `docs/25` (Milestone 8) further informs B-08's research half (a concrete, testable session-selection proposal) without resolving it — resolution still needs the DOC-15 validation campaign against real data; `docs/28` (Milestone 7) further informs B-01 with a widened, ranked candidate set (OANDA/Twelve Data recommended) without resolving it. No blocker is fully resolved yet. No strategy implementation may begin (DOC-05 §8 gate).

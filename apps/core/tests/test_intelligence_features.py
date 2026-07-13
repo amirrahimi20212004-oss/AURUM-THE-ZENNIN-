@@ -71,6 +71,27 @@ def test_candle_return_empty_series_is_warmup() -> None:
     assert result.source_candle_ids == ()
 
 
+def test_close_price_no_warmup_and_correct_value() -> None:
+    result = features.close_price(_series(1))
+    assert result.status == "OK"
+    assert _decimal(result.value) == Decimal("1901")  # close of c0
+    assert result.source_candle_ids == ("c0",)
+
+
+def test_close_price_empty_series_is_warmup() -> None:
+    result = features.close_price([])
+    assert result.status == "WARMUP"
+    assert result.value is None
+    assert result.source_candle_ids == ()
+
+
+def test_close_price_uses_most_recent_candle() -> None:
+    result = features.close_price(_series(3))
+    assert result.status == "OK"
+    assert _decimal(result.value) == Decimal("1903")  # close of c2 (base=1902, +1)
+    assert result.source_candle_ids == ("c2",)
+
+
 def test_candle_body_and_wicks() -> None:
     series = _series(1)
     assert _decimal(features.candle_body(series).value) == Decimal("1")

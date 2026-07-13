@@ -56,14 +56,16 @@ from aurum_core.registry import (
 )
 
 CURRENT_FEATURE_ENGINE_VERSION = "v1"
-FEATURE_VECTOR_SCHEMA_VERSION = "fv-v2"
+FEATURE_VECTOR_SCHEMA_VERSION = "fv-v3"
 """DOC-18 §8.1's "vector schema version": the *canonical ordering* of
 `_FEATURE_SPECS` below, plus the `(feature_id, version)` set it binds —
 any change to either (a new feature added to the vector, a reorder, a
 feature version bump) is a new vector schema version, never a silent
 edit of this one (docs/04 §8's append-only convention, applied to
 schemas). Milestone 5 bumped `fv-v1` -> `fv-v2` when `atr`/`ema_close_1h`
-were added for DOC-14 (Trend Pullback)."""
+were added for DOC-14 (Trend Pullback). Milestone 9 bumped `fv-v2` ->
+`fv-v3` when `close_price` was added for DOC-10's regime classifier
+(docs/10 §3.1)."""
 
 ROLLING_LOOKBACK_PARAMETER_ID = "FP-0001"
 """The one rolling-window length this milestone's foundational features
@@ -128,6 +130,19 @@ _FEATURE_SPECS: tuple[_FeatureSpec, ...] = (
         parameters=[],
         epistemic_tier="F",
         compute=lambda candles, lookback: feature_fns.candle_return(candles),
+    ),
+    _FeatureSpec(
+        feature_id="close_price",
+        version="v1",
+        name="Close Price",
+        purpose="The current candle's own close, verbatim (docs/10 §3.1).",
+        description="candle.close of the current candle. No warm-up.",
+        inputs=["candle.close"],
+        output_type="decimal",
+        units="price",
+        parameters=[],
+        epistemic_tier="F",
+        compute=lambda candles, lookback: feature_fns.close_price(candles),
     ),
     _FeatureSpec(
         feature_id="true_range",

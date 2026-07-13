@@ -73,6 +73,18 @@ def candle_return(candles: Sequence[ServedCandle]) -> ComputedFeature:
     return _decimal_result(value, (current.candle_id,))
 
 
+def close_price(candles: Sequence[ServedCandle]) -> ComputedFeature:
+    """The current (most recent) candle's `close`, verbatim — no
+    arithmetic, no warm-up (docs/10 §3.1: the smallest possible addition
+    that exposes a comparable current-price reading; every other
+    single-candle feature in this module already has this exact shape)."""
+    if len(candles) < 1:
+        return _warmup(required=1, available=len(candles))
+    current = candles[-1]
+    value = _price_to_decimal(current.close)
+    return _decimal_result(value, (current.candle_id,))
+
+
 def candle_body(candles: Sequence[ServedCandle]) -> ComputedFeature:
     """`abs(close - open)` — the candle's real body size."""
     if len(candles) < 1:

@@ -1,8 +1,12 @@
-"""intelligence — versioned feature engine (DOC-18) and regime research
-infrastructure (DOC-17); schema `intelligence` (docs/03 §3). See
-README.md for Milestone 3 scope: foundational descriptive features are
-implemented and operational; the regime classifier is infrastructure
-only (`RegimeEngine.classify` always returns `"uncertain"` — B-06 open).
+"""intelligence — versioned feature engine (DOC-18) and regime engine
+(DOC-17, configured by DOC-10); schema `intelligence` (docs/03 §3). See
+README.md for the full milestone-by-milestone status: foundational
+descriptive features are implemented and operational; the regime
+classifier is now real and active (Milestone 9) — `RegimeEngine.classify`
+evaluates a deterministic, priority-ordered condition set (DOC-10 §5)
+rather than always returning `"uncertain"`, though every threshold
+remains a research default, not a DOC-17 §12-validated one (B-06
+further resolved, not closed).
 
 Public interface — import from here, not the submodules directly.
 """
@@ -47,9 +51,9 @@ from aurum_core.intelligence.news import (
     evaluate_news_context,
 )
 from aurum_core.intelligence.regime import (
+    CURRENT_REGIME_CONFIG_VERSION,
     CURRENT_REGIME_ENGINE_VERSION,
     CURRENT_TAXONOMY_VERSION,
-    UNCONFIGURED_REGIME_CONFIG_VERSION,
     RegimeEngine,
     get_latest_regime_record,
     persist_regime_record,
@@ -78,6 +82,7 @@ __all__ = [
     "ATR_PERIOD_PARAMETER_ID",
     "ATR_PERIOD_PARAMETER_VERSION",
     "CURRENT_FEATURE_ENGINE_VERSION",
+    "CURRENT_REGIME_CONFIG_VERSION",
     "CURRENT_REGIME_ENGINE_VERSION",
     "CURRENT_TAXONOMY_VERSION",
     "DAILY_CANDLE_BOUNDARY_LOCAL_TIME",
@@ -96,7 +101,6 @@ __all__ = [
     "NEW_YORK_TZ",
     "ROLLING_LOOKBACK_PARAMETER_ID",
     "ROLLING_LOOKBACK_PARAMETER_VERSION",
-    "UNCONFIGURED_REGIME_CONFIG_VERSION",
     "EventSeverity",
     "FeatureEngine",
     "FeatureRegistrationError",

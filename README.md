@@ -1,31 +1,33 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
-Milestone 8 (Opening Drive Strategy) implemented.** Strategy/AI/risk logic remains gated by the
+Milestone 9 (Regime Engine Activation) implemented.** Strategy/AI/risk logic remains gated by the
 Documentation Completion Checklist (docs/05 §8) and the blocker register B-01…B-14 (docs/01 §7); Trend
-Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone 6), and Opening Drive (`docs/25`, new this
-milestone) all have real implementations run through the Milestone 4 research pipeline, but all three
-are **research-only hypotheses**, never an approval of any spec's own §16 — no real trading strategy is
+Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone 6), and Opening Drive (`docs/25`, Milestone 8)
+all have real implementations run through the Milestone 4 research pipeline, and — new this milestone —
+`intelligence.RegimeEngine` genuinely classifies market state instead of always returning `"uncertain"`,
+so these strategies can now actually receive matching regimes in research/backtest runs. All three remain
+**research-only hypotheses**, never an approval of any spec's own §16 — no real trading strategy is
 live-eligible, every market-data provider (London Strategic Edge plus six Milestone 7 research
 candidates) remains adapter-boundary-only (no credentials, and for most, no published wire format
 either), and there is still no live account sizing, live signals, AI agents, broker execution, frontend,
 automatic strategy promotion, or profitability claim anywhere in this repository.
 
-**Verified end-to-end:** like Milestones 2–7, Milestone 8 was verified against a real, running
-PostgreSQL+TimescaleDB and Redis (`make up`), with all Alembic migrations applied (no new migration
-was needed this milestone — Opening Drive's parameters reuse the existing `parameters`/
-`strategy_registrations`/`strategy_state_events` tables) and the full test suite executed for real,
-twice, to confirm idempotency — see `apps/core/README.md` "Status" and the Milestone 8 completion report
-for the full breakdown, including what remains genuinely blocked or infrastructure-only rather than
-implemented (real vendor data B-01, regime thresholds B-06, strategy-spec approval B-07).
+**Verified end-to-end:** like Milestones 2–8, Milestone 9 was verified against a real, running
+PostgreSQL+TimescaleDB and Redis (`make up`), with all Alembic migrations applied (no new migration was
+needed this milestone — every regime classification enters the existing `intelligence.regime_records`
+table, unchanged schema) and the full test suite executed for real, twice, to confirm idempotency — see
+`apps/core/README.md` "Status" and the Milestone 9 completion report for the full breakdown, including
+what remains genuinely blocked or infrastructure-only rather than implemented (real vendor data B-01,
+regime *validation* B-06, strategy-spec approval B-07).
 
 ## What this repository contains right now
 
-- `docs/` — the approved documentation set, now including `docs/25` (Opening Drive strategy spec, new this milestone, `PROPOSED`/unapproved) alongside `docs/28` (Milestone 7), `docs/24` (Failed Breakout strategy spec, Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
+- `docs/` — the approved documentation set, now including `docs/10` (Regime Definitions, new this milestone — the taxonomy-configuration document `docs/17` deferred to since Milestone 3) alongside `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
 - `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0012 approved; ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
 - `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding (unchanged this milestone — no new wire events were needed)
-- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (Strategy Registry now carries three implemented strategy families), `audit`, `pipeline` (Opportunity Engine unchanged in code — `eligibility.py`/`.candidates`/`.validation`/`.ranking` needed no modification to support a third strategy; `strategy_bootstrap.py` now registers all three), `api`, `marketdata` (unchanged this milestone), `intelligence` (unchanged), `research` (unchanged), `strategies.framework` (unchanged), `strategies.trend_pullback`/`.failed_breakout` (unchanged), `strategies.opening_drive` (**new**: a real, research-only DOC-25 implementation — `parameters.py`/`rules.py`/`strategy.py`), and `risk` (unchanged; still vetoes everything, B-04/B-05/DOC-09 open). `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
-- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; no new migration or import-linter contract was needed this milestone (Opening Drive's parameters reuse the existing `registry.parameters`/`strategy_registrations`/`strategy_state_events` tables; its `rules.py` reuses the existing `strategies -> intelligence` allowance for `intelligence.sessions` — see each directory's README "Status" section)
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged), `audit`, `pipeline` (unchanged), `api`, `marketdata` (unchanged), `intelligence` (**`regime.py` rewritten**: a real, deterministic v1 classifier replaces the permanent-`"uncertain"` stub; **`features.py`/`engine.py`** gain one new feature, `close_price`, `FEATURE_VECTOR_SCHEMA_VERSION` `fv-v2` -> `fv-v3`), `research` (unchanged), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged in code — now genuinely exercised by real, non-`"uncertain"` regime records in tests), and `risk` (unchanged; still vetoes everything, B-04/B-05/DOC-09 open). `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
+- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; no new migration or import-linter contract was needed this milestone (every classification enters the existing `intelligence.regime_records` table; the new `close_price` feature reuses the existing `intelligence.feature_values` table — see each directory's README "Status" section)
 - MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
 
 ## Known blockers carried forward
@@ -33,7 +35,7 @@ implemented (real vendor data B-01, regime thresholds B-06, strategy-spec approv
 - **B-01 (confirmed data vendor):** further informed, not resolved (Milestone 3/6 partial resolution unchanged; `docs/28`, new this milestone, widens the candidate set to seven researched providers). OANDA is recommended primary and Twelve Data recommended failover — the only two whose own documentation confirms string-encoded, never-float wire prices — but no credential exists in this environment for any of the seven, so none is live-integrated.
 - **B-03 (spread/bid-ask availability):** open. `docs/11`'s cost model has no built-in default spread/slippage — a run must supply real values explicitly or is tagged `frictionless_diagnostic_only` and refused past feasibility by the validation pipeline. Neither `marketdata.reconciliation` nor the new `providers.quality` drift/precision checks reconcile spread either — `HistoricalBar` has no bid/ask field yet.
 - **B-04/B-05 (account/sizing model):** open. `risk.AlwaysVetoRiskEvaluator` vetoes every candidate unconditionally — there is no approved arithmetic to size a position with.
-- **B-06 (regime thresholds):** open. `intelligence.RegimeEngine.classify` always returns `"uncertain"` — independently keeping *all three* real strategies ineligible in any real coordinator run, the identical structural mechanism verified end-to-end in Milestones 6/7's own reports: a real `UltronCoordinator` run for any of the three strategies resolves every cycle to `NoTradeRecorded`, confirmed `ineligible` at the regime check.
+- **B-06 (regime thresholds):** further resolved, not closed. `docs/10` (this milestone) activates a real, deterministic v1 classifier — `intelligence.RegimeEngine.classify` no longer always returns `"uncertain"`, and all three real strategies can now genuinely receive a matching regime record and proceed past R-01 (verified against the real engine, `tests/test_intelligence_regime_strategy_integration.py`). Every threshold remains a `[RESEARCH DEFAULT — UNVALIDATED]` value (`docs/10` §4) — full resolution still needs the `docs/17` §12 validation campaign against real market data, blocked on B-01. `activation_state="research_only"` (unchanged) keeps all three strategies off live trading regardless.
 - **B-07 (strategy specs):** partially addressed at the implementation layer — Trend Pullback (`docs/14`, Milestone 5), Failed Breakout (`docs/24`, Milestone 6), and Opening Drive (`docs/25`, this milestone) are now all three fully implemented per their own §5–§9 as **research-only** hypotheses (`activation_state="research_only"`, permanent for these versions) — but the blocker itself (§16 approval sign-off, for any spec) remains open, and `range_reversion` remains unimplemented, honestly registered as `implementation_status="not_implemented"`. 3 of 4 strategy specs now exist.
 - **B-08 (Opening Drive session definition):** further informed, not resolved. `docs/25` (this milestone) proposes the concrete answer `docs/07` §11 left open since Milestone 3 — both London and New York opens, whichever most recently opened at any evaluation instant — but this is a research proposal, not a validated finding: full resolution needs the DOC-15 validation campaign against real data (B-01), which does not exist yet.
 - **B-09 (backtest fill model):** partially resolved. `docs/11-backtest-execution-model.md` exists — fill mechanism, ambiguity policy, and cost-model structure are decided; concrete spread/slippage magnitudes and parity tolerance remain open (need B-03 and a live/shadow run).
@@ -60,17 +62,104 @@ implemented (real vendor data B-01, regime thresholds B-06, strategy-spec approv
 
 Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
 `import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
-`[tool.importlinter]` (14 contracts mirroring docs/03 §4 — unchanged this milestone; `opening_drive`'s
-own contracts already permit reaching `intelligence`, the identical existing allowance
-`failed_breakout` already used for its own session-window computation, so no new contract was required),
-`infra/docker/core.Dockerfile`, `infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/`
-(13 Alembic migrations, unchanged from Milestone 5 — Opening Drive's registry/parameter rows reuse the
-existing `strategy_registrations`/`strategy_state_events`/`parameters` tables; no schema change was
-needed). `make up && make check` has been run against a real Postgres+Timescale/Redis stack for this
-milestone, twice, to confirm idempotency: 719 `apps/core` tests + 208 `packages/contracts` tests, both
-runs identical — see the Milestone 8 completion report for the full breakdown. docs/05 Phase 1 and
-Phase 2 exit-criteria checkboxes remain unchecked in docs/05 itself pending a documentation-owner
-sign-off pass, not because verification is outstanding.
+`[tool.importlinter]` (14 contracts mirroring docs/03 §4 — unchanged this milestone; the regime engine
+and feature engine changes are entirely internal to `intelligence`, which already had every import
+allowance it needed), `infra/docker/core.Dockerfile`, `infra/compose/docker-compose.dev.yml`, and
+`apps/core/migrations/` (13 Alembic migrations, unchanged from Milestone 5 — every classification enters
+the existing `intelligence.regime_records` table and the new `close_price` feature reuses the existing
+`intelligence.feature_values` table; no schema change was needed). `make up && make check` has been run
+against a real Postgres+Timescale/Redis stack for this milestone, twice, to confirm idempotency: 758
+`apps/core` tests + 208 `packages/contracts` tests, both runs identical — see the Milestone 9 completion
+report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria checkboxes remain unchecked in
+docs/05 itself pending a documentation-owner sign-off pass, not because verification is outstanding.
+
+## Milestone 9 completion report
+
+**Scope**: the task explicitly named this milestone (unlike Milestone 8) — activate `intelligence.
+RegimeEngine`, which had returned `"uncertain"` unconditionally since Milestone 3 pending B-06. Every
+relevant source was read before any code was written: `docs/17` in full (§4 input catalogue, §6 decision
+pipeline, §7 hysteresis design, §8 output schema, §10 failure conditions, §11 testing requirements),
+`docs/07`/`docs/16` (session mechanics and the gold-behaviour knowledge base regime thresholds would
+need to respect), ADR-0002 (the ten-regime taxonomy) and ADR-0003 (numeric determinism — every threshold
+below is `Decimal`, never `float`), the actual `intelligence.features`/`.engine` implementation (to know
+precisely which `docs/17` §4.1 inputs already exist vs. would need inventing), and every strategy's own
+declared `supported_regimes`.
+
+**Part A (`docs/10`, new):** the taxonomy-configuration document `docs/17` §4.3 explicitly deferred to
+("no default values are stated in this document deliberately") — every Tier-A/Tier-B regime, a full v1
+hysteresis design (dwell, hard-exit bypass, transition), a priority order, and a threshold register where
+**every single value is labelled `[RESEARCH DEFAULT — UNVALIDATED]`** with a stated, checkable rationale
+(e.g. the compression threshold is derived from a symmetric random walk's expected range, not picked
+arbitrarily) rather than fabricated certainty. Critically, `docs/17` §4.1's full 14-input catalogue
+(daily/4h/1h/15m swing structure, session-anchored VWAP, swing efficiency, directional persistence,
+range efficiency, relative volume, distance from key levels, macro-event proximity) is **explicitly not
+implemented** — `docs/10` §3.4 lists each one and states plainly why (no shared structure-detection
+feature exists outside strategy-private `rules.py` modules; no rolling-series feature type exists yet;
+volume/macro-calendar are blocked on B-01/B-03/B-10 regardless). Building all of it would have meant
+inventing market-structure features this milestone has no basis to invent — activating a real, reduced,
+honestly-scoped v1 was chosen over fabricating a fuller one.
+
+**Part B (feature engine, minimal addition):** exactly one new feature, `close_price` (verbatim current
+close, no warm-up — the smallest possible addition, needed only because nothing exposed a comparable
+current-price reading against the existing `ema_close_1h`). `FEATURE_VECTOR_SCHEMA_VERSION` bumps
+`fv-v2` -> `fv-v3`, the identical convention Milestone 5 established. Every other classification input
+(`atr`, `true_range`, `rolling_range`, `rolling_data_availability`, `ema_close_1h`) already existed.
+
+**Part C (`intelligence.regime`, rewritten):** `classify()` now evaluates DOC-10 §5's condition table in
+RP-16 priority order (expansion before trend before compression before the residual `balanced_range`),
+implements DOC-10 §7's hysteresis state machine in full (cold start, unchanged-regime dwell increment,
+suppressed changes below minimum dwell, hard-exit bypass for `bull_expansion`/`bear_expansion`,
+`transition` emission and resolution), and structurally still can never emit Tier B. Data insufficiency
+(any required feature not `OK`, or `rolling_data_availability` below 90%) always resolves to `uncertain`
+immediately, bypassing hysteresis entirely — a system-data fact overriding a market-state judgement,
+matching `docs/17` §10's own priority even though this repository's schema has no separate
+`REGIME_UNAVAILABLE` status to represent it in (disclosed honestly in `docs/10` §6, not silently
+conflated).
+
+**A genuine bug found and fixed**: the T-PROP test sweeping every possible previous-regime value
+(including, defensively, an impossible Tier-B "previous" record — never producible by this engine, but
+not something the original suppression logic checked for) caught that the hysteresis suppression branch
+would echo back `previous_regime_record.regime` verbatim when dwell wasn't yet satisfied, without
+verifying that value was actually one of the six legitimate stable regimes. Fixed by routing any previous
+regime outside that set through the same "nothing stable to protect" path `uncertain`/`transition`
+already used — Tier B now provably cannot leak through even a corrupted previous record, not merely
+"the engine itself never writes it."
+
+**Part D (strategy compatibility, verified against the real engine, not a fake):** every existing
+strategy test file's own `_regime_record()` helper constructs a `RegimeRecord` by hand — proving a
+strategy trusts whatever regime it's handed, never that the engine could produce it. `tests/
+test_intelligence_regime_strategy_integration.py` (new) closes that gap: it runs the real
+`RegimeEngine.classify()` against a real `FeatureVector`, then feeds that genuine output into
+`TrendPullbackStrategy`, `FailedBreakoutStrategy`, and `OpeningDriveStrategy`, confirming each proceeds
+past R-01 exactly when it should (a real `SetupCandidate` results) and rejects exactly when it shouldn't
+— including confirming Trend Pullback and Opening Drive, which deliberately share `bull_trend`/
+`bear_trend` (`docs/25` §3), both genuinely accept the identical real classification.
+
+**Test coverage**: `tests/test_intelligence_regime.py` rewritten in full (34 tests: every Tier-A regime's
+condition, threshold boundary cases, both `uncertain` causes, the complete hysteresis state machine,
+confidence/margin flagging, and DOC-17 §11's T-PROP invariants — totality, single-valuedness,
+determinism, Tier B unreachability across a wide sweep of inputs and histories). `tests/
+test_intelligence_regime_persistence.py` rewritten (6 tests: idempotency, round-tripping real regimes
+through storage — the opposite of what the pre-activation stub's own tests proved — and confirming Tier B
+still never reaches the database). `tests/test_intelligence_regime_strategy_integration.py` new (7
+tests). `tests/test_intelligence_features.py`/`.test_intelligence_engine.py` extended for `close_price`.
+758 `apps/core` tests pass (67 new/changed this milestone), full suite run twice against real Postgres
+with identical results — zero regressions elsewhere, because every existing pipeline/coordinator
+integration test's own fixture data is too small a candle window to leave `WARMUP`, so they continue
+correctly landing on `"uncertain"` exactly as before, now via real (not stub) logic.
+
+**File-by-file**: 1 new doc (`docs/10-regime-definitions.md`), 1 new production module rewrite
+(`intelligence/regime.py`), 2 modified production files (`intelligence/features.py`, `intelligence/
+engine.py`), 3 modified doc-accuracy fixes (`intelligence/__init__.py`, `pipeline/strategy_bootstrap.py`,
+`risk/reference.py` — stale references to a removed constant), 5 test files (2 rewritten, 1 new, 2
+extended), and README updates (`intelligence/README.md`, `apps/core/README.md`, this file,
+`docs/README.md`) — see `git status`/`git diff --stat` for the exact list.
+
+**Every remaining blocker before live activation** (any strategy): B-01 (real vendor data — also what
+B-06's own full validation campaign needs), B-03 (spread), B-04/B-05 (account sizing), B-06 (validation
+campaign against real data, not activation — that part is now done), B-07 (§16 approval sign-off, any
+spec), B-08 (Opening Drive's research half), B-09 (fill-model magnitudes), B-10 (news calendar), B-11
+(validation/promotion numeric gates). None resolved this milestone; none fabricated either.
 
 ## Milestone 8 completion report
 

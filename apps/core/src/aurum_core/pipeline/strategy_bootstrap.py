@@ -59,9 +59,8 @@ from aurum_core.strategies.trend_pullback import (
 )
 
 _UNSPECIFIED_VERSION = "v0-no-spec"
-"""The same "real, deliberate empty state" convention `intelligence.
-regime.UNCONFIGURED_REGIME_CONFIG_VERSION` and `risk.reference.
-NO_APPROVED_RISK_PROFILE_VERSION` use — for the strategy family that has
+"""The same "real, deliberate empty state" convention `risk.reference.
+NO_APPROVED_RISK_PROFILE_VERSION` uses — for the strategy family that has
 no spec document at all yet (docs/26 does not exist). `failed_breakout`
 graduated out of this set in Milestone 6 (docs/24 now exists,
 `implementation_status="implemented"` below); `opening_drive` graduated

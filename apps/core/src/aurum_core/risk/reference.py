@@ -26,9 +26,11 @@ from aurum_core.risk.types import CandidateLike
 
 NO_APPROVED_RISK_PROFILE_VERSION = "v0-unapproved-no-sizing-model"
 """Explicit, honestly-named "no approved profile" version string —
-the same `"v0-..."` convention `intelligence.regime.UNCONFIGURED_REGIME_CONFIG_VERSION`
-and `registry.PHASE1_EMPTY_CONFIGURATION_VERSION` use for "this is a
-real, deliberate empty state," never a fabricated placeholder."""
+the same `"v0-..."` convention `registry.PHASE1_EMPTY_CONFIGURATION_VERSION`
+uses for "this is a real, deliberate empty state," never a fabricated
+placeholder. (`intelligence.regime` used to be another example of this
+pattern before Milestone 9 activated a real, documented config —
+`docs/10` — for it.)"""
 
 
 class AlwaysVetoRiskEvaluator:
