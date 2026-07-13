@@ -15,6 +15,7 @@
 | [ADR-0011](adr-0011-regime-record-identifier-amendment.md) | Regime Record identifier amendment (`correlation_id` → `classification_ref`) — resolves the ADR-0006/docs/17 conflict | **Approved** | 2026-07-11 |
 | [ADR-0012](adr-0012-parameter-registry-unification.md) | Parameter registry unification (FP-xx absorbs; `registry.parameters`/`parameter_versions`) — implements ADR-0005's recorded requirement | **Approved** | 2026-07-11 |
 | [ADR-0013](adr-0013-shadow-trading-module.md) | Shadow Trading module (`aurum_core.shadow`, new schema `shadow`) — observation-only pipeline orchestration against live data, no orders/publication | **Approved** | 2026-07-13 |
+| [ADR-0014](adr-0014-paper-trading-module.md) | Paper Trading module (`aurum_core.paper`, new schema `paper`) — simulated brokerage (accept/reject/fill/cancel/expire orders) and append-only portfolio ledger, no real broker/money | **Approved** | 2026-07-13 |
 
 Format: one file per ADR, `adr-NNNN-title.md`. An ADR becomes immutable once its status is **Approved** (DOC-02 P-06 spirit); ADRs in **OPEN** or **Candidate** status are still subject to revision.
 

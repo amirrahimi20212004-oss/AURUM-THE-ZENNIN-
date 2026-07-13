@@ -32,6 +32,7 @@ flowchart TD
         LEARN[learning\noutcomes, health, drift]
         RES[research\nbacktester, replayer,\nexperiments]
         SHADOW[shadow\nobservation-only live run,\ndecision log, monitoring]
+        PAPER[paper\nsimulated brokerage,\nportfolio ledger, positions]
         REG[registry\nversions, configs]
         AUD[audit\nappend-only log]
         API[api\nREST + WebSocket]
@@ -53,10 +54,13 @@ flowchart TD
     RES -.->|same events,\nsimulated clock| PIPE
     SHADOW -.->|same events,\nreal clock, no publish| PIPE
     SHADOW -.->|similarity refs| RES
+    PAPER -.->|same events,\nreal clock, simulated fills| PIPE
+    PAPER -.->|fill-rule reuse| RES
+    PAPER -.->|margin/account types| RISK
     WEB --> API
 ```
 
-Arrows show runtime data flow, not import permission (imports: §4).
+Arrows show runtime data flow, not import permission (imports: §4). `shadow` (ADR-0013, Milestone 12) never draws an arrow into `SIG` or any live-execution node — it observes the same pipeline `research` drives in backtest, using `RealClock` instead of `SimulatedClock`, and records without publishing. `paper` (ADR-0014, Milestone 13) also never draws an arrow into `SIG` or any live-execution node — it drives the same pipeline with a simulated broker instead of a no-op observer, still never a real order, never real money.
 
 ## 3. Module Responsibilities and Schema Ownership
 
@@ -74,6 +78,7 @@ One schema per module; ownership is machine-audited (T-SCHEMA).
 | `learning` | Outcome tracking, 2×2 classification, strategy health, drift detection | `learning` | outcomes, classifications | AI narrative stored via `ai_advisory`, referenced not embedded |
 | `research` | Event-driven backtester, replayer, experiment tracking, validation reports | `research` | experiments, reports | Reads only snapshot manifests (DOC-04 §6), never live tables |
 | `shadow` | Shadow-mode pipeline orchestration (ADR-0013), decision/event log, operational monitoring, alerts, health/dashboard data structures, historical comparison references | `shadow` | shadow sessions, shadow decision/event log (append-only), alerts | Never places an order, never publishes a signal, never simulates a fill. No imports from `api`, `ai_gateway`, `signals`; no module imports `shadow` |
+| `paper` | Paper Trading (ADR-0014): simulated brokerage (accept/reject/fill/cancel/expire orders), append-only portfolio ledger, position lifecycle, performance metrics, reports | `paper` | paper sessions, paper order/position/ledger event log (append-only) | Never places a real order, never routes outside this process, never carries real money. No imports from `api`, `ai_gateway`, `signals`, `shadow`; no module imports `paper` |
 | `registry` | Immutable strategy/config/risk-profile versions, promotion states | `registry` | insert-only versions | P-06 |
 | `audit` | Append-only event/audit log, correlation IDs | `audit` | append-only | No role has UPDATE/DELETE |
 | `ai_gateway` | All LLM calls, prompt versioning, opinion/summary/hypothesis records, redaction | `ai_advisory` | text + enum records only | See §7 |
@@ -97,6 +102,7 @@ One schema per module; ownership is machine-audited (T-SCHEMA).
 | `learning` | `common`, `signals` (record types), `registry`, `audit`, `ai_gateway` (public advisory-read interface only) | `ai_gateway` internals |
 | `research` | `common`, `pipeline`, `intelligence`, `strategies` (framework), `risk`, `registry` | `api`, `ai_gateway` |
 | `shadow` | `common`, `marketdata`, `intelligence`, `pipeline`, `strategies` (framework), `risk`, `registry`, `audit`, `research` | `api`, `ai_gateway`, `signals` |
+| `paper` | `common`, `marketdata`, `intelligence`, `pipeline`, `strategies` (framework), `risk`, `registry`, `audit`, `research` | `api`, `ai_gateway`, `signals`, `shadow` |
 | `registry`, `audit` | `common` | everything else |
 | `ai_gateway` | `common`, `registry` (version metadata), read-only context interfaces | **`risk`, `signals`, `pipeline` internals, `marketdata` internals** |
 | `api` | public interfaces of any module | module internals; direct DB access outside `platform` |

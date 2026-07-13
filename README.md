@@ -1,50 +1,56 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
-Milestone 11 (Research Validation Framework, Walk-Forward Analysis, and Robustness Testing) implemented.**
+Milestone 13 (Paper Trading Engine, Simulated Brokerage, and Portfolio Ledger) implemented.**
 Strategy/AI/risk logic remains gated by the Documentation Completion Checklist (docs/05 §8) and the
 blocker register B-01…B-14 (docs/01 §7); Trend Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone
 6), and Opening Drive (`docs/25`, Milestone 8) all have real implementations run through the Milestone 4
 research pipeline, `intelligence.RegimeEngine` (Milestone 9) genuinely classifies market state,
-`risk.DeterministicRiskEvaluator` (Milestone 10) genuinely sizes and vetoes candidates, and — new this
-milestone — `research.validation` can genuinely determine whether a strategy family's evidence clears a
-real (if research-default, unvalidated) bar instead of always reporting `insufficient_evidence`. All three
+`risk.DeterministicRiskEvaluator` (Milestone 10) genuinely sizes and vetoes candidates, `research.validation`
+(Milestone 11) can genuinely determine whether a strategy family's evidence clears a real (if
+research-default, unvalidated) bar, `shadow` (Milestone 12, ADR-0013) can run the entire deterministic
+pipeline against live-representative data in a pure observation-only mode, and — new this milestone — a
+fourth execution model, `paper` (ADR-0014), can actually **accept, fill, cancel, and expire simulated
+orders** against an append-only portfolio ledger (cash, balance, equity, margin, realised/floating P&L) —
+still never a real broker, never real money, never an order routed outside this process. All three
 strategies remain **research-only hypotheses**, never an approval of any spec's own §16 — no real trading
 strategy is live-eligible, every market-data provider (London Strategic Edge plus six Milestone 7 research
 candidates) remains adapter-boundary-only (no credentials, and for most, no published wire format either),
-the risk evaluator remains research-scoped only, the new promotion recommendation has **no path to a
-live-approval-equivalent state** (NG-06), and there is still no live account sizing decision, live signals,
-AI agents, broker execution, frontend, automatic strategy promotion, or profitability claim anywhere in
-this repository.
+the risk evaluator remains research-scoped only, the promotion recommendation has **no path to a
+live-approval-equivalent state** (NG-06), the new Paper Trading mode has **no path to a real broker order,
+live account, or notification delivery** (B-12 open), and there is still no live account sizing decision,
+live signals, AI agents, broker execution, frontend, automatic strategy promotion, or profitability claim
+anywhere in this repository.
 
-**Verified end-to-end:** like Milestones 2–10, Milestone 11 was verified against a real, running
+**Verified end-to-end:** like Milestones 2–12, Milestone 13 was verified against a real, running
 PostgreSQL+TimescaleDB and Redis (`make up`), with all Alembic migrations applied (one new migration,
-`0015`, an additive-only column on `research.trades`) and the full test suite executed for real, twice, to
-confirm idempotency — see `apps/core/README.md` "Status" and the Milestone 11 completion report for the
-full breakdown, including what remains genuinely blocked or infrastructure-only rather than implemented
-(real trade data B-01, shadow-trading/rollback infrastructure, spread data B-03).
+`0017`, schema `paper`/role `aurum_paper`/tables `paper_sessions`/`paper_events`) and the full test suite
+executed for real, twice, to confirm idempotency — see `apps/core/README.md` "Status" and the Milestone 13
+completion report for the full breakdown, including what remains genuinely blocked or infrastructure-only
+rather than implemented (real trade data B-01, live alert delivery B-12, real broker/account B-04/B-05).
 
 ## What this repository contains right now
 
-- `docs/` — the approved documentation set, now including `docs/27` (Validation and Promotion Gates, new this milestone) alongside `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
-- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0012 approved; ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
+- `docs/` — the approved documentation set, now including `docs/29` (Paper Trading Engine, Simulated Brokerage, and Portfolio Ledger, new this milestone — **not** a `docs/05` §8 checklist item, see its own §1) alongside `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
+- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0014 approved; ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
 - `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding (unchanged this milestone — no new wire events were needed)
-- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged — reused as-is for VG-xx parameter registration), `audit`, `pipeline` (unchanged), `api`, `marketdata` (unchanged), `intelligence` (**one new function**, `get_regime_record_by_ref`), `research` (**substantially extended**: `gates.py`/`promotion.py` new; `walkforward.py`/`metrics.py`/`validation.py`/`reports.py`/`execution.py`/`experiments.py`/`models.py` extended), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), and `risk` (unchanged this milestone). `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
-- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; one new migration this milestone (`0015_research_trades_regime_ref.py`, additive-only column, same schema/role/grants as `0011`) — see each directory's README "Status" section
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged — `paper` drives it, never modifies it), `api` (unchanged), `marketdata` (unchanged), `intelligence` (unchanged), `research` (**one file extended**: `execution.py` — five previously-private DOC-11 fill-rule functions made public for reuse, no behaviour change, verified by the pre-existing test suite passing unchanged), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged), `shadow` (unchanged), and **`paper` (entirely new)**: `session.py`/`.events.py`/`.execution.py`/`.broker.py`/`.ledger.py`/`.positions.py`/`.metrics.py`/`.reports.py`. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
+- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; one new migration this milestone (`0017_paper_schema.py`, new schema/role/two tables) and one new import-linter contract (`paper may not reach api/ai_gateway/signals/shadow`, 16 total, all kept) — see each directory's README "Status" section
 - MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
 
 ## Known blockers carried forward
 
 - **B-01 (confirmed data vendor):** unchanged this milestone.
 - **B-03 (spread/bid-ask availability):** unchanged this milestone.
-- **B-04/B-05 (account/sizing model):** unchanged this milestone (Milestone 10's status stands: further resolved, not closed).
+- **B-04/B-05 (account/sizing model):** unchanged this milestone (Milestone 10's status stands: further resolved, not closed). `paper` is a new *consumer* of `docs/08`'s synthetic data model, not a new source of real broker facts.
 - **B-06 (regime thresholds):** unchanged this milestone (Milestone 9's status stands: activated, not validated).
 - **B-07 (strategy specs):** unchanged this milestone.
 - **B-08 (Opening Drive session definition):** unchanged this milestone.
-- **B-09 (backtest fill model):** unchanged this milestone.
+- **B-09 (backtest fill model):** unchanged this milestone — DOC-11's fill rules are reused unmodified by `paper`, never re-derived.
 - **B-10 (news blackout rules):** open. Unchanged.
-- **B-11 (validation/promotion numeric gates):** further resolved, not closed. `docs/27` (new) fixes every numeric gate `docs/15` deferred to it — minimum trade counts (`docs/15`-sourced), walk-forward efficiency floor, robustness bounds, complexity/trial budgets, the Bonferroni multiplicity-adjustment method, holdout minimum trades — each labelled sourced or `[RESEARCH DEFAULT — UNVALIDATED]`. `research.validation`'s stage functions can now produce genuine `proceed`/`revise`/`reject` verdicts when supplied these gates (`gates=None` still reproduces the prior always-`insufficient_evidence` behaviour exactly). None of these thresholds has been checked against real trade data — B-01 remains open, so full resolution is still blocked.
+- **B-11 (validation/promotion numeric gates):** unchanged this milestone (Milestone 11's status stands: further resolved, not closed).
 - **B-12 (live alert delivery channel):** unchanged this milestone (Milestone 12's status stands: further informed by `docs/19`, not resolved — no notification channel exists anywhere in this repository).
+- **B-14 (broker integration choice):** unchanged this milestone. `paper` has no import path to a broker adapter, `api`, or `signals` (ADR-0014) — a structural, not merely documented, guarantee.
 
 ## Governing constraints (read before contributing anything)
 
@@ -66,17 +72,177 @@ full breakdown, including what remains genuinely blocked or infrastructure-only 
 
 Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
 `import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
-`[tool.importlinter]` (14 contracts mirroring docs/03 §4 — unchanged this milestone; `research` already had
-every import allowance this milestone's code needed, including the new `intelligence` read used by
-`research.reports`'s injected `resolve_regime` callback pattern, which keeps `research` itself free of a
-direct `intelligence` import), `infra/docker/core.Dockerfile`, `infra/compose/docker-compose.dev.yml`, and
-`apps/core/migrations/` (15 Alembic migrations — one new this milestone, `0015`, an additive-only column on
-`research.trades`). `make up && make check` has been run against a real Postgres+Timescale/Redis stack for
-this milestone, twice, to confirm idempotency: 897 `apps/core` tests (61 new this milestone) + 208
-`packages/contracts` tests (unchanged — `packages/contracts` was not touched), both runs identical — see
-the Milestone 11 completion report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria
-checkboxes remain unchecked in docs/05 itself pending a documentation-owner sign-off pass, not because
-verification is outstanding.
+`[tool.importlinter]` (16 contracts mirroring docs/03 §4 — one new this milestone, `paper may not reach
+api/ai_gateway/signals/shadow`), `infra/docker/core.Dockerfile`, `infra/compose/docker-compose.dev.yml`, and
+`apps/core/migrations/` (17 Alembic migrations — one new this milestone, `0017`, schema `paper`/role
+`aurum_paper`/tables `paper_sessions`/`paper_events`). `make up && make check` has been run against a
+real Postgres+Timescale/Redis stack for this milestone, twice, to confirm idempotency: 1065 `apps/core`
+tests (86 new this milestone) + 208 `packages/contracts` tests (unchanged — `packages/contracts` was not
+touched), both runs identical — see the Milestone 13 completion report for the full breakdown. docs/05
+Phase 1 and Phase 2 exit-criteria checkboxes remain unchecked in docs/05 itself pending a
+documentation-owner sign-off pass, not because verification is outstanding.
+
+## Milestone 13 completion report
+
+**Scope**: the task explicitly named this milestone — build a paper trading engine: a fully simulated
+brokerage that actually executes approved trades (accept/reject/fill/cancel/expire orders) inside an
+append-only portfolio ledger, still with no live broker, no real money, and no order routing outside Aurum.
+Every mandatory source was read before any code was written: `marketdata`, `providers`, `pipeline`,
+`shadow`, `risk`, `research`, `research.execution`, `pipeline.trade_sink`, `pipeline.validation`,
+`research.promotion`, and `risk.account.PortfolioState` (the platform's own "portfolio state" concept) —
+plus `docs/03`, `docs/08`, `docs/09`, `docs/11`, `docs/15` §7/§8, and `docs/05`'s Documentation Completion
+Checklist, checked specifically to confirm "paper trading" is not a pre-existing roadmap item (it is not —
+see Part 0 below).
+
+**Part 0 (honesty check, before any design):** `docs/05` §8's checklist names no "paper trading" document
+anywhere in its 18-item table, and its 21-item mandated-capability list has no such entry either — the
+roadmap only names "shadow trading" (Phase 6/8) and "broker integration" (Phase 9, B-14). `docs/15` §8.1's
+promotion state machine (`registered → validated → shadow → challenger → champion`) has no `paper` state.
+This milestone therefore introduces a genuinely new capability, not one the roadmap already anticipated —
+recorded plainly in ADR-0014's Context section rather than silently treated as roadmap-blessed.
+
+**New module `aurum_core.paper` (ADR-0014, new schema `paper`):** the same architectural decision made three
+times before at similar inflection points (`risk`/`research`, Milestone 4; `shadow`, Milestone 12) — a new
+schema-owning module because neither `research` ("never touches live tables") nor `shadow` ("never simulates
+a fill", ADR-0013's own core guarantee) nor `signals` (reserved for real, eventually-live publication) is the
+right home for a live-representative, order-filling, ledger-evolving execution model.
+
+**Part A (`paper.broker`, new):** `PaperBroker` — a stateful `TradeSink`/`CandleClosed` subscriber, the same
+shape as `research.execution.ExecutionSimulator`. Order acceptance runs two deterministic checks before an
+order ever reaches DOC-11's fill state machine: `MARKET_CLOSED` (`intelligence.sessions.is_weekend_closure`,
+reused directly) and `STALE_PRICE` (the broker's own last-observed candle age against a caller-supplied
+threshold, never a code default) — the two rejection conditions a bounded backtest replay can never hit
+(DOC-11 §7 only names risk veto and structural candidate invalidity, both handled upstream). Entry-fill and
+exit resolution reuse DOC-11's exact mechanism — `try_fill_entry`, `resolve_open_position`, `apply_entry_cost`,
+`apply_exit_cost`, `price_decimal` — made **public** in `research.execution` this milestone specifically for
+this reuse (previously private, safe additive rename, verified by the full pre-existing `research.execution`/
+`research.backtest` test suite passing unchanged). `cancel_order`/`cancel_all_pending_orders` and
+`resolve_unresolved_at_end_of_data` complete the order lifecycle (`SUBMITTED → ACCEPTED → FILLED`, or
+`REJECTED`/`CANCELLED`/`EXPIRED`). `build_paper_coordinator`/`run_paper_cycle` wire a `PaperBroker` to a real
+`pipeline.UltronCoordinator` exactly as `shadow.runner.build_shadow_coordinator`/`run_shadow_cycle` do,
+including the identical halt-on-exception discipline: a genuine pipeline exception cancels every pending
+order, halts the session, and re-raises — proven by a dedicated test.
+
+**A genuine bug caught by my own smoke testing, fixed before any formal test was written**: an early version
+left the session's last `equity_snapshot` stale after `resolve_unresolved_at_end_of_data` force-closed a
+still-open position — `floating_pnl`/`equity` kept reporting the pre-close state. Root-caused and fixed two
+ways: (1) `resolve_unresolved_at_end_of_data` now marks-to-market one final time after closing everything, so
+the session's last snapshot is always consistent; (2) the force-close itself now exits at the broker's own
+last **observed** close price (never a fabricated zero-move exit at the entry price), and — mirroring
+`research.execution.ExecutionSimulator._finish`'s exact rule — `r_multiple` is `None` for `UNRESOLVED_DATA_ENDED`
+positions, never a synthetic R computed against risk that was never actually realised. Both fixes are
+covered by dedicated assertions in `test_paper_broker.py` (`equity == balance`, `floating_pnl == 0`,
+`used_margin == 0`, and `r_multiple is None`, all verified true once every position is closed).
+
+**Part B (`paper.ledger`, new):** one generic, append-only, `kind`-discriminated event table (mirrors
+`shadow_events`' exact shape, ADR-0013) backs every ledger fact: `cash_movement`, `margin_reserved`/
+`.released`, `realized_pnl`, `commission`, `fee`, `swap` (structure only — the kind and recorder exist and are
+tested, but `paper.broker` never calls either autonomously with a fabricated non-zero amount; no confirmed
+overnight-rollover rate or non-commission fee schedule exists for any broker Aurum has evaluated), and
+`equity_snapshot`/`drawdown_snapshot`/`daily_pnl_snapshot`. `balance`/`equity`/`used_margin`/`drawdown` are
+always a pure reduction over that log — nothing is ever a mutable running total. Margin is recomputed at the
+*actual* fill price (not the requested one) using `risk.sizing.margin_requirement` directly; realised P&L is
+new arithmetic (`notional_units = size × contract_size`, the same convention `risk.sizing` already
+established) because backtest's `TradeResult` has no currency concept to reuse — commission is deducted using
+the identical `CostModel.commission_in_price_units` formula DOC-11 already defines.
+
+**Part C (`paper.positions`, new):** `position_opened`/`position_closed` event pairs — an open position is
+one with no matching close event, same discipline as Part B's ledger. `average_price` (not `entry_price`) is
+the field name, deliberately, since partial fills are not modelled (§ below) and a future partial-fill
+extension would need only a computation change, not a schema rename.
+
+**Part D (execution simulator expansion):** market/stop/limit orders, stop-loss/take-profit exits, and gap
+handling are DOC-11 §3/§4's existing rules, reused unmodified (not re-derived — Part A). Market-closed and
+stale-price handling are new (Part A). **Partial fills remain not modelled**, for the identical reason DOC-11
+§6 already states: OHLC bar data carries no volume/order-book depth from which a realistic partial-fill curve
+could be derived, and inventing one would fabricate liquidity data P-11 forbids presenting as real — this
+milestone's task explicitly permitted skipping this ("if architecture supports them"/"if feasible"); it
+genuinely does not, for the same reason backtest never modelled it either.
+
+**Part E (`paper.session`, new):** structurally identical to `shadow.session.ShadowSession` (event-sourced
+lifecycle status, session-scoped SHA-256 fingerprint), extended with paper-specific fields: starting balance/
+currency, content-addressed `instrument_metadata_ref`/`cost_assumptions_ref` (reusing `risk.identity`'s
+existing content-addressing functions directly, not a new hashing scheme), and the `STALE_PRICE` threshold.
+"Session metrics"/"session summary"/"daily summary"/"weekly summary" are `paper.metrics.compute_metrics`
+scoped to one session and `paper.reports.generate_daily_report`/`.generate_weekly_report` respectively — no
+separate session-level bookkeeping.
+
+**Part F (`paper.metrics`, new):** equity curve, balance curve, max drawdown, win rate, profit factor,
+expectancy, average R, largest win/loss, max consecutive wins/losses, average trade duration,
+strategy/regime breakdown — independently computed from `paper`'s own closed positions and equity/drawdown
+snapshots, not a re-import of `research.metrics` (which has no currency/equity concept to compute against —
+the identical "different data shape, independent but parallel implementation" choice `shadow.metrics` already
+made relative to `research.metrics` in Milestone 12). Formula conventions (win rate, profit factor,
+expectancy, consecutive-streak counting) mirror `research.metrics` exactly for cross-module vocabulary
+consistency. `empty_metrics()` returns an honestly-`None` result for a group with zero trades — never a
+fabricated zero ratio.
+
+**Part G (`paper.reports`, new):** daily/weekly/monthly/strategy/portfolio/paper-trading-summary reports,
+every one generated on demand from already-persisted `paper_events` rows — never hand-assembled, never a
+second bookkeeping path. Weekly reports reuse `intelligence.sessions.week_open_utc` directly for the
+`docs/07`-boundaried week definition, rather than re-deriving a week-start convention.
+
+**A genuine structural unlock, not a `risk` change, disclosed precisely (ADR-0014's own "Consequences"
+section):** `docs/08` §5 spends a full section explaining why `risk.account.PortfolioState` had to remain a
+caller-supplied snapshot rather than an auto-tracked ledger — "this platform also has no persisted
+position-lifecycle ledger anywhere... inventing one now would fabricate a capability this milestone was not
+asked to build." This milestone *is* asked to build exactly that capability, scoped to `paper`. `risk` itself
+gains no new import, no new capability, and no new autonomous behaviour — `paper` simply becomes the first
+caller able to construct a realistic, session-evolving `AccountState`/`PortfolioState` by reducing over its
+own ledger instead of a static `docs/08` §3.1 fixture, and pass it into the same, unmodified
+`RiskEvaluator.evaluate(...)` interface every other caller already uses.
+
+**On `docs/01`'s NG-01** ("No order execution or broker order routing... execution exists only inside the
+backtest simulator"): this phrase predates `shadow`/`paper` and names only the backtest simulator. ADR-0014
+records the reading this milestone relies on: NG-01's *substantive* prohibition (no real broker order
+routing, no real execution) is unchanged and unviolated by `paper`; only its *descriptive* clause is now
+incomplete, since execution now exists in two internal-only simulators, not one. `docs/01` itself is not
+amended — the ADR states the reading, it does not silently rewrite the source document.
+
+**Test coverage (Part H, 86 new tests):** `test_paper_session.py` (16), `test_paper_events.py` (9),
+`test_paper_ledger.py` (17), `test_paper_positions.py` (9), `test_paper_execution.py` (8, pure-function, no
+database — order-acceptance rule priority and boundary conditions), `test_paper_broker.py` (8: four
+unit-level tests against a bare `PaperBroker` + hand-built `SetupCandidate`/`RiskApproval` for the
+order-rejection and cancellation paths that a full pipeline replay cannot reliably trigger, and four
+full-pipeline integration tests — fills/ledger/margin end-to-end, the not-running guard, the
+exception→cancel→halt→re-raise path, and a replay-determinism test proving two independent sessions driven
+by identical inputs record the identical sequence of event kinds), `test_paper_metrics.py` (13),
+`test_paper_reports.py` (8), `test_paper_schema_grants.py` (7, insert-only enforcement in both directions —
+`paper` cannot read `shadow`'s or `risk`'s tables, `risk` cannot read `paper`'s), `test_paper_migration.py`
+(2, PK uniqueness, event-ID monotonicity).
+
+**File-by-file**: 2 new docs (`docs/29`, `docs/adr/adr-0014-paper-trading-module.md`), 3 docs amended
+(`docs/03-system-architecture.md`, `docs/README.md`, `docs/adr/README.md`), 1 new production module
+(`paper/` — `db.py`, `models.py`, `session.py`, `events.py`, `execution.py`, `broker.py`, `ledger.py`,
+`positions.py`, `metrics.py`, `reports.py`, `__init__.py`, `README.md`), 1 extended production file
+(`research/execution.py` — five functions made public, zero behaviour change), 1 config file extended
+(`common/config.py` — `paper_database_url`), 1 new migration (`0017`), 1 new import-linter contract, 9 new
+test files (86 tests), and README updates (`paper/README.md` new, `apps/core/README.md`, this file,
+`docs/README.md`) — see `git status`/`git diff --stat` for the exact list.
+
+**Methodology, in one paragraph**: `paper.broker.build_paper_coordinator` wires the real
+`pipeline.UltronCoordinator` with a `PaperBroker` as its `TradeSink`, subscribed to `CandleClosed` *before*
+the coordinator's own dispatch (mirroring `research.backtest.run_backtest`'s exact ordering, so a
+just-approved candidate is never resolved against its own trigger candle); `run_paper_cycle` drives one
+candle through the coordinator and then marks the session's ledger to market; on acceptance, the broker
+tracks the order through DOC-11's unmodified fill state machine, and on fill/close records position and
+ledger events via `paper.positions`/`.ledger`'s typed constructors — nothing is re-derived from those events
+except by `paper.metrics`/`.reports`, which are pure reductions over the same append-only log every other
+part writes to, so a report can never drift from what was actually persisted.
+
+**Remaining limitations, stated plainly**: no broker connection exists anywhere in this platform, so "never
+routes an order outside this process" is currently proven by `PaperBroker`'s own structural isolation
+(import-linter forbids any path to a broker adapter) rather than a real broker's own rejection; partial fills
+are not modelled, for the same OHLC-depth-data reason backtest never modelled them; swap/fee are structure
+only, with no real rate to apply; a paper session's `InstrumentMetadata`/starting balance are still the same
+`docs/08` synthetic, labelled research-default figures `risk` has used since Milestone 10 — `paper` is a new
+consumer of that data, not a new source of real broker facts.
+
+**Every remaining blocker before live activation** (any strategy): B-01 (real vendor data), B-03 (spread),
+B-04/B-05 (real broker/account decision), B-06 (validation campaign against real data), B-07 (§16 approval
+sign-off), B-08 (Opening Drive's research half), B-09 (fill-model magnitudes), B-10 (news calendar), B-11
+(gates checked against real evidence), B-12 (live alert delivery channel), B-14 (broker integration choice —
+`paper` has no import path toward one). None resolved this milestone; none fabricated either.
 
 ## Milestone 12 completion report
 

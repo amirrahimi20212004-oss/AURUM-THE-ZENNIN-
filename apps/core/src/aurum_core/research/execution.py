@@ -55,7 +55,10 @@ class ResolutionCandle(Protocol):
     def close_time(self) -> datetime: ...
 
 
-def _price_decimal(price: Price) -> Decimal:
+def price_decimal(price: Price) -> Decimal:
+    """Public — reused directly by `paper.execution` (Milestone 13) so
+    the DOC-11 `Price`-to-`Decimal` conversion has exactly one
+    implementation, not a duplicate."""
     return Decimal(price.mantissa).scaleb(-price.scale)
 
 
@@ -141,16 +144,16 @@ class _PendingTrade:
     source_candle_ids: list[str] = field(default_factory=list)
 
 
-def _try_fill_entry(
+def try_fill_entry(
     candidate: SetupCandidate, candle: ResolutionCandle
 ) -> Decimal | None:
     """DOC-11 §3. Returns the fill price if `candle` triggers entry,
     `None` otherwise. Never consulted for the trigger candle itself
     (structural guarantee lives in `ExecutionSimulator._on_candle_closed`,
     not here)."""
-    open_ = _price_decimal(candle.open)
-    high = _price_decimal(candle.high)
-    low = _price_decimal(candle.low)
+    open_ = price_decimal(candle.open)
+    high = price_decimal(candle.high)
+    low = price_decimal(candle.low)
     entry = _decimal(candidate.entry_price)
 
     if candidate.entry_type == "market":
@@ -165,16 +168,16 @@ def _try_fill_entry(
     return entry if high > entry else None  # limit
 
 
-def _resolve_open_position(
+def resolve_open_position(
     candidate: SetupCandidate, candle: ResolutionCandle
 ) -> tuple[Literal["CLOSED_STOP", "CLOSED_TARGET"], Decimal] | None:
     """DOC-11 §4. Stop-priority (§4.1) is enforced by checking `stop_hit`
     first and returning immediately — target is never even considered
     once the stop condition is true, regardless of whether both are
     within this candle's range."""
-    open_ = _price_decimal(candle.open)
-    high = _price_decimal(candle.high)
-    low = _price_decimal(candle.low)
+    open_ = price_decimal(candle.open)
+    high = price_decimal(candle.high)
+    low = price_decimal(candle.low)
     stop = _decimal(candidate.stop_price)
     target = _decimal(candidate.target_price)
 
@@ -191,14 +194,14 @@ def _resolve_open_position(
     return None
 
 
-def _apply_entry_cost(
+def apply_entry_cost(
     direction: Direction, price: Decimal, cost_model: CostModel
 ) -> Decimal:
     adjustment = cost_model.spread.to_decimal() + cost_model.slippage.to_decimal()
     return price + adjustment if direction == "long" else price - adjustment
 
 
-def _apply_exit_cost(
+def apply_exit_cost(
     direction: Direction, price: Decimal, cost_model: CostModel
 ) -> Decimal:
     adjustment = cost_model.slippage.to_decimal()
@@ -212,8 +215,8 @@ def _update_excursion(
     mae: Decimal | None,
     mfe: Decimal | None,
 ) -> tuple[Decimal, Decimal]:
-    high = _price_decimal(candle.high)
-    low = _price_decimal(candle.low)
+    high = price_decimal(candle.high)
+    low = price_decimal(candle.low)
     if direction == "long":
         adverse = entry - low
         favourable = high - entry
@@ -260,10 +263,10 @@ class ExecutionSimulator:
                 if event.close_time > pending.candidate.entry_valid_until:
                     self._finish(params_hash, pending, outcome="EXPIRED_UNFILLED")
                     continue
-                fill = _try_fill_entry(pending.candidate, event)
+                fill = try_fill_entry(pending.candidate, event)
                 if fill is not None:
                     pending.state = "OPEN"
-                    pending.entry_fill_price = _apply_entry_cost(
+                    pending.entry_fill_price = apply_entry_cost(
                         pending.candidate.direction, fill, self._cost_model
                     )
                     pending.entry_time = event.close_time
@@ -280,10 +283,10 @@ class ExecutionSimulator:
                 pending.mae,
                 pending.mfe,
             )
-            resolution = _resolve_open_position(pending.candidate, event)
+            resolution = resolve_open_position(pending.candidate, event)
             if resolution is not None:
                 outcome, raw_exit = resolution
-                exit_price = _apply_exit_cost(
+                exit_price = apply_exit_cost(
                     pending.candidate.direction, raw_exit, self._cost_model
                 )
                 self._finish(

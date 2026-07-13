@@ -1,4 +1,21 @@
-aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 14 contracts, all currently kept; Milestone 4's `strategies`/`risk` decoupling needed no new contract — the existing "strategies may not reach ...risk" and "risk may not reach ...strategies" entries already anticipated it). Schema ownership: docs/03 §3.
+aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 16 contracts, all currently kept; Milestone 13 added one new contract, `paper may not reach api/ai_gateway/signals/shadow`). Schema ownership: docs/03 §3.
+
+## Status (Milestone 13 — Paper Trading Engine, Simulated Brokerage, and Portfolio Ledger)
+
+A new module, `paper` (ADR-0014), exists for the first time — the fourth execution model (P-03), alongside backtest (`research.execution.ExecutionSimulator`) and shadow (`shadow.runner.ShadowTradeSink`, a no-op): it drives the identical `pipeline.UltronCoordinator` and actually accepts/fills/cancels/expires simulated orders against an append-only portfolio ledger. Summary (see `paper/README.md`'s own Status section for full detail):
+
+- **`docs/29-paper-trading-and-simulated-brokerage.md`** (new): order acceptance/rejection rules (including the two new rejection reasons DOC-11's backtest replay never had to model — `MARKET_CLOSED`, `STALE_PRICE`), margin/realised-P&L formulas built on `risk.sizing`'s established conventions, and an explicit statement that this milestone resolves no blocker and adds no new `docs/15` §8.1 promotion state.
+- **`paper.broker`/`.execution`** (new): `PaperBroker` reuses DOC-11's fill-rule functions directly from `research.execution` (made public this milestone specifically for this reuse) rather than re-deriving them; `build_paper_coordinator`/`run_paper_cycle` mirror `shadow.runner`'s exact wiring and halt-on-exception discipline.
+- **`paper.ledger`/`.positions`** (new): one generic append-only event table backs every ledger fact and position lifecycle event — `balance`/`equity`/`used_margin`/`drawdown` are always a pure reduction, never a mutable running total. `r_multiple` is `None` for `UNRESOLVED_DATA_ENDED`, never a synthetic value.
+- **`paper.metrics`/`.reports`** (new): equity/balance curves, drawdown, win rate, profit factor, expectancy, streaks, strategy/regime breakdown; daily/weekly/monthly/strategy/portfolio/summary reports — all generated on demand from already-persisted events.
+- **`research.execution`** extended: five previously-private DOC-11 fill-rule functions (`try_fill_entry`, `resolve_open_position`, `apply_entry_cost`, `apply_exit_cost`, `price_decimal`) made public — a safe, additive rename (verified: no prior caller depended on the underscore names), so `paper` reuses the exact mechanism instead of duplicating it.
+- **Migration `0017`** (new): schema `paper`, role `aurum_paper` (SELECT/INSERT only), tables `paper_sessions`/`paper_events`.
+
+**A genuine structural unlock, not a `risk` change**: this is the first persisted position-lifecycle ledger anywhere in this platform (`docs/08` §5 explains why `risk.account.PortfolioState` was, until now, necessarily a static caller-supplied snapshot). `risk` itself is unchanged — `paper` can now construct a realistic, session-evolving `AccountState`/`PortfolioState` from its own ledger and feed it into the same, unmodified `RiskEvaluator` interface.
+
+**Blocked/partial, by design, not oversight:** no broker connection, no real order, no real money, no notification delivery, no frontend, no AI decision. B-04/B-05/B-03/B-12/B-14 all unchanged; no new `docs/15` §8.1 promotion state exists.
+
+See the Milestone 13 completion report (root `README.md`) for the full file-by-file summary.
 
 ## Status (Milestone 12 — Shadow Trading Framework, Live Observation, and Operational Monitoring)
 

@@ -58,6 +58,15 @@ _DB_DEPENDENT_FILES = {
     "test_shadow_comparison.py",
     "test_shadow_schema_grants.py",
     "test_shadow_migration.py",
+    "test_paper_session.py",
+    "test_paper_events.py",
+    "test_paper_ledger.py",
+    "test_paper_positions.py",
+    "test_paper_broker.py",
+    "test_paper_metrics.py",
+    "test_paper_reports.py",
+    "test_paper_schema_grants.py",
+    "test_paper_migration.py",
 }
 
 
