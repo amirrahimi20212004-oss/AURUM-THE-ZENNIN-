@@ -155,6 +155,12 @@ forbidden_modules = ["aurum_core.marketdata"]
 allow_indirect_imports = "True"
 
 [[tool.importlinter.contracts]]
+name = "shadow may not reach api/ai_gateway/signals"
+type = "forbidden"
+source_modules = ["aurum_core.shadow"]
+forbidden_modules = ["aurum_core.api", "aurum_core.ai_gateway", "aurum_core.signals"]
+
+[[tool.importlinter.contracts]]
 name = "registry is stdlib+common-only"
 type = "forbidden"
 source_modules = ["aurum_core.registry"]

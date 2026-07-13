@@ -31,6 +31,7 @@ flowchart TD
         SIG[signals\npublisher, trade states]
         LEARN[learning\noutcomes, health, drift]
         RES[research\nbacktester, replayer,\nexperiments]
+        SHADOW[shadow\nobservation-only live run,\ndecision log, monitoring]
         REG[registry\nversions, configs]
         AUD[audit\nappend-only log]
         API[api\nREST + WebSocket]
@@ -50,6 +51,8 @@ flowchart TD
     PIPE --> SIG
     SIG --> LEARN
     RES -.->|same events,\nsimulated clock| PIPE
+    SHADOW -.->|same events,\nreal clock, no publish| PIPE
+    SHADOW -.->|similarity refs| RES
     WEB --> API
 ```
 
@@ -70,6 +73,7 @@ One schema per module; ownership is machine-audited (T-SCHEMA).
 | `signals` | Signal Publisher, live signal state machine, delivery adapters | `signals` | approved published signal records, signal lifecycle state, publication records, status transitions | Publication requires risk-approval FK (P-05). Receives publish instructions only through `pipeline`'s declared public interface; may not read or write `pipeline`'s `decisions` tables directly (P-10). Channel blocked by B-12 |
 | `learning` | Outcome tracking, 2×2 classification, strategy health, drift detection | `learning` | outcomes, classifications | AI narrative stored via `ai_advisory`, referenced not embedded |
 | `research` | Event-driven backtester, replayer, experiment tracking, validation reports | `research` | experiments, reports | Reads only snapshot manifests (DOC-04 §6), never live tables |
+| `shadow` | Shadow-mode pipeline orchestration (ADR-0013), decision/event log, operational monitoring, alerts, health/dashboard data structures, historical comparison references | `shadow` | shadow sessions, shadow decision/event log (append-only), alerts | Never places an order, never publishes a signal, never simulates a fill. No imports from `api`, `ai_gateway`, `signals`; no module imports `shadow` |
 | `registry` | Immutable strategy/config/risk-profile versions, promotion states | `registry` | insert-only versions | P-06 |
 | `audit` | Append-only event/audit log, correlation IDs | `audit` | append-only | No role has UPDATE/DELETE |
 | `ai_gateway` | All LLM calls, prompt versioning, opinion/summary/hypothesis records, redaction | `ai_advisory` | text + enum records only | See §7 |
@@ -92,6 +96,7 @@ One schema per module; ownership is machine-audited (T-SCHEMA).
 | `signals` | `common`, `risk` (approval-record types), `registry`, `audit` | `ai_gateway`, `strategies`, `pipeline` (any form — `signals` is invoked by `pipeline`'s publish call, it never imports `pipeline`; no direct access to `decisions` tables) |
 | `learning` | `common`, `signals` (record types), `registry`, `audit`, `ai_gateway` (public advisory-read interface only) | `ai_gateway` internals |
 | `research` | `common`, `pipeline`, `intelligence`, `strategies` (framework), `risk`, `registry` | `api`, `ai_gateway` |
+| `shadow` | `common`, `marketdata`, `intelligence`, `pipeline`, `strategies` (framework), `risk`, `registry`, `audit`, `research` | `api`, `ai_gateway`, `signals` |
 | `registry`, `audit` | `common` | everything else |
 | `ai_gateway` | `common`, `registry` (version metadata), read-only context interfaces | **`risk`, `signals`, `pipeline` internals, `marketdata` internals** |
 | `api` | public interfaces of any module | module internals; direct DB access outside `platform` |

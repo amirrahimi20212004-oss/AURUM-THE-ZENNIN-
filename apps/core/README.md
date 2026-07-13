@@ -1,5 +1,19 @@
 aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 14 contracts, all currently kept; Milestone 4's `strategies`/`risk` decoupling needed no new contract — the existing "strategies may not reach ...risk" and "risk may not reach ...strategies" entries already anticipated it). Schema ownership: docs/03 §3.
 
+## Status (Milestone 12 — Shadow Trading Framework, Live Observation, and Operational Monitoring)
+
+A new module, `shadow` (ADR-0013), exists for the first time — it drives the identical, unmodified `pipeline.UltronCoordinator` over live-representative market data and records every candidate/veto/approval/regime decision, without ever submitting an order. Summary (see `shadow/README.md`'s own Status section for full detail):
+
+- **`docs/19-observability-and-runbooks.md`** (new): the roadmap-reserved, previously-unwritten observability document — Sev-1/2/3 severity scale, metrics catalogue, 9-type alert catalogue, health-dashboard data-structure catalogue, halt/recovery runbook shape, and an explicit honesty statement distinguishing this milestone's observation-only "shadow" from `docs/15` §7's pre-promotion Shadow validation stage.
+- **`shadow.session`/`.events`** (new): `ShadowSession` (immutable, insert-once metadata, session-scoped fingerprint) with lifecycle status derived from the latest `shadow_events` row — never a mutable column (`aurum_shadow` has no UPDATE grant, mirroring `registry.strategy_state_events`'s pattern exactly). Seven typed Shadow Decision Log constructors persist every no-trade/candidate/rejection/veto/approval/validation-result/promotion-recommendation, unconditionally — nothing disappears.
+- **`shadow.runner`** (new): `ShadowTradeSink` — a structural no-op `TradeSink`, proving "never submits an order" directly. `ShadowRunObserver` reconstructs the full decision trail by reading back already-persisted `pipeline`/`risk`/`intelligence` records after each cycle — zero modification to pipeline internals. `run_shadow_cycle` catches any genuine pipeline exception, records a Sev-1 `UnexpectedPipelineException` alert, halts the session, and re-raises.
+- **`shadow.monitoring`/`.alerts`/`.health`/`.comparison`/`.metrics`** (new): operational counts (provider health/latency reused directly from Milestone 7, plus new missing/late-candle and per-stage failure tracking); nine deterministic alert **types** with no delivery channel (B-12 unchanged); nine pure health-dashboard data structures (no frontend built, by instruction); historical comparison via `research.similarity` (Milestone 5, unchanged) with only references ever persisted, never a probability; daily research metrics computed purely from the session's own event log.
+- **Migration `0016`** (new): schema `shadow`, role `aurum_shadow` (SELECT/INSERT only), tables `shadow_sessions`/`shadow_events`.
+
+**Blocked/partial, by design, not oversight:** no broker connection, no live order, no paper account, no notification delivery (B-12 open, unchanged), no frontend, no AI decision, no automatic optimisation. Using `risk.DeterministicRiskEvaluator` in a shadow session observes realistic sizing against live data but does not change its `docs/09` §8 live-readiness status anywhere in this platform.
+
+See the Milestone 12 completion report (root `README.md`) for the full file-by-file summary.
+
 ## Status (Milestone 11 — Research Validation Framework, Walk-Forward Analysis, and Robustness Testing)
 
 `research.validation` can now produce genuine `proceed`/`revise`/`reject` verdicts instead of a permanent `insufficient_evidence` placeholder — B-11 further resolved, not closed. Summary (see `research/README.md`'s own Status section for full detail):

@@ -48,6 +48,16 @@ _DB_DEPENDENT_FILES = {
     "test_registry_strategies_migration.py",
     "test_pipeline_coordinator_multistrategy.py",
     "test_pipeline_decisions_schema_grants.py",
+    "test_shadow_session.py",
+    "test_shadow_events.py",
+    "test_shadow_runner.py",
+    "test_shadow_monitoring.py",
+    "test_shadow_health.py",
+    "test_shadow_alerts.py",
+    "test_shadow_metrics.py",
+    "test_shadow_comparison.py",
+    "test_shadow_schema_grants.py",
+    "test_shadow_migration.py",
 }
 
 

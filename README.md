@@ -44,6 +44,7 @@ full breakdown, including what remains genuinely blocked or infrastructure-only 
 - **B-09 (backtest fill model):** unchanged this milestone.
 - **B-10 (news blackout rules):** open. Unchanged.
 - **B-11 (validation/promotion numeric gates):** further resolved, not closed. `docs/27` (new) fixes every numeric gate `docs/15` deferred to it — minimum trade counts (`docs/15`-sourced), walk-forward efficiency floor, robustness bounds, complexity/trial budgets, the Bonferroni multiplicity-adjustment method, holdout minimum trades — each labelled sourced or `[RESEARCH DEFAULT — UNVALIDATED]`. `research.validation`'s stage functions can now produce genuine `proceed`/`revise`/`reject` verdicts when supplied these gates (`gates=None` still reproduces the prior always-`insufficient_evidence` behaviour exactly). None of these thresholds has been checked against real trade data — B-01 remains open, so full resolution is still blocked.
+- **B-12 (live alert delivery channel):** unchanged this milestone (Milestone 12's status stands: further informed by `docs/19`, not resolved — no notification channel exists anywhere in this repository).
 
 ## Governing constraints (read before contributing anything)
 
@@ -76,6 +77,180 @@ this milestone, twice, to confirm idempotency: 897 `apps/core` tests (61 new thi
 the Milestone 11 completion report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria
 checkboxes remain unchecked in docs/05 itself pending a documentation-owner sign-off pass, not because
 verification is outstanding.
+
+## Milestone 12 completion report
+
+**Scope**: the task explicitly named this milestone — prove the entire deterministic pipeline (Market Data
+→ Features → Regime → Strategies → Ranking → Risk → Research Approval → Shadow Decision Log) behaves
+correctly against live market data, in observation-only mode, without placing trades. Every mandatory
+source was read before any code was written: `docs/03`/`docs/15` §7 in full, `pipeline.coordinator`/
+`.repository`/`.trade_sink`, `research.validation`/`.promotion`, `marketdata.providers` (health/latency),
+`intelligence` (regime record lookups), `risk` (evaluator Protocol, decision types), the Strategy Registry
+(`registry`), `marketdata.HistoricalReplayer`, and every existing `docs/09`/`docs/15` reference to a future
+"shadow" concept — to make sure this milestone's meaning did not collide with `docs/15` §7's own pre-existing
+use of the word.
+
+**Part A (`shadow.runner`, new):** `ShadowTradeSink` — a structural no-op `TradeSink` implementation; its
+`handle_approved_candidate` does nothing and cannot resemble an order, proven directly by a dedicated test
+rather than by convention. `ShadowRunObserver` subscribes to the coordinator's own `RunCompleted`/
+`NoTradeRecorded` events (`EventBus`, synchronous, in-process) and, for each cycle, reconstructs the full
+decision trail — regime snapshot, every candidate, every rejection (validation or ranking stage), the risk
+outcome (veto or research approval) — by reading back records `pipeline`/`risk`/`intelligence` had already
+persisted. This guarantees "identical deterministic pipeline" literally: zero lines inside `pipeline`
+itself changed. `build_shadow_coordinator` requires an explicit, caller-supplied `risk_evaluator` (no
+default, mirroring `research.backtest.run_backtest`'s own pattern) — its docstring extensively documents
+why using `risk.DeterministicRiskEvaluator` for observation does not upgrade its `docs/09` §8
+"research-ready, not shadow-ready [in the `docs/15` §7 sense], not live-ready" verdict; this milestone's
+"shadow" is a distinct, weaker, observation-only concept, disambiguated in `docs/19` §1, ADR-0013, and every
+relevant docstring. `run_shadow_cycle` wraps `coordinator.handle_candle_closed` in a try/except: a genuine
+pipeline-stage exception (never a normal veto/no-trade outcome) is recorded as a Sev-1
+`UnexpectedPipelineException` alert, the session is halted, and the original exception is re-raised —
+proven by a dedicated test that a strategy raising `RuntimeError` produces exactly this sequence.
+
+**Part B (`shadow.session`, new):** `ShadowSession` — immutable, insert-once metadata: session ID,
+start/end time, provider, instrument, every strategy version, feature engine/vector-schema version, risk
+profile version, validation gates version, promotion logic version, system version, application commit
+hash, and a session-scoped SHA-256 reproducibility fingerprint (`compute_shadow_session_fingerprint`,
+order-independent over `strategy_versions`, proven by a dedicated determinism test). A genuine design
+decision made *before* any dependent code existed: `shadow_sessions` initially had mutable-looking
+`status`/`end_time`/`halted_reason` columns, but the `aurum_shadow` role — like every role in this platform
+— has no UPDATE grant (docs/02 P-06). Those columns were removed; lifecycle status
+(`running`/`halted`/`completed`) is derived from the latest `"session_status_changed"` row in
+`shadow_events`, exactly mirroring `registry.strategy_state_events`'s own "current state is always the
+latest event, never a mutation" pattern — proven by a same-timestamp tiebreak test (the `id` column, not
+just `recorded_at`, decides which event is "latest").
+
+**Part C (`shadow.events`, new — the Shadow Decision Log):** one generic, append-only, `kind`-discriminated
+event table (`shadow_events`) per session. Seven typed constructors —
+`record_no_trade`/`.candidate`/`.rejected_candidate`/`.risk_veto`/`.research_approval`/`.validation_result`/
+`.promotion_recommendation` — cover every decision kind the task named. "Nothing disappears" is proven, not
+asserted: a dedicated test records 25 events of mixed kinds and confirms all 25 come back, in recorded
+order, un-deduplicated; another confirms a `kind`-filtered query never hides events from the unfiltered
+list. `record_candidate` needed one small, additive upstream fix: `pipeline.repository.list_setup_candidates`
+did not previously return entry/stop/target prices even though `SetupCandidateRow` already stores them —
+extended to include them as decimal strings (verified via grep that no existing caller depended on the
+narrower shape) rather than passing misleading empty-string placeholders into the decision log.
+
+**Part D (`shadow.monitoring`, new):** reuses `marketdata.providers.health.evaluate_heartbeat`/
+`.latency.summarize_latency` directly (Milestone 7, completely unchanged) rather than reimplementing
+provider uptime/latency — persists their already-computed results as `shadow_events` rows. Adds the
+genuinely new pieces this milestone needs: `record_candle_arrival` (a candle is "late" when it arrives more
+than one `expected_cadence` after its own `close_time` — a deterministic comparison of two already-observed
+timestamps, never a guess at cause) and `record_stage_failure` (one call site per tracked stage:
+feature/regime/strategy/ranking/risk/validation). `compute_operational_counts` tallies every `docs/19` §3
+metric straight from the session's own event log — never a second counter that could drift from the log
+itself, including shadow approvals/vetoes read directly from the Part C decision log.
+
+**Part E (`shadow.health`, new):** nine pure, `@dataclass(frozen=True)` reductions over a session's
+already-persisted state — `CurrentRegimeStatus`, `ProviderStatus`, `StrategiesEnabledStatus`,
+`CurrentCandidateStatus`, `CurrentWinnerStatus`, `RiskStatus`, `ValidationStatus`, `PromotionStatus`, and
+the top-level `SystemHealthSnapshot`/`compute_system_health`. `is_healthy` has one exact, deterministic
+definition — `session_status == "running"` and zero recorded Sev-1 alerts — never an inferred judgement,
+proven by dedicated tests for both halted-session and Sev-1-alert paths independently. **No frontend was
+built** — explicitly out of scope; every structure here is JSON-serialisable data, ready for a future
+consumer.
+
+**Part F (`shadow.comparison`, new):** `record_historical_comparison` calls
+`research.similarity.find_similar_samples` directly (Milestone 5 infrastructure, completely unchanged —
+already structurally forbidden from producing a probability by its own `SimilarityResult` shape) and
+persists exactly `sample_id`/`feature_distance`/`dataset_reference`/`snapshot_reference` per match, plus
+regime/strategy/session/volatility-class and dataset/snapshot references at the query level. A dedicated
+test asserts the persisted payload's keys are disjoint from `{probability, win_rate, expected_value, edge,
+confidence}` — "never calculate probabilities, only references" enforced by the test suite, not just the
+docstring.
+
+**Part G (`shadow.alerts`, new):** deterministic alert **events** only. `docs/19` §4 defines the exact nine
+alert types this task named (`ProviderOffline`, `ProviderSlow`, `FeatureFailure`, `RiskEngineFailure`,
+`ValidationFailure`, `UnexpectedPipelineException`, `MarketClosed`, `NoData`, `EmergencyHalt`) and their
+Sev-1/2/3 mapping; `Alert.__post_init__` validates both fields against this exact closed set before any
+event is persisted (proven: an invalid `alert_type` passed to `record_alert` raises before touching the
+database). Four pure evaluator functions — `evaluate_provider_offline` (Sev-1 if no other provider is
+healthy, Sev-2 otherwise), `.provider_slow`, `.no_data`, `.market_closed` — each return `Alert | None` from
+already-observed facts only. **No notification channel exists** (B-12 remains open, unchanged) — an alert
+is a queryable row, never a delivered message.
+
+**Part H (`shadow.metrics`, new):** `compute_daily_shadow_metrics`/`compute_provider_usage` — daily
+opportunity/approval/veto counts, approval rate (`Decimal`, `None` when there is nothing to divide, never a
+fabricated 0%/100%, proven by a dedicated test), strategy/regime/validation-stage/veto-reason usage — every
+figure a pure aggregation over the session's own event log for one calendar day, mirroring
+`research.metrics`'s own "computed from records, not a second bookkeeping path" discipline.
+
+**New governance (ADR-0013, `docs/19`, `docs/03` amendments):** `shadow` is a new schema-owning module
+(mirrors `risk`/`research`'s own precedent from earlier milestones) because `research`'s own documented
+invariant ("never touches live tables") structurally excludes it, and `signals`' scope (live publishing) is
+premature and wrong-shaped for observation-only recording. `docs/19-observability-and-runbooks.md` is the
+roadmap-reserved, previously-unwritten observability document — it defines the Sev-1/2/3 severity scale
+(derived from `docs/03` §10's pre-existing but previously unscaled response categories), the full metrics
+and alert catalogues, the health-dashboard data-structure catalogue, and a halt/recovery runbook framework
+(detection → automatic response → operator recovery) — and states plainly, in its own §1, exactly how this
+milestone's "shadow" differs from `docs/15` §7's Shadow validation stage (a live-ready risk evaluator and
+real broker/account, neither of which exists).
+
+**Test coverage (Part I, 82 new tests):** `test_shadow_session.py` (17, fingerprint determinism/order-
+independence, event-sourced status derivation including same-timestamp tiebreak, validation),
+`test_shadow_events.py` (10, every decision-kind constructor, "nothing disappears" property test over 25
+mixed events, cross-session correlation lookup), `test_shadow_runner.py` (5, full pipeline run via
+`HistoricalReplayer`+`SimulatedClock` producing genuine regime/candidate/approval events, the trade-sink
+no-op, the not-running guard, the exception→Sev-1-alert→halt→re-raise path, and a replay-determinism test
+proving two independent sessions driven by identical inputs record the identical sequence of decision-event
+kinds), `test_shadow_monitoring.py` (11), `test_shadow_health.py` (12), `test_shadow_alerts.py` (16),
+`test_shadow_metrics.py` (8), `test_shadow_comparison.py` (2), `test_shadow_schema_grants.py` (7,
+insert-only enforcement both directions — `shadow` cannot read `risk`'s tables, `risk` cannot read
+`shadow`'s), `test_shadow_migration.py` (2, PK uniqueness, event-ID monotonicity the status/ordering logic
+depends on).
+
+**A genuine test-writing bug caught and fixed, not a production defect**: an early version of the
+exception-handling test constructed a fixture strategy whose `strategy_id` attribute didn't match the
+uuid-suffixed ID it had been registered under in the Strategy Registry — eligibility correctly rejected it
+as `NOT_REGISTERED` before `evaluate()` was ever called, so the test's "DID NOT RAISE" failure was the
+Eligibility Engine working exactly as designed, not a bug in `shadow.runner`. Fixed by making the fixture
+strategy's `strategy_id` a constructor parameter, matching `NullEffectStrategy`'s own established pattern.
+
+**A genuine pre-existing data-hygiene issue found via smoke testing, not a bug in code written this
+milestone**: `ShadowRunObserver` reading back a risk decision produced by a shared test fixture with default
+parameters hit an `AssertionError` in `risk.repository._row_to_decision` — a handful of `risk.risk_decisions`
+rows from before Milestone 10's migration (`account_state_ref IS NULL`) are permanently returned by
+`persist_risk_decision`'s idempotent-insert logic whenever a test reuses the exact same
+`(candidate_params_hash, risk_profile_version)` pair a pre-migration row used, and no prior test had ever
+called `get_risk_decision` on one of those specific rows. Fixed in the smoke test itself (uuid-suffixed
+identifiers, never colliding with historical rows) — not a production code change. Recorded as a durable
+lesson: any future test round-tripping through `get_risk_decision` on an approval must use fresh,
+uuid-suffixed keys, even though the underlying insert logic is genuinely idempotent.
+
+**File-by-file**: 2 new docs (`docs/19`, `docs/adr/adr-0013-shadow-trading-module.md`), 3 docs amended
+(`docs/03-system-architecture.md`, `docs/README.md`, `docs/adr/README.md`), 1 new production module
+(`shadow/` — `db.py`, `models.py`, `session.py`, `events.py`, `runner.py`, `monitoring.py`, `alerts.py`,
+`health.py`, `comparison.py`, `metrics.py`, `__init__.py`, `README.md`), 1 extended production file
+(`pipeline/repository.py` — `list_setup_candidates` additive extension), 1 new migration (`0016`), 1 new
+import-linter contract, 10 new test files (82 tests), and README updates (`shadow/README.md` new,
+`apps/core/README.md`, this file, `docs/README.md`) — see `git status`/`git diff --stat` for the exact list.
+
+**Methodology, in one paragraph**: `shadow.runner.build_shadow_coordinator` wires the real
+`pipeline.UltronCoordinator` with a `ShadowTradeSink` (structural no-op) and attaches a
+`ShadowRunObserver` to the same `EventBus` the coordinator publishes to; `run_shadow_cycle` drives one
+`CandleClosed` through the coordinator exactly as a live/backtest run would, catching only genuine pipeline
+exceptions (never normal outcomes); on `RunCompleted`/`NoTradeRecorded`, the observer reads back every
+already-persisted candidate, rejection, and risk decision and writes it into the Shadow Decision Log
+(`shadow.events`) via one of seven typed constructors — nothing is re-derived, only recorded;
+`shadow.monitoring`/`.alerts`/`.health`/`.metrics` are all pure reductions over that same append-only event
+log, so a future dashboard, alert consumer, or research-metrics report never needs a second source of
+truth.
+
+**Remaining limitations, stated plainly**: no broker connection exists anywhere in this platform, so
+"never submits an order" is currently proven by the sink's own no-op structure rather than by a real
+broker's own rejection; no notification channel exists (B-12), so an `Alert` row is the entire observable
+surface of "provider offline" or "emergency halt" today; the health-dashboard data structures have no
+consumer yet (no frontend, by instruction); `shadow.comparison` depends on a caller-supplied historical
+sample pool (mirrors `research.similarity`'s own existing limitation, not a new one); a shadow session using
+`risk.DeterministicRiskEvaluator` still only observes synthetic-account sizing (`docs/08`'s own labelled
+research-default values, unchanged) — nothing about running it in "shadow" mode makes those values real.
+
+**Every remaining blocker before live activation** (any strategy): B-01 (real vendor data), B-03 (spread),
+B-04/B-05 (real broker/account decision), B-06 (validation campaign against real data), B-07 (§16 approval
+sign-off), B-08 (Opening Drive's research half), B-09 (fill-model magnitudes), B-10 (news calendar), B-11
+(gates checked against real evidence), B-12 (live alert delivery channel — this milestone defines every
+alert *type* and persists real alert *events*, but no delivery mechanism exists). None resolved this
+milestone; none fabricated either.
 
 ## Milestone 11 completion report
 

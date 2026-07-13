@@ -5,6 +5,7 @@ docs/03 §3). Public interface; other code imports from
 
 from datetime import UTC, datetime
 
+from aurum_contracts import DecimalValue
 from sqlalchemy import select
 
 from aurum_core.pipeline.db import session_scope
@@ -166,6 +167,15 @@ def list_setup_candidates(correlation_id: str) -> list[dict[str, object]]:
                 "strategy_version": row.strategy_version,
                 "direction": row.direction,
                 "entry_type": row.entry_type,
+                "entry_price": DecimalValue(
+                    mantissa=row.entry_price_mantissa, scale=row.entry_price_scale
+                ).as_decimal_string(),
+                "stop_price": DecimalValue(
+                    mantissa=row.stop_price_mantissa, scale=row.stop_price_scale
+                ).as_decimal_string(),
+                "target_price": DecimalValue(
+                    mantissa=row.target_price_mantissa, scale=row.target_price_scale
+                ).as_decimal_string(),
                 "trigger_candle_id": row.trigger_candle_id,
                 "source_candle_ids": tuple(row.source_candle_ids),
                 "rule_trace": tuple(row.rule_trace),
