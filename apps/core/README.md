@@ -1,5 +1,18 @@
 aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 14 contracts, all currently kept; Milestone 4's `strategies`/`risk` decoupling needed no new contract — the existing "strategies may not reach ...risk" and "risk may not reach ...strategies" entries already anticipated it). Schema ownership: docs/03 §3.
 
+## Status (Milestone 8 — Opening Drive Strategy)
+
+`strategies` gains its third real strategy family. Summary (see `strategies/README.md` and `pipeline/README.md`'s own Status sections for full detail):
+
+- **`docs/25`** (new): Opening Drive strategy spec (`0.1.0-PROPOSED`), formalizing DOC-16 GM-13's session-open-drift hypothesis. Proposes the concrete answer to `docs/07` §11's "London open, New York open, or both" question left open since Milestone 3 — both, whichever most recently opened at any evaluation instant — further informing B-08's research half without resolving it (resolution still needs the DOC-15 validation campaign against real data). Adopts `docs/17` §3.2's own [PROPOSED] regime-compatibility entry for Opening Drive directly (`bull_trend`/`bear_trend`, the same slice Trend Pullback occupies, via a structurally different session-open-breakout mechanism).
+- **`strategies.opening_drive`** (new, real, research-only): `parameters.py` (8 `FP-13xx` parameters), `rules.py` (session-selection, opening-range, drive-direction, trigger primitives — needs no swing/level primitive at all, purely session-open-time anchored), `strategy.py` (`OpeningDriveStrategy`, DOC-25 §6-§9 implemented exactly as written including its still-open items). `STRATEGY_VERSION = "0.1.0-research"`, `activation_state="research_only"` permanently — not an approval.
+- **`pipeline.strategy_bootstrap`** now registers all three real strategy families; `build_strategy_registry()` wires all three instances. No change was needed in `eligibility.py`/`validation.py`/`ranking.py`/`candidates.py` — re-verified, not re-assumed, by a new genuine three-candidate ranking test.
+- **A genuine bug found and fixed while writing tests**: none in production code this milestone — two test-construction bugs were caught and fixed in the new opening_drive test fixtures themselves (a `trigger_window` boundary off-by-one and an initial single-candle expiry fixture that didn't actually reach the deadline), both corrected before being trusted.
+
+**Blocked/partial, by design, not oversight:** B-06 (regime thresholds) keeps `RegimeEngine.classify()` returning `"uncertain"` always, outside Opening Drive's `supported_regimes` — the strategy is structurally unreachable in any real pipeline run, identical to Trend Pullback/Failed Breakout. B-08's research half remains open pending real data. B-07 remains open (§16 unsigned; 3 of 4 strategy specs now exist, `range_reversion`/`docs/26` still doesn't).
+
+See the Milestone 8 completion report (root `README.md`) for the full file-by-file summary.
+
 ## Status (Milestone 7 — Provider Redundancy, Health, Selection, and Failover)
 
 `marketdata` gains a provider-management layer, independent of (never a replacement for) the Milestone 2 vendor-adapter architecture. Summary (see `marketdata/README.md`'s own Status section for full detail):

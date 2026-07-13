@@ -19,3 +19,11 @@ strategies — strategy framework + one package per strategy. NO storage clients
 Deliberately regime-disjoint from `trend_pullback` (DOC-24 §3): Trend Pullback is trend-continuation only; Failed Breakout is range-boundary/reversion only (`balanced_range`/`compression`). Both are now real entries in `registry.strategy_registrations`/`build_strategy_registry()` (`pipeline.strategy_bootstrap`), so the Opportunity Engine (`pipeline.eligibility`/`.validation`/`.ranking`) genuinely compares two independent strategies' candidates — no change was needed to that engine itself to support a second strategy (Milestone 5 built it strategy-count-agnostic from the start).
 
 `opening_drive`/`range_reversion` remain exactly what they were: `DO NOT IMPLEMENT`, no spec approved, no executable logic (out of Milestone 6 scope by direct instruction).
+
+## Status (Milestone 8 — Opening Drive Strategy)
+
+`opening_drive` now has a real, research-only implementation of DOC-25 (`0.1.0-PROPOSED`) — same posture as Milestones 5/6: `STRATEGY_VERSION = "0.1.0-research"`, `activation_state="research_only"` permanently. See `opening_drive/README.md` for the file-by-file summary and `opening_drive/strategy.py`'s module docstring for the two independent reasons it can never become live-eligible.
+
+**Not regime-disjoint from `trend_pullback` — deliberately** (DOC-25 §3, adopting `docs/17` §3.2's own [PROPOSED] compatibility-table entry): both occupy `bull_trend`/`bear_trend`, two structurally different trend-continuation mechanisms (session-open breakout vs. EMA-pullback) rather than different market conditions. All three real strategies now register in `registry.strategy_registrations`/`build_strategy_registry()` (`pipeline.strategy_bootstrap`) — no change was needed to the Opportunity Engine (`pipeline.eligibility`/`.validation`/`.ranking`) to support a third strategy, verified (not assumed) by extending `tests/test_pipeline_opportunity_engine_two_strategies.py` with a genuine three-candidate ranking case.
+
+`range_reversion` remains exactly what it was: `DO NOT IMPLEMENT`, no spec approved, no executable logic (out of Milestone 8 scope).

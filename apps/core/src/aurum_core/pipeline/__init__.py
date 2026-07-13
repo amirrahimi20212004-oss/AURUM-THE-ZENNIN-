@@ -49,10 +49,12 @@ from aurum_core.pipeline.repository import (
 )
 from aurum_core.pipeline.strategy_bootstrap import (
     bootstrap_failed_breakout_parameters,
+    bootstrap_opening_drive_parameters,
     bootstrap_strategy_registry,
     bootstrap_trend_pullback_parameters,
     build_strategy_registry,
     resolve_failed_breakout_parameters,
+    resolve_opening_drive_parameters,
     resolve_trend_pullback_parameters,
 )
 from aurum_core.pipeline.trade_sink import TradeSink
@@ -78,6 +80,7 @@ __all__ = [
     "ValidationContext",
     "ValidationResult",
     "bootstrap_failed_breakout_parameters",
+    "bootstrap_opening_drive_parameters",
     "bootstrap_strategy_registry",
     "bootstrap_trend_pullback_parameters",
     "build_strategy_registry",
@@ -97,6 +100,7 @@ __all__ = [
     "record_ranking_result",
     "record_validation_result",
     "resolve_failed_breakout_parameters",
+    "resolve_opening_drive_parameters",
     "resolve_trend_pullback_parameters",
     "run_replay",
     "validate_candidate",

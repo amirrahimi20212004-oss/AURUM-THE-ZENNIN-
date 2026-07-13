@@ -1,31 +1,31 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
-Milestone 7 (Provider Redundancy, Health, Selection, and Failover) implemented.** Strategy/AI/risk
-logic remains gated by the Documentation Completion Checklist (docs/05 §8) and the blocker register
-B-01…B-14 (docs/01 §7); Trend Pullback (`docs/14`) and Failed Breakout (`docs/24`, Milestone 6) both
-have real implementations run through the Milestone 4 research pipeline, but both are **research-only
-hypotheses**, never an approval of either spec's own §16 — no real trading strategy is live-eligible,
-every market-data provider (London Strategic Edge plus six new Milestone 7 research candidates) remains
-adapter-boundary-only (no credentials, and for most, no published wire format either), and there is
-still no live account sizing, live signals, AI agents, broker execution, frontend, automatic strategy
-promotion, or profitability claim anywhere in this repository.
+Milestone 8 (Opening Drive Strategy) implemented.** Strategy/AI/risk logic remains gated by the
+Documentation Completion Checklist (docs/05 §8) and the blocker register B-01…B-14 (docs/01 §7); Trend
+Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone 6), and Opening Drive (`docs/25`, new this
+milestone) all have real implementations run through the Milestone 4 research pipeline, but all three
+are **research-only hypotheses**, never an approval of any spec's own §16 — no real trading strategy is
+live-eligible, every market-data provider (London Strategic Edge plus six Milestone 7 research
+candidates) remains adapter-boundary-only (no credentials, and for most, no published wire format
+either), and there is still no live account sizing, live signals, AI agents, broker execution, frontend,
+automatic strategy promotion, or profitability claim anywhere in this repository.
 
-**Verified end-to-end:** like Milestones 2–6, Milestone 7 was verified against a real, running
+**Verified end-to-end:** like Milestones 2–7, Milestone 8 was verified against a real, running
 PostgreSQL+TimescaleDB and Redis (`make up`), with all Alembic migrations applied (no new migration
-was needed this milestone — every provider decision enters the existing `audit` event log) and the
-full test suite executed for real, twice, to confirm idempotency — see `apps/core/README.md` "Status"
-and the Milestone 7 completion report for the full breakdown, including what remains genuinely blocked
-or infrastructure-only rather than implemented (real vendor data B-01, regime thresholds B-06,
-strategy-spec approval B-07).
+was needed this milestone — Opening Drive's parameters reuse the existing `parameters`/
+`strategy_registrations`/`strategy_state_events` tables) and the full test suite executed for real,
+twice, to confirm idempotency — see `apps/core/README.md` "Status" and the Milestone 8 completion report
+for the full breakdown, including what remains genuinely blocked or infrastructure-only rather than
+implemented (real vendor data B-01, regime thresholds B-06, strategy-spec approval B-07).
 
 ## What this repository contains right now
 
-- `docs/` — the approved documentation set, now including `docs/28` (Market Data Provider Research and Comparison Record, new this milestone) alongside `docs/24` (Failed Breakout strategy spec, Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
+- `docs/` — the approved documentation set, now including `docs/25` (Opening Drive strategy spec, new this milestone, `PROPOSED`/unapproved) alongside `docs/28` (Milestone 7), `docs/24` (Failed Breakout strategy spec, Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
 - `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0012 approved; ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
 - `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding (unchanged this milestone — no new wire events were needed)
-- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry`, `audit`, `pipeline`, `api`, `marketdata` (now including `providers/` — health/latency/outages/quality/selection/synchronization/streaming/snapshots/benchmarks/bootstrap, new this milestone — plus four new boundary-only adapters: `oanda.py`, `twelve_data.py`, `massive.py`, `finnhub.py`), `intelligence` (unchanged this milestone), `research` (unchanged), `strategies.framework`/`.trend_pullback`/`.failed_breakout` (unchanged), and `risk` (unchanged; still vetoes everything, B-04/B-05/DOC-09 open). `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
-- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; no new migration or import-linter contract was needed this milestone (every provider decision enters the existing `audit` event log; `ProviderRegistry` is deliberately in-memory, not persisted — see each directory's README "Status" section)
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (Strategy Registry now carries three implemented strategy families), `audit`, `pipeline` (Opportunity Engine unchanged in code — `eligibility.py`/`.candidates`/`.validation`/`.ranking` needed no modification to support a third strategy; `strategy_bootstrap.py` now registers all three), `api`, `marketdata` (unchanged this milestone), `intelligence` (unchanged), `research` (unchanged), `strategies.framework` (unchanged), `strategies.trend_pullback`/`.failed_breakout` (unchanged), `strategies.opening_drive` (**new**: a real, research-only DOC-25 implementation — `parameters.py`/`rules.py`/`strategy.py`), and `risk` (unchanged; still vetoes everything, B-04/B-05/DOC-09 open). `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
+- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; no new migration or import-linter contract was needed this milestone (Opening Drive's parameters reuse the existing `registry.parameters`/`strategy_registrations`/`strategy_state_events` tables; its `rules.py` reuses the existing `strategies -> intelligence` allowance for `intelligence.sessions` — see each directory's README "Status" section)
 - MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
 
 ## Known blockers carried forward
@@ -33,11 +33,12 @@ strategy-spec approval B-07).
 - **B-01 (confirmed data vendor):** further informed, not resolved (Milestone 3/6 partial resolution unchanged; `docs/28`, new this milestone, widens the candidate set to seven researched providers). OANDA is recommended primary and Twelve Data recommended failover — the only two whose own documentation confirms string-encoded, never-float wire prices — but no credential exists in this environment for any of the seven, so none is live-integrated.
 - **B-03 (spread/bid-ask availability):** open. `docs/11`'s cost model has no built-in default spread/slippage — a run must supply real values explicitly or is tagged `frictionless_diagnostic_only` and refused past feasibility by the validation pipeline. Neither `marketdata.reconciliation` nor the new `providers.quality` drift/precision checks reconcile spread either — `HistoricalBar` has no bid/ask field yet.
 - **B-04/B-05 (account/sizing model):** open. `risk.AlwaysVetoRiskEvaluator` vetoes every candidate unconditionally — there is no approved arithmetic to size a position with.
-- **B-06 (regime thresholds):** open. `intelligence.RegimeEngine.classify` always returns `"uncertain"` — independently keeping *both* Trend Pullback and Failed Breakout ineligible in any real coordinator run, verified end-to-end this milestone (not just asserted): a real `UltronCoordinator` run for either strategy resolves every cycle to `NoTradeRecorded`, confirmed `ineligible` at the regime check.
-- **B-07 (strategy specs):** partially addressed at the implementation layer — Trend Pullback (`docs/14`, Milestone 5) and Failed Breakout (`docs/24`, this milestone) are both fully implemented per their own §5–§9 as **research-only** hypotheses (`activation_state="research_only"`, permanent for these versions) — but the blocker itself (§16 approval sign-off, for either spec) remains open, and `opening_drive`/`range_reversion` remain unimplemented, honestly registered as `implementation_status="not_implemented"`.
+- **B-06 (regime thresholds):** open. `intelligence.RegimeEngine.classify` always returns `"uncertain"` — independently keeping *all three* real strategies ineligible in any real coordinator run, the identical structural mechanism verified end-to-end in Milestones 6/7's own reports: a real `UltronCoordinator` run for any of the three strategies resolves every cycle to `NoTradeRecorded`, confirmed `ineligible` at the regime check.
+- **B-07 (strategy specs):** partially addressed at the implementation layer — Trend Pullback (`docs/14`, Milestone 5), Failed Breakout (`docs/24`, Milestone 6), and Opening Drive (`docs/25`, this milestone) are now all three fully implemented per their own §5–§9 as **research-only** hypotheses (`activation_state="research_only"`, permanent for these versions) — but the blocker itself (§16 approval sign-off, for any spec) remains open, and `range_reversion` remains unimplemented, honestly registered as `implementation_status="not_implemented"`. 3 of 4 strategy specs now exist.
+- **B-08 (Opening Drive session definition):** further informed, not resolved. `docs/25` (this milestone) proposes the concrete answer `docs/07` §11 left open since Milestone 3 — both London and New York opens, whichever most recently opened at any evaluation instant — but this is a research proposal, not a validated finding: full resolution needs the DOC-15 validation campaign against real data (B-01), which does not exist yet.
 - **B-09 (backtest fill model):** partially resolved. `docs/11-backtest-execution-model.md` exists — fill mechanism, ambiguity policy, and cost-model structure are decided; concrete spread/slippage magnitudes and parity tolerance remain open (need B-03 and a live/shadow run).
-- **B-10 (news blackout rules):** open. `intelligence.news`'s deterministic blackout/severity interfaces are implemented (Milestone 5), but the production default is `EMPTY_CALENDAR` — an honest absence, not a fabricated "no news" signal, since no calendar vendor is confirmed. Neither strategy registers a `required_news_context`.
-- **B-11 (validation/promotion numeric gates):** open. `docs/27` does not exist — `research.validation`'s pipeline structurally cannot emit a `"proceed"` verdict until it does; verified this milestone by actually running both strategies through it (see the Milestone 6 completion report).
+- **B-10 (news blackout rules):** open. `intelligence.news`'s deterministic blackout/severity interfaces are implemented (Milestone 5), but the production default is `EMPTY_CALENDAR` — an honest absence, not a fabricated "no news" signal, since no calendar vendor is confirmed. No strategy registers a `required_news_context`.
+- **B-11 (validation/promotion numeric gates):** open. `docs/27` does not exist — `research.validation`'s pipeline structurally cannot emit a `"proceed"` verdict until it does; verified in Milestone 6 by actually running strategies through it (see the Milestone 6 completion report).
 
 ## Governing constraints (read before contributing anything)
 
@@ -59,17 +60,74 @@ strategy-spec approval B-07).
 
 Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
 `import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
-`[tool.importlinter]` (14 contracts mirroring docs/03 §4 — unchanged this milestone; the new
-`marketdata.providers` package and its four new adapters live entirely inside `marketdata`'s existing
-boundary, so no new contract was required), `infra/docker/core.Dockerfile`,
-`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (13 Alembic migrations, unchanged
-from Milestone 5 — every Milestone 7 provider decision enters the existing `audit` event log rather
-than a new table; `ProviderRegistry` itself is deliberately in-memory, not persisted). `make up && make
-check` has been run against a real Postgres+Timescale/Redis stack for this milestone, twice, to confirm
-idempotency: 691 `apps/core` tests + 208 `packages/contracts` tests, both runs identical — see the
-Milestone 7 completion report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria
-checkboxes remain unchecked in docs/05 itself pending a documentation-owner sign-off pass, not because
-verification is outstanding.
+`[tool.importlinter]` (14 contracts mirroring docs/03 §4 — unchanged this milestone; `opening_drive`'s
+own contracts already permit reaching `intelligence`, the identical existing allowance
+`failed_breakout` already used for its own session-window computation, so no new contract was required),
+`infra/docker/core.Dockerfile`, `infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/`
+(13 Alembic migrations, unchanged from Milestone 5 — Opening Drive's registry/parameter rows reuse the
+existing `strategy_registrations`/`strategy_state_events`/`parameters` tables; no schema change was
+needed). `make up && make check` has been run against a real Postgres+Timescale/Redis stack for this
+milestone, twice, to confirm idempotency: 719 `apps/core` tests + 208 `packages/contracts` tests, both
+runs identical — see the Milestone 8 completion report for the full breakdown. docs/05 Phase 1 and
+Phase 2 exit-criteria checkboxes remain unchecked in docs/05 itself pending a documentation-owner
+sign-off pass, not because verification is outstanding.
+
+## Milestone 8 completion report
+
+**Recovery/scoping context**: unlike Milestones 1–7, this milestone had no pre-written scope — the task
+handed the "what should Milestone 8 be" decision to this session rather than naming it. Several
+genuinely-remaining, non-credential-blocked options existed (regime-engine activation, risk/sizing
+model, news-blackout wiring, a third strategy); the user chose **Opening Drive**, continuing the
+one-new-strategy-per-milestone cadence Milestones 5/6 established. Every relevant source was read before
+any code was written: `docs/07` (session mechanics, §11's explicit B-08 research question), `docs/16`
+(GM-13's hypothesis), `docs/24` (the structural template), `docs/17` §3.2/§13 (the regime engine's own
+*already-proposed* Opening Drive compatibility — `bull_trend`/`bear_trend`, prohibited in
+`balanced_range` — adopted directly rather than invented independently), the full `strategies.framework`
+surface, both existing strategy implementations, and the registry/bootstrap wiring.
+
+**Part A (`docs/25`, new):** a full strategy spec mirroring DOC-24's rigor — session-selection (the
+concrete B-08 proposal: both London and New York opens, whichever most recently opened), opening-range,
+drive-direction/size, and continuation-trigger definitions, entry/invalidation/expiry rules, an 8-
+parameter set (`FP-13xx`), and an explicit open-decisions register (§15) — no undefined terms, nothing
+tuned to make implementation easier. **PROPOSED/UNAPPROVED**, §16 unsigned, exactly like DOC-14/DOC-24.
+
+**Part B (`strategies.opening_drive`, new, real, research-only):** `parameters.py`, `rules.py`
+(session-selection + opening-range + drive + trigger primitives — the simplest of the three strategies'
+rule modules, since Opening Drive needs no swing/level price-structure primitive at all, only
+`intelligence.sessions`'s existing mechanical session-open computation), and `strategy.py`
+(`OpeningDriveStrategy`, DOC-25 §6–§9 implemented exactly as written). `STRATEGY_VERSION =
+"0.1.0-research"`, `activation_state="research_only"` permanently — not an approval. **Deliberately not
+regime-disjoint from Trend Pullback** (DOC-25 §3): both occupy `bull_trend`/`bear_trend`, adopting
+`docs/17`'s own proposed compatibility table rather than inventing a competing pairing — `pipeline.
+ranking`'s existing tie-break chain resolves any case where both fire, with no new pipeline code.
+
+**Part C (bootstrap/registry wiring):** `pipeline.strategy_bootstrap` now registers all three real
+strategy families and wires all three into `build_strategy_registry()`; `range_reversion` is the only
+remaining `implementation_status="not_implemented"` entry. No change was needed to `eligibility.py`/
+`validation.py`/`ranking.py`/`candidates.py` — re-verified, not re-assumed, by extending `tests/
+test_pipeline_opportunity_engine_two_strategies.py` with a genuine three-real-candidate ranking case
+(all three strategies' actual `SetupCandidate`s fed through the unchanged engine, exactly one winner).
+
+**Test coverage**: 2 new test files (`test_strategies_opening_drive_rules.py`,
+`test_strategies_opening_drive_strategy.py`, 24 tests total) plus updates to the existing strategy-
+bootstrap and two/three-strategy opportunity-engine test files. Two genuine bugs were found and fixed —
+both in this milestone's own new test fixtures, not in production code: a `trigger_window` boundary test
+that used only one post-window candle (one candle short of the timeout with `trigger_window=1`), and a
+`_evaluate()` test-local closure missing a return-type annotation mypy strict flagged. 719 `apps/core`
+tests pass (28 new this milestone), full suite run twice against real Postgres with identical results.
+
+**File-by-file**: 6 new files (`docs/25-strategy-opening-drive.md`; `strategies/opening_drive/
+{parameters,rules,strategy}.py`; 2 new test files) and 8 modified (module `README.md`s for
+`strategies`/`pipeline`/`strategies/opening_drive`; `strategies/opening_drive/__init__.py`,
+`pipeline/strategy_bootstrap.py`, `pipeline/__init__.py`; `tests/test_pipeline_strategy_bootstrap.py`,
+`tests/test_pipeline_opportunity_engine_two_strategies.py`; `docs/README.md` addenda) — see `git
+status`/`git diff --stat` for the exact list.
+
+**Every remaining blocker before live activation** (any strategy): B-01 (real vendor data), B-03
+(spread), B-04/B-05 (account sizing), B-06 (regime thresholds), B-07 (§16 approval sign-off, any spec),
+B-08 (Opening Drive's research half — further informed by this milestone, not resolved), B-09 (fill-
+model magnitudes), B-10 (news calendar), B-11 (validation/promotion numeric gates). None resolved this
+milestone; none fabricated either.
 
 ## Milestone 7 completion report
 

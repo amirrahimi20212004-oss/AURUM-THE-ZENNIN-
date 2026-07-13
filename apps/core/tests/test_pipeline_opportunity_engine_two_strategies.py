@@ -1,11 +1,13 @@
-"""Opportunity Engine cross-strategy tests (Milestone 6 Part C): with
-both Trend Pullback (DOC-14) and Failed Breakout (DOC-24) now real,
-implemented strategies, verify `pipeline.validation`/`.ranking` (the
-same, unchanged-since-Milestone-5, strategy-count-agnostic engine)
-genuinely compares real candidates from both — Trend Pullback wins,
-Failed Breakout wins, same-direction tie, opposite-direction tie, risk
-veto, both rejected (No Trade), and unavailable strategies remain
-unavailable. Pure functions — no database required
+"""Opportunity Engine cross-strategy tests (Milestone 6 Part C; extended
+Milestone 8): with Trend Pullback (DOC-14), Failed Breakout (DOC-24),
+and Opening Drive (DOC-25) all now real, implemented strategies, verify
+`pipeline.validation`/`.ranking` (the same, unchanged-since-Milestone-5,
+strategy-count-agnostic engine) genuinely compares real candidates —
+Trend Pullback wins, Failed Breakout wins, same-direction tie,
+opposite-direction tie, risk veto, both rejected (No Trade), unavailable
+strategies remain unavailable, and — new this milestone — a genuine
+three-way ranking with real candidates from all three strategies still
+resolves to exactly one winner. Pure functions — no database required
 (`evaluate_eligibility`/`validate_candidate`/`rank_opportunities`/
 `AlwaysVetoRiskEvaluator.evaluate` all take already-gathered context and
 perform no I/O themselves).
@@ -38,6 +40,16 @@ from aurum_core.strategies.failed_breakout.parameters import (
     PARAMETER_SPECS as FB_PARAMETER_SPECS,
 )
 from aurum_core.strategies.framework import SetupCandidate, StrategyContext
+from aurum_core.strategies.opening_drive import (
+    STRATEGY_ID as OD_STRATEGY_ID,
+)
+from aurum_core.strategies.opening_drive import (
+    STRATEGY_VERSION as OD_STRATEGY_VERSION,
+)
+from aurum_core.strategies.opening_drive import OpeningDriveStrategy
+from aurum_core.strategies.opening_drive.parameters import (
+    PARAMETER_SPECS as OD_PARAMETER_SPECS,
+)
 from aurum_core.strategies.trend_pullback import (
     STRATEGY_ID as TP_STRATEGY_ID,
 )
@@ -75,6 +87,16 @@ _FB_REGISTRATION = {
     "implementation_status": "implemented",
     "supported_regimes": ["balanced_range", "compression"],
     "prohibited_regimes": ["uncertain", "bull_trend", "bear_trend"],
+    "supported_sessions": [],
+    "required_features": ["atr"],
+    "required_news_context": [],
+}
+_OD_REGISTRATION = {
+    "strategy_id": OD_STRATEGY_ID,
+    "version": OD_STRATEGY_VERSION,
+    "implementation_status": "implemented",
+    "supported_regimes": ["bull_trend", "bear_trend"],
+    "prohibited_regimes": ["uncertain", "balanced_range", "compression"],
     "supported_sessions": [],
     "required_features": ["atr"],
     "required_news_context": [],
@@ -238,6 +260,72 @@ def _real_failed_breakout_candidate() -> SetupCandidate:
         parameters=_fb_default_parameters(),
     )
     output = FailedBreakoutStrategy().evaluate(context)
+    assert isinstance(output, SetupCandidate)
+    return output
+
+
+# A real, triggering Opening Drive long setup (same hand-verified
+# fixture DOC-25's own strategy tests use), anchored at London's open
+# (08:00 UTC in January, standard time both sides of the Atlantic).
+_OD_LONDON_OPEN = datetime(2026, 1, 5, 8, 0, tzinfo=UTC)
+_OD_LONG_OHLC: list[tuple[str, str, str, str]] = [
+    ("1900", "1902", "1899", "1901"),
+    ("1901", "1903", "1900", "1902"),
+    ("1902", "1904", "1901", "1903"),
+    ("1902", "1903", "1900", "1902"),
+    ("1903", "1906", "1902", "1905"),
+]
+
+
+def _od_default_parameters() -> dict[str, DecimalValue]:
+    overrides = {
+        "FP-1301": "3",
+        "FP-1302": "0.15",
+        "FP-1303": "6",
+        "FP-1304": "0",
+        "FP-1305": "0",
+        "FP-1306": "0",
+        "FP-1307": "1.5",
+        "FP-1308": "1.5",
+    }
+    assert set(overrides) == {spec.parameter_id for spec in OD_PARAMETER_SPECS}
+    return {k: DecimalValue.from_str(v) for k, v in overrides.items()}
+
+
+def _real_opening_drive_candidate() -> SetupCandidate:
+    evaluation_time = _OD_LONDON_OPEN + _STEP * len(_OD_LONG_OHLC)
+    five_minute = build_candle_series(
+        _OD_LONG_OHLC,
+        instrument=_INSTRUMENT,
+        timeframe="5m",
+        start=_OD_LONDON_OPEN,
+        step=_STEP,
+        id_prefix="od5",
+    )
+    market_view = FakeMarketView(
+        evaluation_time=evaluation_time, series={"5m": five_minute}
+    )
+    feature_view = FakeFeatureView(
+        evaluation_time=evaluation_time,
+        values={
+            ("atr", "v1"): fake_ok_feature(
+                feature_id="atr",
+                version="v1",
+                value=Decimal("5"),
+                evaluation_time=evaluation_time,
+            ),
+        },
+    )
+    context = StrategyContext(
+        instrument=_INSTRUMENT,
+        evaluation_time=evaluation_time,
+        market_view=market_view,
+        feature_view=feature_view,
+        regime_record=_regime_record("bull_trend", evaluation_time=evaluation_time),
+        config_version="test-config-v1",
+        parameters=_od_default_parameters(),
+    )
+    output = OpeningDriveStrategy().evaluate(context)
     assert isinstance(output, SetupCandidate)
     return output
 
@@ -450,8 +538,54 @@ def _empty_news_context() -> NewsContext:
     )
 
 
+def test_three_real_candidates_still_resolve_to_exactly_one_winner() -> None:
+    # Milestone 8: opening_drive shares trend_pullback's regime slice by
+    # design (docs/25 §3) -- a genuine three-way candidate pool is the
+    # case that specifically needs proving, not just "two strategies at
+    # once" again. `pipeline.ranking`/`validation` needed no code change
+    # for a third strategy, the identical strategy-count-agnostic
+    # property Milestone 6 already demonstrated for a second.
+    tp_candidate = _real_trend_pullback_candidate()
+    fb_candidate = _real_failed_breakout_candidate()
+    od_candidate = _real_opening_drive_candidate()
+
+    result = rank_opportunities(
+        candidates=[
+            _ranking_input(tp_candidate, correlation_id="c1"),
+            _ranking_input(fb_candidate, correlation_id="c1"),
+            _ranking_input(od_candidate, correlation_id="c1"),
+        ],
+        evaluation_time=max(
+            tp_candidate.evaluation_time,
+            fb_candidate.evaluation_time,
+            od_candidate.evaluation_time,
+        ),
+    )
+    published = [c for c in result.ranked_candidates if c.status == "published"]
+    assert len(published) == 1
+    assert result.winner is not None
+    assert result.winner.strategy_id in {
+        TP_STRATEGY_ID,
+        FB_STRATEGY_ID,
+        OD_STRATEGY_ID,
+    }
+
+
+def test_opening_drive_candidate_passes_validation_independently() -> None:
+    od_candidate = _real_opening_drive_candidate()
+    od_evaluated = EvaluatedSetupCandidate(raw=od_candidate, correlation_id="corr-1")
+    od_result = validate_candidate(
+        candidate=od_evaluated,
+        registration=_OD_REGISTRATION,
+        context=_validation_context(
+            regime="bull_trend", current_time=od_candidate.evaluation_time
+        ),
+    )
+    assert od_result.status == "accepted"
+
+
 def test_unavailable_strategies_remain_unavailable() -> None:
-    for strategy_id in ("opening_drive", "range_reversion"):
+    for strategy_id in ("range_reversion",):
         registration: dict[str, object] = {
             "strategy_id": strategy_id,
             "version": "v0-no-spec",
