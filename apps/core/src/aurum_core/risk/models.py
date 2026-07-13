@@ -18,10 +18,14 @@ class Base(DeclarativeBase):
 
 class RiskDecisionRow(Base):
     """One risk evaluation (DOC-03 §8). `decision` is `"approved"` or
-    `"vetoed"`; the size/R-multiple columns are populated only for an
-    approval, `reason_codes` only for a veto — mirrors
+    `"vetoed"`; the size/R-multiple/sizing-detail columns are populated
+    only for an approval, `reason_codes` only for a veto — mirrors
     `intelligence.FeatureValueRow`'s OK-vs-non-OK mutual exclusion
-    (FE-P12's pattern, applied here)."""
+    (FE-P12's pattern, applied here). `account_state_ref` and
+    `calculation_fingerprint` (Milestone 10, `docs/09` Part E) are
+    populated for an approval and for any veto whose evaluator got far
+    enough to compute them (nullable either way — never fabricated when
+    the underlying precondition itself is what failed)."""
 
     __tablename__ = "risk_decisions"
     __table_args__ = {"schema": "risk"}  # noqa: RUF012
@@ -41,6 +45,44 @@ class RiskDecisionRow(Base):
         BigInteger, nullable=True
     )
     approved_r_multiple_scale: Mapped[int | None] = mapped_column(
+        SmallInteger, nullable=True
+    )
+    account_state_ref: Mapped[str | None] = mapped_column(String, nullable=True)
+    instrument_metadata_ref: Mapped[str | None] = mapped_column(String, nullable=True)
+    cost_assumptions_ref: Mapped[str | None] = mapped_column(String, nullable=True)
+    calculation_fingerprint: Mapped[str | None] = mapped_column(String, nullable=True)
+    entry_price_mantissa: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    entry_price_scale: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
+    stop_price_mantissa: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    stop_price_scale: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
+    target_price_mantissa: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    target_price_scale: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
+    stop_distance_mantissa: Mapped[int | None] = mapped_column(
+        BigInteger, nullable=True
+    )
+    stop_distance_scale: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
+    risk_fraction_mantissa: Mapped[int | None] = mapped_column(
+        BigInteger, nullable=True
+    )
+    risk_fraction_scale: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
+    cash_risk_mantissa: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    cash_risk_scale: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
+    estimated_execution_cost_mantissa: Mapped[int | None] = mapped_column(
+        BigInteger, nullable=True
+    )
+    estimated_execution_cost_scale: Mapped[int | None] = mapped_column(
+        SmallInteger, nullable=True
+    )
+    margin_requirement_mantissa: Mapped[int | None] = mapped_column(
+        BigInteger, nullable=True
+    )
+    margin_requirement_scale: Mapped[int | None] = mapped_column(
+        SmallInteger, nullable=True
+    )
+    resulting_total_open_risk_mantissa: Mapped[int | None] = mapped_column(
+        BigInteger, nullable=True
+    )
+    resulting_total_open_risk_scale: Mapped[int | None] = mapped_column(
         SmallInteger, nullable=True
     )
     evaluated_at: Mapped[datetime] = mapped_column(

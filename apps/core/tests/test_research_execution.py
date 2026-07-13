@@ -64,6 +64,7 @@ def _make_candidate(
 
 
 def _approve(candidate: SetupCandidate) -> RiskApproval:
+    zero = DecimalValue.from_str("0")
     return RiskApproval(
         candidate_params_hash=compute_candidate_params_hash(candidate),
         risk_profile_version="test",
@@ -72,6 +73,22 @@ def _approve(candidate: SetupCandidate) -> RiskApproval:
             candidate.planned_r_multiple, scale=4
         ),
         evaluated_at=_T0,
+        account_state_ref="test-fixture-no-account-state",
+        instrument_metadata_ref="test-fixture-no-instrument-metadata",
+        cost_assumptions_ref="test-fixture-no-cost-assumptions",
+        entry_price=candidate.entry_price,
+        stop_price=candidate.stop_price,
+        target_price=candidate.target_price,
+        stop_distance=DecimalValue.from_decimal(
+            abs(candidate.entry_price.to_decimal() - candidate.stop_price.to_decimal()),
+            scale=candidate.entry_price.scale,
+        ),
+        risk_fraction=zero,
+        cash_risk=zero,
+        estimated_execution_cost=zero,
+        margin_requirement=zero,
+        resulting_total_open_risk=zero,
+        calculation_fingerprint="test-fixture-fingerprint",
     )
 
 

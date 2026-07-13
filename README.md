@@ -1,46 +1,49 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
-Milestone 9 (Regime Engine Activation) implemented.** Strategy/AI/risk logic remains gated by the
-Documentation Completion Checklist (docs/05 §8) and the blocker register B-01…B-14 (docs/01 §7); Trend
-Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone 6), and Opening Drive (`docs/25`, Milestone 8)
-all have real implementations run through the Milestone 4 research pipeline, and — new this milestone —
-`intelligence.RegimeEngine` genuinely classifies market state instead of always returning `"uncertain"`,
-so these strategies can now actually receive matching regimes in research/backtest runs. All three remain
-**research-only hypotheses**, never an approval of any spec's own §16 — no real trading strategy is
+Milestone 10 (Deterministic Risk Engine, Position Sizing, and Account Protection) implemented.**
+Strategy/AI/risk logic remains gated by the Documentation Completion Checklist (docs/05 §8) and the
+blocker register B-01…B-14 (docs/01 §7); Trend Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone
+6), and Opening Drive (`docs/25`, Milestone 8) all have real implementations run through the Milestone 4
+research pipeline, `intelligence.RegimeEngine` (Milestone 9) genuinely classifies market state, and — new
+this milestone — `risk.DeterministicRiskEvaluator` genuinely sizes and vetoes candidates by real,
+documented arithmetic instead of `risk.AlwaysVetoRiskEvaluator`'s unconditional veto. All three strategies
+remain **research-only hypotheses**, never an approval of any spec's own §16 — no real trading strategy is
 live-eligible, every market-data provider (London Strategic Edge plus six Milestone 7 research
 candidates) remains adapter-boundary-only (no credentials, and for most, no published wire format
-either), and there is still no live account sizing, live signals, AI agents, broker execution, frontend,
-automatic strategy promotion, or profitability claim anywhere in this repository.
+either), the new risk evaluator is **research-scoped only, never wired into any live/default code path**
+(every account/instrument fact it consumes is synthetic, `docs/08`), and there is still no live account
+sizing decision, live signals, AI agents, broker execution, frontend, automatic strategy promotion, or
+profitability claim anywhere in this repository.
 
-**Verified end-to-end:** like Milestones 2–8, Milestone 9 was verified against a real, running
-PostgreSQL+TimescaleDB and Redis (`make up`), with all Alembic migrations applied (no new migration was
-needed this milestone — every regime classification enters the existing `intelligence.regime_records`
-table, unchanged schema) and the full test suite executed for real, twice, to confirm idempotency — see
-`apps/core/README.md` "Status" and the Milestone 9 completion report for the full breakdown, including
-what remains genuinely blocked or infrastructure-only rather than implemented (real vendor data B-01,
-regime *validation* B-06, strategy-spec approval B-07).
+**Verified end-to-end:** like Milestones 2–9, Milestone 10 was verified against a real, running
+PostgreSQL+TimescaleDB and Redis (`make up`), with all Alembic migrations applied (one new migration,
+`0014`, additive-only columns on `risk.risk_decisions`) and the full test suite executed for real, twice,
+to confirm idempotency — see `apps/core/README.md` "Status" and the Milestone 10 completion report for the
+full breakdown, including what remains genuinely blocked or infrastructure-only rather than implemented
+(real broker/account facts B-04/B-05, live wiring, spread data B-03).
 
 ## What this repository contains right now
 
-- `docs/` — the approved documentation set, now including `docs/10` (Regime Definitions, new this milestone — the taxonomy-configuration document `docs/17` deferred to since Milestone 3) alongside `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
+- `docs/` — the approved documentation set, now including `docs/08` (Broker and Account Model, new this milestone) and `docs/09` (Risk Rules and Deterministic Sizing, new this milestone) alongside `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
 - `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0012 approved; ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
 - `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding (unchanged this milestone — no new wire events were needed)
-- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged), `audit`, `pipeline` (unchanged), `api`, `marketdata` (unchanged), `intelligence` (**`regime.py` rewritten**: a real, deterministic v1 classifier replaces the permanent-`"uncertain"` stub; **`features.py`/`engine.py`** gain one new feature, `close_price`, `FEATURE_VECTOR_SCHEMA_VERSION` `fv-v2` -> `fv-v3`), `research` (unchanged), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged in code — now genuinely exercised by real, non-`"uncertain"` regime records in tests), and `risk` (unchanged; still vetoes everything, B-04/B-05/DOC-09 open). `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
-- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; no new migration or import-linter contract was needed this milestone (every classification enters the existing `intelligence.regime_records` table; the new `close_price` feature reuses the existing `intelligence.feature_values` table — see each directory's README "Status" section)
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged — reused as-is for RSK-xx parameter registration), `audit`, `pipeline` (unchanged — `risk_evaluator` remains caller-injected, default stays `AlwaysVetoRiskEvaluator`), `api`, `marketdata` (unchanged), `intelligence` (unchanged), `research` (**`risk_reporting.py` new**: `RiskDecisionRecorder`/`compute_risk_run_metrics`, docs/09 Part I parity outputs), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), and `risk` (**substantially extended**: `account.py`/`profile.py`/`sizing.py`/`evaluator.py`/`reasons.py` new; `decisions.py`/`identity.py`/`models.py`/`repository.py`/`__init__.py` extended — `AlwaysVetoRiskEvaluator` itself is unchanged and remains the only evaluator any live/default code path uses). `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
+- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; one new migration this milestone (`0014_risk_decisions_sizing_detail.py`, additive-only columns, same schema/role/grants as `0009`) — see each directory's README "Status" section
 - MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
 
 ## Known blockers carried forward
 
-- **B-01 (confirmed data vendor):** further informed, not resolved (Milestone 3/6 partial resolution unchanged; `docs/28`, new this milestone, widens the candidate set to seven researched providers). OANDA is recommended primary and Twelve Data recommended failover — the only two whose own documentation confirms string-encoded, never-float wire prices — but no credential exists in this environment for any of the seven, so none is live-integrated.
-- **B-03 (spread/bid-ask availability):** open. `docs/11`'s cost model has no built-in default spread/slippage — a run must supply real values explicitly or is tagged `frictionless_diagnostic_only` and refused past feasibility by the validation pipeline. Neither `marketdata.reconciliation` nor the new `providers.quality` drift/precision checks reconcile spread either — `HistoricalBar` has no bid/ask field yet.
-- **B-04/B-05 (account/sizing model):** open. `risk.AlwaysVetoRiskEvaluator` vetoes every candidate unconditionally — there is no approved arithmetic to size a position with.
-- **B-06 (regime thresholds):** further resolved, not closed. `docs/10` (this milestone) activates a real, deterministic v1 classifier — `intelligence.RegimeEngine.classify` no longer always returns `"uncertain"`, and all three real strategies can now genuinely receive a matching regime record and proceed past R-01 (verified against the real engine, `tests/test_intelligence_regime_strategy_integration.py`). Every threshold remains a `[RESEARCH DEFAULT — UNVALIDATED]` value (`docs/10` §4) — full resolution still needs the `docs/17` §12 validation campaign against real market data, blocked on B-01. `activation_state="research_only"` (unchanged) keeps all three strategies off live trading regardless.
-- **B-07 (strategy specs):** partially addressed at the implementation layer — Trend Pullback (`docs/14`, Milestone 5), Failed Breakout (`docs/24`, Milestone 6), and Opening Drive (`docs/25`, this milestone) are now all three fully implemented per their own §5–§9 as **research-only** hypotheses (`activation_state="research_only"`, permanent for these versions) — but the blocker itself (§16 approval sign-off, for any spec) remains open, and `range_reversion` remains unimplemented, honestly registered as `implementation_status="not_implemented"`. 3 of 4 strategy specs now exist.
-- **B-08 (Opening Drive session definition):** further informed, not resolved. `docs/25` (this milestone) proposes the concrete answer `docs/07` §11 left open since Milestone 3 — both London and New York opens, whichever most recently opened at any evaluation instant — but this is a research proposal, not a validated finding: full resolution needs the DOC-15 validation campaign against real data (B-01), which does not exist yet.
-- **B-09 (backtest fill model):** partially resolved. `docs/11-backtest-execution-model.md` exists — fill mechanism, ambiguity policy, and cost-model structure are decided; concrete spread/slippage magnitudes and parity tolerance remain open (need B-03 and a live/shadow run).
-- **B-10 (news blackout rules):** open. `intelligence.news`'s deterministic blackout/severity interfaces are implemented (Milestone 5), but the production default is `EMPTY_CALENDAR` — an honest absence, not a fabricated "no news" signal, since no calendar vendor is confirmed. No strategy registers a `required_news_context`.
-- **B-11 (validation/promotion numeric gates):** open. `docs/27` does not exist — `research.validation`'s pipeline structurally cannot emit a `"proceed"` verdict until it does; verified in Milestone 6 by actually running strategies through it (see the Milestone 6 completion report).
+- **B-01 (confirmed data vendor):** unchanged this milestone. OANDA is recommended primary and Twelve Data recommended failover — the only two whose own documentation confirms string-encoded, never-float wire prices — but no credential exists in this environment for any of the seven researched providers (`docs/28`), so none is live-integrated.
+- **B-03 (spread/bid-ask availability):** open. `docs/11`'s cost model (and its `docs/09` Part E `risk.account.CostAssumptions` mirror, this milestone) has no built-in default spread/slippage — a run must supply real values explicitly or is tagged `frictionless_diagnostic_only` and refused past feasibility by the validation pipeline.
+- **B-04 (broker contract specifications):** further resolved, not closed. `docs/09`'s sizing arithmetic (§5) is real and complete, but every `InstrumentMetadata` fact it consumes (contract size, tick size, size limits, margin rate) is a labelled `[RESEARCH DEFAULT — SYNTHETIC, NOT A CONFIRMED BROKER FACT]` value (`docs/08` §4.1) — no real broker has been contacted.
+- **B-05 (account and sizing model):** further resolved, not closed. `risk.DeterministicRiskEvaluator` is a real, deterministic, fully-specified sizing/veto engine (`docs/09`) — no longer merely "blocked, unbuilt" — but it runs only against a synthetic `$100,000` nominal `AccountState` (`docs/08` §3.1); no decision on real account type/currency/size has been made, and `risk.AlwaysVetoRiskEvaluator` remains the only evaluator any live/default code path actually uses.
+- **B-06 (regime thresholds):** unchanged this milestone (Milestone 9's status stands: activated, not validated).
+- **B-07 (strategy specs):** unchanged this milestone. 3 of 4 strategy specs exist and are implemented as **research-only** hypotheses; the blocker itself (§16 approval sign-off) remains open.
+- **B-08 (Opening Drive session definition):** unchanged this milestone.
+- **B-09 (backtest fill model):** unchanged this milestone.
+- **B-10 (news blackout rules):** open. Unchanged.
+- **B-11 (validation/promotion numeric gates):** open. Unchanged.
 
 ## Governing constraints (read before contributing anything)
 
@@ -62,16 +65,115 @@ regime *validation* B-06, strategy-spec approval B-07).
 
 Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
 `import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
-`[tool.importlinter]` (14 contracts mirroring docs/03 §4 — unchanged this milestone; the regime engine
-and feature engine changes are entirely internal to `intelligence`, which already had every import
-allowance it needed), `infra/docker/core.Dockerfile`, `infra/compose/docker-compose.dev.yml`, and
-`apps/core/migrations/` (13 Alembic migrations, unchanged from Milestone 5 — every classification enters
-the existing `intelligence.regime_records` table and the new `close_price` feature reuses the existing
-`intelligence.feature_values` table; no schema change was needed). `make up && make check` has been run
-against a real Postgres+Timescale/Redis stack for this milestone, twice, to confirm idempotency: 758
-`apps/core` tests + 208 `packages/contracts` tests, both runs identical — see the Milestone 9 completion
-report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria checkboxes remain unchecked in
-docs/05 itself pending a documentation-owner sign-off pass, not because verification is outstanding.
+`[tool.importlinter]` (14 contracts mirroring docs/03 §4 — unchanged this milestone; `research`'s new
+`risk_reporting.py` imports `risk` directly, already an existing allowance `research.execution`/
+`.backtest` use), `infra/docker/core.Dockerfile`, `infra/compose/docker-compose.dev.yml`, and
+`apps/core/migrations/` (14 Alembic migrations — one new this milestone, `0014`, additive-only columns on
+`risk.risk_decisions`). `make up && make check` has been run against a real Postgres+Timescale/Redis stack
+for this milestone, twice, to confirm idempotency: 836 `apps/core` tests (78 new this milestone) + 208
+`packages/contracts` tests (unchanged — `packages/contracts` was not touched), both runs identical — see
+the Milestone 10 completion report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria
+checkboxes remain unchecked in docs/05 itself pending a documentation-owner sign-off pass, not because
+verification is outstanding.
+
+## Milestone 10 completion report
+
+**Scope**: the task explicitly named this milestone — replace `risk.AlwaysVetoRiskEvaluator` (the only
+production risk evaluator; vetoes every candidate unconditionally because B-04/B-05/docs/09 were open)
+with a real, deterministic sizing/veto evaluator, **without making it live-eligible**. Every mandatory
+source was read before any code was written: `docs/02`/`docs/03`/`docs/04`/`docs/05`/`docs/11`/`docs/14`/
+`docs/15`/`docs/17`/`docs/24`/`docs/25` in full, ADR-0003/0005/0008/0009/0012, all of `aurum_core.risk`
+(9 files) and `aurum_core.pipeline` (coordinator, candidates, validation, ranking, trade_sink,
+repository), all of `aurum_core.research` (execution, backtest, metrics, robustness, validation), every
+existing risk test, and `docs/01` §4/§7 (PD-12's provisional risk defaults; the B-04/B-05 exact wording).
+
+**Part A/B (`docs/08`/`docs/09`, new):** `docs/08` defines a provider-neutral `AccountState`/
+`InstrumentMetadata`/`PortfolioState`/`CostAssumptions` data model (`risk.account`) — every concrete value
+labelled `[RESEARCH DEFAULT — SYNTHETIC, NOT A CONFIRMED BROKER FACT]`, never presented as real (B-04/B-05
+remain genuinely open). `docs/09` defines the deterministic rule set: every PD-12 figure (`docs/01` §4)
+reproduced exactly and cited (per-trade risk 0.25%, daily/weekly loss limits 0.75%/2%, ≤2 full-risk
+losses/day, 1 open position, ≥1.5R planned), every other threshold (min/max stop distance, max entry cost
+fraction, staleness windows) registered via `registry.parameters`/`parameter_versions` (ADR-0012, FP-0004
+through FP-0015, display aliases RSK-01…RSK-12) as an explicit, labelled, checkably-reasoned research
+default — none a silent code literal.
+
+**Part C/D (`risk.sizing`/`risk.evaluator`, new):** exact formula — `cash_risk = min(balance, equity) ×
+risk_fraction`; cost-aware effective loss per unit (`stop_distance + spread + 2×slippage`, scaled by
+commission-rate or with flat commission reserved from the budget up front); `raw_size = usable_cash_risk /
+(effective_loss_per_unit × contract_size)`; broker normalization floors to `size_increment` (never rounds
+up), then enforces `min_size`/`max_size`/margin availability as hard vetoes rather than silent capping.
+`DeterministicRiskEvaluator` satisfies the existing `RiskEvaluator` Protocol exactly (constructor-injected
+immutable snapshot of risk profile/instrument metadata/account state/portfolio state/cost assumptions;
+`evaluate()` never mutates any of them, never fetches anything itself — same snapshot + same candidate +
+same `evaluation_time` always produces the byte-identical decision, proven by a dedicated test).
+`AlwaysVetoRiskEvaluator` is completely unchanged and remains the only evaluator any live/default code
+path uses (`pipeline.coordinator`'s own construction was not touched).
+
+**Part E/F (`risk.decisions`/`risk.reasons`, extended):** `RiskApproval` gains 12 new fields (account/
+instrument/cost content-addressed references, entry/stop/target, stop distance, risk fraction, cash risk,
+estimated execution cost, margin requirement, resulting total open risk, calculation fingerprint) — every
+one either genuinely new information or already-existing (`approved_size`/`approved_r_multiple`
+untouched); none added where the existing hash already served the purpose. `RiskVeto` gains two optional
+audit fields, populated only when computable. All 22 veto reason codes from the task's own closed list are
+implemented in `risk.reasons`, with two disclosed, documented code-reuses (`DAILY_LOSS_LIMIT` covers the
+daily/weekly/loss-streak sub-rules; `TOTAL_OPEN_RISK_LIMIT` covers instrument-level exposure — both because
+v1's single-instrument, single-position design makes those figures numerically identical, and the given
+code list has no separate slot for them) — no code invented beyond the given 22.
+
+**Part G (pipeline integration):** `research.backtest.run_backtest` already accepted `risk_evaluator` as a
+caller-injected parameter — `DeterministicRiskEvaluator` satisfies that Protocol directly, so **no
+coordinator or backtest signature changed**. A real integration test drives `run_backtest` with a real
+`DeterministicRiskEvaluator` (research profile + `docs/08` synthetic snapshot) and gets genuine approvals
+with genuine sizing. The v1 backtest integration uses one static account/portfolio snapshot for the whole
+run rather than live-updating it between candles — a disclosed simplification (`docs/09` §7); the sizing/
+limit arithmetic itself is proven live-updating-correct by unit tests constructing varying `PortfolioState`
+snapshots directly.
+
+**Part H (`risk.account.PortfolioState`):** current open/strategy/direction/instrument cash risk as
+derived properties over a caller-supplied `OpenExposure` tuple — not autonomously tracked by `risk`, since
+no position-lifecycle ledger exists anywhere in this platform yet (no broker connection, no persisted
+fills table even in backtest) and inventing one would fabricate a capability outside this milestone's
+scope (documented explicitly, `docs/08` §5). Correlated-group exposure is not a separate figure — XAU/USD
+is the only instrument, so "instrument-level" and "correlated-group" are definitionally identical; no
+correlation matrix was invented.
+
+**Part I (`research.risk_reporting`, new):** `RiskDecisionRecorder` (a transparent `RiskEvaluator`
+wrapper recording every `(candidate, decision)` pair) and `compute_risk_run_metrics` (approval/veto
+counts, veto counts by reason, total approved cash risk/size/margin, per-strategy cash risk allocation,
+risk utilization). No broker fills or spread were fabricated — every input is the same `CostAssumptions`/
+`AccountState` the caller explicitly constructed.
+
+**Test coverage (Part J, 78 new tests):** `test_risk_account.py` (14, data-model validation/derived
+properties), `test_risk_sizing.py` (17, arithmetic), `test_risk_evaluator.py` (34 — an approval with
+hand-verified exact numbers, every one of the 22 veto reason codes independently reachable, and 3
+property-based invariants: never approves with any precondition missing, worst-case stop-out loss never
+exceeds approved cash risk across a sweep of prices/spreads/balances, reason codes always drawn from the
+closed set), `test_risk_identity_refs.py` (5, hash/ref/fingerprint determinism and sensitivity),
+`test_risk_profile.py` (6, derived-fraction arithmetic and the real `registry` round-trip), and
+`test_research_risk_integration.py` (2, a real backtest run through the real evaluator, plus T-REPLAY
+determinism). Three pre-existing test files (`test_risk_decisions.py`, `test_risk_persistence.py`,
+`test_research_execution.py`) were updated to construct the now-larger `RiskApproval` — no behavioural
+change to what they verify, only the extended constructor shape.
+
+**File-by-file**: 2 new docs (`docs/08`, `docs/09`), 5 new production modules (`risk/account.py`,
+`risk/profile.py`, `risk/sizing.py`, `risk/evaluator.py`, `risk/reasons.py`, `research/risk_reporting.py`
+— 6 total), 5 extended production files (`risk/decisions.py`, `risk/identity.py`, `risk/models.py`,
+`risk/repository.py`, `risk/__init__.py`, `research/__init__.py` — 6 total), 1 new migration (`0014`), 6
+new test files (78 tests), 3 test files repaired for the extended `RiskApproval` shape, and README updates
+(`risk/README.md`, `apps/core/README.md`, this file) — see `git status`/`git diff --stat` for the exact
+list.
+
+**Readiness**: research-ready (genuinely usable for backtest sizing/veto-rate research today). **Not
+shadow-ready, not live-ready** — every account/instrument fact is synthetic, B-04/B-05 remain open, no
+code path wires this evaluator into anything live, and `docs/09` §7 explicitly does not change the
+coordinator's fail-closed default.
+
+**Every remaining blocker before live activation** (any strategy): B-01 (real vendor data), B-03 (spread),
+B-04 (real broker contract specs — this milestone gives them a home, not real values), B-05 (real account
+decision — this milestone gives it a real engine, not a real account), B-06 (validation campaign), B-07
+(§16 approval sign-off), B-08 (Opening Drive's research half), B-09 (fill-model magnitudes), B-10 (news
+calendar), B-11 (validation/promotion numeric gates). None resolved this milestone; none fabricated
+either.
 
 ## Milestone 9 completion report
 

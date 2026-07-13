@@ -47,12 +47,26 @@ def test_persist_and_get_risk_decision_veto_round_trips() -> None:
 
 
 def test_persist_and_get_risk_decision_approval_round_trips() -> None:
+    zero = DecimalValue.from_str("0")
     approval = RiskApproval(
         candidate_params_hash=f"test-hash-{uuid4().hex[:12]}",
         risk_profile_version="test-v1",
         approved_size=DecimalValue.from_str("1.5"),
         approved_r_multiple=DecimalValue.from_str("2.0"),
         evaluated_at=_NOW,
+        account_state_ref="ref",
+        instrument_metadata_ref="ref",
+        cost_assumptions_ref="ref",
+        entry_price=DecimalValue.from_str("1900.00"),
+        stop_price=DecimalValue.from_str("1895.00"),
+        target_price=DecimalValue.from_str("1910.00"),
+        stop_distance=DecimalValue.from_str("5.00"),
+        risk_fraction=zero,
+        cash_risk=zero,
+        estimated_execution_cost=zero,
+        margin_requirement=zero,
+        resulting_total_open_risk=zero,
+        calculation_fingerprint="fp",
     )
     persist_risk_decision(approval)
     fetched = get_risk_decision(

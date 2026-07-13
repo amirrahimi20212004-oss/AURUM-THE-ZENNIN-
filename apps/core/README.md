@@ -1,5 +1,19 @@
 aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 14 contracts, all currently kept; Milestone 4's `strategies`/`risk` decoupling needed no new contract — the existing "strategies may not reach ...risk" and "risk may not reach ...strategies" entries already anticipated it). Schema ownership: docs/03 §3.
 
+## Status (Milestone 10 — Deterministic Risk Engine, Position Sizing, and Account Protection)
+
+`risk.DeterministicRiskEvaluator` is real and operational for the first time. Summary (see `risk/README.md`'s own Status section for full detail):
+
+- **`docs/08-broker-and-account-model.md`**/**`docs/09-risk-rules.md`** (new): a provider-neutral account/instrument/portfolio/cost data model and the full deterministic rule set/sizing formula — every PD-12 figure (`docs/01` §4) reproduced exactly and cited, every other threshold a registered, labelled `[RESEARCH DEFAULT — UNVALIDATED]` parameter (ADR-0012), never a silent literal.
+- **`risk.account`/`.profile`/`.sizing`/`.evaluator`** (new): exact fixed-fractional, cost-aware, broker-normalized sizing arithmetic (`docs/09` §5) and a real `DeterministicRiskEvaluator` satisfying the existing `RiskEvaluator` Protocol — replay-safe, idempotent, never mutates its inputs. All 22 veto reason codes from the task's closed list are reachable and tested. `AlwaysVetoRiskEvaluator` is completely unchanged and remains the only evaluator any live/default code path uses.
+- **`risk.decisions`** extended: `RiskApproval` gains 12 new self-contained audit fields (account/instrument/cost content-addressed references, entry/stop/target, stop distance, risk fraction, cash risk, cost, margin, resulting total open risk, calculation fingerprint) — one additive migration (`0014`).
+- **`research.risk_reporting`** (new): `RiskDecisionRecorder`/`compute_risk_run_metrics` — real backtest parity reporting (approval/veto counts by reason, cash risk utilization, per-strategy allocation) proven against a real `run_backtest` call using the real evaluator, not a fixture.
+- **A genuine design constraint resolved, not a bug**: `PortfolioState` is deliberately a caller-supplied snapshot, not an autonomously-tracked ledger — no position-lifecycle table exists anywhere in this platform yet, and inventing one would have fabricated a capability outside this milestone's scope (`docs/08` §5).
+
+**Blocked/partial, by design, not oversight:** every account/instrument fact is synthetic (`docs/08` §3.1/§4.1) — B-04/B-05 are further resolved (a real engine and a real data-model home now exist), not closed (no real broker or account decision exists). This evaluator is **research-ready, not shadow-ready, not live-ready** — `docs/09` §7 explicitly does not change `pipeline.coordinator`'s fail-closed default.
+
+See the Milestone 10 completion report (root `README.md`) for the full file-by-file summary.
+
 ## Status (Milestone 9 — Regime Engine Activation)
 
 `intelligence.RegimeEngine` is real and operational for the first time. Summary (see `intelligence/README.md`'s own Status section for full detail):

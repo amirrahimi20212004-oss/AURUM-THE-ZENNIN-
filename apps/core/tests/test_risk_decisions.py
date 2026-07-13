@@ -44,6 +44,7 @@ def test_risk_veto_requires_at_least_one_reason_code() -> None:
 
 
 def test_risk_approval_rejects_empty_hash() -> None:
+    zero = DecimalValue.from_str("0")
     with pytest.raises(ValueError, match="candidate_params_hash"):
         RiskApproval(
             candidate_params_hash="",
@@ -51,6 +52,19 @@ def test_risk_approval_rejects_empty_hash() -> None:
             approved_size=DecimalValue.from_str("1"),
             approved_r_multiple=DecimalValue.from_str("2"),
             evaluated_at=_NOW,
+            account_state_ref="ref",
+            instrument_metadata_ref="ref",
+            cost_assumptions_ref="ref",
+            entry_price=DecimalValue.from_str("1900.00"),
+            stop_price=DecimalValue.from_str("1895.00"),
+            target_price=DecimalValue.from_str("1910.00"),
+            stop_distance=DecimalValue.from_str("5.00"),
+            risk_fraction=zero,
+            cash_risk=zero,
+            estimated_execution_cost=zero,
+            margin_requirement=zero,
+            resulting_total_open_risk=zero,
+            calculation_fingerprint="fp",
         )
 
 

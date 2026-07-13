@@ -42,6 +42,11 @@ from aurum_core.research.reports import (
     get_report,
     render_markdown,
 )
+from aurum_core.research.risk_reporting import (
+    RiskDecisionRecorder,
+    RiskRunMetrics,
+    compute_risk_run_metrics,
+)
 from aurum_core.research.robustness import (
     ConfidenceInterval,
     MonteCarloDrawdownResult,
@@ -107,6 +112,8 @@ __all__ = [
     "ResearchMetrics",
     "ResearchReport",
     "ResolutionCandle",
+    "RiskDecisionRecorder",
+    "RiskRunMetrics",
     "SimilarityBasis",
     "SimilarityMatch",
     "SimilarityQuery",
@@ -129,6 +136,7 @@ __all__ = [
     "check_walk_forward",
     "compute_feature_distance",
     "compute_metrics",
+    "compute_risk_run_metrics",
     "create_experiment",
     "create_feature_regime_snapshot",
     "find_similar_samples",
