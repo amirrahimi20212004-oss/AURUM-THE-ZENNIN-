@@ -3,6 +3,8 @@ scope item 10), generated only from persisted tracker records. Requires
 a real Postgres with migrations applied.
 """
 
+from datetime import UTC, datetime
+from decimal import Decimal
 from typing import Any
 from uuid import uuid4
 
@@ -10,14 +12,16 @@ from aurum_core.research import (
     ExperimentRecord,
     compute_metrics,
     create_experiment,
+    generate_family_validation_report,
     generate_report,
     get_report,
     record_hypothesis_status,
+    record_trade,
     register_hypothesis,
     render_markdown,
     run_validation_pipeline,
 )
-from aurum_core.research.execution import EXECUTION_MODEL_VERSION
+from aurum_core.research.execution import EXECUTION_MODEL_VERSION, TradeResult
 
 _BASE_KWARGS: dict[str, Any] = {
     "strategy_id": "fixture-null-effect",
@@ -100,3 +104,99 @@ def test_report_reasons_and_failed_checks_reflect_the_validation_stages() -> Non
         s.stage for s in validation_report.stages if s.verdict in ("reject", "revise")
     }
     assert set(report.failed_checks) == expected_failed
+
+
+# --- Milestone 11 Part D: FamilyValidationReport ---------------------------
+
+
+def _trade(
+    *, strategy_id: str = "fixture-null-effect", regime_record_ref: str | None = None
+) -> TradeResult:
+    now = datetime.now(UTC)
+    return TradeResult(
+        correlation_id=f"c-{uuid4().hex[:8]}",
+        candidate_params_hash=f"h-{uuid4().hex[:8]}",
+        strategy_id=strategy_id,
+        strategy_version="v1",
+        regime_record_ref=regime_record_ref,
+        direction="long",
+        outcome="CLOSED_TARGET",
+        entry_fill_price=Decimal("1900"),
+        exit_price=Decimal("1910"),
+        entry_time=now,
+        exit_time=now,
+        r_multiple=Decimal("2"),
+        mae=Decimal("0"),
+        mfe=Decimal("2"),
+        is_frictionless=False,
+        source_candle_ids=("c1",),
+    )
+
+
+def test_generate_family_validation_report_aggregates_across_experiments() -> None:
+    experiment = _experiment()
+    record_trade(experiment_id=experiment.experiment_id, trade=_trade(strategy_id="a"))
+    record_trade(experiment_id=experiment.experiment_id, trade=_trade(strategy_id="b"))
+
+    metrics = compute_metrics([_trade(), _trade()])
+    validation_report = run_validation_pipeline(experiment=experiment, metrics=metrics)
+
+    family_report = generate_family_validation_report(
+        family_id=experiment.family_id,
+        hypothesis_id=experiment.hypothesis_id,
+        validation_report=validation_report,
+    )
+
+    assert family_report.family_id == experiment.family_id
+    assert experiment.experiment_id in family_report.metrics_documents_by_experiment
+    assert set(family_report.strategy_breakdown.keys()) == {"a", "b"}
+    assert family_report.candidate_counts["trades"] == 2
+    assert family_report.parameter_set_versions == (experiment.parameter_set_version,)
+    assert family_report.risk_profile_versions == (experiment.risk_profile_version,)
+    assert family_report.dataset_manifest_ids == (experiment.dataset_manifest_id,)
+    assert family_report.promotion is not None
+
+
+def test_generate_family_validation_report_resolves_regime_labels_via_injected_callback() -> (
+    None
+):
+    experiment = _experiment()
+    record_trade(
+        experiment_id=experiment.experiment_id,
+        trade=_trade(regime_record_ref="ref-1"),
+    )
+
+    metrics = compute_metrics([])
+    validation_report = run_validation_pipeline(experiment=experiment, metrics=metrics)
+
+    resolved_calls: list[str] = []
+
+    def _resolve(ref: str) -> str | None:
+        resolved_calls.append(ref)
+        return "bull_trend" if ref == "ref-1" else None
+
+    family_report = generate_family_validation_report(
+        family_id=experiment.family_id,
+        hypothesis_id=experiment.hypothesis_id,
+        validation_report=validation_report,
+        resolve_regime=_resolve,
+    )
+
+    assert resolved_calls == ["ref-1"]
+    assert "bull_trend" in family_report.regime_breakdown
+
+
+def test_generate_family_validation_report_candidate_counts_honest_without_risk_metrics() -> (
+    None
+):
+    experiment = _experiment()
+    metrics = compute_metrics([])
+    validation_report = run_validation_pipeline(experiment=experiment, metrics=metrics)
+
+    family_report = generate_family_validation_report(
+        family_id=experiment.family_id,
+        hypothesis_id=experiment.hypothesis_id,
+        validation_report=validation_report,
+    )
+    assert family_report.veto_counts_by_reason == {}
+    assert "risk_evaluations" not in family_report.candidate_counts

@@ -602,6 +602,23 @@ def get_latest_regime_record(
         return _row_to_record(row)
 
 
+def get_regime_record_by_ref(classification_ref: str) -> RegimeRecord | None:
+    """Point lookup by `classification_ref` (ADR-0011) — the read
+    `research`'s Milestone 11 regime-breakdown reporting needs (a
+    `SetupCandidate.regime_record_ref`/`TradeResult.regime_record_ref`
+    is this exact ref, not an instrument+time pair `get_latest_regime_record`
+    would need reconstructing). `None` if the ref is unknown."""
+    with session_scope() as session:
+        row = session.execute(
+            select(RegimeRecordRow).where(
+                RegimeRecordRow.classification_ref == classification_ref
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            return None
+        return _row_to_record(row)
+
+
 def _row_to_record(row: RegimeRecordRow) -> RegimeRecord:
     return RegimeRecord(
         regime=row.regime,  # type: ignore[arg-type]

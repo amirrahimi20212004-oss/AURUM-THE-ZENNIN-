@@ -19,7 +19,7 @@ from aurum_core.common.identifiers import new_id
 from aurum_core.research.db import session_scope
 from aurum_core.research.execution import TradeResult
 from aurum_core.research.hypotheses import latest_status
-from aurum_core.research.metrics import ResearchMetrics
+from aurum_core.research.metrics import ResearchMetrics, serialise_metrics
 from aurum_core.research.models import ExperimentRow, TradeRow
 
 Partition = Literal["in_sample", "out_of_sample", "walk_forward", "holdout"]
@@ -161,7 +161,7 @@ def create_experiment(
                 trial_number=record.trial_number,
                 is_frictionless=record.is_frictionless,
                 outcome_status=record.outcome_status,
-                metrics=_serialise_metrics(metrics),
+                metrics=serialise_metrics(metrics),
                 created_at=record.created_at,
             )
         )
@@ -215,6 +215,7 @@ def record_trade(*, experiment_id: str, trade: TradeResult) -> None:
                 candidate_params_hash=trade.candidate_params_hash,
                 strategy_id=trade.strategy_id,
                 strategy_version=trade.strategy_version,
+                regime_record_ref=trade.regime_record_ref,
                 direction=trade.direction,
                 outcome=trade.outcome,
                 entry_fill_price=(
@@ -257,6 +258,7 @@ def _trade_row_to_result(row: TradeRow) -> TradeResult:
         candidate_params_hash=row.candidate_params_hash,
         strategy_id=row.strategy_id,
         strategy_version=row.strategy_version,
+        regime_record_ref=row.regime_record_ref,
         direction=row.direction,  # type: ignore[arg-type]
         outcome=row.outcome,  # type: ignore[arg-type]
         entry_fill_price=(
@@ -271,45 +273,6 @@ def _trade_row_to_result(row: TradeRow) -> TradeResult:
         is_frictionless=row.is_frictionless,
         source_candle_ids=tuple(row.source_candle_ids),
     )
-
-
-def _serialise_metrics(metrics: ResearchMetrics | None) -> dict[str, Any]:
-    if metrics is None:
-        return {}
-    return {
-        "trade_count": metrics.trade_count,
-        "closed_trade_count": metrics.closed_trade_count,
-        "win_rate": str(metrics.win_rate) if metrics.win_rate is not None else None,
-        "average_r": str(metrics.average_r) if metrics.average_r is not None else None,
-        "expectancy": (
-            str(metrics.expectancy) if metrics.expectancy is not None else None
-        ),
-        "profit_factor": (
-            str(metrics.profit_factor) if metrics.profit_factor is not None else None
-        ),
-        "max_drawdown_r": (
-            str(metrics.max_drawdown_r) if metrics.max_drawdown_r is not None else None
-        ),
-        "average_holding_bars": (
-            str(metrics.average_holding_bars)
-            if metrics.average_holding_bars is not None
-            else None
-        ),
-        "exposure": str(metrics.exposure) if metrics.exposure is not None else None,
-        "max_consecutive_wins": metrics.max_consecutive_wins,
-        "max_consecutive_losses": metrics.max_consecutive_losses,
-        "r_multiples": [str(r) for r in metrics.r_multiples],
-        "average_mae": (
-            str(metrics.average_mae) if metrics.average_mae is not None else None
-        ),
-        "average_mfe": (
-            str(metrics.average_mfe) if metrics.average_mfe is not None else None
-        ),
-        "expired_unfilled_count": metrics.expired_unfilled_count,
-        "unresolved_data_ended_count": metrics.unresolved_data_ended_count,
-        "no_trade_count": metrics.no_trade_count,
-        "risk_veto_count": metrics.risk_veto_count,
-    }
 
 
 def _row_to_record(row: ExperimentRow) -> ExperimentRecord:

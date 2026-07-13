@@ -56,6 +56,7 @@ from aurum_core.intelligence.regime import (
     CURRENT_TAXONOMY_VERSION,
     RegimeEngine,
     get_latest_regime_record,
+    get_regime_record_by_ref,
     persist_regime_record,
 )
 from aurum_core.intelligence.sessions import (
@@ -121,6 +122,7 @@ __all__ = [
     "evaluate_news_context",
     "get_feature_definition",
     "get_latest_regime_record",
+    "get_regime_record_by_ref",
     "is_weekend_closure",
     "list_feature_definitions",
     "london_session_window_utc",

@@ -1,5 +1,9 @@
 intelligence — versioned feature engine (DOC-18) and regime research infrastructure (DOC-17). Owns schema `intelligence`. docs/03 §3, docs/17, docs/18.
 
+## Status (Milestone 11 — one addition: `get_regime_record_by_ref`)
+
+`intelligence.regime` gains one small read function, `get_regime_record_by_ref(classification_ref) -> RegimeRecord | None` — a point lookup by `classification_ref` (ADR-0011), alongside the existing `get_latest_regime_record` (instrument+time lookup). Added so `research`'s new regime-breakdown reporting (`research.metrics.compute_regime_breakdown`, Milestone 11) can resolve a `TradeResult.regime_record_ref` back to its regime label without `research` needing to reconstruct an instrument/time query. No other change to this module this milestone.
+
 ## Status (Milestone 3 — Deterministic Analytics, Feature Engine Foundation, and Market Regime Research Infrastructure)
 
 ### Feature engine — implemented and operational

@@ -1,6 +1,6 @@
 # Project Aurum — Documentation Index
 
-Status snapshot: 2026-07-10
+Status snapshot: 2026-07-13
 
 | File | Title | Status |
 |---|---|---|
@@ -22,6 +22,7 @@ Status snapshot: 2026-07-10
 | `18-feature-engine.md` | Feature Engine Spec (registry, vector, FP register) | IMPLEMENTATION-READY STRUCTURE (parameters unset; fingerprint tuple adopted — ADR-0004; numeric-determinism for exact prices adopted — ADR-0003, scoped to raw prices only, computed-feature representation remains open for Phase 3; parameter-registry unification recorded as ADR-0005 candidate) |
 | `24-strategy-failed-breakout.md` | Failed Breakout Strategy Spec | **PROPOSED — UNAPPROVED** (B-07 open; §16 approval checklist unsigned; Milestone 6) |
 | `25-strategy-opening-drive.md` | Opening Drive Strategy Spec | **PROPOSED — UNAPPROVED** (B-07 open; §16 approval checklist unsigned; further informs but does not resolve B-08's research half; Milestone 8) |
+| `27-validation-and-promotion-gates.md` | Validation and Promotion Gates (VG-01…10 thresholds, Bonferroni multiplicity method, walk-forward schemes, four-outcome promotion recommendation) | APPROVED-DRAFT (B-11 further resolved — real gates activated, Milestone 11; thresholds are research defaults, not validated against real trade data — see §9) |
 | `28-market-data-provider-comparison.md` | Market Data Provider Research and Comparison Record (7 new candidates vs. `docs/06`'s London Strategic Edge; OANDA/Twelve Data recommended primary/failover) | APPROVED-DRAFT (B-01 further informed, not resolved — Milestone 7) |
 
 Companion file: `00-architecture-foundation.md` — the original 20-section architectural foundation from which docs 01–05 were derived. It is historical/companion, not independently versioned going forward; where it conflicts with 01–05 or 14–18, the later, living document governs.
@@ -33,9 +34,9 @@ DOC-05 §8 originally reserved 14–18 as: 14 trend-pullback, 15 failed-breakout
 - `docs/24-strategy-failed-breakout.md` — **written, Milestone 6** (PROPOSED/UNAPPROVED, see index above)
 - `docs/25-strategy-opening-drive.md` — **written, Milestone 8** (PROPOSED/UNAPPROVED, see index above)
 - `docs/26-strategy-range-reversion.md`
-- `docs/27-validation-and-promotion-gates.md` (owns B-11; all references to "DOC-18 (B-11)" in docs 14–15 now resolve here)
+- `docs/27-validation-and-promotion-gates.md` — **written, Milestone 11** (owns B-11; all references to "DOC-18 (B-11)" in docs 14–15 now resolve here; see index above)
 
-`docs/05` §8 has been updated to use these canonical filenames directly. The remaining two documents above do not exist yet — their filenames are reserved, not authored (docs/26 remains out of scope until its own milestone; docs/27 remains blocked on B-11).
+`docs/05` §8 has been updated to use these canonical filenames directly. `docs/26` does not exist yet — its filename is reserved, not authored (out of scope until its own milestone).
 
 ## DOC-10 vs DOC-17 (regime engine) — scope split
 
@@ -51,4 +52,4 @@ Every one of the 12 named v1 events (`docs/03` §5.2) now has a decided correlat
 
 ## Open blockers
 
-See `01-vision-and-scope.md` §7 (B-01…B-14). ADR-0002 has settled the regime *taxonomy structure* referenced by B-06; `docs/10` (Milestone 9) further resolves B-06 by activating a real, deterministic v1 classifier with research-default (unvalidated) thresholds — full resolution still needs the DOC-17 §12 validation campaign against real data, blocked on B-01. `docs/06` (Milestone 3) and `docs/07` (Milestone 3) partially resolve B-01 and B-08 respectively; `docs/11` (Milestone 4) partially resolves B-09; `docs/08`/`docs/09` (Milestone 10) further resolve B-04/B-05 by activating a real, deterministic sizing/veto engine (`risk.DeterministicRiskEvaluator`) against a synthetic account/instrument data model — full resolution still needs a real broker/account decision, and the evaluator remains research-scoped only, never live-wired; `docs/25` (Milestone 8) further informs B-08's research half (a concrete, testable session-selection proposal) without resolving it — resolution still needs the DOC-15 validation campaign against real data; `docs/28` (Milestone 7) further informs B-01 with a widened, ranked candidate set (OANDA/Twelve Data recommended) without resolving it. No blocker is fully resolved yet. No strategy implementation may begin (DOC-05 §8 gate).
+See `01-vision-and-scope.md` §7 (B-01…B-14). ADR-0002 has settled the regime *taxonomy structure* referenced by B-06; `docs/10` (Milestone 9) further resolves B-06 by activating a real, deterministic v1 classifier with research-default (unvalidated) thresholds — full resolution still needs the DOC-17 §12 validation campaign against real data, blocked on B-01. `docs/06` (Milestone 3) and `docs/07` (Milestone 3) partially resolve B-01 and B-08 respectively; `docs/11` (Milestone 4) partially resolves B-09; `docs/08`/`docs/09` (Milestone 10) further resolve B-04/B-05 by activating a real, deterministic sizing/veto engine (`risk.DeterministicRiskEvaluator`) against a synthetic account/instrument data model — full resolution still needs a real broker/account decision, and the evaluator remains research-scoped only, never live-wired; `docs/27` (Milestone 11) further resolves B-11 by fixing every numeric validation/promotion gate `docs/15` deferred to it, activating genuine `proceed`/`revise`/`reject` verdicts in `research.validation` — full resolution still needs those gates checked against real trade data, blocked on B-01; `docs/25` (Milestone 8) further informs B-08's research half (a concrete, testable session-selection proposal) without resolving it — resolution still needs the DOC-15 validation campaign against real data; `docs/28` (Milestone 7) further informs B-01 with a widened, ranked candidate set (OANDA/Twelve Data recommended) without resolving it. No blocker is fully resolved yet. No strategy implementation may begin (DOC-05 §8 gate).

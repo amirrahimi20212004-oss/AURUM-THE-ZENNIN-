@@ -110,6 +110,12 @@ class TradeResult:
     candidate_params_hash: str
     strategy_id: str
     strategy_version: str
+    regime_record_ref: str | None
+    """Copied verbatim from the originating `SetupCandidate.regime_record_ref`
+    (Milestone 11 Part C "regime breakdown") — no new lookup, no new
+    persistence: the candidate already carried this reference, this
+    just doesn't discard it. `None` when the strategy evaluated without
+    one (the same honest-absence case `SetupCandidate` itself allows)."""
     direction: Direction
     outcome: PositionOutcome
     entry_fill_price: Decimal | None
@@ -328,6 +334,7 @@ class ExecutionSimulator:
                 candidate_params_hash=params_hash,
                 strategy_id=pending.candidate.strategy_id,
                 strategy_version=pending.candidate.strategy_version,
+                regime_record_ref=pending.candidate.regime_record_ref,
                 direction=pending.candidate.direction,
                 outcome=outcome,
                 entry_fill_price=pending.entry_fill_price,

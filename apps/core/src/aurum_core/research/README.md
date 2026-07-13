@@ -1,4 +1,18 @@
-research — hypothesis registration, reproducible dataset snapshots, backtest engine, execution simulation, metrics, walk-forward, robustness tooling, experiment registry, validation pipeline, and reports (docs/15). Owns schema `research`.
+research — hypothesis registration, reproducible dataset snapshots, backtest engine, execution simulation, metrics, walk-forward, robustness tooling, experiment registry, validation pipeline, promotion recommendations, and reports (docs/15, docs/27). Owns schema `research`.
+
+## Status (Milestone 11 — Research Validation Framework, Walk-Forward Analysis, and Robustness Testing)
+
+`research.validation`'s stage battery can now produce genuine `proceed`/`revise`/`reject` verdicts instead of a permanent `insufficient_evidence` placeholder — B-11 further resolved, not closed. Summary (see root `README.md`'s Milestone 11 completion report for the full file-by-file detail):
+
+- **`docs/27-validation-and-promotion-gates.md`** (new): every numeric gate `docs/15` deferred here, now fixed — minimum trade counts (`docs/15`-sourced), walk-forward efficiency floor, robustness bounds, complexity/trial budgets, the Bonferroni multiplicity-adjustment formula, holdout minimum trades — each `[RESEARCH DEFAULT — UNVALIDATED]` unless directly sourced from an already-approved `docs/15`/`docs/01` figure.
+- **`research.gates`** (new): `ValidationGates`, registered/read back via `registry.parameters` (ADR-0012, FP-0016–FP-0025, VG-01…VG-10) — mirrors `risk.profile.RiskProfile`'s exact Milestone 10 pattern.
+- **`research.walkforward`** extended: a second window scheme, `"expanding"` (`train_start` pinned, `train_end` grows), alongside the unchanged `"rolling"` scheme — both named in `docs/15`'s own vocabulary.
+- **`research.metrics`** extended: `sharpe_ratio` (mean/sample-stdev of R, `Decimal.sqrt()`), `recovery_factor` (net R / max drawdown), `compute_strategy_breakdown`, `compute_regime_breakdown` (regime label resolved by an injected callback — `intelligence.get_regime_record_by_ref`, new — so `research.metrics` itself stays pure/no-I/O), `compute_r_multiple_distribution` (deterministic histogram).
+- **`research.validation`** stage functions (`check_in_sample`/`.out_of_sample`/`.walk_forward`/`.robustness`/`.multiplicity`/`.holdout`) each gain an optional `gates: ValidationGates` parameter — omitted, they reproduce the exact pre-Milestone-11 behaviour byte-for-byte (proven by a dedicated regression test); supplied, they compare real evidence against `docs/27`'s real (if unvalidated) thresholds.
+- **`research.promotion`** (new): `recommend_promotion` — a four-outcome (`continue_research | needs_more_evidence | candidate_for_validation | reject`) synthesis of an entire `ValidationReport`, structurally incapable of recommending anything live-approval-equivalent (NG-06).
+- **`research.reports`** extended: `FamilyValidationReport`/`generate_family_validation_report` — in-sample and out-of-sample results side by side, regime/strategy breakdowns, candidate counts, veto-reason counts (via Milestone 10's `RiskRunMetrics`, when supplied), R-multiple distribution, and the promotion recommendation — built entirely from already-persisted `research.experiments`/`research.trades` records, never hand-assembled.
+
+**Blocked/partial, by design, not oversight:** every `docs/27` threshold remains unvalidated against real trade data (B-01 open); shadow-duration/rollback gates (VG-11–VG-14) are documented but not wired to code (no shadow-trading system exists yet); `FamilyValidationReport` is generated on demand, not persisted as its own table row this milestone (matching `ValidationReport`'s own existing precedent).
 
 ## Status (Milestone 3 — hypothesis registration and dataset snapshots)
 

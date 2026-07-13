@@ -23,6 +23,7 @@ from aurum_core.intelligence.models import RegimeRecordRow
 from aurum_core.intelligence.regime import (
     RegimeEngine,
     get_latest_regime_record,
+    get_regime_record_by_ref,
     persist_regime_record,
 )
 
@@ -219,3 +220,25 @@ def test_no_persisted_regime_record_is_ever_tier_b() -> None:
         )
     assert len(rows) == 10
     assert {row.regime for row in rows}.isdisjoint(TIER_B_REGIMES)
+
+
+# --- Milestone 11: get_regime_record_by_ref --------------------------------
+
+
+def test_get_regime_record_by_ref_round_trips() -> None:
+    instrument = f"XAU/USD-REGIME-BY-REF-TEST-{uuid4().hex[:8]}"
+    evaluation_time = datetime(2026, 1, 5, 16, 0, tzinfo=UTC)
+    record = RegimeEngine().classify(
+        feature_vector=_bull_trend_vector(instrument, evaluation_time),
+        previous_regime_record=None,
+    )
+    persist_regime_record(record=record, instrument=instrument)
+
+    fetched = get_regime_record_by_ref(record.classification_ref)
+    assert fetched is not None
+    assert fetched.classification_ref == record.classification_ref
+    assert fetched.regime == "bull_trend"
+
+
+def test_get_regime_record_by_ref_returns_none_for_unknown_ref() -> None:
+    assert get_regime_record_by_ref(f"never-existed-{uuid4().hex[:8]}") is None

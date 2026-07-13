@@ -112,6 +112,7 @@ class TradeRow(Base):
     candidate_params_hash: Mapped[str] = mapped_column(String, nullable=False)
     strategy_id: Mapped[str] = mapped_column(String, nullable=False)
     strategy_version: Mapped[str] = mapped_column(String, nullable=False)
+    regime_record_ref: Mapped[str | None] = mapped_column(String, nullable=True)
     direction: Mapped[str] = mapped_column(String, nullable=False)
     outcome: Mapped[str] = mapped_column(String, nullable=False)
     entry_fill_price: Mapped[str | None] = mapped_column(String, nullable=True)

@@ -1,49 +1,49 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
-Milestone 10 (Deterministic Risk Engine, Position Sizing, and Account Protection) implemented.**
+Milestone 11 (Research Validation Framework, Walk-Forward Analysis, and Robustness Testing) implemented.**
 Strategy/AI/risk logic remains gated by the Documentation Completion Checklist (docs/05 §8) and the
 blocker register B-01…B-14 (docs/01 §7); Trend Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone
 6), and Opening Drive (`docs/25`, Milestone 8) all have real implementations run through the Milestone 4
-research pipeline, `intelligence.RegimeEngine` (Milestone 9) genuinely classifies market state, and — new
-this milestone — `risk.DeterministicRiskEvaluator` genuinely sizes and vetoes candidates by real,
-documented arithmetic instead of `risk.AlwaysVetoRiskEvaluator`'s unconditional veto. All three strategies
-remain **research-only hypotheses**, never an approval of any spec's own §16 — no real trading strategy is
-live-eligible, every market-data provider (London Strategic Edge plus six Milestone 7 research
-candidates) remains adapter-boundary-only (no credentials, and for most, no published wire format
-either), the new risk evaluator is **research-scoped only, never wired into any live/default code path**
-(every account/instrument fact it consumes is synthetic, `docs/08`), and there is still no live account
-sizing decision, live signals, AI agents, broker execution, frontend, automatic strategy promotion, or
-profitability claim anywhere in this repository.
+research pipeline, `intelligence.RegimeEngine` (Milestone 9) genuinely classifies market state,
+`risk.DeterministicRiskEvaluator` (Milestone 10) genuinely sizes and vetoes candidates, and — new this
+milestone — `research.validation` can genuinely determine whether a strategy family's evidence clears a
+real (if research-default, unvalidated) bar instead of always reporting `insufficient_evidence`. All three
+strategies remain **research-only hypotheses**, never an approval of any spec's own §16 — no real trading
+strategy is live-eligible, every market-data provider (London Strategic Edge plus six Milestone 7 research
+candidates) remains adapter-boundary-only (no credentials, and for most, no published wire format either),
+the risk evaluator remains research-scoped only, the new promotion recommendation has **no path to a
+live-approval-equivalent state** (NG-06), and there is still no live account sizing decision, live signals,
+AI agents, broker execution, frontend, automatic strategy promotion, or profitability claim anywhere in
+this repository.
 
-**Verified end-to-end:** like Milestones 2–9, Milestone 10 was verified against a real, running
+**Verified end-to-end:** like Milestones 2–10, Milestone 11 was verified against a real, running
 PostgreSQL+TimescaleDB and Redis (`make up`), with all Alembic migrations applied (one new migration,
-`0014`, additive-only columns on `risk.risk_decisions`) and the full test suite executed for real, twice,
-to confirm idempotency — see `apps/core/README.md` "Status" and the Milestone 10 completion report for the
+`0015`, an additive-only column on `research.trades`) and the full test suite executed for real, twice, to
+confirm idempotency — see `apps/core/README.md` "Status" and the Milestone 11 completion report for the
 full breakdown, including what remains genuinely blocked or infrastructure-only rather than implemented
-(real broker/account facts B-04/B-05, live wiring, spread data B-03).
+(real trade data B-01, shadow-trading/rollback infrastructure, spread data B-03).
 
 ## What this repository contains right now
 
-- `docs/` — the approved documentation set, now including `docs/08` (Broker and Account Model, new this milestone) and `docs/09` (Risk Rules and Deterministic Sizing, new this milestone) alongside `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
+- `docs/` — the approved documentation set, now including `docs/27` (Validation and Promotion Gates, new this milestone) alongside `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
 - `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0012 approved; ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
 - `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding (unchanged this milestone — no new wire events were needed)
-- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged — reused as-is for RSK-xx parameter registration), `audit`, `pipeline` (unchanged — `risk_evaluator` remains caller-injected, default stays `AlwaysVetoRiskEvaluator`), `api`, `marketdata` (unchanged), `intelligence` (unchanged), `research` (**`risk_reporting.py` new**: `RiskDecisionRecorder`/`compute_risk_run_metrics`, docs/09 Part I parity outputs), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), and `risk` (**substantially extended**: `account.py`/`profile.py`/`sizing.py`/`evaluator.py`/`reasons.py` new; `decisions.py`/`identity.py`/`models.py`/`repository.py`/`__init__.py` extended — `AlwaysVetoRiskEvaluator` itself is unchanged and remains the only evaluator any live/default code path uses). `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
-- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; one new migration this milestone (`0014_risk_decisions_sizing_detail.py`, additive-only columns, same schema/role/grants as `0009`) — see each directory's README "Status" section
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged — reused as-is for VG-xx parameter registration), `audit`, `pipeline` (unchanged), `api`, `marketdata` (unchanged), `intelligence` (**one new function**, `get_regime_record_by_ref`), `research` (**substantially extended**: `gates.py`/`promotion.py` new; `walkforward.py`/`metrics.py`/`validation.py`/`reports.py`/`execution.py`/`experiments.py`/`models.py` extended), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), and `risk` (unchanged this milestone). `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
+- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; one new migration this milestone (`0015_research_trades_regime_ref.py`, additive-only column, same schema/role/grants as `0011`) — see each directory's README "Status" section
 - MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
 
 ## Known blockers carried forward
 
-- **B-01 (confirmed data vendor):** unchanged this milestone. OANDA is recommended primary and Twelve Data recommended failover — the only two whose own documentation confirms string-encoded, never-float wire prices — but no credential exists in this environment for any of the seven researched providers (`docs/28`), so none is live-integrated.
-- **B-03 (spread/bid-ask availability):** open. `docs/11`'s cost model (and its `docs/09` Part E `risk.account.CostAssumptions` mirror, this milestone) has no built-in default spread/slippage — a run must supply real values explicitly or is tagged `frictionless_diagnostic_only` and refused past feasibility by the validation pipeline.
-- **B-04 (broker contract specifications):** further resolved, not closed. `docs/09`'s sizing arithmetic (§5) is real and complete, but every `InstrumentMetadata` fact it consumes (contract size, tick size, size limits, margin rate) is a labelled `[RESEARCH DEFAULT — SYNTHETIC, NOT A CONFIRMED BROKER FACT]` value (`docs/08` §4.1) — no real broker has been contacted.
-- **B-05 (account and sizing model):** further resolved, not closed. `risk.DeterministicRiskEvaluator` is a real, deterministic, fully-specified sizing/veto engine (`docs/09`) — no longer merely "blocked, unbuilt" — but it runs only against a synthetic `$100,000` nominal `AccountState` (`docs/08` §3.1); no decision on real account type/currency/size has been made, and `risk.AlwaysVetoRiskEvaluator` remains the only evaluator any live/default code path actually uses.
+- **B-01 (confirmed data vendor):** unchanged this milestone.
+- **B-03 (spread/bid-ask availability):** unchanged this milestone.
+- **B-04/B-05 (account/sizing model):** unchanged this milestone (Milestone 10's status stands: further resolved, not closed).
 - **B-06 (regime thresholds):** unchanged this milestone (Milestone 9's status stands: activated, not validated).
-- **B-07 (strategy specs):** unchanged this milestone. 3 of 4 strategy specs exist and are implemented as **research-only** hypotheses; the blocker itself (§16 approval sign-off) remains open.
+- **B-07 (strategy specs):** unchanged this milestone.
 - **B-08 (Opening Drive session definition):** unchanged this milestone.
 - **B-09 (backtest fill model):** unchanged this milestone.
 - **B-10 (news blackout rules):** open. Unchanged.
-- **B-11 (validation/promotion numeric gates):** open. Unchanged.
+- **B-11 (validation/promotion numeric gates):** further resolved, not closed. `docs/27` (new) fixes every numeric gate `docs/15` deferred to it — minimum trade counts (`docs/15`-sourced), walk-forward efficiency floor, robustness bounds, complexity/trial budgets, the Bonferroni multiplicity-adjustment method, holdout minimum trades — each labelled sourced or `[RESEARCH DEFAULT — UNVALIDATED]`. `research.validation`'s stage functions can now produce genuine `proceed`/`revise`/`reject` verdicts when supplied these gates (`gates=None` still reproduces the prior always-`insufficient_evidence` behaviour exactly). None of these thresholds has been checked against real trade data — B-01 remains open, so full resolution is still blocked.
 
 ## Governing constraints (read before contributing anything)
 
@@ -65,16 +65,123 @@ full breakdown, including what remains genuinely blocked or infrastructure-only 
 
 Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
 `import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
-`[tool.importlinter]` (14 contracts mirroring docs/03 §4 — unchanged this milestone; `research`'s new
-`risk_reporting.py` imports `risk` directly, already an existing allowance `research.execution`/
-`.backtest` use), `infra/docker/core.Dockerfile`, `infra/compose/docker-compose.dev.yml`, and
-`apps/core/migrations/` (14 Alembic migrations — one new this milestone, `0014`, additive-only columns on
-`risk.risk_decisions`). `make up && make check` has been run against a real Postgres+Timescale/Redis stack
-for this milestone, twice, to confirm idempotency: 836 `apps/core` tests (78 new this milestone) + 208
+`[tool.importlinter]` (14 contracts mirroring docs/03 §4 — unchanged this milestone; `research` already had
+every import allowance this milestone's code needed, including the new `intelligence` read used by
+`research.reports`'s injected `resolve_regime` callback pattern, which keeps `research` itself free of a
+direct `intelligence` import), `infra/docker/core.Dockerfile`, `infra/compose/docker-compose.dev.yml`, and
+`apps/core/migrations/` (15 Alembic migrations — one new this milestone, `0015`, an additive-only column on
+`research.trades`). `make up && make check` has been run against a real Postgres+Timescale/Redis stack for
+this milestone, twice, to confirm idempotency: 897 `apps/core` tests (61 new this milestone) + 208
 `packages/contracts` tests (unchanged — `packages/contracts` was not touched), both runs identical — see
-the Milestone 10 completion report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria
+the Milestone 11 completion report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria
 checkboxes remain unchecked in docs/05 itself pending a documentation-owner sign-off pass, not because
 verification is outstanding.
+
+## Milestone 11 completion report
+
+**Scope**: the task explicitly named this milestone — build a deterministic validation framework that can
+determine whether a research strategy is robust enough to progress, without optimisation, AI/ML, live
+execution, or automatic promotion. Every mandatory source was read before any code was written:
+`docs/05`/`docs/11`/`docs/15`/`docs/16`/`docs/17`/`docs/24`/`docs/25`/`docs/08`/`docs/09` in full, the
+determinism/replay ADRs (0003, 0004, 0007, 0010, 0011), and every file in `research/validation.py`,
+`.robustness.py`, `.metrics.py`, `.walkforward.py`, `.reports.py`, `.experiments.py` (the last three not
+previously read in full this conversation).
+
+**Part A (`docs/27`, new):** the `docs/15` §11-reserved, never-written promotion-gates document. Every
+`[PROPOSED]` figure `docs/15` itself stated (minimum IS/OOS trade counts, complexity-budget ratio, holdout
+length, shadow duration) reproduced exactly and cited; every genuinely open number (walk-forward efficiency
+floor, robustness drawdown bound, trial budget, holdout minimum trades) registered as an explicit,
+reasoned `[RESEARCH DEFAULT — UNVALIDATED]` parameter (`registry.parameters`, ADR-0012, FP-0016–FP-0025,
+display aliases VG-01…VG-10); the multiplicity-adjustment method `docs/15` §5.2 left unresolved is fixed to
+a standard Bonferroni correction (`adjusted_confidence = 1 − (1 − base)/N`) — conservative and honest about
+what it does and doesn't prove, not fabricated statistical confidence. VG-11–VG-14 (holdout length, shadow
+duration/trade minimum, rollback drawdown multiple) are documented with a value but deliberately **not**
+wired to code — no shadow-trading or rollback-monitoring system exists yet, and building unused plumbing
+for one would be scope creep, not activation.
+
+**Part B (`research.walkforward`, extended):** a second window-generation scheme, `"expanding"`
+(`train_start` pinned to the overall range start, only `train_end` grows each step), alongside the
+unchanged `"rolling"` scheme (Milestone 4) — both named in `docs/15`'s own vocabulary, neither empirically
+preferred over the other absent real data. Both remain pure timestamp arithmetic; no randomness anywhere.
+
+**Part C (`research.metrics`, extended):** `sharpe_ratio` (mean/sample-stdev of R-multiples, via
+`Decimal.sqrt()` — no `float` anywhere, ADR-0003/ADR-0010; `None` below two observations or zero variance,
+never a fabricated ratio against zero), `recovery_factor` (net R ÷ max drawdown), `compute_strategy_breakdown`
+(pure grouping on `TradeResult.strategy_id`, already available — no new input), `compute_regime_breakdown`
+(groups on `TradeResult.regime_record_ref`, resolved to a label through a caller-supplied mapping —
+kept out of `metrics.py` deliberately, so it stays pure/no-I/O), `compute_r_multiple_distribution`
+(deterministic histogram, `Decimal` floor-division bucketing, no binning library). `average_holding_bars`
+and `max_consecutive_losses` already existed since Milestone 4 and needed no change.
+
+**A genuinely new field, not a metric**: `TradeResult` gained `regime_record_ref` (copied verbatim from the
+originating candidate — zero new plumbing) and `intelligence.get_regime_record_by_ref` (one new lookup
+function) so the regime breakdown has something real to group on; without it, every classification's own
+`classification_ref` is near-unique per candle and grouping by the raw ref would be useless.
+
+**Part D (`research.reports`, extended):** `FamilyValidationReport`/`generate_family_validation_report` —
+in-sample and out-of-sample results side by side, regime/strategy breakdowns, parameter/risk-profile/data
+versions, candidate counts, veto-reason counts (via Milestone 10's `RiskRunMetrics`, when the caller
+supplies one — honestly empty otherwise, never fabricated), an R-multiple distribution, and the promotion
+recommendation — built entirely from already-persisted `research.experiments`/`research.trades` records,
+never hand-assembled (DOC-15 §7's own rule, applied one level up from the existing per-experiment
+`ResearchReport`). Not persisted as its own table row this milestone, matching `ValidationReport`'s own
+existing precedent (it isn't persisted either).
+
+**Part E (`research.promotion`, new):** `recommend_promotion` — a four-outcome
+(`continue_research | needs_more_evidence | candidate_for_validation | reject`) deterministic synthesis of
+an entire `ValidationReport`. `candidate_for_validation` is the ceiling this automation may ever recommend
+— `docs/15` §8.2's written Devil's Advocate review and human sign-off still gate actual promotion, neither
+of which this milestone builds. **No `"live_approved"`-equivalent outcome exists anywhere** — proven by a
+dedicated test asserting none of the four outcome strings contains "live"/"champion"/"challenger"/"approved".
+
+**Real gates, wired without breaking anything (`research.validation`, extended):** `check_in_sample`,
+`.out_of_sample`, `.walk_forward`, `.robustness`, `.multiplicity`, `.holdout` each gained an optional
+`gates: ValidationGates` parameter. Omitted (`gates=None`, every pre-existing call site), they reproduce
+the exact Milestone-4-through-10 behaviour byte-for-byte — proven by a dedicated regression test, and by
+all 6 pre-existing call sites across `test_research_validation.py`/`test_research_validation_two_strategies.py`/
+`test_research_reports.py` continuing to pass unchanged. Supplied, they compare real evidence (trade
+counts, walk-forward efficiency ratio, Monte Carlo drawdown multiple, bootstrap CI positivity, trial count
+against budget, holdout trade count/sign) against `docs/27`'s real (if unvalidated) thresholds and can
+genuinely reach `proceed`/`revise` — never fabricating that the threshold itself is empirically correct,
+only honestly applying a documented, stated rule.
+
+**Test coverage (Part F, 61 new tests):** `test_research_walkforward.py` (+5, expanding scheme),
+`test_research_metrics.py` (+12, Sharpe/recovery/breakdowns/distribution), `test_research_gates.py` (10,
+validation + registry round-trip), `test_research_validation.py` (+18, every gated stage's real
+proceed/revise/reject path plus the legacy-preservation regression), `test_research_promotion.py` (11,
+every outcome reachable, contamination/reject precedence, the structural no-live-state property test),
+`test_research_reports.py` (+3, family aggregation, injected regime resolution, honest-empty candidate
+counts without risk metrics), `test_intelligence_regime_persistence.py` (+2, `get_regime_record_by_ref`).
+
+**File-by-file**: 1 new doc (`docs/27`), 2 new production modules (`research/gates.py`,
+`research/promotion.py`), 7 extended production files (`research/walkforward.py`, `.metrics.py`,
+`.validation.py`, `.reports.py`, `.execution.py`, `.experiments.py`, `.models.py`,
+`intelligence/regime.py`/`.__init__.py`), 1 new migration (`0015`), 2 new test files (21 tests), 5 test
+files extended (40 tests), and README updates (`research/README.md`, `intelligence/README.md`,
+`apps/core/README.md`, this file, `docs/README.md`) — see `git status`/`git diff --stat` for the exact
+list.
+
+**Methodology, in one paragraph**: a hypothesis family accumulates experiments across four partitions
+(in-sample, out-of-sample, walk-forward, holdout, `docs/15` §5.1); each partition's trades produce a
+`ResearchMetrics` document; `run_validation_pipeline` runs `docs/15` §7's nine-stage battery in order,
+stopping at the first hard rejection, comparing evidence against `docs/27`'s gates when supplied;
+`recommend_promotion` synthesises the resulting `ValidationReport` into one of four honest outcomes; and
+`generate_family_validation_report` assembles the whole family's evidence — trades, breakdowns,
+distributions, versions — into one document, entirely from records already durable in `research`'s own
+schema.
+
+**Remaining limitations, stated plainly**: every `docs/27` threshold is a reasoned but empirically
+unchecked round number (B-01 open — no real trade has ever run through this framework); the Bonferroni
+multiplicity correction is the simplest conservative choice, not validated against this project's actual
+trial patterns; regime breakdown depends on a caller-supplied resolver, so a report generated without one
+groups every trade under `"unknown"` (a caller omission, not a framework defect); shadow-trading and
+rollback infrastructure (VG-11–VG-14) do not exist yet; `FamilyValidationReport` is not persisted.
+
+**Every remaining blocker before live activation** (any strategy): B-01 (real vendor data — also what full
+B-11 resolution needs), B-03 (spread), B-04/B-05 (real broker/account decision), B-06 (validation campaign
+against real data), B-07 (§16 approval sign-off), B-08 (Opening Drive's research half), B-09 (fill-model
+magnitudes), B-10 (news calendar), B-11 (this milestone's gates checked against real evidence). None
+resolved this milestone; none fabricated either.
 
 ## Milestone 10 completion report
 

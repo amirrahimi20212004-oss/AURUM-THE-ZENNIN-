@@ -2,11 +2,13 @@
 tests (task scope item 8; docs/15 §5.1). Pure, no database required.
 """
 
+import itertools
 from datetime import UTC, datetime, timedelta
 
 import pytest
 
 from aurum_core.research.walkforward import (
+    WALK_FORWARD_EXPANDING_SCHEME_VERSION,
     WALK_FORWARD_SCHEME_VERSION,
     generate_walk_forward_windows,
 )
@@ -111,3 +113,74 @@ def test_empty_when_range_too_short_for_one_window() -> None:
         test_span=timedelta(days=10),
     )
     assert windows == ()
+
+
+# --- Expanding scheme (docs/27 §3, Milestone 11) --------------------------
+
+
+def test_expanding_train_start_never_moves() -> None:
+    windows = generate_walk_forward_windows(
+        start=_START,
+        end=_START + timedelta(days=60),
+        train_span=timedelta(days=20),
+        test_span=timedelta(days=10),
+        scheme="expanding",
+    )
+    assert len(windows) >= 2
+    assert all(w.train_start == _START for w in windows)
+
+
+def test_expanding_train_end_grows_each_window() -> None:
+    windows = generate_walk_forward_windows(
+        start=_START,
+        end=_START + timedelta(days=60),
+        train_span=timedelta(days=20),
+        test_span=timedelta(days=10),
+        scheme="expanding",
+    )
+    assert len(windows) >= 2
+    for earlier, later in itertools.pairwise(windows):
+        assert later.train_end > earlier.train_end
+
+
+def test_expanding_scheme_version_is_distinct_from_rolling() -> None:
+    windows = generate_walk_forward_windows(
+        start=_START,
+        end=_START + timedelta(days=40),
+        train_span=timedelta(days=10),
+        test_span=timedelta(days=10),
+        scheme="expanding",
+    )
+    assert all(
+        w.scheme_version == WALK_FORWARD_EXPANDING_SCHEME_VERSION for w in windows
+    )
+    assert WALK_FORWARD_EXPANDING_SCHEME_VERSION != WALK_FORWARD_SCHEME_VERSION
+
+
+def test_expanding_train_end_still_equals_test_start_structurally() -> None:
+    windows = generate_walk_forward_windows(
+        start=_START,
+        end=_START + timedelta(days=100),
+        train_span=timedelta(days=30),
+        test_span=timedelta(days=15),
+        scheme="expanding",
+    )
+    assert len(windows) > 0
+    for window in windows:
+        assert window.train_end == window.test_start
+
+
+def test_expanding_and_rolling_produce_different_windows_from_same_inputs() -> None:
+    kwargs = {
+        "start": _START,
+        "end": _START + timedelta(days=60),
+        "train_span": timedelta(days=20),
+        "test_span": timedelta(days=10),
+    }
+    rolling = generate_walk_forward_windows(**kwargs, scheme="rolling")  # type: ignore[arg-type]
+    expanding = generate_walk_forward_windows(**kwargs, scheme="expanding")  # type: ignore[arg-type]
+    assert len(rolling) == len(expanding)
+    # Window 0 is identical for both schemes (nothing to expand from yet);
+    # every later window's train_start diverges.
+    assert rolling[0].train_start == expanding[0].train_start
+    assert rolling[-1].train_start != expanding[-1].train_start

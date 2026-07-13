@@ -1,5 +1,18 @@
 aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 14 contracts, all currently kept; Milestone 4's `strategies`/`risk` decoupling needed no new contract — the existing "strategies may not reach ...risk" and "risk may not reach ...strategies" entries already anticipated it). Schema ownership: docs/03 §3.
 
+## Status (Milestone 11 — Research Validation Framework, Walk-Forward Analysis, and Robustness Testing)
+
+`research.validation` can now produce genuine `proceed`/`revise`/`reject` verdicts instead of a permanent `insufficient_evidence` placeholder — B-11 further resolved, not closed. Summary (see `research/README.md`'s own Status section for full detail):
+
+- **`docs/27-validation-and-promotion-gates.md`** (new): every numeric gate `docs/15` deferred here, now fixed — minimum trade counts (`docs/15`-sourced), walk-forward efficiency floor, robustness bounds, complexity/trial budgets, Bonferroni multiplicity-adjustment formula, holdout minimum trades — labelled sourced or `[RESEARCH DEFAULT — UNVALIDATED]` throughout.
+- **`research.gates`/`.walkforward`/`.metrics`/`.validation`/`.promotion`/`.reports`** extended or new: `ValidationGates` (registered via `registry.parameters`, mirroring `risk.profile.RiskProfile`); a second walk-forward window scheme (`"expanding"`, alongside unchanged `"rolling"`); Sharpe ratio/recovery factor/strategy+regime breakdowns/R-multiple distribution; every gated validation stage function now optionally consults real thresholds (`gates=None` reproduces prior behaviour byte-for-byte); a four-outcome promotion recommendation (`continue_research | needs_more_evidence | candidate_for_validation | reject`) with no live-approval-equivalent state (NG-06); an aggregate `FamilyValidationReport`.
+- **`intelligence.get_regime_record_by_ref`** (new, one function): resolves a `classification_ref` to its `RegimeRecord` — the read `research`'s new regime-breakdown reporting needs.
+- **`risk`** untouched this milestone.
+
+**Blocked/partial, by design, not oversight:** every `docs/27` threshold remains unvalidated against real trade data (B-01 open); shadow-duration/rollback gates are documented but not wired to code (no shadow-trading system exists); no path to a live-approval-equivalent recommendation exists anywhere.
+
+See the Milestone 11 completion report (root `README.md`) for the full file-by-file summary.
+
 ## Status (Milestone 10 — Deterministic Risk Engine, Position Sizing, and Account Protection)
 
 `risk.DeterministicRiskEvaluator` is real and operational for the first time. Summary (see `risk/README.md`'s own Status section for full detail):
