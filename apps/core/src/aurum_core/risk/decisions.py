@@ -22,6 +22,7 @@ from datetime import datetime
 from aurum_contracts import DecimalValue
 
 from aurum_core.common.time import require_utc
+from aurum_core.risk.reasons import DAILY_LOSS_LIMIT
 
 
 def _require_nonempty(value: str, *, field_name: str) -> None:
@@ -74,6 +75,18 @@ class RiskVeto:
     evaluated_at: datetime
     account_state_ref: str | None = None
     calculation_fingerprint: str | None = None
+    daily_loss_limit_detail: tuple[str, ...] | None = None
+    """Milestone 15 Part D (`risk.reasons.ALL_DAILY_LOSS_LIMIT_DETAIL_VALUES`).
+    `docs/09` §5.5/§6 deliberately shares the single `DAILY_LOSS_LIMIT`
+    code across three structurally distinct conditions (today's realised
+    loss, this week's realised loss, today's full-risk-loss streak) —
+    `docs/09` §6's 22-code veto-reason list is frozen (AC-09-4) and this
+    field does not add to it. Makes which sub-condition(s) actually
+    fired directly observable on the veto record itself, rather than
+    only recoverable by re-fetching the referenced account/portfolio
+    snapshot and re-running §5.5's comparisons. `None` whenever
+    `DAILY_LOSS_LIMIT` itself did not fire — never fabricated, exactly
+    like `account_state_ref`/`calculation_fingerprint` above."""
 
     def __post_init__(self) -> None:
         _require_nonempty(
@@ -83,6 +96,20 @@ class RiskVeto:
         require_utc(self.evaluated_at, field_name="evaluated_at")
         if len(self.reason_codes) == 0:
             raise ValueError("reason_codes must contain at least one entry")
+        if self.daily_loss_limit_detail is not None and (
+            len(self.daily_loss_limit_detail) == 0
+        ):
+            raise ValueError(
+                "daily_loss_limit_detail must be None or a non-empty tuple"
+            )
+        if (
+            self.daily_loss_limit_detail is not None
+            and DAILY_LOSS_LIMIT not in self.reason_codes
+        ):
+            raise ValueError(
+                "daily_loss_limit_detail must be None unless DAILY_LOSS_LIMIT "
+                "is one of reason_codes"
+            )
 
 
 RiskDecision = RiskApproval | RiskVeto

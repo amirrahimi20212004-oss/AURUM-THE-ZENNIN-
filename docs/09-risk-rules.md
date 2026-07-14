@@ -116,7 +116,7 @@ normalized_size = floor_to_increment(raw_size_lots, instrument.size_increment)  
 - Same `(strategy_id, direction, instrument)` already present in `portfolio_state.open_positions` → `DUPLICATE_EXPOSURE`.
 - `portfolio_state.total_open_cash_risk + cash_risk > max_total_open_risk_fraction × riskable_equity` → `TOTAL_OPEN_RISK_LIMIT`.
 - Same for `open_cash_risk_by_strategy`/`by_direction`/`by_instrument` against their (derived, §4) ceilings → `STRATEGY_RISK_LIMIT` / `DIRECTIONAL_RISK_LIMIT` (the instrument-level ceiling shares `TOTAL_OPEN_RISK_LIMIT`'s code in v1, since with `max_simultaneous_positions=1` and one instrument the two computations are identical — no separate reason code is needed until a second instrument exists).
-- `account_state.realised_pnl_today ≤ −(risk_profile.daily_loss_limit_fraction × account_state.daily_start_equity)`, **or** `portfolio_state.weekly_realised_pnl ≤ −(risk_profile.weekly_loss_limit_fraction × portfolio_state.weekly_start_equity)`, **or** `portfolio_state.full_risk_losses_today ≥ risk_profile.max_full_risk_losses_per_day` → `DAILY_LOSS_LIMIT`. **Reason-code reuse, disclosed**: Part F's closed 22-code list has no separate weekly or loss-streak code; all three are "today's/this-week's realised-outcome circuit breaker" and share one code by design — which sub-condition fired is always recoverable from the persisted account/portfolio snapshot references (§6), never lost.
+- `account_state.realised_pnl_today ≤ −(risk_profile.daily_loss_limit_fraction × account_state.daily_start_equity)`, **or** `portfolio_state.weekly_realised_pnl ≤ −(risk_profile.weekly_loss_limit_fraction × portfolio_state.weekly_start_equity)`, **or** `portfolio_state.full_risk_losses_today ≥ risk_profile.max_full_risk_losses_per_day` → `DAILY_LOSS_LIMIT`. **Reason-code reuse, disclosed**: Part F's closed 22-code list has no separate weekly or loss-streak code; all three are "today's/this-week's realised-outcome circuit breaker" and share one code by design. **Milestone 15 Part D**: `RiskVeto.daily_loss_limit_detail` now carries which sub-condition(s) actually fired directly on the veto record itself — one or more of `DAILY`/`WEEKLY`/`LOSS_STREAK` (`risk.reasons.ALL_DAILY_LOSS_LIMIT_DETAIL_VALUES`), populated only when `DAILY_LOSS_LIMIT` itself fired. This is a separate, additive field, not a 23rd reason code — Part F's 22-code list (§6, AC-09-4) is unchanged. Before this field the sub-condition was still recoverable, just indirectly (re-fetch the referenced account/portfolio snapshot and re-run this section's own comparisons); it is never lost either way.
 
 ### 5.6 Estimated execution cost and resulting exposure (persisted, `RiskApproval` fields)
 
@@ -140,7 +140,7 @@ resulting_total_open_risk = portfolio_state.total_open_cash_risk + cash_risk
 - `SPREAD_TOO_WIDE` — §5.3.
 - `SIZE_BELOW_MINIMUM` / `SIZE_ABOVE_MAXIMUM` — §5.4.
 - `INSUFFICIENT_MARGIN` — §5.4.
-- `DAILY_LOSS_LIMIT` — §5.5 (covers daily, weekly, and loss-streak sub-conditions, disclosed above).
+- `DAILY_LOSS_LIMIT` — §5.5 (covers daily, weekly, and loss-streak sub-conditions, disclosed above; `RiskVeto.daily_loss_limit_detail` disambiguates which, Milestone 15 Part D).
 - `TOTAL_OPEN_RISK_LIMIT` / `STRATEGY_RISK_LIMIT` / `DIRECTIONAL_RISK_LIMIT` — §5.5.
 - `POSITION_LIMIT` — §5.5.
 - `DUPLICATE_EXPOSURE` — §5.5.

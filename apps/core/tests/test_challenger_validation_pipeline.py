@@ -20,6 +20,7 @@ from aurum_core.challenger import (
     ChallengerValidationResult,
     ExperimentVersions,
     create_challenger,
+    get_challenger,
     get_status,
     run_challenger_validation,
     seed_initial_champion,
@@ -27,7 +28,7 @@ from aurum_core.challenger import (
 from aurum_core.common.rng import SeededRng
 from aurum_core.marketdata.adapters.base import HistoricalBar
 from aurum_core.registry import ensure_dataset_snapshot_manifest
-from aurum_core.research import CostModel
+from aurum_core.research import CostModel, record_holdout_unlock
 from aurum_core.research.gates import ValidationGates
 from aurum_core.research.hypotheses import record_hypothesis_status, register_hypothesis
 from aurum_core.research.walkforward import WalkForwardWindow
@@ -261,6 +262,30 @@ def _enable_strategy(
     )
 
 
+def _unlock_holdout_for_challenger(
+    challenger_id: str, *, dataset_manifest_id: str
+) -> None:
+    """Milestone 15 Part G: `research.validation.check_holdout` now
+    requires a matching `HoldoutUnlockRecord` (`family_id` ==
+    `challenger.challenger_id`, per `run_challenger_validation`'s own
+    docstring) before a family's holdout stage can ever reach
+    `"proceed"`. A real reviewer identity/reason/scope, not a fabricated
+    placeholder, mirrors what an actual human sign-off would look like."""
+    challenger = get_challenger(challenger_id)
+    record_holdout_unlock(
+        family_id=challenger_id,
+        hypothesis_id=challenger.hypothesis_id,
+        dataset_manifest_id=dataset_manifest_id,
+        reviewer_identity="test-suite-reviewer",
+        reason="Test fixture authorization for a deterministic challenger-pipeline test.",
+        scope_note=(
+            f"Covers only challenger {challenger_id!r}, manifest "
+            f"{dataset_manifest_id!r}."
+        ),
+        authorized_at=_OVERALL_START,
+    )
+
+
 def _run(
     *,
     monkeypatch: pytest.MonkeyPatch,
@@ -346,6 +371,9 @@ def test_favourable_run_reaches_promotion_candidate(
         strategy_version="v1",
         memorized_timestamps=_every_five_minute_mark(_OVERALL_START, _OVERALL_END),
     )
+    _unlock_holdout_for_challenger(
+        challenger_id, dataset_manifest_id=holdout_manifest_id
+    )
     result = _run(
         monkeypatch=monkeypatch,
         challenger_id=challenger_id,
@@ -407,6 +435,9 @@ def test_lifecycle_advances_through_every_expected_stage(
         strategy_id=strategy_id,
         strategy_version="v1",
         memorized_timestamps=_every_five_minute_mark(_OVERALL_START, _OVERALL_END),
+    )
+    _unlock_holdout_for_challenger(
+        challenger_id, dataset_manifest_id=holdout_manifest_id
     )
     _run(
         monkeypatch=monkeypatch,

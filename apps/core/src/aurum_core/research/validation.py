@@ -31,6 +31,7 @@ from aurum_core.research.experiments import (
     list_experiments_for_family,
 )
 from aurum_core.research.gates import ValidationGates
+from aurum_core.research.holdout_unlock import get_holdout_unlock
 from aurum_core.research.metrics import ResearchMetrics
 from aurum_core.research.robustness import ConfidenceInterval, MonteCarloDrawdownResult
 from aurum_core.research.walkforward import WalkForwardWindow
@@ -367,6 +368,22 @@ def check_holdout(
             reasons=(
                 f"holdout consumed {len(holdout_runs)} times for family {family_id!r} — "
                 "docs/15 §5.4 permits exactly one holdout unlock",
+            ),
+        )
+    holdout_experiment = holdout_runs[0]
+    unlock_record = get_holdout_unlock(family_id)
+    if unlock_record is None or (
+        unlock_record.dataset_manifest_id != holdout_experiment.dataset_manifest_id
+    ):
+        return StageResult(
+            stage="holdout",
+            verdict="insufficient_evidence",
+            reasons=(
+                "holdout run recorded but no matching authorised holdout-unlock "
+                f"exists for family {family_id!r} and dataset_manifest_id "
+                f"{holdout_experiment.dataset_manifest_id!r} — "
+                "research.holdout_unlock.record_holdout_unlock must be called "
+                "first (Milestone 15 Part G holdout-unlock governance)",
             ),
         )
     if gates is None:

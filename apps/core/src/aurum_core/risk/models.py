@@ -37,6 +37,13 @@ class RiskDecisionRow(Base):
     risk_profile_version: Mapped[str] = mapped_column(String, nullable=False)
     decision: Mapped[str] = mapped_column(String, nullable=False)
     reason_codes: Mapped[list[str] | None] = mapped_column(ARRAY(String), nullable=True)
+    daily_loss_limit_detail: Mapped[list[str] | None] = mapped_column(
+        ARRAY(String), nullable=True
+    )
+    """Milestone 15 Part D — populated only for a veto whose
+    `reason_codes` includes `DAILY_LOSS_LIMIT`, with one or more of
+    `risk.reasons.ALL_DAILY_LOSS_LIMIT_DETAIL_VALUES` (never a code from
+    the closed 22-code `reason_codes` vocabulary itself)."""
     approved_size_mantissa: Mapped[int | None] = mapped_column(
         BigInteger, nullable=True
     )

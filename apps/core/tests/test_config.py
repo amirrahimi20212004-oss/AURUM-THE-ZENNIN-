@@ -38,3 +38,52 @@ def test_default_database_urls_are_per_module_and_distinct() -> None:
 def test_non_postgres_database_url_is_rejected() -> None:
     with pytest.raises(ValueError, match="registry_database_url"):
         Settings(registry_database_url="sqlite:///not-allowed.db")
+
+
+# --- Marketdata provider credentials (Milestone 15 Part F) -------------------
+
+
+def test_marketdata_provider_credentials_default_to_none() -> None:
+    settings = Settings()
+    assert settings.marketdata_lse_api_key is None
+    assert settings.marketdata_oanda_account_token is None
+    assert settings.marketdata_twelve_data_api_key is None
+    assert settings.marketdata_massive_api_key is None
+    assert settings.marketdata_finnhub_api_key is None
+
+
+@pytest.mark.parametrize(
+    ("env_var", "settings_field"),
+    [
+        ("AURUM_MARKETDATA_LSE_API_KEY", "marketdata_lse_api_key"),
+        ("AURUM_MARKETDATA_OANDA_ACCOUNT_TOKEN", "marketdata_oanda_account_token"),
+        ("AURUM_MARKETDATA_TWELVE_DATA_API_KEY", "marketdata_twelve_data_api_key"),
+        ("AURUM_MARKETDATA_MASSIVE_API_KEY", "marketdata_massive_api_key"),
+        ("AURUM_MARKETDATA_FINNHUB_API_KEY", "marketdata_finnhub_api_key"),
+    ],
+)
+def test_get_settings_reads_marketdata_credential_from_env(
+    monkeypatch: pytest.MonkeyPatch, env_var: str, settings_field: str
+) -> None:
+    monkeypatch.setenv(env_var, "test-credential-value-not-a-real-secret")
+    get_settings.cache_clear()
+    try:
+        settings = get_settings()
+        assert (
+            getattr(settings, settings_field)
+            == "test-credential-value-not-a-real-secret"
+        )
+    finally:
+        get_settings.cache_clear()
+
+
+def test_get_settings_leaves_marketdata_credential_none_when_env_unset(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("AURUM_MARKETDATA_OANDA_ACCOUNT_TOKEN", raising=False)
+    get_settings.cache_clear()
+    try:
+        settings = get_settings()
+        assert settings.marketdata_oanda_account_token is None
+    finally:
+        get_settings.cache_clear()

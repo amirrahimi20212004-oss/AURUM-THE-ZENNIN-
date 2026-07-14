@@ -13,6 +13,7 @@ from aurum_core.risk import (
     RiskVeto,
     get_risk_decision,
     persist_risk_decision,
+    reasons,
 )
 
 _NOW = datetime(2026, 1, 5, 12, 0, tzinfo=UTC)
@@ -44,6 +45,51 @@ def test_persist_and_get_risk_decision_veto_round_trips() -> None:
     )
     assert isinstance(fetched, RiskVeto)
     assert fetched.reason_codes == ("TEST_REASON_A", "TEST_REASON_B")
+
+
+def test_persist_and_get_risk_decision_veto_round_trips_daily_loss_limit_detail() -> (
+    None
+):
+    """Milestone 15 Part D: `daily_loss_limit_detail` must survive a
+    real persist/fetch round-trip, not just an in-memory dataclass."""
+    veto = RiskVeto(
+        candidate_params_hash=f"test-hash-{uuid4().hex[:12]}",
+        risk_profile_version="test-v1",
+        reason_codes=(reasons.DAILY_LOSS_LIMIT,),
+        evaluated_at=_NOW,
+        daily_loss_limit_detail=(
+            reasons.DAILY_LOSS_LIMIT_DETAIL_DAILY,
+            reasons.DAILY_LOSS_LIMIT_DETAIL_WEEKLY,
+        ),
+    )
+    persist_risk_decision(veto)
+    fetched = get_risk_decision(
+        candidate_params_hash=veto.candidate_params_hash,
+        risk_profile_version=veto.risk_profile_version,
+    )
+    assert isinstance(fetched, RiskVeto)
+    assert fetched.daily_loss_limit_detail == (
+        reasons.DAILY_LOSS_LIMIT_DETAIL_DAILY,
+        reasons.DAILY_LOSS_LIMIT_DETAIL_WEEKLY,
+    )
+
+
+def test_persist_and_get_risk_decision_veto_without_daily_loss_limit_detail_stays_none() -> (
+    None
+):
+    veto = RiskVeto(
+        candidate_params_hash=f"test-hash-{uuid4().hex[:12]}",
+        risk_profile_version="test-v1",
+        reason_codes=("TEST_REASON",),
+        evaluated_at=_NOW,
+    )
+    persist_risk_decision(veto)
+    fetched = get_risk_decision(
+        candidate_params_hash=veto.candidate_params_hash,
+        risk_profile_version=veto.risk_profile_version,
+    )
+    assert isinstance(fetched, RiskVeto)
+    assert fetched.daily_loss_limit_detail is None
 
 
 def test_persist_and_get_risk_decision_approval_round_trips() -> None:

@@ -206,9 +206,21 @@ source_modules = ["aurum_core.ai_gateway"]
 forbidden_modules = ["aurum_core.risk", "aurum_core.signals", "aurum_core.pipeline", "aurum_core.marketdata"]
 
 [[tool.importlinter.contracts]]
-name = "api may not reach module internals directly (public interfaces only)"
+# Milestone 15 Part B: was a fixed three-module enumeration
+# (registry/audit/pipeline .models only) that the post-Milestone-14 audit
+# flagged as a permanently-incomplete allowlist -- every other
+# schema-owning module's .models (marketdata, intelligence, research,
+# risk, shadow, paper, challenger) was silently unprotected, and any
+# *future* schema-owning module would default to unprotected too, not
+# protected, on the day it's added. import-linter's ModuleExpressionField
+# supports a genuine wildcard ("aurum_core.*.models" -- "all models
+# submodules of any aurum_core submodule", see import-linter's own
+# ModuleExpression docstring), so this is now a single general rule
+# instead of an enumeration -- nothing to remember to extend the next
+# time a module is added. `api` must consume only a module's declared
+# public interface (its package `__init__.py` re-exports), never reach
+# into another module's ORM layer directly.
+name = "api may not import any schema-owning module's .models directly (public interfaces only)"
 type = "forbidden"
 source_modules = ["aurum_core.api"]
-forbidden_modules = [
-    "aurum_core.registry.models", "aurum_core.audit.models", "aurum_core.pipeline.models",
-]
+forbidden_modules = ["aurum_core.*.models"]

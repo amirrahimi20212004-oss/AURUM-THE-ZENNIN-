@@ -428,6 +428,8 @@ def test_daily_loss_limit_from_realised_pnl_today() -> None:
         account_state=_account(realised_pnl_today=DecimalValue.from_str("-800.00"))
     ).evaluate(_Candidate(), evaluation_time=_NOW)
     assert reasons.DAILY_LOSS_LIMIT in _veto_reasons(decision)
+    assert isinstance(decision, RiskVeto)
+    assert decision.daily_loss_limit_detail == (reasons.DAILY_LOSS_LIMIT_DETAIL_DAILY,)
 
 
 def test_daily_loss_limit_from_weekly_realised_pnl() -> None:
@@ -437,6 +439,8 @@ def test_daily_loss_limit_from_weekly_realised_pnl() -> None:
         )
     ).evaluate(_Candidate(), evaluation_time=_NOW)
     assert reasons.DAILY_LOSS_LIMIT in _veto_reasons(decision)
+    assert isinstance(decision, RiskVeto)
+    assert decision.daily_loss_limit_detail == (reasons.DAILY_LOSS_LIMIT_DETAIL_WEEKLY,)
 
 
 def test_daily_loss_limit_from_full_risk_loss_streak() -> None:
@@ -444,6 +448,40 @@ def test_daily_loss_limit_from_full_risk_loss_streak() -> None:
         portfolio_state=_portfolio(full_risk_losses_today=2)
     ).evaluate(_Candidate(), evaluation_time=_NOW)
     assert reasons.DAILY_LOSS_LIMIT in _veto_reasons(decision)
+    assert isinstance(decision, RiskVeto)
+    assert decision.daily_loss_limit_detail == (
+        reasons.DAILY_LOSS_LIMIT_DETAIL_LOSS_STREAK,
+    )
+
+
+def test_daily_loss_limit_detail_lists_every_sub_condition_that_fired_at_once() -> None:
+    """Milestone 15 Part D: the top-level code alone cannot distinguish
+    daily-vs-weekly-vs-streak, especially when more than one condition
+    is breached simultaneously — `daily_loss_limit_detail` must name all
+    of them, in the fixed daily/weekly/streak check order."""
+    decision = _evaluator(
+        account_state=_account(realised_pnl_today=DecimalValue.from_str("-800.00")),
+        portfolio_state=_portfolio(
+            weekly_realised_pnl=DecimalValue.from_str("-2100.00"),
+            full_risk_losses_today=2,
+        ),
+    ).evaluate(_Candidate(), evaluation_time=_NOW)
+    assert isinstance(decision, RiskVeto)
+    assert decision.reason_codes.count(reasons.DAILY_LOSS_LIMIT) == 1
+    assert decision.daily_loss_limit_detail == (
+        reasons.DAILY_LOSS_LIMIT_DETAIL_DAILY,
+        reasons.DAILY_LOSS_LIMIT_DETAIL_WEEKLY,
+        reasons.DAILY_LOSS_LIMIT_DETAIL_LOSS_STREAK,
+    )
+
+
+def test_daily_loss_limit_detail_is_none_when_daily_loss_limit_does_not_fire() -> None:
+    decision = _evaluator(market_open=False).evaluate(
+        _Candidate(), evaluation_time=_NOW
+    )
+    assert isinstance(decision, RiskVeto)
+    assert reasons.DAILY_LOSS_LIMIT not in decision.reason_codes
+    assert decision.daily_loss_limit_detail is None
 
 
 # --- T-PROP-style invariants ------------------------------------------------

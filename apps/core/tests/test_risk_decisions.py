@@ -15,6 +15,7 @@ from aurum_core.risk import (
     RiskApproval,
     RiskVeto,
     compute_candidate_params_hash,
+    reasons,
 )
 
 _NOW = datetime(2026, 1, 5, 12, 0, tzinfo=UTC)
@@ -41,6 +42,58 @@ def test_risk_veto_requires_at_least_one_reason_code() -> None:
             reason_codes=(),
             evaluated_at=_NOW,
         )
+
+
+# --- daily_loss_limit_detail (Milestone 15 Part D) --------------------------
+
+
+def test_daily_loss_limit_detail_defaults_to_none() -> None:
+    veto = RiskVeto(
+        candidate_params_hash="h",
+        risk_profile_version="v1",
+        reason_codes=(reasons.SIZE_BELOW_MINIMUM,),
+        evaluated_at=_NOW,
+    )
+    assert veto.daily_loss_limit_detail is None
+
+
+def test_daily_loss_limit_detail_rejects_empty_tuple() -> None:
+    with pytest.raises(ValueError, match="daily_loss_limit_detail"):
+        RiskVeto(
+            candidate_params_hash="h",
+            risk_profile_version="v1",
+            reason_codes=(reasons.DAILY_LOSS_LIMIT,),
+            evaluated_at=_NOW,
+            daily_loss_limit_detail=(),
+        )
+
+
+def test_daily_loss_limit_detail_rejects_being_set_without_the_top_level_code() -> None:
+    with pytest.raises(ValueError, match="daily_loss_limit_detail"):
+        RiskVeto(
+            candidate_params_hash="h",
+            risk_profile_version="v1",
+            reason_codes=(reasons.SIZE_BELOW_MINIMUM,),
+            evaluated_at=_NOW,
+            daily_loss_limit_detail=(reasons.DAILY_LOSS_LIMIT_DETAIL_DAILY,),
+        )
+
+
+def test_daily_loss_limit_detail_is_accepted_alongside_the_top_level_code() -> None:
+    veto = RiskVeto(
+        candidate_params_hash="h",
+        risk_profile_version="v1",
+        reason_codes=(reasons.DAILY_LOSS_LIMIT,),
+        evaluated_at=_NOW,
+        daily_loss_limit_detail=(
+            reasons.DAILY_LOSS_LIMIT_DETAIL_DAILY,
+            reasons.DAILY_LOSS_LIMIT_DETAIL_WEEKLY,
+        ),
+    )
+    assert veto.daily_loss_limit_detail == (
+        reasons.DAILY_LOSS_LIMIT_DETAIL_DAILY,
+        reasons.DAILY_LOSS_LIMIT_DETAIL_WEEKLY,
+    )
 
 
 def test_risk_approval_rejects_empty_hash() -> None:

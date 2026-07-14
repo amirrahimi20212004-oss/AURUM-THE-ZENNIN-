@@ -277,7 +277,7 @@ Every document still required before strategy implementation (Phase 5) begins, p
 | # | Document | Resolves | Gate |
 |---|---|---|---|
 | 17 | `docs/22-ai-io-schemas.md` — full read/write contracts per agent role, prompt versioning policy, mistake taxonomy | AI plane detail | P7, P8 |
-| 18 | `docs/23-broker-integration-decision.md` — go/no-go ADR for execution | B-14 | P9 |
+| 18 | `docs/23-broker-integration-and-live-execution-governance.md` — broker selection criteria, unverified-facts disclosure, live-execution prerequisites, deployment stages, absolute prohibitions, and a go/no-go checklist with human sign-off (written, Milestone 15; filename corrected from the originally-reserved `docs/23-broker-integration-decision.md` — see that document's §10; a future ADR records the actual broker decision once this checklist is completed) | B-14 (further informed, not resolved) | P9 |
 
 Strategy implementation begins only when items 1–9 and 13 are approved (items 10–12 may follow per-strategy). Until then, Phases 1–4 provide the entire deterministic substrate with no strategy content.
 

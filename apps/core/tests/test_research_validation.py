@@ -19,6 +19,7 @@ from aurum_core.research import (
     ResearchMetrics,
     compute_metrics,
     create_experiment,
+    record_holdout_unlock,
     record_hypothesis_status,
     register_hypothesis,
     run_backtest,
@@ -112,6 +113,20 @@ def test_multiplicity_reports_true_trial_count() -> None:
         )
     result = check_multiplicity(family_id)
     assert f"N={3}" in result.reasons[0]
+
+
+def _unlock_holdout(
+    *, hypothesis_id: str, family_id: str, dataset_manifest_id: str
+) -> None:
+    record_holdout_unlock(
+        family_id=family_id,
+        hypothesis_id=hypothesis_id,
+        dataset_manifest_id=dataset_manifest_id,
+        reviewer_identity="test-suite-reviewer",
+        reason="Test fixture authorization for a deterministic holdout-gate test.",
+        scope_note=f"Covers only family {family_id!r}, manifest {dataset_manifest_id!r}.",
+        authorized_at=datetime(2026, 1, 5, 12, 0, tzinfo=UTC),
+    )
 
 
 def test_holdout_gate_insufficient_before_any_unlock() -> None:
@@ -529,6 +544,9 @@ def test_check_holdout_proceeds_when_gates_met_and_positive() -> None:
         partition="holdout",
         **_BASE_KWARGS,
     )
+    _unlock_holdout(
+        hypothesis_id=hypothesis_id, family_id=family_id, dataset_manifest_id="m1"
+    )
     gates = research_validation_gates()
     result = check_holdout(
         family_id,
@@ -547,6 +565,9 @@ def test_check_holdout_rejects_when_avg_r_not_positive() -> None:
         manifest_regions_read=("m1",),
         partition="holdout",
         **_BASE_KWARGS,
+    )
+    _unlock_holdout(
+        hypothesis_id=hypothesis_id, family_id=family_id, dataset_manifest_id="m1"
     )
     gates = research_validation_gates()
     result = check_holdout(
@@ -568,6 +589,9 @@ def test_check_holdout_rejects_when_below_minimum_trades() -> None:
         manifest_regions_read=("m1",),
         partition="holdout",
         **_BASE_KWARGS,
+    )
+    _unlock_holdout(
+        hypothesis_id=hypothesis_id, family_id=family_id, dataset_manifest_id="m1"
     )
     gates = research_validation_gates()
     result = check_holdout(

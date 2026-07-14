@@ -107,7 +107,7 @@ Partition boundaries are set per snapshot manifest and recorded in `docs/27` [PR
 
 ### 5.4 Final holdout protocol
 
-- The holdout region is structurally unreadable by research runs (manifest-level exclusion) except through a single **holdout unlock**: one evaluation, of one frozen candidate (spec + config versions locked), logged in the registry.
+- The holdout region is structurally unreadable by research runs (manifest-level exclusion) except through a single **holdout unlock**: one evaluation, of one frozen candidate (spec + config versions locked), logged in the registry. **Milestone 15 Part G / ADR-0016** implements this logging concretely: `research.holdout_unlock.record_holdout_unlock` writes a deterministic, human-authorised, append-only record (reviewer identity, timestamp, hypothesis/family, dataset manifest, reason, bounded scope) to `research.holdout_unlocks`, and `research.validation.check_holdout` refuses to report anything but `insufficient_evidence` for a family's holdout stage until a matching record exists — a new `dataset_manifest_id` is never accepted as a substitute for a family's one already-consumed unlock.
 - The unlock consumes the holdout for that family. A failed holdout ⇒ the family cannot re-test against the same holdout; it must wait for new live history to accumulate a fresh holdout period.
 - Holdout contamination (any earlier read, however indirect) quarantines the family: all its results are marked contaminated and a new family with fresh partitions is required. Detection: the tracker logs every manifest region every run reads (T-LINEAGE).
 

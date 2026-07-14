@@ -47,6 +47,14 @@ class Settings:
     )
     marketdata_adapter: str = "fixture"
     marketdata_lse_api_key: str | None = None
+    marketdata_oanda_account_token: str | None = None
+    """Milestone 15 Part F — credential-presence surface only; no code
+    path reads this to activate real ingestion (`marketdata.providers.
+    activation` module docstring: credential presence alone can never
+    mean "live-verified")."""
+    marketdata_twelve_data_api_key: str | None = None
+    marketdata_massive_api_key: str | None = None
+    marketdata_finnhub_api_key: str | None = None
     intelligence_database_url: str = (
         "postgresql+psycopg://aurum_intelligence:aurum_intelligence@localhost:5432/aurum"
     )
@@ -178,6 +186,22 @@ def get_settings() -> Settings:
         ),
         marketdata_lse_api_key=(
             _read(f"{_ENV_PREFIX}MARKETDATA_LSE_API_KEY", "", env_file_values) or None
+        ),
+        marketdata_oanda_account_token=(
+            _read(f"{_ENV_PREFIX}MARKETDATA_OANDA_ACCOUNT_TOKEN", "", env_file_values)
+            or None
+        ),
+        marketdata_twelve_data_api_key=(
+            _read(f"{_ENV_PREFIX}MARKETDATA_TWELVE_DATA_API_KEY", "", env_file_values)
+            or None
+        ),
+        marketdata_massive_api_key=(
+            _read(f"{_ENV_PREFIX}MARKETDATA_MASSIVE_API_KEY", "", env_file_values)
+            or None
+        ),
+        marketdata_finnhub_api_key=(
+            _read(f"{_ENV_PREFIX}MARKETDATA_FINNHUB_API_KEY", "", env_file_values)
+            or None
         ),
         intelligence_database_url=_read(
             f"{_ENV_PREFIX}INTELLIGENCE_DATABASE_URL",

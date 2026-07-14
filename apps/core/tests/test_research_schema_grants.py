@@ -134,3 +134,44 @@ def test_research_role_cannot_update_reports() -> None:
             )
             connection.commit()
     engine.dispose()
+
+
+def test_research_role_cannot_update_holdout_unlocks() -> None:
+    """Milestone 15 Part G: the holdout-unlock governance record must be
+    genuinely append-only at the database level, not merely by
+    application-level convention — the same guarantee every other
+    `research` table already has."""
+    engine = create_engine(get_settings().research_database_url)
+    family_id = f"grant-test-holdout-{uuid4().hex[:12]}"
+    with engine.connect() as connection:
+        connection.execute(
+            text(
+                "INSERT INTO research.holdout_unlocks "
+                "(unlock_id, family_id, hypothesis_id, dataset_manifest_id, "
+                "reviewer_identity, reason, scope_note, authorized_at, recorded_at) "
+                "VALUES (:unlock_id, :family_id, 'h', 'm', 'tester', 'r', 's', :now, :now)"
+            ),
+            {"unlock_id": family_id, "family_id": family_id, "now": datetime.now(UTC)},
+        )
+        connection.commit()
+        with pytest.raises(ProgrammingError, match="permission denied"):
+            connection.execute(
+                text(
+                    "UPDATE research.holdout_unlocks SET reason = 'tampered' "
+                    "WHERE family_id = :family_id"
+                ),
+                {"family_id": family_id},
+            )
+            connection.commit()
+    engine.dispose()
+
+
+def test_research_role_cannot_delete_holdout_unlocks() -> None:
+    engine = create_engine(get_settings().research_database_url)
+    with (
+        engine.connect() as connection,
+        pytest.raises(ProgrammingError, match="permission denied"),
+    ):
+        connection.execute(text("DELETE FROM research.holdout_unlocks"))
+        connection.commit()
+    engine.dispose()

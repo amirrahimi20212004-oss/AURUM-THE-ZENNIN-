@@ -246,20 +246,24 @@ class DeterministicRiskEvaluator:
         ):
             found.append(reasons.DIRECTIONAL_RISK_LIMIT)
 
+        daily_loss_limit_detail: list[str] = []
         daily_drawdown = -account.realised_pnl_today.to_decimal()
         if daily_drawdown >= (
             profile.daily_loss_limit_fraction.to_decimal()
             * account.daily_start_equity.to_decimal()
         ):
             found.append(reasons.DAILY_LOSS_LIMIT)
+            daily_loss_limit_detail.append(reasons.DAILY_LOSS_LIMIT_DETAIL_DAILY)
         weekly_drawdown = -portfolio.weekly_realised_pnl.to_decimal()
         if weekly_drawdown >= (
             profile.weekly_loss_limit_fraction.to_decimal()
             * portfolio.weekly_start_equity.to_decimal()
         ):
             found.append(reasons.DAILY_LOSS_LIMIT)
+            daily_loss_limit_detail.append(reasons.DAILY_LOSS_LIMIT_DETAIL_WEEKLY)
         if portfolio.full_risk_losses_today >= profile.max_full_risk_losses_per_day:
             found.append(reasons.DAILY_LOSS_LIMIT)
+            daily_loss_limit_detail.append(reasons.DAILY_LOSS_LIMIT_DETAIL_LOSS_STREAK)
 
         if found:
             return self._veto(
@@ -268,6 +272,9 @@ class DeterministicRiskEvaluator:
                 tuple(dict.fromkeys(found)),
                 evaluation_time,
                 account_state=account,
+                daily_loss_limit_detail=(
+                    tuple(daily_loss_limit_detail) if daily_loss_limit_detail else None
+                ),
             )
 
         account_ref = compute_account_state_ref(account)
@@ -372,6 +379,7 @@ class DeterministicRiskEvaluator:
         evaluation_time: datetime,
         *,
         account_state: AccountState | None = None,
+        daily_loss_limit_detail: tuple[str, ...] | None = None,
     ) -> RiskVeto:
         account_ref = (
             compute_account_state_ref(account_state)
@@ -385,4 +393,5 @@ class DeterministicRiskEvaluator:
             account_state_ref=account_ref,
             calculation_fingerprint=None,
             evaluated_at=evaluation_time,
+            daily_loss_limit_detail=daily_loss_limit_detail,
         )

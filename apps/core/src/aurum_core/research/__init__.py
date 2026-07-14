@@ -32,6 +32,12 @@ from aurum_core.research.gates import (
     ValidationGates,
     research_validation_gates,
 )
+from aurum_core.research.holdout_unlock import (
+    HoldoutAlreadyUnlockedError,
+    HoldoutUnlockRecord,
+    get_holdout_unlock,
+    record_holdout_unlock,
+)
 from aurum_core.research.hypotheses import (
     VALID_STATUSES,
     HypothesisError,
@@ -130,6 +136,8 @@ __all__ = [
     "ExperimentRecord",
     "FamilyValidationReport",
     "HistoricalSample",
+    "HoldoutAlreadyUnlockedError",
+    "HoldoutUnlockRecord",
     "HoldoutViolationError",
     "HypothesisError",
     "MonteCarloDrawdownResult",
@@ -183,6 +191,7 @@ __all__ = [
     "generate_walk_forward_windows",
     "get_experiment",
     "get_experiment_metrics_document",
+    "get_holdout_unlock",
     "get_hypothesis",
     "get_report",
     "latest_status",
@@ -193,6 +202,7 @@ __all__ = [
     "next_trial_number",
     "perturb_parameter",
     "recommend_promotion",
+    "record_holdout_unlock",
     "record_hypothesis_status",
     "record_trade",
     "register_hypothesis",

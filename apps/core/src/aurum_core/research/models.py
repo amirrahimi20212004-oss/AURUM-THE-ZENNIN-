@@ -152,3 +152,30 @@ class ReportRow(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False
     )
+
+
+class HoldoutUnlockRow(Base):
+    """A deterministic, human-authorised holdout-unlock record (Milestone
+    15 Part G; docs/15 §5.4; `research.holdout_unlock`). Append-only, and
+    `family_id` is DB-uniquely constrained — exactly one unlock, ever, per
+    family, enforced structurally (a unique-constraint violation, not
+    merely an application-level check-then-insert race) rather than
+    merely by convention."""
+
+    __tablename__ = "holdout_unlocks"
+    __table_args__ = {"schema": "research"}  # noqa: RUF012
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    unlock_id: Mapped[str] = mapped_column(String, nullable=False, unique=True)
+    family_id: Mapped[str] = mapped_column(String, nullable=False, unique=True)
+    hypothesis_id: Mapped[str] = mapped_column(String, nullable=False)
+    dataset_manifest_id: Mapped[str] = mapped_column(String, nullable=False)
+    reviewer_identity: Mapped[str] = mapped_column(String, nullable=False)
+    reason: Mapped[str] = mapped_column(String, nullable=False)
+    scope_note: Mapped[str] = mapped_column(String, nullable=False)
+    authorized_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+    recorded_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )

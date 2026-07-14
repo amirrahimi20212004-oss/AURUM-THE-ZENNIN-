@@ -69,6 +69,11 @@ def persist_risk_decision(decision: RiskDecision) -> int:
                 risk_profile_version=decision.risk_profile_version,
                 decision="vetoed",
                 reason_codes=list(decision.reason_codes),
+                daily_loss_limit_detail=(
+                    list(decision.daily_loss_limit_detail)
+                    if decision.daily_loss_limit_detail is not None
+                    else None
+                ),
                 approved_size_mantissa=None,
                 approved_size_scale=None,
                 approved_r_multiple_mantissa=None,
@@ -193,4 +198,9 @@ def _row_to_decision(row: RiskDecisionRow) -> RiskDecision:
         account_state_ref=row.account_state_ref,
         calculation_fingerprint=row.calculation_fingerprint,
         evaluated_at=row.evaluated_at,
+        daily_loss_limit_detail=(
+            tuple(row.daily_loss_limit_detail)
+            if row.daily_loss_limit_detail is not None
+            else None
+        ),
     )

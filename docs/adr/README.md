@@ -17,6 +17,7 @@
 | [ADR-0013](adr-0013-shadow-trading-module.md) | Shadow Trading module (`aurum_core.shadow`, new schema `shadow`) — observation-only pipeline orchestration against live data, no orders/publication | **Approved** | 2026-07-13 |
 | [ADR-0014](adr-0014-paper-trading-module.md) | Paper Trading module (`aurum_core.paper`, new schema `paper`) — simulated brokerage (accept/reject/fill/cancel/expire orders) and append-only portfolio ledger, no real broker/money | **Approved** | 2026-07-13 |
 | [ADR-0015](adr-0015-champion-challenger-research-laboratory.md) | Champion-Challenger Research Laboratory (`aurum_core.challenger`, new schema `challenger`) — single-variable challenger enforcement, validation-pipeline orchestration, human-gated promotion recommendation, no autonomous promotion | **Approved** | 2026-07-14 |
+| [ADR-0016](adr-0016-holdout-unlock-governance.md) | Holdout-unlock governance (`research.holdout_unlocks`) — deterministic, human-authorised, exactly-once-per-family holdout unlock record; strengthens `check_holdout`, does not gate `create_experiment` | **Approved** | 2026-07-14 |
 
 Format: one file per ADR, `adr-NNNN-title.md`. An ADR becomes immutable once its status is **Approved** (DOC-02 P-06 spirit); ADRs in **OPEN** or **Candidate** status are still subject to revision.
 
