@@ -33,6 +33,7 @@ flowchart TD
         RES[research\nbacktester, replayer,\nexperiments]
         SHADOW[shadow\nobservation-only live run,\ndecision log, monitoring]
         PAPER[paper\nsimulated brokerage,\nportfolio ledger, positions]
+        CHALLENGER[challenger\nchampion/challenger records,\nvalidation orchestration]
         REG[registry\nversions, configs]
         AUD[audit\nappend-only log]
         API[api\nREST + WebSocket]
@@ -57,10 +58,13 @@ flowchart TD
     PAPER -.->|same events,\nreal clock, simulated fills| PIPE
     PAPER -.->|fill-rule reuse| RES
     PAPER -.->|margin/account types| RISK
+    CHALLENGER -.->|orchestrates backtests| RES
+    CHALLENGER -.->|risk evaluator passthrough| RISK
+    CHALLENGER -.->|validation_status writes| REG
     WEB --> API
 ```
 
-Arrows show runtime data flow, not import permission (imports: §4). `shadow` (ADR-0013, Milestone 12) never draws an arrow into `SIG` or any live-execution node — it observes the same pipeline `research` drives in backtest, using `RealClock` instead of `SimulatedClock`, and records without publishing. `paper` (ADR-0014, Milestone 13) also never draws an arrow into `SIG` or any live-execution node — it drives the same pipeline with a simulated broker instead of a no-op observer, still never a real order, never real money.
+Arrows show runtime data flow, not import permission (imports: §4). `shadow` (ADR-0013, Milestone 12) never draws an arrow into `SIG` or any live-execution node — it observes the same pipeline `research` drives in backtest, using `RealClock` instead of `SimulatedClock`, and records without publishing. `paper` (ADR-0014, Milestone 13) also never draws an arrow into `SIG` or any live-execution node — it drives the same pipeline with a simulated broker instead of a no-op observer, still never a real order, never real money. `challenger` (ADR-0015, Milestone 14) never draws an arrow into `SIG`, `SHADOW`, or `PAPER` — it only orchestrates `research`'s own backtest/validation primitives and never starts a shadow or paper session itself.
 
 ## 3. Module Responsibilities and Schema Ownership
 
@@ -79,6 +83,7 @@ One schema per module; ownership is machine-audited (T-SCHEMA).
 | `research` | Event-driven backtester, replayer, experiment tracking, validation reports | `research` | experiments, reports | Reads only snapshot manifests (DOC-04 §6), never live tables |
 | `shadow` | Shadow-mode pipeline orchestration (ADR-0013), decision/event log, operational monitoring, alerts, health/dashboard data structures, historical comparison references | `shadow` | shadow sessions, shadow decision/event log (append-only), alerts | Never places an order, never publishes a signal, never simulates a fill. No imports from `api`, `ai_gateway`, `signals`; no module imports `shadow` |
 | `paper` | Paper Trading (ADR-0014): simulated brokerage (accept/reject/fill/cancel/expire orders), append-only portfolio ledger, position lifecycle, performance metrics, reports | `paper` | paper sessions, paper order/position/ledger event log (append-only) | Never places a real order, never routes outside this process, never carries real money. No imports from `api`, `ai_gateway`, `signals`, `shadow`; no module imports `paper` |
+| `challenger` | Champion-Challenger Research Laboratory (ADR-0015): champion/challenger records, single-variable enforcement, experiment lifecycle, validation-pipeline orchestration, comparison reports, promotion recommendation | `challenger` | champions, challengers, challenger event log (append-only) | Never modifies a live strategy, never starts a shadow/paper session, never promotes automatically. No imports from `api`, `ai_gateway`, `signals`, `shadow`, `paper`, `pipeline`; no module imports `challenger` |
 | `registry` | Immutable strategy/config/risk-profile versions, promotion states | `registry` | insert-only versions | P-06 |
 | `audit` | Append-only event/audit log, correlation IDs | `audit` | append-only | No role has UPDATE/DELETE |
 | `ai_gateway` | All LLM calls, prompt versioning, opinion/summary/hypothesis records, redaction | `ai_advisory` | text + enum records only | See §7 |
@@ -103,6 +108,7 @@ One schema per module; ownership is machine-audited (T-SCHEMA).
 | `research` | `common`, `pipeline`, `intelligence`, `strategies` (framework), `risk`, `registry` | `api`, `ai_gateway` |
 | `shadow` | `common`, `marketdata`, `intelligence`, `pipeline`, `strategies` (framework), `risk`, `registry`, `audit`, `research` | `api`, `ai_gateway`, `signals` |
 | `paper` | `common`, `marketdata`, `intelligence`, `pipeline`, `strategies` (framework), `risk`, `registry`, `audit`, `research` | `api`, `ai_gateway`, `signals`, `shadow` |
+| `challenger` | `common`, `intelligence`, `registry`, `risk`, `strategies` (framework), `research` | `api`, `ai_gateway`, `signals`, `shadow`, `paper`, `pipeline` |
 | `registry`, `audit` | `common` | everything else |
 | `ai_gateway` | `common`, `registry` (version metadata), read-only context interfaces | **`risk`, `signals`, `pipeline` internals, `marketdata` internals** |
 | `api` | public interfaces of any module | module internals; direct DB access outside `platform` |

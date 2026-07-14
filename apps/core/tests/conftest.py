@@ -67,6 +67,14 @@ _DB_DEPENDENT_FILES = {
     "test_paper_reports.py",
     "test_paper_schema_grants.py",
     "test_paper_migration.py",
+    "test_challenger_champions.py",
+    "test_challenger_challengers.py",
+    "test_challenger_lifecycle.py",
+    "test_challenger_validation_pipeline.py",
+    "test_challenger_comparison.py",
+    "test_challenger_promotion.py",
+    "test_challenger_schema_grants.py",
+    "test_challenger_migration.py",
 }
 
 

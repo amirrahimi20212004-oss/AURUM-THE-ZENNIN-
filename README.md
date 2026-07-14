@@ -1,7 +1,7 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
-Milestone 13 (Paper Trading Engine, Simulated Brokerage, and Portfolio Ledger) implemented.**
+Milestone 14 (Champion-Challenger Research Laboratory) implemented.**
 Strategy/AI/risk logic remains gated by the Documentation Completion Checklist (docs/05 §8) and the
 blocker register B-01…B-14 (docs/01 §7); Trend Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone
 6), and Opening Drive (`docs/25`, Milestone 8) all have real implementations run through the Milestone 4
@@ -9,48 +9,53 @@ research pipeline, `intelligence.RegimeEngine` (Milestone 9) genuinely classifie
 `risk.DeterministicRiskEvaluator` (Milestone 10) genuinely sizes and vetoes candidates, `research.validation`
 (Milestone 11) can genuinely determine whether a strategy family's evidence clears a real (if
 research-default, unvalidated) bar, `shadow` (Milestone 12, ADR-0013) can run the entire deterministic
-pipeline against live-representative data in a pure observation-only mode, and — new this milestone — a
-fourth execution model, `paper` (ADR-0014), can actually **accept, fill, cancel, and expire simulated
-orders** against an append-only portfolio ledger (cash, balance, equity, margin, realised/floating P&L) —
-still never a real broker, never real money, never an order routed outside this process. All three
-strategies remain **research-only hypotheses**, never an approval of any spec's own §16 — no real trading
-strategy is live-eligible, every market-data provider (London Strategic Edge plus six Milestone 7 research
-candidates) remains adapter-boundary-only (no credentials, and for most, no published wire format either),
-the risk evaluator remains research-scoped only, the promotion recommendation has **no path to a
-live-approval-equivalent state** (NG-06), the new Paper Trading mode has **no path to a real broker order,
-live account, or notification delivery** (B-12 open), and there is still no live account sizing decision,
-live signals, AI agents, broker execution, frontend, automatic strategy promotion, or profitability claim
-anywhere in this repository.
+pipeline against live-representative data in a pure observation-only mode, `paper` (Milestone 13, ADR-0014)
+can actually accept, fill, cancel, and expire simulated orders against an append-only portfolio ledger, and
+— new this milestone — `challenger` (ADR-0015) is the deterministic scientific-experimentation framework
+every future strategy-*parameter* improvement must pass through: exactly one variable may differ between a
+champion and its challenger, every challenger is driven automatically through backtest/walk-forward/
+robustness/validation-gates/promotion-gates, and the framework produces only a **PROMOTION_RECOMMENDED** or
+**DO_NOT_PROMOTE** recommendation — it never promotes anything itself. All three strategies remain
+**research-only hypotheses**, never an approval of any spec's own §16 — no real trading strategy is
+live-eligible, every market-data provider (London Strategic Edge plus six Milestone 7 research candidates)
+remains adapter-boundary-only (no credentials, and for most, no published wire format either), the risk
+evaluator remains research-scoped only, the research promotion recommendation has **no path to a
+live-approval-equivalent state** (NG-06), the new Champion-Challenger framework has **no path to autonomous
+promotion** (every promotion requires a human-supplied identity, NG-06), the Paper Trading mode has **no
+path to a real broker order, live account, or notification delivery** (B-12 open), and there is still no
+live account sizing decision, live signals, AI agents, broker execution, frontend, automatic strategy
+promotion, or profitability claim anywhere in this repository.
 
-**Verified end-to-end:** like Milestones 2–12, Milestone 13 was verified against a real, running
+**Verified end-to-end:** like Milestones 2–13, Milestone 14 was verified against a real, running
 PostgreSQL+TimescaleDB and Redis (`make up`), with all Alembic migrations applied (one new migration,
-`0017`, schema `paper`/role `aurum_paper`/tables `paper_sessions`/`paper_events`) and the full test suite
-executed for real, twice, to confirm idempotency — see `apps/core/README.md` "Status" and the Milestone 13
-completion report for the full breakdown, including what remains genuinely blocked or infrastructure-only
-rather than implemented (real trade data B-01, live alert delivery B-12, real broker/account B-04/B-05).
+`0018`, schema `challenger`/role `aurum_challenger`/tables `champions`/`challengers`/`challenger_events`)
+and the full test suite executed for real, twice, to confirm idempotency — see `apps/core/README.md`
+"Status" and the Milestone 14 completion report for the full breakdown, including what remains genuinely
+blocked or infrastructure-only rather than implemented (real trade data B-01, live alert delivery B-12,
+real broker/account B-04/B-05).
 
 ## What this repository contains right now
 
-- `docs/` — the approved documentation set, now including `docs/29` (Paper Trading Engine, Simulated Brokerage, and Portfolio Ledger, new this milestone — **not** a `docs/05` §8 checklist item, see its own §1) alongside `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
-- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0014 approved; ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
+- `docs/` — the approved documentation set, now including `docs/30` (Champion-Challenger Research Laboratory, new this milestone — **not** a `docs/05` §8 checklist item, see its own §1) alongside `docs/29` (Milestone 13), `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
+- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0015 approved; ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
 - `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding (unchanged this milestone — no new wire events were needed)
-- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged — `paper` drives it, never modifies it), `api` (unchanged), `marketdata` (unchanged), `intelligence` (unchanged), `research` (**one file extended**: `execution.py` — five previously-private DOC-11 fill-rule functions made public for reuse, no behaviour change, verified by the pre-existing test suite passing unchanged), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged), `shadow` (unchanged), and **`paper` (entirely new)**: `session.py`/`.events.py`/`.execution.py`/`.broker.py`/`.ledger.py`/`.positions.py`/`.metrics.py`/`.reports.py`. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
-- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; one new migration this milestone (`0017_paper_schema.py`, new schema/role/two tables) and one new import-linter contract (`paper may not reach api/ai_gateway/signals/shadow`, 16 total, all kept) — see each directory's README "Status" section
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged), `api` (unchanged), `marketdata` (unchanged), `intelligence` (unchanged), `research` (unchanged this milestone — `challenger` orchestrates it by direct call, never modifies it), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged), `shadow` (unchanged), `paper` (unchanged), and **`challenger` (entirely new)**: `champions.py`/`.challengers.py`/`.lifecycle.py`/`.validation_pipeline.py`/`.eligibility.py`/`.comparison.py`/`.promotion.py`/`.metrics.py`. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
+- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; one new migration this milestone (`0018_challenger_schema.py`, new schema/role/three tables) and one new import-linter contract (`challenger may not reach api/ai_gateway/signals/shadow/paper`, 17 total, all kept) — see each directory's README "Status" section
 - MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
 
 ## Known blockers carried forward
 
 - **B-01 (confirmed data vendor):** unchanged this milestone.
 - **B-03 (spread/bid-ask availability):** unchanged this milestone.
-- **B-04/B-05 (account/sizing model):** unchanged this milestone (Milestone 10's status stands: further resolved, not closed). `paper` is a new *consumer* of `docs/08`'s synthetic data model, not a new source of real broker facts.
+- **B-04/B-05 (account/sizing model):** unchanged this milestone (Milestone 10's status stands: further resolved, not closed).
 - **B-06 (regime thresholds):** unchanged this milestone (Milestone 9's status stands: activated, not validated).
 - **B-07 (strategy specs):** unchanged this milestone.
 - **B-08 (Opening Drive session definition):** unchanged this milestone.
-- **B-09 (backtest fill model):** unchanged this milestone — DOC-11's fill rules are reused unmodified by `paper`, never re-derived.
+- **B-09 (backtest fill model):** unchanged this milestone — DOC-11's fill rules are reused unmodified by `challenger`'s own validation-pipeline backtests, never re-derived.
 - **B-10 (news blackout rules):** open. Unchanged.
-- **B-11 (validation/promotion numeric gates):** unchanged this milestone (Milestone 11's status stands: further resolved, not closed).
+- **B-11 (validation/promotion numeric gates):** unchanged this milestone (Milestone 11's status stands: further resolved, not closed). `challenger` is a new *consumer* of `docs/27`'s gates, not a new source of validated thresholds.
 - **B-12 (live alert delivery channel):** unchanged this milestone (Milestone 12's status stands: further informed by `docs/19`, not resolved — no notification channel exists anywhere in this repository).
-- **B-14 (broker integration choice):** unchanged this milestone. `paper` has no import path to a broker adapter, `api`, or `signals` (ADR-0014) — a structural, not merely documented, guarantee.
+- **B-14 (broker integration choice):** unchanged this milestone. `challenger` has no import path to a broker adapter, `api`, `signals`, `shadow`, or `paper` (ADR-0015) — a structural, not merely documented, guarantee.
 
 ## Governing constraints (read before contributing anything)
 
@@ -72,15 +77,166 @@ rather than implemented (real trade data B-01, live alert delivery B-12, real br
 
 Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
 `import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
-`[tool.importlinter]` (16 contracts mirroring docs/03 §4 — one new this milestone, `paper may not reach
-api/ai_gateway/signals/shadow`), `infra/docker/core.Dockerfile`, `infra/compose/docker-compose.dev.yml`, and
-`apps/core/migrations/` (17 Alembic migrations — one new this milestone, `0017`, schema `paper`/role
-`aurum_paper`/tables `paper_sessions`/`paper_events`). `make up && make check` has been run against a
-real Postgres+Timescale/Redis stack for this milestone, twice, to confirm idempotency: 1065 `apps/core`
-tests (86 new this milestone) + 208 `packages/contracts` tests (unchanged — `packages/contracts` was not
-touched), both runs identical — see the Milestone 13 completion report for the full breakdown. docs/05
-Phase 1 and Phase 2 exit-criteria checkboxes remain unchecked in docs/05 itself pending a
-documentation-owner sign-off pass, not because verification is outstanding.
+`[tool.importlinter]` (17 contracts mirroring docs/03 §4 — one new this milestone, `challenger may not
+reach api/ai_gateway/signals/shadow/paper`), `infra/docker/core.Dockerfile`,
+`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (18 Alembic migrations — one new this
+milestone, `0018`, schema `challenger`/role `aurum_challenger`/tables `champions`/`challengers`/
+`challenger_events`). `make up && make check` has been run against a real Postgres+Timescale/Redis stack
+for this milestone, twice, to confirm idempotency: 1141 `apps/core` tests (76 new this milestone) + 208
+`packages/contracts` tests (unchanged — `packages/contracts` was not touched), both runs identical — see
+the Milestone 14 completion report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria
+checkboxes remain unchecked in docs/05 itself pending a documentation-owner sign-off pass, not because
+verification is outstanding.
+
+## Milestone 14 completion report
+
+**Scope**: the task explicitly named this milestone — build a complete deterministic Champion-Challenger
+Research Laboratory: not an AI strategy generator, not an auto-optimiser, not allowed to modify any live
+strategy. "AI proposes. Deterministic research validates. Human approves." Every mandatory source was read
+before any code was written: `docs/15`, `docs/17`, `docs/24`, `docs/25`, `docs/27`, `docs/29`, ADR-0012/0013/
+0014, and every file in `research/hypotheses.py`, `.experiments.py`, `.backtest.py`, `.walkforward.py`,
+`.robustness.py`, `.gates.py`, `.validation.py`, `.promotion.py`, `.metrics.py`, `.reports.py`,
+`.execution.py`, plus `registry/repository.py`, `registry/models.py`, `strategies/trend_pullback/parameters.py`,
+`pipeline/eligibility.py`, `risk/profile.py`, and `shadow`/`paper`'s own `session.py`/`db.py`/`models.py` —
+checked specifically to confirm what already existed (a great deal did: hypothesis registration, the
+experiment tracker, the full validation battery, and the four-outcome research-progression promotion
+recommendation were all already real and unmodified by Milestone 11) before writing a single new function.
+
+**Part 0 (honesty check, before any design):** `docs/15` §8.1's promotion state machine (`registered →
+validated → shadow → challenger → champion`) has named `challenger` and `champion` as legal states since
+Milestone 3, and `registry.record_strategy_state_event`'s `validation_status` enum has carried both exact
+string values as legal since Milestone 5's Strategy Registry — **no prior milestone ever built the mechanism
+that decides when a strategy earns either label.** This milestone activates that mechanism for the first
+time; it does not invent new roadmap vocabulary the way "shadow"/"paper" partially did (see ADR-0015's own
+Context section for the precise comparison).
+
+**New module `aurum_core.challenger` (ADR-0015, new schema `challenger`):** the same architectural decision
+made four times before at similar inflection points (`risk`/`research`, Milestone 4; `shadow`, Milestone 12;
+`paper`, Milestone 13) — a new schema-owning module because neither `research` ("no concept of a strategy's
+accepted configuration") nor `registry` ("stdlib+common-only, cannot import `research`") is the right home.
+
+**Part A (`champions.py`/`challengers.py`, new):** `Champion` — immutable, never edited or overwritten;
+"replacing" one is always a new row (`champion_number` + 1), never an update (the `aurum_challenger` role has
+no UPDATE grant). `Challenger` — exactly one named parameter differs from its parent champion, enforced
+**structurally**: `create_challenger`'s own signature accepts only a single `varied_parameter_id`/`new_value`
+pair, never a full replacement map a caller could diverge in more than one place — a multi-variable challenger
+is not a validation failure this API can even attempt, it is unrepresentable. `validate_single_variable_diff`
+remains an independent, directly-tested defense-in-depth check, exercised by a dedicated adversarial test
+reproducing the task brief's own example ("never allow ATR + Stop + Session in the same challenger").
+`create_challenger` refuses to run for an unregistered hypothesis, reusing `research.hypotheses.latest_status`
+directly — "nothing may exist without a hypothesis," DOC-15 §4.3's own rule, applied here unmodified.
+
+**Part B (`lifecycle.py`, new):** `draft → queued → running → {completed, failed} → validated →
+{rejected, promotion_candidate} → {promoted, rejected} → archived`, enforced via an explicit legal-transition
+table (`LifecycleError` on any skipped/illegal jump). A genuine, disclosed reading decision: the task brief's
+own ASCII diagram lists every reachable status as one downward chain with `rejected` appearing before
+`promotion_candidate` — read literally as a single mandatory path this is impossible (a rejected challenger
+does not also become a promotion candidate afterwards). Read together with the brief's own binary
+`PROMOTION_RECOMMENDED`/`DO_NOT_PROMOTE` branch and its Audit Trail disposition vocabulary, `rejected` is
+implemented as a terminal branch *from* `validated`, never a mandatory waypoint — recorded explicitly in this
+module's own docstring and in `docs/30` §5, not silently reinterpreted. A fourth, non-terminal case the
+diagram does not separately name: `research.promotion`'s `needs_more_evidence`/`continue_research` outcomes
+leave a challenger honestly at `validated` — neither promoted-toward nor rejected — exactly `docs/15` §7's
+"insufficient evidence is a legitimate majority outcome" discipline, applied one level up.
+
+**A genuine bug caught by my own test-writing, fixed before any test was finalized**: my first
+"favourable-outcome" validation-pipeline test used a single `dataset_manifest_id` for every partition,
+including the holdout backtest. `research.validation.check_contamination` correctly flagged this as
+contaminated — it already treats "the holdout partition's own manifest id also appears on a non-holdout
+partition" as contamination, the same manifest-scoped boundary `research.snapshots.assert_not_holdout`
+enforces one level down (and exactly the pattern `test_research_validation.py`'s own contamination fixtures
+already use). Fixed by adding a required `holdout_dataset_manifest_id` parameter to
+`run_challenger_validation`, distinct from the family's main manifest — a genuine, small, disclosed fix to
+this module's own new calling convention, not a change to `research.validation`/`research.snapshots`
+themselves.
+
+**Part C (`validation_pipeline.py`, new):** `run_challenger_validation` drives a challenger automatically
+through Backtest → Walk Forward → Robustness → Validation Gates → Promotion Gates → Shadow Eligibility →
+Paper Eligibility — every stage reused by direct call into `research.backtest.run_backtest`,
+`research.walkforward.WalkForwardWindow` (caller-supplied, never generated here), `research.robustness`
+(perturbation applied specifically to the challenger's own one varied parameter — the literal intersection
+of "one independent variable" and "plateau, not peak," `docs/15` §5.3), `research.gates`/`.validation`, and
+`research.promotion`. A genuine exception (never a normal reject/insufficient-evidence outcome) halts the
+challenger (`failed`) and re-raises, mirroring `shadow`/`paper`'s own halt-on-exception discipline exactly.
+A challenger reaching `promotion_candidate` triggers `registry.record_strategy_state_event(validation_status=
+"challenger", ...)` — the first real caller of that enum value.
+
+**Part D (`eligibility.py`, new — no existing implementation to reuse):** `evaluate_shadow_eligibility`/
+`evaluate_paper_eligibility` are pure, reason-coded structural readiness checks, mirroring
+`pipeline.eligibility.EligibilityResult`'s own shape. This module has **no import path to `aurum_core.shadow`/
+`aurum_core.paper` at all** — an import-linter contract, not a convention — so "eligible" can only ever mean
+"no structural reason a human could not decide to start one of these campaigns," never a session actually
+starting. Paper eligibility is deliberately gated on shadow eligibility already holding (paper evolves a real
+ledger; shadow only observes) — this module's own policy choice, not a number any existing doc already fixed.
+
+**Part E (`comparison.py`, new):** champion-vs-challenger comparison reports — structured data only, no
+AI-written conclusions, per the task brief's explicit instruction. Headline metric deltas, regime/session
+breakdowns for both sides (a new `compute_session_breakdown`, the one grouping `research.metrics` did not
+already have — `metrics.py`), a calibration ratio and a stability summary (both precisely, honestly defined
+in this module's own docstring since no `docs/15`/`docs/27`/`docs/29` figure already covers them — see
+`docs/30` §8.1), and parameter sensitivity read back from already-persisted perturbation trials, never
+recomputed a second time.
+
+**Part F (`promotion.py`, new):** `evaluate_promotion_decision` produces exactly `PROMOTION_RECOMMENDED` or
+`DO_NOT_PROMOTE` from the research-progression ceiling (`candidate_for_validation`) plus both eligibility
+checks. `promote_challenger` is the **only** function anywhere in this package able to insert a new champion
+after the initial seed — grep-verifiable that it is never called by any other function here — and
+structurally refuses without both a stored `PROMOTION_RECOMMENDED` decision and a non-empty human
+`approved_by` identity plus `approval_note`, mirroring DOC-15 §8.2's "human approval recorded with identity"
+and AC-15-4's "promotion without them must be impossible." On success it reuses
+`registry.record_strategy_state_event` (already-existing mechanism) to set `validation_status="champion"` —
+never a second, parallel state store.
+
+**Future AI compatibility, verified structurally, not just documented**: a future AI agent may call exactly
+`research.hypotheses.register_hypothesis` and `challenger.create_challenger` without any human identity
+already in hand. Nothing else in this package is reachable without one — `promote_challenger` requires
+`approved_by`; nothing autonomously calls it.
+
+**Test coverage (Part G, 76 new tests):** `test_challenger_champions.py` (8: immutability, lineage,
+fingerprint determinism), `test_challenger_challengers.py` (11: single-variable enforcement including the
+task brief's own adversarial example, unregistered-hypothesis refusal, out-of-range refusal), `test_challenger_
+lifecycle.py` (11: full legal chain, the `rejected`-as-terminal-branch reading, illegal-transition rejection,
+disposition rules), `test_challenger_eligibility.py` (10, pure functions, no database), `test_challenger_
+validation_pipeline.py` (6: a favourable run reaching `promotion_candidate`, an incomplete run honestly
+staying at `validated`, full lifecycle transition sequence, halt-on-exception, T-REPLAY-style determinism
+across two independently-created challengers, parameter-sensitivity persistence), `test_challenger_comparison.py`
+(5), `test_challenger_promotion.py` (11: the binary decision function, every `promote_challenger` refusal
+path, a real promotion end to end including the registry-state integration), `test_challenger_schema_grants.py`
+(11, insert-only enforcement in every direction — `challenger` cannot read `shadow`/`paper`/`risk`, none of
+them can read `challenger`), `test_challenger_migration.py` (3, PK uniqueness, event-ID monotonicity).
+
+**File-by-file**: 2 new docs (`docs/30`, `docs/adr/adr-0015-champion-challenger-research-laboratory.md`), 3
+docs amended (`docs/03-system-architecture.md`, `docs/README.md`, `docs/adr/README.md`), 1 new production
+module (`challenger/` — `db.py`, `models.py`, `champions.py`, `challengers.py`, `lifecycle.py`,
+`validation_pipeline.py`, `eligibility.py`, `comparison.py`, `promotion.py`, `metrics.py`, `__init__.py`,
+`README.md`), 1 new migration (`0018`), 1 new import-linter contract, 9 new test files (76 tests), and README
+updates (`challenger/README.md` new, `apps/core/README.md`, this file, `docs/README.md`) — see `git status`/
+`git diff --stat` for the exact list. `research`, `registry`, `risk`, `intelligence`, `strategies`, `shadow`,
+and `paper` are all **unchanged** by this milestone.
+
+**Methodology, in one paragraph**: `challenger.champions.seed_initial_champion`/`.challengers.create_challenger`
+establish a champion and one single-variable challenger against it; `validation_pipeline.run_challenger_
+validation` drives that exact challenger's parameters through `research.backtest.run_backtest` for in-sample
+and out-of-sample partitions (mandatory), any caller-supplied walk-forward windows and an optional holdout
+window (each a further `run_backtest` call against its own manifest), and a robustness campaign perturbing
+the challenger's own one varied parameter; `research.validation.run_validation_pipeline`/`research.promotion.
+recommend_promotion` produce the research-progression verdict from already-persisted evidence only;
+`eligibility.evaluate_shadow_eligibility`/`.evaluate_paper_eligibility` and `promotion.evaluate_promotion_decision`
+synthesise a final `PROMOTION_RECOMMENDED`/`DO_NOT_PROMOTE` recommendation; `promotion.promote_challenger`
+remains the one human-gated, never-autonomous act that could ever act on it.
+
+**Remaining limitations, stated plainly**: no live strategy is ever modified (no import path to
+`pipeline`/`api`/`signals`); no shadow or paper session is ever started by this module (no import path to
+either); a champion's parameter values are not registered into the global `registry.parameters` catalogue
+(deliberately scoped to this module's own content-addressed storage, `docs/30` §3); the calibration/stability
+comparison-report fields are this module's own precisely-stated definitions, not numbers any existing
+document already validated.
+
+**Every remaining blocker before live activation** (any strategy): B-01 (real vendor data), B-03 (spread),
+B-04/B-05 (real broker/account decision), B-06 (validation campaign against real data), B-07 (§16 approval
+sign-off), B-08 (Opening Drive's research half), B-09 (fill-model magnitudes), B-10 (news calendar), B-11
+(gates checked against real evidence), B-12 (live alert delivery channel), B-14 (broker integration choice —
+`challenger` has no import path toward one). None resolved this milestone; none fabricated either.
 
 ## Milestone 13 completion report
 

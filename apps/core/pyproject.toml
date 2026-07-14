@@ -169,6 +169,15 @@ forbidden_modules = [
 ]
 
 [[tool.importlinter.contracts]]
+name = "challenger may not reach api/ai_gateway/signals/shadow/paper"
+type = "forbidden"
+source_modules = ["aurum_core.challenger"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.ai_gateway", "aurum_core.signals",
+    "aurum_core.shadow", "aurum_core.paper",
+]
+
+[[tool.importlinter.contracts]]
 name = "registry is stdlib+common-only"
 type = "forbidden"
 source_modules = ["aurum_core.registry"]
