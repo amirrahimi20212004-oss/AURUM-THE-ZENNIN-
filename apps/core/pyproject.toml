@@ -178,6 +178,24 @@ forbidden_modules = [
 ]
 
 [[tool.importlinter.contracts]]
+# Milestone 16: edge is a genuinely leaf, decoupled module -- it records
+# whatever it is explicitly given (P-11: never fetches a fact itself)
+# and imports nothing beyond common. No module currently imports edge
+# either (wiring it into research/paper's live trade-completion path is
+# a deliberately deferred, separately-scoped future decision -- see
+# edge/observations.py's own module docstring).
+name = "edge is common-only"
+type = "forbidden"
+source_modules = ["aurum_core.edge"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+    "aurum_core.shadow", "aurum_core.paper", "aurum_core.challenger",
+]
+
+[[tool.importlinter.contracts]]
 name = "registry is stdlib+common-only"
 type = "forbidden"
 source_modules = ["aurum_core.registry"]

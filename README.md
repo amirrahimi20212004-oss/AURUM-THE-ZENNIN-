@@ -1,7 +1,7 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
-Milestone 14 (Champion-Challenger Research Laboratory) implemented.**
+Milestone 16 (Edge Intelligence and Probability Calibration Engine) implemented.**
 Strategy/AI/risk logic remains gated by the Documentation Completion Checklist (docs/05 §8) and the
 blocker register B-01…B-14 (docs/01 §7); Trend Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone
 6), and Opening Drive (`docs/25`, Milestone 8) all have real implementations run through the Milestone 4
@@ -11,36 +11,44 @@ research pipeline, `intelligence.RegimeEngine` (Milestone 9) genuinely classifie
 research-default, unvalidated) bar, `shadow` (Milestone 12, ADR-0013) can run the entire deterministic
 pipeline against live-representative data in a pure observation-only mode, `paper` (Milestone 13, ADR-0014)
 can actually accept, fill, cancel, and expire simulated orders against an append-only portfolio ledger, and
-— new this milestone — `challenger` (ADR-0015) is the deterministic scientific-experimentation framework
-every future strategy-*parameter* improvement must pass through: exactly one variable may differ between a
-champion and its challenger, every challenger is driven automatically through backtest/walk-forward/
+`challenger` (ADR-0015) is the deterministic scientific-experimentation framework every future
+strategy-*parameter* improvement must pass through: exactly one variable may differ between a champion and
+its challenger, every challenger is driven automatically through backtest/walk-forward/
 robustness/validation-gates/promotion-gates, and the framework produces only a **PROMOTION_RECOMMENDED** or
-**DO_NOT_PROMOTE** recommendation — it never promotes anything itself. All three strategies remain
-**research-only hypotheses**, never an approval of any spec's own §16 — no real trading strategy is
-live-eligible, every market-data provider (London Strategic Edge plus six Milestone 7 research candidates)
-remains adapter-boundary-only (no credentials, and for most, no published wire format either), the risk
-evaluator remains research-scoped only, the research promotion recommendation has **no path to a
-live-approval-equivalent state** (NG-06), the new Champion-Challenger framework has **no path to autonomous
-promotion** (every promotion requires a human-supplied identity, NG-06), the Paper Trading mode has **no
-path to a real broker order, live account, or notification delivery** (B-12 open), and there is still no
-live account sizing decision, live signals, AI agents, broker execution, frontend, automatic strategy
-promotion, or profitability claim anywhere in this repository.
+**DO_NOT_PROMOTE** recommendation — it never promotes anything itself. Milestone 15 remediated the
+post-Milestone-14 repository audit (DB-dependent test discovery, a general API import-boundary contract,
+cross-module metric consistency, structured risk-veto sub-reasons, `docs/23` broker-integration governance,
+real-data activation readiness, and deterministic holdout-unlock governance, ADR-0016) — see that
+milestone's own completion report (delivered in-session; not separately filed in this document). New this
+milestone, `edge` (ADR-0017) is a deterministic Edge Intelligence and Probability Calibration Engine: every
+completed trade becomes a permanent, immutable research observation, and this module computes exact
+calibration/edge/robustness statistics over those observations — no AI, no machine learning, no
+probabilistic randomness anywhere in it, and it never generates a trade, executes anything, modifies
+strategy logic, or promotes anything. All three strategies remain **research-only hypotheses**, never an
+approval of any spec's own §16 — no real trading strategy is live-eligible, every market-data provider
+(London Strategic Edge plus six Milestone 7 research candidates) remains adapter-boundary-only (no
+credentials, and for most, no published wire format either), the risk evaluator remains research-scoped
+only, the research promotion recommendation has **no path to a live-approval-equivalent state** (NG-06),
+the Champion-Challenger framework has **no path to autonomous promotion** (every promotion requires a
+human-supplied identity, NG-06), the Paper Trading mode has **no path to a real broker order, live account,
+or notification delivery** (B-12 open), and there is still no live account sizing decision, live signals, AI
+agents, broker execution, frontend, automatic strategy promotion, or profitability claim anywhere in this
+repository.
 
-**Verified end-to-end:** like Milestones 2–13, Milestone 14 was verified against a real, running
+**Verified end-to-end:** like every prior milestone, Milestone 16 was verified against a real, running
 PostgreSQL+TimescaleDB and Redis (`make up`), with all Alembic migrations applied (one new migration,
-`0018`, schema `challenger`/role `aurum_challenger`/tables `champions`/`challengers`/`challenger_events`)
-and the full test suite executed for real, twice, to confirm idempotency — see `apps/core/README.md`
-"Status" and the Milestone 14 completion report for the full breakdown, including what remains genuinely
-blocked or infrastructure-only rather than implemented (real trade data B-01, live alert delivery B-12,
-real broker/account B-04/B-05).
+`0021`, schema `edge`/role `aurum_edge`/table `edge_observations`) and the full test suite executed for
+real, twice, to confirm idempotency — see `apps/core/README.md` "Status" and the Milestone 16 completion
+report for the full breakdown, including what remains genuinely blocked or infrastructure-only rather than
+implemented (real trade data B-01, live alert delivery B-12, real broker/account B-04/B-05).
 
 ## What this repository contains right now
 
-- `docs/` — the approved documentation set, now including `docs/30` (Champion-Challenger Research Laboratory, new this milestone — **not** a `docs/05` §8 checklist item, see its own §1) alongside `docs/29` (Milestone 13), `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
-- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0015 approved; ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
+- `docs/` — the approved documentation set, now including `docs/31` (Edge Intelligence and Probability Calibration Engine, new this milestone — **not** a `docs/05` §8 checklist item, see its own §2) and `docs/23` (Broker Integration and Live Execution Governance, Milestone 15) alongside `docs/30` (Milestone 14), `docs/29` (Milestone 13), `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
+- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0017 approved; ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
 - `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding (unchanged this milestone — no new wire events were needed)
-- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged), `api` (unchanged), `marketdata` (unchanged), `intelligence` (unchanged), `research` (unchanged this milestone — `challenger` orchestrates it by direct call, never modifies it), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged), `shadow` (unchanged), `paper` (unchanged), and **`challenger` (entirely new)**: `champions.py`/`.challengers.py`/`.lifecycle.py`/`.validation_pipeline.py`/`.eligibility.py`/`.comparison.py`/`.promotion.py`/`.metrics.py`. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
-- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; one new migration this milestone (`0018_challenger_schema.py`, new schema/role/three tables) and one new import-linter contract (`challenger may not reach api/ai_gateway/signals/shadow/paper`, 17 total, all kept) — see each directory's README "Status" section
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged), `api` (unchanged), `marketdata` (unchanged), `intelligence` (unchanged), `research` (unchanged this milestone — holdout-unlock governance, `research.holdout_unlock`, was added Milestone 15), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged this milestone — `daily_loss_limit_detail` was added Milestone 15), `shadow` (unchanged), `paper` (unchanged), `challenger` (unchanged), and **`edge` (entirely new)**: `observations.py`/`.orb.py`/`.calibration.py`/`.metrics.py`/`.reports.py` — a deterministic trade-observation and probability-calibration engine with no import path to any other `aurum_core` module. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
+- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; one new migration this milestone (`0021_edge_schema.py`, new schema/role/one table) and one new import-linter contract (`edge is common-only`, 18 total, all kept) — see each directory's README "Status" section
 - MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
 
 ## Known blockers carried forward
@@ -55,7 +63,7 @@ real broker/account B-04/B-05).
 - **B-10 (news blackout rules):** open. Unchanged.
 - **B-11 (validation/promotion numeric gates):** unchanged this milestone (Milestone 11's status stands: further resolved, not closed). `challenger` is a new *consumer* of `docs/27`'s gates, not a new source of validated thresholds.
 - **B-12 (live alert delivery channel):** unchanged this milestone (Milestone 12's status stands: further informed by `docs/19`, not resolved — no notification channel exists anywhere in this repository).
-- **B-14 (broker integration choice):** unchanged this milestone. `challenger` has no import path to a broker adapter, `api`, `signals`, `shadow`, or `paper` (ADR-0015) — a structural, not merely documented, guarantee.
+- **B-14 (broker integration choice):** further informed, not resolved (Milestone 15, `docs/23`: selection criteria, unverified-facts disclosure, deployment stages, prohibitions, go/no-go checklist — no broker selected). `edge`, like `challenger`, has no import path to a broker adapter, `api`, `signals`, `shadow`, or `paper` — a structural, not merely documented, guarantee.
 
 ## Governing constraints (read before contributing anything)
 
@@ -77,16 +85,106 @@ real broker/account B-04/B-05).
 
 Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
 `import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
-`[tool.importlinter]` (17 contracts mirroring docs/03 §4 — one new this milestone, `challenger may not
-reach api/ai_gateway/signals/shadow/paper`), `infra/docker/core.Dockerfile`,
-`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (18 Alembic migrations — one new this
-milestone, `0018`, schema `challenger`/role `aurum_challenger`/tables `champions`/`challengers`/
-`challenger_events`). `make up && make check` has been run against a real Postgres+Timescale/Redis stack
-for this milestone, twice, to confirm idempotency: 1141 `apps/core` tests (76 new this milestone) + 208
-`packages/contracts` tests (unchanged — `packages/contracts` was not touched), both runs identical — see
-the Milestone 14 completion report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria
-checkboxes remain unchecked in docs/05 itself pending a documentation-owner sign-off pass, not because
-verification is outstanding.
+`[tool.importlinter]` (18 contracts mirroring docs/03 §4 — one new this milestone, `edge is
+common-only`), `infra/docker/core.Dockerfile`,
+`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (21 Alembic migrations — one new this
+milestone, `0021_edge_schema.py`, schema `edge`/role `aurum_edge`/table `edge_observations`). `make up &&
+make check` has been run against a real Postgres+Timescale/Redis stack for this milestone, twice, to
+confirm idempotency: 1337 `apps/core` tests (108 new this milestone) + 208 `packages/contracts` tests
+(unchanged — `packages/contracts` was not touched), both runs identical — see the Milestone 16 completion
+report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria checkboxes remain unchecked in
+docs/05 itself pending a documentation-owner sign-off pass, not because verification is outstanding.
+
+## Milestone 16 completion report
+
+**Scope**: the task explicitly named this milestone — build a deterministic Edge Intelligence and
+Probability Calibration Engine: not a trade generator, not an optimiser, not a promotion mechanism.
+"Every trade should become a research observation." Every mandatory source was read before any code was
+written: `docs/02`, `docs/03`, `docs/04`, `docs/05`, `docs/15`, `docs/17`, `docs/18`, `docs/23`, `docs/27`,
+`docs/28`, `docs/30`, and every ADR then in the repository (0001–0016), plus `pipeline`, `intelligence`
+(`regime.py`/`sessions.py`/`features.py`), `research.execution` (`TradeResult`), `strategies.opening_drive`
+(`rules.py`), and `challenger` (as the most recent architectural template) — checked specifically to confirm
+what already existed before writing a single new function.
+
+**Part 0 (honesty check, before any design)**: `docs/17`/`docs/18`'s feature and regime catalogues do not
+define order blocks, fair value gaps, SMT divergence, liquidity sweeps, premium/discount zones, or equal
+highs/lows, and `strategies.opening_drive` (`docs/25`, Milestone 8) is a different, single-window
+session-anchored drive/trigger detector, not a multi-timeframe classical Opening-Range-Breakout classifier
+with breakout/retest/false-breakout/confirmation/rejection vocabulary. Building new detectors for any of
+these would have been exactly the "invent behaviour"/"silently change existing architecture" the task
+brief's own instructions prohibited. Resolution: every such field on `EdgeObservation` is explicitly
+caller-supplied and optional — this module records what it is told, never what it infers, mirroring
+`docs/08`'s own precedent for `AccountState`/`PortfolioState`.
+
+**New module `aurum_core.edge` (ADR-0017, new schema `edge`)**: the same architectural decision made five
+times before at similar inflection points (`risk`/`research`, Milestone 4; `shadow`, Milestone 12; `paper`,
+Milestone 13; `challenger`, Milestone 14) — a new schema-owning module because no existing execution-model
+module (`research`/`paper`/`shadow`) is a natural home for a cross-cutting, execution-model-agnostic
+observation ledger. Deliberately the most restrictive import list of any module in this platform: `edge`
+imports only `common` (mirroring `registry`/`audit`'s own "stdlib+common-only" precedent, not
+`research`/`shadow`/`paper`/`challenger`'s broader lists), and no module currently imports `edge` back.
+
+**`observations.py` (new)**: `EdgeObservation`/`record_edge_observation` — append-only, immutable.
+`day_of_week`/`time_of_day_seconds` are always derived from `entry_time` (UTC); `outcome` is always derived
+from `r_multiple`'s sign — neither is ever separately caller-supplied, so a stored observation can never
+contradict its own timestamp or R value (the same "never trust redundant caller-supplied bookkeeping"
+discipline `research.experiments.create_experiment` already applies to `trial_number`). Every
+Smart-Money-Concept-style field and every ORB-specific field is optional, per Part 0 above.
+
+**`orb.py` (new)**: the closed ORB research vocabulary the task brief asked to be registered as "a
+first-class research setup" (5/15/30-minute variants; rejection types) — a named vocabulary, not an
+executable detector.
+
+**`calibration.py` (new)**: base rate, estimated probability, calibration ratio/error, Brier score, a
+bucketed reliability diagram (Expected/Maximum Calibration Error), a confidence distribution, and two-period
+probability/confidence drift — every function a pure, deterministic reduction over already-recorded
+observations, no fitting, no chart rendering. Population standard deviation (confidence drift) is computed
+in pure `Decimal` arithmetic rather than `statistics.pstdev`, which converts through `float` internally and
+would have silently broken this platform's bit-exact numeric determinism policy (ADR-0003/ADR-0010).
+
+**`metrics.py` (new)**: Expected Value/Expected R/Expectancy (one quantity, three task-brief names, computed
+once), win/loss rate, profit factor, payoff ratio, a research-only Kelly fraction (never wired into
+`risk.sizing`), Sharpe, Sortino, Ulcer Index, max drawdown, recovery factor, a closed-form risk-of-ruin
+approximation (Ralph Vince's symmetric-payoff formula, its asymmetric-payoff limitation explicitly
+documented), and three composite scores this module precisely defines itself (Sample Adequacy, Consistency,
+Confidence Score) — independently reimplemented from `research.metrics`'s own formulas (not imported —
+`edge` has no import path to `research`), the identical disclosed "different data shape, independent but
+parallel implementation" choice `paper.metrics`/`shadow.metrics` already made in Milestones 12/13.
+
+**`reports.py` (new)**: regime/session/weekday dependency breakdowns, a chronological-fold decay report, a
+two-period calibration-trend report, and two further composite scores that need those breakdowns to mean
+anything (Robustness Score, Edge Stability Score). Every report is structured data only — no recommendation,
+no verdict anywhere (task brief: "No recommendations. Only observations.").
+
+**Test coverage (108 new tests)**: `test_edge_observations.py` (23: recording, round-trip, derivation
+determinism, adversarial validation, listing/filtering/ordering), `test_edge_schema_grants.py` (6,
+append-only enforcement both directions), `test_edge_migration.py` (2, unique-constraint/autoincrement),
+`test_edge_import_boundary.py` (7, adversarial proof of the `edge is common-only` contract against synthetic
+packages, mirroring Milestone 15 Part B's approach), `test_edge_calibration.py` (24), `test_edge_metrics.py`
+(31), `test_edge_reports.py` (14), plus one new `test_config.py` case for `edge_database_url`.
+
+**File-by-file**: 2 new docs (`docs/31`, `docs/adr/adr-0017-edge-intelligence-and-probability-calibration-engine.md`),
+3 docs amended (`docs/03-system-architecture.md`, `docs/README.md`, `docs/adr/README.md`), 1 new production
+module (`edge/` — `db.py`, `models.py`, `observations.py`, `orb.py`, `calibration.py`, `metrics.py`,
+`reports.py`, `__init__.py`, `README.md`), 1 config file extended (`common/config.py` —
+`edge_database_url`), 1 new migration (`0021`), 1 new import-linter contract, 8 new test files (108 tests),
+and README updates (`edge/README.md` new, `apps/core/README.md`, this file, `docs/README.md`) — see `git
+status`/`git diff --stat` for the exact list. `research`, `risk`, `registry`, `intelligence`, `strategies`,
+`shadow`, `paper`, `challenger`, and `pipeline` are all **unchanged** by this milestone.
+
+**Remaining limitations, stated plainly**: no code path in `research.execution`/`paper.broker` calls
+`record_edge_observation` automatically on trade completion — every call in this milestone's own test suite
+is direct and explicit, proving the capability works, not that it is wired in anywhere yet; wiring it into
+the live trade-completion path is a deliberate, disclosed follow-up decision for a future milestone/ADR.
+Composite scores (Confidence/Edge/Consistency/Robustness/Edge Stability) are this module's own precisely
+documented definitions, not external or empirically validated standards. Kelly fraction and risk-of-ruin are
+textbook research figures, never sizing recommendations.
+
+**Every remaining blocker before live activation** (any strategy): B-01 (real vendor data), B-03 (spread),
+B-04/B-05 (real broker/account decision), B-06 (validation campaign against real data), B-07 (§16 approval
+sign-off), B-08 (Opening Drive's research half), B-09 (fill-model magnitudes), B-10 (news calendar), B-11
+(gates checked against real evidence), B-12 (live alert delivery channel), B-14 (broker integration choice —
+`edge` has no import path toward one). None resolved this milestone; none fabricated either.
 
 ## Milestone 14 completion report
 

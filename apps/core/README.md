@@ -1,4 +1,19 @@
-aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 17 contracts, all currently kept; Milestone 14 added one new contract, `challenger may not reach api/ai_gateway/signals/shadow/paper`). Schema ownership: docs/03 §3.
+aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/03 §4, enforced by import-linter (`apps/core/pyproject.toml` `[tool.importlinter]` — 18 contracts, all currently kept; Milestone 16 added one new contract, `edge is common-only`). Schema ownership: docs/03 §3.
+
+## Status (Milestone 16 — Edge Intelligence and Probability Calibration Engine)
+
+A new module, `edge` (ADR-0017), exists for the first time — a deterministic research engine that turns every completed trade into a permanent, immutable observation and computes exact statistics over those observations (probability calibration, edge/robustness metrics, recommendation-free reports). No AI, no LLM, no machine learning, no probabilistic randomness anywhere in this package. Summary (see `edge/README.md`'s own Status section for full detail):
+
+- **`docs/31-edge-intelligence-and-probability-calibration.md`** (new): every field, formula, limitation, and minimum-sample requirement this module implements, documented in full.
+- **`edge.observations`** (new): `EdgeObservation`/`record_edge_observation` — `day_of_week`/`time_of_day_seconds` always derived from `entry_time`, `outcome` always derived from `r_multiple`'s sign, never separately caller-supplied. Every Smart-Money-Concept-style field (order block, FVG, SMT, liquidity sweep, premium/discount, VWAP relationship, market structure state) and every ORB-specific field is optional and caller-supplied — **no detector for any of these exists anywhere in this codebase** (confirmed by reading `docs/17`/`docs/18` in full before writing any code); recording these fields does not imply this platform can compute them.
+- **`edge.orb`** (new): the closed ORB research vocabulary (5/15/30-minute variants, rejection types) the task brief asked to be registered as a first-class research setup — a vocabulary, not an executable detector.
+- **`edge.calibration`** (new): base rate, estimated probability, calibration ratio/error, Brier score, a bucketed reliability diagram (Expected/Maximum Calibration Error), a confidence distribution, and two-period probability/confidence drift.
+- **`edge.metrics`** (new): expectancy (one quantity under three task-brief names), win/loss rate, profit factor, payoff ratio, a research-only Kelly fraction (never wired into `risk.sizing`), Sharpe, Sortino, Ulcer Index, max drawdown, recovery factor, a closed-form risk-of-ruin approximation, and three composite scores this module precisely defines itself.
+- **`edge.reports`** (new): regime/session/weekday dependency breakdowns, a chronological decay report, a calibration-trend report, and two further composite scores (Robustness Score, Edge Stability Score) needing those breakdowns to mean anything. Every report is structured data only — no recommendation, no verdict.
+- **Migration `0021`** (new): schema `edge`, role `aurum_edge` (SELECT/INSERT only), one table `edge_observations`.
+- **Import boundary**: `edge` imports only `common` — the most restrictive import list of any module in this platform — and no module imports `edge` back (adversarially tested, `test_edge_import_boundary.py`).
+
+**Deliberately not built this milestone, disclosed, not an oversight:** no code path in `research.execution`/`paper.broker` calls `record_edge_observation` automatically on trade completion — that live-path wiring is a deferred follow-up decision for a future milestone, not something this one does quietly (modifying those two foundational, already-shipped execution engines without being separately asked to would be exactly the "silently change existing architecture" the task brief prohibited).
 
 ## Status (Milestone 14 — Champion-Challenger Research Laboratory)
 

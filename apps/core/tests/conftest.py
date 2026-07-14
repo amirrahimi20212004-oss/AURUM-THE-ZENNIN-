@@ -117,6 +117,9 @@ _DB_DEPENDENT_FILES = {
     "test_challenger_schema_grants.py",
     "test_challenger_migration.py",
     "test_cross_module_metrics_consistency.py",
+    "test_edge_observations.py",
+    "test_edge_schema_grants.py",
+    "test_edge_migration.py",
 }
 
 _SKIP_REASON = (

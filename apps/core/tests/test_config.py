@@ -40,6 +40,12 @@ def test_non_postgres_database_url_is_rejected() -> None:
         Settings(registry_database_url="sqlite:///not-allowed.db")
 
 
+def test_edge_database_url_defaults_to_its_own_role() -> None:
+    settings = Settings()
+    assert "aurum_edge" in settings.edge_database_url
+    assert settings.edge_database_url.startswith("postgresql+psycopg://")
+
+
 # --- Marketdata provider credentials (Milestone 15 Part F) -------------------
 
 
