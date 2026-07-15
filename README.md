@@ -1,7 +1,7 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
-Milestone 18 (Probability Decision Engine) implemented.**
+Milestone 19 (Execution Attribution and Realised Edge Decomposition) implemented.**
 Strategy/AI/risk logic remains gated by the Documentation Completion Checklist (docs/05 §8) and the
 blocker register B-01…B-14 (docs/01 §7); Trend Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone
 6), and Opening Drive (`docs/25`, Milestone 8) all have real implementations run through the Milestone 4
@@ -39,7 +39,15 @@ Beta-Binomial Bayesian model (`Beta(1, 1)` prior, posterior mean/variance in clo
 Beta-quantile inversion) and a normal-approximation confidence interval that narrows with sample size and
 widens with poor calibration. It owns no schema, table, or migration — a pure computation layer, the first
 module in this platform to import `edge` (read-only). Below its own minimum sample threshold, every
-probability-shaped output is `None`, never fabricated. All three strategies remain **research-only hypotheses**, never an
+probability-shaped output is `None`, never fabricated. New this milestone, `execution_analysis` (ADR-0020)
+is a deterministic analytical layer — **not an AI, never alters execution behaviour** — explaining exactly
+where a completed trade's realised R came from and where it was lost: a six-step waterfall (Expected Edge →
+Spread → Slippage → Commission → Financing → Timing → Net Realised Edge) that telescopes to the ground-truth
+realised R *exactly*, in exact `Decimal` arithmetic, with "Timing" as a disclosed residual rather than a
+fabricated precise attribution for the unexplained remainder. It owns no schema of its own either, and has
+no import path to `research`/`paper`/`risk` at all — its one input, `TradeExecutionRecord`, is an explicitly
+caller-assembled shape, since no `CostModel` value or confirmed financing rate is persisted anywhere
+queryable in this platform. All three strategies remain **research-only hypotheses**, never an
 approval of any spec's own §16 — no real trading strategy is live-eligible, every market-data provider
 (London Strategic Edge plus six Milestone 7 research candidates) remains adapter-boundary-only (no
 credentials, and for most, no published wire format either), the risk evaluator remains research-scoped
@@ -50,20 +58,21 @@ or notification delivery** (B-12 open), and there is still no live account sizin
 agents, broker execution, frontend, automatic strategy promotion, or profitability claim anywhere in this
 repository.
 
-**Verified end-to-end:** like every prior milestone, Milestone 18 was verified against a real, running
-PostgreSQL+TimescaleDB and Redis (`make up`), with Alembic unchanged at Milestone 17's `0022` (`probability`
-needs no migration of its own; `alembic current == heads == 0022`) and the full test suite executed for
-real, twice, to confirm idempotency — see `apps/core/README.md` "Status" and the Milestone 18 completion
-report for the full breakdown, including what remains genuinely blocked or infrastructure-only rather than
-implemented (real trade data B-01, live alert delivery B-12, real broker/account B-04/B-05).
+**Verified end-to-end:** like every prior milestone, Milestone 19 was verified against a real, running
+PostgreSQL+TimescaleDB and Redis (`make up`), with Alembic unchanged at Milestone 17's `0022`
+(`execution_analysis` needs no migration of its own, exactly like `probability` before it; `alembic current
+== heads == 0022`) and the full test suite executed for real, twice, to confirm idempotency — see
+`apps/core/README.md` "Status" and the Milestone 19 completion report for the full breakdown, including what
+remains genuinely blocked or infrastructure-only rather than implemented (real trade data B-01, live alert
+delivery B-12, real broker/account B-04/B-05).
 
 ## What this repository contains right now
 
-- `docs/` — the approved documentation set, now including `docs/32` (Probability Decision Engine, new this milestone — **not** a `docs/05` §8 checklist item, see its own §2), `docs/31` (Edge Intelligence and Probability Calibration Engine, Milestone 16, amended Milestone 17 with the evidence pipeline §8–§9) and `docs/23` (Broker Integration and Live Execution Governance, Milestone 15) alongside `docs/30` (Milestone 14), `docs/29` (Milestone 13), `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
-- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0019 approved (ADR-0019 new this milestone); ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
+- `docs/` — the approved documentation set, now including `docs/33` (Execution Attribution and Realised Edge Decomposition, new this milestone, filed as `docs/33` since the task brief's own requested `docs/32` slot was already taken by `docs/32-probability-engine.md` — **not** a `docs/05` §8 checklist item, see its own §2), `docs/31` (Edge Intelligence and Probability Calibration Engine, Milestone 16, amended Milestone 17 with the evidence pipeline §8–§9) and `docs/23` (Broker Integration and Live Execution Governance, Milestone 15) alongside `docs/30` (Milestone 14), `docs/29` (Milestone 13), `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
+- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0020 approved (ADR-0020 new this milestone); ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
 - `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding (unchanged this milestone — no new wire events were needed)
-- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged), `api` (unchanged), `marketdata` (unchanged), `intelligence` (unchanged), `research` (unchanged), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged), `shadow` (unchanged), `paper` (unchanged), `challenger` (unchanged), `edge` (unchanged this milestone except its own `__init__.py` export list — see below), and **`probability`** (entirely new): `bayesian.py`/`.confidence.py`/`.calibration.py`/`.statistics.py`/`.filters.py`/`.validation.py`/`.engine.py`/`.reports.py`/`.models.py` — a deterministic Beta-Binomial Bayesian win-probability engine with no schema of its own, importing only `common`/`edge` (read-only). `edge/__init__.py` gained the re-exports (`edge.evidence`, the Milestone 17 `edge.reports` additions) it should already have had — a genuine gap found and fixed, not a behaviour change. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
-- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; **no new migration this milestone** (`probability` owns no schema) and one new import-linter contract (`probability may not directly import anything beyond common/edge`, 19 total, all kept) — see each directory's README "Status" section
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged), `api` (unchanged), `marketdata` (unchanged), `intelligence` (unchanged), `research` (unchanged — no import path exists from `execution_analysis` to it), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged), `shadow` (unchanged), `paper` (unchanged — no import path exists from `execution_analysis` to it either), `challenger` (unchanged), `edge` (unchanged), `probability` (unchanged), and **`execution_analysis`** (entirely new): `models.py`/`.execution_costs.py`/`.attribution.py`/`.quality.py`/`.filters.py`/`.reports.py`/`.validation.py` — a deterministic per-trade cost-attribution and waterfall-decomposition engine with no schema of its own, importing only `common`/`edge` (read-only, evidence-grading reuse only). `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
+- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; **no new migration this milestone** (`execution_analysis` owns no schema, like `probability` before it) and one new import-linter contract (`execution_analysis may not directly import anything beyond common/edge`, 20 total, all kept) — see each directory's README "Status" section
 - MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
 
 ## Known blockers carried forward
@@ -78,7 +87,7 @@ implemented (real trade data B-01, live alert delivery B-12, real broker/account
 - **B-10 (news blackout rules):** open. Unchanged.
 - **B-11 (validation/promotion numeric gates):** unchanged this milestone (Milestone 11's status stands: further resolved, not closed). `challenger` is a new *consumer* of `docs/27`'s gates, not a new source of validated thresholds.
 - **B-12 (live alert delivery channel):** unchanged this milestone (Milestone 12's status stands: further informed by `docs/19`, not resolved — no notification channel exists anywhere in this repository).
-- **B-14 (broker integration choice):** further informed, not resolved (Milestone 15, `docs/23`: selection criteria, unverified-facts disclosure, deployment stages, prohibitions, go/no-go checklist — no broker selected). `edge`, like `challenger`, has no import path to a broker adapter, `api`, `signals`, or `shadow` — a structural, not merely documented, guarantee; its Milestone 17 widening to `research`/`paper` is read-only (a pull), never a call in the other direction. `probability` (Milestone 18) has no import path to `risk` either — "Risk Profile" conditioning is honestly unavailable from `EdgeObservation` today (see the Milestone 18 completion report), not silently worked around.
+- **B-14 (broker integration choice):** further informed, not resolved (Milestone 15, `docs/23`: selection criteria, unverified-facts disclosure, deployment stages, prohibitions, go/no-go checklist — no broker selected). `edge`, like `challenger`, has no import path to a broker adapter, `api`, `signals`, or `shadow` — a structural, not merely documented, guarantee; its Milestone 17 widening to `research`/`paper` is read-only (a pull), never a call in the other direction. `probability` (Milestone 18) has no import path to `risk` either — "Risk Profile" conditioning is honestly unavailable from `EdgeObservation` today (see the Milestone 18 completion report), not silently worked around. `execution_analysis` (Milestone 19) has no import path to `research`/`paper`/`risk` at all — no `CostModel` value or confirmed financing rate is persisted anywhere in this platform to read autonomously (see the Milestone 19 completion report).
 
 ## Governing constraints (read before contributing anything)
 
@@ -100,15 +109,150 @@ implemented (real trade data B-01, live alert delivery B-12, real broker/account
 
 Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
 `import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
-`[tool.importlinter]` (19 contracts mirroring docs/03 §4 — one new this milestone, `probability may not
-directly import anything beyond common/edge`), `infra/docker/core.Dockerfile`,
+`[tool.importlinter]` (20 contracts mirroring docs/03 §4 — one new this milestone, `execution_analysis may
+not directly import anything beyond common/edge`), `infra/docker/core.Dockerfile`,
 `infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (22 Alembic migrations, unchanged this
-milestone — `probability` owns no schema, so no new migration was needed). `make up && make check` has been
-run against a real Postgres+Timescale/Redis stack for this milestone, twice, to confirm idempotency: 1503
-`apps/core` tests (115 new this milestone) + 208 `packages/contracts` tests (unchanged — `packages/contracts`
-was not touched), both runs identical — see the Milestone 18 completion report for the full breakdown.
-docs/05 Phase 1 and Phase 2 exit-criteria checkboxes remain unchecked in docs/05 itself pending a
-documentation-owner sign-off pass, not because verification is outstanding.
+milestone — `execution_analysis` owns no schema, so no new migration was needed). `make up && make check`
+has been run against a real Postgres+Timescale/Redis stack for this milestone, twice, to confirm
+idempotency: 1618 `apps/core` tests (115 new this milestone) + 208 `packages/contracts` tests (unchanged —
+`packages/contracts` was not touched), both runs identical — see the Milestone 19 completion report for the
+full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria checkboxes remain unchecked in docs/05 itself
+pending a documentation-owner sign-off pass, not because verification is outstanding.
+
+## Milestone 19 completion report
+
+**Scope**: the task explicitly named this milestone — build an institutional-grade execution attribution
+engine (**not an AI**) that explains exactly where realised performance came from and where it was lost:
+spread, slippage, commission, financing, and execution timing, per completed trade and in aggregate. Explicit
+stop conditions: read every named doc and ADR before writing code; do not commit; produce a completion
+report; verify everything twice; no AI/ML/strategy changes/broker-execution changes/automatic optimisation;
+stay completely deterministic. Every mandatory source was read before any code was written: `docs/02`,
+`docs/03`, `docs/04`, `docs/05`, `docs/15`, `docs/17`, `docs/18`, `docs/23`, `docs/27`, `docs/28`, `docs/30`,
+`docs/31`, and every ADR (0001–0019); `docs/11` (the deterministic backtest execution/cost model this module
+attributes costs against) and `research.execution`/`paper.ledger`/`research.experiments`'s complete
+implementations were also read in full, since they define exactly what data this milestone could and could
+not autonomously access.
+
+### Architecture decisions
+
+- **Schema-less design**, identical precedent to `probability` (Milestone 18): `execution_analysis` owns no
+  Postgres schema, role, table, or migration — every function is a pure reduction over an already-supplied
+  `TradeExecutionRecord` list. `alembic heads` is unchanged from Milestone 17's `0022`.
+- **Two genuine platform facts, discovered by reading source before any design work, drove the entire input
+  model**: (1) no `CostModel`/`CostAssumptions` value (spread, slippage, commission) is persisted anywhere
+  queryable in this platform — `research.experiments.ExperimentRecord.execution_model_version` records only
+  a version *string*, never the concrete numbers a run actually used, and `paper.session.PaperSession.
+  cost_assumptions_ref` is a content-addressed reference, not the raw figures; (2) no confirmed overnight-
+  financing/swap rate exists for any broker this platform has evaluated — `paper.ledger.record_swap_charge`'s
+  own docstring states this directly. Because of both facts, `TradeExecutionRecord` is an explicitly
+  caller-assembled input, never autonomously read from `research`/`paper` — this module has no import path to
+  either, or to `risk`.
+- **`execution_analysis` imports only `common`/`edge`**, for exactly one reason: reusing `edge.evidence.
+  evaluate_evidence_status` rather than reimplementing the identical SUPPORTED/UNSUPPORTED/INSUFFICIENT_SAMPLE
+  grading a third time. It does not consume `EdgeObservation` fields directly, and is deliberately forbidden
+  from importing `probability` too — the two analytical modules over `edge` are independent siblings, not a
+  chain.
+- **Gross vs. net R, precisely**: `net_r` (caller-supplied, ground truth) is already net of every cost the
+  source execution engine actually applied, since spread/slippage are baked into the realised fill price
+  itself (`docs/11` §5: spread "charged once per round-trip trade, applied as a worse entry fill") — `gross_r`
+  therefore adds back only commission and financing, never spread/slippage, which have no separate ledger
+  line in this platform's own execution model.
+- **The six-step waterfall telescopes to `net_r` exactly, by construction**: `timing_r` is defined as the
+  precise residual that makes `Expected Edge - Spread - Slippage - Commission - Financing - Timing ==
+  Net Realised Edge` hold in exact `Decimal` arithmetic — proven directly by test, never a fabricated precise
+  attribution for effects (gap risk, ordering effects) this platform's OHLC-only data model cannot separate
+  further.
+- **Missing-cost handling ("never fabricate values")**: a `None` cost component contributes zero to any
+  aggregate (a disclosed, deliberate treatment — an unrecorded cost is treated as a known, honestly-absent
+  fact, never a guessed magnitude), but the field itself always remains `None` in the output, so a reader can
+  always distinguish "zero cost" from "unknown cost."
+- **"Execution quality" and "edge retention" are two distinct, never-conflated lenses**: quality
+  (`execution_stability`) measures cost *consistency*; edge retention (`average_edge_retained_pct`) measures
+  cost *magnitude* survival — a strategy can score well on one and poorly on the other, and the two ranking
+  questions the task brief names separately are answered by two different metrics accordingly.
+
+### Files added
+
+- `apps/core/src/aurum_core/execution_analysis/` (new module, 9 files): `__init__.py`, `README.md`,
+  `models.py`, `execution_costs.py`, `attribution.py`, `quality.py`, `filters.py`, `reports.py`,
+  `validation.py`.
+- `apps/core/tests/test_execution_analysis_models.py` (16 tests), `test_execution_analysis_execution_costs.py`
+  (23), `test_execution_analysis_attribution.py` (7), `test_execution_analysis_quality.py` (23),
+  `test_execution_analysis_filters.py` (14), `test_execution_analysis_reports.py` (19),
+  `test_execution_analysis_import_boundary.py` (13).
+- `docs/33-execution-attribution-and-edge-decomposition.md`,
+  `docs/adr/adr-0020-execution-attribution-and-edge-decomposition.md`.
+
+### Files modified
+
+- `apps/core/pyproject.toml` — one new import-linter contract (`execution_analysis may not directly import
+  anything beyond common/edge`).
+- `docs/03-system-architecture.md` — §2 Mermaid diagram gains an `EXECUTION_ANALYSIS` node with one read-only
+  arrow into `EDGE`; §3 module table; §4 import matrix.
+- `docs/README.md`, `docs/adr/README.md`, `apps/core/README.md`, root `README.md` (this document).
+
+**No other module's production code was touched** — confirmed by `git status`: the diff touches only the new
+`execution_analysis` module, its tests, the import-linter config, and documentation. `research.execution`,
+`paper.ledger`, `paper.broker`, `risk`, and every strategy remain byte-for-byte unchanged.
+
+### Migrations
+
+**None.** `execution_analysis` owns no schema, role, or table — `alembic heads` remains `0022` (Milestone
+17's own migration), confirmed unchanged by this milestone.
+
+### Tests added
+
+115 new tests this milestone (1503 → 1618 `apps/core` tests): every cost formula (gross/net R, expected edge,
+execution efficiency/edge retained %, zero-cost and high-cost trades, missing commission, missing financing),
+the waterfall's telescoping identity (proven directly, including the missing-expected-price-anchor case where
+`timing_r` is honestly `None`), every quality statistic (including a partial-fill scenario proving this
+module's own graceful, non-crashing handling of a concept `docs/11` §6 confirms this platform never actually
+models), all eight conditioning dimensions, every conditional and ranking report (including the two
+subtly-distinct "no known cost" vs. "zero net R" scenarios that separately null out different rankings),
+model validation, and an adversarial import-boundary proof (direct-vs-transitive `allow_indirect_imports`
+distinction, plus proving `probability` itself is caught as a forbidden import). No test is skipped; no
+assertion is weakened to pass.
+
+### Documentation updated
+
+`docs/33` (new — every formula, the waterfall, evidence rules, honesty disclosures, a worked example),
+`docs/03` (§2 diagram, §3 module table, §4 import matrix), `docs/README.md`, `docs/adr/README.md`,
+`docs/adr/adr-0020-...md` (new), `apps/core/README.md`, `apps/core/src/aurum_core/execution_analysis/
+README.md` (new), root `README.md` (this document). **`docs/05` was deliberately left untouched** — same
+disclosed precedent Milestones 13/14/16/17/18 already set: it names no bonus-capability deliverable, so it is
+not retrofitted after the fact.
+
+### Verification results
+
+- `make up`: clean (Postgres+Timescale/Redis containers healthy, migrations applied, unchanged at `0022`).
+- `alembic current` == `alembic heads` == `0022` (unchanged from Milestone 18).
+- `make check`, run twice: **identical results both runs — 1618 `apps/core` tests + 208 `packages/contracts`
+  tests passed.** `black`/`ruff`/`mypy --strict` clean; `lint-imports`: **20 contracts kept, 0 broken.**
+- `git status` reviewed before and after — the diff touches only the new `execution_analysis` module, its
+  tests, the import-linter config, and documentation; no other module's production code changed.
+- Secret scan (`grep` for API-key/secret/password/private-key/AWS-key patterns) across every new/modified
+  file: clean.
+
+### Remaining limitations / honest assessment
+
+- **No `CostModel`/financing values are ever autonomously discovered by this module.** Every cost field on
+  `TradeExecutionRecord` is optional and individually gradeable; this module cannot detect or flag a caller
+  who supplies an *incorrect* cost figure — it trusts its input exactly as every other deterministic module in
+  this platform trusts its own caller-supplied facts.
+- **Partial fills remain undecomposed** — `docs/11` §6 already discloses that this platform's own execution
+  model does not simulate them; `TradeExecutionRecord.requested_size`/`.filled_size` exist for forward
+  compatibility only, and no cost computation depends on them.
+- **`timing_r` is a residual, not a decomposed cause** — a large `timing_r` says "the four named costs do not
+  explain this trade's outcome," never *why*; attributing timing precisely would require order-book/tick data
+  this platform's OHLC-only data model does not have.
+- **Execution stability/quality are this module's own definitions** — no external institutional-TCA standard
+  is claimed; the formulae are stated precisely (`docs/33` §6) specifically so they are checkable and
+  falsifiable, not asserted as authoritative.
+- **`docs/05` intentionally not touched** — consistent with, not a deviation from, five prior milestones' own
+  precedent.
+- **Filed as `docs/33`, not the task brief's own requested `docs/32`** — that slot was already taken by
+  `docs/32-probability-engine.md` (Milestone 18, approved in an earlier session); disclosed in the document's
+  own header note rather than silently renumbering or overwriting an already-approved document.
 
 ## Milestone 18 completion report
 

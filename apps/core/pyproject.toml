@@ -240,6 +240,31 @@ forbidden_modules = [
 allow_indirect_imports = "True"
 
 [[tool.importlinter.contracts]]
+# Milestone 19: execution_analysis is an analytical layer that reads
+# `edge`'s already-persisted observations, read-only, through `edge`'s
+# own public interface -- for evidence-grading reuse only (`edge.
+# evidence.evaluate_evidence_status`); it does not consume `EdgeObservation`
+# fields directly (its own input, `TradeExecutionRecord`, is an
+# explicitly caller-assembled shape -- see `execution_analysis.models`'
+# own honesty note on why: no `CostModel` value and no confirmed
+# financing rate is persisted anywhere in this platform). `edge` itself
+# is not modified to call into `execution_analysis`. `allow_indirect_
+# imports` is required for the identical structural reason `probability`'s
+# own contract above needs it.
+name = "execution_analysis may not directly import anything beyond common/edge"
+type = "forbidden"
+source_modules = ["aurum_core.execution_analysis"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+    "aurum_core.shadow", "aurum_core.paper", "aurum_core.challenger",
+    "aurum_core.probability",
+]
+allow_indirect_imports = "True"
+
+[[tool.importlinter.contracts]]
 name = "registry is stdlib+common-only"
 type = "forbidden"
 source_modules = ["aurum_core.registry"]
