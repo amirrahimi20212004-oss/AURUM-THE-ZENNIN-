@@ -189,8 +189,11 @@ forbidden_modules = [
 # one-directional dependency. `shadow` stays forbidden: shadow never
 # simulates a fill (ADR-0013's own core guarantee) and has no realised
 # R-multiple/outcome to observe -- there is nothing architecturally
-# appropriate to ingest from it (docs/31 §3, ADR-0018). No module
-# imports `edge` either.
+# appropriate to ingest from it (docs/31 §3, ADR-0018). Milestone 18
+# (ADR-0019) adds the first module that imports `edge`: `probability`
+# reads `edge`'s already-computed observations/metrics/calibration/
+# evidence-grading read-only, through `edge`'s own public interface,
+# and `edge` does not import `probability` back -- still one-directional.
 name = "edge may not directly import anything beyond common/research/paper"
 type = "forbidden"
 source_modules = ["aurum_core.edge"]
@@ -208,6 +211,32 @@ forbidden_modules = [
 # situation (that contract, further down this file, uses the same
 # flag for the same reason: research transitively reaches marketdata
 # via intelligence).
+allow_indirect_imports = "True"
+
+[[tool.importlinter.contracts]]
+# Milestone 18: probability is a deterministic statistical engine that
+# reads `edge`'s already-persisted observations/metrics/calibration/
+# evidence-grading -- read-only, through `edge`'s own public interface
+# (`edge/__init__.py`), never a submodule of `edge` directly. `edge`
+# itself is not modified to call into `probability`. `allow_indirect_
+# imports` is required for the identical structural reason `edge`'s
+# own contract above needs it: `edge` (which `probability` may import)
+# itself legitimately, transitively reaches `research`/`paper` and,
+# through those, `pipeline`/`intelligence`/`strategies`/`risk`/
+# `registry`/`audit` -- `probability -> edge -> research -> pipeline`
+# is exactly as legitimate a transitive path as `edge -> research ->
+# pipeline` already is, and must not be flagged as broken merely
+# because `probability` sits one hop further out.
+name = "probability may not directly import anything beyond common/edge"
+type = "forbidden"
+source_modules = ["aurum_core.probability"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+    "aurum_core.shadow", "aurum_core.paper", "aurum_core.challenger",
+]
 allow_indirect_imports = "True"
 
 [[tool.importlinter.contracts]]

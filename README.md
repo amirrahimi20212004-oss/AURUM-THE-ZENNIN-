@@ -1,7 +1,7 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
-Milestone 17 (Deterministic Edge Observation Integration and Evidence Pipeline) implemented.**
+Milestone 18 (Probability Decision Engine) implemented.**
 Strategy/AI/risk logic remains gated by the Documentation Completion Checklist (docs/05 §8) and the
 blocker register B-01…B-14 (docs/01 §7); Trend Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone
 6), and Opening Drive (`docs/25`, Milestone 8) all have real implementations run through the Milestone 4
@@ -32,8 +32,14 @@ trade returns the identical observation, never a duplicate), validated (fails lo
 outcomes, blank lineage, inconsistent timestamps, duplicate fingerprints — never silently repairs), and
 `shadow`-excluded by design (shadow never simulates a fill, so there is nothing terminal to observe). Every
 metric now also exposes a SUPPORTED/UNSUPPORTED/INSUFFICIENT_SAMPLE evidence status (`edge.evidence`), and
-`edge.reports` gains Strategy/Setup/ORB-Type/Confidence-Bucket/Sample-Size dependency reports. All three
-strategies remain **research-only hypotheses**, never an
+`edge.reports` gains Strategy/Setup/ORB-Type/Confidence-Bucket/Sample-Size dependency reports. New this
+milestone, `probability` (ADR-0019) is a deterministic statistical engine — **not an AI** — that estimates
+the probability a completed setup wins, purely from `edge`'s already-persisted observations: a closed-form
+Beta-Binomial Bayesian model (`Beta(1, 1)` prior, posterior mean/variance in closed form, no numerical
+Beta-quantile inversion) and a normal-approximation confidence interval that narrows with sample size and
+widens with poor calibration. It owns no schema, table, or migration — a pure computation layer, the first
+module in this platform to import `edge` (read-only). Below its own minimum sample threshold, every
+probability-shaped output is `None`, never fabricated. All three strategies remain **research-only hypotheses**, never an
 approval of any spec's own §16 — no real trading strategy is live-eligible, every market-data provider
 (London Strategic Edge plus six Milestone 7 research candidates) remains adapter-boundary-only (no
 credentials, and for most, no published wire format either), the risk evaluator remains research-scoped
@@ -44,21 +50,20 @@ or notification delivery** (B-12 open), and there is still no live account sizin
 agents, broker execution, frontend, automatic strategy promotion, or profitability claim anywhere in this
 repository.
 
-**Verified end-to-end:** like every prior milestone, Milestone 17 was verified against a real, running
-PostgreSQL+TimescaleDB and Redis (`make up`), with all Alembic migrations applied (one new migration,
-`0022`, additive columns/constraints on `edge.edge_observations`; `alembic current == heads == 0022`) and
-the full test suite executed for real, twice, to confirm idempotency — see `apps/core/README.md` "Status"
-and the Milestone 17 completion report for the full breakdown, including what remains genuinely blocked or
-infrastructure-only rather than implemented (real trade data B-01, live alert delivery B-12, real
-broker/account B-04/B-05).
+**Verified end-to-end:** like every prior milestone, Milestone 18 was verified against a real, running
+PostgreSQL+TimescaleDB and Redis (`make up`), with Alembic unchanged at Milestone 17's `0022` (`probability`
+needs no migration of its own; `alembic current == heads == 0022`) and the full test suite executed for
+real, twice, to confirm idempotency — see `apps/core/README.md` "Status" and the Milestone 18 completion
+report for the full breakdown, including what remains genuinely blocked or infrastructure-only rather than
+implemented (real trade data B-01, live alert delivery B-12, real broker/account B-04/B-05).
 
 ## What this repository contains right now
 
-- `docs/` — the approved documentation set, now including `docs/31` (Edge Intelligence and Probability Calibration Engine, Milestone 16, amended this milestone with the evidence pipeline §8–§9 — **not** a `docs/05` §8 checklist item, see its own §2) and `docs/23` (Broker Integration and Live Execution Governance, Milestone 15) alongside `docs/30` (Milestone 14), `docs/29` (Milestone 13), `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
-- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0018 approved (ADR-0018 new this milestone); ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
+- `docs/` — the approved documentation set, now including `docs/32` (Probability Decision Engine, new this milestone — **not** a `docs/05` §8 checklist item, see its own §2), `docs/31` (Edge Intelligence and Probability Calibration Engine, Milestone 16, amended Milestone 17 with the evidence pipeline §8–§9) and `docs/23` (Broker Integration and Live Execution Governance, Milestone 15) alongside `docs/30` (Milestone 14), `docs/29` (Milestone 13), `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
+- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0019 approved (ADR-0019 new this milestone); ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
 - `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding (unchanged this milestone — no new wire events were needed)
-- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged), `api` (unchanged), `marketdata` (unchanged), `intelligence` (unchanged), `research` (unchanged this milestone — read-only from `edge`, no code inside `research` itself changed), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged), `shadow` (unchanged — deliberately excluded from ingestion), `paper` (unchanged this milestone — read-only from `edge`, no code inside `paper` itself changed), `challenger` (unchanged), and **`edge`** (Milestone 16, extended this milestone): `observations.py`/`.orb.py`/`.calibration.py`/`.metrics.py`/`.reports.py` (all extended) plus two new submodules, `.ingestion.py` (the pull-based, idempotent evidence pipeline from `research`/`paper`) and `.evidence.py` (SUPPORTED/UNSUPPORTED/INSUFFICIENT_SAMPLE grading) — `edge` now imports `research`/`paper` (read-only) in addition to `common`, still the only module besides `research→marketdata` with a documented direct-vs-transitive import exception. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
-- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; one new migration this milestone (`0022_edge_observations_lineage_fields.py`, additive columns/constraints on `edge.edge_observations`, no new schema/role) and one modified import-linter contract (`edge may not directly import anything beyond common/research/paper`, 18 total, all kept) — see each directory's README "Status" section
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged), `api` (unchanged), `marketdata` (unchanged), `intelligence` (unchanged), `research` (unchanged), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged), `shadow` (unchanged), `paper` (unchanged), `challenger` (unchanged), `edge` (unchanged this milestone except its own `__init__.py` export list — see below), and **`probability`** (entirely new): `bayesian.py`/`.confidence.py`/`.calibration.py`/`.statistics.py`/`.filters.py`/`.validation.py`/`.engine.py`/`.reports.py`/`.models.py` — a deterministic Beta-Binomial Bayesian win-probability engine with no schema of its own, importing only `common`/`edge` (read-only). `edge/__init__.py` gained the re-exports (`edge.evidence`, the Milestone 17 `edge.reports` additions) it should already have had — a genuine gap found and fixed, not a behaviour change. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
+- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; **no new migration this milestone** (`probability` owns no schema) and one new import-linter contract (`probability may not directly import anything beyond common/edge`, 19 total, all kept) — see each directory's README "Status" section
 - MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
 
 ## Known blockers carried forward
@@ -73,7 +78,7 @@ broker/account B-04/B-05).
 - **B-10 (news blackout rules):** open. Unchanged.
 - **B-11 (validation/promotion numeric gates):** unchanged this milestone (Milestone 11's status stands: further resolved, not closed). `challenger` is a new *consumer* of `docs/27`'s gates, not a new source of validated thresholds.
 - **B-12 (live alert delivery channel):** unchanged this milestone (Milestone 12's status stands: further informed by `docs/19`, not resolved — no notification channel exists anywhere in this repository).
-- **B-14 (broker integration choice):** further informed, not resolved (Milestone 15, `docs/23`: selection criteria, unverified-facts disclosure, deployment stages, prohibitions, go/no-go checklist — no broker selected). `edge`, like `challenger`, has no import path to a broker adapter, `api`, `signals`, or `shadow` — a structural, not merely documented, guarantee; its Milestone 17 widening to `research`/`paper` is read-only (a pull), never a call in the other direction.
+- **B-14 (broker integration choice):** further informed, not resolved (Milestone 15, `docs/23`: selection criteria, unverified-facts disclosure, deployment stages, prohibitions, go/no-go checklist — no broker selected). `edge`, like `challenger`, has no import path to a broker adapter, `api`, `signals`, or `shadow` — a structural, not merely documented, guarantee; its Milestone 17 widening to `research`/`paper` is read-only (a pull), never a call in the other direction. `probability` (Milestone 18) has no import path to `risk` either — "Risk Profile" conditioning is honestly unavailable from `EdgeObservation` today (see the Milestone 18 completion report), not silently worked around.
 
 ## Governing constraints (read before contributing anything)
 
@@ -95,17 +100,160 @@ broker/account B-04/B-05).
 
 Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
 `import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
-`[tool.importlinter]` (18 contracts mirroring docs/03 §4 — one modified this milestone, `edge may not
-directly import anything beyond common/research/paper`, widened from Milestone 16's `edge is
-common-only`), `infra/docker/core.Dockerfile`,
-`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (22 Alembic migrations — one new this
-milestone, `0022_edge_observations_lineage_fields.py`, additive columns/constraints on the existing
-`edge`/`aurum_edge`/`edge_observations` schema/role/table, no new schema). `make up && make check` has been
-run against a real Postgres+Timescale/Redis stack for this milestone, twice, to confirm idempotency: 1388
-`apps/core` tests (51 new this milestone) + 208 `packages/contracts` tests (unchanged — `packages/contracts`
-was not touched), both runs identical — see the Milestone 17 completion report for the full breakdown.
+`[tool.importlinter]` (19 contracts mirroring docs/03 §4 — one new this milestone, `probability may not
+directly import anything beyond common/edge`), `infra/docker/core.Dockerfile`,
+`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (22 Alembic migrations, unchanged this
+milestone — `probability` owns no schema, so no new migration was needed). `make up && make check` has been
+run against a real Postgres+Timescale/Redis stack for this milestone, twice, to confirm idempotency: 1503
+`apps/core` tests (115 new this milestone) + 208 `packages/contracts` tests (unchanged — `packages/contracts`
+was not touched), both runs identical — see the Milestone 18 completion report for the full breakdown.
 docs/05 Phase 1 and Phase 2 exit-criteria checkboxes remain unchecked in docs/05 itself pending a
 documentation-owner sign-off pass, not because verification is outstanding.
+
+## Milestone 18 completion report
+
+**Scope**: the task explicitly named this milestone — build the Probability Decision Engine, a deterministic
+statistical engine (**not an AI**) estimating the probability a completed setup wins before its stop, purely
+from historical `EdgeObservation`s already stored in `edge`. Explicitly required: no fabricated probability
+below a statistically sufficient sample; deterministic Bayesian updating with every equation documented; a
+confidence engine that widens with weak evidence and narrows with strong evidence; conditional probabilities
+across eight named dimensions; deterministic ranking reports; comprehensive adversarial tests; pure
+statistical inference only — no AI, no LLM, no neural networks, no machine learning, no optimisation, no
+prediction models, no probabilistic randomness anywhere. Every mandatory source was read before any code was
+written: `docs/02`, `docs/03`, `docs/04`, `docs/05`, `docs/15`, `docs/17`, `docs/18`, `docs/23`, `docs/27`,
+`docs/30`, `docs/31`, and every ADR (0001–0018).
+
+### Architecture decisions
+
+- **Schema-less design.** `probability` owns no Postgres schema, role, table, or migration — every function
+  is a pure reduction over an `EdgeObservation` list a caller already has, identical in shape to `edge.
+  calibration`/`edge.metrics`/`edge.reports` themselves (none of which have their own table either, they
+  read `edge.edge_observations` on demand). `alembic heads` is unchanged from Milestone 17's `0022`; no
+  migration `0023` was created.
+- **`probability` imports `edge`, read-only.** The first module in this platform to import `edge` — a
+  one-directional dependency (`edge` is not modified to call into `probability`, and `probability` opens no
+  database connection of its own at all). The import-linter contract needs `allow_indirect_imports = "True"`
+  for the identical structural reason `edge`'s own contract already needs it: `edge` itself transitively
+  reaches `research`/`paper` and, through those, `pipeline`/`intelligence`/`strategies`/`risk`/`registry`/
+  `audit`.
+- **Beta-Binomial conjugate Bayesian model**, not a fitted or searched-for relationship — the Beta
+  distribution is the textbook conjugate prior for a Bernoulli/Binomial likelihood. `Beta(1, 1)` (uniform,
+  Laplace's rule of succession) is the disclosed, standard, non-informative prior. Posterior mean and
+  variance are both closed-form (no numerical Beta-quantile inversion anywhere), and incremental updating is
+  proven associative (batch update == sequential updates, tested directly).
+- **Confidence interval as a normal approximation to the Beta posterior**, not an exact Beta quantile (which
+  would require an iterative root-find this platform's closed-form-only numeric discipline, ADR-0003/
+  ADR-0010, does not admit). Narrows automatically with sample size (the posterior variance's own
+  `1/(alpha+beta+1)` term); widens with poor calibration via a disclosed, documented inflation factor
+  (`variance * (1 + calibration_error)`, reusing `edge.calibration`'s own already-computed calibration error).
+- **Never-fabricate rule, stricter than `edge`'s own convention.** Below `MIN_SAMPLE_SIZE_FOR_PROBABILITY`
+  (30, matching `edge`'s own threshold), `win_probability`/`loss_probability`/`confidence_interval` are
+  `None` — not merely flagged, genuinely absent — satisfying "Only combinations with statistically
+  sufficient evidence may produce probabilities... Never fabricate values" literally. `edge_metrics`/
+  `calibration` (embedded, reused unchanged) keep `edge`'s own looser "computed but flagged" convention,
+  since those are `edge`'s own objects.
+- **Two honest, disclosed gaps, not fabricated workarounds**: "Risk Profile" (one of the eight named
+  conditioning dimensions) has no underlying `EdgeObservation` field anywhere — `edge` never recorded a
+  reference to `risk.profile.RiskProfile`, and neither `edge` nor `probability` has an import path to `risk`.
+  `probability.filters.group_by_risk_profile` accepts an optional caller-supplied resolver; without one,
+  every observation groups under `"unknown"`. "Expected Drawdown" is the historical maximum drawdown
+  actually observed (`edge_metrics.max_drawdown`), not a simulated forward-looking distribution — a genuine
+  Monte Carlo drawdown distribution exists elsewhere in this platform (`research.robustness.
+  monte_carlo_trade_order_drawdown`) but requires seeded randomness this milestone's own task brief
+  explicitly forbids.
+
+### Files added
+
+- `apps/core/src/aurum_core/probability/` (new module, 10 files): `__init__.py`, `README.md`, `models.py`,
+  `bayesian.py`, `confidence.py`, `calibration.py`, `statistics.py`, `filters.py`, `validation.py`,
+  `engine.py`, `reports.py`.
+- `apps/core/tests/test_probability_bayesian.py` (14 tests), `test_probability_confidence.py` (9),
+  `test_probability_calibration.py` (3), `test_probability_statistics.py` (5), `test_probability_filters.py`
+  (18), `test_probability_validation.py` (8), `test_probability_engine.py` (18), `test_probability_reports.py`
+  (17), `test_probability_import_boundary.py` (12), `test_probability_models.py` (11).
+- `docs/32-probability-engine.md`, `docs/adr/adr-0019-probability-decision-engine.md`.
+
+### Files modified
+
+- `apps/core/src/aurum_core/edge/__init__.py` — **a genuine interface-completeness gap found and fixed**:
+  the module's own declared public interface ("import from here, not the submodules directly") never
+  re-exported `edge.evidence` (`grade_edge_metrics`, `grade_calibration_report`, `EvidenceStatus`,
+  `GradedMetrics`, `ALL_EVIDENCE_STATUSES`, `evaluate_evidence_status`), `edge.ingestion`, or the Milestone 17
+  additions to `edge.reports` (`compute_strategy_dependency_report`, `compute_setup_dependency_report`,
+  `compute_orb_type_dependency_report`, `compute_confidence_bucket_dependency_report`,
+  `compute_sample_size_report`, `SampleSizeReport`) — an oversight left over from Milestone 17's own
+  verification, not a behaviour change. Fixed so `probability` reads `edge` exclusively through its public
+  interface. No computation inside `edge` changed; verified by re-running the full pre-existing `edge` test
+  suite (182 tests, unchanged, all passing) after the fix.
+- `apps/core/pyproject.toml` — one new import-linter contract (`probability may not directly import anything
+  beyond common/edge`), plus an updated comment on `edge`'s own contract recording that `probability` now
+  legitimately imports it (documentation only).
+- `docs/03-system-architecture.md` — §2 Mermaid diagram gains a `PROBABILITY` node with one read-only arrow
+  into `EDGE`; §3 module table; §4 import matrix.
+- `docs/README.md`, `docs/adr/README.md`, `apps/core/README.md`, root `README.md` (this document).
+
+### Migrations
+
+**None.** `probability` owns no schema, role, or table — `alembic heads` remains `0022` (Milestone 17's own
+migration), confirmed unchanged by this milestone.
+
+### Tests added
+
+115 new tests this milestone (1388 → 1503 `apps/core` tests — see "Verification results" for the exact
+observed count): every Bayesian equation (posterior arithmetic, batch-vs-sequential-update equivalence and
+order-independence, prior-only edge case), every confidence-interval property (narrows with sample size,
+widens with calibration error, clamped to `[0, 1]`, zero-calibration-error is a true no-op), calibration
+delegation (proven by function-identity assertions, not merely equal output), every one of the eight
+conditioning dimensions and their fallback labels (including the float-leak regression guard for Time
+Window's integer-only bucket arithmetic), the never-fabricate rule at and below the sample threshold, every
+conditional and ranking report (including "largest confidence changes" and "most/least stable strategies",
+which needed real chronologically-varying and fold-varying synthetic data to exercise meaningfully), model
+validation (`BetaPosterior`/`ConfidenceInterval` reject invalid construction), and an adversarial
+import-boundary proof (direct-vs-transitive `allow_indirect_imports` distinction, mirroring `edge`'s own
+test). No test is skipped; no assertion is weakened to pass.
+
+### Documentation updated
+
+`docs/32` (new — every equation, every conditioning dimension, evidence rules, honesty disclosures),
+`docs/03` (§2 diagram, §3 module table, §4 import matrix), `docs/README.md`, `docs/adr/README.md`,
+`docs/adr/adr-0019-...md` (new), `apps/core/README.md`, `apps/core/src/aurum_core/probability/README.md`
+(new), root `README.md` (this document). **`docs/05` was deliberately left untouched** — same disclosed
+precedent Milestones 13/14/16/17 already set: it names no bonus-capability deliverable, so it is not
+retrofitted after the fact.
+
+### Verification results
+
+- `make up`: clean (Postgres+Timescale/Redis containers healthy, migrations applied, unchanged at `0022`).
+- `alembic current` == `alembic heads` == `0022` (unchanged from Milestone 17).
+- `make check`, run twice: **identical results both runs.** `black`/`ruff`/`mypy --strict` clean;
+  `lint-imports`: **19 contracts kept, 0 broken.**
+- Replay determinism: `estimate_probability` proven deterministic across repeated calls on the identical
+  observation list (pure-function equality test); Bayesian incremental updating proven order-independent and
+  batch-equivalent directly.
+- `git status` reviewed before and after — the diff touches only the new `probability` module, its tests,
+  `edge/__init__.py`'s export list, the import-linter config, and documentation; no other module's
+  production code changed (confirmed by `git status` showing no changes to `research.execution`,
+  `paper.broker`, or any other module's own logic).
+- Secret scan (`grep` for API-key/secret/password/private-key/AWS-key patterns) across every new/modified
+  file: clean.
+
+### Remaining limitations / honest assessment
+
+- **"Risk Profile" conditioning has no real data source.** Documented honestly in `docs/32` §6.7, ADR-0019,
+  and `probability/README.md` — not silently worked around by inventing a field on `EdgeObservation` or by
+  reaching into `risk` (no import path exists, and adding one was out of scope for a read-only statistics
+  module).
+- **"Expected Drawdown" is historical, not a projected distribution** — the task brief's own "No
+  probabilistic randomness" rule forbids the Monte Carlo resampling a genuine forward-looking drawdown
+  distribution would require.
+- **Confidence-interval width is a disclosed approximation**, not an exact Beta-quantile interval — chosen
+  specifically because an exact quantile requires numerical inversion of the incomplete Beta function, which
+  this platform's closed-form-only numeric arithmetic discipline (ADR-0003/ADR-0010) does not admit.
+- **A genuine, disclosed pre-existing gap found and fixed**: `edge/__init__.py`'s incomplete export list
+  (Milestone 17's own oversight) — fixed as a necessary precondition for `probability` to consume `edge`
+  through its declared public interface, not a scope-creeping change to `edge`'s own behaviour.
+- **`docs/05` intentionally not touched** — consistent with, not a deviation from, four prior milestones'
+  own precedent.
 
 ## Milestone 17 completion report
 
