@@ -76,6 +76,9 @@ class Settings:
     edge_database_url: str = (
         "postgresql+psycopg://aurum_edge:aurum_edge@localhost:5432/aurum"
     )
+    discovery_database_url: str = (
+        "postgresql+psycopg://aurum_discovery:aurum_discovery@localhost:5432/aurum"
+    )
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -109,6 +112,7 @@ class Settings:
             "paper_database_url",
             "challenger_database_url",
             "edge_database_url",
+            "discovery_database_url",
         ):
             value = getattr(self, field_name)
             if not value.startswith("postgresql+psycopg://"):
@@ -240,6 +244,11 @@ def get_settings() -> Settings:
         edge_database_url=_read(
             f"{_ENV_PREFIX}EDGE_DATABASE_URL",
             defaults.edge_database_url,
+            env_file_values,
+        ),
+        discovery_database_url=_read(
+            f"{_ENV_PREFIX}DISCOVERY_DATABASE_URL",
+            defaults.discovery_database_url,
             env_file_values,
         ),
     )

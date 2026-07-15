@@ -120,6 +120,11 @@ _DB_DEPENDENT_FILES = {
     "test_edge_observations.py",
     "test_edge_schema_grants.py",
     "test_edge_migration.py",
+    "test_discovery_research_unit.py",
+    "test_discovery_lifecycle.py",
+    "test_discovery_reports.py",
+    "test_discovery_schema_grants.py",
+    "test_discovery_migration.py",
 }
 
 _SKIP_REASON = (

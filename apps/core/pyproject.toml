@@ -265,6 +265,34 @@ forbidden_modules = [
 allow_indirect_imports = "True"
 
 [[tool.importlinter.contracts]]
+# Milestone 20: discovery is the Research Discovery Framework / Alpha
+# Laboratory. It reuses `research.hypotheses` (hypothesis identity),
+# `research.walkforward`/`research.robustness` (walk-forward windows,
+# bootstrap confidence intervals, seeded RNG conventions) directly, and
+# `edge.evidence` for evidence-grading reuse only -- the identical reuse
+# boundary `probability`/`execution_analysis` already established one
+# layer over `edge` alone, extended here to cover `research` too since
+# discovery's own Validation Framework builds directly on research's
+# already-existing walk-forward/robustness primitives rather than
+# reimplementing them a third time. `allow_indirect_imports` is required
+# because both `research` and `edge` themselves legitimately reach much
+# of the rest of the platform transitively (`research` -> pipeline;
+# `edge` -> research -> pipeline/paper); a *direct* discovery -> any of
+# those modules import remains forbidden and caught below.
+name = "discovery may not directly import anything beyond common/research/edge"
+type = "forbidden"
+source_modules = ["aurum_core.discovery"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.registry",
+    "aurum_core.audit", "aurum_core.ai_gateway", "aurum_core.shadow",
+    "aurum_core.paper", "aurum_core.challenger", "aurum_core.probability",
+    "aurum_core.execution_analysis",
+]
+allow_indirect_imports = "True"
+
+[[tool.importlinter.contracts]]
 name = "registry is stdlib+common-only"
 type = "forbidden"
 source_modules = ["aurum_core.registry"]
