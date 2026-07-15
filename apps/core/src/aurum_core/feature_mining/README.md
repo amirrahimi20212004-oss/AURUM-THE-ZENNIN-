@@ -1,0 +1,32 @@
+feature_mining — the Deterministic Feature Mining Engine: computes reproducible quantitative features from caller-supplied market bars for the Research Discovery Framework (`aurum_core.discovery`, Milestone 20) to evaluate (Milestone 21; ADR-0022). Owns no schema, no table, no migration — a pure, in-memory computation and registry layer. **Not a strategy engine**: it never generates a trade signal, ranks a strategy, executes anything, or optimises a parameter. No AI, no machine learning, no broker/strategy dependency — the only import this package makes beyond the Python standard library is `aurum_core.common`.
+
+## Status (Milestone 21 — Deterministic Feature Mining Engine)
+
+`feature_mining` is new this milestone. It is deliberately independent of `intelligence.features`/`docs/18`'s own live Feature Engine — the "quarantined `research`-namespace" feature-computation surface `docs/18` §14 itself names as a valid future extension, never resolvable via `MarketView`, never live-bound, never a strategy input. Every feature is independently reimplemented (never imported), even where a name overlaps with `intelligence`'s own catalogue (ATR, True Range) — the same "independently reimplemented, never imported" precedent `paper.metrics`/`shadow.metrics`/`edge.metrics`/`discovery.metrics` already established.
+
+- **`categories.py`**: twelve named categories (Trend, Momentum, Volatility, Liquidity, Volume, Market Structure, Temporal, Information Theory, Entropy, Statistical, Cross Instrument, Regime Dependent) — only nine carry a v1 feature; Trend/Cross Instrument/Regime Dependent are registered, reserved, zero-feature categories, mirroring `docs/18` §14's own "reserved, no v1 entries" precedent.
+- **`feature.py`**: `MarketBar` (the one input shape every feature consumes — plain `Decimal` OHLCV + optional volume/spread, self-contained, no import from `marketdata`/`aurum_contracts`), `FeatureComputationContext`, `FeatureStatus` (`OK`/`WARMUP`/`UNAVAILABLE`/`CORRUPT`/`LOOKAHEAD_VIOLATION` — mirrors, never imports, `docs/18` §7/§12's own vocabulary), `FeatureResult` (immutable).
+- **`metadata.py`**: `FeatureMetadata` — the twelve mandatory fields (feature_id, version, category, description, deterministic flag, warmup length, required inputs, supported instruments/timeframes, reproducibility fingerprint, computational complexity, evidence grade), plus the definition-level fingerprint (sha256 over sorted JSON, mirrors `discovery.research_unit.compute_research_unit_fingerprint`'s exact pattern).
+- **`registry.py`**: `FeatureRegistry` — duplicate-`(feature_id, version)` prevention, version-pinned lookup (`get` requires an explicit version, mirroring `docs/18` §6's "never 'latest' in anything that records a decision"), category-filtered discovery, a process-wide singleton every category module registers into at import time.
+- **`validation.py`**: `run_preflight` — the one place every check the task brief names (missing data, warmup, NaN/Infinity, look-ahead, timestamp alignment) runs, before any feature's own `compute` executes; `validate_output_range` (structural sanity only); `verify_reproducibility` (computes twice, compares, the direct executable proof behind the "deterministic" flag).
+- **`quality.py`**: `FeatureQuality` — availability, stability, coverage, missing/warmup percentage, drift, variance, reproducibility, and a `GOOD`/`DEGRADED`/`POOR`/`UNAVAILABLE` `quality_state`, computed identically for every feature.
+- **`cache.py`**: `FeatureCache` keyed on `(feature_id, version, instrument, timeframe, window, dataset_fingerprint)` — a data change is a different fingerprint, so it is always a cache miss, never a stale hit; there is no other invalidation mechanism to get wrong.
+- **`statistics.py`**: rolling mean/median/variance/stdev/MAD/percentile/quantile/rank-transform/z-score/normalise utilities, plus the seven "Statistical"-category v1 features (Rolling Mean/Median/Variance/Stdev/Skew/Kurtosis, Z-Score) — the task's fixed file list names no separate statistical-features module, so utilities and registrations share this one file.
+- **`volatility.py`** (6): True Range, ATR, Rolling Volatility, Historical Volatility, Realized Volatility, Parkinson Volatility — three genuinely distinct dispersion estimators, never conflated.
+- **`momentum.py`** (3): Rate of Change, Log Returns, Momentum.
+- **`volume.py`** (3): Relative Volume, Volume Ratio, Volume Percentile — honestly `UNAVAILABLE` when volume is absent (`docs/03` §5.2's own `CandleClosed` event carries none).
+- **`liquidity.py`** (2): Spread (pass-through, never fabricated — no confirmed bid/ask feed exists for this platform), VWAP Distance.
+- **`structure.py`** (1): Range Percentile — deliberately minimal; no swing-point detection (`intelligence.structure`'s own, materially more involved concern).
+- **`temporal.py`** (6): Session Position, Time Since Session Open, Time Until Session Close (session boundaries explicitly caller-supplied, never derived — no import to `intelligence.sessions` exists), Daily/Weekly/Monthly Position (self-contained UTC calendar arithmetic).
+- **`entropy.py`**/**`information.py`** (1 each): Return Distribution Entropy (Shannon, bits, via `Decimal.ln()`) and Return Autocorrelation (lag-1) — beyond the brief's literal initial-library enumeration, added to give these two named categories a genuinely working baseline rather than an empty shell.
+- **`engine.py`**: `compute_feature`/`compute_feature_set` — the one orchestration path tying registry lookup, preflight, computation, quality scoring, reproducibility fingerprinting, and optional caching together for every one of the thirty registered v1 features.
+
+**Thirty v1 features across nine categories**, all seeded/registered at import time — `import aurum_core.feature_mining; aurum_core.feature_mining.get_registry()` lists every one.
+
+**Import boundary**: `feature_mining` imports only `common` — the strictest leaf contract in the platform (no `allow_indirect_imports` exception needed at all, since `common` itself is stdlib-only and reaches nothing transitively). No module imports `feature_mining` back; a caller connecting its output to `discovery.feature_experiments.FeatureSample` does so externally, without either module importing the other.
+
+See the Milestone 21 completion report (root `README.md`) for the full file-by-file summary.
+
+### Local setup
+
+Needs no database URL of its own and no `make up` — every function is a pure, in-memory computation over caller-supplied `MarketBar`s.

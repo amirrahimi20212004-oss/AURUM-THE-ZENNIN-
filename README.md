@@ -1,7 +1,7 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
-Milestone 20 (Research Discovery Framework / Alpha Laboratory) implemented.**
+Milestone 21 (Deterministic Feature Mining Engine) implemented.**
 Strategy/AI/risk logic remains gated by the Documentation Completion Checklist (docs/05 §8) and the
 blocker register B-01…B-14 (docs/01 §7); Trend Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone
 6), and Opening Drive (`docs/25`, Milestone 8) all have real implementations run through the Milestone 4
@@ -61,7 +61,20 @@ Version 1's instrument scope is closed by explicit design to Forex/Metals/Indice
 own new schema — the first new schema since Milestone 17's `edge` — with two tables (`research_units`,
 `discovery_events`), and has no import path to `shadow`/`paper`/`risk`/`challenger`/`probability`/
 `execution_analysis`: its own `"shadow"` promotion status is a recorded label only, never a session start.
-All three strategies remain **research-only hypotheses**, never an
+New this milestone, `feature_mining` (ADR-0022) computes reproducible quantitative features from
+caller-supplied market bars for `discovery` to evaluate — **not a strategy engine**: no trade signal, no
+strategy ranking, no execution, no parameter optimisation, no AI, no machine learning. It reconciles with
+`docs/18` §1's claim that the live Feature Engine is "the only authoritative source of engineered market
+features" by being exactly the "quarantined `research`-namespace" extension `docs/18` §14 itself names as a
+valid future addition: structurally unreachable from `MarketView`, `pipeline`, or any strategy, and every
+formula is independently reimplemented (never imported), even where a name overlaps with `intelligence.
+features`'s own catalogue (True Range, ATR). Thirty v1 features across nine of twelve named categories
+(Volatility, Momentum, Statistical, Volume, Liquidity, Market Structure, Temporal, Entropy, Information
+Theory — Trend/Cross Instrument/Regime Dependent reserved, zero features, mirroring `docs/18` §14's own
+precedent), a version-pinned in-memory registry, centralised preflight validation that never silently repairs
+data, uniform quality scoring, and a dataset-fingerprint-keyed cache that is structurally never stale. Owns no
+schema of its own, and imports only `common` — the strictest leaf contract in the platform, needing no
+`allow_indirect_imports` exception at all. All three strategies remain **research-only hypotheses**, never an
 approval of any spec's own §16 — no real trading strategy is live-eligible, every market-data provider
 (London Strategic Edge plus six Milestone 7 research candidates) remains adapter-boundary-only (no
 credentials, and for most, no published wire format either), the risk evaluator remains research-scoped
@@ -72,20 +85,21 @@ or notification delivery** (B-12 open), and there is still no live account sizin
 agents, broker execution, frontend, automatic strategy promotion, or profitability claim anywhere in this
 repository.
 
-**Verified end-to-end:** like every prior milestone, Milestone 20 was verified against a real, running
-PostgreSQL+TimescaleDB and Redis (`make up`), with a new Alembic migration applied (`0023`, creating schema
-`discovery`, role `aurum_discovery`, and its two tables; `alembic current == heads == 0023`) and the full test
-suite executed for real, twice, to confirm idempotency — see `apps/core/README.md` "Status" and the Milestone
-20 completion report for the full breakdown, including what remains genuinely blocked or infrastructure-only
-rather than implemented (real trade data B-01, live alert delivery B-12, real broker/account B-04/B-05).
+**Verified end-to-end:** like every prior milestone, Milestone 21 was verified against a real, running
+PostgreSQL+TimescaleDB and Redis (`make up`), with Alembic unchanged at Milestone 20's `0023`
+(`feature_mining` needs no migration of its own — it owns no schema; `alembic current == heads == 0023`) and
+the full test suite executed for real, twice, to confirm idempotency — see `apps/core/README.md` "Status" and
+the Milestone 21 completion report for the full breakdown, including what remains genuinely blocked or
+infrastructure-only rather than implemented (real trade data B-01, live alert delivery B-12, real
+broker/account B-04/B-05).
 
 ## What this repository contains right now
 
-- `docs/` — the approved documentation set, now including `docs/34` (Research Discovery Framework / Alpha Laboratory, new this milestone — **not** a `docs/05` §8 checklist item, see its own §2), `docs/33` (Execution Attribution and Realised Edge Decomposition, Milestone 19, filed as `docs/33` since the task brief's own requested `docs/32` slot was already taken by `docs/32-probability-engine.md`), `docs/31` (Edge Intelligence and Probability Calibration Engine, Milestone 16, amended Milestone 17 with the evidence pipeline §8–§9) and `docs/23` (Broker Integration and Live Execution Governance, Milestone 15) alongside `docs/30` (Milestone 14), `docs/29` (Milestone 13), `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
-- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0021 approved (ADR-0021 new this milestone); ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
+- `docs/` — the approved documentation set, now including `docs/35` (Deterministic Feature Mining Engine, new this milestone — **not** a `docs/05` §8 checklist item, see its own §2), `docs/34` (Research Discovery Framework / Alpha Laboratory, Milestone 20), `docs/33` (Execution Attribution and Realised Edge Decomposition, Milestone 19, filed as `docs/33` since the task brief's own requested `docs/32` slot was already taken by `docs/32-probability-engine.md`), `docs/31` (Edge Intelligence and Probability Calibration Engine, Milestone 16, amended Milestone 17 with the evidence pipeline §8–§9) and `docs/23` (Broker Integration and Live Execution Governance, Milestone 15) alongside `docs/30` (Milestone 14), `docs/29` (Milestone 13), `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
+- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0022 approved (ADR-0022 new this milestone); ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
 - `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding (unchanged this milestone — no new wire events were needed)
-- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common` (gains `discovery_database_url`), `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged), `api` (unchanged), `marketdata` (unchanged), `intelligence` (unchanged), `research` (unchanged — reused, not modified, by `discovery`'s hypothesis registration/walk-forward/bootstrap calls), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged), `shadow` (unchanged), `paper` (unchanged), `challenger` (unchanged), `edge` (unchanged — reused, not modified, by `discovery`'s evidence-grading calls), `probability` (unchanged), `execution_analysis` (unchanged), and **`discovery`** (entirely new): `vocabulary.py`/`.research_unit.py`/`.lifecycle.py`/`.feature_experiments.py`/`.feature_importance.py`/`.validation.py`/`.metrics.py`/`.evidence.py`/`.reports.py`/`.db.py`/`.models.py` — the Research Discovery Framework, owning its own new schema `discovery` (two tables: `research_units`, `discovery_events`), importing only `common`/`research`/`edge`. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
-- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; **one new migration this milestone** (`0023`, creating schema `discovery`, role `aurum_discovery`, and its two tables) and one new import-linter contract (`discovery may not directly import anything beyond common/research/edge`, 21 total, all kept) — see each directory's README "Status" section
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common` (unchanged), `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged), `api` (unchanged), `marketdata` (unchanged), `intelligence` (unchanged — `feature_mining` has no import path to it, by design), `research` (unchanged), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged), `shadow` (unchanged), `paper` (unchanged), `challenger` (unchanged), `edge` (unchanged), `probability` (unchanged), `execution_analysis` (unchanged), `discovery` (unchanged — no import path exists between it and `feature_mining` either way; a caller connects the two externally), and **`feature_mining`** (entirely new): `categories.py`/`.feature.py`/`.metadata.py`/`.registry.py`/`.validation.py`/`.quality.py`/`.cache.py`/`.statistics.py`/`.volatility.py`/`.momentum.py`/`.volume.py`/`.liquidity.py`/`.structure.py`/`.temporal.py`/`.entropy.py`/`.information.py`/`.engine.py` — the Deterministic Feature Mining Engine, owning no schema, importing only `common`. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
+- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; **no new migration this milestone** (`feature_mining` owns no schema) and one new import-linter contract (`feature_mining may not directly import anything beyond common`, 22 total, all kept) — see each directory's README "Status" section
 - MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
 
 ## Known blockers carried forward
@@ -100,7 +114,7 @@ rather than implemented (real trade data B-01, live alert delivery B-12, real br
 - **B-10 (news blackout rules):** open. Unchanged.
 - **B-11 (validation/promotion numeric gates):** unchanged this milestone (Milestone 11's status stands: further resolved, not closed). `challenger` is a new *consumer* of `docs/27`'s gates, not a new source of validated thresholds.
 - **B-12 (live alert delivery channel):** unchanged this milestone (Milestone 12's status stands: further informed by `docs/19`, not resolved — no notification channel exists anywhere in this repository).
-- **B-14 (broker integration choice):** further informed, not resolved (Milestone 15, `docs/23`: selection criteria, unverified-facts disclosure, deployment stages, prohibitions, go/no-go checklist — no broker selected). `edge`, like `challenger`, has no import path to a broker adapter, `api`, `signals`, or `shadow` — a structural, not merely documented, guarantee; its Milestone 17 widening to `research`/`paper` is read-only (a pull), never a call in the other direction. `probability` (Milestone 18) has no import path to `risk` either — "Risk Profile" conditioning is honestly unavailable from `EdgeObservation` today (see the Milestone 18 completion report), not silently worked around. `execution_analysis` (Milestone 19) has no import path to `research`/`paper`/`risk` at all — no `CostModel` value or confirmed financing rate is persisted anywhere in this platform to read autonomously (see the Milestone 19 completion report). `discovery` (Milestone 20) has no import path to `shadow`/`paper`/`risk`/`challenger` at all — its own `"shadow"` promotion status is a recorded label only, never a session start (see the Milestone 20 completion report).
+- **B-14 (broker integration choice):** further informed, not resolved (Milestone 15, `docs/23`: selection criteria, unverified-facts disclosure, deployment stages, prohibitions, go/no-go checklist — no broker selected). `edge`, like `challenger`, has no import path to a broker adapter, `api`, `signals`, or `shadow` — a structural, not merely documented, guarantee; its Milestone 17 widening to `research`/`paper` is read-only (a pull), never a call in the other direction. `probability` (Milestone 18) has no import path to `risk` either — "Risk Profile" conditioning is honestly unavailable from `EdgeObservation` today (see the Milestone 18 completion report), not silently worked around. `execution_analysis` (Milestone 19) has no import path to `research`/`paper`/`risk` at all — no `CostModel` value or confirmed financing rate is persisted anywhere in this platform to read autonomously (see the Milestone 19 completion report). `discovery` (Milestone 20) has no import path to `shadow`/`paper`/`risk`/`challenger` at all — its own `"shadow"` promotion status is a recorded label only, never a session start (see the Milestone 20 completion report). `feature_mining` (Milestone 21) has no import path to anything but `common` at all — the strictest such guarantee in the platform (see the Milestone 21 completion report).
 
 ## Governing constraints (read before contributing anything)
 
@@ -122,15 +136,158 @@ rather than implemented (real trade data B-01, live alert delivery B-12, real br
 
 Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
 `import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
-`[tool.importlinter]` (21 contracts mirroring docs/03 §4 — one new this milestone, `discovery may
-not directly import anything beyond common/research/edge`), `infra/docker/core.Dockerfile`,
-`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (23 Alembic migrations — one new this
-milestone, `0023`, creating schema `discovery`). `make up && make check`
+`[tool.importlinter]` (22 contracts mirroring docs/03 §4 — one new this milestone, `feature_mining may
+not directly import anything beyond common`), `infra/docker/core.Dockerfile`,
+`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (23 Alembic migrations, unchanged this
+milestone — `feature_mining` owns no schema, so no new migration was needed). `make up && make check`
 has been run against a real Postgres+Timescale/Redis stack for this milestone, twice, to confirm
-idempotency: 1768 `apps/core` tests (150 new this milestone) + 208 `packages/contracts` tests (unchanged —
-`packages/contracts` was not touched), both runs identical — see the Milestone 20 completion report for the
+idempotency: 1913 `apps/core` tests (145 new this milestone) + 208 `packages/contracts` tests (unchanged —
+`packages/contracts` was not touched), both runs identical — see the Milestone 21 completion report for the
 full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria checkboxes remain unchecked in docs/05 itself
 pending a documentation-owner sign-off pass, not because verification is outstanding.
+
+## Milestone 21 completion report
+
+**Scope**: the task explicitly named this milestone — build the Deterministic Feature Mining Engine
+(**not a strategy engine**): a module that computes reproducible quantitative features from market data that
+the Research Discovery Framework can evaluate, and that must never generate a trade signal, rank a strategy,
+execute anything, or optimise a parameter. Explicit stop conditions: read every named doc and ADR before
+writing code; verify everything twice (`make check`, black, ruff, `mypy --strict`, import-linter,
+reproducibility tests, deterministic outputs, no architectural violations, no forbidden imports, documentation
+complete); do not commit. Every mandatory source was read before any code was written: `docs/02`, `docs/03`,
+`docs/04`, `docs/05`, `docs/18` (the live Feature Engine this module had to be reconciled with, not duplicate),
+`docs/34` (the Research Discovery Framework this module's output feeds), and every ADR (0001–0021);
+`intelligence.features`/`.feature_registry` were read in full to confirm exactly what this module must never
+duplicate or import.
+
+### Architecture decisions
+
+- **Reconciling with `docs/18` §1's "only authoritative source" claim**: that governs the live/strategy-facing
+  surface only. `docs/18` §14 itself names the precise extension this milestone builds — a "quarantined
+  `research`-namespace" feature-computation surface, "never resolvable by MarketView/live." `feature_mining`
+  is that quarantine: no import path exists from it to `intelligence`, `marketdata`, `pipeline`, or any
+  strategy, and nothing it computes is ever written to or resolvable through `intelligence.features`'s own
+  registry.
+- **No schema, no migration** — a pure, in-memory computation and registry layer (no `db.py`/`models.py`),
+  the same schema-less precedent `probability`/`execution_analysis`/`discovery`'s metrics-and-report layers
+  already established, taken further here since even the registry itself is in-memory.
+- **Plain `Decimal`, never `aurum_contracts.DecimalValue`/`FEATURE_DECIMAL_CONTEXT`** — mirrors
+  `edge`/`probability`/`execution_analysis`/`discovery`'s own precedent exactly: that pinned mantissa+scale
+  shape exists specifically for `intelligence`'s own persisted L3 rows (ADR-0010), a concern that does not
+  apply to a module that persists nothing.
+- **Every feature formula independently reimplemented, never imported** — even where a name overlaps with
+  `intelligence.features`'s own catalogue (True Range, ATR), mirroring `paper.metrics`/`shadow.metrics`/
+  `edge.metrics`/`discovery.metrics`'s own established precedent.
+- **`feature_mining` imports only `common`** — the strictest leaf contract in the platform; unlike every other
+  analytical module, it needs no `allow_indirect_imports` exception at all, since `common` is stdlib-only and
+  reaches nothing transitively.
+- **Session boundaries and volume/spread are explicitly caller-supplied, never derived or fabricated** (P-11):
+  no import path to `intelligence.sessions` exists, and `docs/03` §5.2's own `CandleClosed` event carries no
+  `volume` field — every affected feature reports `UNAVAILABLE` honestly rather than guessing.
+- **Three genuinely distinct volatility estimators, never conflated**: Rolling Volatility (sample stdev of
+  simple returns), Historical Volatility (sample stdev of log returns, annualised), Realized Volatility
+  (root-mean-square of log returns, unannualised) — three different formula shapes, each disclosed precisely.
+- **Trend, Cross Instrument, and Regime Dependent are registered, reserved, zero-feature categories** —
+  mirrors `docs/18` §14's own "reserved, no v1 entries" precedent for Intermarket/Risk Context/Execution
+  Context exactly. Entropy and Information Theory each gained one baseline feature beyond the task brief's
+  own literal "Initial Feature Library" enumeration, since leaving either an empty shell would not fulfil the
+  brief's separate "Feature Categories" requirement to support them.
+
+### Files added
+
+- `apps/core/src/aurum_core/feature_mining/` (new module, 17 files): `__init__.py`, `README.md`,
+  `categories.py`, `feature.py`, `metadata.py`, `registry.py`, `validation.py`, `quality.py`, `cache.py`,
+  `statistics.py`, `volatility.py`, `momentum.py`, `volume.py`, `liquidity.py`, `structure.py`, `temporal.py`,
+  `entropy.py`, `information.py`, `engine.py`, `exceptions.py`.
+- `apps/core/tests/test_feature_mining_feature.py` (11 tests), `test_feature_mining_categories.py` (3),
+  `test_feature_mining_metadata.py` (6), `test_feature_mining_registry.py` (13),
+  `test_feature_mining_validation.py` (12), `test_feature_mining_quality.py` (9),
+  `test_feature_mining_cache.py` (6), `test_feature_mining_statistics.py` (21),
+  `test_feature_mining_volatility.py` (7), `test_feature_mining_momentum.py` (5),
+  `test_feature_mining_volume.py` (6), `test_feature_mining_liquidity.py` (5),
+  `test_feature_mining_structure.py` (2), `test_feature_mining_temporal.py` (10),
+  `test_feature_mining_entropy.py` (3), `test_feature_mining_information.py` (3),
+  `test_feature_mining_engine.py` (9), `test_feature_mining_import_boundary.py` (14).
+- `docs/35-feature-mining-engine.md`, `docs/adr/adr-0022-feature-mining-engine.md`.
+
+### Files modified
+
+- `apps/core/pyproject.toml` — one new import-linter contract (`feature_mining may not directly import
+  anything beyond common`).
+- `docs/03-system-architecture.md` — §2 Mermaid diagram gains a `FEATURE_MINING` node with **no** arrow into
+  or out of any other node; §3 module table; §4 import matrix.
+- `docs/README.md`, `docs/adr/README.md`, `apps/core/README.md`, root `README.md` (this document).
+
+**No other module's production code was touched** — confirmed by `git status`: the diff touches only the new
+`feature_mining` module, its tests, the import-linter config, and documentation. `intelligence.features`,
+`discovery`, and every other existing module remain byte-for-byte unchanged.
+
+### Migrations
+
+**None.** `feature_mining` owns no schema, role, or table — `alembic heads` remains `0023` (Milestone 20's
+own migration), confirmed unchanged by this milestone.
+
+### Tests added
+
+145 new tests this milestone (1768 → 1913 `apps/core` tests): every one of the thirty registered v1 features
+proven correct against a hand-computed expected value (True Range/ATR/the three distinct volatility
+estimators/Parkinson, Rate of Change/Log Returns/Momentum, all seven Statistical features, Relative
+Volume/Volume Ratio/Volume Percentile, Spread/VWAP Distance, Range Percentile, all six Temporal features,
+Return Distribution Entropy proven exactly zero for a constant series and exactly one bit for a perfectly
+balanced two-outcome distribution, Return Autocorrelation proven exactly for a strict alternating series);
+every registry discipline (duplicate prevention, version-format validation, version-pinned lookup, category
+filtering, the real singleton's full thirty-feature catalogue); every preflight validation path (warmup,
+missing data, look-ahead, timestamp misalignment, and a defense-in-depth non-finite-value proof via a
+deliberate frozen-dataclass bypass); quality scoring across every `quality_state` transition; cache
+staleness-never behaviour; engine-level reproducibility (identical context twice → identical value and
+fingerprint, and a fingerprint that changes when the data does); and an adversarial import-boundary proof
+(twelve forbidden modules each individually caught, including `edge` — a module none of this milestone's
+sibling analytical layers would forbid, but `feature_mining` does, since it reuses nothing from any of them).
+A genuine bug was found and fixed *during this verification pass, not after it*: the initial
+`pyproject.toml` contract and its accompanying test both omitted `aurum_core.edge` from the forbidden list —
+caught by the adversarial import-boundary test itself failing, not by inspection, and fixed in both places
+before this report was written. No test is skipped; no assertion is weakened to pass.
+
+### Documentation updated
+
+`docs/35` (new — full architecture, every category/metadata field, the `docs/18` §1/§14 reconciliation,
+validation pipeline, quality scoring, versioning, determinism guarantees), `docs/03` (§2 diagram, §3 module
+table, §4 import matrix), `docs/README.md`, `docs/adr/README.md`, `docs/adr/adr-0022-...md` (new),
+`apps/core/README.md`, `apps/core/src/aurum_core/feature_mining/README.md` (new), root `README.md` (this
+document). **`docs/05` was deliberately left untouched** — same disclosed precedent Milestones
+13/14/16/17/18/19/20 already set: it names no bonus-capability deliverable, so it is not retrofitted after
+the fact.
+
+### Verification results
+
+- `make up`: clean (Postgres+Timescale/Redis containers healthy).
+- `alembic current` == `alembic heads` == `0023` (unchanged from Milestone 20).
+- `make check`, run twice: **identical results both runs — 1913 `apps/core` tests + 208 `packages/contracts`
+  tests passed.** `black`/`ruff`/`mypy --strict` clean across the whole repository (426 source files);
+  `lint-imports`: **22 contracts kept, 0 broken.**
+- `git status` reviewed before and after — the diff touches only the new `feature_mining` module, its tests,
+  the import-linter config, and documentation; no other module's production code changed.
+- Reproducibility spot-checked directly: identical `(feature_id, version, context)` always produces an
+  identical `value` and `reproducibility_fingerprint`, proven by dedicated tests at both the per-feature
+  (`verify_reproducibility`) and engine (`compute_feature`) levels.
+- Secret scan (`grep` for API-key/secret/password/private-key/AWS-key patterns) across every new/modified
+  file: clean.
+
+### Remaining limitations / honest assessment
+
+- **No feature computation happens anywhere near live/strategy code.** This module has no import path to
+  `marketdata`/`intelligence`/`pipeline`/`strategies` at all; connecting its output to anything live would
+  require a separate, deliberate act outside this module's own scope (and outside this milestone's).
+- **Market Structure is deliberately minimal** — only Range Percentile is implemented; no swing-point
+  detection exists here (`intelligence.structure`'s own, materially more involved concern), disclosed
+  explicitly in `structure.py`'s own module docstring.
+- **Feature parameters are plain, disclosed keyword defaults, not an FP-xx registry entries** — unlike
+  `intelligence`'s own Feature Engine (`docs/18` FE-P4/AC-18-2, which requires zero literals via the FP-xx
+  parameter registry), this module has no import path to `registry` at all; every default is named and
+  overridable directly, never hidden, but also never centrally versioned the way `docs/18`'s own parameters
+  are.
+- **Entropy/Information Theory's single feature each are intentionally minimal** — genuinely working,
+  correctly tested baselines, not a comprehensive treatment of either field.
 
 ## Milestone 20 completion report
 
