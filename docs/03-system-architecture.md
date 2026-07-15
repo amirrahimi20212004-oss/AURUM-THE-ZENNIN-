@@ -34,7 +34,7 @@ flowchart TD
         SHADOW[shadow\nobservation-only live run,\ndecision log, monitoring]
         PAPER[paper\nsimulated brokerage,\nportfolio ledger, positions]
         CHALLENGER[challenger\nchampion/challenger records,\nvalidation orchestration]
-        EDGE[edge\ntrade observations,\ncalibration + edge metrics]
+        EDGE[edge\ntrade observations,\ncalibration + edge metrics,\nevidence pipeline]
         REG[registry\nversions, configs]
         AUD[audit\nappend-only log]
         API[api\nREST + WebSocket]
@@ -62,10 +62,12 @@ flowchart TD
     CHALLENGER -.->|orchestrates backtests| RES
     CHALLENGER -.->|risk evaluator passthrough| RISK
     CHALLENGER -.->|validation_status writes| REG
+    EDGE -.->|reads completed trades| RES
+    EDGE -.->|reads completed positions| PAPER
     WEB --> API
 ```
 
-Arrows show runtime data flow, not import permission (imports: §4). `shadow` (ADR-0013, Milestone 12) never draws an arrow into `SIG` or any live-execution node — it observes the same pipeline `research` drives in backtest, using `RealClock` instead of `SimulatedClock`, and records without publishing. `paper` (ADR-0014, Milestone 13) also never draws an arrow into `SIG` or any live-execution node — it drives the same pipeline with a simulated broker instead of a no-op observer, still never a real order, never real money. `challenger` (ADR-0015, Milestone 14) never draws an arrow into `SIG`, `SHADOW`, or `PAPER` — it only orchestrates `research`'s own backtest/validation primitives and never starts a shadow or paper session itself. `edge` (ADR-0017, Milestone 16) has **no arrow at all**, in either direction: nothing in this diagram calls it and it calls nothing — every observation it records is an explicit input a caller already has in hand, not a fact it fetches from any other node.
+Arrows show runtime data flow, not import permission (imports: §4). `shadow` (ADR-0013, Milestone 12) never draws an arrow into `SIG` or any live-execution node — it observes the same pipeline `research` drives in backtest, using `RealClock` instead of `SimulatedClock`, and records without publishing. `paper` (ADR-0014, Milestone 13) also never draws an arrow into `SIG` or any live-execution node — it drives the same pipeline with a simulated broker instead of a no-op observer, still never a real order, never real money. `challenger` (ADR-0015, Milestone 14) never draws an arrow into `SIG`, `SHADOW`, or `PAPER` — it only orchestrates `research`'s own backtest/validation primitives and never starts a shadow or paper session itself. `edge` (ADR-0017, Milestone 16; ADR-0018, Milestone 17) draws a read-only arrow **into** `RESEARCH` and `PAPER` only — its ingestion pipeline pulls already-persisted, already-terminal trade records from those two nodes to build observations, but nothing in this diagram calls `edge`, and `edge` draws no arrow into `SHADOW` (shadow never simulates a fill — nothing terminal to observe) or any other node. Every field beyond that read is still an explicit input a caller already has in hand, not a fact `edge` fetches on its own.
 
 ## 3. Module Responsibilities and Schema Ownership
 
@@ -85,7 +87,7 @@ One schema per module; ownership is machine-audited (T-SCHEMA).
 | `shadow` | Shadow-mode pipeline orchestration (ADR-0013), decision/event log, operational monitoring, alerts, health/dashboard data structures, historical comparison references | `shadow` | shadow sessions, shadow decision/event log (append-only), alerts | Never places an order, never publishes a signal, never simulates a fill. No imports from `api`, `ai_gateway`, `signals`; no module imports `shadow` |
 | `paper` | Paper Trading (ADR-0014): simulated brokerage (accept/reject/fill/cancel/expire orders), append-only portfolio ledger, position lifecycle, performance metrics, reports | `paper` | paper sessions, paper order/position/ledger event log (append-only) | Never places a real order, never routes outside this process, never carries real money. No imports from `api`, `ai_gateway`, `signals`, `shadow`; no module imports `paper` |
 | `challenger` | Champion-Challenger Research Laboratory (ADR-0015): champion/challenger records, single-variable enforcement, experiment lifecycle, validation-pipeline orchestration, comparison reports, promotion recommendation | `challenger` | champions, challengers, challenger event log (append-only) | Never modifies a live strategy, never starts a shadow/paper session, never promotes automatically. No imports from `api`, `ai_gateway`, `signals`, `shadow`, `paper`, `pipeline`; no module imports `challenger` |
-| `edge` | Edge Intelligence and Probability Calibration Engine (ADR-0017): append-only trade observations, deterministic probability calibration, edge/robustness metrics, recommendation-free reports, ORB research vocabulary | `edge` | edge observations (append-only) | Never generates a trade, never executes, never modifies strategy logic, never promotes anything. Imports only `common`; no module imports `edge` |
+| `edge` | Edge Intelligence and Probability Calibration Engine (ADR-0017), extended by the deterministic evidence pipeline (ADR-0018): append-only trade observations, a pull-based ingestion pipeline that converts completed `research`/`paper` trades into observations idempotently, deterministic probability calibration, edge/robustness metrics, evidence-status grading (SUPPORTED/UNSUPPORTED/INSUFFICIENT_SAMPLE), recommendation-free reports, ORB research vocabulary | `edge` | edge observations (append-only) | Never generates a trade, never executes, never modifies strategy logic, never promotes anything, never changes fills/probabilities/regime classification. Imports `common`, `research`, `paper` (read-only, pull); no module imports `edge` |
 | `registry` | Immutable strategy/config/risk-profile versions, promotion states | `registry` | insert-only versions | P-06 |
 | `audit` | Append-only event/audit log, correlation IDs | `audit` | append-only | No role has UPDATE/DELETE |
 | `ai_gateway` | All LLM calls, prompt versioning, opinion/summary/hypothesis records, redaction | `ai_advisory` | text + enum records only | See §7 |
@@ -111,7 +113,7 @@ One schema per module; ownership is machine-audited (T-SCHEMA).
 | `shadow` | `common`, `marketdata`, `intelligence`, `pipeline`, `strategies` (framework), `risk`, `registry`, `audit`, `research` | `api`, `ai_gateway`, `signals` |
 | `paper` | `common`, `marketdata`, `intelligence`, `pipeline`, `strategies` (framework), `risk`, `registry`, `audit`, `research` | `api`, `ai_gateway`, `signals`, `shadow` |
 | `challenger` | `common`, `intelligence`, `registry`, `risk`, `strategies` (framework), `research` | `api`, `ai_gateway`, `signals`, `shadow`, `paper`, `pipeline` |
-| `edge` | `common` | everything else — `api`, `marketdata`, `intelligence`, `strategies`, `risk`, `pipeline`, `signals`, `learning`, `research`, `registry`, `audit`, `ai_gateway`, `shadow`, `paper`, `challenger` |
+| `edge` | `common`, `research`, `paper` (direct; both transitively reach `pipeline`/`intelligence`/`strategies`/`risk`/`registry`/`audit` — `allow_indirect_imports`, the same exception already granted to `research`'s own `marketdata` contract below) | everything else, **directly** — `api`, `marketdata`, `intelligence`, `strategies`, `risk`, `pipeline`, `signals`, `learning`, `registry`, `audit`, `ai_gateway`, `shadow`, `challenger` |
 | `registry`, `audit` | `common` | everything else |
 | `ai_gateway` | `common`, `registry` (version metadata), read-only context interfaces | **`risk`, `signals`, `pipeline` internals, `marketdata` internals** |
 | `api` | public interfaces of any module | module internals; direct DB access outside `platform` |

@@ -1,7 +1,7 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
-Milestone 16 (Edge Intelligence and Probability Calibration Engine) implemented.**
+Milestone 17 (Deterministic Edge Observation Integration and Evidence Pipeline) implemented.**
 Strategy/AI/risk logic remains gated by the Documentation Completion Checklist (docs/05 §8) and the
 blocker register B-01…B-14 (docs/01 §7); Trend Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone
 6), and Opening Drive (`docs/25`, Milestone 8) all have real implementations run through the Milestone 4
@@ -19,12 +19,21 @@ robustness/validation-gates/promotion-gates, and the framework produces only a *
 post-Milestone-14 repository audit (DB-dependent test discovery, a general API import-boundary contract,
 cross-module metric consistency, structured risk-veto sub-reasons, `docs/23` broker-integration governance,
 real-data activation readiness, and deterministic holdout-unlock governance, ADR-0016) — see that
-milestone's own completion report (delivered in-session; not separately filed in this document). New this
-milestone, `edge` (ADR-0017) is a deterministic Edge Intelligence and Probability Calibration Engine: every
+milestone's own completion report (delivered in-session; not separately filed in this document). Milestone
+16 built `edge` (ADR-0017), a deterministic Edge Intelligence and Probability Calibration Engine: every
 completed trade becomes a permanent, immutable research observation, and this module computes exact
 calibration/edge/robustness statistics over those observations — no AI, no machine learning, no
 probabilistic randomness anywhere in it, and it never generates a trade, executes anything, modifies
-strategy logic, or promotes anything. All three strategies remain **research-only hypotheses**, never an
+strategy logic, or promotes anything. New this milestone, `edge` gains the deterministic evidence pipeline
+(ADR-0018) that automatically converts completed `research`/`paper` trades into observations: a **pull**,
+not a push — `research.execution.ExecutionSimulator` and `paper.broker.PaperBroker` are entirely untouched,
+`edge` only reads their already-persisted, already-terminal records. Idempotent (reprocessing the same
+trade returns the identical observation, never a duplicate), validated (fails loudly on non-terminal
+outcomes, blank lineage, inconsistent timestamps, duplicate fingerprints — never silently repairs), and
+`shadow`-excluded by design (shadow never simulates a fill, so there is nothing terminal to observe). Every
+metric now also exposes a SUPPORTED/UNSUPPORTED/INSUFFICIENT_SAMPLE evidence status (`edge.evidence`), and
+`edge.reports` gains Strategy/Setup/ORB-Type/Confidence-Bucket/Sample-Size dependency reports. All three
+strategies remain **research-only hypotheses**, never an
 approval of any spec's own §16 — no real trading strategy is live-eligible, every market-data provider
 (London Strategic Edge plus six Milestone 7 research candidates) remains adapter-boundary-only (no
 credentials, and for most, no published wire format either), the risk evaluator remains research-scoped
@@ -35,20 +44,21 @@ or notification delivery** (B-12 open), and there is still no live account sizin
 agents, broker execution, frontend, automatic strategy promotion, or profitability claim anywhere in this
 repository.
 
-**Verified end-to-end:** like every prior milestone, Milestone 16 was verified against a real, running
+**Verified end-to-end:** like every prior milestone, Milestone 17 was verified against a real, running
 PostgreSQL+TimescaleDB and Redis (`make up`), with all Alembic migrations applied (one new migration,
-`0021`, schema `edge`/role `aurum_edge`/table `edge_observations`) and the full test suite executed for
-real, twice, to confirm idempotency — see `apps/core/README.md` "Status" and the Milestone 16 completion
-report for the full breakdown, including what remains genuinely blocked or infrastructure-only rather than
-implemented (real trade data B-01, live alert delivery B-12, real broker/account B-04/B-05).
+`0022`, additive columns/constraints on `edge.edge_observations`; `alembic current == heads == 0022`) and
+the full test suite executed for real, twice, to confirm idempotency — see `apps/core/README.md` "Status"
+and the Milestone 17 completion report for the full breakdown, including what remains genuinely blocked or
+infrastructure-only rather than implemented (real trade data B-01, live alert delivery B-12, real
+broker/account B-04/B-05).
 
 ## What this repository contains right now
 
-- `docs/` — the approved documentation set, now including `docs/31` (Edge Intelligence and Probability Calibration Engine, new this milestone — **not** a `docs/05` §8 checklist item, see its own §2) and `docs/23` (Broker Integration and Live Execution Governance, Milestone 15) alongside `docs/30` (Milestone 14), `docs/29` (Milestone 13), `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
-- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0017 approved; ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
+- `docs/` — the approved documentation set, now including `docs/31` (Edge Intelligence and Probability Calibration Engine, Milestone 16, amended this milestone with the evidence pipeline §8–§9 — **not** a `docs/05` §8 checklist item, see its own §2) and `docs/23` (Broker Integration and Live Execution Governance, Milestone 15) alongside `docs/30` (Milestone 14), `docs/29` (Milestone 13), `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
+- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0018 approved (ADR-0018 new this milestone); ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
 - `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding (unchanged this milestone — no new wire events were needed)
-- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged), `api` (unchanged), `marketdata` (unchanged), `intelligence` (unchanged), `research` (unchanged this milestone — holdout-unlock governance, `research.holdout_unlock`, was added Milestone 15), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged this milestone — `daily_loss_limit_detail` was added Milestone 15), `shadow` (unchanged), `paper` (unchanged), `challenger` (unchanged), and **`edge` (entirely new)**: `observations.py`/`.orb.py`/`.calibration.py`/`.metrics.py`/`.reports.py` — a deterministic trade-observation and probability-calibration engine with no import path to any other `aurum_core` module. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
-- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; one new migration this milestone (`0021_edge_schema.py`, new schema/role/one table) and one new import-linter contract (`edge is common-only`, 18 total, all kept) — see each directory's README "Status" section
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common`, `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged), `api` (unchanged), `marketdata` (unchanged), `intelligence` (unchanged), `research` (unchanged this milestone — read-only from `edge`, no code inside `research` itself changed), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged), `shadow` (unchanged — deliberately excluded from ingestion), `paper` (unchanged this milestone — read-only from `edge`, no code inside `paper` itself changed), `challenger` (unchanged), and **`edge`** (Milestone 16, extended this milestone): `observations.py`/`.orb.py`/`.calibration.py`/`.metrics.py`/`.reports.py` (all extended) plus two new submodules, `.ingestion.py` (the pull-based, idempotent evidence pipeline from `research`/`paper`) and `.evidence.py` (SUPPORTED/UNSUPPORTED/INSUFFICIENT_SAMPLE grading) — `edge` now imports `research`/`paper` (read-only) in addition to `common`, still the only module besides `research→marketdata` with a documented direct-vs-transitive import exception. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
+- `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; one new migration this milestone (`0022_edge_observations_lineage_fields.py`, additive columns/constraints on `edge.edge_observations`, no new schema/role) and one modified import-linter contract (`edge may not directly import anything beyond common/research/paper`, 18 total, all kept) — see each directory's README "Status" section
 - MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
 
 ## Known blockers carried forward
@@ -63,7 +73,7 @@ implemented (real trade data B-01, live alert delivery B-12, real broker/account
 - **B-10 (news blackout rules):** open. Unchanged.
 - **B-11 (validation/promotion numeric gates):** unchanged this milestone (Milestone 11's status stands: further resolved, not closed). `challenger` is a new *consumer* of `docs/27`'s gates, not a new source of validated thresholds.
 - **B-12 (live alert delivery channel):** unchanged this milestone (Milestone 12's status stands: further informed by `docs/19`, not resolved — no notification channel exists anywhere in this repository).
-- **B-14 (broker integration choice):** further informed, not resolved (Milestone 15, `docs/23`: selection criteria, unverified-facts disclosure, deployment stages, prohibitions, go/no-go checklist — no broker selected). `edge`, like `challenger`, has no import path to a broker adapter, `api`, `signals`, `shadow`, or `paper` — a structural, not merely documented, guarantee.
+- **B-14 (broker integration choice):** further informed, not resolved (Milestone 15, `docs/23`: selection criteria, unverified-facts disclosure, deployment stages, prohibitions, go/no-go checklist — no broker selected). `edge`, like `challenger`, has no import path to a broker adapter, `api`, `signals`, or `shadow` — a structural, not merely documented, guarantee; its Milestone 17 widening to `research`/`paper` is read-only (a pull), never a call in the other direction.
 
 ## Governing constraints (read before contributing anything)
 
@@ -85,15 +95,167 @@ implemented (real trade data B-01, live alert delivery B-12, real broker/account
 
 Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
 `import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
-`[tool.importlinter]` (18 contracts mirroring docs/03 §4 — one new this milestone, `edge is
+`[tool.importlinter]` (18 contracts mirroring docs/03 §4 — one modified this milestone, `edge may not
+directly import anything beyond common/research/paper`, widened from Milestone 16's `edge is
 common-only`), `infra/docker/core.Dockerfile`,
-`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (21 Alembic migrations — one new this
-milestone, `0021_edge_schema.py`, schema `edge`/role `aurum_edge`/table `edge_observations`). `make up &&
-make check` has been run against a real Postgres+Timescale/Redis stack for this milestone, twice, to
-confirm idempotency: 1337 `apps/core` tests (108 new this milestone) + 208 `packages/contracts` tests
-(unchanged — `packages/contracts` was not touched), both runs identical — see the Milestone 16 completion
-report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria checkboxes remain unchecked in
-docs/05 itself pending a documentation-owner sign-off pass, not because verification is outstanding.
+`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (22 Alembic migrations — one new this
+milestone, `0022_edge_observations_lineage_fields.py`, additive columns/constraints on the existing
+`edge`/`aurum_edge`/`edge_observations` schema/role/table, no new schema). `make up && make check` has been
+run against a real Postgres+Timescale/Redis stack for this milestone, twice, to confirm idempotency: 1388
+`apps/core` tests (51 new this milestone) + 208 `packages/contracts` tests (unchanged — `packages/contracts`
+was not touched), both runs identical — see the Milestone 17 completion report for the full breakdown.
+docs/05 Phase 1 and Phase 2 exit-criteria checkboxes remain unchecked in docs/05 itself pending a
+documentation-owner sign-off pass, not because verification is outstanding.
+
+## Milestone 17 completion report
+
+**Scope**: the task explicitly named this milestone — build the deterministic evidence pipeline that
+automatically feeds the Edge Engine from completed trade outcomes. Explicitly prohibited: adding AI/ML,
+changing any trading strategy, risk decision, execution behaviour, fill, probability, entry/exit
+optimisation, or regime classification — `edge`'s only responsibility is collecting high-quality
+deterministic evidence. Every mandatory source was read before any code was written: `docs/02`, `docs/03`,
+`docs/04`, `docs/05`, `docs/15`, `docs/17`, `docs/18`, `docs/23`, `docs/27`, `docs/28`, `docs/30`, `docs/31`,
+and every ADR (0001–0017); the complete implementations of `pipeline`, `research`, `paper`, `shadow`,
+`challenger`, `edge`, `intelligence`, `risk`, and `common` were inspected in full before any design decision
+was made.
+
+### Architecture decisions
+
+- **Pull, never push.** The task brief's "automatically feed the Edge Engine" and "must not change execution
+  behaviour" pull in opposite directions if read naively — the resolution is that `edge.ingestion` reaches
+  *into* `research`/`paper`'s already-persisted, already-terminal records rather than either engine calling
+  *out* to `edge`. `research.execution.ExecutionSimulator` and `paper.broker.PaperBroker` gain zero new
+  lines of code; a caller (out of this milestone's scope — a future scheduled job, CLI command, or research
+  script) invokes `ingest_completed_research_trade`/`ingest_completed_paper_position` after a trade closes.
+- **Shadow excluded, confirmed by reading, not assumed.** `shadow.events`/`shadow.runner` were read in full.
+  Shadow never simulates a fill (ADR-0013's own core guarantee); its only R-multiple-shaped field,
+  `approved_r_multiple`, is a *planned* value at decision time, never a *realised* outcome. There is no
+  terminal trade state in `shadow` to observe — this is a disclosed scope exclusion, not an oversight, and no
+  partial/synthetic observation type was invented to force a fit.
+- **Idempotency as a dual mechanism.** `source_reference` is deterministically derived from the source
+  trade's own identity (`f"research:{experiment_id}:{correlation_id}"` / `f"paper:{session_id}:{position_id}"`)
+  and uniquely constrained at the database level (structural); every `ingest_*` function checks for an
+  existing observation under that exact reference first and returns it unchanged if found
+  (application-level) — "byte-identical results on reprocessing" is satisfied by literally returning the
+  same row, never by raising on a retry.
+- **Import boundary widened, not opened.** `edge` may now import `research`/`paper` directly — read-only —
+  in addition to `common`; `allow_indirect_imports = "True"` was added because both transitively reach
+  `pipeline`/`intelligence`/`strategies`/`risk`/`registry`/`audit`, mirroring the pre-existing "research may
+  not directly import marketdata" contract's identical use of that flag for the identical structural reason.
+  `shadow`/`challenger`/every other module remain forbidden; no module imports `edge` back.
+- **Evidence grading is a thin, generic wrapper, not a new statistic.** `edge.evidence` never recomputes or
+  changes a metric's value — it only classifies each already-computed scalar field on `EdgeMetrics`/
+  `CalibrationReport` as SUPPORTED/UNSUPPORTED/INSUFFICIENT_SAMPLE via `dataclasses.fields()` introspection,
+  so a future field can never be silently left ungraded.
+
+### Files added
+
+- `apps/core/src/aurum_core/edge/ingestion.py` (477 lines) — `ingest_completed_research_trade`,
+  `ingest_completed_paper_position`, `compute_replay_fingerprint`, `EdgeIngestionError`.
+- `apps/core/src/aurum_core/edge/evidence.py` (147 lines) — `evaluate_evidence_status`,
+  `grade_edge_metrics`, `grade_calibration_report`, `GradedMetrics`.
+- `apps/core/migrations/versions/0022_edge_observations_lineage_fields.py` (109 lines).
+- `apps/core/tests/test_edge_ingestion.py` (26 tests), `apps/core/tests/test_edge_evidence.py` (13 tests).
+- `docs/adr/adr-0018-deterministic-edge-evidence-pipeline.md`.
+
+### Files modified
+
+- `apps/core/src/aurum_core/edge/models.py` — `source_reference` now `unique=True`; 16 new nullable lineage
+  columns; `execution_fingerprint` (nullable-unique).
+- `apps/core/src/aurum_core/edge/observations.py` — `EdgeObservation`/`record_edge_observation` extended
+  with the 16 new fields plus their validation; new `get_edge_observation_by_source_reference`.
+- `apps/core/src/aurum_core/edge/reports.py` — new `compute_strategy_dependency_report`,
+  `compute_setup_dependency_report`, `compute_orb_type_dependency_report`,
+  `compute_confidence_bucket_dependency_report`, `compute_sample_size_report`; `EdgeReport`/
+  `generate_edge_report` extended to assemble all five.
+- `apps/core/pyproject.toml` — the `edge` import-linter contract renamed, widened (`research`/`paper`
+  removed from its forbidden list), and given `allow_indirect_imports = "True"`.
+- `apps/core/tests/test_edge_schema_grants.py`/`test_edge_migration.py` — switched from a hardcoded literal
+  `source_reference='src'` to uuid-suffixed unique values (see "a genuine bug" below);
+  `test_edge_migration.py` gained `test_edge_observations_rejects_duplicate_source_reference`.
+- `apps/core/tests/test_edge_import_boundary.py` — rewritten for the widened contract: `research`/`paper`
+  now proven allowed (direct and transitive), `shadow`/`challenger`/etc. still proven caught, plus a new
+  test proving `allow_indirect_imports` does *not* excuse a direct `edge -> pipeline` import.
+- `apps/core/tests/test_edge_reports.py` — 7 new tests for the 5 new report functions plus the extended
+  `EdgeReport` assembly.
+- `docs/03-system-architecture.md`, `docs/31-edge-intelligence-and-probability-calibration.md` (new §8
+  Evidence Pipeline, §9 Evidence Status Grading, §3.6 lineage fields; version 0.1.0 → 0.2.0), `docs/README.md`,
+  `docs/adr/README.md`, `apps/core/README.md`, `apps/core/src/aurum_core/edge/README.md`, root `README.md`.
+
+### Migrations
+
+- **`0022`** (additive-only, no schema/role change): 15 new nullable `String`/`Integer` columns, 1 new
+  nullable-unique column (`execution_fingerprint`), 3 new indexes (`experiment_id`/`family_id`/
+  `challenger_id`), `source_reference`'s existing plain index dropped and replaced with a unique constraint.
+  `alembic current == heads == 0022`, confirmed. No historical observation is modified by this migration —
+  every new column is nullable, so every pre-existing row is valid unchanged.
+
+### Tests added
+
+51 new tests this milestone (1337 → 1388 `apps/core` tests): 26 in `test_edge_ingestion.py` (both sources'
+happy paths, lineage-field population, idempotency on repeat processing and on a freshly-reconstructed
+replay object, every validation failure mode, duplicate-fingerprint rejection, `compute_replay_fingerprint`
+determinism), 13 in `test_edge_evidence.py` (status transitions, structural-absence-vs-insufficient-sample
+distinction, non-graded-field exclusion, caller-supplied minimums), 7 new in `test_edge_reports.py`, 4 new
+in `test_edge_import_boundary.py`, 1 new in `test_edge_migration.py`. No test was skipped; no assertion was
+weakened to pass.
+
+### Documentation updated
+
+`docs/31` (new §8 evidence pipeline, §9 evidence grading, §3.6 lineage fields, extended §7 report table,
+version 0.2.0), `docs/03` (§2 Mermaid diagram gains two read-only `EDGE -.-> RES`/`EDGE -.-> PAPER` arrows,
+§3 module table, §4 import matrix), `docs/README.md`, `docs/adr/README.md`, `docs/adr/adr-0018-...md` (new),
+`apps/core/README.md`, `apps/core/src/aurum_core/edge/README.md`, root `README.md` (this document).
+**`docs/05` was deliberately left untouched** — it names no "edge intelligence"/"evidence pipeline"
+deliverable anywhere in its 21-item capability list or its Documentation Completion Checklist, and Milestones
+13/14/16 (paper trading, challenger, edge itself) all made the identical disclosed choice not to force a
+bonus research capability into a roadmap document that never named it, rather than retrofitting the
+checklist to fit new work after the fact.
+
+### Verification results
+
+- `make up`: clean (Postgres+Timescale/Redis containers healthy, migrations applied).
+- `alembic current` == `alembic heads` == `0022`.
+- `make check`, run twice: **1388 `apps/core` tests + 208 `packages/contracts` tests passed, both runs
+  identical.** `black`/`ruff`/`mypy --strict` clean; `lint-imports`: **18 contracts kept, 0 broken.**
+- Replay determinism: `compute_replay_fingerprint` proven deterministic across repeated calls with
+  independently-constructed payloads (pure-function test); idempotency proven at the ingestion-function
+  level (repeat processing of the identical trade, and of a freshly-reconstructed "replay" object sharing
+  only the identity fields, both return the identical `observation_id`).
+- `git status` reviewed before and after — no unexpected files; the diff touches only `edge`'s own files,
+  its own migration, and documentation (`research.execution`, `paper.broker`, and every other module's
+  production code are untouched, confirmed by `git status` showing no changes to those paths).
+- Secret scan (`grep` for API-key/secret/password/private-key/AWS-key patterns) across every new/modified
+  file: clean.
+
+### Remaining limitations / honest assessment
+
+- **Still no automatic invocation.** No code path in `research.execution`/`paper.broker` calls either
+  `ingest_*` function on trade completion — a caller must invoke them explicitly, after the fact. Wiring
+  that invocation into the live trade-completion path itself (a scheduled job, an event-bus subscriber, or
+  similar) is a deliberate, disclosed follow-up decision for a future milestone/ADR, exactly as Milestone
+  16's own module docstring already flagged it would be.
+- **`validation_report_id`/`promotion_state`/`challenger_id` are caller-supplied, not auto-resolved.**
+  `research.reports` has no "look up report by experiment_id" accessor (only by `report_id`), and
+  `promotion_state`/`challenger_id` live in modules `edge` cannot look inside (`research.promotion`/
+  `challenger.lifecycle`) — a caller with that context supplies it explicitly; `edge.ingestion` does not
+  invent a resolution path that does not exist.
+- **A genuine, disclosed pre-existing bug found and fixed**: Milestone 16's own `test_edge_schema_grants.py`/
+  `test_edge_migration.py` had hardcoded a literal `source_reference='src'`. Because the test Postgres
+  database persists across runs, repeated `make check` invocations across Milestones 16–17 had silently
+  accumulated 20 duplicate rows by the time this milestone's own `source_reference` unique constraint was
+  added — `alembic upgrade head` failed on first attempt with a real `IntegrityError`. Fixed by truncating
+  the entirely-test-fixture table and switching both files to uuid-suffixed unique values, the same
+  discipline `observation_id` already used in those files. Disclosed here rather than silently absorbed into
+  the migration's own history.
+- **`docs/05` intentionally not touched** (see "Documentation updated" above) — consistent with, not a
+  deviation from, three prior milestones' own precedent.
+- **Confidence Bucket vs. Probability Bucket**, both named separately in the task brief's REPORTING list, are
+  resolved as two distinct things rather than one duplicated: "Probability Bucket" is `edge.calibration`'s
+  existing predicted-vs-observed reliability diagram (`CalibrationReport.buckets`, unchanged, not
+  recomputed a second way), and "Confidence Bucket" is a new, richer report — full `EdgeMetrics` (not just
+  win rate) per stated-probability bucket. This is a judgement call, disclosed here and in `docs/31` §7,
+  not an ambiguity silently resolved one way without a trace.
 
 ## Milestone 16 completion report
 

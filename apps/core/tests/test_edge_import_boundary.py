@@ -1,7 +1,11 @@
-"""Adversarial proof for Milestone 16: the `apps/core/pyproject.toml`
-"edge is common-only" forbidden-contract genuinely catches an illegal
-`edge -> <any other aurum_core module>` import, and genuinely allows
-`edge -> common`.
+"""Adversarial proof for the `apps/core/pyproject.toml` edge contract:
+Milestone 16 established "edge is common-only"; Milestone 17 (the
+evidence pipeline, ADR-0018) widened this to also permit `research` and
+`paper` (a read-only, pull-based dependency `edge.ingestion` needs to
+build an `EdgeObservation` from an already-persisted, already-terminal
+trade record) while keeping every other module — including `shadow`,
+which never simulates a fill and has nothing terminal to observe —
+forbidden.
 
 Drives the real `lint-imports` CLI (the exact binary `make check`'s
 `import-lint` target invokes) against a small, synthetic `aurum_core`
@@ -21,16 +25,17 @@ _CONTRACT_TOML = """
 root_packages = ["aurum_core"]
 
 [[tool.importlinter.contracts]]
-name = "edge is common-only"
+name = "edge may not directly import anything beyond common/research/paper"
 type = "forbidden"
 source_modules = ["aurum_core.edge"]
 forbidden_modules = [
     "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
     "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
-    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.signals", "aurum_core.learning",
     "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
-    "aurum_core.shadow", "aurum_core.paper", "aurum_core.challenger",
+    "aurum_core.shadow", "aurum_core.challenger",
 ]
+allow_indirect_imports = "True"
 """
 
 
@@ -71,11 +76,14 @@ def _write_package(
 
 @pytest.mark.parametrize(
     "forbidden_module",
-    ["research", "paper", "shadow", "challenger", "risk", "pipeline"],
+    ["shadow", "challenger", "risk", "pipeline", "intelligence", "strategies"],
 )
 def test_edge_importing_any_other_module_is_caught(
     tmp_path: Path, forbidden_module: str
 ) -> None:
+    """`shadow` in particular: Milestone 17 deliberately excludes shadow
+    from ingestion (it never simulates a fill, ADR-0013), so `edge`
+    still has no legitimate reason to import it directly."""
     _write_package(
         tmp_path,
         edge_init_body=f"from aurum_core.{forbidden_module} import Something\n",
@@ -95,3 +103,63 @@ def test_edge_importing_common_is_not_caught(tmp_path: Path) -> None:
     )
     result = _run_lint_imports(tmp_path)
     assert result.returncode == 0
+
+
+@pytest.mark.parametrize("allowed_module", ["research", "paper"])
+def test_edge_importing_research_or_paper_directly_is_allowed(
+    tmp_path: Path, allowed_module: str
+) -> None:
+    """Milestone 17: `edge.ingestion` reads already-persisted, already-
+    terminal `research`/`paper` records — a direct import of either is
+    now legitimate."""
+    _write_package(
+        tmp_path,
+        edge_init_body=f"from aurum_core.{allowed_module} import Something\n",
+        extra_modules={f"{allowed_module}.__init__": "Something = object()\n"},
+    )
+    result = _run_lint_imports(tmp_path)
+    assert result.returncode == 0
+
+
+def test_edge_reaching_pipeline_transitively_through_research_is_allowed(
+    tmp_path: Path,
+) -> None:
+    """The precise scenario `allow_indirect_imports = "True"` exists
+    for: `research` (which `edge` may import) itself legitimately
+    imports `pipeline` (which `edge` may not import *directly*) — that
+    transitive path must not be flagged, mirroring the pre-existing
+    "research may not directly import marketdata" contract's identical
+    use of this flag for the identical structural reason."""
+    _write_package(
+        tmp_path,
+        edge_init_body="from aurum_core.research import Something\n",
+        extra_modules={
+            "research.__init__": "from aurum_core.pipeline import Something\n",
+            "pipeline.__init__": "Something = object()\n",
+        },
+    )
+    result = _run_lint_imports(tmp_path)
+    assert result.returncode == 0
+
+
+def test_edge_reaching_pipeline_directly_is_still_caught_despite_indirect_allowance(
+    tmp_path: Path,
+) -> None:
+    """`allow_indirect_imports` only excuses a *transitive* path — a
+    direct `edge -> pipeline` import must remain forbidden even though
+    the same target is reachable transitively via `research`."""
+    _write_package(
+        tmp_path,
+        edge_init_body=(
+            "from aurum_core.research import Something\n"
+            "from aurum_core.pipeline import SomethingElse\n"
+        ),
+        extra_modules={
+            "research.__init__": "from aurum_core.pipeline import Something\n",
+            "pipeline.__init__": ("Something = object()\nSomethingElse = object()\n"),
+        },
+    )
+    result = _run_lint_imports(tmp_path)
+    assert result.returncode != 0
+    assert "BROKEN" in result.stdout
+    assert "aurum_core.pipeline" in result.stdout

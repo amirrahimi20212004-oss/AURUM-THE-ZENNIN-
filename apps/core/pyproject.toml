@@ -179,21 +179,36 @@ forbidden_modules = [
 
 [[tool.importlinter.contracts]]
 # Milestone 16: edge is a genuinely leaf, decoupled module -- it records
-# whatever it is explicitly given (P-11: never fetches a fact itself)
-# and imports nothing beyond common. No module currently imports edge
-# either (wiring it into research/paper's live trade-completion path is
-# a deliberately deferred, separately-scoped future decision -- see
-# edge/observations.py's own module docstring).
-name = "edge is common-only"
+# whatever it is explicitly given (P-11: never fetches a fact itself).
+# Milestone 17 (the evidence pipeline, ADR-0018) widens this from
+# "common-only" to permit `research`/`paper`: `edge.ingestion` reads
+# already-persisted, already-terminal `ExperimentRecord`/`TradeResult`
+# (research) and `PaperSession`/`PaperClosedPosition` (paper) objects to
+# build an `EdgeObservation` -- a pull, not a push: neither `research`
+# nor `paper` is modified to call into `edge`, so this remains a
+# one-directional dependency. `shadow` stays forbidden: shadow never
+# simulates a fill (ADR-0013's own core guarantee) and has no realised
+# R-multiple/outcome to observe -- there is nothing architecturally
+# appropriate to ingest from it (docs/31 §3, ADR-0018). No module
+# imports `edge` either.
+name = "edge may not directly import anything beyond common/research/paper"
 type = "forbidden"
 source_modules = ["aurum_core.edge"]
 forbidden_modules = [
     "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
     "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
-    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.signals", "aurum_core.learning",
     "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
-    "aurum_core.shadow", "aurum_core.paper", "aurum_core.challenger",
+    "aurum_core.shadow", "aurum_core.challenger",
 ]
+# direct-only: `research`/`paper` legitimately, transitively reach
+# several of the modules above (pipeline, intelligence, strategies,
+# risk, registry, audit) -- the identical "research may not directly
+# import marketdata" precedent already established for this exact
+# situation (that contract, further down this file, uses the same
+# flag for the same reason: research transitively reaches marketdata
+# via intelligence).
+allow_indirect_imports = "True"
 
 [[tool.importlinter.contracts]]
 name = "registry is stdlib+common-only"

@@ -43,7 +43,14 @@ class EdgeObservationRow(Base):
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     observation_id: Mapped[str] = mapped_column(String, nullable=False, unique=True)
-    source_reference: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    source_reference: Mapped[str] = mapped_column(String, nullable=False, unique=True)
+    """Milestone 17: uniquely constrained at the database level (not
+    merely indexed) — the structural backbone of ingestion idempotency
+    (`edge.ingestion`). Deterministically derived from the originating
+    trade's own identity (e.g. `f"research:{experiment_id}:{trade.
+    correlation_id}"`), so reprocessing the identical completed trade
+    always computes the identical `source_reference` and can never
+    produce a second row."""
     recorded_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False
     )
@@ -116,3 +123,36 @@ class EdgeObservationRow(Base):
     orb_time_after_open_seconds: Mapped[int | None] = mapped_column(
         Integer, nullable=True
     )
+
+    # --- Lineage/reference fields (Milestone 17 — the evidence pipeline;
+    # "prefer references over duplicated data"). All nullable: a
+    # `paper`-sourced observation legitimately has no hypothesis/
+    # experiment/family/dataset-manifest/random-seed (those are research
+    # concepts), and honest absence is never fabricated (P-11). ---------
+    strategy_version: Mapped[str | None] = mapped_column(String, nullable=True)
+    hypothesis_id: Mapped[str | None] = mapped_column(String, nullable=True)
+    experiment_id: Mapped[str | None] = mapped_column(String, nullable=True, index=True)
+    family_id: Mapped[str | None] = mapped_column(String, nullable=True, index=True)
+    validation_report_id: Mapped[str | None] = mapped_column(String, nullable=True)
+    promotion_state: Mapped[str | None] = mapped_column(String, nullable=True)
+    challenger_id: Mapped[str | None] = mapped_column(String, nullable=True, index=True)
+    feature_engine_version: Mapped[str | None] = mapped_column(String, nullable=True)
+    feature_vector_schema_version: Mapped[str | None] = mapped_column(
+        String, nullable=True
+    )
+    regime_taxonomy_version: Mapped[str | None] = mapped_column(String, nullable=True)
+    regime_engine_version: Mapped[str | None] = mapped_column(String, nullable=True)
+    regime_record_ref: Mapped[str | None] = mapped_column(String, nullable=True)
+    dataset_manifest_id: Mapped[str | None] = mapped_column(String, nullable=True)
+    random_seed: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    replay_fingerprint: Mapped[str | None] = mapped_column(String, nullable=True)
+    execution_fingerprint: Mapped[str | None] = mapped_column(
+        String, nullable=True, unique=True
+    )
+    """Milestone 17: uniquely constrained (nullable-unique — Postgres
+    permits any number of `NULL`s under a `UNIQUE` constraint, so
+    observations without a computed fingerprint are unaffected). Two
+    different `source_reference`s computing the identical
+    `execution_fingerprint` would mean two supposedly-different trades
+    executed identically — a genuine data anomaly `edge.ingestion`
+    fails loudly on ("duplicate fingerprint"), never silently repairs."""

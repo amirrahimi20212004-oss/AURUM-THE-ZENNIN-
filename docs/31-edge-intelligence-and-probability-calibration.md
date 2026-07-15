@@ -6,10 +6,10 @@
 |---|---|
 | Document ID | DOC-31 |
 | Status | APPROVED-DRAFT |
-| Version | 0.1.0 |
+| Version | 0.2.0 (Milestone 17 amendment: the deterministic evidence pipeline, §8–§9; lineage/reference fields, §3.6) |
 | Resolves | No blocker (mirrors `docs/29`/`docs/30`'s own precedent: a genuinely new research capability the roadmap did not previously name — see §1) |
-| Written | Milestone 16, per direct instruction: "This milestone is a research milestone only." |
-| Scope discipline | This document owns `aurum_core.edge`'s data model, calibration/edge-metric formulas, report shapes, and their documented limitations/minimum-sample requirements. It does not own regime classification (`docs/17`), feature engineering (`docs/18`), or any strategy's own trading rules — it consumes whatever a caller already has and records/analyses it. |
+| Written | Milestone 16, per direct instruction: "This milestone is a research milestone only." Amended Milestone 17: "Deterministic Edge Observation Integration and Evidence Pipeline." |
+| Scope discipline | This document owns `aurum_core.edge`'s data model, calibration/edge-metric formulas, report shapes, the evidence pipeline that populates observations from `research`/`paper`, and their documented limitations/minimum-sample requirements. It does not own regime classification (`docs/17`), feature engineering (`docs/18`), or any strategy's own trading rules — it consumes whatever a caller already has and records/analyses it. |
 
 Conventions: P-xx (DOC-02), B-xx (DOC-01 §7), T-xx (DOC-02 §4), ADR-0003/ADR-0010 (numeric determinism).
 
@@ -25,9 +25,9 @@ Conventions: P-xx (DOC-02), B-xx (DOC-01 §7), T-xx (DOC-02 §4), ADR-0003/ADR-0
 
 ## 2. Scope
 
-**In scope**: recording completed trades as immutable observations (§3); a closed ORB research vocabulary (§4); probability calibration statistics (§5); edge/robustness metrics (§6); structured, recommendation-free reports (§7).
+**In scope**: recording completed trades as immutable observations (§3); a closed ORB research vocabulary (§4); probability calibration statistics (§5); edge/robustness metrics (§6); structured, recommendation-free reports (§7); the deterministic evidence pipeline that pulls completed `research`/`paper` trades into observations automatically (§8); evidence-status grading (§9).
 
-**Explicitly out of scope** (task brief's own list, restated here for traceability): no AI, no LLM, no neural networks, no machine learning, no broker integration, no live execution, no strategy optimisation, no automatic parameter tuning, no automatic promotion, no hidden heuristics, no probabilistic randomness. Nothing in this module bypasses or reorders the existing research → validation → shadow → paper → challenger pipeline (`docs/15`, `docs/27`, `docs/29`, `docs/30`) — `edge` has no import path to any of those modules (ADR-0017) and none of them currently imports `edge` back; wiring automatic observation-recording into `research.execution`/`paper.broker`'s live trade-completion path is a deliberately deferred follow-up decision, not built this milestone.
+**Explicitly out of scope** (task brief's own list, restated here for traceability): no AI, no LLM, no neural networks, no machine learning, no broker integration, no live execution, no strategy optimisation, no automatic parameter tuning, no automatic promotion, no hidden heuristics, no probabilistic randomness, no change to any trading strategy, no change to risk decisions, no change to execution behaviour, no change to fills, no modification of probabilities, no optimisation of entries or exits, no modification of regime classification. `edge.ingestion` (§8) only *reads* already-persisted, already-terminal `research`/`paper` records — `research.execution.ExecutionSimulator` and `paper.broker.PaperBroker` are entirely untouched (a pull, not a push). Nothing in this module bypasses or reorders the existing research → validation → shadow → paper → challenger pipeline (`docs/15`, `docs/27`, `docs/29`, `docs/30`) — beyond the read-only `research`/`paper` dependency ADR-0018 introduces, `edge` has no other import path into this platform (ADR-0017/ADR-0018) and none of those modules imports `edge` back.
 
 ## 3. Edge Observation
 
@@ -64,6 +64,31 @@ Conventions: P-xx (DOC-02), B-xx (DOC-01 §7), T-xx (DOC-02 §4), ADR-0003/ADR-0
 ### 3.5 Numeric storage convention
 
 Every `Decimal`-typed field is stored as a plain nullable `String` (exact decimal text, `str(value)`/`Decimal(value)` round-trip) — the same convention `research.models.TradeRow` already uses, not `risk_decisions`' mantissa+scale pair columns (reserved for `DecimalValue`-typed exact wire values; edge observations are descriptive research data, not wire-exact broker prices).
+
+### 3.6 Lineage/reference fields (optional; Milestone 17, migration `0022`)
+
+Added so an observation can be traced back to the exact strategy version, experiment, feature/regime artefact versions, and dataset that produced it, "preferring references over duplicated data" (task brief). All optional and caller-supplied except `execution_fingerprint`/`replay_fingerprint`, which `edge.ingestion` computes/reuses itself (§8).
+
+| Field | Type | Meaning |
+|---|---|---|
+| `strategy_version` | `str` \| `None` | |
+| `hypothesis_id` | `str` \| `None` | The `research` hypothesis this trade tested. |
+| `experiment_id` | `str` \| `None` | Indexed. The owning `research.experiments.ExperimentRecord`. |
+| `family_id` | `str` \| `None` | Indexed. |
+| `validation_report_id` | `str` \| `None` | A `research.reports.ResearchReport.report_id`, if one exists for this trade's experiment at ingestion time — **not auto-resolved** (`research.reports` has no "look up report by experiment_id" accessor; a caller who has one supplies it). |
+| `promotion_state` | `str` \| `None` | Free-form snapshot of `research.promotion.PromotionRecommendation`/`challenger.lifecycle.Disposition` at ingestion time — a caller-supplied label, not a live foreign key (both live in modules `edge` cannot look inside). |
+| `challenger_id` | `str` \| `None` | Indexed. |
+| `feature_engine_version` | `str` \| `None` | Required (non-blank) by `edge.ingestion` for both sources — see §8.3. |
+| `feature_vector_schema_version` | `str` \| `None` | Required (non-blank) by `edge.ingestion` for both sources. |
+| `regime_taxonomy_version` | `str` \| `None` | Required (non-blank) for `research`-sourced observations only — `paper` has no session-level regime-taxonomy-version concept (§8.2). |
+| `regime_engine_version` | `str` \| `None` | Same as above. |
+| `regime_record_ref` | `str` \| `None` | Copied verbatim from the source trade's own reference — no new lookup. |
+| `dataset_manifest_id` | `str` \| `None` | Required (non-blank) for `research`-sourced observations only — `paper` has no dataset-manifest concept. |
+| `random_seed` | `int` \| `None` (≥ 0) | `research`-sourced only. |
+| `replay_fingerprint` | `str` \| `None` | A SHA-256 over a canonical (sorted-keys) JSON encoding of the source's own version/config tuple (`research`) or `PaperSession.fingerprint` reused directly (`paper`) — see §8.4. |
+| `execution_fingerprint` | `str` \| `None`, **unique** | The source trade's own content-addressed hash (`TradeResult.candidate_params_hash` / `PaperClosedPosition.candidate_params_hash`). Uniquely constrained at the database level — a second observation cannot claim an already-used fingerprint. |
+
+`source_reference` (§3.1) is now **uniquely constrained** at the database level (migration `0022`), not merely indexed — the structural backstop under `edge.ingestion`'s own application-level idempotency check (§8.4).
 
 ## 4. ORB Research Support
 
@@ -125,34 +150,92 @@ Every function answers exactly one question with **structured data only — no v
 | Question | Function | Notes |
 |---|---|---|
 | How strong is the edge? | `edge.metrics.generate_edge_metrics` | §6. |
-| How large is the sample? | `EdgeMetrics.sample_adequacy_score`/`resolved_count` | §6. |
+| How large is the sample? | `compute_sample_size_report` | Milestone 17. Whole-sample `EdgeMetrics`/`CalibrationReport` counts plus their full `edge.evidence` grading (§9) in one place. |
 | Is calibration improving? | `generate_calibration_trend_report` | Chronological half-split; no trend line fitted. |
 | Is confidence justified? | `EdgeMetrics.confidence_score` | §6. |
+| Is the edge strategy dependent? | `compute_strategy_dependency_report` | Milestone 17. Groups by `strategy_id`. |
 | Is the edge regime dependent? | `compute_regime_dependency_report` | Groups by `market_regime` (`"unknown"` if absent — never dropped). |
 | Is the edge session dependent? | `compute_session_dependency_report` | Groups by `session`. |
 | Is the edge weekday dependent? | `compute_weekday_dependency_report` | Groups by ISO weekday (UTC), as a string label. |
+| Is the edge setup dependent? | `compute_setup_dependency_report` | Milestone 17. Groups by `setup_type`. |
+| Is the edge ORB-type dependent? | `compute_orb_type_dependency_report` | Milestone 17. Groups by `orb_variant` (`"not_orb"` if absent — never dropped). |
+| Is the edge confidence-bucket dependent? | `compute_confidence_bucket_dependency_report` | Milestone 17. Full `EdgeMetrics` (not just win rate) per stated-`expected_probability` bucket, same equal-width boundaries as §5's reliability diagram (`"unknown"` if unstated). |
+| Predicted-vs-observed probability buckets? | `CalibrationReport.buckets` (§5) | The task brief's "Probability Bucket" report — exposed unchanged from `edge.calibration`, deliberately not recomputed a second way in `edge.reports`. |
 | Does edge decay over time? | `compute_edge_decay_report` | Splits into `fold_count` (default 4) equal chronological folds; **no trend line fitted**. |
 
 **Robustness Score** and **Edge Stability Score** live in `reports.py`, not `metrics.py`, because both need more than a flat observation list: Robustness Score is the fraction of *qualifying* (≥ 5 resolved trades, `MIN_GROUP_SAMPLE_SIZE_FOR_DEPENDENCY`, `[RESEARCH DEFAULT — UNVALIDATED]`) regime/session/weekday groups with positive expectancy, averaged across dimensions with at least one qualifying group; Edge Stability Score is the fraction of qualifying chronological folds whose expectancy sign matches the whole-sample sign. Both are this module's own definitions, `None` without any qualifying group/fold.
 
 `generate_edge_report` assembles every report above into one `EdgeReport`.
 
-## 8. Testing
+## 8. The Deterministic Evidence Pipeline (`aurum_core.edge.ingestion`, Milestone 17, ADR-0018)
 
-`test_edge_observations.py` (recording, validation, derivation determinism, listing), `test_edge_schema_grants.py`/`test_edge_migration.py` (T-SCHEMA, append-only enforcement, PK/unique constraints, both directions of schema isolation), `test_edge_import_boundary.py` (adversarial proof of the `edge is common-only` contract, mirroring Milestone 15 Part B's approach), `test_edge_calibration.py`/`test_edge_metrics.py`/`test_edge_reports.py` (pure, no database — every formula, every documented limitation, every minimum-sample gate). No test is skipped; no assertion is weakened to pass.
+### 8.1 Architecture: pull, never push
 
-## 9. Non-Goals
+`edge.ingestion` reaches *into* `research`/`paper`'s already-persisted, already-terminal trade records and converts each into an `EdgeObservation` — it does not modify `research.execution.ExecutionSimulator` or `paper.broker.PaperBroker` to call *out* into `edge` on every trade close. This is the direct, disclosed follow-up `edge.observations`'s own Milestone 16 docstring named ("wiring automatic recording into the live trade-completion path is a deliberate, disclosed follow-up decision"), resolved without editing either foundational, heavily-tested execution engine. `apps/core/pyproject.toml`'s import-linter contract permits `edge` to import `research`/`paper` directly (`allow_indirect_imports = "True"`, since both transitively reach `pipeline`/`intelligence`/`strategies`/`risk`/`registry`/`audit`) — the identical structural exception already granted to "research may not directly import marketdata".
 
-No AI, no LLM, no neural networks, no machine learning, no broker integration, no live execution, no strategy optimisation, no automatic parameter tuning, no automatic promotion, no hidden heuristics, no probabilistic randomness. No new SMC/ORB detection algorithm. No automatic wiring into `research.execution`/`paper.broker`'s trade-completion path (deferred, disclosed).
+### 8.2 Supported sources
 
-## 10. Acceptance Criteria
+| Source | Function | Terminal outcomes accepted |
+|---|---|---|
+| `research` | `ingest_completed_research_trade(*, experiment, trade, session, setup_type, ...)` | `CLOSED_TARGET`, `CLOSED_STOP`, `UNRESOLVED_DATA_ENDED` (`EXPIRED_UNFILLED` excluded — never filled, no execution to observe). |
+| `paper` | `ingest_completed_paper_position(*, session, position, session_label, setup_type, ...)` | Same three, mirrored from `paper.positions.PositionOutcome`. |
+| `shadow` | **Not supported.** | Shadow never simulates a fill (ADR-0013's own core guarantee) — its only R-multiple-shaped field, `approved_r_multiple`, is a *planned* value at decision time, never a *realised* outcome. There is no terminal trade state in `shadow` to observe, confirmed by reading `shadow.events`/`shadow.runner` in full before writing this module — this is a disclosed scope exclusion, not an oversight, and `edge` does not import `shadow`. |
+| Live | **Never supported**, by design. | The task brief's own restriction. |
+
+Every Smart-Money-Concept/ORB field, `session`, `setup_type`, `regime_label`, and both probability fields remain explicit caller-supplied parameters on both `ingest_*` functions, exactly as `record_edge_observation` itself already requires (§3.2–§3.4) — ingestion adds *only* the lineage fields (§3.6) the source object itself already carries.
+
+### 8.3 Validation (fail loudly, never silently repair)
+
+Both `ingest_*` functions raise `EdgeIngestionError` — before ever calling `record_edge_observation` — for:
+
+| Condition | Applies to |
+|---|---|
+| Outcome not in the terminal set (§8.2) | Both. |
+| No `entry_time` ("never filled" / incomplete execution) | `research` (`paper`'s `PaperClosedPosition` is only ever constructed from an already-opened position). |
+| `trade.strategy_id != experiment.strategy_id` (inconsistent metadata) | `research` only. |
+| `exit_time`/`closed_at` earlier than `entry_time`/`opened_at` (inconsistent timestamps) | Both. |
+| Blank `feature_engine_version` / `feature_vector_schema_version` (unknown feature version) | Both. |
+| Blank `regime_taxonomy_version` / `regime_engine_version` (unknown regime version) | `research` only — `paper` genuinely has no session-level regime-taxonomy-version concept, honest absence, not a validation failure. |
+| Blank `dataset_manifest_id` (unknown dataset) | `research` only — `paper` has no dataset-manifest concept. |
+| Blank `candidate_params_hash` (missing fingerprint) | Both. |
+| A *different* `source_reference` already holds the identical `execution_fingerprint` (duplicate fingerprint) | Both — surfaced as `EdgeIngestionError`, not a raw `IntegrityError`. |
+
+### 8.4 Idempotency
+
+`source_reference` is deterministically derived from the source trade's own identity — never random, never a counter: `f"research:{experiment.experiment_id}:{trade.correlation_id}"` or `f"paper:{session.session_id}:{position.position_id}"`. It is uniquely constrained at the database level (§3.6). Every `ingest_*` function checks for an existing observation under that exact `source_reference` first (`get_edge_observation_by_source_reference`) and returns it **unchanged** if found — "processing the same completed trade multiple times must never create duplicate observations… must produce byte-identical results" is satisfied by returning the identical row, never by raising on a retry, and never by recomputing anything.
+
+### 8.5 Replay fingerprint and replay guarantees
+
+`compute_replay_fingerprint` is a SHA-256 over a canonical (`sort_keys=True`), `default=str`-coerced JSON encoding of the source's own version/config tuple — the identical content-addressed-reference pattern already used by `paper.session.compute_paper_session_fingerprint` / `challenger.champions.compute_champion_fingerprint` / `intelligence.identity.compute_classification_ref`. For `research`-sourced observations it is computed fresh from `experiment_id`, `strategy_id`/`strategy_version`, `parameter_set_version`, `dataset_manifest_id`, both feature-artifact versions, both regime-artifact versions, `execution_model_version`, `risk_profile_version`, `application_commit_hash`, and `random_seed`; for `paper`-sourced observations, `PaperSession.fingerprint` (already a session-scoped reproducibility fingerprint, `docs/29` §6.1) is reused **directly**, never recomputed a second, potentially-diverging way. `default=str` — never `json.dumps`'s own float coercion — means every value that reaches the hash is already a string, int, or explicitly stringified `Decimal`/`datetime`, so replaying an identical historical trade always yields an identical `replay_fingerprint`, with no floating-point, ordering, or timestamp drift possible.
+
+### 8.6 Observation lifecycle
+
+Pending → Trade Completed → Observation Created → Calibration Updated → Metrics Updated → Reports Updated — no shortcuts. The last three steps are not separate, cacheable write operations: `edge.calibration`/`edge.metrics`/`edge.reports` are pure functions recomputed from the full, already-committed observation set on every call (§5–§7), so calibration/metrics/reports are correct-by-construction the instant a new observation commits — there is no secondary materialised state that could fall out of sync with the append-only ledger.
+
+## 9. Evidence Status Grading (`aurum_core.edge.evidence`)
+
+"No statistical confidence may be displayed until minimum sample thresholds are satisfied… Every metric must expose one of: SUPPORTED / UNSUPPORTED / INSUFFICIENT_SAMPLE. Never fabricate certainty." `evaluate_evidence_status` is the single decision point every grading function calls: `INSUFFICIENT_SAMPLE` when the group's resolved count is below the metric's own stated minimum (`edge.metrics.MIN_SAMPLE_SIZE_FOR_EDGE_METRICS` / `edge.calibration.MIN_SAMPLE_SIZE_FOR_CALIBRATION`); `UNSUPPORTED` when the sample is large enough but the value itself is structurally `None` (e.g. `profit_factor` with no losses); `SUPPORTED` otherwise. Grading never changes a value — it only attaches the honest status a reader needs to interpret it. `grade_edge_metrics`/`grade_calibration_report` grade every scalar field on `EdgeMetrics`/`CalibrationReport` (excluding bookkeeping fields — `sample_count`, `resolved_count`, `meets_minimum_sample`, `buckets`, `confidence_distribution`) via `dataclasses.fields()` introspection, so grading can never silently miss a field the two reports later gain. `compute_sample_size_report` (§7) is the one place a reader sees both gradings, side by side, for the whole sample.
+
+## 10. Testing
+
+`test_edge_observations.py` (recording, validation, derivation determinism, listing), `test_edge_schema_grants.py`/`test_edge_migration.py` (T-SCHEMA, append-only enforcement, PK/unique constraints including the Milestone 17 `source_reference`/`execution_fingerprint` uniqueness, both directions of schema isolation), `test_edge_import_boundary.py` (adversarial proof of the widened `edge` import contract — `research`/`paper` now allowed, everything else including `shadow`/`challenger` still caught, and the `allow_indirect_imports` transitive-vs-direct distinction itself), `test_edge_calibration.py`/`test_edge_metrics.py`/`test_edge_reports.py`/`test_edge_evidence.py` (pure, no database — every formula, every documented limitation, every minimum-sample gate, every grading status), `test_edge_ingestion.py` (both sources' happy paths, lineage-field population, idempotency on repeat processing and on a freshly-reconstructed replay object, every §8.3 validation failure, duplicate-fingerprint rejection, `compute_replay_fingerprint` determinism — requires a real Postgres with migrations applied). No test is skipped; no assertion is weakened to pass.
+
+## 11. Non-Goals
+
+No AI, no LLM, no neural networks, no machine learning, no broker integration, no live execution, no strategy optimisation, no automatic parameter tuning, no automatic promotion, no hidden heuristics, no probabilistic randomness. No new SMC/ORB detection algorithm. No automatic wiring into `research.execution`/`paper.broker`'s trade-completion path itself (§8.1 — `edge.ingestion` is called by a caller after the fact; nothing inside the execution engines invokes it). No change to any trading strategy, risk decision, execution behaviour, fill, probability, entry/exit optimisation, or regime classification (§8 only reads and records). No ingestion from `shadow` (§8.2) or from live trading, ever.
+
+## 12. Acceptance Criteria
 
 - [x] AC-31-1: Every field on `EdgeObservation` is documented, including which are derived vs. caller-supplied, and why (§3).
 - [x] AC-31-2: Every calibration statistic states its formula, limitations, and minimum sample requirement (§5).
 - [x] AC-31-3: Every edge metric states its formula, limitations, and minimum sample requirement (§6).
 - [x] AC-31-4: Every report is recommendation-free structured data (§7).
-- [x] AC-31-5: `edge`'s import boundary (common-only, no module imports it back) is stated and adversarially tested (§8, ADR-0017).
-- [x] AC-31-6: No AI/ML/randomness anywhere in this module (§1, §9).
+- [x] AC-31-5: `edge`'s import boundary (now `research`/`paper`/`common`-only, no module imports it back) is stated and adversarially tested (§8.1, ADR-0017/ADR-0018).
+- [x] AC-31-6: No AI/ML/randomness anywhere in this module (§1, §11).
+- [x] AC-31-7: The evidence pipeline is a pull, never a push — `research.execution`/`paper.broker` are unmodified (§8.1).
+- [x] AC-31-8: Idempotency is both structural (unique constraints) and application-level (check-then-return-existing), and is adversarially tested (§8.4).
+- [x] AC-31-9: Every validation failure mode fails loudly with `EdgeIngestionError`, never silently repairs, and is adversarially tested (§8.3).
+- [x] AC-31-10: Every metric/statistic exposes a SUPPORTED/UNSUPPORTED/INSUFFICIENT_SAMPLE evidence status (§9).
 
 ---
 *End of DOC-31.*

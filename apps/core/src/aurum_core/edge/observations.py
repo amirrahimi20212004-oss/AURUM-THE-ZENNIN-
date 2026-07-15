@@ -145,6 +145,23 @@ class EdgeObservation:
     orb_rejection_type: OrbRejectionType | None = None
     orb_time_after_open_seconds: int | None = None
 
+    strategy_version: str | None = None
+    hypothesis_id: str | None = None
+    experiment_id: str | None = None
+    family_id: str | None = None
+    validation_report_id: str | None = None
+    promotion_state: str | None = None
+    challenger_id: str | None = None
+    feature_engine_version: str | None = None
+    feature_vector_schema_version: str | None = None
+    regime_taxonomy_version: str | None = None
+    regime_engine_version: str | None = None
+    regime_record_ref: str | None = None
+    dataset_manifest_id: str | None = None
+    random_seed: int | None = None
+    replay_fingerprint: str | None = None
+    execution_fingerprint: str | None = None
+
     def __post_init__(self) -> None:
         _require_nonempty(self.observation_id, field_name="observation_id")
         _require_nonempty(self.source_reference, field_name="source_reference")
@@ -190,6 +207,29 @@ class EdgeObservation:
             and self.orb_time_after_open_seconds < 0
         ):
             raise ValueError("orb_time_after_open_seconds must be >= 0")
+        for value, field_name in (
+            (self.strategy_version, "strategy_version"),
+            (self.hypothesis_id, "hypothesis_id"),
+            (self.experiment_id, "experiment_id"),
+            (self.family_id, "family_id"),
+            (self.validation_report_id, "validation_report_id"),
+            (self.promotion_state, "promotion_state"),
+            (self.challenger_id, "challenger_id"),
+            (self.feature_engine_version, "feature_engine_version"),
+            (self.feature_vector_schema_version, "feature_vector_schema_version"),
+            (self.regime_taxonomy_version, "regime_taxonomy_version"),
+            (self.regime_engine_version, "regime_engine_version"),
+            (self.regime_record_ref, "regime_record_ref"),
+            (self.dataset_manifest_id, "dataset_manifest_id"),
+            (self.replay_fingerprint, "replay_fingerprint"),
+            (self.execution_fingerprint, "execution_fingerprint"),
+        ):
+            if value is not None and not value.strip():
+                raise ValueError(
+                    f"{field_name} must be None or a non-empty string, got {value!r}"
+                )
+        if self.random_seed is not None and self.random_seed < 0:
+            raise ValueError("random_seed must be >= 0")
 
 
 def record_edge_observation(
@@ -233,6 +273,22 @@ def record_edge_observation(
     orb_retest_distance: Decimal | None = None,
     orb_rejection_type: OrbRejectionType | None = None,
     orb_time_after_open_seconds: int | None = None,
+    strategy_version: str | None = None,
+    hypothesis_id: str | None = None,
+    experiment_id: str | None = None,
+    family_id: str | None = None,
+    validation_report_id: str | None = None,
+    promotion_state: str | None = None,
+    challenger_id: str | None = None,
+    feature_engine_version: str | None = None,
+    feature_vector_schema_version: str | None = None,
+    regime_taxonomy_version: str | None = None,
+    regime_engine_version: str | None = None,
+    regime_record_ref: str | None = None,
+    dataset_manifest_id: str | None = None,
+    random_seed: int | None = None,
+    replay_fingerprint: str | None = None,
+    execution_fingerprint: str | None = None,
 ) -> EdgeObservation:
     """Records one completed trade as a permanent, immutable research
     observation. `day_of_week`/`time_of_day_seconds` are always derived
@@ -288,6 +344,22 @@ def record_edge_observation(
         orb_retest_distance=orb_retest_distance,
         orb_rejection_type=orb_rejection_type,
         orb_time_after_open_seconds=orb_time_after_open_seconds,
+        strategy_version=strategy_version,
+        hypothesis_id=hypothesis_id,
+        experiment_id=experiment_id,
+        family_id=family_id,
+        validation_report_id=validation_report_id,
+        promotion_state=promotion_state,
+        challenger_id=challenger_id,
+        feature_engine_version=feature_engine_version,
+        feature_vector_schema_version=feature_vector_schema_version,
+        regime_taxonomy_version=regime_taxonomy_version,
+        regime_engine_version=regime_engine_version,
+        regime_record_ref=regime_record_ref,
+        dataset_manifest_id=dataset_manifest_id,
+        random_seed=random_seed,
+        replay_fingerprint=replay_fingerprint,
+        execution_fingerprint=execution_fingerprint,
     )
     with session_scope() as db_session:
         db_session.add(_to_row(observation))
@@ -306,6 +378,23 @@ def get_edge_observation(observation_id: str) -> EdgeObservation:
                 f"no edge observation for observation_id={observation_id!r}"
             )
         return _row_to_observation(row)
+
+
+def get_edge_observation_by_source_reference(
+    source_reference: str,
+) -> EdgeObservation | None:
+    """`None` when no observation has ever been recorded for this
+    `source_reference` — the idempotency check `edge.ingestion` performs
+    before every insert (Milestone 17: "Processing the same completed
+    trade multiple times must never create duplicate observations").
+    """
+    with session_scope() as db_session:
+        row = db_session.execute(
+            select(EdgeObservationRow).where(
+                EdgeObservationRow.source_reference == source_reference
+            )
+        ).scalar_one_or_none()
+        return _row_to_observation(row) if row is not None else None
 
 
 def list_edge_observations(
@@ -411,6 +500,22 @@ def _to_row(observation: EdgeObservation) -> EdgeObservationRow:
         ),
         orb_rejection_type=observation.orb_rejection_type,
         orb_time_after_open_seconds=observation.orb_time_after_open_seconds,
+        strategy_version=observation.strategy_version,
+        hypothesis_id=observation.hypothesis_id,
+        experiment_id=observation.experiment_id,
+        family_id=observation.family_id,
+        validation_report_id=observation.validation_report_id,
+        promotion_state=observation.promotion_state,
+        challenger_id=observation.challenger_id,
+        feature_engine_version=observation.feature_engine_version,
+        feature_vector_schema_version=observation.feature_vector_schema_version,
+        regime_taxonomy_version=observation.regime_taxonomy_version,
+        regime_engine_version=observation.regime_engine_version,
+        regime_record_ref=observation.regime_record_ref,
+        dataset_manifest_id=observation.dataset_manifest_id,
+        random_seed=observation.random_seed,
+        replay_fingerprint=observation.replay_fingerprint,
+        execution_fingerprint=observation.execution_fingerprint,
     )
 
 
@@ -460,4 +565,20 @@ def _row_to_observation(row: EdgeObservationRow) -> EdgeObservation:
         orb_retest_distance=_decimal_or_none(row.orb_retest_distance),
         orb_rejection_type=row.orb_rejection_type,  # type: ignore[arg-type]
         orb_time_after_open_seconds=row.orb_time_after_open_seconds,
+        strategy_version=row.strategy_version,
+        hypothesis_id=row.hypothesis_id,
+        experiment_id=row.experiment_id,
+        family_id=row.family_id,
+        validation_report_id=row.validation_report_id,
+        promotion_state=row.promotion_state,
+        challenger_id=row.challenger_id,
+        feature_engine_version=row.feature_engine_version,
+        feature_vector_schema_version=row.feature_vector_schema_version,
+        regime_taxonomy_version=row.regime_taxonomy_version,
+        regime_engine_version=row.regime_engine_version,
+        regime_record_ref=row.regime_record_ref,
+        dataset_manifest_id=row.dataset_manifest_id,
+        random_seed=row.random_seed,
+        replay_fingerprint=row.replay_fingerprint,
+        execution_fingerprint=row.execution_fingerprint,
     )

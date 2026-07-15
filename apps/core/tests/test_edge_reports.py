@@ -6,11 +6,16 @@ from decimal import Decimal
 from aurum_core.edge.observations import EdgeObservation
 from aurum_core.edge.reports import (
     MIN_GROUP_SAMPLE_SIZE_FOR_DEPENDENCY,
+    compute_confidence_bucket_dependency_report,
     compute_edge_decay_report,
     compute_edge_stability_score,
+    compute_orb_type_dependency_report,
     compute_regime_dependency_report,
     compute_robustness_score,
+    compute_sample_size_report,
     compute_session_dependency_report,
+    compute_setup_dependency_report,
+    compute_strategy_dependency_report,
     compute_weekday_dependency_report,
     generate_calibration_trend_report,
     generate_edge_report,
@@ -26,6 +31,10 @@ def _obs(
     market_regime: str | None = None,
     session: str = "london",
     day_of_week: int = 1,
+    strategy_id: str = "s",
+    setup_type: str = "t",
+    orb_variant: str | None = None,
+    expected_probability: Decimal | None = None,
 ) -> EdgeObservation:
     if r_multiple is None:
         outcome = "unresolved"
@@ -37,10 +46,10 @@ def _obs(
         outcome = "breakeven"
     return EdgeObservation(
         observation_id=f"obs-{index}",
-        source_reference="src",
+        source_reference=f"src-{index}",
         recorded_at=_T0 + timedelta(minutes=index),
-        strategy_id="s",
-        setup_type="t",
+        strategy_id=strategy_id,
+        setup_type=setup_type,
         direction="long",
         session=session,
         entry_time=_T0 + timedelta(minutes=index),
@@ -49,6 +58,8 @@ def _obs(
         outcome=outcome,  # type: ignore[arg-type]
         r_multiple=r_multiple,
         market_regime=market_regime,
+        orb_variant=orb_variant,  # type: ignore[arg-type]
+        expected_probability=expected_probability,
     )
 
 
@@ -87,6 +98,87 @@ def test_weekday_dependency_groups_by_iso_weekday_string() -> None:
     report = compute_weekday_dependency_report(observations)
     labels = {g.group_label for g in report}
     assert labels == {"1", "5"}
+
+
+# --- strategy / setup / orb-type / confidence-bucket dependency -------------
+
+
+def test_strategy_dependency_groups_by_strategy_id() -> None:
+    observations = [
+        _obs(r_multiple=Decimal("1"), index=0, strategy_id="opening_drive"),
+        _obs(r_multiple=Decimal("1"), index=1, strategy_id="mean_reversion"),
+    ]
+    report = compute_strategy_dependency_report(observations)
+    labels = {g.group_label for g in report}
+    assert labels == {"opening_drive", "mean_reversion"}
+
+
+def test_setup_dependency_groups_by_setup_type() -> None:
+    observations = [
+        _obs(r_multiple=Decimal("1"), index=0, setup_type="trend_continuation"),
+        _obs(r_multiple=Decimal("1"), index=1, setup_type="reversal"),
+    ]
+    report = compute_setup_dependency_report(observations)
+    labels = {g.group_label for g in report}
+    assert labels == {"trend_continuation", "reversal"}
+
+
+def test_orb_type_dependency_groups_unrecorded_variant_as_not_orb() -> None:
+    observations = [
+        _obs(r_multiple=Decimal("1"), index=0, orb_variant="orb_15m"),
+        _obs(r_multiple=Decimal("-1"), index=1, orb_variant=None),
+    ]
+    report = compute_orb_type_dependency_report(observations)
+    labels = {g.group_label for g in report}
+    assert labels == {"orb_15m", "not_orb"}
+
+
+def test_confidence_bucket_dependency_groups_unstated_probability_as_unknown() -> None:
+    observations = [
+        _obs(
+            r_multiple=Decimal("1"),
+            index=0,
+            expected_probability=Decimal("0.65"),
+        ),
+        _obs(r_multiple=Decimal("-1"), index=1, expected_probability=None),
+    ]
+    report = compute_confidence_bucket_dependency_report(observations)
+    labels = {g.group_label for g in report}
+    assert labels == {"0.6", "unknown"}
+
+
+def test_confidence_bucket_dependency_uses_equal_width_buckets() -> None:
+    observations = [
+        _obs(r_multiple=Decimal("1"), index=0, expected_probability=Decimal("0.05")),
+        _obs(r_multiple=Decimal("1"), index=1, expected_probability=Decimal("0.15")),
+        _obs(r_multiple=Decimal("1"), index=2, expected_probability=Decimal("1")),
+    ]
+    report = compute_confidence_bucket_dependency_report(observations, bucket_count=10)
+    labels = {g.group_label for g in report}
+    # p=1.0 falls into the final bucket (label "0.9"), not a new one.
+    assert labels == {"0.0", "0.1", "0.9"}
+
+
+# --- sample size report -------------------------------------------------------
+
+
+def test_sample_size_report_below_minimum_grades_insufficient_sample() -> None:
+    observations = _series(["1", "-1"])
+    report = compute_sample_size_report(observations)
+    assert report.meets_minimum_metrics_sample is False
+    assert report.meets_minimum_calibration_sample is False
+    assert report.graded_metrics.statuses["expectancy"] == "INSUFFICIENT_SAMPLE"
+
+
+def test_sample_size_report_at_minimum_grades_metrics_supported() -> None:
+    observations = [
+        _obs(r_multiple=Decimal("1") if i % 2 == 0 else Decimal("-1"), index=i)
+        for i in range(30)
+    ]
+    report = compute_sample_size_report(observations)
+    assert report.meets_minimum_metrics_sample is True
+    assert report.resolved_count == 30
+    assert report.graded_metrics.statuses["expectancy"] == "SUPPORTED"
 
 
 # --- robustness score --------------------------------------------------------
@@ -187,9 +279,14 @@ def test_generate_edge_report_assembles_every_sub_report() -> None:
     assert report.metrics.sample_count == 4
     assert report.calibration.sample_count == 4
     assert len(report.decay) == 4  # default fold_count
+    assert isinstance(report.strategy_dependency, tuple)
     assert isinstance(report.regime_dependency, tuple)
     assert isinstance(report.session_dependency, tuple)
     assert isinstance(report.weekday_dependency, tuple)
+    assert isinstance(report.setup_dependency, tuple)
+    assert isinstance(report.orb_type_dependency, tuple)
+    assert isinstance(report.confidence_bucket_dependency, tuple)
+    assert report.sample_size.sample_count == 4
 
 
 def test_generate_edge_report_on_empty_input_never_raises() -> None:
@@ -197,3 +294,5 @@ def test_generate_edge_report_on_empty_input_never_raises() -> None:
     assert report.sample_count == 0
     assert report.robustness_score is None
     assert report.edge_stability_score is None
+    assert report.sample_size.sample_count == 0
+    assert report.sample_size.meets_minimum_metrics_sample is False
