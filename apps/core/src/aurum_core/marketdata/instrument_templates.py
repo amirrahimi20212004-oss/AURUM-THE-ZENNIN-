@@ -109,10 +109,142 @@ NAS100_TEMPLATE = InstrumentMetadata(
 
 V1_INSTRUMENT_TEMPLATES = (XAU_USD_TEMPLATE, EUR_USD_TEMPLATE, NAS100_TEMPLATE)
 
+# ---------------------------------------------------------------------------
+# v2: London Strategic Edge provider mappings (ADR-0024).
+#
+# A live, human-directed, read-only investigation (never committed, key
+# never written to any tracked file) confirmed these exact provider symbols
+# against the vendor's own `/vault/catalog` endpoint, and confirmed
+# XAU/USD's true native precision on that vendor's feed specifically (see
+# `dataset_vendor_lse.py`'s module docstring and ADR-0024 for the full
+# evidence). Registered as new versions, never as edits to the `v1-
+# unverified` rows above — insert-only, same discipline as every other
+# versioned record in this platform.
+# ---------------------------------------------------------------------------
+
+_TEMPLATE_METADATA_VERSION_V2 = "v2-lse-verified"
+
+_LSE_UNCONFIRMED_NOTES_SUFFIX = (
+    " London Strategic Edge ('{}' provider_symbol_map entry): confirmed "
+    "directly against the vendor's own /vault/catalog and /vault/candles "
+    "endpoints during a live, human-directed investigation (ADR-0024) — "
+    "the provider symbol and, for XAU/USD only, price_precision. Every "
+    "other vendor-dependent field (trading_timezone, session_calendar_ref, "
+    "weekend_rule, dst_behavior, volume_semantics, bid_ask_available) "
+    "remains unconfirmed even for this vendor: no bid/ask fields exist on "
+    "its /candles response at all (bid_ask_available stays None, not "
+    "False, since other endpoints were not checked), and volume semantics "
+    "(tick count vs. real traded volume) are undocumented, so "
+    "volume_semantics stays 'unknown'. The underlying investigation "
+    "sampled ~2,000 XAU/USD bars over one ~3-month window (2026-04 to "
+    "2026-07) — strong, direct evidence, not an exhaustive, all-history "
+    "guarantee."
+)
+
+XAU_USD_TEMPLATE_V2 = InstrumentMetadata(
+    canonical_symbol="XAU/USD",
+    metadata_version=_TEMPLATE_METADATA_VERSION_V2,
+    asset_class="metal",
+    series_type="cash_session",
+    base_currency="XAU",
+    quote_currency="USD",
+    price_precision=3,
+    tick_size=None,
+    trading_timezone=None,
+    session_calendar_ref=None,
+    weekend_rule=None,
+    dst_behavior=None,
+    expected_timeframes=_EXPECTED_TIMEFRAMES,
+    volume_semantics="unknown",
+    bid_ask_available=None,
+    provider_symbol_map={
+        "sample": "XAUUSD",
+        "oanda": "XAU_USD",
+        "london_strategic_edge": "XAU/USD",
+    },
+    requires_provider_verification=True,
+    verification_notes=_UNCONFIRMED_NOTES
+    + _LSE_UNCONFIRMED_NOTES_SUFFIX.format("london_strategic_edge")
+    + " price_precision=3 (tenth-of-a-cent, $0.001/oz) is confirmed "
+    "specifically for this vendor's own feed — not a universal claim "
+    "about XAU/USD across every vendor.",
+)
+
+EUR_USD_TEMPLATE_V2 = InstrumentMetadata(
+    canonical_symbol="EUR/USD",
+    metadata_version=_TEMPLATE_METADATA_VERSION_V2,
+    asset_class="forex",
+    series_type="cash_session",
+    base_currency="EUR",
+    quote_currency="USD",
+    price_precision=None,
+    tick_size=None,
+    trading_timezone=None,
+    session_calendar_ref=None,
+    weekend_rule=None,
+    dst_behavior=None,
+    expected_timeframes=_EXPECTED_TIMEFRAMES,
+    volume_semantics="unknown",
+    bid_ask_available=None,
+    provider_symbol_map={
+        "sample": "EURUSD",
+        "oanda": "EUR_USD",
+        "london_strategic_edge": "EUR/USD",
+    },
+    requires_provider_verification=True,
+    verification_notes=_UNCONFIRMED_NOTES
+    + _LSE_UNCONFIRMED_NOTES_SUFFIX.format("london_strategic_edge")
+    + " Its price_precision was not rigorously investigated the way "
+    "XAU/USD's was (observed values were clean, max 5 decimal places — "
+    "the standard forex pip/pipette convention — but not exhaustively "
+    "characterised), so it is deliberately left unclaimed here.",
+)
+
+NAS100_TEMPLATE_V2 = InstrumentMetadata(
+    canonical_symbol="NAS100",
+    metadata_version=_TEMPLATE_METADATA_VERSION_V2,
+    asset_class="index",
+    series_type="cash_session",
+    base_currency=None,
+    quote_currency="USD",
+    price_precision=None,
+    tick_size=None,
+    trading_timezone=None,
+    session_calendar_ref=None,
+    weekend_rule=None,
+    dst_behavior=None,
+    expected_timeframes=_EXPECTED_TIMEFRAMES,
+    volume_semantics="unknown",
+    bid_ask_available=None,
+    provider_symbol_map={
+        "sample": "NAS100",
+        "oanda": "NAS100_USD",
+        "london_strategic_edge": "NAS100/USD",
+    },
+    requires_provider_verification=True,
+    verification_notes=_UNCONFIRMED_NOTES
+    + _LSE_UNCONFIRMED_NOTES_SUFFIX.format("london_strategic_edge")
+    + " Its price_precision was not rigorously investigated the way "
+    "XAU/USD's was (observed values were clean at 2 decimal places, but "
+    "not exhaustively characterised), so it is deliberately left "
+    "unclaimed here. Additionally unconfirmed: whether this vendor "
+    "constructs this index series from a genuine cash/spot index feed "
+    "versus an internally-rolled futures continuation.",
+)
+
+V2_INSTRUMENT_TEMPLATES = (
+    XAU_USD_TEMPLATE_V2,
+    EUR_USD_TEMPLATE_V2,
+    NAS100_TEMPLATE_V2,
+)
+
 
 def register_v1_instrument_templates() -> None:
-    """Idempotently seed all three Version-1 instrument templates
-    (`register_instrument_metadata` is itself idempotent per
-    `(canonical_symbol, metadata_version)`)."""
-    for template in V1_INSTRUMENT_TEMPLATES:
+    """Idempotently seed every registered Version-1 instrument template
+    version, v1 through the latest (`register_instrument_metadata` is
+    itself idempotent per `(canonical_symbol, metadata_version)`) — v1
+    rows are never edited or removed, only ever superseded by a later
+    version resolving as "latest" via `get_instrument_metadata`'s own
+    highest-id lookup."""
+    for template in (*V1_INSTRUMENT_TEMPLATES, *V2_INSTRUMENT_TEMPLATES):
         register_instrument_metadata(template)

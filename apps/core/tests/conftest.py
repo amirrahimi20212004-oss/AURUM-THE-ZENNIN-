@@ -133,6 +133,7 @@ _DB_DEPENDENT_FILES = {
     "test_marketdata_dataset_schema_grants.py",
     "test_import_market_data_script.py",
     "test_marketdata_instrument_templates.py",
+    "test_marketdata_dataset_vendor_lse.py",
 }
 
 _SKIP_REASON = (

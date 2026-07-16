@@ -133,5 +133,13 @@ This is a **research recommendation for prioritizing future integration effort**
 - [x] AC-28-4: `docs/06`'s London Strategic Edge evaluation is carried into the comparison (§10) unchanged, not re-litigated or contradicted.
 - [x] AC-28-5: Architectural/access-model blockers (dxFeed's sales gate, MT5's platform mismatch, Databento's product-type mismatch) are distinguished from ordinary "needs a free API key" blockers, since they require different remediation paths.
 
+## 14. Milestone 23 (LSE Adapter) Addendum — §11's Recommendation Overtaken by Events (ADR-0024)
+
+§11's "no longer the strongest candidate" framing for London Strategic Edge was written under a specific condition: OANDA and Twelve Data's *documentation* answers the ADR-0003 wire-precision question, while nothing had ever actually been verified against any candidate's live service, LSE included. That condition changed this milestone: the user supplied a real LSE API key and authorized its use, making LSE — as of this addendum — **the only candidate in this document or `docs/06` with a genuine, live-verified, working historical-candle integration**, not merely a documentation-favorable one. OANDA and Twelve Data remain undemonstrated: no credential for either exists in this environment, and their own "string-encoded decimals" documentation claim, however credible, has never actually been checked against a real response the way LSE's now has (finding, among other things, a real data-quality defect — gold-specific float noise — that pure documentation review could never have surfaced for *any* candidate).
+
+**This does not retroactively make §11's reasoning wrong** — it was an honest ranking given what was knowable without credentials, and remains the correct read of "if you had to pick one to pursue first with no access to any of them." It does mean the practical, current state has moved past that ranking: `aurum_core.marketdata.dataset_vendor_lse` (ADR-0024) is real, tested, and reused by Milestone 23's certification pipeline, while no code exists anywhere in this platform that has ever made a real call to OANDA or Twelve Data. A future credential for either would still be worth obtaining (independent verification, redundancy, `providers.selection`'s own failover model needs more than one working source) — but "recommended primary" as a *documentation-only* ranking should not be read as "the only candidate worth using" now that direct evidence exists for one of them.
+
+See `docs/06` §12 and `docs/39` for the full disclosure of what was and wasn't verified, and ADR-0024 for the adapter architecture itself.
+
 ---
 *End of DOC-28.*

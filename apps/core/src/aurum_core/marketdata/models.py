@@ -290,6 +290,7 @@ class DatasetManifest(Base):
     instrument_metadata_version: Mapped[str] = mapped_column(String, nullable=False)
     ingestion_config_version: Mapped[str] = mapped_column(String, nullable=False)
     code_version: Mapped[str] = mapped_column(String, nullable=False)
+    vendor_normalization: Mapped[str | None] = mapped_column(String, nullable=True)
     row_count: Mapped[int] = mapped_column(BigInteger, nullable=False)
     first_timestamp: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
@@ -366,6 +367,7 @@ class DatasetCertificationRecord(Base):
     )
     code_version: Mapped[str] = mapped_column(String, nullable=False)
     configuration_version: Mapped[str] = mapped_column(String, nullable=False)
+    vendor_normalization: Mapped[str | None] = mapped_column(String, nullable=True)
     certified_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False
     )

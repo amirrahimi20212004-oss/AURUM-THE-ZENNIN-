@@ -125,5 +125,16 @@ Milestone 6's task required re-verifying this vendor with actual live web resear
 
 **B-01 resolution status is unchanged by this addendum**: still partially resolved per §8, for the same reasons §8 already states. §8's acceptance steps remain the exact path to full resolution; none of them were completed this milestone (no credentials available). `marketdata.reconciliation` (new, Milestone 6) is unrelated to vendor confirmation — it is cross-source comparison infrastructure usable once a second real source exists, built and tested against the existing adapter-neutral `HistoricalBar` shape.
 
+## 12. Milestone 23 (LSE Adapter) Addendum — §8's Acceptance Steps Actually Completed (ADR-0024)
+
+The user supplied a live LSE API key directly and authorized a read-only, human-directed investigation, followed by an explicit instruction to build a real adapter. **This is the first time §8's acceptance steps have actually been executed against the live service**, not merely planned:
+
+- §5 item 1 (base URL): confirmed — `https://api.londonstrategicedge.com/vault` (REST), `wss://data-ws.londonstrategicedge.com` (WebSocket, not connected to).
+- §5 item 2 (response JSON schema): confirmed by direct inspection of raw HTTP response bytes (`{"ts", "symbol", "open", "high", "low", "close", "volume"}` for `/vault/candles`).
+- §5 item 3 (wire-level numeric precision): confirmed, and **not the answer hoped for** — prices arrive as JSON numbers, not decimal strings, and `XAU/USD` specifically carries visible IEEE-754 float round-trip noise on ~13-25% of values at every timeframe tested (every other instrument tested was clean). A live raw-tick Parquet export proved the noise is introduced by this vendor's own server-side candle aggregation, not present in the underlying tick tape, and that every noisy value rounds unambiguously to an exact 3-decimal-place value. See ADR-0024 for the complete investigation and the resulting `dataset_vendor_lse.py` adapter (Milestone 23's dataset-certification pipeline, **not** this document's `HistoricalMarketDataAdapter`/L0-L1-L2 path — that path and its own §7 architecture remain entirely unchanged).
+- **§5 item 4 (XAU/USD coverage) is resolved, and resolved favourably**: `XAU/USD` is confirmed as a genuine spot commodity candle dataset on this vendor (via its own `/vault/catalog` listing), not the `GC` COT-only product §11 worried about. `marketdata.adapters.london_strategic_edge`'s own `symbol_format_example="XAU/USD"` assumption is now independently corroborated for this vendor, though that module itself remains untouched, adapter-boundary-only, for the live pipeline.
+
+**B-01 is materially, though not fully, resolved for Version-1 historical-candle import as of this addendum** (`docs/39` carries the authoritative, current disclosure). It is not closed: no live/streaming integration exists, this vendor's volume semantics remain undocumented, and the investigation's own sample was one ~3-month window for one instrument — not an exhaustive, all-history guarantee.
+
 ---
 *End of DOC-06.*

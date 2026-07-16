@@ -105,8 +105,19 @@ Only the manifest and certification report are persisted (`marketdata.dataset_ma
 - **Only UTC timestamps are accepted.** A file declaring any other zone is rejected outright. Correct DST-aware conversion requires session/timezone knowledge B-08 already flags as unresolved.
 - **Weekend/session anomaly detection uses a disclosed, mechanical, provisional rule** (Sat 00:00–Sun 21:00 UTC), not a confirmed session calendar. It exists only to catch grossly anomalous data, never to authoritatively define trading hours.
 - **The "1d" daily boundary is a second, independent, provisional convention**, scoped only to this historical-import surface. It does not resolve, and must never be read as resolving, B-01/B-09 for the live/vendor-adapter pipeline.
-- **No vendor connection exists.** See `docs/39` for the full, current blocker disclosure and `docs/40` for what happens once one does.
+- **A real vendor connection now exists for London Strategic Edge only** (§11) — every other candidate researched in `docs/28` remains uncredentialed and unverified. See `docs/39` for the full, current blocker disclosure and `docs/40` for what happens once broader vendor access exists.
 
 ## 10. Operator Entry Point
 
-See `docs/38-market-data-import-operator-guide.md` for the full `make import-market-data` walkthrough.
+See `docs/38-market-data-import-operator-guide.md` for the full `make import-market-data` walkthrough (CSV files). §11 below covers the vendor-adapter entry point.
+
+## 11. Real Vendor Adapter: London Strategic Edge (ADR-0024)
+
+`aurum_core.marketdata.dataset_vendor_lse` is the first genuinely functional historical-candle vendor integration in this platform, feeding this same certification pipeline directly (no CSV file involved) — see ADR-0024 for the full architecture and the empirical investigation behind it.
+
+- **`fetch_candles`** — paginated HTTP download (stdlib `urllib.request` only, no third-party dependency), `json.loads(..., parse_float=Decimal)` at the exact point a Python `float` could otherwise be born, retry/backoff on 429/5xx, immediate failure on other 4xx.
+- **`import_from_london_strategic_edge`** — the single official ingestion path: `fetch_candles` followed directly by `dataset_certification.certify_dataset`, reusing `dataset_import.accumulate_bars` for every duplicate/out-of-order/anomaly detection rule (never reimplemented).
+- **One disclosed, versioned data-quality correction**: `XAU/USD` candle values only are `ROUND_HALF_UP`-normalized to 3 decimal places (`LSE_XAU_USD_NORMALIZATION_VERSION`), correcting a confirmed IEEE-754 float-serialization defect in this vendor's own server-side candle aggregation (not present in the underlying raw tick tape). Every other instrument passes through unchanged. The correction is folded into `compute_dataset_fingerprint` and persisted as `vendor_normalization` on the manifest/certification report — a new, generic, nullable field any future vendor-specific correction would also use.
+- **Structural consequence**: this vendor's volume semantics are undocumented, so every dataset it produces carries `volume_type="unknown"` and can never certify as plain `CERTIFIED` — only `CERTIFIED_WITH_WARNINGS` (still fully promotable per §7's guard).
+- **Streaming is scaffolding only** — `open_stream` raises unconditionally; a real implementation would satisfy the existing `marketdata.providers.streaming.StreamingProviderInterface` (Milestone 7), never a new Protocol.
+- Deliberately separate from `adapters/london_strategic_edge.py` (the live/vendor-adapter `HistoricalMarketDataAdapter` boundary-only stub) — that path and its own B-08/B-09 blockers are entirely untouched.

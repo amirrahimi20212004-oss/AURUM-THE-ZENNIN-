@@ -14,7 +14,11 @@ aurum_core — the modular monolith (FastAPI app + workers). Import rules: docs/
 - **`scripts/import_market_data.py` + `make import-market-data`** (new): the operator entry point — human-readable summary, machine-readable JSON certification report, non-zero exit on rejection, no database write in `--dry-run`.
 - **Existing synthetic fixtures reclassified, not deleted**: `FixtureFileAdapter`'s data is now explicitly `SourceOrigin="synthetic"` — structurally forbidden from ever passing the promotion guard.
 - **Import boundary**: unchanged — every new file lives inside the already-governed `marketdata` module; no new import-linter contract was needed.
-- **Zero genuine market data processed**: no vendor credential exists in this environment (`docs/39`); proven end to end only against clearly-labelled `source_origin="sample"` fixtures.
+- **Zero genuine market data processed by CSV import**: proven end to end only against clearly-labelled `source_origin="sample"` fixtures. **A real vendor path now exists**, see below.
+
+## Status (Milestone 23 — London Strategic Edge Vendor Adapter, ADR-0024)
+
+Same milestone, extended after the user supplied a live LSE API key directly. `aurum_core.marketdata.dataset_vendor_lse` (new file, same module, no new schema) is the first genuinely functional historical-candle vendor integration in this platform — see `marketdata/README.md`'s own entry for full detail. Highlights: stdlib-only HTTP (no `lse-data` dependency), `Decimal`-at-the-boundary parsing (never `float` internally), a disclosed and versioned `XAU/USD`-only 3-decimal float-noise correction recorded as auditable `vendor_normalization` metadata (migration `0025`, additive), pagination/retry/rate-limit handling, streaming scaffolding (reuses the existing `providers.streaming.StreamingProviderInterface`, no new Protocol). Reuses `dataset_import`/`dataset_certification` entirely via a small, behavior-preserving refactor (`accumulate_bars` extracted for shared reuse). Every LSE-sourced dataset is capped at `CERTIFIED_WITH_WARNINGS` (undocumented volume semantics). 23 new tests, all mocked HTTP; one opt-in-only live smoke test, skipped by default. Materially informs, does not fully close, B-01 (`docs/39`).
 
 ## Status (Milestone 21 — Deterministic Feature Mining Engine)
 

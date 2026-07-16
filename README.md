@@ -1,8 +1,9 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
-Milestone 23 (Historical Market Data Import and Certification) implemented, not yet committed — see the
-Milestone 23 completion report below.** Milestone 21 (Deterministic Feature Mining Engine) is the most
+Milestone 23 (Historical Market Data Import and Certification) implemented, not yet committed, and
+extended same-milestone with a real London Strategic Edge vendor adapter (ADR-0024) — see the two
+Milestone 23 completion reports below.** Milestone 21 (Deterministic Feature Mining Engine) is the most
 recent *committed* milestone.
 Strategy/AI/risk logic remains gated by the Documentation Completion Checklist (docs/05 §8) and the
 blocker register B-01…B-14 (docs/01 §7); Trend Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone
@@ -98,7 +99,7 @@ broker/account B-04/B-05).
 ## What this repository contains right now
 
 - `docs/` — the approved documentation set, now including `docs/36`-`docs/40` (Historical Market Data Import Architecture, Certification Specification, Operator Guide, Real-Data Readiness Blockers, First Real-Data Validation Plan — new this milestone, Milestone 23 — **not** `docs/05` §8 checklist items, see each document's own §1/header), `docs/35` (Deterministic Feature Mining Engine, Milestone 21 — **not** a `docs/05` §8 checklist item, see its own §2), `docs/34` (Research Discovery Framework / Alpha Laboratory, Milestone 20), `docs/33` (Execution Attribution and Realised Edge Decomposition, Milestone 19, filed as `docs/33` since the task brief's own requested `docs/32` slot was already taken by `docs/32-probability-engine.md`), `docs/31` (Edge Intelligence and Probability Calibration Engine, Milestone 16, amended Milestone 17 with the evidence pipeline §8–§9) and `docs/23` (Broker Integration and Live Execution Governance, Milestone 15) alongside `docs/30` (Milestone 14), `docs/29` (Milestone 13), `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
-- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0023 approved (ADR-0023 new this milestone, Milestone 23); ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
+- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0024 approved (ADR-0023/0024 new this milestone, Milestone 23); ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
 - `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding (unchanged this milestone — no new wire events were needed)
 - `apps/core/` — the `aurum_core` modular monolith. Implemented: `common` (unchanged), `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged), `api` (unchanged), **`marketdata`** (extended this milestone, Milestone 23 — six new files inside the existing module: `dataset_contract.py`/`.instrument_registry.py`/`.dataset_import.py`/`.dataset_certification.py`/`.dataset_resampling.py`/`.instrument_templates.py`, plus `scripts/import_market_data.py`; the historical dataset import/certification capability, ADR-0023 — no change to the existing live/vendor-adapter path), `intelligence` (unchanged — `feature_mining` has no import path to it, by design), `research` (unchanged), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged), `shadow` (unchanged), `paper` (unchanged), `challenger` (unchanged), `edge` (unchanged), `probability` (unchanged), `execution_analysis` (unchanged), `discovery` (unchanged — no import path exists between it and `feature_mining` either way; a caller connects the two externally), and `feature_mining` (unchanged, Milestone 21): `categories.py`/`.feature.py`/`.metadata.py`/`.registry.py`/`.validation.py`/`.quality.py`/`.cache.py`/`.statistics.py`/`.volatility.py`/`.momentum.py`/`.volume.py`/`.liquidity.py`/`.structure.py`/`.temporal.py`/`.entropy.py`/`.information.py`/`.engine.py` — the Deterministic Feature Mining Engine, owning no schema, importing only `common`. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
 - `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; **no new migration this milestone** (`feature_mining` owns no schema) and one new import-linter contract (`feature_mining may not directly import anything beyond common`, 22 total, all kept) — see each directory's README "Status" section
@@ -106,7 +107,7 @@ broker/account B-04/B-05).
 
 ## Known blockers carried forward
 
-- **B-01 (confirmed data vendor):** further informed, not resolved (Milestone 23, `docs/36`/`docs/39`: a complete, working historical dataset import/certification framework now exists to receive real data the moment a vendor connection exists — no credential exists in this environment, re-verified this milestone, so B-01 itself remains exactly as open as before).
+- **B-01 (confirmed data vendor):** materially, though not fully, resolved for one vendor this milestone (ADR-0024, `docs/06` §12, `docs/39`) — a live London Strategic Edge API key, supplied directly by the user and never persisted anywhere in this repository, enabled a real, tested `aurum_core.marketdata.dataset_vendor_lse` integration (confirmed base URL/response schema, confirmed genuine `XAU/USD` spot coverage, a characterized and corrected gold-specific IEEE-754 float-precision defect). OANDA/Twelve Data/every other candidate remain exactly as uncredentialed as before this milestone.
 - **B-03 (spread/bid-ask availability):** unchanged for the live pipeline; Milestone 23's `PriceQuad` bid/ask fields exist end to end for historical-file certification only, exercised against sample data only.
 - **B-04/B-05 (account/sizing model):** unchanged this milestone (Milestone 10's status stands: further resolved, not closed).
 - **B-06 (regime thresholds):** unchanged this milestone (Milestone 9's status stands: activated, not validated).
@@ -148,6 +149,70 @@ milestone, twice, to confirm idempotency: 1986 `apps/core` tests (73 new this mi
 completion report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria checkboxes remain
 unchecked in docs/05 itself pending a documentation-owner sign-off pass, not because verification is
 outstanding.
+
+## Milestone 23 (LSE Adapter) completion report
+
+**Scope**: same milestone as the base Milestone 23 report below, extended after the user supplied a live London Strategic Edge (LSE) API key directly in conversation. Explicit stop condition, verbatim: do not commit; produce a completion report for review. Before touching any code, the key's legitimacy was treated as a genuine open question, not assumed safe: a security pause was taken (the key is now in conversation history/logs; a PyPI package matching a vendor name is not proof the vendor is safe), the vendor was independently verified via live web search (found `londonstrategicedge.com`'s own site, API docs, GitHub org, and PyPI listing — independent of this project's own prior, self-referential documentation, which could not itself have verified this), and the installed `lse-data` SDK's source was read end to end before any execution (no `exec`/`eval`/obfuscation, every network call goes to the vendor's own documented hosts). Only after that review, and only with the user's explicit direction at each subsequent step (a "cautious probe" first, then deeper characterization, then the build instruction), did the investigation proceed. The user then gave a fully-specified build instruction: LSE as the Version-1 provider, an adapter inside the existing `marketdata` module, all deterministic-architecture principles preserved, Decimal-at-the-boundary conversion, a narrowly-scoped `XAU/USD`-only 3-decimal normalization recorded as auditable metadata, every other instrument passed through unchanged, pagination/retry/rate-limit/fingerprinting/manifests/provenance/streaming-scaffolding, full reuse of Milestone 23's own certification/import components, comprehensive mocked-HTTP tests plus an opt-in-only live smoke test, documentation/ADR updates, full verification, no commit.
+
+### Architecture decisions
+
+- **A new file (`dataset_vendor_lse.py`) inside the existing `marketdata` module, deliberately separate from `adapters/london_strategic_edge.py`** (the Milestone 2/6 boundary-only stub for the *live* L0/L1/L2 path). That stub, and the live pipeline's own B-08/B-09 blockers, are untouched — this work resolves nothing about that path, only about Milestone 23's own certification pipeline.
+- **No third-party dependency added.** The vendor's own `lse-data` SDK parses numeric fields into Python `float` internally — this adapter never imports it, making its own minimal HTTP calls via stdlib `urllib.request` and parsing every numeric wire value directly with `json.loads(..., parse_float=Decimal)`, so a `float` is never constructed for a price at any point, even transiently.
+- **Normalization scoped as narrowly as the evidence supports**: `XAU/USD` candle values only, `ROUND_HALF_UP` to 3 decimal places — empirically confirmed via a live raw-tick Parquet export (the underlying tick tape is clean; the noise is introduced by the vendor's own server-side candle-aggregation step) and via boundary-ambiguity analysis (every noisy value across ~1,750 samples rounds unambiguously, within ~1e-12, to one specific 3-decimal value, zero ambiguous cases). Every other instrument passes through unchanged, exactly as instructed.
+- **The normalization is recorded as new, generic, auditable metadata** (`vendor_normalization`, additive migration `0025` on `dataset_manifests`/`dataset_certification_reports`, folded into `compute_dataset_fingerprint`) — not an LSE-specific column; any future vendor-specific correction would reuse the same field.
+- **Reuse over duplication, applied to Milestone 23's own code**: `dataset_import.py` was refactored to extract a shared `accumulate_bars` function (duplicate/out-of-order/anomaly/precision/zero-volume detection) and two now-public helper functions (`is_weekend_anomaly`, `is_session_boundary_misaligned`), so the new vendor-adapter path reuses the exact same detection the CSV path already had, rather than reimplementing any of it. This refactor was verified behavior-preserving (all pre-existing tests passed unchanged) before any new code was built on top of it.
+- **Streaming is scaffolding only**, and reuses the existing Milestone 7 `providers.streaming.StreamingProviderInterface` Protocol rather than inventing a second one — `open_stream` raises unconditionally, documenting the confirmed-reachable WebSocket host for a future implementation.
+- **Instrument templates versioned forward, not overwritten**: a new `v2-lse-verified` metadata version adds each instrument's confirmed LSE provider symbol and (gold only) confirmed precision; the original `v1-unverified` rows are untouched, per this platform's insert-only discipline.
+- **A real, undocumented data-quality ceiling discovered and left honestly disclosed, not worked around**: because LSE's volume semantics are undocumented, every dataset this adapter produces carries `volume_type="unknown"`, which structurally caps certification at `CERTIFIED_WITH_WARNINGS` — never plain `CERTIFIED`. This is a genuine property of the vendor's API, surfaced by the certification cascade doing exactly what it was built to do, not a bug to suppress.
+
+### Files added
+
+- `apps/core/src/aurum_core/marketdata/dataset_vendor_lse.py` (new).
+- `apps/core/migrations/versions/0025_dataset_vendor_normalization.py`.
+- `apps/core/tests/test_marketdata_dataset_vendor_lse.py` (23 tests: config validation, single-page fetch, pagination cursor-advancement, 429/5xx retry with backoff, exhausted-retry `LSERateLimitError`, non-retryable-4xx fail-fast, transport-error retry, XAU/USD normalization applied, non-gold pass-through proof, float-exactness proof, malformed/mismatched vendor rows, unregistered-instrument/unsupported-timeframe pre-checks, full `certify_dataset` integration including `assert_dataset_promotable_for_research`, dry-run no-write proof, streaming-scaffolding proof, and one opt-in-only live smoke test skipped by default).
+- `docs/adr/adr-0024-london-strategic-edge-vendor-adapter.md`.
+
+### Files modified
+
+- `apps/core/src/aurum_core/marketdata/dataset_import.py` (extracted `accumulate_bars`, made `is_weekend_anomaly`/`is_session_boundary_misaligned` public — behavior-preserving refactor, verified by the pre-existing 20-test suite passing unchanged before new code was added).
+- `apps/core/src/aurum_core/marketdata/dataset_certification.py` (new `vendor_normalization` parameter threaded through `compute_dataset_fingerprint`, `certify_dataset`, `DatasetCertificationReport`, `_persist_manifest_idempotent` — additive, defaults to `None`, every pre-existing call site unaffected).
+- `apps/core/src/aurum_core/marketdata/models.py` (new nullable `vendor_normalization` column on `DatasetManifest`/`DatasetCertificationRecord`).
+- `apps/core/src/aurum_core/marketdata/instrument_templates.py` (new `v2-lse-verified` version for all three Version-1 instruments; `V1_INSTRUMENT_TEMPLATES`/`register_v1_instrument_templates` extended, `v1-unverified` rows untouched).
+- `apps/core/tests/test_marketdata_instrument_templates.py` (updated "latest version" expectation to v2; added v2-specific assertions — a genuine, correct behavior change, not a weakened test).
+- `apps/core/tests/conftest.py` (new test file added to the DB-dependent allowlist).
+- `docs/06-market-data-vendor-decision.md` (new §12 addendum), `docs/28-market-data-provider-comparison.md` (new §14 addendum), `docs/36-historical-market-data-architecture.md` (new §11, §9 updated), `docs/39-real-data-readiness-blockers.md` (§1/§2/§4/§5 revised in place — same, still-uncommitted milestone, not a dated addendum), `docs/adr/README.md`, `apps/core/src/aurum_core/marketdata/README.md`, root `README.md` (this document).
+
+### Migrations
+
+**One new migration, `0025`, additive only**: a nullable `vendor_normalization` column on `dataset_manifests` and `dataset_certification_reports`. No schema, table, or role change. `alembic current == alembic heads == 0025` after `upgrade head`.
+
+### Tests added
+
+23 new tests (1986 → 2011 `apps/core` tests, one pre-existing test's expectation corrected for the new "latest version" behavior). Every test uses mocked HTTP responses — `urllib.request.urlopen` is patched throughout; the real vendor was never deliberately rate-limited or stress-tested. The one live smoke test is gated behind `LSE_LIVE_SMOKE_TEST` + `LSE_API_KEY` and is skipped by default (confirmed: it shows as `SKIPPED` in every run this report's own verification performed, including the full-suite run). No test is skipped to make the suite pass; no assertion is weakened.
+
+### Documentation updated
+
+`docs/adr/adr-0024-...md` (new), `docs/06` §12 (new), `docs/28` §14 (new), `docs/36` §9/§11, `docs/39` (substantially revised), `docs/adr/README.md`, `apps/core/src/aurum_core/marketdata/README.md`, root `README.md` (this document, including the B-01 blocker line and this report).
+
+### Verification results
+
+- `make up`: clean (same running Postgres/Timescale/Redis stack).
+- `alembic current` == `alembic heads` == `0025` (was `0024` before this work).
+- Full `apps/core` suite: **2011 passed, 1 skipped** (the opt-in live smoke test), zero failures — run after every source change, not only at the end.
+- `black`/`ruff`/`mypy --strict` clean on every new and modified file, individually and as part of the whole-repository pass.
+- `lint-imports`: **22 contracts kept, 0 broken** — unchanged; the new file lives inside the already-governed `marketdata` module, no new contract needed.
+- `git status` reviewed: the diff touches only `marketdata`'s dataset-pipeline files, the new migration, new/modified tests, and documentation — no other module's production code changed.
+- **Secret handling verified directly**: `grep` across every new/modified file for API-key/secret/credential patterns found only prose *discussing* credentials (e.g. "no credential exists"), never a literal key value. The real LSE key used throughout this work was passed only as an inline environment variable to individual, ephemeral `Bash` invocations during the investigation phase (scratchpad scripts, outside the repository) and was never written into any file inside this repository, tracked or untracked, at any point.
+
+### Remaining limitations / honest assessment
+
+- **No real, persisted `source_origin="real_market"` dataset exists in this environment as of this report.** The framework and adapter are real and tested; the ephemeral key used for investigation and testing was not saved anywhere, so no operator can currently run `import_from_london_strategic_edge` against a real date range without supplying their own credential.
+- **Every LSE-sourced dataset is permanently capped at `CERTIFIED_WITH_WARNINGS`**, never `CERTIFIED`, because this vendor's volume semantics are undocumented — a structural, disclosed consequence of the vendor's own API, not a limitation of this adapter's implementation.
+- **The float-noise investigation's own scope is limited**: ~2,000 `XAU/USD` bars over one ~3-month window. A materially different date range, or a long-run production import, has not been checked and should be spot-checked again before being trusted unconditionally (ADR-0024 §Context).
+- **Session/timezone/DST facts remain entirely unconfirmed for LSE**, exactly as for every other vendor — UTC is this adapter's own documented assumption, not vendor-published fact. B-08 is not resolved by this work.
+- **No bid/ask data exists on this vendor's `/candles` endpoint** — every LSE-sourced bar's bid/ask are `None`. B-03 is not resolved by this work.
+- **Streaming remains entirely unimplemented** — scaffolding only, as instructed.
+- **Not committed**, per this milestone's own explicit stop condition — everything above is present in the working tree only.
 
 ## Milestone 23 completion report
 

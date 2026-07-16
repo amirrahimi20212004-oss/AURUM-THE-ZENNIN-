@@ -172,7 +172,7 @@ def _parse_volume(
     return volume_type, volume_value
 
 
-def _is_weekend_anomaly(ts: datetime) -> bool:
+def is_weekend_anomaly(ts: datetime) -> bool:
     """Provisional, disclosed, mechanical rule — not a confirmed session
     calendar (B-08 unresolved, docs/39): flags any bar between Saturday
     00:00 UTC and Sunday 21:00 UTC, the commonly-cited de-facto global
@@ -184,7 +184,7 @@ def _is_weekend_anomaly(ts: datetime) -> bool:
     return ts.weekday() == 6 and ts.hour < 21
 
 
-def _is_session_boundary_misaligned(ts: datetime, timeframe: str) -> bool:
+def is_session_boundary_misaligned(ts: datetime, timeframe: str) -> bool:
     """A bar whose `event_timestamp` does not fall on its timeframe's
     UTC-epoch grid boundary — mechanical, no session-calendar knowledge
     required (unlike weekend closure above)."""
@@ -214,13 +214,7 @@ def import_dataset_file(
         )
     ingestion_timestamp = datetime.now(UTC)
     rejected: list[RejectedRow] = []
-    accepted_by_key: dict[tuple[str, str, datetime], ImportedBar] = {}
-    duplicate_count = 0
-    conflicting_duplicate_count = 0
-    out_of_order_count = 0
-    weekend_anomaly_count = 0
-    session_anomaly_count = 0
-    largest_timestamp_seen: datetime | None = None
+    candidates: list[tuple[int, ImportedBar]] = []
     rows_read = 0
 
     with path.open(newline="", encoding="utf-8") as handle:
@@ -233,7 +227,7 @@ def import_dataset_file(
         for line_number, row in enumerate(reader, start=2):
             rows_read += 1
             try:
-                bar, event_timestamp = _parse_row(
+                bar, _event_timestamp = _parse_row(
                     row,
                     source_provider=source_provider,
                     canonical_instrument=canonical_instrument,
@@ -260,44 +254,89 @@ def import_dataset_file(
                     )
                 )
                 continue
+            candidates.append((line_number, bar))
 
-            if largest_timestamp_seen is not None and event_timestamp < (
-                largest_timestamp_seen
-            ):
-                out_of_order_count += 1
-            largest_timestamp_seen = (
-                event_timestamp
-                if largest_timestamp_seen is None
-                else max(largest_timestamp_seen, event_timestamp)
+    return accumulate_bars(
+        parsed_candidates=candidates, initial_rejected=rejected, rows_read=rows_read
+    )
+
+
+def accumulate_bars(
+    *,
+    parsed_candidates: Iterable[tuple[int, ImportedBar]],
+    initial_rejected: Iterable[RejectedRow],
+    rows_read: int,
+) -> ImportResult:
+    """Shared, source-independent finalisation over already-parsed,
+    already quality-flagged `ImportedBar` candidates (in arrival order):
+    duplicate/conflicting-duplicate detection by natural key, out-of-
+    order-arrival detection (by iteration order, not timestamp order),
+    weekend/session anomaly tallying (already flagged per-bar by the
+    caller's own parsing — this function adds no per-bar flags of its
+    own), and dataset-level precision-inconsistency / suspicious-zero-
+    volume-sequence detection.
+
+    `import_dataset_file` (CSV) and any vendor-adapter import path (e.g.
+    `dataset_vendor_lse.py`) both delegate to this one function rather
+    than reimplementing any of this detection independently — Milestone
+    23's own "do not duplicate logic already present in marketdata"
+    discipline, applied to itself.
+
+    Each candidate's `int` half is a source-relative position reference
+    (a CSV line number for the file path; a fetched-sequence position for
+    a vendor-adapter path) — carried through only so a newly-detected
+    conflicting duplicate can cite where the conflicting copy came from;
+    it is never interpreted as a byte offset or assumed to be a CSV line
+    number specifically.
+    """
+    rejected: list[RejectedRow] = list(initial_rejected)
+    accepted_by_key: dict[tuple[str, str, datetime], ImportedBar] = {}
+    duplicate_count = 0
+    conflicting_duplicate_count = 0
+    out_of_order_count = 0
+    weekend_anomaly_count = 0
+    session_anomaly_count = 0
+    largest_timestamp_seen: datetime | None = None
+
+    for position, bar in parsed_candidates:
+        event_timestamp = bar.event_timestamp
+        if largest_timestamp_seen is not None and event_timestamp < (
+            largest_timestamp_seen
+        ):
+            out_of_order_count += 1
+        largest_timestamp_seen = (
+            event_timestamp
+            if largest_timestamp_seen is None
+            else max(largest_timestamp_seen, event_timestamp)
+        )
+
+        if bar.quality_status == "flagged":
+            if "WEEKEND_ANOMALY" in bar.quality_flags:
+                weekend_anomaly_count += 1
+            if "SESSION_BOUNDARY_MISALIGNED" in bar.quality_flags:
+                session_anomaly_count += 1
+
+        natural_key = (bar.canonical_instrument, bar.timeframe, event_timestamp)
+        existing = accepted_by_key.get(natural_key)
+        if existing is None:
+            accepted_by_key[natural_key] = bar
+            continue
+        if _same_content(existing, bar):
+            duplicate_count += 1
+            continue
+        conflicting_duplicate_count += 1
+        rejected.append(
+            RejectedRow(
+                line_number=position,
+                reason_code=CONFLICTING_DUPLICATE,
+                detail=(
+                    f"natural key {natural_key!r} already has a "
+                    f"different payload — redelivery with different "
+                    f"content is never silently accepted as a "
+                    f"correction"
+                ),
             )
-
-            if bar.quality_status == "flagged":
-                if "WEEKEND_ANOMALY" in bar.quality_flags:
-                    weekend_anomaly_count += 1
-                if "SESSION_BOUNDARY_MISALIGNED" in bar.quality_flags:
-                    session_anomaly_count += 1
-
-            natural_key = (canonical_instrument, timeframe, event_timestamp)
-            existing = accepted_by_key.get(natural_key)
-            if existing is None:
-                accepted_by_key[natural_key] = bar
-                continue
-            if _same_content(existing, bar):
-                duplicate_count += 1
-                continue
-            conflicting_duplicate_count += 1
-            rejected.append(
-                RejectedRow(
-                    line_number=line_number,
-                    reason_code=CONFLICTING_DUPLICATE,
-                    detail=(
-                        f"natural key {natural_key!r} already has a "
-                        f"different payload — redelivery with different "
-                        f"content is never silently accepted as a "
-                        f"correction"
-                    ),
-                )
-            )
+        )
 
     accepted_bars = tuple(
         sorted(accepted_by_key.values(), key=lambda b: b.event_timestamp)
@@ -392,9 +431,9 @@ def _parse_row(
     )
 
     flags: list[str] = []
-    if _is_weekend_anomaly(event_timestamp):
+    if is_weekend_anomaly(event_timestamp):
         flags.append("WEEKEND_ANOMALY")
-    if _is_session_boundary_misaligned(event_timestamp, timeframe):
+    if is_session_boundary_misaligned(event_timestamp, timeframe):
         flags.append("SESSION_BOUNDARY_MISALIGNED")
     quality_status: BarQualityStatus = "flagged" if flags else "ok"
 

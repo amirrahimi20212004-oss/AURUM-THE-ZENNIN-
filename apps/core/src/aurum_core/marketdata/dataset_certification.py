@@ -156,11 +156,23 @@ def compute_dataset_fingerprint(
     timezone_interpretation: str,
     ingestion_config_version: str,
     code_version: str,
+    vendor_normalization: str | None = None,
 ) -> FingerprintRef:
     """Deliverable 5: covers normalized content, source identity/
     revision, instrument metadata version, timeframe, timezone
     interpretation, ingestion configuration, and code version — any
-    change to any of these changes the fingerprint."""
+    change to any of these changes the fingerprint.
+
+    `vendor_normalization` (added for the London Strategic Edge adapter,
+    ADR-0024) identifies a deterministic, disclosed vendor-specific
+    correction applied to raw wire values before they ever became a
+    `Price` (e.g. `dataset_vendor_lse.LSE_XAU_USD_NORMALIZATION_VERSION`)
+    — `None` when no such correction was applied (every CSV import, and
+    every non-gold LSE instrument). Folding it into the fingerprint means
+    a future change to the normalization rule itself changes every
+    subsequently computed fingerprint, exactly like `code_version`/
+    `ingestion_config_version` above.
+    """
     payload = "|".join(
         [
             content_hash,
@@ -172,6 +184,7 @@ def compute_dataset_fingerprint(
             timezone_interpretation,
             ingestion_config_version,
             code_version,
+            vendor_normalization or "none",
         ]
     )
     return FingerprintRef(hashlib.sha256(payload.encode("utf-8")).hexdigest())
@@ -207,6 +220,7 @@ class DatasetCertificationReport:
     certification_reasons: tuple[str, ...]
     code_version: str
     configuration_version: str
+    vendor_normalization: str | None
     certified_at: datetime
 
     def __post_init__(self) -> None:
@@ -313,10 +327,20 @@ def certify_dataset(
     instrument_metadata_version: str | None,
     bus: EventBus | None = None,
     dry_run: bool = False,
+    vendor_normalization: str | None = None,
 ) -> DatasetCertificationReport:
     """Compute, persist, and (optionally) publish events for one
     certification pass over `import_result` (Milestone 23 brief,
     deliverables 4, 5, 7, 9).
+
+    `vendor_normalization` records a deterministic, disclosed vendor-
+    specific correction applied before this dataset's bars ever became
+    `Price` objects (ADR-0024's London Strategic Edge XAU/USD 3-decimal
+    normalization is the first and, as of this milestone, only such
+    rule) — folded into the fingerprint (`compute_dataset_fingerprint`)
+    and persisted on the manifest so it is fully reproducible and
+    auditable, never silently applied. `None` (the default) for every
+    CSV import and every non-normalized instrument/vendor.
 
     `instrument_metadata_version=None` means no registered instrument
     metadata was found — the caller (`dataset_import`'s orchestration,
@@ -442,6 +466,7 @@ def certify_dataset(
         timezone_interpretation="UTC",
         ingestion_config_version=CURRENT_INGESTION_CONFIGURATION_VERSION,
         code_version=CURRENT_CERTIFICATION_CODE_VERSION,
+        vendor_normalization=vendor_normalization,
     )
 
     now = datetime.now(UTC)
@@ -458,6 +483,7 @@ def certify_dataset(
             instrument_metadata_version=instrument_metadata_version or "unregistered",
             ingestion_config_version=CURRENT_INGESTION_CONFIGURATION_VERSION,
             code_version=CURRENT_CERTIFICATION_CODE_VERSION,
+            vendor_normalization=vendor_normalization,
             row_count=total_rows,
             first_timestamp=first_timestamp,
             last_timestamp=last_timestamp,
@@ -504,6 +530,7 @@ def certify_dataset(
         certification_reasons=tuple(reasons),
         code_version=CURRENT_CERTIFICATION_CODE_VERSION,
         configuration_version=CURRENT_INGESTION_CONFIGURATION_VERSION,
+        vendor_normalization=vendor_normalization,
         certified_at=now,
     )
 
@@ -539,6 +566,7 @@ def certify_dataset(
                 certification_reasons=reasons,
                 code_version=CURRENT_CERTIFICATION_CODE_VERSION,
                 configuration_version=CURRENT_INGESTION_CONFIGURATION_VERSION,
+                vendor_normalization=vendor_normalization,
                 certified_at=now,
             )
         )
@@ -577,6 +605,7 @@ def _persist_manifest_idempotent(
     instrument_metadata_version: str,
     ingestion_config_version: str,
     code_version: str,
+    vendor_normalization: str | None,
     row_count: int,
     first_timestamp: datetime | None,
     last_timestamp: datetime | None,
@@ -613,6 +642,7 @@ def _persist_manifest_idempotent(
                 instrument_metadata_version=instrument_metadata_version,
                 ingestion_config_version=ingestion_config_version,
                 code_version=code_version,
+                vendor_normalization=vendor_normalization,
                 row_count=row_count,
                 first_timestamp=first_timestamp,
                 last_timestamp=last_timestamp,
