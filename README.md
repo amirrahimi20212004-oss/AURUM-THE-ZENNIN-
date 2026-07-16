@@ -1,7 +1,9 @@
 # Project Aurum
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
-Milestone 21 (Deterministic Feature Mining Engine) implemented.**
+Milestone 23 (Historical Market Data Import and Certification) implemented, not yet committed — see the
+Milestone 23 completion report below.** Milestone 21 (Deterministic Feature Mining Engine) is the most
+recent *committed* milestone.
 Strategy/AI/risk logic remains gated by the Documentation Completion Checklist (docs/05 §8) and the
 blocker register B-01…B-14 (docs/01 §7); Trend Pullback (`docs/14`), Failed Breakout (`docs/24`, Milestone
 6), and Opening Drive (`docs/25`, Milestone 8) all have real implementations run through the Milestone 4
@@ -95,22 +97,22 @@ broker/account B-04/B-05).
 
 ## What this repository contains right now
 
-- `docs/` — the approved documentation set, now including `docs/35` (Deterministic Feature Mining Engine, new this milestone — **not** a `docs/05` §8 checklist item, see its own §2), `docs/34` (Research Discovery Framework / Alpha Laboratory, Milestone 20), `docs/33` (Execution Attribution and Realised Edge Decomposition, Milestone 19, filed as `docs/33` since the task brief's own requested `docs/32` slot was already taken by `docs/32-probability-engine.md`), `docs/31` (Edge Intelligence and Probability Calibration Engine, Milestone 16, amended Milestone 17 with the evidence pipeline §8–§9) and `docs/23` (Broker Integration and Live Execution Governance, Milestone 15) alongside `docs/30` (Milestone 14), `docs/29` (Milestone 13), `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
-- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0022 approved (ADR-0022 new this milestone); ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
+- `docs/` — the approved documentation set, now including `docs/36`-`docs/40` (Historical Market Data Import Architecture, Certification Specification, Operator Guide, Real-Data Readiness Blockers, First Real-Data Validation Plan — new this milestone, Milestone 23 — **not** `docs/05` §8 checklist items, see each document's own §1/header), `docs/35` (Deterministic Feature Mining Engine, Milestone 21 — **not** a `docs/05` §8 checklist item, see its own §2), `docs/34` (Research Discovery Framework / Alpha Laboratory, Milestone 20), `docs/33` (Execution Attribution and Realised Edge Decomposition, Milestone 19, filed as `docs/33` since the task brief's own requested `docs/32` slot was already taken by `docs/32-probability-engine.md`), `docs/31` (Edge Intelligence and Probability Calibration Engine, Milestone 16, amended Milestone 17 with the evidence pipeline §8–§9) and `docs/23` (Broker Integration and Live Execution Governance, Milestone 15) alongside `docs/30` (Milestone 14), `docs/29` (Milestone 13), `docs/19` (Milestone 12), `docs/27` (Milestone 11), `docs/08`/`docs/09` (Milestone 10), `docs/10` (Milestone 9), `docs/25` (Milestone 8), `docs/28` (Milestone 7), `docs/24` (Milestone 6), `docs/14` (Milestone 5), `docs/06`/`docs/07` (Milestone 3), and `docs/11` (Milestone 4) — see `docs/README.md` for index, status, and reading order
+- `docs/adr/` — Architecture Decision Records ADR-0001–0004, 0006, 0007, 0009–0023 approved (ADR-0023 new this milestone, Milestone 23); ADR-0005 superseded by ADR-0012; ADR-0008 candidate — see `docs/adr/README.md`
 - `packages/contracts/` — the authoritative event-contracts package (`aurum-contracts`): canonical JSON Schema + explicitly-declared Python binding (unchanged this milestone — no new wire events were needed)
-- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common` (unchanged), `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged), `api` (unchanged), `marketdata` (unchanged), `intelligence` (unchanged — `feature_mining` has no import path to it, by design), `research` (unchanged), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged), `shadow` (unchanged), `paper` (unchanged), `challenger` (unchanged), `edge` (unchanged), `probability` (unchanged), `execution_analysis` (unchanged), `discovery` (unchanged — no import path exists between it and `feature_mining` either way; a caller connects the two externally), and **`feature_mining`** (entirely new): `categories.py`/`.feature.py`/`.metadata.py`/`.registry.py`/`.validation.py`/`.quality.py`/`.cache.py`/`.statistics.py`/`.volatility.py`/`.momentum.py`/`.volume.py`/`.liquidity.py`/`.structure.py`/`.temporal.py`/`.entropy.py`/`.information.py`/`.engine.py` — the Deterministic Feature Mining Engine, owning no schema, importing only `common`. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
+- `apps/core/` — the `aurum_core` modular monolith. Implemented: `common` (unchanged), `registry` (unchanged), `audit` (unchanged), `pipeline` (unchanged), `api` (unchanged), **`marketdata`** (extended this milestone, Milestone 23 — six new files inside the existing module: `dataset_contract.py`/`.instrument_registry.py`/`.dataset_import.py`/`.dataset_certification.py`/`.dataset_resampling.py`/`.instrument_templates.py`, plus `scripts/import_market_data.py`; the historical dataset import/certification capability, ADR-0023 — no change to the existing live/vendor-adapter path), `intelligence` (unchanged — `feature_mining` has no import path to it, by design), `research` (unchanged), `strategies.framework`/`.trend_pullback`/`.failed_breakout`/`.opening_drive` (unchanged), `risk` (unchanged), `shadow` (unchanged), `paper` (unchanged), `challenger` (unchanged), `edge` (unchanged), `probability` (unchanged), `execution_analysis` (unchanged), `discovery` (unchanged — no import path exists between it and `feature_mining` either way; a caller connects the two externally), and `feature_mining` (unchanged, Milestone 21): `categories.py`/`.feature.py`/`.metadata.py`/`.registry.py`/`.validation.py`/`.quality.py`/`.cache.py`/`.statistics.py`/`.volatility.py`/`.momentum.py`/`.volume.py`/`.liquidity.py`/`.structure.py`/`.temporal.py`/`.entropy.py`/`.information.py`/`.engine.py` — the Deterministic Feature Mining Engine, owning no schema, importing only `common`. `ai_gateway`/`signals`/`learning` remain empty, docstring-only packages — see `apps/core/README.md`
 - `migrations/`, `infra/docker/`, `infra/compose/`, `.github/workflows/ci.yml`, root `Makefile`, `apps/core/pyproject.toml`'s `[tool.importlinter]` — all implemented, not placeholders; **no new migration this milestone** (`feature_mining` owns no schema) and one new import-linter contract (`feature_mining may not directly import anything beyond common`, 22 total, all kept) — see each directory's README "Status" section
 - MLflow/Prometheus/Grafana and `apps/web` are deliberately not stood up yet — no experiments, metrics, or frontend exist for them to serve (later-phase concerns)
 
 ## Known blockers carried forward
 
-- **B-01 (confirmed data vendor):** unchanged this milestone.
-- **B-03 (spread/bid-ask availability):** unchanged this milestone.
+- **B-01 (confirmed data vendor):** further informed, not resolved (Milestone 23, `docs/36`/`docs/39`: a complete, working historical dataset import/certification framework now exists to receive real data the moment a vendor connection exists — no credential exists in this environment, re-verified this milestone, so B-01 itself remains exactly as open as before).
+- **B-03 (spread/bid-ask availability):** unchanged for the live pipeline; Milestone 23's `PriceQuad` bid/ask fields exist end to end for historical-file certification only, exercised against sample data only.
 - **B-04/B-05 (account/sizing model):** unchanged this milestone (Milestone 10's status stands: further resolved, not closed).
 - **B-06 (regime thresholds):** unchanged this milestone (Milestone 9's status stands: activated, not validated).
 - **B-07 (strategy specs):** unchanged this milestone.
-- **B-08 (Opening Drive session definition):** unchanged this milestone.
-- **B-09 (backtest fill model):** unchanged this milestone — DOC-11's fill rules are reused unmodified by `challenger`'s own validation-pipeline backtests, never re-derived.
+- **B-08 (Opening Drive session definition):** unchanged for the live pipeline; Milestone 23 adds a disclosed, provisional, mechanical weekend-closure detection rule scoped only to historical dataset certification — not a session calendar, not a resolution.
+- **B-09 (backtest fill model):** unchanged this milestone — DOC-11's fill rules are reused unmodified by `challenger`'s own validation-pipeline backtests, never re-derived. Milestone 23 adds a second, independent, disclosed provisional UTC-midnight daily-boundary convention scoped only to historical dataset resampling — does not touch `SUPPORTED_TIMEFRAMES` or resolve this blocker for the live pipeline.
 - **B-10 (news blackout rules):** open. Unchanged.
 - **B-11 (validation/promotion numeric gates):** unchanged this milestone (Milestone 11's status stands: further resolved, not closed). `challenger` is a new *consumer* of `docs/27`'s gates, not a new source of validated thresholds.
 - **B-12 (live alert delivery channel):** unchanged this milestone (Milestone 12's status stands: further informed by `docs/19`, not resolved — no notification channel exists anywhere in this repository).
@@ -135,18 +137,88 @@ broker/account B-04/B-05).
     docs/        all project documentation
 
 Build tooling is implemented: root `Makefile` (`up`, `down`, `migrate`, `test`, `lint`, `typecheck`,
-`import-lint`, `check`), `.github/workflows/ci.yml`, `apps/core/pyproject.toml`'s
-`[tool.importlinter]` (22 contracts mirroring docs/03 §4 — one new this milestone, `feature_mining may
-not directly import anything beyond common`), `infra/docker/core.Dockerfile`,
-`infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/` (23 Alembic migrations, unchanged this
-milestone — `feature_mining` owns no schema, so no new migration was needed). `make up && make check`
-has been run against a real Postgres+Timescale/Redis stack for this milestone, twice, to confirm
-idempotency: 1913 `apps/core` tests (145 new this milestone) + 208 `packages/contracts` tests (unchanged —
-`packages/contracts` was not touched), both runs identical — see the Milestone 21 completion report for the
-full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria checkboxes remain unchecked in docs/05 itself
-pending a documentation-owner sign-off pass, not because verification is outstanding.
+`import-lint`, `check`, plus **`import-market-data`, new this milestone**), `.github/workflows/ci.yml`,
+`apps/core/pyproject.toml`'s `[tool.importlinter]` (22 contracts mirroring docs/03 §4, unchanged this
+milestone — every new file lives inside the already-governed `marketdata` module, so no new contract was
+needed), `infra/docker/core.Dockerfile`, `infra/compose/docker-compose.dev.yml`, and `apps/core/migrations/`
+(24 Alembic migrations — one new this milestone, `0024`, additive only to the existing `marketdata`
+schema/role). `make up && make check` has been run against a real Postgres+Timescale/Redis stack for this
+milestone, twice, to confirm idempotency: 1986 `apps/core` tests (73 new this milestone) + 220
+`packages/contracts` tests (12 new this milestone, the four dataset events) — see the Milestone 23
+completion report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria checkboxes remain
+unchecked in docs/05 itself pending a documentation-owner sign-off pass, not because verification is
+outstanding.
 
-## Milestone 21 completion report
+## Milestone 23 completion report
+
+**Scope**: act as Chief Architect and build the first production-grade real historical market-data ingestion and dataset-certification capability, Version-1 markets only (Forex, Metals, Indices — no stocks/options/crypto/live broker execution), initial instruments XAU/USD, EUR/USD, and one index (NAS100 chosen — see Architecture decisions). Explicit constraint: the system must support multi-year history, but must never fabricate data or claim successful real ingestion unless genuine external data files or credentials are available. Explicit operating rule: inspect the repository, blockers, provider evaluations, schemas, and documentation before writing code; never silently select a vendor, invent credentials, download unofficial data, or weaken existing data-quality rules; if no authenticated provider exists, still build the complete provider-neutral framework and prove it against clearly-labelled local sample files; report the real-data connection as blocked rather than pretending it is complete. Explicit stop condition: do not commit; stop after implementation and full verification; provide a brutally honest completion report. Every mandatory source was inspected before any code was written: `docs/03`, `docs/04`, `docs/06`, `docs/28`, the full existing `marketdata` module (`models.py`, `identity.py`, `ingestion.py`, `integrity.py`, `normalisation.py`, `candles.py`, `adapters/base.py`, `adapters/fixture.py`, `providers/*.py`), `packages/contracts/src/aurum_contracts/events.py`, migration `0005`/`0006`, and a direct environment check (`env | grep -i API_KEY`, repository-wide `.env` search) confirming zero vendor credentials exist anywhere in this environment.
+
+### Architecture decisions
+
+- **A new, separate capability inside the existing `marketdata` module, not a new module and not a resurrection of the live/vendor-adapter path** (ADR-0023). `HistoricalMarketDataAdapter`/`ingest_historical_bars`/L0-L1-L2 remain completely untouched — this milestone reads a whole local file in one pass and certifies it; it never contacts a vendor and writes no L0/L1/L2 row.
+- **A new provider-neutral contract (`ImportedBar`), not a reuse of `HistoricalBar`**: the live pipeline's bar shape is built around a streaming vendor-adapter contract and lacks several fields this milestone needs (bid/ask, declared volume type, declared timezone label, source revision, per-bar quality status). Building a second, purpose-built contract kept both paths individually simple and honest.
+- **`registry.dataset_snapshot_manifests` (docs/04 §6) was considered and rejected** as a host for the new manifest table — that table is `research`'s own reproducibility-snapshot concept for an already-built candle dataset, a different concern from "was this externally-sourced file internally consistent". Reusing it would have conflated two independently-versioned things behind one `content_hash` column.
+- **Only `timestamp_timezone == "UTC"` is accepted.** Resolving an arbitrary IANA zone's DST behaviour correctly requires session/timezone knowledge B-08 already flags as unresolved; a file declaring any other zone is rejected outright (`AMBIGUOUS_TIMESTAMP`), never guessed at.
+- **A second, independent, explicitly disclosed UTC-midnight daily-boundary convention** (`dataset_contract.DATASET_TIMEFRAME_SECONDS["1d"] == 86400`), scoped only to this new historical-import surface. `marketdata.adapters.base.SUPPORTED_TIMEFRAMES` (the live pipeline's own constant, which excludes `"D"` pending B-01/B-09) was deliberately left untouched — this milestone does not resolve that blocker, and disclosed provisional conventions must never be silently read back onto it.
+- **Weekend-anomaly detection is a disclosed, mechanical, provisional rule** (Saturday 00:00-Sunday 21:00 UTC), not a confirmed session calendar — exists only to catch grossly anomalous weekend data, never to authoritatively define trading hours (B-08 remains open).
+- **No raw imported bar is persisted** — only the dataset manifest and certification report are durable (deliverable 8's "do not duplicate existing candle storage" instruction, taken to mean: the source file itself remains the operator's own durable copy).
+- **`SourceOrigin` (`real_market`/`sample`/`synthetic`) is orthogonal to certification status from the start** — `assert_dataset_promotable_for_research` requires both a favourable status *and* `real_market` origin; a perfectly clean `CERTIFIED` sample/synthetic dataset is still, and will always be, rejected. Existing synthetic fixtures (`FixtureFileAdapter`) were explicitly reclassified under this vocabulary, not deleted.
+- **NAS100 chosen as the index instrument** (over US500): matches OANDA's own documented instrument catalog naming (`NAS100_USD`) from `docs/28`'s existing research, giving the seeded template a genuine, if still vendor-unverified, provider-symbol precedent to record.
+- **Dataset identity vs. content are deliberately separate concepts**: `dataset_id` is identity-only (declared instrument/timeframe/provider/source-dataset-id/revision); `dataset_fingerprint` is content-inclusive. Re-presenting a *different* fingerprint under an *unchanged* identity raises `DatasetIdentityConflictError` rather than silently updating anything — proven directly against the running database during manual script verification (§ Verification results), not only by unit test.
+
+### Files added
+
+- `apps/core/src/aurum_core/marketdata/dataset_contract.py`, `.instrument_registry.py`, `.dataset_import.py`, `.dataset_certification.py`, `.dataset_resampling.py`, `.instrument_templates.py` (6 new files inside the existing module).
+- `apps/core/scripts/import_market_data.py` (new operator CLI).
+- `apps/core/migrations/versions/0024_dataset_certification_schema.py`.
+- `apps/core/tests/test_marketdata_dataset_contract.py` (9), `test_marketdata_instrument_registry.py` (7), `test_marketdata_dataset_import.py` (20), `test_marketdata_dataset_certification.py` (14), `test_marketdata_dataset_resampling.py` (7), `test_marketdata_dataset_schema_grants.py` (4), `test_marketdata_dataset_migration.py` (4), `test_import_market_data_script.py` (4), `test_marketdata_instrument_templates.py` (4) — 73 new tests.
+- `apps/core/tests/support/sample_datasets/` (new): `xauusd_5m_sample.csv`, `eurusd_5m_sample.csv`, `nas100_5m_sample.csv` (288 deterministically-generated 5-minute bars each, one full UTC day, `source_origin="sample"`), `README.md`.
+- `apps/core/tests/support/fixtures/marketdata/README.md` (new — the synthetic-fixture reclassification disclosure).
+- `packages/contracts/schemas/dataset_imported.v1.schema.json`, `.dataset_certification_completed.v1.schema.json`, `.dataset_rejected.v1.schema.json`, `.dataset_superseded.v1.schema.json`.
+- `docs/36-historical-market-data-architecture.md`, `docs/37-dataset-certification-specification.md`, `docs/38-market-data-import-operator-guide.md`, `docs/39-real-data-readiness-blockers.md`, `docs/40-first-real-data-validation-plan.md`, `docs/adr/adr-0023-historical-dataset-import-and-certification.md`.
+
+### Files modified
+
+- `packages/contracts/src/aurum_contracts/identifiers.py` (`DatasetId`), `.events.py` (`DatasetImported`/`DatasetCertificationCompleted`/`DatasetRejected`/`DatasetSuperseded`, `_CertificationStatus`, `AurumEvent` union), `.__init__.py` (exports), `tests/test_schema_parity.py` (4 new parity cases).
+- `apps/core/src/aurum_core/marketdata/models.py` (4 new SQLAlchemy models: `InstrumentMetadataRecord`, `DatasetManifest`, `DatasetSupersession`, `DatasetCertificationRecord`), `.adapters/fixture.py` (reclassification docstring), `.README.md` (Milestone 23 status section).
+- `apps/core/tests/conftest.py` (7 new filenames added to `_DB_DEPENDENT_FILES`).
+- `Makefile` (`import-market-data` target).
+- `docs/03-system-architecture.md` (§3 `marketdata` row extended — schema ownership unchanged), `docs/README.md` (index rows for `docs/36`-`40`, blockers paragraph), `docs/adr/README.md` (ADR-0023 row), `apps/core/README.md` (Milestone 23 status section, contract-count note), root `README.md` (this document).
+
+**No other module's production code was touched** — confirmed by `git status` review: the diff touches only `packages/contracts`, the new/modified `marketdata` files, the new migration, tests, documentation, and the `Makefile`.
+
+### Migrations
+
+**One new migration, `0024`, additive only**: four new tables in the existing `marketdata` schema under the existing `aurum_marketdata` role — `instrument_metadata_versions`, `dataset_manifests`, `dataset_supersessions`, `dataset_certification_reports`. No schema drop, no column alteration, no new role. `alembic current` == `alembic heads` == `0024` after `upgrade head`, confirmed against the running database.
+
+### Tests added
+
+73 new `apps/core` tests (1913 -> 1986) and 12 new `packages/contracts` tests (208 -> 220, the four new events' schema-parity parametrizations). Covers every category the brief enumerated: valid import, malformed rows, ambiguous timestamps, non-UTC timezone/DST-transition rejection, duplicate and conflicting-duplicate bars, missing bars, out-of-order bars, invalid OHLC, NaN/Infinity, zero/negative prices, weekend anomalies, incorrect provider-symbol mapping, unknown volume semantics, deterministic fingerprinting, fingerprint-change-after-mutation (identity conflict), all five certification-status boundaries, dry-run behaviour (no DB write), rejected-dataset non-zero exit status, synthetic/sample promotion-guard rejection, deterministic resampling, incomplete-window skipping, cross-fingerprint provenance, and DB role/grant isolation (cannot `UPDATE`/`DELETE` any of the four new tables). Import-boundary protection is proven by the existing, unmodified `lint-imports` run (every new file lives inside the already-governed `marketdata` module; no new contract was needed) rather than a dedicated new test — disclosed here as a deliberate simplification, not an oversight. Full field-by-field test traceability: `docs/37` §7. No test is skipped; no assertion is weakened to pass.
+
+### Documentation updated
+
+`docs/36` (architecture), `docs/37` (certification specification), `docs/38` (operator guide), `docs/39` (blocker disclosure), `docs/40` (next-milestone validation plan) — all new; `docs/adr/adr-0023-...md` (new); `docs/03` (§3 module table), `docs/README.md`, `docs/adr/README.md`, `apps/core/README.md`, `apps/core/src/aurum_core/marketdata/README.md`, root `README.md` (this document).
+
+### Verification results
+
+- `make up`: clean (Postgres+Timescale/Redis containers healthy, 44+ hours uptime, reused not recreated).
+- `alembic current` == `alembic heads` == `0024` (was `0023` before this milestone).
+- `make check`, run twice from the repository root: **identical results both runs — 1986 `apps/core` tests + 220 `packages/contracts` tests passed, exit code 0 both times.** `black`/`ruff` clean across the whole repository (443 `apps/core` files); `mypy --strict` clean (442 source files — its own module-resolution count differs by one from black's raw file count, a pre-existing discrepancy unrelated to this milestone); `lint-imports`: **22 contracts kept, 0 broken** (unchanged from Milestone 21 — no new contract was needed).
+- `git status` reviewed before and after — the diff touches only `packages/contracts`, `marketdata`'s new/modified files, the new migration, new/modified tests, documentation, and the `Makefile`; no other module's production code changed.
+- **End-to-end manual verification against the real running database, beyond the automated test suite**: `scripts/import_market_data.py` run directly (not just under pytest) against all three sample CSVs, in both dry-run and real modes, via both direct invocation and `make import-market-data`. This surfaced and fixed one genuine ordering bug (instrument-template registration was happening *after* the CSV parse that needed it, causing every row to reject with an unmapped-provider-symbol error even on a real, non-dry-run invocation) before it could reach the automated test suite. After the fix: a clean 288/288-bar import certifies `CERTIFIED` with 100.00% completeness; re-running the identical command is idempotent (same `dataset_id`/`dataset_fingerprint`, no duplicate row); re-presenting different content under an unchanged identity correctly raises `DatasetIdentityConflictError` with exit code 1; `--dry-run` performs no database write, confirmed by direct query.
+- Secret scan (`grep` for API-key/secret/password/private-key/AWS-key patterns) across every new/modified file: clean.
+
+### Remaining limitations / honest assessment
+
+- **Zero genuine market data has been processed.** No vendor credential exists in this environment (re-verified this milestone: `env | grep -i API_KEY` and a repository-wide `.env` search both empty). Every certified dataset as of this milestone is `source_origin="sample"`, deterministically generated, and structurally forbidden from ever being treated as research evidence (`assert_dataset_promotable_for_research`). This is the single most important honest disclosure of this report: **the framework is complete and proven; the data behind it is not real.**
+- **Every Version-1 instrument template's vendor-dependent fact is unconfirmed** — price precision, tick size, trading timezone, session calendar, weekend rule, DST behaviour, volume semantics, bid/ask availability are all `None`, flagged `requires_provider_verification=True`. The OANDA `provider_symbol_map` entries follow that vendor's publicly documented naming convention but have not been checked against a live connection.
+- **Only CSV is supported.** Parquet was explicitly out of scope — no Parquet library exists in this project's dependency policy (`apps/core/pyproject.toml`), and adding one was outside this milestone's authority.
+- **Only UTC timestamps are accepted.** A genuinely useful real-world dataset declaring, say, `America/New_York` would be rejected outright today, not converted — a deliberate, disclosed scope limitation, not a defect (§ Architecture decisions).
+- **No raw imported bar is persisted** — only the manifest and certification report. A genuine correction/reproducibility audit of a specific historical dataset would need to re-read the original source file; this platform does not warehouse it.
+- **Resampling is in-memory only** — `dataset_resampling.py` has no persistence path of its own; a caller must hold the certified `ImportResult` and resample it directly. No CLI surface for resampling exists yet.
+- **`docs/40`'s entire validation plan is unexecuted by design** — it is a plan for the next milestone, conditioned on a real vendor connection actually existing, and this report makes no claim about feature computation, regime classification, or backtest results against real data, because none has happened.
+- **Not committed**, per this milestone's own explicit stop condition — everything above is present in the working tree only.
+
 
 **Scope**: the task explicitly named this milestone — build the Deterministic Feature Mining Engine
 (**not a strategy engine**): a module that computes reproducible quantitative features from market data that

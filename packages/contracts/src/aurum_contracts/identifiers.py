@@ -28,6 +28,11 @@ identifier, renamed from the `correlation_id` `docs/17` §8 originally
 (incorrectly) used; it is not a pipeline correlation ID (ADR-0006).
 `ParameterId` (Milestone 3, ADR-0012) is a parameter's stable global
 identifier in the unified FP-xx registry, e.g. `"FP-0001"`.
+
+`DatasetId` (Milestone 23, historical market-data dataset certification)
+identifies one imported historical dataset manifest — construction
+owned by `marketdata` (the producer), same "producer owns identifier
+construction" pattern as `candle_id`/`DataRegionRef`.
 """
 
 from typing import NewType
@@ -42,6 +47,7 @@ FeatureId = NewType("FeatureId", str)
 FeatureVectorRef = NewType("FeatureVectorRef", str)
 ClassificationRef = NewType("ClassificationRef", str)
 ParameterId = NewType("ParameterId", str)
+DatasetId = NewType("DatasetId", str)
 
 
 def require_nonempty_identifier(value: str, *, field_name: str) -> str:

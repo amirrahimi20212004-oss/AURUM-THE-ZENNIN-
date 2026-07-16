@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dataset_certification_completed.v1.schema.json",
+  "title": "DatasetCertificationCompleted",
+  "description": "A dataset-certification pass has finished and reached one of the five defined certification statuses (Milestone 23). Producer: the dataset-certification engine. No correlation_id (ADR-0006, source/context event).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_type", "schema_version", "dataset_id", "certification_status", "dataset_fingerprint", "certified_at"],
+  "properties": {
+    "event_type": { "const": "DatasetCertificationCompleted" },
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "certification_status": {
+      "type": "string",
+      "enum": ["CERTIFIED", "CERTIFIED_WITH_WARNINGS", "REJECTED", "INSUFFICIENT_METADATA", "UNSUPPORTED_SOURCE"]
+    },
+    "dataset_fingerprint": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Deterministic fingerprint of the certified dataset (content, source identity/revision, instrument metadata version, timeframe, timezone interpretation, ingestion configuration, code version)."
+    },
+    "certified_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC, timezone-aware certification-pass completion instant."
+    }
+  }
+}

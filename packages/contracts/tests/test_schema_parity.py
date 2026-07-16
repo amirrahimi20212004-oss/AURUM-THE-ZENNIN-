@@ -23,6 +23,10 @@ from aurum_contracts.decimal_value import DecimalValue
 from aurum_contracts.events import (
     CandleClosed,
     DataQualityChanged,
+    DatasetCertificationCompleted,
+    DatasetImported,
+    DatasetRejected,
+    DatasetSuperseded,
     NoTradeRecorded,
     RegimeUpdated,
     RunCompleted,
@@ -40,6 +44,7 @@ from aurum_contracts.identifiers import (
     ClassificationRef,
     CorrelationId,
     DataRegionRef,
+    DatasetId,
     FeatureId,
     FeatureVectorRef,
     FingerprintRef,
@@ -152,6 +157,49 @@ _CASES: list[tuple[str, object, Callable[[Any], str]]] = [
             dataset_versions="v1",
         ),
         serialize_feature_vector,
+    ),
+    (
+        "dataset_imported.v1.schema.json",
+        DatasetImported(
+            dataset_id=DatasetId("XAUUSD|5m|sample|rev-1"),
+            canonical_instrument="XAU/USD",
+            timeframe="5m",
+            source_provider="sample",
+            source_dataset_id="sample-xauusd-5m",
+            source_revision="rev-1",
+            row_count=100,
+            imported_at=_CLOSE_TIME,
+        ),
+        serialize_event,
+    ),
+    (
+        "dataset_certification_completed.v1.schema.json",
+        DatasetCertificationCompleted(
+            dataset_id=DatasetId("XAUUSD|5m|sample|rev-1"),
+            certification_status="CERTIFIED",
+            dataset_fingerprint=FingerprintRef("fp-dataset-1"),
+            certified_at=_CLOSE_TIME,
+        ),
+        serialize_event,
+    ),
+    (
+        "dataset_rejected.v1.schema.json",
+        DatasetRejected(
+            dataset_id=DatasetId("XAUUSD|5m|sample|rev-1"),
+            reasons=("INVALID_OHLC",),
+            rejected_at=_CLOSE_TIME,
+        ),
+        serialize_event,
+    ),
+    (
+        "dataset_superseded.v1.schema.json",
+        DatasetSuperseded(
+            dataset_id=DatasetId("XAUUSD|5m|sample|rev-1"),
+            superseded_by_dataset_id=DatasetId("XAUUSD|5m|sample|rev-2"),
+            reason="corrected source revision",
+            superseded_at=_CLOSE_TIME,
+        ),
+        serialize_event,
     ),
     (
         "regime_record.v1.schema.json",

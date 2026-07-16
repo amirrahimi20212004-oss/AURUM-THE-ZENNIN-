@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dataset_rejected.v1.schema.json",
+  "title": "DatasetRejected",
+  "description": "A dataset failed certification outright (REJECTED status, Milestone 23) — a distinct, narrower event from DatasetCertificationCompleted so a consumer interested only in rejections need not inspect every certification outcome's status field. Producer: the dataset-certification engine. No correlation_id (ADR-0006, source/context event).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_type", "schema_version", "dataset_id", "reasons", "rejected_at"],
+  "properties": {
+    "event_type": { "const": "DatasetRejected" },
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reasons": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "description": "Machine-readable reason codes for the rejection."
+    },
+    "rejected_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC, timezone-aware rejection instant."
+    }
+  }
+}

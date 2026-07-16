@@ -84,7 +84,7 @@ One schema per module; ownership is machine-audited (T-SCHEMA).
 | Module | Responsibility | Owned schema | Writes | Notable rule |
 |---|---|---|---|---|
 | `common` | Event bus abstraction, Clock interface, typed time, config loading | — (stateless) | none | No business logic |
-| `marketdata` | Vendor adapters, idempotent ingest, candle builder, integrity states, session service, spread monitor | `marketdata` | L0–L2 (DOC-04) | Only module touching vendor SDKs |
+| `marketdata` | Vendor adapters, idempotent ingest, candle builder, integrity states, session service, spread monitor; historical dataset import/certification (provider-neutral `ImportedBar` contract, versioned instrument metadata registry, deterministic CSV import and never-repair anomaly detection, five-status certification cascade, content+identity fingerprinting, research-promotion guard, UTC-epoch-aligned resampling — Milestone 23, ADR-0023, `docs/36`–`docs/40`; separate from and does not resolve B-01/B-09 for the live/vendor-adapter path above) | `marketdata` | L0–L2 (DOC-04); dataset manifests/certification reports/instrument metadata versions (no raw imported bar persisted) | Only module touching vendor SDKs |
 | `intelligence` | Versioned feature engine, regime engine, structure/levels, economic-calendar ingest, blackout predicate | `intelligence` | L3 | Regime thresholds blocked by B-06 |
 | `strategies` | Strategy framework + one package per strategy | `strategies` (specs/state metadata only) | strategy metadata | No storage clients; consumes MarketView only. Rules blocked by B-07/B-08 |
 | `risk` | Risk Engine: sizing, limits, veto; risk-state ledger | `risk` | risk state, approval records | No imports from `ai_gateway`, `api` |

@@ -1,4 +1,4 @@
-.PHONY: setup up down migrate test test-contracts test-core lint typecheck import-lint check backtest
+.PHONY: setup up down migrate test test-contracts test-core lint typecheck import-lint check backtest import-market-data
 
 COMPOSE = docker compose -f infra/compose/docker-compose.dev.yml
 
@@ -50,6 +50,32 @@ import-lint: setup
 	cd apps/core && .venv/bin/lint-imports
 
 check: lint typecheck import-lint test
+
+# Milestone 23 deliverable 9: the "real-data readiness command". Every
+# argument that could be silently guessed (asset class, source origin)
+# is required, not defaulted — see scripts/import_market_data.py's own
+# module docstring for the full argument list and dry-run semantics.
+# Example:
+#   make import-market-data FILE=apps/core/tests/support/sample_datasets/xauusd_5m_sample.csv \
+#     PROVIDER=sample INSTRUMENT="XAU/USD" ASSET_CLASS=metal TIMEFRAME=5m \
+#     SOURCE_ORIGIN=sample SOURCE_DATASET_ID=demo-xauusd-5m SOURCE_REVISION=rev-1
+SOURCE_DATASET_ID ?= $(notdir $(FILE))
+SOURCE_REVISION ?= rev-1
+import-market-data: setup
+	@if [ -z "$(FILE)" ] || [ -z "$(PROVIDER)" ] || [ -z "$(INSTRUMENT)" ] || [ -z "$(TIMEFRAME)" ] || [ -z "$(ASSET_CLASS)" ] || [ -z "$(SOURCE_ORIGIN)" ]; then \
+		echo "Usage: make import-market-data FILE=... PROVIDER=... INSTRUMENT=... TIMEFRAME=... ASSET_CLASS=... SOURCE_ORIGIN=... [SOURCE_DATASET_ID=...] [SOURCE_REVISION=...] [DRY_RUN=1]" >&2; \
+		exit 2; \
+	fi
+	cd apps/core && .venv/bin/python scripts/import_market_data.py \
+		--file "$(abspath $(FILE))" \
+		--provider "$(PROVIDER)" \
+		--instrument "$(INSTRUMENT)" \
+		--timeframe "$(TIMEFRAME)" \
+		--asset-class "$(ASSET_CLASS)" \
+		--source-origin "$(SOURCE_ORIGIN)" \
+		--source-dataset-id "$(SOURCE_DATASET_ID)" \
+		--source-revision "$(SOURCE_REVISION)" \
+		$(if $(DRY_RUN),--dry-run,)
 
 # docs/00 §14 documents this as a standard entry point. Not implemented:
 # the event-driven backtester is a Phase 3/4 deliverable (docs/05) that

@@ -18,6 +18,19 @@ string, `open`/`high`/`low`/`close` plain decimal strings (never parsed
 to float here — this adapter's job ends at handing back the vendor's own
 text; `marketdata.normalisation` does the exact `Price` parsing),
 `volume` a plain integer string or empty.
+
+**Milestone 23 reclassification**: this adapter's files (and every file
+under `apps/core/tests/support/fixtures/marketdata/`) are test-only,
+non-market evidence. In `dataset_certification`'s vocabulary
+(`dataset_contract.SourceOrigin`), anything this adapter ever supplies is
+`"synthetic"`, never `"real_market"` — `dataset_certification.
+assert_dataset_promotable_for_research` is a *structural* guard, not a
+convention: it raises unless `source_origin == "real_market"`, so no
+amount of "this fixture data looks clean" can make it eligible for
+promotion as research evidence. This is the same principle
+`capabilities.is_synthetic` already enforces one layer down, for the
+live/replay L0-L2 pipeline's own `verified` state (see this class's
+`capabilities` property below).
 """
 
 import csv

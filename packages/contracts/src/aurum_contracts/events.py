@@ -40,6 +40,7 @@ from aurum_contracts.identifiers import (
     ClassificationRef,
     CorrelationId,
     DataRegionRef,
+    DatasetId,
     FeatureVectorRef,
     FingerprintRef,
     HaltId,
@@ -63,6 +64,15 @@ _DataLayer = Literal["L0", "L1", "L2"]
 _DATA_LAYER_VALUES = frozenset(get_args(_DataLayer))
 
 _REGIME_ID_VALUES = frozenset(get_args(RegimeId))
+
+_CertificationStatus = Literal[
+    "CERTIFIED",
+    "CERTIFIED_WITH_WARNINGS",
+    "REJECTED",
+    "INSUFFICIENT_METADATA",
+    "UNSUPPORTED_SOURCE",
+]
+_CERTIFICATION_STATUS_VALUES = frozenset(get_args(_CertificationStatus))
 
 _SCHEMA_VERSION = "1.0.0"
 
@@ -370,6 +380,151 @@ class RegimeUpdated:
         )
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class DatasetImported:
+    """A historical market-data dataset has been imported from an
+    approved local source (Milestone 23: historical dataset import and
+    certification).
+
+    Producer: `marketdata`'s historical dataset-import pipeline.
+    Consumer: the dataset-certification engine (same module) and any
+    operator tooling. No `correlation_id` (ADR-0006): a source/context
+    event, not attributable to one pipeline run — historical import
+    happens entirely outside the live/replay pipeline this platform
+    otherwise runs. **This event must never be published by a live or
+    streaming ingestion path** — Milestone 23 supports historical,
+    file-based import only; a future live-ingestion capability would
+    need its own, separately-named event, never this one repurposed.
+    """
+
+    event_type: Literal["DatasetImported"] = "DatasetImported"
+    schema_version: str = _SCHEMA_VERSION
+    dataset_id: DatasetId
+    canonical_instrument: str
+    timeframe: str
+    source_provider: str
+    source_dataset_id: str
+    source_revision: str
+    row_count: int
+    imported_at: datetime
+
+    def __post_init__(self) -> None:
+        _validate_envelope(
+            event_type=self.event_type,
+            expected_event_type="DatasetImported",
+            schema_version=self.schema_version,
+        )
+        require_nonempty_identifier(self.dataset_id, field_name="dataset_id")
+        require_nonempty_identifier(
+            self.canonical_instrument, field_name="canonical_instrument"
+        )
+        require_nonempty_identifier(self.timeframe, field_name="timeframe")
+        require_nonempty_identifier(self.source_provider, field_name="source_provider")
+        require_nonempty_identifier(
+            self.source_dataset_id, field_name="source_dataset_id"
+        )
+        require_nonempty_identifier(self.source_revision, field_name="source_revision")
+        if self.row_count < 0:
+            raise ValueError("row_count must be >= 0")
+        require_utc(self.imported_at, field_name="imported_at")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class DatasetCertificationCompleted:
+    """A dataset-certification pass has finished and reached one of the
+    five defined certification statuses (Milestone 23).
+
+    Producer: the dataset-certification engine. No `correlation_id`
+    (ADR-0006, source/context event)."""
+
+    event_type: Literal["DatasetCertificationCompleted"] = (
+        "DatasetCertificationCompleted"
+    )
+    schema_version: str = _SCHEMA_VERSION
+    dataset_id: DatasetId
+    certification_status: _CertificationStatus
+    dataset_fingerprint: FingerprintRef
+    certified_at: datetime
+
+    def __post_init__(self) -> None:
+        _validate_envelope(
+            event_type=self.event_type,
+            expected_event_type="DatasetCertificationCompleted",
+            schema_version=self.schema_version,
+        )
+        require_nonempty_identifier(self.dataset_id, field_name="dataset_id")
+        if self.certification_status not in _CERTIFICATION_STATUS_VALUES:
+            raise ValueError(
+                f"certification_status must be one of "
+                f"{sorted(_CERTIFICATION_STATUS_VALUES)}, got "
+                f"{self.certification_status!r}"
+            )
+        require_nonempty_identifier(
+            self.dataset_fingerprint, field_name="dataset_fingerprint"
+        )
+        require_utc(self.certified_at, field_name="certified_at")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class DatasetRejected:
+    """A dataset failed certification outright (`REJECTED` status,
+    Milestone 23) — a distinct, narrower event from
+    `DatasetCertificationCompleted` so a consumer interested only in
+    rejections need not inspect every certification outcome's status
+    field. Producer: the dataset-certification engine. No
+    `correlation_id` (ADR-0006, source/context event)."""
+
+    event_type: Literal["DatasetRejected"] = "DatasetRejected"
+    schema_version: str = _SCHEMA_VERSION
+    dataset_id: DatasetId
+    reasons: tuple[str, ...]
+    rejected_at: datetime
+
+    def __post_init__(self) -> None:
+        _validate_envelope(
+            event_type=self.event_type,
+            expected_event_type="DatasetRejected",
+            schema_version=self.schema_version,
+        )
+        require_nonempty_identifier(self.dataset_id, field_name="dataset_id")
+        _require_nonempty_str_tuple(self.reasons, field_name="reasons")
+        require_utc(self.rejected_at, field_name="rejected_at")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class DatasetSuperseded:
+    """An already-certified dataset manifest has been superseded by a
+    new one (docs/04 §8 corrections policy, applied to historical
+    dataset manifests, Milestone 23) — the old manifest is never
+    mutated or deleted; this event records only that a newer manifest
+    now supersedes it, with a reason. Producer: the dataset-certification
+    engine / operator tooling. No `correlation_id` (ADR-0006,
+    source/context event)."""
+
+    event_type: Literal["DatasetSuperseded"] = "DatasetSuperseded"
+    schema_version: str = _SCHEMA_VERSION
+    dataset_id: DatasetId
+    superseded_by_dataset_id: DatasetId
+    reason: str
+    superseded_at: datetime
+
+    def __post_init__(self) -> None:
+        _validate_envelope(
+            event_type=self.event_type,
+            expected_event_type="DatasetSuperseded",
+            schema_version=self.schema_version,
+        )
+        require_nonempty_identifier(self.dataset_id, field_name="dataset_id")
+        require_nonempty_identifier(
+            self.superseded_by_dataset_id, field_name="superseded_by_dataset_id"
+        )
+        if self.dataset_id == self.superseded_by_dataset_id:
+            raise ValueError("a dataset cannot supersede itself")
+        if not self.reason.strip():
+            raise ValueError("reason must be a non-empty string")
+        require_utc(self.superseded_at, field_name="superseded_at")
+
+
 AurumEvent = (
     CandleClosed
     | RunCompleted
@@ -378,6 +533,10 @@ AurumEvent = (
     | SystemResumed
     | DataQualityChanged
     | RegimeUpdated
+    | DatasetImported
+    | DatasetCertificationCompleted
+    | DatasetRejected
+    | DatasetSuperseded
 )
 
 

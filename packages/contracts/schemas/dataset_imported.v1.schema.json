@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dataset_imported.v1.schema.json",
+  "title": "DatasetImported",
+  "description": "A historical market-data dataset has been imported from an approved local source (Milestone 23: historical dataset import and certification). Producer: marketdata's historical dataset-import pipeline. No correlation_id (ADR-0006, source/context event). Must never be published by a live or streaming ingestion path — Milestone 23 supports historical, file-based import only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_type", "schema_version", "dataset_id", "canonical_instrument", "timeframe", "source_provider", "source_dataset_id", "source_revision", "row_count", "imported_at"],
+  "properties": {
+    "event_type": { "const": "DatasetImported" },
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque identifier of the imported dataset manifest — construction owned by marketdata, the producer."
+    },
+    "canonical_instrument": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical instrument symbol (instrument metadata registry), not a provider-specific symbol."
+    },
+    "timeframe": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_provider": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifies the data source (vendor name or 'sample' for clearly-labelled local sample data)."
+    },
+    "source_dataset_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Provider/source-assigned identifier for this dataset, if any."
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Provider/source-assigned revision identifier for this dataset."
+    },
+    "row_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "imported_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC, timezone-aware ingestion timestamp."
+    }
+  }
+}

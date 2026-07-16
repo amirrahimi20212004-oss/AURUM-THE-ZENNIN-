@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dataset_superseded.v1.schema.json",
+  "title": "DatasetSuperseded",
+  "description": "An already-certified dataset manifest has been superseded by a new one (docs/04 §8 corrections policy, applied to historical dataset manifests, Milestone 23) — the old manifest is never mutated or deleted; this event records only that a newer manifest now supersedes it, with a reason. Producer: the dataset-certification engine / operator tooling. No correlation_id (ADR-0006, source/context event).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_type", "schema_version", "dataset_id", "superseded_by_dataset_id", "reason", "superseded_at"],
+  "properties": {
+    "event_type": { "const": "DatasetSuperseded" },
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "superseded_by_dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "superseded_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC, timezone-aware supersession instant."
+    }
+  }
+}

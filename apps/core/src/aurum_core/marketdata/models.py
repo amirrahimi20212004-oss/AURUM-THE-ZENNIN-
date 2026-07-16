@@ -226,3 +226,146 @@ class DataQualityState(Base):
     occurred_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False
     )
+
+
+class InstrumentMetadataRecord(Base):
+    """A versioned instrument metadata record (Milestone 23 brief,
+    deliverable 2; `marketdata.instrument_registry.InstrumentMetadata`).
+    Insert-only: correcting a fact registers a new `metadata_version` row,
+    the old one is never mutated (docs/02 P-06/P-10)."""
+
+    __tablename__ = "instrument_metadata_versions"
+    __table_args__ = {"schema": "marketdata"}  # noqa: RUF012
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    canonical_symbol: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    metadata_version: Mapped[str] = mapped_column(String, nullable=False)
+    asset_class: Mapped[str] = mapped_column(String, nullable=False)
+    series_type: Mapped[str] = mapped_column(String, nullable=False)
+    base_currency: Mapped[str | None] = mapped_column(String, nullable=True)
+    quote_currency: Mapped[str | None] = mapped_column(String, nullable=True)
+    price_precision: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
+    tick_size_mantissa: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    tick_size_scale: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
+    trading_timezone: Mapped[str | None] = mapped_column(String, nullable=True)
+    session_calendar_ref: Mapped[str | None] = mapped_column(String, nullable=True)
+    weekend_rule: Mapped[str | None] = mapped_column(String, nullable=True)
+    dst_behavior: Mapped[str | None] = mapped_column(String, nullable=True)
+    expected_timeframes: Mapped[list[str]] = mapped_column(
+        ARRAY(String), nullable=False
+    )
+    volume_semantics: Mapped[str] = mapped_column(String, nullable=False)
+    bid_ask_available: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    provider_symbol_map: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    requires_provider_verification: Mapped[bool] = mapped_column(
+        Boolean, nullable=False
+    )
+    verification_notes: Mapped[str] = mapped_column(String, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+
+
+class DatasetManifest(Base):
+    """One imported historical dataset's immutable identity record
+    (Milestone 23 brief, deliverables 3, 5, 8). Never mutated after
+    insert: a correction is a new dataset (new `dataset_id`, new
+    `dataset_fingerprint`) recorded via `DatasetSupersession`, not an
+    UPDATE to this row (docs/04 §8 corrections policy, applied to
+    historical dataset manifests)."""
+
+    __tablename__ = "dataset_manifests"
+    __table_args__ = {"schema": "marketdata"}  # noqa: RUF012
+
+    dataset_id: Mapped[str] = mapped_column(String, primary_key=True)
+    dataset_fingerprint: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    canonical_instrument: Mapped[str] = mapped_column(
+        String, nullable=False, index=True
+    )
+    timeframe: Mapped[str] = mapped_column(String, nullable=False)
+    source_provider: Mapped[str] = mapped_column(String, nullable=False)
+    source_dataset_id: Mapped[str] = mapped_column(String, nullable=False)
+    source_revision: Mapped[str] = mapped_column(String, nullable=False)
+    source_origin: Mapped[str] = mapped_column(String, nullable=False)
+    instrument_metadata_version: Mapped[str] = mapped_column(String, nullable=False)
+    ingestion_config_version: Mapped[str] = mapped_column(String, nullable=False)
+    code_version: Mapped[str] = mapped_column(String, nullable=False)
+    row_count: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    first_timestamp: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    last_timestamp: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    imported_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+
+
+class DatasetSupersession(Base):
+    """Append-only record that one dataset manifest has been superseded
+    by another (Milestone 23 brief, deliverable 5) — `dataset_manifests`
+    rows are never mutated or deleted to express this; this table is the
+    only place the supersession relationship is recorded."""
+
+    __tablename__ = "dataset_supersessions"
+    __table_args__ = {"schema": "marketdata"}  # noqa: RUF012
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    supersedes_dataset_id: Mapped[str] = mapped_column(
+        String, nullable=False, index=True
+    )
+    superseded_by_dataset_id: Mapped[str] = mapped_column(String, nullable=False)
+    reason: Mapped[str] = mapped_column(String, nullable=False)
+    occurred_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
+
+
+class DatasetCertificationRecord(Base):
+    """One certification pass's full report (Milestone 23 brief,
+    deliverable 4), persisted append-only: re-certifying the same
+    dataset content produces a new row, never overwrites a prior
+    certification's outcome (audit trail of every certification run)."""
+
+    __tablename__ = "dataset_certification_reports"
+    __table_args__ = {"schema": "marketdata"}  # noqa: RUF012
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    dataset_id: Mapped[str] = mapped_column(String, nullable=False, index=True)
+    dataset_fingerprint: Mapped[str] = mapped_column(String, nullable=False)
+    canonical_instrument: Mapped[str] = mapped_column(String, nullable=False)
+    timeframe: Mapped[str] = mapped_column(String, nullable=False)
+    source_provider: Mapped[str] = mapped_column(String, nullable=False)
+    source_revision: Mapped[str] = mapped_column(String, nullable=False)
+    first_timestamp: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    last_timestamp: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    total_rows: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    expected_rows: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    missing_bar_count: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    duplicate_count: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    conflicting_duplicate_count: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    out_of_order_count: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    invalid_ohlc_count: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    invalid_numeric_count: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    weekend_anomaly_count: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    session_anomaly_count: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    max_observed_gap_seconds: Mapped[int | None] = mapped_column(
+        BigInteger, nullable=True
+    )
+    timezone_interpretation: Mapped[str] = mapped_column(String, nullable=False)
+    volume_semantics: Mapped[str] = mapped_column(String, nullable=False)
+    bid_ask_available: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    certification_status: Mapped[str] = mapped_column(String, nullable=False)
+    certification_reasons: Mapped[list[str]] = mapped_column(
+        ARRAY(String), nullable=False
+    )
+    code_version: Mapped[str] = mapped_column(String, nullable=False)
+    configuration_version: Mapped[str] = mapped_column(String, nullable=False)
+    certified_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )

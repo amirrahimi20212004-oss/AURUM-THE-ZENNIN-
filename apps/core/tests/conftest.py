@@ -125,6 +125,14 @@ _DB_DEPENDENT_FILES = {
     "test_discovery_reports.py",
     "test_discovery_schema_grants.py",
     "test_discovery_migration.py",
+    "test_marketdata_instrument_registry.py",
+    "test_marketdata_dataset_import.py",
+    "test_marketdata_dataset_certification.py",
+    "test_marketdata_dataset_resampling.py",
+    "test_marketdata_dataset_migration.py",
+    "test_marketdata_dataset_schema_grants.py",
+    "test_import_market_data_script.py",
+    "test_marketdata_instrument_templates.py",
 }
 
 _SKIP_REASON = (
