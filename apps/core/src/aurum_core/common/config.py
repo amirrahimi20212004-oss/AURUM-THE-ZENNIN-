@@ -88,6 +88,9 @@ class Settings:
     research_scheduler_database_url: str = (
         "postgresql+psycopg://aurum_research_scheduler:aurum_research_scheduler@localhost:5432/aurum"
     )
+    relationship_discovery_database_url: str = (
+        "postgresql+psycopg://aurum_relationship_discovery:aurum_relationship_discovery@localhost:5432/aurum"
+    )
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -125,6 +128,7 @@ class Settings:
             "portfolio_database_url",
             "knowledge_graph_database_url",
             "research_scheduler_database_url",
+            "relationship_discovery_database_url",
         ):
             value = getattr(self, field_name)
             if not value.startswith("postgresql+psycopg://"):
@@ -276,6 +280,11 @@ def get_settings() -> Settings:
         research_scheduler_database_url=_read(
             f"{_ENV_PREFIX}RESEARCH_SCHEDULER_DATABASE_URL",
             defaults.research_scheduler_database_url,
+            env_file_values,
+        ),
+        relationship_discovery_database_url=_read(
+            f"{_ENV_PREFIX}RELATIONSHIP_DISCOVERY_DATABASE_URL",
+            defaults.relationship_discovery_database_url,
             env_file_values,
         ),
     )

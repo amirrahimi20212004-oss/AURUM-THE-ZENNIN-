@@ -162,6 +162,11 @@ _DB_DEPENDENT_FILES = {
     "test_research_scheduler_queue.py",
     "test_research_scheduler_executor.py",
     "test_research_scheduler_scheduler.py",
+    "test_relationship_discovery_schema_grants.py",
+    "test_relationship_discovery_migration.py",
+    "test_relationship_discovery_repository.py",
+    "test_relationship_discovery_discovery.py",
+    "test_relationship_discovery_monitoring.py",
 }
 
 _SKIP_REASON = (
