@@ -167,6 +167,12 @@ _DB_DEPENDENT_FILES = {
     "test_relationship_discovery_repository.py",
     "test_relationship_discovery_discovery.py",
     "test_relationship_discovery_monitoring.py",
+    "test_hypothesis_engine_schema_grants.py",
+    "test_hypothesis_engine_migration.py",
+    "test_hypothesis_engine_evidence.py",
+    "test_hypothesis_engine_repository.py",
+    "test_hypothesis_engine_hypotheses.py",
+    "test_hypothesis_engine_monitoring.py",
 }
 
 _SKIP_REASON = (
