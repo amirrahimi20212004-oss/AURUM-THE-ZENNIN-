@@ -178,6 +178,12 @@ _DB_DEPENDENT_FILES = {
     "test_validation_evidence_engine_repository.py",
     "test_validation_evidence_engine_validation.py",
     "test_validation_evidence_engine_monitoring.py",
+    "test_monte_carlo_scenario_engine_schema_grants.py",
+    "test_monte_carlo_scenario_engine_migration.py",
+    "test_monte_carlo_scenario_engine_repository.py",
+    "test_monte_carlo_scenario_engine_simulation.py",
+    "test_monte_carlo_scenario_engine_scenarios.py",
+    "test_monte_carlo_scenario_engine_monitoring.py",
 }
 
 _SKIP_REASON = (
