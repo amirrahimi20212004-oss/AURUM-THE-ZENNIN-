@@ -316,6 +316,57 @@ forbidden_modules = [
 ]
 
 [[tool.importlinter.contracts]]
+# Milestone 24 (ADR-0026): portfolio is the Portfolio Intelligence
+# Engine foundation — capital allocation, exposure, correlation,
+# concentration, health, and stress-test reporting only (no VaR/ES, no
+# portfolio-level veto, both blocked on B-15). It reads `edge` (own
+# observations for performance/correlation), `challenger` (current
+# champion, allocation eligibility), `discovery` (promotion status,
+# informational), `execution_analysis` (cost-adjusted performance,
+# optional), and `research` (reuses `research.robustness`'s seeded
+# infra for stress testing) — all read-only, none of the five is
+# modified to call into `portfolio`. It also imports `risk` for type
+# reuse (`OpenExposure`) and the new `with_assigned_capital_budget`
+# helper (docs/09 §9a); `risk` does not import `portfolio` back — doing
+# so would be a genuine cycle, since `challenger`/`research`/`edge`/
+# `discovery` all transitively reach `risk` already. `allow_indirect_
+# imports` is required for the identical structural reason `discovery`'s
+# own contract needs it.
+name = "portfolio may not directly import anything beyond common/registry/risk/edge/challenger/discovery/execution_analysis/research"
+type = "forbidden"
+source_modules = ["aurum_core.portfolio"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.pipeline", "aurum_core.signals",
+    "aurum_core.learning", "aurum_core.ai_gateway", "aurum_core.shadow",
+    "aurum_core.paper", "aurum_core.probability", "aurum_core.feature_mining",
+]
+allow_indirect_imports = "True"
+
+[[tool.importlinter.contracts]]
+# Milestone 25 (ADR-0027): knowledge_graph is a deterministic, read-only
+# intelligence projection — not a second source of truth, never a
+# decision path. It pulls (read-only) from eight source modules'
+# already-existing public interfaces: `research`, `discovery`,
+# `feature_mining`, `challenger`, `edge`, `execution_analysis`,
+# `portfolio`, `marketdata` — none of the eight is modified to call
+# into `knowledge_graph`, so this remains a one-directional, leaf-
+# consumer contract exactly like `portfolio`'s own above.
+# `allow_indirect_imports` is required for the identical structural
+# reason `discovery`'s/`portfolio`'s own contracts need it.
+name = "knowledge_graph may not directly import anything beyond common/research/discovery/feature_mining/challenger/edge/execution_analysis/portfolio/marketdata"
+type = "forbidden"
+source_modules = ["aurum_core.knowledge_graph"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.intelligence", "aurum_core.strategies",
+    "aurum_core.risk", "aurum_core.pipeline", "aurum_core.signals",
+    "aurum_core.learning", "aurum_core.ai_gateway", "aurum_core.shadow",
+    "aurum_core.paper", "aurum_core.probability", "aurum_core.registry",
+    "aurum_core.audit",
+]
+allow_indirect_imports = "True"
+
+[[tool.importlinter.contracts]]
 name = "registry is stdlib+common-only"
 type = "forbidden"
 source_modules = ["aurum_core.registry"]

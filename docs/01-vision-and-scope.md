@@ -122,6 +122,7 @@ Every other document references these IDs rather than restating them.
 | B-12 | Live alert delivery channel | Signal Publisher channel adapter |
 | B-13 | Authentication and user model | API/UI auth layer |
 | B-14 | Broker integration choice (future execution phase) | Phase 9 of DOC-05 only |
+| B-15 | Portfolio-level risk parameter thresholds unset (VaR/ES confidence level, lookback window, concentration-index ceiling, correlation-adjusted budget formula) **and** PD-12/RSK-06's single-simultaneous-position scope not yet revisited (added by ADR-0025/`docs/41`, 2026-07-24) | Full activation of Portfolio Intelligence Engine responsibilities PIE-01/03/07/11 (`docs/41` §3.2); Milestone 24 ships PIE-02/04/06/08/09/10 only |
 
 ## 8. Acceptance Criteria for This Document
 
@@ -140,6 +141,16 @@ Every other document references these IDs rather than restating them.
 | PD register | Vendor decision record (future doc); ADR log |
 | B register | Roadmap phase gates DOC-05 §2; Documentation Completion Checklist DOC-05 §8 |
 | NG register | Architecture review checklist DOC-03 §12 |
+
+## 10. Mission Addendum (ADR-0025, `docs/41`, 2026-07-24) — recorded, not a rewrite
+
+§1's original vision text is unchanged and remains binding for Version 1. This addendum records a **wider** mission the platform now builds toward, per this document's own change policy (§ header table: "changes require an ADR reference; never edited silently"):
+
+> Aurum's final mission is to continuously discover, validate, deploy, monitor, retire, and replace statistical edges faster than they decay.
+
+The Version-1 trading-signal platform described in §1–§8 is the substrate this wider mission is built on, not a competing plan. Four new subsystems specified in `docs/41` — Portfolio Intelligence Engine, Knowledge Graph, Meta-Research Engine, Research AI Governor — extend the architecture; none relaxes any goal (G-01…G-10), provisional decision (PD-01…PD-13), or non-goal (NG-01…NG-09) above.
+
+**Genuinely unresolved tension, flagged rather than silently overridden:** PD-12's "one open position" default and its derived parameter RSK-06 (`max_simultaneous_positions = 1`, `docs/09`) are in direct tension with the Portfolio Intelligence Engine's inherently multi-strategy premise — correlation modelling, concentration risk, and aggregate VaR/Expected Shortfall all presume more than one simultaneous position can exist. `docs/09`'s own text already states portfolio-level ceilings today are *mathematically derived from* the single-position assumption ("no portfolio-level ceiling can mathematically exceed the per-trade ceiling... with only one position ever allowed open"); that derivation stops holding the day RSK-06 changes. This addendum does not resolve the tension. The Portfolio Intelligence Engine's foundation (Milestone 24) is built with this scope constraint left explicit, and its correlation/concentration/VaR/veto responsibilities are left structurally inert until a future decision revisits PD-12/RSK-06 — tracked as **B-15** (§7).
 
 ---
 *End of DOC-01.*

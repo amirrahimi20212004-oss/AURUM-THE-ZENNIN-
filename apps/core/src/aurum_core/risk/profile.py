@@ -5,7 +5,7 @@ A changed threshold is always a new profile `version`, never a mutation
 (docs/02 P-06).
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 
 from aurum_contracts import DecimalValue
@@ -207,3 +207,15 @@ def research_risk_profile(
         max_cost_data_age_seconds=int(_value("FP-0015").to_decimal()),
         emergency_halt_active=emergency_halt_active,
     )
+
+
+def with_assigned_capital_budget(
+    profile: RiskProfile, *, risk_per_trade_fraction: DecimalValue
+) -> RiskProfile:
+    """`docs/09` §9a, `docs/42` §7 (Milestone 24, ADR-0026): substitutes
+    the per-trade risk fraction with a portfolio-assigned capital budget
+    (`aurum_core.portfolio.budgeting`, PIE-05) -- every other threshold
+    and the sizing arithmetic itself (`risk.sizing`, `risk.evaluator`)
+    are completely unchanged. `risk` does not import `portfolio`;
+    `portfolio` calls this function with a value it already computed."""
+    return replace(profile, risk_per_trade_fraction=risk_per_trade_fraction)

@@ -79,6 +79,12 @@ class Settings:
     discovery_database_url: str = (
         "postgresql+psycopg://aurum_discovery:aurum_discovery@localhost:5432/aurum"
     )
+    portfolio_database_url: str = (
+        "postgresql+psycopg://aurum_portfolio:aurum_portfolio@localhost:5432/aurum"
+    )
+    knowledge_graph_database_url: str = (
+        "postgresql+psycopg://aurum_knowledge_graph:aurum_knowledge_graph@localhost:5432/aurum"
+    )
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -113,6 +119,8 @@ class Settings:
             "challenger_database_url",
             "edge_database_url",
             "discovery_database_url",
+            "portfolio_database_url",
+            "knowledge_graph_database_url",
         ):
             value = getattr(self, field_name)
             if not value.startswith("postgresql+psycopg://"):
@@ -249,6 +257,16 @@ def get_settings() -> Settings:
         discovery_database_url=_read(
             f"{_ENV_PREFIX}DISCOVERY_DATABASE_URL",
             defaults.discovery_database_url,
+            env_file_values,
+        ),
+        portfolio_database_url=_read(
+            f"{_ENV_PREFIX}PORTFOLIO_DATABASE_URL",
+            defaults.portfolio_database_url,
+            env_file_values,
+        ),
+        knowledge_graph_database_url=_read(
+            f"{_ENV_PREFIX}KNOWLEDGE_GRAPH_DATABASE_URL",
+            defaults.knowledge_graph_database_url,
             env_file_values,
         ),
     )

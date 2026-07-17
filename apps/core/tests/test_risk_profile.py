@@ -11,6 +11,7 @@ from aurum_core.risk.profile import (
     RESEARCH_RISK_PROFILE_VERSION,
     RiskProfile,
     research_risk_profile,
+    with_assigned_capital_budget,
 )
 
 
@@ -85,3 +86,39 @@ def test_research_risk_profile_is_idempotent_to_construct() -> None:
     first = research_risk_profile()
     second = research_risk_profile()
     assert first == second
+
+
+def test_with_assigned_capital_budget_replaces_only_risk_per_trade_fraction() -> None:
+    """`docs/09` §9a (Milestone 24, ADR-0026): every other field is
+    untouched -- this is a pure substitution, not a second constructor
+    with its own defaults."""
+    base = _profile()
+    budgeted = with_assigned_capital_budget(
+        base, risk_per_trade_fraction=DecimalValue.from_str("0.00125")
+    )
+    assert budgeted.risk_per_trade_fraction == DecimalValue.from_str("0.00125")
+    assert budgeted.version == base.version
+    assert budgeted.max_risk_per_trade_fraction_post_validation == (
+        base.max_risk_per_trade_fraction_post_validation
+    )
+    assert budgeted.daily_loss_limit_fraction == base.daily_loss_limit_fraction
+    assert budgeted.weekly_loss_limit_fraction == base.weekly_loss_limit_fraction
+    assert budgeted.max_full_risk_losses_per_day == base.max_full_risk_losses_per_day
+    assert budgeted.max_simultaneous_positions == base.max_simultaneous_positions
+    assert budgeted.min_reward_risk_ratio == base.min_reward_risk_ratio
+
+
+def test_with_assigned_capital_budget_does_not_mutate_the_original_profile() -> None:
+    base = _profile()
+    with_assigned_capital_budget(
+        base, risk_per_trade_fraction=DecimalValue.from_str("0.001")
+    )
+    assert base.risk_per_trade_fraction == DecimalValue.from_str("0.0025")
+
+
+def test_with_assigned_capital_budget_derived_fractions_use_the_new_value() -> None:
+    base = _profile(max_simultaneous_positions=1)
+    budgeted = with_assigned_capital_budget(
+        base, risk_per_trade_fraction=DecimalValue.from_str("0.001")
+    )
+    assert budgeted.max_total_open_risk_fraction == DecimalValue.from_str("0.001")

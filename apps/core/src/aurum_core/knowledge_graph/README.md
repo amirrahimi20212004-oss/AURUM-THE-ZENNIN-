@@ -1,0 +1,26 @@
+knowledge_graph — a deterministic, read-only intelligence projection over facts already owned and persisted by other modules (Milestone 25; ADR-0027). Owns schema `knowledge_graph`. **Not a database that replaces any existing module. Not a second source of truth.** It never owns business logic, never computes a market feature, never re-derives a validation verdict, never modifies research, and never modifies a portfolio decision — it exists solely to organise, connect, and expose relationships between knowledge already recorded elsewhere.
+
+## Status (Milestone 25 — Knowledge Graph foundation)
+
+`knowledge_graph` is new this milestone: 13 node types, 13 edge types (`vocabulary.py`), sourced exclusively from `research`, `discovery`, `feature_mining`, `challenger`, `edge`, `execution_analysis`, `portfolio`, and `marketdata`'s own already-existing public read functions — never `intelligence` (not a named integration point; regime data is read via denormalised `regime_record_ref`/`market_regime` fields already present on `edge`/`research` records). **This is a pull-based, read-only sync, not the push/event-sourced design `docs/41` §4 originally sketched** — that design assumed `discovery`/`edge`/`challenger`/`portfolio` would be extended to publish lifecycle events, which never happened and which this milestone's own instruction forbade doing (see ADR-0027 Context). The push design remains the documented long-term target for a future milestone.
+
+- **`vocabulary.py`**: the closed `NodeType`/`EdgeType` Literal vocabularies.
+- **`models.py`, `db.py`**: `KgNodeRow`/`KgEdgeRow`/`KgSyncRunRow` + engine/session, mirrors every other module's shape. All three tables are append-only.
+- **`nodes.py`, `edges.py`**: `record_node`/`record_edge` (the only way anything is ever written) and `get_latest_node`/`list_latest_nodes_by_type`/`list_edges_from`/`list_edges_to`/`list_edges_by_type` (collapse to the latest row per identity — "current = latest event", the same discipline every other append-only module in this platform already uses).
+- **`scope.py`**: `SyncScope` — the explicit, caller-supplied identifiers to sync for the modules whose public interface offers only single-key lookups (`research`, `marketdata` — neither exposes a "list every hypothesis"/"list every dataset" function anywhere in this platform). `discovery`, `edge`, `feature_mining`, and `portfolio` support genuine full-listing and need no scope entry.
+- **`sync_reference.py`**: Feature (`feature_mining`), Dataset/Instrument (`marketdata`, direct submodule import — `marketdata/__init__.py` does not yet re-export Milestone 23's surface), Strategy/StrategyVersion (`portfolio` + `challenger`), plus `references_instrument` and `promoted_from` edges.
+- **`sync_hypotheses.py`**: Hypothesis nodes — one identity for `research.hypotheses` and `discovery.research_units` (`unit_id` **is** `hypothesis_id`, ADR-0021) — plus `informed_by` edges to Feature.
+- **`sync_experiments.py`**: Experiment nodes plus `tested_by`/`sourced_from` edges.
+- **`sync_validation.py`**: ValidationResult (`research.reports`) and EvidenceReport (`discovery` promotion recommendations) nodes plus `validated_by`/`failed_because_of` edges.
+- **`sync_execution.py`**: ExecutionResult (`research.trades` — never `execution_analysis`, which persists nothing, and never `paper`, not a named integration point) and EdgeObservation (`edge`, unfiltered full-listing) nodes, RegimeClassification as a denormalised reference node, plus `executed_as`/`observed_as`/`classified_as` edges. Optional `execution_analysis` cost-attribution enrichment when a caller supplies `TradeExecutionRecord`s.
+- **`sync_portfolio.py`**: PortfolioDecision node (keyed `"latest"` — `portfolio.get_portfolio_snapshot()` exposes no history) plus `allocated_to` edges and `correlated_with` edges that **reuse** `portfolio.compute_strategy_correlation` directly (never a second Pearson-correlation implementation).
+- **`sync.py`**: `run_sync(scope, *, triggered_by)` — the orchestrator; the only entry point that actually writes anything. Never scheduled, never automatic.
+- **`queries.py`**: read-only traversal/aggregation answering every example question `docs/43` §7 names — every aggregation is a plain sum/group-by over already-recorded numbers, never a re-derivation of a metric `edge`/`research`/`discovery` already own.
+
+**Known, disclosed gaps (`docs/43` §8), not silent omissions**: no computed feature-importance score is ever shown (only the *declared* `required_features` relationship — `discovery.feature_importance` persists nothing); `execution_analysis` attribution appears only when a caller supplies it; `edge.reports`' computed statistics (Sharpe, robustness score, ...) are never shown, only raw `EdgeObservation` fields; `PortfolioDecision` reflects current state only, never a full history; `superseded_by` (dataset supersession) is declared in the vocabulary but not populated — `marketdata` exposes no public read accessor for `dataset_supersessions`.
+
+See the Milestone 25 completion report (root `README.md`) for the full file-by-file summary.
+
+### Local setup
+
+Requires `AURUM_KNOWLEDGE_GRAPH_DATABASE_URL` (defaults to the `aurum_knowledge_graph` role). `queries.py` and the `nodes.py`/`edges.py` read primitives need the database populated by at least one `run_sync` call to return anything.

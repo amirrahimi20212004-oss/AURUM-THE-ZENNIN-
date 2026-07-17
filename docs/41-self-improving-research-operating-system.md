@@ -1,0 +1,316 @@
+# /docs/41-self-improving-research-operating-system.md
+
+# Project Aurum — Self-Improving Research Operating System: Definitive Architecture Specification
+
+| Field | Value |
+|---|---|
+| Document ID | DOC-41 |
+| Status | **ARCHITECTURE-APPROVED, ZERO SUBSYSTEMS IMPLEMENTED** — this document specifies `portfolio`, `knowledge_graph`, `meta_research`, and the Research AI Governor exactly as ADR-0025 decided them; none of the four exists in code as of this writing. Every table below marked PLANNED stays PLANNED until its own milestone's completion report says otherwise. |
+| Version | 0.1.0 |
+| Owners | Architecture lead |
+| Change policy | Versioned; changes require an ADR reference; never edited silently (same policy as DOC-01) |
+| Adopted by | ADR-0025 |
+
+Conventions: P-xx (DOC-02), G-xx/NG-xx/PD-xx/B-xx (DOC-01), module map/import matrix/schema table (DOC-03 §2–§4), RSK-xx (DOC-09), FP-xx/registry parameters (ADR-0012). New ID registers introduced by this document: **PIE-xx** (Portfolio Intelligence Engine responsibilities), **KG-NODE-xx**/**KG-EDGE-xx** (Knowledge Graph vocabulary), **MRE-xx** (Meta-Research Engine functions), **RAG-xx** (Research AI Governor responsibilities).
+
+---
+
+## 1. Mission Reframe
+
+Prior to this document, Aurum's mission (DOC-01 §1) was to be "an auditable, deterministic trading-signal platform for XAU/USD." That mission is not revoked — every principle, non-goal, and blocker in DOC-01/02/03 remains binding (§8 below). It is *subsumed* under a wider objective:
+
+> Aurum's final mission is to continuously **discover, validate, deploy, monitor, retire, and replace statistical edges faster than they decay.**
+
+The unit of value is no longer "a working strategy." It is **the research process that keeps producing working strategies after the current ones stop working.** A platform that publishes one great signal and then drifts into silent decay has not achieved this mission; a platform that reliably notices decay, retires the decayed edge, and already has a validated replacement queued has achieved it. This is why the four subsystems below are structural, not optional tooling: without them, "detect edge decay → retire → replace" (the back half of the loop in §2) has no owner.
+
+## 2. The Permanent System Loop
+
+```mermaid
+flowchart LR
+    R[Research] --> H[Hypothesis]
+    H --> F[Feature]
+    F --> E[Evidence]
+    E --> S[Strategy]
+    S --> P[Portfolio]
+    P --> X[Execution]
+    X --> O[Outcome]
+    O --> L[Learning]
+    L --> R
+```
+
+| Stage | Owning module(s) today | New/changed ownership |
+|---|---|---|
+| Research | `research`, `discovery`, `feature_mining` | Unchanged |
+| Hypothesis | `discovery.hypotheses` (reuses `research.hypotheses`) | AI-proposed hypotheses additionally pass through the **Research AI Governor** (§5) before registration |
+| Feature | `intelligence.features` (live), `feature_mining` (research-quarantined) | Unchanged; both remain the only two authoritative computation paths (§6.3 reconciles this with the Knowledge Graph) |
+| Evidence | `edge`, `probability`, `execution_analysis`, `discovery.evidence` | Unchanged |
+| Strategy | `strategies`, `challenger`, `registry` | Unchanged; promotion remains solely `challenger.promote_challenger` / `discovery.approve_research_unit`, human-gated (NG-06, unchanged, §8) |
+| **Portfolio** | *(none — gap)* | **NEW: `portfolio` (M24, §3)** |
+| Execution | `pipeline`, `risk`, `signals`, `paper`/`shadow` | `pipeline` gains one new call into `portfolio` (§3.6); `risk` unchanged |
+| Outcome | `learning`, `edge` | Unchanged |
+| Learning | `learning` (2×2, drift) | **NEW: Meta-Research Engine (`meta_research`, M28, §4)** computes process-level yield/ROI/drift *above* `learning`'s existing per-strategy health/drift |
+| → back to Research | *(none — gap)* | **NEW: Research AI Governor (`research_governance` or `ai_gateway`, M29, §5)** consumes Meta-Research's rankings to prioritise the next hypothesis batch, closing the loop |
+
+Two structural gaps existed before this document: **Portfolio** had no owning module, and the **Learning → Research** return edge had no mechanism (outcomes were recorded but nothing fed them back into what gets researched next). §3–§6 close both. The Knowledge Graph (§6) is not a loop stage — it is a read-only projection *across* every stage, described separately.
+
+## 3. Portfolio Intelligence Engine (`aurum_core.portfolio`, PLANNED — Milestone 24)
+
+### 3.1 Position in the architecture
+
+`portfolio` sits architecturally **above** `risk`, between `strategies`/`challenger` (which produce candidates and validated edges) and `pipeline`/`signals` (which execute and publish). It is first-class: its own schema, its own module, its own import contract — not a submodule of `risk`, because its concerns (cross-strategy correlation, aggregate exposure, capital allocation) are definitionally about *more than one* candidate/position at a time, which is outside `risk`'s existing per-trade charter (DOC-03 §3: `risk` = "sizing, limits, veto" for one candidate against one risk-state ledger).
+
+### 3.2 Responsibilities (PIE register)
+
+Every responsibility below is mapped to a **deterministic, closed-form mechanism** — no ML, no iterative black-box solver, no randomness — consistent with P-01 and with this platform's standing "closed-form or seeded-and-disclosed only" numerics discipline (ADR-0003/ADR-0010).
+
+| ID | Responsibility | Mechanism | Precedent reused |
+|---|---|---|---|
+| PIE-01 | Strategy and asset correlation | Rolling exact-`Decimal` Pearson correlation matrix over `edge.observations`' realised return streams, windowed and versioned | New; matrix arithmetic is closed-form, not iterative |
+| PIE-02 | Factor and currency exposure | Deterministic net exposure sums keyed by declared factor/currency tags on open positions (`PortfolioState`-shaped input, DOC-08 §5) | `risk.account.PortfolioState`'s existing `open_cash_risk_by_instrument` pattern, generalised |
+| PIE-03 | Concentration risk | Herfindahl–Hirschman Index over exposure-by-strategy and exposure-by-instrument | New; closed-form sum-of-squares |
+| PIE-04 | Capital allocation | Rule-based inverse-volatility / risk-parity weighting, versioned like RSK-xx/RP-xx via `registry.parameters` | ADR-0012's unified parameter registry |
+| PIE-05 | Risk budgeting | `portfolio` assigns each strategy a `risk_budget_fraction`; `risk.DeterministicRiskEvaluator` sizes/vetoes each candidate against the budget it is given, exactly as it sizes against RSK-01 today — only the source of the fraction changes (§3.6) | `risk`'s existing sizing arithmetic, unmodified in mechanism |
+| PIE-06 | Portfolio optimisation | Explicitly closed-form only (e.g. inverse-volatility weights, not mean-variance quadratic programming) until an ADR justifies otherwise — no solver dependency added on spec |
+| PIE-07 | Aggregate VaR and Expected Shortfall | **Historical/empirical simulation**: empirical quantile of the realised, backtested portfolio-return distribution drawn from `edge.observations`. No parametric normality assumption, no Monte Carlo (no injected randomness) — see §3.3 |
+| PIE-08 | Stress testing | Reuses `research.robustness`'s seeded-perturbation infrastructure, applied at the portfolio level instead of the single-strategy level |
+| PIE-09 | Dynamic allocation | Recomputed only on explicit, logged triggers (regime change, new strategy promotion, correlation-regime break) — never continuously or silently, matching P-01's "no hidden state mutation" spirit |
+| PIE-10 | Portfolio health | A composite score mirroring `edge.reports`'s Robustness/Edge-Stability pattern, one layer up (portfolio-of-strategies instead of single-strategy) |
+| PIE-11 | Portfolio-level vetoes | A second, structurally un-overridable veto gate, distinct from and layered atop `risk`'s per-trade veto — see §3.4 |
+
+### 3.3 VaR/ES methodology (resolves the open methodology question)
+
+Aggregate VaR/ES at confidence level *c* is the empirical *(1−c)*-quantile of the realised P&L distribution assembled from `edge.observations`' already-persisted, already-terminal trade outcomes, aggregated to the portfolio level using the correlation matrix in PIE-01. This is chosen over:
+
+- **Parametric (variance-covariance) VaR** — rejected: assumes joint normality, which XAU/USD tail behaviour (DOC-16) does not support and which this platform has never assumed elsewhere.
+- **Monte Carlo VaR** — rejected: requires injected randomness at report-computation time, which is inconsistent with a report that must be bit-reproducible from the same inputs (P-01, P-07) without also recording and replaying a seed for a *report*, not a decision — an unjustified new surface for P-01's replay guarantee to cover.
+
+Empirical/historical simulation requires no distributional assumption and is exactly reproducible from the same observation set, matching every other statistical method this platform has chosen (`probability`'s Beta-Binomial engine, `discovery`'s bootstrap/permutation methods). Confidence level(s) and lookback window are new parameters, not yet valued — recorded as **B-15** (§7, DOC-01 addendum).
+
+### 3.4 Portfolio-level veto: precedence design
+
+Today (DOC-02 P-05, DOC-03 §5.3/§8) the Risk Engine's veto is *the* structural, final, un-overridable gate before publication. `portfolio` introduces a **second** structural veto, and the two must be strictly ordered — never merged, never parallel:
+
+```mermaid
+sequenceDiagram
+    participant ST as Strategy
+    participant PF as Portfolio
+    participant RK as RiskEngine
+    participant SP as SignalPublisher
+
+    ST-->>PF: SetupCandidate
+    PF-->>PF: assign risk_budget_fraction (PIE-05)
+    PF-->>RK: candidate + assigned budget
+    alt risk vetoes (per-trade, unchanged)
+        RK-->>PF: veto (reason codes)
+    else risk approves
+        RK-->>PF: approval record (hash-bound, unchanged)
+        PF-->>PF: aggregate check: correlation-adjusted incremental risk, concentration (PIE-03), VaR/ES breach (PIE-07)
+        alt portfolio vetoes (aggregate, NEW)
+            PF-->>SP: (nothing — publication blocked)
+        else portfolio approves
+            PF-->>SP: publish
+        end
+    end
+```
+
+**Ordering, stated explicitly:** `portfolio` assigns budget *ex ante* → `risk` vetoes per-trade against that budget (existing mechanism, unmodified) → `portfolio` performs one final aggregate veto *ex post*, checking exactly the conditions invisible at the single-trade level. `portfolio`'s veto is strictly the last gate before publication.
+
+**This changes the literal meaning of P-05** ("every candidate signal passes the deterministic Risk Engine last... a veto is final") **and of DOC-03 §5.3/§8's sequence** ("Runs last, after AI advisory, immediately before publication"). Under this design, `risk` no longer runs *last* — `portfolio` does. This is flagged, not silently resolved, as a required future amendment to P-05 and DOC-03 §5.3/§8, to be made by a dedicated ADR at Milestone 24 implementation time (§9, ADR-0025 Consequences). The enforcement *mechanism* P-05 already describes — publication structurally impossible without an approval-record hash — extends unchanged: publication now requires **both** the risk approval-record hash and a portfolio approval-record hash, or it is not just forbidden but structurally absent, exactly as P-05 requires today for the risk record alone.
+
+### 3.5 Schema and ownership
+
+New schema `portfolio`, new least-privilege DB role, following the exact pattern of every prior milestone (schema-per-module, P-10). Tables (illustrative, not migrated — no migration is added by this document): `portfolio_risk_budgets` (per-strategy assigned fractions, versioned), `portfolio_correlation_snapshots` (append-only), `portfolio_veto_records` (append-only, mirrors `risk`'s approval/veto record shape), `portfolio_health_reports`.
+
+### 3.6 Import contract (planned; not yet in `pyproject.toml`)
+
+| Module | May import | Forbidden |
+|---|---|---|
+| `portfolio` | `common`, `risk` (budget/profile types), `edge` (read-only, correlation/VaR inputs), `registry`, `audit` | `api`, `ai_gateway`, `strategies` internals, `signals`, `pipeline`, `knowledge_graph`, `meta_research`, `research_governance` |
+| `pipeline` (amended) | *adds* `portfolio` to its existing import list | unchanged otherwise |
+
+`portfolio` never imports `pipeline` back (asymmetric, same shape as `risk`/`signals` today) — `pipeline` calls `portfolio` exactly as it already calls `risk` and `signals`.
+
+## 4. Knowledge Graph (`aurum_core.knowledge_graph`, IMPLEMENTED — Milestone 25, ADR-0027, `docs/43`)
+
+**Amendment (ADR-0027, Milestone 25):** built as Milestone 25, ahead of the original M25/M26 slots below (§11 records the reordering). The sync mechanism is a **disclosed refinement** of §4.4's original design: rather than subscribing to lifecycle events `discovery`/`edge`/`challenger`/`portfolio` would need to be extended to publish (which would have required modifying those four modules, forbidden by Milestone 25's own instruction), the graph is populated by a **pull-based, read-only sync** that imports each of eight source modules' own already-existing public read interfaces directly (`research`, `discovery`, `feature_mining`, `challenger`, `edge`, `execution_analysis`, `portfolio`, `marketdata` — not `intelligence`; regime data the graph needs is already denormalised into `edge`/`research` records). The push/event-sourced design below remains the documented long-term target for a future milestone once those four modules actually publish lifecycle events; see `docs/43` for the as-built specification (13 node types, 13 edge types, both extending the 8/8 originally sketched here).
+
+### 4.1 Nature: read-only, event-sourced, never a second source of truth
+
+The Knowledge Graph is a **projection**, not a store of record. It subscribes to the existing EventBus (DOC-03 §5) plus new lifecycle events emitted by `discovery`, `edge`, `challenger`, `portfolio`, and `meta_research` (§4.4). It never receives a direct import from any producer, and — critically — **no module ever imports `knowledge_graph` for a decision.** It exists to be *read by humans and by the Meta-Research Engine/Governor for research purposes*, never to be consumed by `pipeline`, `risk`, `strategies`, or any live-decision path. This is the same structural guarantee P-04 gives AI outputs, applied to a different actor: a component may be maximally useful for understanding the system and structurally incapable of steering it.
+
+This explicitly reconciles with DOC-18 §1's "the Feature Engine is the only authoritative source of engineered market features": the Knowledge Graph never *computes* a feature value — it stores a reference/edge to a feature definition and version that `intelligence.features`/`feature_mining` already computed and already own. Reading a fact about a feature is not calculating one. No second write path is created.
+
+### 4.2 Node vocabulary (KG-NODE register)
+
+| ID | Node type | Sourced from |
+|---|---|---|
+| KG-NODE-01 | Hypothesis | `discovery`/`research` |
+| KG-NODE-02 | Feature | `intelligence.features` / `feature_mining` |
+| KG-NODE-03 | Dataset | `marketdata` (dataset manifests) |
+| KG-NODE-04 | Strategy | `registry`/`strategies` |
+| KG-NODE-05 | Evidence Report | `edge`/`discovery` |
+| KG-NODE-06 | Regime | `intelligence` (regime engine) |
+| KG-NODE-07 | Portfolio Decision | `portfolio` |
+| KG-NODE-08 | Research Agent | `meta_research` / Research AI Governor |
+
+### 4.3 Edge vocabulary (KG-EDGE register)
+
+| ID | Edge type | Meaning |
+|---|---|---|
+| KG-EDGE-01 | `tested_by` | Hypothesis → validation run |
+| KG-EDGE-02 | `informed_by` | Feature/Evidence → prior research |
+| KG-EDGE-03 | `validated_by` | Strategy → evidence report |
+| KG-EDGE-04 | `superseded_by` | Any node → its replacement |
+| KG-EDGE-05 | `correlated_with` | Strategy/asset ↔ strategy/asset (from PIE-01) |
+| KG-EDGE-06 | `failed_because_of` | Hypothesis/Strategy → rejection reason |
+| KG-EDGE-07 | `promoted_from` | Strategy → challenger record |
+| KG-EDGE-08 | `allocated_to` | Portfolio Decision → strategy |
+
+### 4.4 Storage and event catalogue consequence
+
+Plain Postgres node/edge tables in a new schema `knowledge_graph` — not a graph-database dependency. This platform's own standing bar ("no dependency without evidence the simpler option fails first") is not met by relationship volumes this system will produce for years.
+
+**Consequence flagged, not silently absorbed:** DOC-03 §5.2's event catalogue is currently pipeline/marketdata/signals-centric; none of `discovery`, `edge`, `challenger`, `portfolio`, or `meta_research` currently publish onto the EventBus. Making the Knowledge Graph real requires each of those modules to gain a new "publish a lifecycle event" responsibility — a multi-module change, scoped to Milestone 27, not designed field-by-field in this document.
+
+### 4.5 Import contract (planned)
+
+| Module | May import | Forbidden |
+|---|---|---|
+| `knowledge_graph` | `common` (EventBus interface) only, directly | everything else, directly |
+| `api` (amended) | *may read* `knowledge_graph`'s public interface, read-only, for a research-explorer UI — same blanket rule §3 of DOC-03 already gives `api` over any module's public interface | — |
+
+No module may import `knowledge_graph` to inform a decision; only `api` (display) and, read-only, the Meta-Research Engine/Governor (research-time context, §5) may.
+
+## 5. Meta-Research Engine (`aurum_core.meta_research`, PLANNED — Milestone 28)
+
+### 5.1 Purpose
+
+`learning` already scores individual strategies (health, drift). Nothing scores **the research process itself**. The Meta-Research Engine is schema-light, mirroring `probability`/`execution_analysis`'s "pure computation over already-persisted data" shape, plus one minimal append-only table for longitudinal trend tracking that cannot be honestly recomputed from a single point-in-time query.
+
+### 5.2 Functions (MRE register)
+
+| ID | Function | Computation |
+|---|---|---|
+| MRE-01 | Research yield | Hypothesis → evidence → promotion conversion rates, by hypothesis category (`discovery`'s ten-category vocabulary), over `discovery`/`edge`/`challenger` records |
+| MRE-02 | Research ROI | Validated edges produced per unit of recorded compute/time spent (compute cost sourced from Research AI Governor's budget ledger, §6.4) |
+| MRE-03 | Process drift | Trend of MRE-01 over time — a declining promotion-conversion rate is a first-class, alertable signal, computed from successive `research_cycle_metrics` snapshots |
+| MRE-04 | Productivity ranking | Ranks hypothesis categories/feature families by MRE-01/02, **recommends only** — never auto-rejects or auto-retires a research line (mirrors `edge`/`probability`'s "recommendation-free report" precedent; a human or the Governor's prioritisation step, not `meta_research` itself, acts on the ranking) |
+
+### 5.3 Schema and ownership
+
+New schema `meta_research` (a schema of its own, per P-10, even though it holds one table — precedent: every schema-owning module gets exactly one schema regardless of size). Single table: `research_cycle_metrics` (append-only, insert-only, never mutated — a new computation produces a new row, exactly as `registry`/`audit` never update in place).
+
+### 5.4 Import contract (planned)
+
+| Module | May import | Forbidden |
+|---|---|---|
+| `meta_research` | `common`, `discovery`, `edge`, `challenger`, `research` (direct; `allow_indirect_imports=True`, identical precedent to `discovery`'s own contract since `research`/`edge` transitively reach much of the platform) | `api`, `ai_gateway`/`research_governance`, `risk`, `strategies`, `pipeline`, `signals`, `portfolio`, `marketdata`, `intelligence` |
+
+## 6. Research AI Governor (PLANNED — Milestone 29; module home is an OPEN QUESTION, §9)
+
+### 6.1 Purpose
+
+An AI system now sits in front of the research pipeline, proposing hypotheses and prioritising what gets researched next. The Governor exists to make every one of the risks that creates **structurally, not just procedurally, contained** — the same posture P-04 already takes toward AI in the live-decision path, extended to the research-time path.
+
+### 6.2 Responsibilities (RAG register)
+
+| ID | Responsibility | Mechanism / precedent |
+|---|---|---|
+| RAG-01 | Agent registry | Versioned registry of research-agent identities/model versions, mirroring `registry.strategies`'s existing versioning discipline |
+| RAG-02 | Hallucination prevention | **The single load-bearing rule**, given the same structural weight as ADR-0003's "no float": no AI-generated claim enters `discovery` unless it resolves to a real Knowledge Graph node/evidence ID. An unresolvable claim is rejected at the gateway boundary, not softened, not logged-and-allowed |
+| RAG-03 | Duplicate-research prevention | A Knowledge Graph query for an existing/superseded Hypothesis node before allowing registration |
+| RAG-04 | Compute budgeting | A hard-capped ledger — over-budget requests are **refused**, never silently throttled or queued past the cap |
+| RAG-05 | Research prioritisation | Consumes Meta-Research's MRE-04 productivity ranking — the literal mechanism that closes Learning → Research in §2's loop |
+| RAG-06 | Evidence enforcement | Reuses `edge.evidence`/`discovery`'s existing SUPPORTED/UNSUPPORTED/INSUFFICIENT_SAMPLE grading vocabulary — no new grading scale invented |
+| RAG-07 | Human approval gates | Unifies `challenger.promote_challenger`, `discovery.approve_research_unit`, and `research.holdout_unlock` into one shared, audited approval primitive — the Governor calls this primitive, it never gains a second, competing path to any of the three |
+
+### 6.3 What the Governor never does (restates and extends P-04/NG-06)
+
+The Governor proposes and prioritises research. It never registers a strategy version, never promotes a challenger, never unlocks a holdout, never assigns portfolio capital, never approves a trade. RAG-01–RAG-07 are read/propose/rank/refuse operations only; every state-changing operation they touch already has a human-gated primitive (RAG-07), and the Governor is a caller of that primitive, never a replacement for it.
+
+### 6.4 Import contract (planned, pending §9's module-home resolution)
+
+Whichever module hosts the Governor, its contract is: may import `common`, `registry`, `discovery`, `edge`, `feature_mining`, `knowledge_graph`, `meta_research` (read-only, research-time context) — and must **never** import `risk`, `strategies`, `pipeline`, or `signals`, exactly as `ai_gateway`'s existing contract already forbids for the live path (DOC-03 §4). This is the same P-04 boundary, restated for a research-time actor instead of a live-advisory one.
+
+## 7. Lifecycle Automation and the Outcome → Learning Link
+
+Two mechanisms are new, not previously designed anywhere in DOC-01–DOC-40:
+
+1. **Lifecycle automation**: `learning`'s existing health/drift detection gains a new consequence — a breach automatically **opens** a new challenger validation cycle (`challenger`'s existing lifecycle, unmodified in its own rules) for a candidate replacement. It never automatically promotes one; RAG-07/NG-06 remain the only path to promotion. This is the mechanism that makes "detect edge decay → retire → replace" (§1's mission statement) actually fire without a human remembering to start it — the human still approves the outcome, but no longer has to notice the need.
+2. **Outcome → Learning**: `learning`'s 2×2 classifications and `edge`'s realised evidence grades become an explicit input to `meta_research`'s MRE-01 (a promotion that later fails live is a yield-relevant fact about the hypothesis category that produced it, not just about that one strategy) — the mechanism by which "compound research knowledge over years" (§1) is more than a slogan.
+
+Both are scoped to **Milestone 31** (§9) — deliberately last, since both depend on `portfolio` (M24), `meta_research` (M28), and the Governor (M29) already existing.
+
+## 8. Preserved Invariants (explicit, non-negotiable)
+
+| Invariant | Existing anchor | How the four new subsystems relate |
+|---|---|---|
+| Deterministic calculations | P-01 | Every PIE/MRE mechanism in §3/§5 is closed-form or reused-seeded; no ML anywhere in `portfolio`, `knowledge_graph`, `meta_research` |
+| Immutable evidence | P-06, P-07 | `portfolio_veto_records`, `research_cycle_metrics`, Knowledge Graph rows are all append-only/insert-only, same discipline as every existing schema |
+| No autonomous strategy promotion | NG-06 | RAG-07 unifies but does not bypass the three existing human-gated promotion primitives; lifecycle automation (§7) opens validation cycles, never promotes |
+| No AI trade execution | NG-01, P-04 | Unchanged; the Governor's read contract (§6.4) never reaches `risk`/`strategies`/`pipeline`/`signals`, exactly like `ai_gateway` today |
+| "AI proposes, statistics validate, humans approve" | P-04's may/never lists | The Governor produces `HypothesisDocument`-shaped candidates only (already an AI-writable type, DOC-03 §7.3); every statistical validation gate (walk-forward, bootstrap, VG-xx gates) and every promotion gate is untouched |
+| Module and database-role isolation | P-09, P-10 | `portfolio`/`knowledge_graph`/`meta_research` each get exactly one schema and one least-privilege role, per the pattern every prior milestone followed; import contracts in §3.6/§4.5/§5.4/§6.4 are additive to, never a relaxation of, DOC-03 §4 |
+
+## 9. Reconciliation Log
+
+Per instruction, contradictions are identified, not silently overridden. Full detail and resolution status is authoritative in ADR-0025; summarised here for this document's own completeness.
+
+| # | Candidate contradiction | Finding | Status |
+|---|---|---|---|
+| 1 | PD-12 ("one open position") / RSK-06 (`max_simultaneous_positions = 1`) vs. Portfolio Intelligence Engine's inherently multi-strategy premise | **Genuine, load-bearing.** DOC-09's own derivation note states portfolio-level ceilings are *derived from* the single-position assumption ("no portfolio-level ceiling can mathematically exceed the per-trade ceiling... with only one position ever allowed open"). `portfolio`'s correlation/concentration/VaR responsibilities (PIE-01, 03, 07) are structurally inert while RSK-06 = 1 holds — building `portfolio` now is foundation-laying, not activation. | **Unresolved — recorded as B-15 (DOC-01 addendum, §7 below)** |
+| 2 | Research AI Governor's needed research-time reads vs. `ai_gateway`'s existing import contract | Not a contradiction — a silence. `ai_gateway`'s contract (DOC-03 §4/§7) governs live-advisory context only; it says nothing about research-time access to `discovery`/`edge`/`feature_mining`/`knowledge_graph` because that need did not exist before this document. | **Open question — module home (§6, this doc) not yet decided** |
+| 3 | DOC-18 §1 "only authoritative source of engineered market features" vs. Knowledge Graph reading feature definitions | Not a contradiction. KG stores references/versions, never computes a value; no second write path. | **Resolved — reconciling note added (§4.1)** |
+| 4 | NG-06 / human-promotion-gate pattern vs. Governor's automatic duplicate-rejection (RAG-03) and prioritisation (RAG-05) | Not a contradiction. NG-06 concerns *promotion*; automatic deprioritisation/rejection of weak or duplicate research already happens today via `research.validation`'s deterministic verdicts. RAG-03/05 rank and refuse; they do not promote. | **Resolved** |
+| 5 | P-05 / DOC-03 §5.3, §8 "Risk Engine veto runs last" vs. the portfolio-level veto (§3.4) strictly following it | **Genuine wording conflict**, not a design conflict — the *mechanism* (structural, hash-bound, un-overridable) is preserved and extended; the *sequence claim* ("risk runs last") becomes false the day `portfolio` ships. | **Unresolved — flagged for a dedicated future ADR at Milestone 24 implementation, not amended in this pass** |
+| 6 | M25 "real multi-year dataset acquisition" vs. existing roadmap | Aligned. DOC-40's First Real-Data Validation Plan already anticipates exactly this precondition. | **Resolved — no conflict** |
+| 7 | M26 "continuous worker and scheduler" — new capability | No existing prohibition, no existing design (DOC-05's roadmap has no scheduler concept; Temporal is deferred to Phase 7, PD-11, and is a different, heavier mechanism). Whether M26 extends `pipeline` or is a new thin module is not decided here. | **Open question, scoped to Milestone 26** |
+
+## 10. Ownership and Dependency Boundaries — Master Table (planned additions to DOC-03 §3/§4)
+
+| Module | Schema | May import | Forbidden | Status |
+|---|---|---|---|---|
+| `portfolio` | `portfolio` | `common`, `risk`, `edge`, `registry`, `audit` | `api`, `ai_gateway`, `strategies` internals, `signals`, `pipeline`, `knowledge_graph`, `meta_research`, `research_governance` | PLANNED, M24 |
+| `knowledge_graph` | `knowledge_graph` | `common`, `research`, `discovery`, `feature_mining`, `challenger`, `edge`, `execution_analysis`, `portfolio`, `marketdata` (pull-based sync, ADR-0027) | everything else, directly | **IMPLEMENTED, M25** (ADR-0027; refines the original `common`-only push design — see §4) |
+| `meta_research` | `meta_research` | `common`, `discovery`, `edge`, `challenger`, `research` (`allow_indirect_imports`) | `api`, `ai_gateway`/`research_governance`, `risk`, `strategies`, `pipeline`, `signals`, `portfolio`, `marketdata`, `intelligence` | PLANNED, M28 |
+| Research AI Governor (`research_governance` or `ai_gateway`) | TBD (§9 open question) | `common`, `registry`, `discovery`, `edge`, `feature_mining`, `knowledge_graph`, `meta_research` | `risk`, `strategies`, `pipeline`, `signals` | PLANNED, M29; **home undecided** |
+
+Full DOC-03 §2/§3/§4 text amendments (module-map diagram, responsibility table rows, import matrix rows) are applied in the same pass as this document — see task tracking; DOC-03 itself is marked PLANNED for these rows until each module's own milestone lands.
+
+## 11. Revised Milestone Roadmap (authoritative; overrides any prior proposed ordering)
+
+**Amendment (ADR-0027, Milestone 25):** the build order below is the *originally proposed* sequence from ADR-0025. The user chose to build the Knowledge Graph immediately after Portfolio, ahead of real-dataset acquisition and the continuous worker. The table is amended to record what was **actually built**, not to silently pretend the original order held — real-dataset acquisition and the continuous worker are deferred, not abandoned, and keep their original scope under new milestone numbers.
+
+| Milestone | Scope | Depends on |
+|---|---|---|
+| **M24** (built) | Portfolio Intelligence foundation: `portfolio` module/schema, PIE-01–06/08–10 (correlation, exposure, concentration, allocation, optimisation, stress test, health), `risk` budget-source change (§3.6), **not** PIE-07/11 (VaR/ES, aggregate veto) until B-15's thresholds exist and the P-05 sequence amendment (§9 item 5) is separately ADR'd | None (foundation) |
+| **M25** (built, reordered — ADR-0027) | Knowledge Graph foundation: `knowledge_graph` schema, 13 node/13 edge types, pull-based sync over `research`/`discovery`/`feature_mining`/`challenger`/`edge`/`execution_analysis`/`portfolio`/`marketdata` (`docs/43`) | M24 (reads `portfolio`'s correlation/allocation events); existing `research`/`discovery`/`edge`/`challenger`/`marketdata`/`feature_mining` |
+| M26 *(was M25)* | Real multi-year dataset acquisition and end-to-end research run (activates DOC-40's plan against genuine data) | B-01 (materially informed, not resolved, by ADR-0024) |
+| M27 *(was M26)* | Continuous worker and scheduler (module-home open, §9 item 7); can now also drive scheduled Knowledge Graph sync runs | M24 |
+| M28 *(was M27)* | EventBus lifecycle-event producers added to `discovery`/`edge`/`challenger`/`portfolio`/`meta_research`, converting the Knowledge Graph's sync from pull-based (M25) to genuinely event-sourced, per `docs/41` §4's original design | M25, M27 |
+| M29 *(was M28)* | Meta-Research Engine: `meta_research` schema, MRE-01–04 | M28 (reads KG for context; strictly, MRE itself only needs `discovery`/`edge`/`challenger`/`research` directly — KG is a convenience, not a hard dependency) |
+| M30 *(was M29)* | Research AI Governor: RAG-01–07, module-home decision resolved | M28, M29 |
+| M31 *(was M30)* | First governed AI research pilot: one hypothesis proposed by the Governor, run end-to-end through the existing human-gated pipeline | M30 |
+| M32 *(was M31)* | Outcome-to-learning loop: lifecycle automation + outcome→learning link (§7) | M24, M29, M30 |
+| *(later)* | Microstructure, execution optimisation, cross-market expansion, UI, live broker execution | Unchanged from DOC-05's existing Phase 9 and beyond |
+
+## 12. Acceptance Criteria for This Document
+
+- [ ] AC-41-1: Every PIE/MRE/RAG responsibility maps to a named deterministic mechanism — no entry says "ML" or "the AI decides."
+- [ ] AC-41-2: Every new module's import contract (§3.6, §4.5, §5.4, §6.4) is stated as an addition to, never a contradiction of, DOC-03 §4.
+- [ ] AC-41-3: Every contradiction in §9 is labelled Resolved or Unresolved — none silently dropped.
+- [ ] AC-41-4: No subsystem in this document has a migration, a schema, or an import-linter contract actually present in the repository as of Milestone 23's completion — verified by `find apps/core/src/aurum_core -maxdepth 1 -type d` showing no `portfolio`/`knowledge_graph`/`meta_research` directory.
+- [ ] AC-41-5: §11's milestone order matches ADR-0025 verbatim.
+
+## 13. Traceability
+
+| Section | Amends/creates | Tests (future) |
+|---|---|---|
+| §3 Portfolio | New DOC-03 §2/§3/§4 rows (§10) | T-SCHEMA, T-VETO (extended), new T-PORTFOLIO class |
+| §4 Knowledge Graph | New DOC-03 §5.2 event producers | T-LINEAGE (extended: KG rows trace to source events) |
+| §5 Meta-Research | New DOC-03 §3/§4 rows | T-INT (research-cycle metrics completeness) |
+| §6 Governor | New DOC-03 §4 row (home TBD) | T-SCHEMA (RAG-02 hallucination-prevention contract test, mirroring P-04's T-SCHEMA) |
+| §9 Reconciliation | DOC-01 §7 (B-15), future P-05/§5.3/§8 amendment ADR | — |
+
+---
+*End of DOC-41.*

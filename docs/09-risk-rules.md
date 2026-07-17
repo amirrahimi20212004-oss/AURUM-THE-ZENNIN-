@@ -169,6 +169,19 @@ Real, deterministic, fully-specified arithmetic (§5) and rule set (§6) — not
 - Every RSK-xx threshold not sourced from PD-12 (RSK-08/09/10/11/12) is a reasoned but unvalidated round number, exactly like `docs/10`'s RP-xx precedent — none has been checked against real spread/slippage data (B-03) or real trading outcomes (B-11).
 - PD-12 itself is explicitly "Provisional defaults (final rules in risk-rules doc, blocked by B-05)" (`docs/01` §4) — this document *is* that risk-rules doc, but PD-12's own numbers remain provisional until B-05 resolves; this document inherits, not removes, that provisional status.
 
+## 9a. Portfolio Capital-Budget Injection (ADR-0026, `docs/42`, Milestone 24)
+
+`DeterministicRiskEvaluator` (`evaluator.py`) has never read `RSK-01` itself — it only ever reads `risk_profile.risk_per_trade_fraction` off whatever `RiskProfile` its constructor is given; `research_risk_profile()` (§3) is simply the one factory that populates that field from `RSK-01`'s registry default. Milestone 24 adds a second, equally small factory in `risk.profile`:
+
+```python
+def with_assigned_capital_budget(
+    profile: RiskProfile, *, risk_per_trade_fraction: DecimalValue
+) -> RiskProfile:
+    return dataclasses.replace(profile, risk_per_trade_fraction=risk_per_trade_fraction)
+```
+
+A caller obtains a portfolio-assigned budget from `aurum_core.portfolio.budgeting` (`docs/42` §6) and applies it via this function before constructing the evaluator — the identical "explicit, caller-supplied snapshot" discipline §5.5's `PortfolioState` already established. **§5's sizing arithmetic and `evaluator.py`'s veto logic are byte-for-byte unchanged by this addition.** `risk` does not import `portfolio` (`docs/42` §7 states why this is structurally required, not stylistic). No live call site invokes this path yet — `pipeline` is not modified by Milestone 24.
+
 ## 10. Acceptance Criteria for This Document
 
 - [x] AC-09-1: Every PD-12 figure is reproduced exactly and cited as PD-12-sourced, not re-derived or altered.

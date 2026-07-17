@@ -31,6 +31,7 @@ from aurum_core.risk.profile import (
     RESEARCH_RISK_PROFILE_VERSION,
     RiskProfile,
     research_risk_profile,
+    with_assigned_capital_budget,
 )
 from aurum_core.risk.protocol import RiskEvaluator
 from aurum_core.risk.reference import (
@@ -65,4 +66,5 @@ __all__ = [
     "persist_risk_decision",
     "reasons",
     "research_risk_profile",
+    "with_assigned_capital_budget",
 ]
