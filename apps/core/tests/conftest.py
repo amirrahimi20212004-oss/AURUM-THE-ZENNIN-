@@ -156,6 +156,12 @@ _DB_DEPENDENT_FILES = {
     "test_knowledge_graph_sync_portfolio.py",
     "test_knowledge_graph_sync_orchestrator.py",
     "test_knowledge_graph_queries.py",
+    "test_research_scheduler_schema_grants.py",
+    "test_research_scheduler_migration.py",
+    "test_research_scheduler_repository.py",
+    "test_research_scheduler_queue.py",
+    "test_research_scheduler_executor.py",
+    "test_research_scheduler_scheduler.py",
 }
 
 _SKIP_REASON = (
