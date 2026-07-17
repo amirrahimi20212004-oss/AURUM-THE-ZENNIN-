@@ -94,6 +94,9 @@ class Settings:
     hypothesis_engine_database_url: str = (
         "postgresql+psycopg://aurum_hypothesis_engine:aurum_hypothesis_engine@localhost:5432/aurum"
     )
+    validation_evidence_engine_database_url: str = (
+        "postgresql+psycopg://aurum_validation_evidence_engine:aurum_validation_evidence_engine@localhost:5432/aurum"
+    )
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -133,6 +136,7 @@ class Settings:
             "research_scheduler_database_url",
             "relationship_discovery_database_url",
             "hypothesis_engine_database_url",
+            "validation_evidence_engine_database_url",
         ):
             value = getattr(self, field_name)
             if not value.startswith("postgresql+psycopg://"):
@@ -294,6 +298,11 @@ def get_settings() -> Settings:
         hypothesis_engine_database_url=_read(
             f"{_ENV_PREFIX}HYPOTHESIS_ENGINE_DATABASE_URL",
             defaults.hypothesis_engine_database_url,
+            env_file_values,
+        ),
+        validation_evidence_engine_database_url=_read(
+            f"{_ENV_PREFIX}VALIDATION_EVIDENCE_ENGINE_DATABASE_URL",
+            defaults.validation_evidence_engine_database_url,
             env_file_values,
         ),
     )

@@ -173,6 +173,11 @@ _DB_DEPENDENT_FILES = {
     "test_hypothesis_engine_repository.py",
     "test_hypothesis_engine_hypotheses.py",
     "test_hypothesis_engine_monitoring.py",
+    "test_validation_evidence_engine_schema_grants.py",
+    "test_validation_evidence_engine_migration.py",
+    "test_validation_evidence_engine_repository.py",
+    "test_validation_evidence_engine_validation.py",
+    "test_validation_evidence_engine_monitoring.py",
 }
 
 _SKIP_REASON = (
