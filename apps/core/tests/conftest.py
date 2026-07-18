@@ -184,6 +184,12 @@ _DB_DEPENDENT_FILES = {
     "test_monte_carlo_scenario_engine_simulation.py",
     "test_monte_carlo_scenario_engine_scenarios.py",
     "test_monte_carlo_scenario_engine_monitoring.py",
+    "test_behavioural_finance_schema_grants.py",
+    "test_behavioural_finance_migration.py",
+    "test_behavioural_finance_repository.py",
+    "test_behavioural_finance_evidence.py",
+    "test_behavioural_finance_observations.py",
+    "test_behavioural_finance_monitoring.py",
 }
 
 _SKIP_REASON = (
