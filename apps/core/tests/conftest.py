@@ -197,6 +197,13 @@ _DB_DEPENDENT_FILES = {
     "test_market_universe_monitoring.py",
     "test_market_universe_schema_grants.py",
     "test_market_universe_migration.py",
+    "test_research_registry_experiments.py",
+    "test_research_registry_results.py",
+    "test_research_registry_evidence.py",
+    "test_research_registry_repository.py",
+    "test_research_registry_monitoring.py",
+    "test_research_registry_schema_grants.py",
+    "test_research_registry_migration.py",
 }
 
 _SKIP_REASON = (

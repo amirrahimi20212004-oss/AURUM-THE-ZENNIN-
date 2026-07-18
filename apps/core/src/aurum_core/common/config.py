@@ -106,6 +106,9 @@ class Settings:
     market_universe_database_url: str = (
         "postgresql+psycopg://aurum_market_universe:aurum_market_universe@localhost:5432/aurum"
     )
+    research_registry_database_url: str = (
+        "postgresql+psycopg://aurum_research_registry:aurum_research_registry@localhost:5432/aurum"
+    )
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -149,6 +152,7 @@ class Settings:
             "monte_carlo_scenario_engine_database_url",
             "behavioural_finance_database_url",
             "market_universe_database_url",
+            "research_registry_database_url",
         ):
             value = getattr(self, field_name)
             if not value.startswith("postgresql+psycopg://"):
@@ -330,6 +334,11 @@ def get_settings() -> Settings:
         market_universe_database_url=_read(
             f"{_ENV_PREFIX}MARKET_UNIVERSE_DATABASE_URL",
             defaults.market_universe_database_url,
+            env_file_values,
+        ),
+        research_registry_database_url=_read(
+            f"{_ENV_PREFIX}RESEARCH_REGISTRY_DATABASE_URL",
+            defaults.research_registry_database_url,
             env_file_values,
         ),
     )
