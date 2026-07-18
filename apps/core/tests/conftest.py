@@ -226,6 +226,13 @@ _DB_DEPENDENT_FILES = {
     "test_research_orchestrator_monitoring.py",
     "test_research_orchestrator_schema_grants.py",
     "test_research_orchestrator_migration.py",
+    "test_portfolio_intelligence_portfolios.py",
+    "test_portfolio_intelligence_positions.py",
+    "test_portfolio_intelligence_recommendations.py",
+    "test_portfolio_intelligence_repository.py",
+    "test_portfolio_intelligence_monitoring.py",
+    "test_portfolio_intelligence_schema_grants.py",
+    "test_portfolio_intelligence_migration.py",
 }
 
 _SKIP_REASON = (
