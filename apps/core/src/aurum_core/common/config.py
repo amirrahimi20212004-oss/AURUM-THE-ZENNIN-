@@ -112,6 +112,9 @@ class Settings:
     strategy_evolution_database_url: str = (
         "postgresql+psycopg://aurum_strategy_evolution:aurum_strategy_evolution@localhost:5432/aurum"
     )
+    alpha_discovery_database_url: str = (
+        "postgresql+psycopg://aurum_alpha_discovery:aurum_alpha_discovery@localhost:5432/aurum"
+    )
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -157,6 +160,7 @@ class Settings:
             "market_universe_database_url",
             "research_registry_database_url",
             "strategy_evolution_database_url",
+            "alpha_discovery_database_url",
         ):
             value = getattr(self, field_name)
             if not value.startswith("postgresql+psycopg://"):
@@ -348,6 +352,11 @@ def get_settings() -> Settings:
         strategy_evolution_database_url=_read(
             f"{_ENV_PREFIX}STRATEGY_EVOLUTION_DATABASE_URL",
             defaults.strategy_evolution_database_url,
+            env_file_values,
+        ),
+        alpha_discovery_database_url=_read(
+            f"{_ENV_PREFIX}ALPHA_DISCOVERY_DATABASE_URL",
+            defaults.alpha_discovery_database_url,
             env_file_values,
         ),
     )

@@ -620,6 +620,35 @@ forbidden_modules = [
 ]
 
 [[tool.importlinter.contracts]]
+# `alpha_discovery` manages the lifecycle of candidate alpha signals
+# (Milestone 35, ADR-0037). Origin/evidence/assessment references are
+# stored, never dereferenced. Deliberately the strictest leaf contract
+# in the platform alongside `feature_mining`/`research_scheduler`/
+# `relationship_discovery`/`hypothesis_engine`/`validation_evidence_
+# engine`/`monte_carlo_scenario_engine`/`behavioural_finance`/
+# `market_universe`/`research_registry`/`strategy_evolution`: its only
+# import is `common`, which is itself stdlib-only and therefore reaches
+# nothing transitively -- no `allow_indirect_imports` exception needed.
+name = "alpha_discovery may not directly import anything beyond common"
+type = "forbidden"
+source_modules = ["aurum_core.alpha_discovery"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+    "aurum_core.shadow", "aurum_core.paper", "aurum_core.challenger",
+    "aurum_core.probability", "aurum_core.execution_analysis",
+    "aurum_core.discovery", "aurum_core.edge", "aurum_core.feature_mining",
+    "aurum_core.portfolio", "aurum_core.knowledge_graph",
+    "aurum_core.research_scheduler", "aurum_core.relationship_discovery",
+    "aurum_core.hypothesis_engine", "aurum_core.validation_evidence_engine",
+    "aurum_core.monte_carlo_scenario_engine", "aurum_core.behavioural_finance",
+    "aurum_core.market_universe", "aurum_core.research_registry",
+    "aurum_core.strategy_evolution",
+]
+
+[[tool.importlinter.contracts]]
 name = "registry is stdlib+common-only"
 type = "forbidden"
 source_modules = ["aurum_core.registry"]

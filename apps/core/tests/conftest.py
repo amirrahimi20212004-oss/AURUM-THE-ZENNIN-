@@ -212,6 +212,13 @@ _DB_DEPENDENT_FILES = {
     "test_strategy_evolution_monitoring.py",
     "test_strategy_evolution_schema_grants.py",
     "test_strategy_evolution_migration.py",
+    "test_alpha_discovery_candidates.py",
+    "test_alpha_discovery_assessments.py",
+    "test_alpha_discovery_evidence.py",
+    "test_alpha_discovery_repository.py",
+    "test_alpha_discovery_monitoring.py",
+    "test_alpha_discovery_schema_grants.py",
+    "test_alpha_discovery_migration.py",
 }
 
 _SKIP_REASON = (
