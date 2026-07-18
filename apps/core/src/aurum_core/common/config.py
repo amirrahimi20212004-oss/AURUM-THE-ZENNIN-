@@ -115,6 +115,9 @@ class Settings:
     alpha_discovery_database_url: str = (
         "postgresql+psycopg://aurum_alpha_discovery:aurum_alpha_discovery@localhost:5432/aurum"
     )
+    research_orchestrator_database_url: str = (
+        "postgresql+psycopg://aurum_research_orchestrator:aurum_research_orchestrator@localhost:5432/aurum"
+    )
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -161,6 +164,7 @@ class Settings:
             "research_registry_database_url",
             "strategy_evolution_database_url",
             "alpha_discovery_database_url",
+            "research_orchestrator_database_url",
         ):
             value = getattr(self, field_name)
             if not value.startswith("postgresql+psycopg://"):
@@ -357,6 +361,11 @@ def get_settings() -> Settings:
         alpha_discovery_database_url=_read(
             f"{_ENV_PREFIX}ALPHA_DISCOVERY_DATABASE_URL",
             defaults.alpha_discovery_database_url,
+            env_file_values,
+        ),
+        research_orchestrator_database_url=_read(
+            f"{_ENV_PREFIX}RESEARCH_ORCHESTRATOR_DATABASE_URL",
+            defaults.research_orchestrator_database_url,
             env_file_values,
         ),
     )

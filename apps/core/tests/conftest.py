@@ -219,6 +219,13 @@ _DB_DEPENDENT_FILES = {
     "test_alpha_discovery_monitoring.py",
     "test_alpha_discovery_schema_grants.py",
     "test_alpha_discovery_migration.py",
+    "test_research_orchestrator_workflows.py",
+    "test_research_orchestrator_steps.py",
+    "test_research_orchestrator_dependencies.py",
+    "test_research_orchestrator_repository.py",
+    "test_research_orchestrator_monitoring.py",
+    "test_research_orchestrator_schema_grants.py",
+    "test_research_orchestrator_migration.py",
 }
 
 _SKIP_REASON = (
