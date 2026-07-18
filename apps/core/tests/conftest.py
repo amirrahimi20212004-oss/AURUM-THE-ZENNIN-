@@ -240,6 +240,13 @@ _DB_DEPENDENT_FILES = {
     "test_decision_engine_monitoring.py",
     "test_decision_engine_schema_grants.py",
     "test_decision_engine_migration.py",
+    "test_analytics_analyses.py",
+    "test_analytics_executions.py",
+    "test_analytics_results.py",
+    "test_analytics_repository.py",
+    "test_analytics_monitoring.py",
+    "test_analytics_schema_grants.py",
+    "test_analytics_migration.py",
 }
 
 _SKIP_REASON = (
