@@ -204,6 +204,14 @@ _DB_DEPENDENT_FILES = {
     "test_research_registry_monitoring.py",
     "test_research_registry_schema_grants.py",
     "test_research_registry_migration.py",
+    "test_strategy_evolution_strategies.py",
+    "test_strategy_evolution_revisions.py",
+    "test_strategy_evolution_evaluations.py",
+    "test_strategy_evolution_evidence.py",
+    "test_strategy_evolution_repository.py",
+    "test_strategy_evolution_monitoring.py",
+    "test_strategy_evolution_schema_grants.py",
+    "test_strategy_evolution_migration.py",
 }
 
 _SKIP_REASON = (
