@@ -190,6 +190,13 @@ _DB_DEPENDENT_FILES = {
     "test_behavioural_finance_evidence.py",
     "test_behavioural_finance_observations.py",
     "test_behavioural_finance_monitoring.py",
+    "test_market_universe_markets.py",
+    "test_market_universe_discovery.py",
+    "test_market_universe_evidence.py",
+    "test_market_universe_repository.py",
+    "test_market_universe_monitoring.py",
+    "test_market_universe_schema_grants.py",
+    "test_market_universe_migration.py",
 }
 
 _SKIP_REASON = (

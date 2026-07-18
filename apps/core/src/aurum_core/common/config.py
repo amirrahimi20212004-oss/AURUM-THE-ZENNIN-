@@ -103,6 +103,9 @@ class Settings:
     behavioural_finance_database_url: str = (
         "postgresql+psycopg://aurum_behavioural_finance:aurum_behavioural_finance@localhost:5432/aurum"
     )
+    market_universe_database_url: str = (
+        "postgresql+psycopg://aurum_market_universe:aurum_market_universe@localhost:5432/aurum"
+    )
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -145,6 +148,7 @@ class Settings:
             "validation_evidence_engine_database_url",
             "monte_carlo_scenario_engine_database_url",
             "behavioural_finance_database_url",
+            "market_universe_database_url",
         ):
             value = getattr(self, field_name)
             if not value.startswith("postgresql+psycopg://"):
@@ -321,6 +325,11 @@ def get_settings() -> Settings:
         behavioural_finance_database_url=_read(
             f"{_ENV_PREFIX}BEHAVIOURAL_FINANCE_DATABASE_URL",
             defaults.behavioural_finance_database_url,
+            env_file_values,
+        ),
+        market_universe_database_url=_read(
+            f"{_ENV_PREFIX}MARKET_UNIVERSE_DATABASE_URL",
+            defaults.market_universe_database_url,
             env_file_values,
         ),
     )
