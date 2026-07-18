@@ -121,6 +121,9 @@ class Settings:
     portfolio_intelligence_database_url: str = (
         "postgresql+psycopg://aurum_portfolio_intelligence:aurum_portfolio_intelligence@localhost:5432/aurum"
     )
+    decision_engine_database_url: str = (
+        "postgresql+psycopg://aurum_decision_engine:aurum_decision_engine@localhost:5432/aurum"
+    )
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -169,6 +172,7 @@ class Settings:
             "alpha_discovery_database_url",
             "research_orchestrator_database_url",
             "portfolio_intelligence_database_url",
+            "decision_engine_database_url",
         ):
             value = getattr(self, field_name)
             if not value.startswith("postgresql+psycopg://"):
@@ -375,6 +379,11 @@ def get_settings() -> Settings:
         portfolio_intelligence_database_url=_read(
             f"{_ENV_PREFIX}PORTFOLIO_INTELLIGENCE_DATABASE_URL",
             defaults.portfolio_intelligence_database_url,
+            env_file_values,
+        ),
+        decision_engine_database_url=_read(
+            f"{_ENV_PREFIX}DECISION_ENGINE_DATABASE_URL",
+            defaults.decision_engine_database_url,
             env_file_values,
         ),
     )

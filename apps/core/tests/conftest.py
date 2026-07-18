@@ -233,6 +233,13 @@ _DB_DEPENDENT_FILES = {
     "test_portfolio_intelligence_monitoring.py",
     "test_portfolio_intelligence_schema_grants.py",
     "test_portfolio_intelligence_migration.py",
+    "test_decision_engine_decisions.py",
+    "test_decision_engine_evidence.py",
+    "test_decision_engine_recommendations.py",
+    "test_decision_engine_repository.py",
+    "test_decision_engine_monitoring.py",
+    "test_decision_engine_schema_grants.py",
+    "test_decision_engine_migration.py",
 }
 
 _SKIP_REASON = (
