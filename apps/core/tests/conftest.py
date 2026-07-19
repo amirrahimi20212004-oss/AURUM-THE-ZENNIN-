@@ -262,6 +262,11 @@ _DB_DEPENDENT_FILES = {
     "test_analytics_lead_lag_monitoring.py",
     "test_analytics_lead_lag_schema_grants.py",
     "test_analytics_lead_lag_migration.py",
+    "test_analytics_regime_runner.py",
+    "test_analytics_regime_repository.py",
+    "test_analytics_regime_monitoring.py",
+    "test_analytics_regime_schema_grants.py",
+    "test_analytics_regime_migration.py",
 }
 
 _SKIP_REASON = (
