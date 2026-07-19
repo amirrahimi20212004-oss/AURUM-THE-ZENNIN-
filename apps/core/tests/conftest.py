@@ -247,6 +247,11 @@ _DB_DEPENDENT_FILES = {
     "test_analytics_monitoring.py",
     "test_analytics_schema_grants.py",
     "test_analytics_migration.py",
+    "test_analytics_correlation_runner.py",
+    "test_analytics_correlation_repository.py",
+    "test_analytics_correlation_monitoring.py",
+    "test_analytics_correlation_schema_grants.py",
+    "test_analytics_correlation_migration.py",
 }
 
 _SKIP_REASON = (
