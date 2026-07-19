@@ -267,6 +267,13 @@ _DB_DEPENDENT_FILES = {
     "test_analytics_regime_monitoring.py",
     "test_analytics_regime_schema_grants.py",
     "test_analytics_regime_migration.py",
+    "test_research_edge_lifecycle_edges.py",
+    "test_research_edge_lifecycle_evidence.py",
+    "test_research_edge_lifecycle_health.py",
+    "test_research_edge_lifecycle_repository.py",
+    "test_research_edge_lifecycle_monitoring.py",
+    "test_research_edge_lifecycle_migration.py",
+    "test_research_edge_lifecycle_schema_grants.py",
 }
 
 _SKIP_REASON = (
