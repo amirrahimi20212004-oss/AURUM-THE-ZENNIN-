@@ -274,6 +274,13 @@ _DB_DEPENDENT_FILES = {
     "test_research_edge_lifecycle_monitoring.py",
     "test_research_edge_lifecycle_migration.py",
     "test_research_edge_lifecycle_schema_grants.py",
+    "test_research_opportunity_ranking_opportunities.py",
+    "test_research_opportunity_ranking_evaluation.py",
+    "test_research_opportunity_ranking_ranking_pass.py",
+    "test_research_opportunity_ranking_repository.py",
+    "test_research_opportunity_ranking_monitoring.py",
+    "test_research_opportunity_ranking_migration.py",
+    "test_research_opportunity_ranking_schema_grants.py",
 }
 
 _SKIP_REASON = (
