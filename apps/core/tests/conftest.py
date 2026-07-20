@@ -281,6 +281,13 @@ _DB_DEPENDENT_FILES = {
     "test_research_opportunity_ranking_monitoring.py",
     "test_research_opportunity_ranking_migration.py",
     "test_research_opportunity_ranking_schema_grants.py",
+    "test_research_autonomous_orchestrator_tasks.py",
+    "test_research_autonomous_orchestrator_queue_management.py",
+    "test_research_autonomous_orchestrator_execution.py",
+    "test_research_autonomous_orchestrator_repository.py",
+    "test_research_autonomous_orchestrator_monitoring.py",
+    "test_research_autonomous_orchestrator_migration.py",
+    "test_research_autonomous_orchestrator_schema_grants.py",
 }
 
 _SKIP_REASON = (

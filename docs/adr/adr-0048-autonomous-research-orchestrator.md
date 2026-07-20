@@ -1,0 +1,90 @@
+# ADR-0048 — Autonomous Research Orchestrator (Milestone 46)
+
+| Field | Value |
+|---|---|
+| ADR ID | ADR-0048 |
+| Status | **Approved** |
+| Date | 2026-07-20 |
+| Amends | `docs/03-system-architecture.md` §2/§3 (`research` extension, no new module row); `docs/41-self-improving-research-operating-system.md` §11 (M46 marked built) |
+| Creates | `docs/64-autonomous-research-orchestrator.md`; `aurum_core.research.autonomous_orchestrator` (new subpackage, same schema `research`, same role `aurum_research` — **no new bounded context**) |
+| Concerns | Milestone 46, exactly the scope the instruction approved — no ML/AI, no reinforcement learning, no optimisation, no statistical calculations, no trading strategies, no portfolio optimisation, no capital allocation, no order execution |
+
+## Context
+
+**Why orchestration belongs above analytics — the third and final layer this arc's own `research` extension trilogy completes.** Milestone 44 gave Aurum a governed record of which statistical relationships are still worth tracking. Milestone 45 gave it a deterministic way to rank those edges by current worth. Neither says anything about *sequencing* — given finite research capacity, what should actually be worked on next, and why. This milestone is a third, strictly higher layer: it reads already-persisted `Edge`/`EdgeHealth`/`Opportunity`/`OpportunityRanking` facts (Milestones 44-45) and decides what research task deserves attention next — it computes no new statistic about any edge, discovers no new edge, and executes no analysis itself. `research.autonomous_orchestrator` is accordingly the **first subpackage in this arc to integrate with two sibling subpackages simultaneously** (`edge_lifecycle` *and* `opportunity_ranking`), rather than one.
+
+**Difference between orchestration and execution — the central conceptual distinction this milestone must draw precisely, and the one the instruction's own "Scheduling Philosophy" section states most directly of any milestone so far.** "The orchestrator schedules research. Execution remains the responsibility of existing analysis runners. The orchestrator determines what, when, why — never how." Concretely: this module never imports `aurum_core.analytics` (no call to `run_correlation`/`run_cointegration_analysis`/`run_lead_lag_analysis`/`run_regime_analysis` exists anywhere in it), and it defines no injectable execution seam at all — a deliberate, disclosed simplification versus `research_scheduler.executor.ResearchJobExecutor` (Milestone 26), which *does* define a `Protocol` future engines would implement. This milestone's own instruction names no such Protocol, and "execution" here is lighter-weight by design: whatever external process actually performs the analysis (a human, a script, a future worker loop) reports back through exactly two calls — `start_task_execution` (a task has begun) and `complete_task_execution` (it finished, successfully or not) — the orchestrator records the fact of execution without ever being the one to invoke it.
+
+**The most extensive naming/conceptual disambiguation this arc has required — a genuine three-way collision, not two.** Both pre-existing modules already use "orchestrator" or "scheduler" in their own self-description:
+
+- `research_scheduler` (Milestone 26, `docs/44`) decides *when and in what order* research runs across five broad research *domains* (`intraday_research`, `systematic_macro_research`, ...), via a flat, single-job priority queue with an **unbounded additive** score (`manual_weight × priority + freshness_weight × days + staleness_weight × days + flat edge-decay/regime-change bonuses`, PS-01 through PS-05) — never normalized, never bounded to `[0, 1]`. It is common-only (the strictest leaf import contract in the platform) and has no import path to `edge`/`portfolio`/`intelligence` at all; `edge_decay_detected`/`regime_changed` are optional caller-supplied booleans it never derives itself.
+- `research_orchestrator` (Milestone 36, `docs/54`) is a generic, dependency-aware multi-step `ResearchWorkflow` coordinator — no scheduling *policy* of any kind (no priority formula anywhere in it), no integration with edges or opportunities, purely structural workflow bookkeeping (`created`→`queued`→`running`→`paused`→`completed`/`failed`→`archived`). It is also common-only.
+
+This milestone's own `ResearchTask` is neither: it is not a broad-domain job (unlike `research_scheduler`), it is not a dependency-aware multi-step workflow (unlike `research_orchestrator`), and unlike both, it genuinely reads real `Edge`/`EdgeHealth`/`Opportunity`/`OpportunityRanking` data through a **bounded, `[0, 1]`-normalized convex-combination priority score** — the same mathematical shape `opportunity_ranking.compute_overall_score` (Milestone 45) already established, extended here from ranking edges to ranking research tasks about edges. `regime_changed` is still accepted as an optional, caller-supplied signal — deliberately reusing `research_scheduler`'s own identical, already-disclosed precedent (no live "current regime" query exists anywhere in the platform, per ADR-0047's own identical resolution for Regime Compatibility) — but every other input this milestone's own priority formula uses is computed from real, owned data, not supplied. Neither `research_scheduler` nor `research_orchestrator` imports `research.autonomous_orchestrator`, and it imports neither of them back — the relationship is conceptual overlap only, disclosed at this length precisely because the overlap is real.
+
+**Six named priority inputs reduce to a single, uniform "urgency" convention — the same "disclose the shared shape" discipline this arc has used since Milestone 42's alias disclosures.** Opportunity Rank, Edge Health, Validation Age, Evidence Freshness, Regime Change Indicator, and Historical Failure Count sound like they might each need a different directional convention (is a *healthy* edge more or less urgent to revisit?). They are deliberately unified: every component is its own closed-form **urgency** score in `[0, 1]$ — higher always means "more deserving of research attention now," never "healthier" or "better" in isolation. A weak edge (`1 - health_score`), a long-unvalidated edge (`min(1, age_days / reference)`), and stale evidence (`min(1, staleness_days / reference)`) all score *higher* urgency the *worse* the underlying fact is — the inverse of `opportunity_ranking`'s own convention, where higher always meant *better*. This inversion is deliberate and disclosed once, here, rather than re-litigated per component. Opportunity Rank uses a reciprocal-rank convention (`1/rank`, rank 1 → 1.0, rank 10 → 0.1) — a well-known, non-statistical, purely positional transform (mirrors information retrieval's Mean Reciprocal Rank, chosen for being closed-form and explainable, not because it is a machine-learned ranking metric). Historical Failure Count is a saturating function of this module's own accumulated `ResearchExecution` outcomes for the same edge. Every input absent (no `edge_id`, no recorded health, no evidence, no current ranking) contributes exactly `0`, never a fabricated default — the same "absence of signal, not a guessed value" discipline `probability`'s own never-fabricate rule established (Milestone 18).
+
+**Resolving the instruction's own missing "Failed" status — Completed absorbs both outcomes, `ResearchExecution.outcome` carries the distinction.** The instruction's own Lifecycle diagram names six states with no "Failed" branch, yet also asks for "Failed task count" (Monitoring) and "Historical Failure Count" (a priority input) — an apparent gap, resolved the same way this arc has resolved every prior brief-internal mismatch (e.g. ADR-0046's five-input/four-sub-score reconciliation): `ResearchTask.status` reaching `completed` means only "the execution attempt finished, one way or another" — the actual success/failure verdict lives on the immutable `ResearchExecution.outcome` field (`"success"` or `"failure"`), written exactly once at completion. A task's own *status* lifecycle is therefore honoured literally as six states with no seventh; the *outcome* of what happened during `Running` is a separate, orthogonal fact.
+
+**Why supersession is legal from `Queued`, `Scheduled`, and `Completed`, but not from `Running` — the one asymmetry beyond Milestone 45's own identical mechanism.** `register_task` supersedes whichever other task shares the same `(task_type, edge_id, opportunity_id)` key and is not yet `superseded`/`archived`/currently `running` — mirrors `opportunity_ranking.evaluate_opportunity`'s own per-edge supersession exactly, generalized here to a three-part key (since different task types for the same edge, or the same task type for different opportunities, are genuinely independent work items, not duplicates). `Running` is deliberately excluded: superseding work that is already underway has no sensible meaning here, since this module never cancels or interrupts execution it does not itself perform — a task already being executed by some external process is left to finish (or be archived directly) rather than silently marked moot mid-flight.
+
+**Future autonomous research roadmap, per the instruction's own Documentation requirement.** This module computes no forecast and makes no promotion/retirement/trading decision beyond ordering research work by an explainable score — exactly the shape of input `docs/41`'s own long-standing, not-yet-built Research AI Governor concept would consume without modification: `list_highest_priority_task`/`compute_research_throughput`/the full `ResearchQueue` snapshot are precisely the deterministic signals such a system would read to decide *what to propose researching next*, never itself the executor. `research_scheduler.executor.ResearchJobExecutor`'s own docstring names the same four future engines (Hypothesis Engine, Behavioural Finance Engine, Relationship Discovery Engine, Monte Carlo Engine) as eventual `ResearchJobExecutor` implementers — this milestone's own `ResearchTask.task_type` vocabulary (`validation`, `revalidation`, `edge_review`, `opportunity_review`, `analytics_refresh`, `research_archive`) is a disclosed, deliberately different, edge/opportunity-centric vocabulary from `research_scheduler`'s own five broad domains; no integration point was named between the two this milestone, so none is wired up.
+
+## Decision
+
+### Module, schema, and import contract (extends the existing `research` schema/role)
+
+Extend `aurum_core.research` with a new subpackage `aurum_core.research.autonomous_orchestrator` — **same schema `research`, same role `aurum_research`, same import contract** (`research` already permits everything this subpackage needs, including both of its own siblings `edge_lifecycle` and `opportunity_ranking`; no widening). No new migration role, no new import-linter contract.
+
+### Data model (insert-only/append-only throughout, docs/02 P-06)
+
+- `research_tasks` — `research_task_id`, `task_type` (open string), `edge_id` (nullable, validated against `edge_lifecycle` when supplied), `opportunity_id` (nullable, validated against `opportunity_ranking` when supplied), `created_at`. `status` resolved from `research_task_events`.
+- `research_task_events` — dedicated, append-only, `kind`-discriminated log scoped to `research_task_id`, exposed publicly as `ResearchExecutionHistory` (satisfies "Retrieve Task History" directly — no separate table, mirrors `EdgeLifecycleEvent`'s own precedent).
+- `research_queue_entries` — `research_queue_id`, `research_task_id` (validated), `task_type` (denormalized), `priority_score`, `queue_position`, `queue_version`, `computed_at`, `created_at`. Immutable, one row per task per queue-computation pass it was included in (mirrors `OpportunityRanking`'s per-pass-snapshot shape).
+- `research_schedules` — `research_schedule_id`, `research_task_id` (validated), `priority_score` (recomputed fresh at scheduling time, never copied stale from an older queue pass), `queue_position` (nullable, informational, from the latest queue pass if one exists), `scheduled_at`, `created_at`. Immutable, exactly one per task.
+- `research_executions` — `research_execution_id`, `research_task_id` (validated), `started_at` (looked up from the task's own `ResearchTaskStarted` event, never re-supplied by the caller), `completed_at`, `duration_seconds` (exact `Decimal`, never `.total_seconds()`), `outcome` (`"success"`/`"failure"`), `failure_reason` (nullable, required when `outcome == "failure"`), `created_at`. Immutable, exactly one per task, written atomically at completion.
+
+### Lifecycle
+
+```
+queued     -> {scheduled, archived}
+scheduled  -> {running, superseded, archived}
+running    -> {completed, archived}
+completed  -> {superseded, archived}
+superseded -> {archived}
+archived   -> {}                                # terminal
+```
+
+`archived` reachable from every non-terminal status via a single, ADR-added `archive_task()`. `scheduled -> superseded` is a legal direct skip, mirroring `opportunity_ranking`'s identical `evaluated -> superseded` precedent. All six event kinds are named directly by the instruction's own Events section — no ADR invention needed. Status derivation is monotonic-index-based, mirroring every prior milestone's identical technique.
+
+### Prioritisation (`autonomous_orchestrator/scheduling.py`, pure `Decimal`, no floats, no seeded randomness, no ML)
+
+- `ResearchTaskPriorityParameters`: `weights: dict[str, Decimal]` (defaults: `opportunity_rank=0.25`, `edge_health=0.20`, `validation_age=0.20`, `evidence_freshness=0.15`, `regime_change=0.10`, `historical_failure_count=0.10` — sums to exactly `1`), `validation_age_reference_days: Decimal = 90`, `evidence_freshness_reference_days: Decimal = 90`, `historical_failure_reference_count: int = 5`.
+- Six independently-owned urgency formulas — as disclosed above — each `[0, 1]`, absent input → `0`.
+- `compute_priority_score` — reads the task's own `edge_id`/`opportunity_id` facts directly from `edge_lifecycle`/`opportunity_ranking`, computes all six urgencies, returns `Σ weight[k] × urgency[k]` (provably bounded `[0, 1]`).
+- `compute_queue` (`autonomous_orchestrator/queue_management.py`) — the sole batch operation: gathers every `queued` task, computes each one's priority, sorts descending (`opportunity_rank` tie-break by `research_task_id` ascending, mirroring `opportunity_ranking`'s own convention), writes one fresh `ResearchQueue` row per task for this pass.
+- `schedule_task` — the sole per-task promotion: recomputes priority fresh, inserts one `ResearchSchedule` row, advances `queued -> scheduled`, fires `ResearchTaskScheduled`, and performs the per-key supersession check described above.
+
+### Module split
+
+`autonomous_orchestrator/lifecycle.py`, `autonomous_orchestrator/models.py` (reuses `research.models.Base`), `autonomous_orchestrator/events.py` (reuses `research.db.session_scope`), `autonomous_orchestrator/repository.py`, `autonomous_orchestrator/scheduling.py` (`ResearchTaskPriorityParameters`, `KNOWN_TASK_TYPES`, urgency formulas, `compute_priority_score`), `autonomous_orchestrator/tasks.py` (`register_task`), `autonomous_orchestrator/execution.py` (`start_task_execution`, `complete_task_execution`), `autonomous_orchestrator/queue_management.py` (`compute_queue`, `schedule_task`, `archive_task`), `autonomous_orchestrator/monitoring.py`.
+
+### Explicitly out of scope (restated from the instruction, binding)
+
+Statistical analysis of any kind, trade execution, capital allocation, market signal generation, machine learning, AI, reinforcement learning, optimisation algorithms, portfolio optimisation, order execution.
+
+## Consequences
+
+1. **No new bounded context, no new schema, no new role, no new import-linter contract** — purely additive within the existing `research` schema/role/contract, alongside its own siblings `edge_lifecycle` and `opportunity_ranking`.
+2. **First subpackage in this arc to integrate with two sibling subpackages at once** — both `edge_lifecycle` and `opportunity_ranking` are read directly, an ordinary intra-`research` import in both directions, outside the scope of any cross-module contract.
+3. **A genuine three-way naming/conceptual disambiguation against `research_scheduler` (M26) and `research_orchestrator` (M36)**, disclosed at length above — no import path to or from either.
+4. **This module never imports `aurum_core.analytics` and defines no injectable execution `Protocol`** — a deliberate simplification versus `research_scheduler.executor.ResearchJobExecutor`, since the instruction's own "never how" philosophy means execution is reported back, never invoked.
+5. **`ResearchTask.status` reaching `completed` says nothing about success/failure** — that verdict lives entirely on the immutable `ResearchExecution.outcome`, resolving the instruction's own missing "Failed" lifecycle state without inventing a seventh status.
+6. **Every priority urgency component uses a uniform, disclosed convention** (higher = more urgent, absent input = `0`, never fabricated) — including a deliberate directional inversion versus `opportunity_ranking`'s own "higher = better" convention for the shared underlying facts (edge health, evidence age).
+7. **Supersession is legal from `Queued`/`Scheduled`/`Completed` but never from `Running`** — a disclosed asymmetry beyond Milestone 45's own identical mechanism, since this module never interrupts work it does not itself execute.
+8. **All mathematically or structurally invalid requests are rejected via `ValueError`/`ResearchTaskLifecycleError` before any row is written** — no spurious partial state from a rejected request.
+9. **Zero changes to any existing module**, including `edge_lifecycle`'s/`opportunity_ranking`'s own pre-existing files and `research_scheduler`/`research_orchestrator` themselves.
+
+## Verification
+
+Full suite (black, ruff, mypy strict, import-linter, tests) is run and reported in the Milestone 46 completion report. No commit is made until the user requests one.

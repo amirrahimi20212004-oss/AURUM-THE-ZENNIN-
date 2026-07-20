@@ -1,0 +1,29 @@
+research.autonomous_orchestrator — the Autonomous Research Orchestrator: deterministic task registration, weighted prioritisation, queue computation, scheduling, execution reporting, and immutable history preservation, coordinating what research runs next (Milestone 46; ADR-0048; `docs/64`). **Extends** `aurum_core.research` (Milestone 3) — a third subpackage alongside its own siblings `edge_lifecycle` (Milestone 44) and `opportunity_ranking` (Milestone 45) — no new bounded context: same schema `research`, same role `aurum_research`, same import contract. **Not statistical analysis, not trade execution, not capital allocation, not signal generation, not ML/AI/reinforcement learning/optimisation algorithms.**
+
+## Status (Milestone 46 — Autonomous Research Orchestrator)
+
+`research.autonomous_orchestrator` is new this milestone. `edge_lifecycle`'s/`opportunity_ranking`'s own pre-existing files are extended by addition only (zero changes) — this module reads both siblings' already-computed facts through their own public interfaces only.
+
+- **The most extensive naming/conceptual disambiguation this arc has required** — a genuine three-way collision against `aurum_core.research_scheduler` (Milestone 26, a flat single-job priority queue across five broad research domains using an unbounded additive score, common-only, no edge/opportunity integration) and `aurum_core.research_orchestrator` (Milestone 36, a generic dependency-aware multi-step workflow coordinator with no scheduling policy at all). Neither imports this module; this module imports neither. See ADR-0048 Context.
+- **The first subpackage in this arc to integrate with two sibling subpackages at once** — `edge_lifecycle` and `opportunity_ranking` are both read directly, ordinary intra-`research` imports.
+- **Four entities**: `ResearchTask` (lifecycle-bearing, six states), `ResearchQueue` (immutable, one row per task per queue-computation pass), `ResearchSchedule` (immutable, exactly one per task), `ResearchExecution` (immutable, exactly one per task, written atomically at completion). `ResearchExecutionHistory` is the public, assembled form of the task's own append-only event log (mirrors `EdgeLifecycleEvent`'s precedent) — satisfies "Retrieve Task History" directly.
+- **Six-state lifecycle**, `archived` reachable from every non-terminal status via one universal `archive_task()`. `scheduled → superseded` is a legal direct skip, mirroring `opportunity_ranking.evaluate_opportunity`'s identical `evaluated → superseded` precedent.
+- **All six event kinds are named directly by the instruction** — `ResearchTaskCreated`, `ResearchTaskScheduled`, `ResearchTaskStarted`, `ResearchTaskCompleted`, `ResearchTaskSuperseded`, `ResearchTaskArchived` — no ADR invention needed.
+- **The instruction's own six-state lifecycle has no "Failed" branch** — `ResearchTask.status` reaching `completed` means only "the execution attempt finished," while `ResearchExecution.outcome` (`"success"`/`"failure"`) carries the actual verdict, resolving the apparent gap without inventing a seventh status.
+- **Six independently-owned urgency formulas, all `[0, 1]`, one uniform convention**: Opportunity Rank (reciprocal-rank), Edge Health, Validation Age, and Evidence Freshness are read directly from `edge_lifecycle`/`opportunity_ranking`'s own already-computed facts — with a deliberate directional inversion versus `opportunity_ranking`'s own "higher = better" convention, since here higher always means "more urgent." Regime Change is caller-supplied, reusing `research_scheduler`'s own identical, already-disclosed precedent. Historical Failure Count is computed internally from this module's own accumulated `ResearchExecution` history.
+- **This module never imports `aurum_core.analytics` and defines no injectable execution `Protocol`** — a deliberate simplification versus `research_scheduler.executor.ResearchJobExecutor`, since "what/when/why, never how" means execution is only ever reported back via `start_task_execution`/`complete_task_execution`.
+- **`lifecycle.py`**: `ResearchTaskStatus` (six-value `Literal`), `ResearchTaskEventKind` (six-value `Literal`), `ExecutionOutcome`, `_RESEARCH_TASK_TRANSITIONS`, `assert_legal_research_task_transition`.
+- **`models.py`** reuses `research.models.Base` directly — `ResearchTaskRow`/`ResearchTaskEventRow`/`ResearchQueueEntryRow`/`ResearchScheduleRow`/`ResearchExecutionRow`, all insert-only.
+- **`events.py`**: `record_event`/`list_events_for_task` (reusing `research.db.session_scope` directly), plus all six event dataclasses.
+- **`repository.py`**: assembly for all four entities (same monotonic status-index technique as every prior milestone), plus queries by edge/opportunity/priority, task history, current queue, and per-task queue/schedule/execution lookups.
+- **`scheduling.py`**: `ResearchTaskPriorityParameters` (open, JSONB-independent — a plain `dict[str, Decimal]` weights field) plus the six independently-owned urgency formulas and the composite-score formula. Pure, no database access.
+- **`tasks.py`**: `register_task` — the sole creation entry point, reaching only `queued`, with per-key supersession.
+- **`queue_management.py`**: `compute_priority_score` (the one function reaching into both siblings), `compute_queue` (batch pass), `schedule_task` (per-task promotion), `archive_task` (universal escape hatch).
+- **`execution.py`**: `start_task_execution`, `complete_task_execution` — execution reporting only, never invocation.
+- **`monitoring.py`**: queue depth, oldest queued/highest priority task, completed/failed counts, average duration, the three named backlogs, research throughput.
+
+See ADR-0048 and `docs/64-autonomous-research-orchestrator.md` for the full design record.
+
+### Local setup
+
+No new environment variable — reuses `AURUM_RESEARCH_DATABASE_URL` (Milestone 3) directly, since this is the same schema/role as its own siblings `edge_lifecycle`/`opportunity_ranking`.
