@@ -288,6 +288,14 @@ _DB_DEPENDENT_FILES = {
     "test_research_autonomous_orchestrator_monitoring.py",
     "test_research_autonomous_orchestrator_migration.py",
     "test_research_autonomous_orchestrator_schema_grants.py",
+    "test_research_explainability_facts.py",
+    "test_research_explainability_generation.py",
+    "test_research_explainability_comparison.py",
+    "test_research_explainability_lifecycle_ops.py",
+    "test_research_explainability_repository.py",
+    "test_research_explainability_monitoring.py",
+    "test_research_explainability_migration.py",
+    "test_research_explainability_schema_grants.py",
 }
 
 _SKIP_REASON = (

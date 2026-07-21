@@ -430,10 +430,27 @@ def list_ranking_snapshots(opportunity_id: str) -> tuple[OpportunityRanking, ...
 def get_latest_ranking_for_opportunity(
     opportunity_id: str,
 ) -> OpportunityRanking | None:
-    snapshots = list_ranking_snapshots(opportunity_id)
-    if not snapshots:
-        return None
-    return snapshots[-1]
+    """A direct, single-row query (`ORDER BY ranking_version DESC LIMIT
+    1`) -- deliberately not `list_ranking_snapshots(...)[-1]`, which
+    fetches and assembles an opportunity's *entire* ranking-pass
+    history just to discard all but the last row. `rank_opportunities`
+    calls this once per eligible opportunity on every pass, so its own
+    cost must stay O(1) in the opportunity's accumulated history depth,
+    not O(history) -- the prior implementation made every ranking pass
+    more expensive than the last, compounding without bound across the
+    shared persistent test database's own accumulated history (a real,
+    found-and-fixed performance bug, Milestone 47)."""
+    with session_scope() as session:
+        row = session.execute(
+            select(OpportunityRankingRow)
+            .where(OpportunityRankingRow.opportunity_id == opportunity_id)
+            .order_by(OpportunityRankingRow.ranking_version.desc())
+            .limit(1)
+        ).scalar_one_or_none()
+        if row is None:
+            return None
+        ranking_id = row.opportunity_ranking_id
+    return assemble_opportunity_ranking(ranking_id)
 
 
 def get_latest_ranking_version() -> int:
