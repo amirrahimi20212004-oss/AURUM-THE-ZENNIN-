@@ -296,6 +296,13 @@ _DB_DEPENDENT_FILES = {
     "test_research_explainability_monitoring.py",
     "test_research_explainability_migration.py",
     "test_research_explainability_schema_grants.py",
+    "test_portfolio_capital_allocation_facts.py",
+    "test_portfolio_capital_allocation_generation.py",
+    "test_portfolio_capital_allocation_lifecycle_ops.py",
+    "test_portfolio_capital_allocation_repository.py",
+    "test_portfolio_capital_allocation_monitoring.py",
+    "test_portfolio_capital_allocation_migration.py",
+    "test_portfolio_capital_allocation_schema_grants.py",
 }
 
 _SKIP_REASON = (
