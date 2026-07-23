@@ -303,6 +303,13 @@ _DB_DEPENDENT_FILES = {
     "test_portfolio_capital_allocation_monitoring.py",
     "test_portfolio_capital_allocation_migration.py",
     "test_portfolio_capital_allocation_schema_grants.py",
+    "test_portfolio_risk_governance_facts.py",
+    "test_portfolio_risk_governance_generation.py",
+    "test_portfolio_risk_governance_lifecycle_ops.py",
+    "test_portfolio_risk_governance_repository.py",
+    "test_portfolio_risk_governance_monitoring.py",
+    "test_portfolio_risk_governance_migration.py",
+    "test_portfolio_risk_governance_schema_grants.py",
 }
 
 _SKIP_REASON = (
