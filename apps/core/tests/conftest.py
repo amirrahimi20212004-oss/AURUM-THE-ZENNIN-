@@ -317,6 +317,13 @@ _DB_DEPENDENT_FILES = {
     "test_portfolio_decision_authorization_monitoring.py",
     "test_portfolio_decision_authorization_migration.py",
     "test_portfolio_decision_authorization_schema_grants.py",
+    "test_research_validation_science_facts.py",
+    "test_research_validation_science_generation.py",
+    "test_research_validation_science_lifecycle_ops.py",
+    "test_research_validation_science_repository.py",
+    "test_research_validation_science_monitoring.py",
+    "test_research_validation_science_migration.py",
+    "test_research_validation_science_schema_grants.py",
 }
 
 _SKIP_REASON = (
