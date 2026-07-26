@@ -454,11 +454,20 @@ def get_latest_ranking_for_opportunity(
 
 
 def get_latest_ranking_version() -> int:
+    """`ranking_version` is indexed -- an explicit `.limit(1)` lets
+    Postgres stop after the first row of a backward index scan instead
+    of materialising and transferring every row just for `.first()` to
+    discard all but one client-side. Same class of fix as
+    `get_latest_ranking_for_opportunity`'s own Milestone 47 lesson,
+    applied here because this function is called once per queued task
+    by `autonomous_orchestrator.queue_management`'s own priority-scoring
+    pass, and its own cost was compounding with the platform's
+    accumulated ranking-pass history exactly the same way."""
     with session_scope() as session:
         result = session.execute(
-            select(OpportunityRankingRow.ranking_version).order_by(
-                OpportunityRankingRow.ranking_version.desc()
-            )
+            select(OpportunityRankingRow.ranking_version)
+            .order_by(OpportunityRankingRow.ranking_version.desc())
+            .limit(1)
         ).first()
         return int(result[0]) if result is not None else 0
 
@@ -482,6 +491,39 @@ def list_current_rankings() -> tuple[OpportunityRanking, ...]:
         )
         ids = tuple(row.opportunity_ranking_id for row in rows)
     return tuple(assemble_opportunity_ranking(rid) for rid in ids)
+
+
+def get_current_ranking_for_opportunity(
+    opportunity_id: str,
+) -> OpportunityRanking | None:
+    """A direct, single-row query scoped to the *current* ranking pass
+    only (`ranking_version == get_latest_ranking_version()`) -- the
+    per-opportunity analogue of `list_current_rankings()`, without that
+    function's own O(every currently-ranked opportunity) cost. Returns
+    `None` both when no ranking pass has ever run and when this specific
+    opportunity was not included in the most recent pass (e.g. archived
+    since), exactly matching what a caller filtering `list_current_rankings()`
+    for this `opportunity_id` would have found -- deliberately distinct
+    from `get_latest_ranking_for_opportunity`, which returns this
+    opportunity's own latest ranking row regardless of which pass it
+    came from, and would silently surface a stale rank for an opportunity
+    no longer part of the current pass."""
+    latest_version = get_latest_ranking_version()
+    if latest_version == 0:
+        return None
+    with session_scope() as session:
+        row = session.execute(
+            select(OpportunityRankingRow)
+            .where(
+                OpportunityRankingRow.opportunity_id == opportunity_id,
+                OpportunityRankingRow.ranking_version == latest_version,
+            )
+            .limit(1)
+        ).scalar_one_or_none()
+        if row is None:
+            return None
+        ranking_id = row.opportunity_ranking_id
+    return assemble_opportunity_ranking(ranking_id)
 
 
 def list_opportunities_by_confidence(

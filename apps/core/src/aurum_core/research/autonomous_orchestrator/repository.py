@@ -571,9 +571,32 @@ def list_all_executions() -> tuple[ResearchExecution, ...]:
 
 def list_executions_by_edge(edge_id: str) -> tuple[ResearchExecution, ...]:
     """Every `ResearchExecution` whose own task references `edge_id` --
-    used by `scheduling.count_historical_failures`."""
-    task_ids = {t.research_task_id for t in list_tasks_by_edge(edge_id)}
-    return tuple(e for e in list_all_executions() if e.research_task_id in task_ids)
+    used by `scheduling.count_historical_failures`, called once per
+    queued task on every `queue_management.compute_queue`/`schedule_task`
+    pass. A direct, scoped query (`research_task_id IN (...)`, bounded
+    to this edge's own small task set) -- deliberately not
+    `list_all_executions()` filtered in Python, which fetches every
+    execution recorded platform-wide (plus one extra assembly query per
+    row) just to discard all but the handful belonging to this edge.
+    Same class of fix as Milestone 47's `get_latest_ranking_for_opportunity`
+    lesson and this milestone's own `get_current_ranking_for_opportunity`/
+    `get_latest_ranking_version` fixes one layer over in
+    `opportunity_ranking` -- found and fixed together, Milestone 52."""
+    task_ids = tuple(t.research_task_id for t in list_tasks_by_edge(edge_id))
+    if not task_ids:
+        return ()
+    with session_scope() as session:
+        rows = (
+            session.execute(
+                select(ResearchExecutionRow)
+                .where(ResearchExecutionRow.research_task_id.in_(task_ids))
+                .order_by(ResearchExecutionRow.created_at)
+            )
+            .scalars()
+            .all()
+        )
+        ids = tuple(row.research_execution_id for row in rows)
+    return tuple(assemble_research_execution(eid) for eid in ids)
 
 
 __all__ = [

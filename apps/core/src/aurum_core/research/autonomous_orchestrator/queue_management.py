@@ -32,12 +32,22 @@ from aurum_core.research.autonomous_orchestrator.scheduling import (
 
 
 def _current_opportunity_rank(opportunity_id: str | None) -> int | None:
+    """A direct, per-opportunity scoped query
+    (`get_current_ranking_for_opportunity`) -- deliberately not
+    `list_current_rankings()` filtered in Python, which fetches every
+    currently-ranked opportunity platform-wide just to discard all but
+    one. `compute_priority_score` calls this once per queued task on
+    every `compute_queue`/`schedule_task` pass, so its own cost must
+    stay O(1) in the platform's own accumulated ranked-opportunity
+    count, not O(all ranked opportunities) -- the prior implementation
+    made every queue pass more expensive than the last as the shared
+    persistent test database's own ranked-opportunity count grew across
+    every milestone's test runs (a real, found-and-fixed performance
+    bug, mirroring Milestone 47's identical lesson one layer down)."""
     if opportunity_id is None:
         return None
-    for ranking in opportunity_ranking.list_current_rankings():
-        if ranking.opportunity_id == opportunity_id:
-            return ranking.rank
-    return None
+    ranking = opportunity_ranking.get_current_ranking_for_opportunity(opportunity_id)
+    return ranking.rank if ranking is not None else None
 
 
 def count_historical_failures(

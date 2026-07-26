@@ -324,6 +324,11 @@ _DB_DEPENDENT_FILES = {
     "test_research_validation_science_monitoring.py",
     "test_research_validation_science_migration.py",
     "test_research_validation_science_schema_grants.py",
+    "test_operator_operator_intelligence_facts.py",
+    "test_operator_operator_intelligence_explanation.py",
+    "test_operator_operator_intelligence_snapshot.py",
+    "test_operator_operator_intelligence_session.py",
+    "test_operator_operator_intelligence_timeline.py",
 }
 
 _SKIP_REASON = (
