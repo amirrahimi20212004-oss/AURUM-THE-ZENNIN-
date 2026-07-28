@@ -340,6 +340,7 @@ _DB_DEPENDENT_FILES = {
     "test_operator_daily_planning_session.py",
     "test_operator_daily_planning_timeline.py",
     "test_operator_daily_planning_monitoring.py",
+    "test_operator_daily_briefing_generation.py",
 }
 
 _SKIP_REASON = (
