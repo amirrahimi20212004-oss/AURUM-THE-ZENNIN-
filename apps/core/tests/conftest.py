@@ -329,6 +329,17 @@ _DB_DEPENDENT_FILES = {
     "test_operator_operator_intelligence_snapshot.py",
     "test_operator_operator_intelligence_session.py",
     "test_operator_operator_intelligence_timeline.py",
+    "test_operator_daily_planning_schema_grants.py",
+    "test_operator_daily_planning_migration.py",
+    "test_operator_daily_planning_repository.py",
+    "test_operator_daily_planning_generation.py",
+    "test_operator_daily_planning_lifecycle_ops.py",
+    "test_operator_daily_planning_comparison.py",
+    "test_operator_daily_planning_explanation.py",
+    "test_operator_daily_planning_snapshot.py",
+    "test_operator_daily_planning_session.py",
+    "test_operator_daily_planning_timeline.py",
+    "test_operator_daily_planning_monitoring.py",
 }
 
 _SKIP_REASON = (

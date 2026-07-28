@@ -127,6 +127,14 @@ class Settings:
     analytics_database_url: str = (
         "postgresql+psycopg://aurum_analytics:aurum_analytics@localhost:5432/aurum"
     )
+    operator_database_url: str = (
+        "postgresql+psycopg://aurum_operator:aurum_operator@localhost:5432/aurum"
+    )
+    """Milestone 53: shared by every `aurum_core.operator.*` subpackage
+    needing persistence (`daily_planning`) -- `operator_intelligence`
+    itself remains schema-less (ADR-0054), same "one schema/role per
+    top-level package, shared across its subpackages" convention as
+    `portfolio_database_url`/`research_database_url`."""
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -177,6 +185,7 @@ class Settings:
             "portfolio_intelligence_database_url",
             "decision_engine_database_url",
             "analytics_database_url",
+            "operator_database_url",
         ):
             value = getattr(self, field_name)
             if not value.startswith("postgresql+psycopg://"):
@@ -393,6 +402,11 @@ def get_settings() -> Settings:
         analytics_database_url=_read(
             f"{_ENV_PREFIX}ANALYTICS_DATABASE_URL",
             defaults.analytics_database_url,
+            env_file_values,
+        ),
+        operator_database_url=_read(
+            f"{_ENV_PREFIX}OPERATOR_DATABASE_URL",
+            defaults.operator_database_url,
             env_file_values,
         ),
     )
