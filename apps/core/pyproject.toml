@@ -948,3 +948,54 @@ forbidden_modules = [
     "aurum_core.portfolio", "aurum_core.operator",
 ]
 allow_indirect_imports = "True"
+
+[[tool.importlinter.contracts]]
+# Milestone 57 (ADR-0059). The Validation Intelligence Engine is a
+# read-only, deterministic statistical validation layer over hypotheses
+# produced by Milestone 56. It never executes trades, never mutates
+# portfolio state, never automatically approves a hypothesis, and never
+# performs presentation.
+#
+# It reuses, rather than duplicates, three already-shipped statistical
+# foundations: `research.validation_science` (Milestone 51 -- fourteen
+# metrics, seven bias detectors, seven robustness dimensions, five
+# overfitting/sensitivity metrics, and the exact three-branch
+# validated/conditionally_validated/rejected decision logic, all already
+# generic over a caller-supplied `ValidationEvidenceInput` naming
+# "hypothesis" as a first-class target kind); `research.robustness` and
+# `research.walkforward` (seeded bootstrap confidence intervals,
+# parameter perturbation, and walk-forward window generation);
+# `aurum_core.validation_evidence_engine` (Milestone 29 -- six Protocol
+# interfaces with zero concrete implementations, explicitly deferred to
+# a future milestone, which this module fulfils). It also reuses
+# `hypothesis_generation.scoring` (Milestone 56's own hypothesis-agnostic
+# explainability primitive) and `edge_intelligence.identifiers`
+# (Milestone 55's deterministic content-address scheme) so that the
+# canonical edge identifier this module publishes against matches the
+# one Edge Intelligence would independently derive for the same edge.
+#
+# Nothing downstream imports this module, so no cycle is created.
+#
+# `allow_indirect_imports` is required for the identical structural
+# reason `edge_intelligence`'s/`hypothesis_generation`'s own contracts
+# above need it.
+name = "validation_intelligence may not directly import anything beyond common/research/edge_intelligence/hypothesis_generation/validation_evidence_engine"
+type = "forbidden"
+source_modules = ["aurum_core.validation_intelligence"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.registry",
+    "aurum_core.audit", "aurum_core.ai_gateway", "aurum_core.shadow",
+    "aurum_core.paper", "aurum_core.challenger", "aurum_core.probability",
+    "aurum_core.execution_analysis", "aurum_core.discovery",
+    "aurum_core.edge", "aurum_core.feature_mining", "aurum_core.knowledge_graph",
+    "aurum_core.research_scheduler", "aurum_core.relationship_discovery",
+    "aurum_core.hypothesis_engine", "aurum_core.monte_carlo_scenario_engine",
+    "aurum_core.behavioural_finance", "aurum_core.market_universe",
+    "aurum_core.research_registry", "aurum_core.strategy_evolution",
+    "aurum_core.alpha_discovery", "aurum_core.research_orchestrator",
+    "aurum_core.portfolio_intelligence", "aurum_core.decision_engine",
+    "aurum_core.analytics", "aurum_core.portfolio", "aurum_core.operator",
+]
+allow_indirect_imports = "True"
