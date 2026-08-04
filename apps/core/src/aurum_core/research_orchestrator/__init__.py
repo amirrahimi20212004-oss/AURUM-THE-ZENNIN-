@@ -1,18 +1,27 @@
 """research_orchestrator -- the Research Orchestrator foundation
-(Milestone 36, ADR-0038). Owns schema `research_orchestrator`. See
-README.md for full status.
+(Milestone 36, ADR-0038; execution backend added Milestone 63A,
+ADR-0065). Owns schema `research_orchestrator`. See README.md for full
+status.
 
 **This is the deterministic coordinator of Aurum's research pipeline:
 it owns research workflows, stage progression, dependency tracking, and
 execution state.** It never executes research, calculates statistics,
 generates hypotheses, or makes trading decisions itself. It imports
-nothing beyond `common`.
+nothing beyond `common` and (optionally, Milestone 63A) `decision_graph`.
 
 Deliberately separate from `research_scheduler` (Milestone 26,
 self-titled "Research Scheduler & Orchestrator Foundation," a flat
 job-priority queue with no step ordering or dependency concept) and
 `challenger.run_challenger_validation` (an imperative, non-persisted,
 fixed-sequence orchestration) -- see ADR-0038 Context.
+
+**`execution.run_workflow_via_graph` (Milestone 63A) is a purely
+additive, optional execution entry point** -- it drives a workflow's
+own already-registered steps through `aurum_core.decision_graph`'s
+state machine, replaying the result into this package's own
+pre-existing bookkeeping calls. Every function this package has always
+had remains fully usable standalone, completely unchanged; see
+`execution.py`'s own module docstring for the full account.
 
 Public interface -- import from here, not the submodules directly.
 """
@@ -29,6 +38,10 @@ from aurum_core.research_orchestrator.events import (
     WorkflowPaused,
     WorkflowQueued,
     WorkflowStarted,
+)
+from aurum_core.research_orchestrator.execution import (
+    PlanStepMismatchError,
+    run_workflow_via_graph,
 )
 from aurum_core.research_orchestrator.lifecycle import (
     ALL_EVENT_KINDS,
@@ -94,6 +107,7 @@ __all__ = [
     "EventKind",
     "LifecycleError",
     "MonitoringSnapshot",
+    "PlanStepMismatchError",
     "ResearchWorkflow",
     "StepCompleted",
     "StepStarted",
@@ -138,6 +152,7 @@ __all__ = [
     "list_workflows",
     "pause_workflow",
     "queue_workflow",
+    "run_workflow_via_graph",
     "start_step",
     "start_workflow",
     "summarize_monitoring",

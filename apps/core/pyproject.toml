@@ -652,14 +652,21 @@ forbidden_modules = [
 # `research_orchestrator` coordinates research workflows (Milestone 36,
 # ADR-0038). It does not execute research, calculate statistics, or
 # invoke any of the modules a `WorkflowStep.source_module` names.
-# Deliberately the strictest leaf contract in the platform alongside
+# Previously the strictest leaf contract in the platform alongside
 # `feature_mining`/`research_scheduler`/`relationship_discovery`/
 # `hypothesis_engine`/`validation_evidence_engine`/`monte_carlo_
 # scenario_engine`/`behavioural_finance`/`market_universe`/
 # `research_registry`/`strategy_evolution`/`alpha_discovery`: its only
-# import is `common`, which is itself stdlib-only and therefore reaches
-# nothing transitively -- no `allow_indirect_imports` exception needed.
-name = "research_orchestrator may not directly import anything beyond common"
+# import was `common` -- widened here (Milestone 63A, ADR-0065) to also
+# permit `decision_graph`, one new, deliberate, optional, additive
+# exception: `research_orchestrator` may now drive a `ResearchWorkflow`'s
+# own steps through `decision_graph`'s state machine (`execution.py`),
+# while every pre-existing bookkeeping function remains fully
+# functional standalone, unchanged. `decision_graph` itself is
+# schema-less and reaches nothing beyond `common`/`edge_intelligence`
+# (both themselves leaves), so no `allow_indirect_imports` exception is
+# needed for this widened import either.
+name = "research_orchestrator may not directly import anything beyond common/decision_graph"
 type = "forbidden"
 source_modules = ["aurum_core.research_orchestrator"]
 forbidden_modules = [
@@ -1262,6 +1269,60 @@ forbidden_modules = [
     "aurum_core.research_registry", "aurum_core.research_scheduler", "aurum_core.risk",
     "aurum_core.shadow", "aurum_core.signals", "aurum_core.strategies",
     "aurum_core.strategy_evolution", "aurum_core.validation_evidence_engine",
+    "aurum_core.validation_intelligence",
+]
+allow_indirect_imports = "True"
+
+[[tool.importlinter.contracts]]
+# Milestone 63A (ADR-0065). The Decision Graph Engine is a
+# deterministic, domain-agnostic graph-based execution engine:
+# explicit states, rule-based transitions, an immutable/hashed/
+# versioned execution plan, deterministic recovery, and a fully
+# reproducible, JSON-exportable execution trace -- replacing implicit
+# "whatever happens next" control flow with a graph every transition
+# is controlled by. Contains no forecasting, Monte Carlo, portfolio,
+# or risk *computation* of its own -- every one of its thirteen named
+# states is a real, pluggable seam a caller's own domain logic plugs a
+# `StateHandler` into. Never LLM-driven: `TransitionTable` is a plain,
+# explicit, caller-supplied rule table, and `RecoveryPolicy`'s own
+# ladder is a pure function of "how many attempts so far."
+#
+# `research_orchestrator`, not the reverse, is the one permitted
+# consumer (its own contract below is amended to allow it) -- this
+# package itself never imports `research_orchestrator` back, the
+# identical one-directional discipline every optional-execution-
+# backend integration in this platform follows.
+#
+# `edge_intelligence` supplies the shared SHA-256 identifier primitive
+# (Milestone 55), reused for `identifiers.derive_plan_hash` -- and,
+# unlike most of this primitive's prior reuses, genuinely structurally
+# required here: an `ExecutionPlan`'s own hash is its whole reason for
+# existing ("generate, freeze, store, hash, version"), so it must be a
+# real content-derived fingerprint, never an opaque UUID.
+#
+# `allow_indirect_imports` is required for the identical structural
+# reason `edge_intelligence`'s own contracts above need it.
+name = "decision_graph may not directly import anything beyond common/edge_intelligence"
+type = "forbidden"
+source_modules = ["aurum_core.decision_graph"]
+forbidden_modules = [
+    "aurum_core.ai_gateway", "aurum_core.alpha_discovery", "aurum_core.analytics",
+    "aurum_core.api", "aurum_core.audit", "aurum_core.behavioural_finance",
+    "aurum_core.causal_reasoning", "aurum_core.challenger", "aurum_core.decision_engine",
+    "aurum_core.discovery", "aurum_core.domain_models", "aurum_core.edge",
+    "aurum_core.execution_analysis", "aurum_core.feature_mining",
+    "aurum_core.hypothesis_engine", "aurum_core.hypothesis_generation",
+    "aurum_core.intelligence", "aurum_core.knowledge_graph",
+    "aurum_core.knowledge_graph_engine", "aurum_core.learning",
+    "aurum_core.market_universe", "aurum_core.marketdata",
+    "aurum_core.monte_carlo_scenario_engine", "aurum_core.operator", "aurum_core.paper",
+    "aurum_core.pipeline", "aurum_core.portfolio", "aurum_core.portfolio_intelligence",
+    "aurum_core.probability", "aurum_core.registry", "aurum_core.relationship_discovery",
+    "aurum_core.research", "aurum_core.research_intelligence",
+    "aurum_core.research_orchestrator", "aurum_core.research_registry",
+    "aurum_core.research_scheduler", "aurum_core.risk", "aurum_core.shadow",
+    "aurum_core.signals", "aurum_core.strategies", "aurum_core.strategy_evolution",
+    "aurum_core.symbolic_reasoning", "aurum_core.validation_evidence_engine",
     "aurum_core.validation_intelligence",
 ]
 allow_indirect_imports = "True"
