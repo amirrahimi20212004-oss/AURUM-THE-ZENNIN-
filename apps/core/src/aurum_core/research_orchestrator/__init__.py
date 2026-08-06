@@ -41,6 +41,10 @@ from aurum_core.research_orchestrator.events import (
 )
 from aurum_core.research_orchestrator.execution import (
     PlanStepMismatchError,
+    build_workflow_decision_provenance,
+    build_workflow_execution_report,
+    explain_workflow_execution,
+    replay_workflow_execution,
     run_workflow_via_graph,
 )
 from aurum_core.research_orchestrator.lifecycle import (
@@ -129,10 +133,13 @@ __all__ = [
     "assemble_dependency",
     "assemble_step",
     "assemble_workflow",
+    "build_workflow_decision_provenance",
+    "build_workflow_execution_report",
     "complete_step",
     "complete_workflow",
     "compute_workflow_progress",
     "create_workflow",
+    "explain_workflow_execution",
     "fail_workflow",
     "get_dependency_row",
     "get_step_row",
@@ -152,6 +159,7 @@ __all__ = [
     "list_workflows",
     "pause_workflow",
     "queue_workflow",
+    "replay_workflow_execution",
     "run_workflow_via_graph",
     "start_step",
     "start_workflow",

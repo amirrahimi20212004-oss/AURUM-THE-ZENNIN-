@@ -10,6 +10,7 @@ import pytest
 
 from aurum_core.decision_graph import (
     ExecutionPlan,
+    ExecutionTrace,
     NodeRegistry,
     RecoveryPolicy,
     StateDefinition,
@@ -30,6 +31,10 @@ from aurum_core.decision_graph.states import RetryPolicy, Timeout
 from aurum_core.decision_graph.transitions import TransitionRule
 from aurum_core.research_orchestrator.execution import (
     PlanStepMismatchError,
+    build_workflow_decision_provenance,
+    build_workflow_execution_report,
+    explain_workflow_execution,
+    replay_workflow_execution,
     run_workflow_via_graph,
 )
 from aurum_core.research_orchestrator.repository import (
@@ -436,6 +441,88 @@ def test_run_workflow_via_graph_does_not_change_the_meaning_of_existing_statuses
     )
     assert trace.final_run_state == "completed"
     assert assemble_workflow(workflow.workflow_id).status in ALL_WORKFLOW_STATUSES
+
+
+# --- Milestone 63: replay, provenance, explainability, reports integration -------------------
+
+
+def _successful_trace_and_workflow() -> tuple[ResearchWorkflow, ExecutionTrace]:
+    workflow = _workflow_with_all_steps()
+    trace = run_workflow_via_graph(
+        workflow_id=workflow.workflow_id,
+        plan=_PLAN,
+        registry=_always_succeeding_registry(),
+        transitions=build_default_transition_table(),
+        recovery_policy=RecoveryPolicy(max_attempts=3),
+        initial_context=build_execution_context({"objective": "assess XAU/USD"}),
+        clock=_clock(),
+    )
+    return workflow, trace
+
+
+def test_build_workflow_execution_report_fills_in_workflow_and_plan_version() -> None:
+    workflow, trace = _successful_trace_and_workflow()
+    report = build_workflow_execution_report(
+        trace, workflow_id=workflow.workflow_id, plan=_PLAN
+    )
+    assert report.workflow_id == workflow.workflow_id
+    assert report.plan_version == _PLAN.version
+    assert report.success is True
+    assert report.final_confidence == 0.62
+
+
+def test_build_workflow_execution_report_plan_version_none_without_a_plan() -> None:
+    workflow, trace = _successful_trace_and_workflow()
+    report = build_workflow_execution_report(trace, workflow_id=workflow.workflow_id)
+    assert report.plan_version is None
+
+
+def test_build_workflow_decision_provenance_matches_direct_decision_graph_call() -> (
+    None
+):
+    from aurum_core.decision_graph import build_decision_provenance
+
+    _workflow, trace = _successful_trace_and_workflow()
+    via_wrapper = build_workflow_decision_provenance(plan=_PLAN, trace=trace)
+    direct = build_decision_provenance(plan=_PLAN, trace=trace)
+    assert via_wrapper == direct
+
+
+def test_explain_workflow_execution_matches_direct_decision_graph_call() -> None:
+    from aurum_core.decision_graph import explain_execution
+
+    _workflow, trace = _successful_trace_and_workflow()
+    via_wrapper = explain_workflow_execution(trace)
+    direct = explain_execution(trace)
+    assert via_wrapper == direct
+
+
+def test_replay_workflow_execution_matches_direct_decision_graph_call() -> None:
+    from aurum_core.decision_graph import replay_trace
+
+    _workflow, trace = _successful_trace_and_workflow()
+    via_wrapper = replay_workflow_execution(trace)
+    direct = replay_trace(trace)
+    assert via_wrapper == direct
+
+
+def test_replay_workflow_execution_completion_path_matches_the_happy_path() -> None:
+    _workflow, trace = _successful_trace_and_workflow()
+    result = replay_workflow_execution(trace)
+    assert result.completion_path == tuple(_HAPPY_PATH_NAMES)
+
+
+def test_visualization_and_reports_work_directly_from_run_workflow_via_graph_output() -> (
+    None
+):
+    """No dedicated `research_orchestrator` wrapper is needed for
+    visualization -- the caller already has `plan`/`transitions`/
+    `trace` in hand from calling `run_workflow_via_graph` itself."""
+    from aurum_core.decision_graph import render_execution_path
+
+    _workflow, trace = _successful_trace_and_workflow()
+    diagram = render_execution_path(trace)
+    assert diagram.startswith("flowchart TD")
 
 
 # --- a minimal, non-default custom plan works too ---------------------------------------------

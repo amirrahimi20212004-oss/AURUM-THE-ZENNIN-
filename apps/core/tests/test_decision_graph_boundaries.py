@@ -95,7 +95,7 @@ _LAYERS: list[tuple[str, list[str]]] = [
     ("transitions", []),
     ("recovery", []),
     ("state_machine", []),
-    ("trace", ["context", "state_machine"]),
+    ("trace", ["context", "state_machine", "verification"]),
     ("verification", ["context"]),
     ("observability", ["trace"]),
     (
@@ -112,6 +112,11 @@ _LAYERS: list[tuple[str, list[str]]] = [
             "verification",
         ],
     ),
+    ("replay", ["trace", "state_machine"]),
+    ("provenance", ["context", "plan", "trace", "state_machine"]),
+    ("explainability", ["context", "trace"]),
+    ("reports", ["context", "trace", "observability"]),
+    ("visualization", ["plan", "transitions", "trace"]),
 ]
 """The declared dependency order for core modules. `__init__`/
 `concrete_states/` are exempt -- re-exporting the public interface,

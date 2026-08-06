@@ -22,6 +22,11 @@ from aurum_core.decision_graph.dependency_graph import (
     build_dependency_graph,
 )
 from aurum_core.decision_graph.engine import run_graph
+from aurum_core.decision_graph.explainability import (
+    ExplanationEntry,
+    GraphExplanation,
+    explain_execution,
+)
 from aurum_core.decision_graph.observability import (
     GraphMetrics,
     NodeRuntimeStats,
@@ -33,12 +38,21 @@ from aurum_core.decision_graph.outcomes import (
     build_success_outcome,
 )
 from aurum_core.decision_graph.plan import ExecutionPlan, build_execution_plan
+from aurum_core.decision_graph.provenance import (
+    DecisionProvenance,
+    build_decision_provenance,
+)
 from aurum_core.decision_graph.recovery import (
     RecoveryPolicy,
     RecoveryStep,
     next_recovery_step,
 )
 from aurum_core.decision_graph.registry import NodeRegistry, build_node_registry
+from aurum_core.decision_graph.replay import ReplayEvent, ReplayResult, replay_trace
+from aurum_core.decision_graph.reports import (
+    GraphExecutionReport,
+    build_execution_report,
+)
 from aurum_core.decision_graph.state_machine import StateMachine, TransitionRecord
 from aurum_core.decision_graph.states import (
     RetryPolicy,
@@ -51,6 +65,8 @@ from aurum_core.decision_graph.trace import (
     ExecutionError,
     ExecutionTrace,
     RecoveryAttempt,
+    StateExecutionRecord,
+    VerificationSnapshot,
 )
 from aurum_core.decision_graph.transitions import (
     TransitionRule,
@@ -353,3 +369,73 @@ def test_round_tripped_execution_context_is_usable_with_with_values() -> None:
     updated = restored.with_values({"y": 2})
     assert updated.get("x") == 1
     assert updated.get("y") == 2
+
+
+# --- Milestone 63: replay, provenance, explainability, reports ------------------------------
+
+
+def test_state_execution_record_round_trips() -> None:
+    record = StateExecutionRecord(
+        state_name="x",
+        inputs={"a": 1},
+        outputs={"b": 2},
+        metrics={},
+        success=True,
+        at=_NOW,
+    )
+    assert _round_trip(record) == record
+
+
+def test_verification_snapshot_round_trips() -> None:
+    snapshot = VerificationSnapshot(
+        state_name="x",
+        results=(VerificationCheckResult(name="freshness", passed=True, detail="ok"),),
+        at=_NOW,
+    )
+    assert _round_trip(snapshot) == snapshot
+
+
+def test_replay_event_round_trips() -> None:
+    event = ReplayEvent(kind="transition", state_name="x", detail="d", at=_NOW)
+    assert _round_trip(event) == event
+
+
+def test_replay_result_round_trips_from_a_real_trace() -> None:
+    trace = _sample_trace()
+    result = replay_trace(trace)
+    restored = _round_trip(result)
+    assert restored == result
+    assert isinstance(restored, ReplayResult)
+
+
+def test_decision_provenance_round_trips_from_a_real_trace() -> None:
+    plan = _sample_plan()
+    trace = _sample_trace()
+    provenance = build_decision_provenance(plan=plan, trace=trace)
+    restored = _round_trip(provenance)
+    assert restored == provenance
+    assert isinstance(restored, DecisionProvenance)
+
+
+def test_explanation_entry_round_trips() -> None:
+    entry = ExplanationEntry(
+        category="state_execution", state_name="x", reason="r", at=_NOW
+    )
+    assert _round_trip(entry) == entry
+
+
+def test_graph_explanation_round_trips_from_a_real_trace() -> None:
+    trace = _sample_trace()
+    explanation = explain_execution(trace)
+    restored = _round_trip(explanation)
+    assert restored == explanation
+    assert isinstance(restored, GraphExplanation)
+
+
+def test_graph_execution_report_round_trips_from_a_real_trace() -> None:
+    trace = _sample_trace()
+    report = build_execution_report(trace, workflow_id="wf-1", plan_version="1")
+    restored = _round_trip(report)
+    assert restored == report
+    assert isinstance(restored, GraphExecutionReport)
+    assert restored.to_json() == report.to_json()

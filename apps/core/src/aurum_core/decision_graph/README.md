@@ -4,6 +4,15 @@
 record: `docs/adr/adr-0065-decision-graph-engine.md`. Module:
 `aurum_core.decision_graph`.
 
+**Milestone 63 — Decision Graph Integration & Explainability**
+extends it: replay, decision provenance, an explainability layer,
+execution reports, Mermaid visualization, and five new observability
+metrics — full transparency and auditability for every run, without
+changing any existing behavior. Decision record:
+`docs/adr/adr-0066-decision-graph-integration-and-explainability.md`.
+See `REPLAY_GUIDE.md`, `EXPLAINABILITY_GUIDE.md`,
+`MERMAID_EXAMPLES.md`, and `DEBUGGING_GUIDE.md`.
+
 ## What this module is
 
 A deterministic, domain-agnostic graph-based execution engine:
@@ -71,6 +80,11 @@ recovery ladder would undermine its own "no infinite loops" guarantee.
 | `GraphMetrics`, `compute_metrics` | `observability.py` | Metrics computed purely from already-recorded traces |
 | `run_graph` | `engine.py` | The top-level entry point tying everything together |
 | `derive_plan_hash` | `identifiers.py` | The content-address fingerprint an `ExecutionPlan` is hashed with |
+| `ReplayResult`, `replay_trace` | `replay.py` | Milestone 63: deterministic, read-only reconstruction of a full run from its `ExecutionTrace` alone |
+| `DecisionProvenance`, `build_decision_provenance` | `provenance.py` | Milestone 63: the complete, auditable decision history for one run |
+| `GraphExplanation`, `explain_execution` | `explainability.py` | Milestone 63: structured, human-readable "why" explanations |
+| `GraphExecutionReport`, `build_execution_report` | `reports.py` | Milestone 63: a JSON-serializable execution report |
+| `render_static_graph`, `render_execution_path`, `render_recovery_path`, `render_escalation_path` | `visualization.py` | Milestone 63: deterministic Mermaid diagram generation |
 
 ## Architecture rules
 
@@ -95,10 +109,15 @@ strictly one-directional. A structural test
 | `identifiers` | `states` |
 | `plan` | `identifiers`, `states` |
 | `registry` | `states` |
-| `trace` | `context`, `state_machine` |
 | `verification` | `context` |
+| `trace` | `context`, `state_machine`, `verification` (Milestone 63) |
 | `observability` | `trace` |
 | `engine` | `context`, `outcomes`, `plan`, `recovery`, `registry`, `state_machine`, `trace`, `transitions`, `verification` |
+| `replay` (Milestone 63) | `trace`, `state_machine` |
+| `provenance` (Milestone 63) | `context`, `plan`, `trace`, `state_machine` |
+| `explainability` (Milestone 63) | `context`, `trace` |
+| `reports` (Milestone 63) | `context`, `trace`, `observability` |
+| `visualization` (Milestone 63) | `plan`, `transitions`, `trace` |
 
 `concrete_states/` sits on top of the core engine, never the reverse:
 `seams` → `concrete` → `default_plan`.

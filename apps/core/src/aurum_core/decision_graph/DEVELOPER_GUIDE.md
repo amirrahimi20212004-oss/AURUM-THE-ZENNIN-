@@ -162,10 +162,40 @@ metrics.average_runtime_seconds
 metrics.node_runtime             # per-state NodeRuntimeStats
 metrics.total_retry_count
 metrics.recovery_frequency
+metrics.transition_latency_average_seconds  # Milestone 63
+metrics.retry_frequency                     # Milestone 63 -- retry-kind attempts only
+metrics.escalation_frequency                # Milestone 63
+metrics.failure_rate                        # Milestone 63
+metrics.average_graph_depth                 # Milestone 63 -- mean state invocations per run
 ```
 
 `compute_metrics` is a pure reporting layer over already-recorded
 traces — it never re-runs anything and never reads the clock.
+
+## 8a. Replay, provenance, explainability, and reports (Milestone 63)
+
+Every one of these consumes only an already-produced `ExecutionTrace`
+(and, for two of them, the `ExecutionPlan`/`TransitionTable`) — none
+holds a reference to a `NodeRegistry`, so none can ever invoke a
+`StateHandler`:
+
+```python
+from aurum_core.decision_graph import (
+    replay_trace, build_decision_provenance, explain_execution,
+    build_execution_report, render_execution_path,
+)
+
+replay = replay_trace(trace)                              # the full timeline, deterministic
+provenance = build_decision_provenance(plan=plan, trace=trace)  # the auditable decision history
+explanation = explain_execution(trace)                     # human-readable "why"
+report = build_execution_report(trace, workflow_id="wf-1")  # the numbers, JSON-exportable
+diagram = render_execution_path(trace)                     # a Mermaid flowchart of what happened
+```
+
+See `REPLAY_GUIDE.md`, `EXPLAINABILITY_GUIDE.md`, and
+`MERMAID_EXAMPLES.md` for the full reference on each, and
+`DEBUGGING_GUIDE.md` for a worked walkthrough combining all of them to
+diagnose a real escalated run.
 
 ## 9. Using the concrete sixteen-state default configuration
 
@@ -252,4 +282,6 @@ constructing `StateOutcome` directly, to avoid `InvalidStateOutcomeError`.
 
 See `DECISION_GRAPH_EXAMPLES.md` for full worked examples, including a
 failing verification check, a retry-then-recover sequence, and ladder
-exhaustion.
+exhaustion. See `REPLAY_GUIDE.md`, `EXPLAINABILITY_GUIDE.md`,
+`MERMAID_EXAMPLES.md`, and `DEBUGGING_GUIDE.md` (Milestone 63) for
+replay, explainability, visualization, and end-to-end debugging.

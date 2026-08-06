@@ -29,12 +29,20 @@ from datetime import UTC, datetime
 
 from aurum_core.common.identifiers import new_id
 from aurum_core.decision_graph import (
+    DecisionProvenance,
     ExecutionContext,
     ExecutionPlan,
     ExecutionTrace,
+    GraphExecutionReport,
+    GraphExplanation,
     NodeRegistry,
     RecoveryPolicy,
+    ReplayResult,
     TransitionTable,
+    build_decision_provenance,
+    build_execution_report,
+    explain_execution,
+    replay_trace,
     run_graph,
 )
 from aurum_core.research_orchestrator import repository
@@ -175,3 +183,43 @@ def run_workflow_via_graph(
         )
 
     return trace
+
+
+def build_workflow_execution_report(
+    trace: ExecutionTrace, *, workflow_id: str, plan: ExecutionPlan | None = None
+) -> GraphExecutionReport:
+    """Milestone 63. A thin, additive wrapper over `decision_graph.
+    build_execution_report`, filling in `workflow_id` (this package's
+    own primary key, which `decision_graph` itself has no notion of)
+    and `plan_version` (from `plan`, if the caller has it in hand --
+    `None` otherwise, never fabricated). Does not call `run_graph`
+    itself; `trace` is whatever `run_workflow_via_graph` (or a caller's
+    own direct `decision_graph.run_graph` call) already produced."""
+    return build_execution_report(
+        trace,
+        workflow_id=workflow_id,
+        plan_version=plan.version if plan is not None else None,
+    )
+
+
+def build_workflow_decision_provenance(
+    *, plan: ExecutionPlan, trace: ExecutionTrace
+) -> DecisionProvenance:
+    """Milestone 63. A thin, additive re-export of `decision_graph.
+    build_decision_provenance`, discoverable from this package's own
+    module without a caller needing to import `decision_graph`
+    directly."""
+    return build_decision_provenance(plan=plan, trace=trace)
+
+
+def explain_workflow_execution(trace: ExecutionTrace) -> GraphExplanation:
+    """Milestone 63. A thin, additive re-export of `decision_graph.
+    explain_execution`."""
+    return explain_execution(trace)
+
+
+def replay_workflow_execution(trace: ExecutionTrace) -> ReplayResult:
+    """Milestone 63. A thin, additive re-export of `decision_graph.
+    replay_trace` -- read-only, deterministic, never re-executes
+    anything."""
+    return replay_trace(trace)

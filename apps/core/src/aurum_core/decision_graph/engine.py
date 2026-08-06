@@ -23,6 +23,15 @@ itself promises, so the engine drives the ladder directly. Their
 `StateDefinition`s still exist in a real plan purely so they carry
 real, inspectable metadata (`docs/81` §5's own requirement applies to
 them too) -- see `states/concrete.py`.
+
+**Milestone 63**: every state invocation (including a missing-inputs
+synthetic failure) now also appends a `trace.StateExecutionRecord`
+(the real declared inputs actually present in context, plus the real
+outputs/metrics the handler's own `StateOutcome` produced), and every
+verification pass appends a `trace.VerificationSnapshot` -- both purely
+additive to `ExecutionTrace`, powering Decision Provenance/Replay/
+Explainability without changing `run_graph`'s own signature or any
+pre-existing field's meaning.
 """
 
 from collections.abc import Callable, Sequence
@@ -39,6 +48,8 @@ from aurum_core.decision_graph.trace import (
     ExecutionError,
     ExecutionTrace,
     RecoveryAttempt,
+    StateExecutionRecord,
+    VerificationSnapshot,
 )
 from aurum_core.decision_graph.transitions import TransitionTable
 from aurum_core.decision_graph.verification import VerificationCheck, run_verification
@@ -224,6 +235,8 @@ def run_graph(
     recovery_log: list[RecoveryAttempt] = []
     decision_log: list[DecisionTraceEntry] = []
     recovery_attempts_by_state: dict[str, int] = {}
+    execution_records: list[StateExecutionRecord] = []
+    verification_log: list[VerificationSnapshot] = []
 
     transitions_taken = 0
     while machine.current not in ("completed", "escalated", "cancelled"):
@@ -256,8 +269,13 @@ def run_graph(
             and verification_checks
         ):
             report = run_verification(context, verification_checks)
+            at = clock()
+            verification_log.append(
+                VerificationSnapshot(
+                    state_name=current_name, results=report.results, at=at
+                )
+            )
             if not report.passed:
-                at = clock()
                 for failure in report.failures():
                     errors.append(
                         ExecutionError(
@@ -306,6 +324,20 @@ def run_graph(
             outcome = handler(context)
         state_completed = clock()
         duration = (state_completed - state_started).total_seconds()
+
+        observed_inputs = {
+            name: context.get(name) for name in state_def.inputs if context.has(name)
+        }
+        execution_records.append(
+            StateExecutionRecord(
+                state_name=current_name,
+                inputs=observed_inputs,
+                outputs=outcome.outputs,
+                metrics=outcome.metrics,
+                success=outcome.success,
+                at=state_completed,
+            )
+        )
 
         if outcome.success:
             context = context.with_values(outcome.outputs)
@@ -393,4 +425,6 @@ def run_graph(
         metrics={},
         decision_trace=tuple(decision_log),
         final_confidence=final_confidence,
+        execution_records=tuple(execution_records),
+        verification_reports=tuple(verification_log),
     )

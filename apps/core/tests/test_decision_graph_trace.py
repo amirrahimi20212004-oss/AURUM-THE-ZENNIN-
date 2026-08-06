@@ -11,7 +11,10 @@ from aurum_core.decision_graph.trace import (
     ExecutionError,
     ExecutionTrace,
     RecoveryAttempt,
+    StateExecutionRecord,
+    VerificationSnapshot,
 )
+from aurum_core.decision_graph.verification import VerificationCheckResult
 
 _NOW = datetime(2026, 1, 1, tzinfo=UTC)
 
@@ -93,6 +96,62 @@ def test_trace_final_confidence_defaults_to_none() -> None:
     assert _trace().final_confidence is None
 
 
+# --- Milestone 63: execution_records / verification_reports -----------------------------------
+
+
+def test_trace_has_execution_records() -> None:
+    record = StateExecutionRecord(
+        state_name="x",
+        inputs={"a": 1},
+        outputs={"b": 2},
+        metrics={},
+        success=True,
+        at=_NOW,
+    )
+    assert _trace(execution_records=(record,)).execution_records == (record,)
+
+
+def test_trace_execution_records_default_to_empty() -> None:
+    assert _trace().execution_records == ()
+
+
+def test_trace_has_verification_reports() -> None:
+    snapshot = VerificationSnapshot(
+        state_name="x",
+        results=(VerificationCheckResult(name="freshness", passed=True, detail="ok"),),
+        at=_NOW,
+    )
+    assert _trace(verification_reports=(snapshot,)).verification_reports == (snapshot,)
+
+
+def test_trace_verification_reports_default_to_empty() -> None:
+    assert _trace().verification_reports == ()
+
+
+def test_verification_snapshot_passed_true_when_every_check_passes() -> None:
+    snapshot = VerificationSnapshot(
+        state_name="x",
+        results=(
+            VerificationCheckResult(name="a", passed=True, detail="ok"),
+            VerificationCheckResult(name="b", passed=True, detail="ok"),
+        ),
+        at=_NOW,
+    )
+    assert snapshot.passed is True
+
+
+def test_verification_snapshot_passed_false_when_any_check_fails() -> None:
+    snapshot = VerificationSnapshot(
+        state_name="x",
+        results=(
+            VerificationCheckResult(name="a", passed=True, detail="ok"),
+            VerificationCheckResult(name="b", passed=False, detail="stale"),
+        ),
+        at=_NOW,
+    )
+    assert snapshot.passed is False
+
+
 # --- to_json_dict / to_json ("Export as JSON") ------------------------------------------------
 
 
@@ -111,6 +170,8 @@ def test_to_json_dict_contains_every_named_field() -> None:
         "metrics",
         "decision_trace",
         "final_confidence",
+        "execution_records",
+        "verification_reports",
     ):
         assert key in d
 
@@ -196,6 +257,45 @@ def test_to_json_includes_nested_decision_trace() -> None:
     ]
 
 
+def test_to_json_includes_nested_execution_records() -> None:
+    record = StateExecutionRecord(
+        state_name="x",
+        inputs={"a": 1},
+        outputs={"b": 2},
+        metrics={},
+        success=True,
+        at=_NOW,
+    )
+    d = _trace(execution_records=(record,)).to_json_dict()
+    assert d["execution_records"] == [
+        {
+            "state_name": "x",
+            "inputs": {"a": 1},
+            "outputs": {"b": 2},
+            "metrics": {},
+            "success": True,
+            "at": _NOW.isoformat(),
+        }
+    ]
+
+
+def test_to_json_includes_nested_verification_reports() -> None:
+    snapshot = VerificationSnapshot(
+        state_name="x",
+        results=(VerificationCheckResult(name="freshness", passed=True, detail="ok"),),
+        at=_NOW,
+    )
+    d = _trace(verification_reports=(snapshot,)).to_json_dict()
+    assert d["verification_reports"] == [
+        {
+            "state_name": "x",
+            "passed": True,
+            "results": [{"name": "freshness", "passed": True, "detail": "ok"}],
+            "at": _NOW.isoformat(),
+        }
+    ]
+
+
 # --- immutability, equality --------------------------------------------------------------------
 
 
@@ -229,3 +329,17 @@ def test_decision_trace_entry_is_frozen() -> None:
     )
     with pytest.raises(AttributeError):
         entry.outcome_kind = "failure"  # type: ignore[misc]
+
+
+def test_state_execution_record_is_frozen() -> None:
+    record = StateExecutionRecord(
+        state_name="x", inputs={}, outputs={}, metrics={}, success=True, at=_NOW
+    )
+    with pytest.raises(AttributeError):
+        record.success = False  # type: ignore[misc]
+
+
+def test_verification_snapshot_is_frozen() -> None:
+    snapshot = VerificationSnapshot(state_name="x", results=(), at=_NOW)
+    with pytest.raises(AttributeError):
+        snapshot.state_name = "y"  # type: ignore[misc]

@@ -8,7 +8,11 @@ from aurum_core.decision_graph.observability import (
     node_runtime_stats_sort_key,
 )
 from aurum_core.decision_graph.state_machine import TransitionRecord
-from aurum_core.decision_graph.trace import ExecutionTrace, RecoveryAttempt
+from aurum_core.decision_graph.trace import (
+    ExecutionTrace,
+    RecoveryAttempt,
+    StateExecutionRecord,
+)
 
 _NOW = datetime(2026, 1, 1, tzinfo=UTC)
 
@@ -19,6 +23,7 @@ def _trace(
     duration_seconds: float = 10.0,
     records: tuple[TransitionRecord, ...] = (),
     recovery_attempts: tuple[RecoveryAttempt, ...] = (),
+    execution_records: tuple[StateExecutionRecord, ...] = (),
 ) -> ExecutionTrace:
     return ExecutionTrace(
         run_id="run-1",
@@ -29,6 +34,7 @@ def _trace(
         completed_at=_NOW + timedelta(seconds=duration_seconds),
         metrics={},
         recovery_attempts=recovery_attempts,
+        execution_records=execution_records,
     )
 
 
@@ -275,3 +281,105 @@ def test_graph_metrics_is_frozen() -> None:
 
 def test_graph_metrics_is_a_graph_metrics_instance() -> None:
     assert isinstance(compute_metrics(()), GraphMetrics)
+
+
+# --- Milestone 63: transition latency, retry/escalation frequency, failure rate, depth --------
+
+
+def test_compute_metrics_of_no_traces_zeroes_the_new_fields() -> None:
+    metrics = compute_metrics(())
+    assert metrics.transition_latency_average_seconds == 0.0
+    assert metrics.retry_frequency == 0.0
+    assert metrics.escalation_frequency == 0.0
+    assert metrics.failure_rate == 0.0
+    assert metrics.average_graph_depth == 0.0
+
+
+def test_transition_latency_average_seconds_across_consecutive_transitions() -> None:
+    r1 = TransitionRecord(
+        from_state="pending",
+        to_state="running",
+        state_name=None,
+        at=_NOW,
+        duration_seconds=None,
+    )
+    r2 = TransitionRecord(
+        from_state="running",
+        to_state="running",
+        state_name="x",
+        at=_NOW + timedelta(seconds=3.0),
+        duration_seconds=3.0,
+    )
+    r3 = TransitionRecord(
+        from_state="running",
+        to_state="completed",
+        state_name="x",
+        at=_NOW + timedelta(seconds=9.0),
+        duration_seconds=6.0,
+    )
+    metrics = compute_metrics((_trace(records=(r1, r2, r3)),))
+    assert metrics.transition_latency_average_seconds == 4.5
+
+
+def test_transition_latency_zero_when_fewer_than_two_transitions() -> None:
+    r1 = TransitionRecord(
+        from_state="pending",
+        to_state="running",
+        state_name=None,
+        at=_NOW,
+        duration_seconds=None,
+    )
+    metrics = compute_metrics((_trace(records=(r1,)),))
+    assert metrics.transition_latency_average_seconds == 0.0
+
+
+def test_retry_frequency_counts_only_runs_with_a_retry_kind_attempt() -> None:
+    retry_attempt = RecoveryAttempt(
+        state_name="x", kind="retry", attempt_number=1, succeeded=True, at=_NOW
+    )
+    escalate_only_attempt = RecoveryAttempt(
+        state_name="y", kind="escalate", attempt_number=1, succeeded=False, at=_NOW
+    )
+    metrics = compute_metrics(
+        (
+            _trace(recovery_attempts=(retry_attempt,)),
+            _trace(recovery_attempts=(escalate_only_attempt,)),
+        )
+    )
+    assert metrics.retry_frequency == 0.5
+
+
+def test_escalation_frequency_counts_runs_that_ended_escalated() -> None:
+    metrics = compute_metrics(
+        (
+            _trace(final_run_state="completed"),
+            _trace(final_run_state="escalated"),
+        )
+    )
+    assert metrics.escalation_frequency == 0.5
+
+
+def test_failure_rate_matches_failure_count_over_run_count() -> None:
+    metrics = compute_metrics(
+        (
+            _trace(final_run_state="completed"),
+            _trace(final_run_state="failed"),
+            _trace(final_run_state="escalated"),
+            _trace(final_run_state="completed"),
+        )
+    )
+    assert metrics.failure_rate == 0.5
+    assert metrics.failure_rate == metrics.failure_count / metrics.run_count
+
+
+def test_average_graph_depth_is_execution_record_count_averaged() -> None:
+    record = StateExecutionRecord(
+        state_name="x", inputs={}, outputs={}, metrics={}, success=True, at=_NOW
+    )
+    metrics = compute_metrics(
+        (
+            _trace(execution_records=(record, record, record)),
+            _trace(execution_records=(record,)),
+        )
+    )
+    assert metrics.average_graph_depth == 2.0

@@ -60,6 +60,13 @@ from aurum_core.decision_graph.engine import (
     UnknownStateError,
     run_graph,
 )
+from aurum_core.decision_graph.explainability import (
+    ExplanationCategory,
+    ExplanationEntry,
+    GraphExplanation,
+    explain_execution,
+    explanation_entry_sort_key,
+)
 from aurum_core.decision_graph.identifiers import derive_plan_hash
 from aurum_core.decision_graph.observability import (
     GraphMetrics,
@@ -78,6 +85,10 @@ from aurum_core.decision_graph.plan import (
     InvalidExecutionPlanError,
     build_execution_plan,
 )
+from aurum_core.decision_graph.provenance import (
+    DecisionProvenance,
+    build_decision_provenance,
+)
 from aurum_core.decision_graph.recovery import (
     InvalidRecoveryPolicyError,
     RecoveryPolicy,
@@ -90,6 +101,17 @@ from aurum_core.decision_graph.registry import (
     NodeRegistry,
     UnknownHandlerError,
     build_node_registry,
+)
+from aurum_core.decision_graph.replay import (
+    ReplayEvent,
+    ReplayEventKind,
+    ReplayResult,
+    replay_event_sort_key,
+    replay_trace,
+)
+from aurum_core.decision_graph.reports import (
+    GraphExecutionReport,
+    build_execution_report,
 )
 from aurum_core.decision_graph.state_machine import (
     ALL_RUN_STATES,
@@ -115,6 +137,8 @@ from aurum_core.decision_graph.trace import (
     ExecutionError,
     ExecutionTrace,
     RecoveryAttempt,
+    StateExecutionRecord,
+    VerificationSnapshot,
 )
 from aurum_core.decision_graph.transitions import (
     AmbiguousTransitionError,
@@ -132,11 +156,18 @@ from aurum_core.decision_graph.verification import (
     run_verification,
     verification_check_result_sort_key,
 )
+from aurum_core.decision_graph.visualization import (
+    render_escalation_path,
+    render_execution_path,
+    render_recovery_path,
+    render_static_graph,
+)
 
 __all__ = [
     "ALL_RUN_STATES",
     "COMPLETE_SENTINEL",
     "AmbiguousTransitionError",
+    "DecisionProvenance",
     "DecisionTraceEntry",
     "DependencyEdge",
     "DependencyGraph",
@@ -145,7 +176,11 @@ __all__ = [
     "ExecutionError",
     "ExecutionPlan",
     "ExecutionTrace",
+    "ExplanationCategory",
+    "ExplanationEntry",
     "GraphExecutionError",
+    "GraphExecutionReport",
+    "GraphExplanation",
     "GraphMetrics",
     "IllegalRunTransitionError",
     "InvalidDependencyGraphError",
@@ -160,9 +195,13 @@ __all__ = [
     "RecoveryPolicy",
     "RecoveryStep",
     "RecoveryStepKind",
+    "ReplayEvent",
+    "ReplayEventKind",
+    "ReplayResult",
     "RetryPolicy",
     "RunState",
     "StateDefinition",
+    "StateExecutionRecord",
     "StateHandler",
     "StateMachine",
     "StateOutcome",
@@ -178,10 +217,13 @@ __all__ = [
     "VerificationCheck",
     "VerificationCheckResult",
     "VerificationReport",
+    "VerificationSnapshot",
     "assert_legal_run_transition",
+    "build_decision_provenance",
     "build_dependency_graph",
     "build_execution_context",
     "build_execution_plan",
+    "build_execution_report",
     "build_failure_outcome",
     "build_node_registry",
     "build_state_definition",
@@ -190,9 +232,17 @@ __all__ = [
     "compute_metrics",
     "dependency_edge_sort_key",
     "derive_plan_hash",
+    "explain_execution",
+    "explanation_entry_sort_key",
     "is_terminal",
     "next_recovery_step",
     "node_runtime_stats_sort_key",
+    "render_escalation_path",
+    "render_execution_path",
+    "render_recovery_path",
+    "render_static_graph",
+    "replay_event_sort_key",
+    "replay_trace",
     "run_graph",
     "run_verification",
     "state_definition_sort_key",
