@@ -26,9 +26,11 @@ from aurum_core.marketdata.adapters import (
 )
 from aurum_core.marketdata.candles import (
     CURRENT_CANDLE_BUILD_VERSION,
+    DAILY_TIMEFRAME,
     TIMEFRAME_SECONDS,
     CandleBuildSummary,
     build_candles,
+    build_daily_candles,
 )
 from aurum_core.marketdata.ingestion import (
     ImportBatchSummary,
@@ -70,6 +72,7 @@ from aurum_core.marketdata.replay import HistoricalReplayer, ReplaySummary
 __all__ = [
     "CURRENT_CANDLE_BUILD_VERSION",
     "CURRENT_NORMALISATION_VERSION",
+    "DAILY_TIMEFRAME",
     "SUPPORTED_TIMEFRAMES",
     "TIMEFRAME_SECONDS",
     "AdapterCapabilities",
@@ -101,6 +104,7 @@ __all__ = [
     "UnsupportedTimeframeError",
     "VendorAdapterUnavailableError",
     "build_candles",
+    "build_daily_candles",
     "build_market_view",
     "check_duplicate_candles",
     "check_invalid_ohlc_candles",

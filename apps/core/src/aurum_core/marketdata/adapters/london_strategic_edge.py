@@ -1,126 +1,174 @@
-"""Adapter boundary for "London Strategic Edge" (task-specified vendor).
+"""Live adapter for "London Strategic Edge" — the L0-L1-L2 pipeline's real
+`HistoricalMarketDataAdapter` implementation (Milestone 65).
 
-**Naming ambiguity, disclosed up front:** this repository's own
-documentation already uses the exact phrase "London Strategic Edge" for
-something else — `docs/01-vision-and-scope.md` PD-08: a *provisional,
-unconfirmed trading-bias concept* ("any London/NY-open bias"), explicitly
-marked "nothing may depend on it", and unrelated to market-data vendor
-selection (B-01). Independent research for this milestone found a real,
-separate entity of the same name: londonstrategicedge.com, a market-data
-platform publishing a REST/WebSocket API and an MIT-licensed Python
-client, `lse-data` (confirmed installable on PyPI). This module treats
-*that* entity as the vendor, per this milestone's explicit instruction to
-build a London-Strategic-Edge adapter — but the PD-08 collision is real
-and should be resolved by whoever owns `docs/01` (confirm whether PD-08
-and this vendor are the same referent, and if so, update PD-08's wording
-— see the Milestone 2 completion report).
+**History, since this module's identity has evolved across three
+milestones**: Milestone 2 built this as an adapter-*boundary* only
+(structurally present, satisfying `HistoricalMarketDataAdapter`, but every
+data-fetching call failed closed) because the vendor's base URL, response
+schema, and wire-level numeric precision were all unconfirmed. Milestone 6
+re-verified the vendor was real but changed nothing about that blocker.
+Milestone 23/ADR-0024 then built a **separate, sibling module**
+(`dataset_vendor_lse.py`) for the dataset-certification pipeline only,
+using a live, human-directed, read-only investigation to resolve exactly
+those unknowns — but deliberately left *this* module (the live pipeline's
+own adapter) untouched, since that milestone's own scope was the
+certification pipeline, not this one. Milestone 64 formally confirmed
+London Strategic Edge as Aurum's selected primary Version-1 provider
+(`docs/06` §13). This milestone (65) is the first to apply that
+investigation's findings to *this* module: the live pipeline's adapter is
+now real.
 
-**Why this adapter cannot fetch real data (the actual blocker):**
+**What this module still does not do**: implement streaming (scaffolding
+only exists in `dataset_vendor_lse.open_stream`, untouched here), decide
+B-08 (session/timezone — UTC remains this adapter family's own documented
+assumption, not vendor-confirmed), or change anything about
+`dataset_vendor_lse.py`'s own certification pipeline. The two modules
+share low-level mechanics (`_lse_http.py`: HTTP retry/backoff, timestamp
+parsing, the confirmed XAU/USD precision correction) but remain separate,
+purpose-built ingestion paths feeding separate downstream pipelines — see
+`_lse_http.py`'s own module docstring.
 
-1. B-01 ("confirmed data vendor") is unresolved, and PD-08 explicitly
-   states nothing may depend on "London Strategic Edge" — so nothing
-   downstream of this module may treat it as the confirmed vendor even
-   once wired up.
-2. The vendor's public API documentation page
-   (londonstrategicedge.com/api-documentation/) is a navigation shell: it
-   names capabilities ("historical candles at fourteen resolutions...")
-   but discloses no base URL, no REST endpoint paths, no response JSON
-   schema, no rate limits, no pagination cursor mechanics, and no error
-   envelope. The `lse-data` PyPI package's own README (re-verified for
-   real, Milestone 6 — live web fetch, not assumed stale) additionally
-   confirms concrete method signatures: `candles(symbol, timeframe,
-   start=None, end=None, limit=None, order=None)`, `history(symbol,
-   timeframe=None, start=None)` (bulk Parquet/DataFrame export),
-   `stream(symbols, start=None)`/`stream_async`/`subscribe`/`unsubscribe`
-   (WebSocket), `catalog(category=None)` (22,000+ instrument listing),
-   `LSEError` with `.status`/`.message`, a CLI (`lse auth <key>`, `lse
-   stream <symbols>`), resolution strings (`1s,5s,15s,30s,1m,3m,5m,15m,
-   30m,1h,4h,1d,1w,1mo`), and `LSE(api_key=...)`/`LSE_API_KEY` auth —
-   but still not a single raw HTTP endpoint path or the wire-level JSON
-   field types behind any of these methods.
-3. Critically for ADR-0003 ("no float anywhere in a Price's construction
-   path"): whether the vendor's raw JSON represents prices as decimal
-   *strings* (safe to parse exactly) or the `lse-data` SDK's own parsed
-   Python objects use `float` internally is **not documented anywhere
-   public**. Building against the SDK's parsed objects without that
-   guarantee risks silently violating ADR-0003; building raw HTTP calls
-   against a guessed base URL/path would be fabricating an endpoint,
-   which this milestone's instructions explicitly forbid.
-4. **New finding, Milestone 6**: the README's only confirmed commodities
-   symbol example is `"GC"` (gold, via the Commitment-of-Traders `cot()`
-   endpoint) — never `"XAU/USD"`. This adapter's own
-   `symbol_format_example` below has assumed `"XAU/USD"` since Milestone
-   2, by pattern inference from confirmed forex-pair examples
-   (`"BTC/USD"`, `"EUR/USD"`), not from any gold-specific example. `GC`
-   -style COT positioning data is not necessarily the same product as a
-   spot/candle price feed at all — this is now a *specifically*
-   unconfirmed assumption, not merely "gold coverage in general is
-   unconfirmed" as previously recorded.
-5. No API key is available in this environment — nothing here could be
-   integration-tested against the live service even if 1-4 were
-   resolved, and creating a real account on a third-party service on
-   the user's behalf is outside what this milestone authorizes without
-   explicit confirmation.
+**Numeric safety (ADR-0003)**: every wire numeric is parsed via
+`_lse_http.request_json`'s `json.loads(..., parse_float=Decimal)` — a
+Python `float` is never constructed for a price, even transiently.
+`HistoricalBar.open`/`high`/`low`/`close` (this Protocol's own contract)
+carry the resulting value as a plain decimal *string*, never a float;
+`raw_payload` preserves every field as a string too (never a `Decimal` or
+`int`), matching `FixtureFileAdapter`'s own convention and keeping the L0
+audit trail exactly reproducible without depending on JSONB's ability to
+round-trip a `Decimal`.
 
-Given 1-5, this module implements the adapter *boundary* only (satisfies
-`HistoricalMarketDataAdapter`, declares real capabilities sourced from
-the public docs above) and fails closed, loudly and specifically, on
-every data-fetching call — never a silent fallback, never a fabricated
-response (docs/02 P-11, P-08). See `VendorAdapterUnavailableError`'s
-message below for the exact, user-facing reason.
+**The confirmed XAU/USD correction, reused not reinvented**: `XAU/USD`
+candle values on this vendor carry IEEE-754 float round-trip noise on the
+wire (~13-25% of values, ADR-0024) from the vendor's own server-side
+aggregation — not present in the underlying tick tape, and every noisy
+value rounds unambiguously to an exact 3-decimal-place value. This module
+applies the identical, already-proven `_lse_http.normalize_lse_price`
+correction to the top-level `open`/`high`/`low`/`close` fields (the ones
+L1 `normalisation.py` actually parses into a `Price`) before they are
+handed to `ingest_historical_bars` — `raw_payload` keeps the vendor's
+original, uncorrected value, preserving "vendor records exactly as
+received" (docs/04 §1) for lineage/audit, while the L1-consumable fields
+are never allowed to carry a known, already-diagnosed defect forward.
 """
 
+from __future__ import annotations
+
+import time
 from collections.abc import Iterator
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
+from decimal import Decimal
 
+from aurum_core.common.time import require_utc
+from aurum_core.marketdata._lse_http import (
+    normalize_lse_price,
+    parse_lse_timestamp,
+    request_json,
+)
 from aurum_core.marketdata.adapters.base import (
+    SUPPORTED_TIMEFRAMES,
     AdapterCapabilities,
     HistoricalBar,
     VendorAdapterUnavailableError,
 )
+from aurum_core.marketdata.instrument_registry import (
+    UnknownInstrumentError,
+    get_instrument_metadata,
+)
 
-_ADAPTER_VERSION = "0.0.0-unverified"
+_ADAPTER_VERSION = "1.0.0"
 _VENDOR_ID = "london_strategic_edge"
 
-_BLOCKED_REASON = (
-    "London Strategic Edge historical-bar ingestion is not implemented: "
-    "(1) B-01 (confirmed data vendor) is unresolved and PD-08 explicitly "
-    "states nothing may depend on 'London Strategic Edge' (docs/01 §4, §7); "
-    "(2) the vendor's public API documentation discloses capabilities but "
-    "not a base URL, endpoint paths, or response JSON schema; (3) the "
-    "'lse-data' SDK's numeric precision (float vs exact decimal string) is "
-    "not publicly documented and cannot be verified without live "
-    "credentials, risking an ADR-0003 (no-float) violation if assumed; "
-    "(4) the only confirmed commodities symbol example is 'GC' (Milestone "
-    "6 re-verification), never 'XAU/USD' — this adapter's own "
-    "symbol_format_example is an unconfirmed assumption, not a verified "
-    "gold spot-feed convention; (5) no API key is configured/available in "
-    "this environment. Building an HTTP client against a guessed endpoint "
-    "or trusting unverified SDK float parsing would both violate this "
-    "project's 'do not fabricate endpoints or payloads' instruction. See "
-    "the Milestone 2 and Milestone 6 completion reports for the full "
-    "analysis and what unblocking this requires."
+BASE_URL = "https://api.londonstrategicedge.com/vault"
+"""Confirmed directly against the live service (ADR-0024) — the identical
+base URL `dataset_vendor_lse.BASE_URL` uses for the certification
+pipeline. Duplicated as a constant (not imported cross-module) since the
+two adapters are deliberately independent ingestion paths — see this
+module's own docstring."""
+
+_USER_AGENT = "aurum-core-marketdata-adapter-lse/1.0 (+internal, live-l0-l1-l2)"
+
+_VENDOR_SUPPORTED_RESOLUTIONS: tuple[str, ...] = (
+    "1s",
+    "5s",
+    "15s",
+    "30s",
+    "1m",
+    "3m",
+    "5m",
+    "15m",
+    "30m",
+    "1h",
+    "4h",
+    "1d",
+    "1w",
+    "1mo",
+)
+"""The vendor's own full, confirmed resolution vocabulary (`docs/06` §3,
+§11) — kept only as documentation of what the *vendor* advertises. What
+this *adapter* actually declares via `capabilities.supported_resolutions`
+is narrower (`SUPPORTED_TIMEFRAMES`): the resolutions this implementation
+is actually prepared to request/translate, matching docs/04 §2's
+"declared, not assumed" capability rule now that this adapter is real
+rather than boundary-only."""
+
+
+def _sleep(seconds: float) -> None:
+    time.sleep(seconds)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class LondonStrategicEdgeConfig:
+    """Configuration for the live-pipeline adapter. `api_key=None` is a
+    legal, constructible state (the adapter remains structurally present
+    and declares real capabilities, docs/04 §2) — only an actual
+    `fetch_historical_bars` call without a configured key fails closed,
+    matching this adapter family's existing "fail at the point of use,
+    not at construction" convention. Never reads an environment variable
+    or config object directly (e.g. from
+    `common.config.get_settings().marketdata_lse_api_key`) — that
+    resolution is the caller's job, keeping this a pure, easily-mocked
+    unit, the same discipline `dataset_vendor_lse.
+    LondonStrategicEdgeDatasetConfig` already established."""
+
+    api_key: str | None = None
+    base_url: str = BASE_URL
+    request_timeout_seconds: float = 30.0
+    page_limit: int = 5000
+    max_retries: int = 5
+    retry_base_delay_seconds: float = 1.0
+    retry_max_delay_seconds: float = 60.0
+
+    def __post_init__(self) -> None:
+        if self.api_key is not None and not self.api_key.strip():
+            raise ValueError("api_key must be a non-empty string when provided")
+        if not (0 < self.page_limit <= 5000):
+            raise ValueError(
+                "page_limit must be in (0, 5000] (the vendor's own confirmed "
+                "per-call row cap, ADR-0024)"
+            )
+        if self.max_retries < 0:
+            raise ValueError("max_retries must be >= 0")
+        if self.request_timeout_seconds <= 0:
+            raise ValueError("request_timeout_seconds must be > 0")
+
+
+_MISSING_KEY_REASON = (
+    "London Strategic Edge historical-bar ingestion requires a configured "
+    "api_key (AURUM_MARKETDATA_LSE_API_KEY / LondonStrategicEdgeConfig."
+    "api_key) — none was supplied. This adapter is otherwise fully "
+    "implemented (Milestone 65, ADR-0024's confirmed base URL/schema/"
+    "precision-correction) — the only remaining gap is a credential, "
+    "supplied by the caller at fetch time, never read from the "
+    "environment by this module itself."
 )
 
 
-@dataclass(frozen=True, slots=True)
-class LondonStrategicEdgeConfig:
-    """Configuration the adapter would need if the blocker above is ever
-    resolved. Carried now so the config/wiring surface exists
-    (`AURUM_MARKETDATA_LSE_API_KEY`, `common.config.Settings.
-    marketdata_lse_api_key`) without pretending the adapter can use it
-    yet."""
-
-    api_key: str | None = None
-
-
 class LondonStrategicEdgeAdapter:
-    """Adapter boundary only — see module docstring. Structurally present
-    (satisfies `HistoricalMarketDataAdapter`, declares real, publicly-
-    sourced capabilities) but not reachable from any default ingestion
-    path, and every data-fetching method fails closed and explicitly.
-    """
+    """Real `HistoricalMarketDataAdapter` implementation for London
+    Strategic Edge (Milestone 65). See module docstring for the full
+    history and scope boundary against `dataset_vendor_lse.py`."""
 
     def __init__(self, config: LondonStrategicEdgeConfig | None = None) -> None:
         self._config = config or LondonStrategicEdgeConfig()
@@ -130,39 +178,149 @@ class LondonStrategicEdgeAdapter:
         return AdapterCapabilities(
             vendor_id=_VENDOR_ID,
             adapter_version=_ADAPTER_VERSION,
-            # Confirmed by the vendor's own public docs / lse-data README
-            # (see module docstring) — not fabricated, but also not
-            # exercised: `supports_*` here describes the vendor's
-            # advertised capability, not this adapter's ability to use it.
-            supports_ticks=True,
+            supports_ticks=False,  # this adapter fetches candles only
             supports_historical_bars=True,
-            supported_resolutions=(
-                "1s",
-                "5s",
-                "15s",
-                "30s",
-                "1m",
-                "3m",
-                "5m",
-                "15m",
-                "30m",
-                "1h",
-                "4h",
-                "1d",
-                "1w",
-                "1mo",
-            ),
-            # Unconfirmed (module docstring point 4): pattern-inferred
-            # from confirmed forex examples, never a verified gold-
-            # specific example. The vendor's only confirmed commodities
-            # example is "GC" (COT positioning data, not necessarily the
-            # same product as a spot/candle feed).
-            symbol_format_example="XAU/USD",
+            # What this implementation actually fetches/translates, not
+            # the vendor's full advertised superset (see
+            # `_VENDOR_SUPPORTED_RESOLUTIONS`'s own docstring).
+            supported_resolutions=SUPPORTED_TIMEFRAMES,
+            symbol_format_example="XAU/USD",  # confirmed, ADR-0024
             is_synthetic=False,
         )
 
     def fetch_historical_bars(
         self, *, instrument: str, resolution: str, start: datetime, end: datetime
     ) -> Iterator[HistoricalBar]:
-        raise VendorAdapterUnavailableError(_BLOCKED_REASON)
-        yield  # pragma: no cover - makes this a generator function, unreachable
+        if self._config.api_key is None:
+            raise VendorAdapterUnavailableError(_MISSING_KEY_REASON)
+        if resolution not in SUPPORTED_TIMEFRAMES:
+            raise ValueError(
+                f"resolution {resolution!r} is not supported "
+                f"({SUPPORTED_TIMEFRAMES})"
+            )
+        require_utc(start, field_name="start")
+        require_utc(end, field_name="end")
+        if end <= start:
+            raise ValueError(f"end ({end}) must be after start ({start})")
+
+        try:
+            instrument_metadata = get_instrument_metadata(instrument)
+        except UnknownInstrumentError as exc:
+            raise VendorAdapterUnavailableError(
+                f"no registered instrument_registry metadata for "
+                f"{instrument!r} — register it (with a {_VENDOR_ID!r} "
+                f"provider_symbol_map entry) before fetching"
+            ) from exc
+        provider_symbol = instrument_metadata.provider_symbol_map.get(_VENDOR_ID)
+        if provider_symbol is None:
+            raise VendorAdapterUnavailableError(
+                f"{instrument!r}'s registered instrument metadata has no "
+                f"{_VENDOR_ID!r} provider_symbol_map entry"
+            )
+
+        yield from self._iter_pages(
+            instrument=instrument,
+            provider_symbol=provider_symbol,
+            resolution=resolution,
+            start=start,
+            end=end,
+        )
+
+    def _iter_pages(
+        self,
+        *,
+        instrument: str,
+        provider_symbol: str,
+        resolution: str,
+        start: datetime,
+        end: datetime,
+    ) -> Iterator[HistoricalBar]:
+        """Paginated `[start, end)` download — `end` exclusive, confirmed
+        directly against the live endpoint (ADR-0024). Advancing `start`
+        to one second past the last returned bar's timestamp is a
+        confirmed gap-free, overlap-free page-advance rule for every
+        timeframe this adapter supports (cadence >= 1 minute here)."""
+        assert self._config.api_key is not None  # guarded by the caller
+        cursor = start
+        position = 0
+        while cursor < end:
+            params = {
+                "symbol": provider_symbol,
+                "timeframe": resolution,
+                "start": cursor.strftime("%Y-%m-%dT%H:%M:%S"),
+                "end": end.strftime("%Y-%m-%dT%H:%M:%S"),
+                "order": "asc",
+                "limit": str(self._config.page_limit),
+            }
+            rows = request_json(
+                base_url=self._config.base_url,
+                path="/candles",
+                params=params,
+                api_key=self._config.api_key,
+                user_agent=_USER_AGENT,
+                timeout_seconds=self._config.request_timeout_seconds,
+                max_retries=self._config.max_retries,
+                retry_base_delay_seconds=self._config.retry_base_delay_seconds,
+                retry_max_delay_seconds=self._config.retry_max_delay_seconds,
+                sleep_fn=_sleep,
+            )
+            if not rows:
+                break
+
+            last_ts_in_page: datetime | None = None
+            for row in rows:
+                position += 1
+                bar = _build_historical_bar(
+                    row,
+                    instrument=instrument,
+                    resolution=resolution,
+                    position=position,
+                )
+                yield bar
+                last_ts_in_page = (
+                    bar.open_time
+                    if last_ts_in_page is None
+                    else max(last_ts_in_page, bar.open_time)
+                )
+
+            if last_ts_in_page is None or len(rows) < self._config.page_limit:
+                break
+            cursor = last_ts_in_page + timedelta(seconds=1)
+
+
+def _build_historical_bar(
+    row: dict[str, object], *, instrument: str, resolution: str, position: int
+) -> HistoricalBar:
+    open_time = parse_lse_timestamp(str(row["ts"]))
+    open_d = Decimal(str(row["open"]))
+    high_d = Decimal(str(row["high"]))
+    low_d = Decimal(str(row["low"]))
+    close_d = Decimal(str(row["close"]))
+
+    open_n = normalize_lse_price(instrument, open_d)
+    high_n = normalize_lse_price(instrument, high_d)
+    low_n = normalize_lse_price(instrument, low_d)
+    close_n = normalize_lse_price(instrument, close_d)
+
+    volume = row.get("volume")
+
+    # Vendor records exactly as received (docs/04 §1): every field kept as
+    # a plain string, uncorrected — never a Decimal/int (JSONB round-trip
+    # safety) and never the corrected price (the correction is disclosed,
+    # auditable metadata on this bar's *L1-consumable* fields only, never
+    # silently baked into the "as received" record).
+    raw_payload = {key: str(value) for key, value in row.items()}
+
+    return HistoricalBar(
+        vendor=_VENDOR_ID,
+        instrument=instrument,
+        resolution=resolution,
+        open_time=open_time,
+        open=str(open_n),
+        high=str(high_n),
+        low=str(low_n),
+        close=str(close_n),
+        volume=str(volume) if volume is not None else None,
+        raw_payload=raw_payload,
+        vendor_sequence=str(position),
+    )

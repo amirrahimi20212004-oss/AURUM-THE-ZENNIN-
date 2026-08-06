@@ -9,10 +9,20 @@ interval" integrity finding instead, `marketdata.integrity`). Candle
 identity is `ADR-0009`'s `candle_id`, which embeds `candle_build_version`
 so a rebuild (docs/04 §8) always produces new rows, never mutates
 existing ones.
+
+`build_daily_candles` (Milestone 65) is a **separate, dedicated function**
+for the `"D"` timeframe, applying `docs/07-sessions-and-time.md` §9's
+already-decided daily-candle boundary (17:00 `America/New_York`,
+DST-aware) — a non-uniform window (23 or 25 hours, not a fixed 24, on the
+two annual US DST-transition dates), incompatible with `build_candles`'s
+fixed-epoch-modulus windowing. The five timeframes `build_candles` already
+builds are entirely unmodified by its existence.
 """
 
+import bisect
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from aurum_contracts import Price
 from sqlalchemy import select
@@ -31,6 +41,24 @@ TIMEFRAME_SECONDS: dict[str, int] = {
     "1h": 3600,
     "4h": 14400,
 }
+
+DAILY_TIMEFRAME = "D"
+"""Matches `aurum_contracts.events._Timeframe`'s existing `"D"` literal
+(already approved, unmodified since before this platform's daily-boundary
+decision existed — see `adapters/base.py`'s own historical note) — never
+`dataset_contract.DATASET_TIMEFRAME_SECONDS`'s unrelated `"1d"` key, which
+is a second, independent, provisional convention scoped only to the
+historical-import/certification surface (`docs/36` §9) and must never be
+read back onto this, the live pipeline."""
+
+_NY_TZ = ZoneInfo("America/New_York")
+_DAILY_CLOSE_LOCAL_HOUR = 17
+"""`docs/07-sessions-and-time.md` §9's decided daily-candle boundary:
+daily candles close at 17:00 `America/New_York` local time, converted to
+UTC per the active US DST rule for that date (22:00 UTC during EST, 21:00
+UTC during EDT) — this milestone (65) is that decision's own anticipated
+"small, well-defined follow-up" (§9's own words), applying it for the
+first time."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -215,3 +243,136 @@ def _min_price(bars: list[NormalisedBar], mantissa_attr: str, scale_attr: str) -
     common_scale = max(price.scale for price in candidates)
     best = min(candidates, key=lambda price: price.rescaled_mantissa(common_scale))
     return best
+
+
+def _daily_close_instant(local_date: date) -> datetime:
+    """The UTC instant for 17:00 `America/New_York` local time on
+    `local_date` — `docs/07` §9's decided daily-candle boundary,
+    DST-aware via `zoneinfo` (no manual DST-date table)."""
+    local_close = datetime(
+        local_date.year,
+        local_date.month,
+        local_date.day,
+        _DAILY_CLOSE_LOCAL_HOUR,
+        0,
+        0,
+        tzinfo=_NY_TZ,
+    )
+    return local_close.astimezone(UTC)
+
+
+def _daily_window_boundaries(start: datetime, end: datetime) -> list[datetime]:
+    """Every daily-close instant needed to bucket `[start, end)` into
+    whole daily windows, plus a two-day buffer on each side (comfortably
+    wider than the +/-1 hour a DST transition could ever shift a
+    boundary by), sorted ascending."""
+    first_date = (start - timedelta(days=2)).date()
+    last_date = (end + timedelta(days=2)).date()
+    boundaries: list[datetime] = []
+    current = first_date
+    while current <= last_date:
+        boundaries.append(_daily_close_instant(current))
+        current += timedelta(days=1)
+    return boundaries
+
+
+def _bucket_bars_by_daily_window(
+    bars: list[NormalisedBar], *, start: datetime, end: datetime
+) -> dict[tuple[datetime, datetime], list[NormalisedBar]]:
+    """Assigns each bar to the half-open daily window `[open, close)` it
+    falls in. A bar whose `open_time` lands exactly on a daily-close
+    instant belongs to the window it *opens* (the day starting there),
+    not the one it closes — `bisect_right` gives exactly this half-open
+    semantics."""
+    boundaries = _daily_window_boundaries(start, end)
+    windows: dict[tuple[datetime, datetime], list[NormalisedBar]] = {}
+    for bar in bars:
+        idx = bisect.bisect_right(boundaries, bar.open_time)
+        if idx == 0 or idx >= len(boundaries):
+            continue  # outside the buffered range — defensive, not expected
+        window_open = boundaries[idx - 1]
+        window_close = boundaries[idx]
+        windows.setdefault((window_open, window_close), []).append(bar)
+    return windows
+
+
+def build_daily_candles(
+    *,
+    instrument: str,
+    source_resolution: str = "1h",
+    start: datetime,
+    end: datetime,
+    candle_build_version: str = CURRENT_CANDLE_BUILD_VERSION,
+) -> CandleBuildSummary:
+    """Build `"D"` candles for `[start, end)` by aggregating L1
+    `normalised_bars` at `source_resolution` (`"1h"` by default — the
+    finest granularity this platform ingests that evenly tiles a 24-hour
+    day) using `docs/07` §9's decided, DST-aware daily boundary. See this
+    module's own docstring for why this is a dedicated function rather
+    than a `build_candles` parameterisation: the window length is
+    non-uniform (23 or 25 hours, not a fixed 24, twice a year), so the
+    expected bar count is computed per-window rather than assumed
+    constant — everything else (idempotent rebuild via `_build_one_window`,
+    "never fabricate a candle from a partial window") is identical.
+    """
+    if source_resolution not in TIMEFRAME_SECONDS:
+        raise ValueError(
+            f"source_resolution {source_resolution!r} not supported "
+            f"({sorted(TIMEFRAME_SECONDS)})"
+        )
+    source_seconds = TIMEFRAME_SECONDS[source_resolution]
+
+    ensure_transformation_version(
+        module="marketdata",
+        transformation_name="daily_candle_builder",
+        version=candle_build_version,
+        description="L1->L2 daily candle aggregation, docs/07 §9's 17:00 "
+        "America/New_York (DST-aware) boundary.",
+    )
+
+    with session_scope() as session:
+        source_bars = (
+            session.execute(
+                select(NormalisedBar)
+                .where(
+                    NormalisedBar.instrument == instrument,
+                    NormalisedBar.resolution == source_resolution,
+                    NormalisedBar.open_time >= start,
+                    NormalisedBar.open_time < end,
+                )
+                .order_by(NormalisedBar.open_time)
+            )
+            .scalars()
+            .all()
+        )
+
+    windows = _bucket_bars_by_daily_window(list(source_bars), start=start, end=end)
+
+    windows_considered = candles_built = windows_incomplete = 0
+    for window_open, window_close in sorted(windows):
+        if window_close > end:
+            continue  # window not fully within the requested build range
+        windows_considered += 1
+        bars = sorted(windows[(window_open, window_close)], key=lambda b: b.open_time)
+        expected_bars = int(
+            (window_close - window_open).total_seconds() // source_seconds
+        )
+        if expected_bars == 0 or len(bars) != expected_bars:
+            windows_incomplete += 1
+            continue  # partial window: never fabricate a candle from it
+
+        if _build_one_window(
+            instrument=instrument,
+            target_timeframe=DAILY_TIMEFRAME,
+            window_open=window_open,
+            window_close=window_close,
+            bars=bars,
+            candle_build_version=candle_build_version,
+        ):
+            candles_built += 1
+
+    return CandleBuildSummary(
+        windows_considered=windows_considered,
+        candles_built=candles_built,
+        windows_incomplete=windows_incomplete,
+    )

@@ -13,7 +13,6 @@ from aurum_core.marketdata import (
     FixtureFileAdapter,
     HistoricalMarketDataAdapter,
     LondonStrategicEdgeAdapter,
-    LondonStrategicEdgeConfig,
     VendorAdapterUnavailableError,
 )
 
@@ -125,27 +124,13 @@ def test_fixture_adapter_is_deterministic_across_calls() -> None:
     assert _fetch() == _fetch()
 
 
-def test_london_strategic_edge_adapter_raises_deterministically_on_fetch() -> None:
+def test_london_strategic_edge_adapter_raises_without_configured_key() -> None:
+    """Milestone 65: the adapter is now real, but fails closed —
+    deterministically, without any network call — when no api_key is
+    configured. See `test_marketdata_adapters_london_strategic_edge.py`
+    for this adapter's real-fetch behaviour (mocked HTTP)."""
     adapter = LondonStrategicEdgeAdapter()
-    with pytest.raises(VendorAdapterUnavailableError, match="B-01"):
-        list(
-            adapter.fetch_historical_bars(
-                instrument="XAU/USD",
-                resolution="1m",
-                start=datetime(2024, 1, 2, tzinfo=UTC),
-                end=datetime(2024, 1, 2, 1, tzinfo=UTC),
-            )
-        )
-
-
-def test_london_strategic_edge_adapter_raises_regardless_of_configured_key() -> None:
-    """Never a silent, fabricated success even if an API key is present
-    — the blocker is the unverified endpoint/precision contract, not
-    merely missing credentials (see module docstring)."""
-    adapter = LondonStrategicEdgeAdapter(
-        LondonStrategicEdgeConfig(api_key="some-configured-key")
-    )
-    with pytest.raises(VendorAdapterUnavailableError):
+    with pytest.raises(VendorAdapterUnavailableError, match="api_key"):
         list(
             adapter.fetch_historical_bars(
                 instrument="XAU/USD",

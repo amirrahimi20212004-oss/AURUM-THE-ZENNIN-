@@ -71,7 +71,7 @@ produces) — never silently applied.
 **What is explicitly NOT confirmed, disclosed here rather than guessed
 at**: the vendor's raw candle timestamps carry no explicit timezone
 marker at all on the wire (`"ts": "2026-04-27 00:00:00.000000"`, no `Z`,
-no offset) — `_parse_vendor_timestamp` below assumes UTC, matching the
+no offset) — `_lse_http.parse_lse_timestamp` assumes UTC, matching the
 `lse-data` SDK's own identical behaviour and the near-universal
 convention for this class of vendor, but this is **this adapter's own
 documented assumption, not vendor-published, confirmed documentation**
@@ -94,19 +94,26 @@ Consequences).
 
 from __future__ import annotations
 
-import json
 import time
-import urllib.error
-import urllib.parse
-import urllib.request
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation
 
 from aurum_contracts import Price
 
 from aurum_core.common.eventbus import EventBus
 from aurum_core.common.time import require_utc
+from aurum_core.marketdata._lse_http import (
+    GOLD_CANONICAL_INSTRUMENT,
+    normalize_lse_price,
+    parse_lse_timestamp,
+)
+from aurum_core.marketdata._lse_http import (
+    LSE_XAU_USD_NORMALIZATION_VERSION as LSE_XAU_USD_NORMALIZATION_VERSION,
+)
+from aurum_core.marketdata._lse_http import LSERateLimitError as LSERateLimitError
+from aurum_core.marketdata._lse_http import LSERequestError as LSERequestError
+from aurum_core.marketdata._lse_http import request_json as _shared_request_json
 from aurum_core.marketdata.dataset_certification import (
     DatasetCertificationReport,
     certify_dataset,
@@ -137,32 +144,8 @@ BASE_URL = "https://api.londonstrategicedge.com/vault"
 STREAMING_WS_URL = "wss://data-ws.londonstrategicedge.com"
 _USER_AGENT = "aurum-core-dataset-vendor-lse/1.0 (+internal, historical-only)"
 
-LSE_XAU_USD_NORMALIZATION_VERSION = "LSE_XAU_USD_ROUND_HALF_UP_3DP_v1"
-"""Recorded verbatim on every dataset manifest/certification report this
-module produces for XAU/USD (`dataset_certification.certify_dataset`'s
-`vendor_normalization` parameter) — `None` for every other instrument.
-See the module docstring for the full empirical basis. Bumping this
-version (a genuinely new investigation changing the normalization rule
-itself) automatically changes every subsequently computed
-`dataset_fingerprint` — never a silent behaviour change."""
-
-_XAU_USD_PRECISION = Decimal("0.001")
-_GOLD_CANONICAL_INSTRUMENT = "XAU/USD"
-
 MALFORMED_VENDOR_ROW = "MALFORMED_VENDOR_ROW"
 INSTRUMENT_MISMATCH = "INSTRUMENT_MISMATCH"
-
-
-class LSERateLimitError(RuntimeError):
-    """The vendor responded 429 (rate limited) more times than
-    `LondonStrategicEdgeDatasetConfig.max_retries` allows. Never silently
-    swallowed or retried past that bound — a caller must see this and
-    decide whether to try again later."""
-
-
-class LSERequestError(RuntimeError):
-    """A non-2xx, non-429 HTTP response, or a transport failure that
-    persisted past every retry."""
 
 
 class LondonStrategicEdgeStreamingNotImplementedError(NotImplementedError):
@@ -211,91 +194,27 @@ def _sleep(seconds: float) -> None:
     time.sleep(seconds)
 
 
-def _backoff_delay(
-    config: LondonStrategicEdgeDatasetConfig, attempt: int, *, retry_after: str | None
-) -> float:
-    if retry_after is not None:
-        try:
-            return min(float(retry_after), config.retry_max_delay_seconds)
-        except ValueError:
-            pass
-    delay = config.retry_base_delay_seconds * (2**attempt)
-    return float(min(delay, config.retry_max_delay_seconds))
-
-
 def _request_json(
     *, config: LondonStrategicEdgeDatasetConfig, path: str, params: dict[str, str]
 ) -> list[dict[str, object]]:
-    """One retried, rate-limit-aware GET against the vault. Every numeric
-    wire value is parsed directly to `Decimal` — a Python `float` is
-    never constructed for a price, even transiently (this milestone's
-    "never use float internally" requirement, enforced at the exact
-    point a float could otherwise be born: `json.loads` itself)."""
-    query = urllib.parse.urlencode(params)
-    url = f"{config.base_url}{path}?{query}"
-    attempt = 0
-    while True:
-        request = urllib.request.Request(
-            url, headers={"x-api-key": config.api_key, "User-Agent": _USER_AGENT}
-        )
-        try:
-            with urllib.request.urlopen(
-                request, timeout=config.request_timeout_seconds
-            ) as response:
-                raw = response.read()
-        except urllib.error.HTTPError as exc:
-            retryable = exc.code == 429 or exc.code >= 500
-            if retryable and attempt < config.max_retries:
-                delay = _backoff_delay(
-                    config, attempt, retry_after=exc.headers.get("Retry-After")
-                )
-                _sleep(delay)
-                attempt += 1
-                continue
-            body = exc.read().decode("utf-8", "replace")[:500]
-            if exc.code == 429:
-                raise LSERateLimitError(
-                    f"rate limited after {attempt} retr"
-                    f"{'y' if attempt == 1 else 'ies'}: {body}"
-                ) from exc
-            raise LSERequestError(f"HTTP {exc.code}: {body}") from exc
-        except OSError as exc:
-            if attempt < config.max_retries:
-                delay = _backoff_delay(config, attempt, retry_after=None)
-                _sleep(delay)
-                attempt += 1
-                continue
-            raise LSERequestError(
-                f"request failed after {attempt} retries: {exc}"
-            ) from exc
-        result = json.loads(raw.decode("utf-8"), parse_float=Decimal)
-        if not isinstance(result, list):
-            raise LSERequestError(
-                f"expected a JSON array from {path}, got {type(result).__name__}"
-            )
-        return result
-
-
-def _parse_vendor_timestamp(text: str) -> datetime:
-    """The vendor's raw candle timestamp carries no explicit timezone
-    marker at all (confirmed directly against the raw wire bytes during
-    this module's own investigation). This function's UTC assumption is
-    this **adapter's own documented assumption** — not vendor-published,
-    confirmed documentation — matching the `lse-data` SDK's own identical
-    assumption. See the module docstring."""
-    naive = datetime.strptime(text.strip(), "%Y-%m-%d %H:%M:%S.%f")
-    return naive.replace(tzinfo=UTC)
-
-
-def _normalize_price(canonical_instrument: str, value: Decimal) -> Decimal:
-    """The one, explicitly-scoped normalisation this module ever applies:
-    `XAU/USD` candle prices only, `ROUND_HALF_UP` to 3 decimal places —
-    empirically confirmed (module docstring) to recover this vendor's own
-    exact intended tick, never to alter genuine market information.
-    Every other instrument passes through completely unchanged."""
-    if canonical_instrument != _GOLD_CANONICAL_INSTRUMENT:
-        return value
-    return value.quantize(_XAU_USD_PRECISION, rounding=ROUND_HALF_UP)
+    """Delegates to the shared `_lse_http.request_json` (retry/backoff/
+    rate-limit/decimal-safe-parsing logic, reused by `adapters.
+    london_strategic_edge` too, Milestone 65). `sleep_fn=_sleep` is looked
+    up as a bare name against *this* module's own globals at call time, so
+    `unittest.mock.patch.object(dataset_vendor_lse, "_sleep")` (this
+    module's existing test suite) keeps working unchanged."""
+    return _shared_request_json(
+        base_url=config.base_url,
+        path=path,
+        params=params,
+        api_key=config.api_key,
+        user_agent=_USER_AGENT,
+        timeout_seconds=config.request_timeout_seconds,
+        max_retries=config.max_retries,
+        retry_base_delay_seconds=config.retry_base_delay_seconds,
+        retry_max_delay_seconds=config.retry_max_delay_seconds,
+        sleep_fn=_sleep,
+    )
 
 
 def _price_from_decimal(value: Decimal) -> Price:
@@ -315,7 +234,7 @@ def _build_bar(
 ) -> ImportedBar:
     try:
         raw_ts = str(row["ts"])
-        event_timestamp = _parse_vendor_timestamp(raw_ts)
+        event_timestamp = parse_lse_timestamp(raw_ts)
         row_symbol = str(row["symbol"])
         open_d = Decimal(str(row["open"]))
         high_d = Decimal(str(row["high"]))
@@ -333,10 +252,10 @@ def _build_bar(
             f"the declared canonical_instrument {canonical_instrument!r}"
         )
 
-    open_n = _normalize_price(canonical_instrument, open_d)
-    high_n = _normalize_price(canonical_instrument, high_d)
-    low_n = _normalize_price(canonical_instrument, low_d)
-    close_n = _normalize_price(canonical_instrument, close_d)
+    open_n = normalize_lse_price(canonical_instrument, open_d)
+    high_n = normalize_lse_price(canonical_instrument, high_d)
+    low_n = normalize_lse_price(canonical_instrument, low_d)
+    close_n = normalize_lse_price(canonical_instrument, close_d)
     try:
         mid = PriceQuad(
             open=_price_from_decimal(open_n),
@@ -381,7 +300,7 @@ def _build_bar(
 def _vendor_normalization_for(canonical_instrument: str) -> str | None:
     return (
         LSE_XAU_USD_NORMALIZATION_VERSION
-        if canonical_instrument == _GOLD_CANONICAL_INSTRUMENT
+        if canonical_instrument == GOLD_CANONICAL_INSTRUMENT
         else None
     )
 
