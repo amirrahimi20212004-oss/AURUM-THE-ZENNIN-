@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Document ID | DOC-06 |
-| Status | APPROVED-DRAFT — **B-01 partially resolved** (see §8: vendor identity/candidacy confirmed; live integration NOT confirmed) |
-| Version | 0.1.0 |
+| Status | APPROVED-DRAFT — **London Strategic Edge formally confirmed as Aurum's selected primary Version-1 provider** (Milestone 64, see §13); B-01 materially resolved for historical/dataset-certification import (Milestone 23/ADR-0024, see §12); live/streaming integration still NOT implemented |
+| Version | 0.2.0 |
 | Resolves | B-01 (partially — see §8 acceptance steps for what remains), informs B-02, B-03 |
 | Written | 2026-07-11, during Milestone 3, as the pre-milestone blocker-resolution item its task required |
 
@@ -135,6 +135,69 @@ The user supplied a live LSE API key directly and authorized a read-only, human-
 - **§5 item 4 (XAU/USD coverage) is resolved, and resolved favourably**: `XAU/USD` is confirmed as a genuine spot commodity candle dataset on this vendor (via its own `/vault/catalog` listing), not the `GC` COT-only product §11 worried about. `marketdata.adapters.london_strategic_edge`'s own `symbol_format_example="XAU/USD"` assumption is now independently corroborated for this vendor, though that module itself remains untouched, adapter-boundary-only, for the live pipeline.
 
 **B-01 is materially, though not fully, resolved for Version-1 historical-candle import as of this addendum** (`docs/39` carries the authoritative, current disclosure). It is not closed: no live/streaming integration exists, this vendor's volume semantics remain undocumented, and the investigation's own sample was one ~3-month window for one instrument — not an exhaustive, all-history guarantee.
+
+## 13. Milestone 64 (Vendor Decision Formalization) Addendum (2026-08-06)
+
+ROADMAP.md's M64 task is a business-decision/documentation milestone: formally document and validate Aurum's existing choice of London Strategic Edge (LSE), not reopen vendor selection. No new vendor investigation was performed for this addendum — every fact below is a consolidation of §1–§12 and ADR-0024/`docs/39`, cross-referenced, not re-derived. This addendum does not amend any prior section; it adds a single current-state summary in the same append-only style §11/§12 already established.
+
+### 13.1 Decision
+
+**London Strategic Edge (LSE) is confirmed as Aurum's selected primary Version-1 market data provider**, for historical/dataset-certification ingestion. This ratifies, rather than re-decides, what §8/§12 and ADR-0024 already established: LSE is the only candidate vendor with a real, live-verified integration (§12; `docs/39` §2), and no genuine blocker was found during this review that would prevent it from fulfilling Aurum's documented Version-1 requirements (§13.5/§13.6 list open validation items, not blockers — see §13.7).
+
+This decision covers the **historical/dataset-certification path only** (`dataset_vendor_lse.py`, ADR-0024). It explicitly does **not** yet cover the live L0-L1-L2 streaming path: `marketdata.adapters.london_strategic_edge.LondonStrategicEdgeAdapter` remains the boundary-only stub built in Milestone 2/6, still raising `VendorAdapterUnavailableError` on every data-fetching call by design (§7), pending ROADMAP.md M77 (Live Data Adapter & Signal State Machine).
+
+### 13.2 Why LSE was selected
+
+- The only candidate vendor with a real, live-verified integration (§12; `docs/39` §2) — every other candidate evaluated in `docs/28` (OANDA, Twelve Data, etc.) remains documentation-only, with no credential ever obtained and nothing checked against a real response.
+- Confirmed base URLs, confirmed `/vault/candles` response schema, confirmed `XAU/USD` as a genuine spot commodity dataset (not the `GC` Commitment-of-Traders product §11 worried about), confirmed gap-free/overlap-free pagination semantics (ADR-0024).
+- The one adverse technical finding — IEEE-754 float round-trip noise on ~13–25% of `XAU/USD` candle values — was traced to root cause (this vendor's own server-side OHLC aggregation, not present in the underlying tick tape) and resolved with a deterministic, versioned, audited correction (`ROUND_HALF_UP` to 3 decimal places, `LSE_XAU_USD_NORMALIZATION_VERSION`, ADR-0024) — an investigated and handled data-quality quirk, not a blocker.
+- Free, self-serve API key access, with no procurement or contract friction, matching Aurum's current pre-revenue stage.
+
+### 13.3 Expected data Aurum will consume
+
+- **Instruments**: `XAU/USD` (gold spot), `EUR/USD`, `NAS100/USD` — Aurum's three confirmed Version-1 instruments (`instrument_templates.py`'s `v2-lse-verified` metadata version).
+- **Data shape**: OHLC candle bars via REST `/vault/candles` (`ts, symbol, open, high, low, close, volume`). No bid/ask fields exist on this endpoint (confirmed absent). Volume semantics are undocumented — every LSE-sourced bar carries `volume_type="unknown"`, `volume_value=None` (§12; ADR-0024), which permanently caps certification at `CERTIFIED_WITH_WARNINGS` for this vendor until the vendor confirms otherwise.
+- **Resolutions**: a subset of the vendor's 14 published resolutions (§6); 1m/5m/1h/1d are the timeframes actually tested to date (ADR-0024).
+- **Not yet consumed**: live/streaming ticks. `wss://data-ws.londonstrategicedge.com` is confirmed reachable but unimplemented — `open_stream` raises `LondonStrategicEdgeStreamingNotImplementedError` unconditionally (ADR-0024); this is scaffolding for a future milestone (M77), not a current data source.
+
+### 13.4 Planned integration approach (provider adapter, not hard-coded)
+
+Per docs/04 §2 and PD-09, Aurum's core code never depends on LSE directly, and this decision changes nothing about that. Two separate, deliberately non-unified adapter paths exist and remain the correct design going forward — not a temporary state to merge:
+
+1. **`aurum_core.marketdata.dataset_vendor_lse`** (real, implemented — Milestone 23/ADR-0024): the sole ingestion path for LSE into the dataset-certification pipeline (`dataset_certification`/`dataset_import`). Never imports the `lse-data` PyPI SDK; parses every wire numeric via `json.loads(..., parse_float=Decimal)` so a Python `float` is never constructed for a price, stricter than the vendor's own official SDK.
+2. **`aurum_core.marketdata.adapters.london_strategic_edge.LondonStrategicEdgeAdapter`** (boundary-only stub — Milestone 2/6): implements the vendor-neutral `HistoricalMarketDataAdapter` interface (§7) for the live L0-L1-L2 pipeline. Remains unimplemented by design pending the remaining §8 acceptance steps (session-boundary reconciliation) and ROADMAP.md M77.
+
+Both paths, now and if/when path 2 is ever activated, remain swappable behind their respective interfaces. `FixtureFileAdapter` remains the only adapter any test or ingestion path exercises by default (§7) — this addendum changes nothing about that.
+
+### 13.5 Assumptions requiring later validation (licensing, commercial, technical, operational)
+
+None of the following are new — each restates an already-disclosed open item from §5/§6/`docs/39`, consolidated here as what M64 asks this document to state plainly in one place:
+
+- **Licensing/redistribution terms**: not published anywhere found — genuinely unknown. Must be confirmed directly with the vendor before any redistribution or commercial use, and before relying on this data beyond internal research.
+- **Commercial terms beyond the free tier**: existence, price, and rate limits of any paid tier are unpublished and unconfirmed.
+- **Free-tier rate limits** (10 databank downloads/hour, ≤1,000,000 rows/download — confirmed) have not been validated against Aurum's actual production ingestion cadence at scale.
+- **Volume semantics**: undocumented for this vendor; every LSE-sourced bar is `volume_type="unknown"` until the vendor confirms otherwise.
+- **Timezone/session-boundary convention**: UTC is Aurum's own adapter-side assumption (`_parse_vendor_timestamp`), not vendor-confirmed (B-08 remains open for every vendor, LSE included).
+- **Sample scope**: findings are drawn from one ~3-month window (2026-04 to 2026-07) for `XAU/USD`, with lighter checks on `EUR/USD`/`NAS100/USD` — not an exhaustive, all-history validation. A materially different date range should be spot-checked again before being trusted unconditionally.
+- **SLA, uptime, and support channel**: unpublished, unconfirmed.
+- **Streaming reliability, latency, and reconnect behaviour**: entirely unverified beyond confirming the WebSocket host is reachable.
+- **No stress-testing of the real API has been performed** — retry/backoff/rate-limit handling is proven only against mocked HTTP responses (ADR-0024), deliberately, to avoid inconsiderate use of a small vendor's resources. Real-world behaviour under load remains unvalidated.
+
+### 13.6 Open questions to resolve before further implementation
+
+These gate M77 (live adapter work) and any future commercial commitment — they do not gate this decision itself (§13.7):
+
+1. What are LSE's actual licensing/redistribution terms, and do they support Aurum's intended use (internal research now; potentially productized signals later)?
+2. Does a paid tier exist, and at what rate limits/cost — is the free tier sufficient through Version 1.0, or does scale require a commercial agreement?
+3. What are LSE's actual volume-field semantics, if any — can `CERTIFIED_WITH_WARNINGS` ever be lifted to `CERTIFIED` for this vendor?
+4. Is UTC actually correct for LSE's wire timestamps, or does the vendor apply an undisclosed offset/DST rule? (B-08, still open for every vendor.)
+5. Does the same validation extend to a materially different date range, and as thoroughly to `EUR/USD`/`NAS100/USD` as it was performed for `XAU/USD`?
+6. What are the real-world characteristics of the WebSocket streaming path (uptime, reconnect behaviour, latency) — required before M77 can implement the live adapter for real?
+7. Should a formal (even if free-tier) commercial relationship be documented — is any written terms-of-service acceptance required beyond API-key signup, and has Aurum's intended use been reviewed against it?
+
+### 13.7 Conclusion
+
+No genuine blocker was found during this review that would prevent LSE from fulfilling Aurum's documented Version-1 requirements. Per ROADMAP.md M64: **London Strategic Edge is confirmed as Aurum's selected primary Version-1 market data provider**, on the strength of the evidence in §12/ADR-0024. The items in §13.5/§13.6 are carried forward explicitly as pre-implementation validation work — relevant chiefly to M77 and to any future licensing/commercial step — not as unresolved selection criteria. This addendum changes no code and does not alter the vendor-neutral adapter architecture (§7) in any way.
 
 ---
 *End of DOC-06.*

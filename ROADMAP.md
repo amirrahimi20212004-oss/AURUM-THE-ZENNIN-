@@ -168,16 +168,18 @@ imply.
   decision, decoupled from the engineering work that follows it.
 - **Scope:** Vendor evaluation and selection only; **amending** the
   existing [`docs/06-market-data-vendor-decision.md`](docs/06-market-data-vendor-decision.md)
-  (APPROVED-DRAFT since Milestone 3, but only from public information)
-  with the real, confirmed decision.
-- **Deliverables:** `docs/06` amended and re-approved against a real,
-  contracted vendor.
+  (APPROVED-DRAFT since Milestone 3; already carries live-verified
+  findings from Milestones 6 and 23/ADR-0024) with a consolidated,
+  formal decision record.
+- **Deliverables:** `docs/06` amended with a consolidated decision
+  section: selected provider, rationale, expected data, integration
+  approach, and open assumptions/questions.
 - **Dependencies:** None — this is a decision gate, not engineering.
   It should be pursued starting now, in parallel with everything else
   in this phase.
-- **Acceptance criteria:** A signed vendor relationship exists,
-  supporting both historical purchase (M65) and, eventually, streaming
-  (M76).
+- **Acceptance criteria:** A confirmed, live-verified vendor
+  relationship exists, supporting both historical purchase (M65) and,
+  eventually, streaming (M77).
 
 ### M65 — Historical Data Foundation
 
