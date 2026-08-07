@@ -212,9 +212,23 @@ This is a genuine **"insufficient evidence"** outcome (§9 step 4's own pre-auth
 - **A real, disclosed data-depth gap**, distinct from B-01 (real data source, resolved) and from §3.4's deferred-feature gap (unimplemented inputs): real 1h history simply does not yet span the ~25 days `ema_close_1h`'s own burn-in window needs, on top of an actual evaluation window.
 - **Not attempted, disclosed rather than silently skipped**: `docs/17` §12's labelled-episode agreement (needs a separately-produced hand-labelled episode set this milestone was not asked to build) and robustness-under-RP-perturbation (would itself be an optimisation-flavoured analysis, explicitly out of scope for "a validation milestone, not an optimisation milestone") are both deferred, not silently dropped from the report.
 
+#### 12.4.1 A second, independent reason this verdict holds — regime coverage
+
+**This subsection exists to prevent a specific future misreading.** §12.5 identifies the warm-up shortfall as what blocks a diversity-bearing result, and it is correct that fixing it is necessary. It is **not sufficient**, and someone who backfills history, re-runs the campaign, and sees real regime labels appear could reasonably but wrongly conclude the campaign is now conclusive.
+
+The real Milestone 65 window is **~14 days** (`2026-06-30` – `2026-07-15`). Fourteen days is, at best, a single market regime. A threshold set validated against it would be calibrated on one regime and would carry no evidence at all about its behaviour in the others — which is precisely the failure mode this document's own §5 taxonomy exists to distinguish between (`bull_trend`/`bear_trend`/`bull_expansion`/`bear_expansion`/`compression`/`balanced_range`). A campaign cannot validate a six-regime classifier against data that plausibly contains one.
+
+This is a **distinct** limitation from the warm-up gap, and it **survives fixing it**: a backfill large enough to satisfy `ema_close_1h`'s 600-candle burn-in (~25 additional days) would still leave an evaluation window far too short to observe the full taxonomy. The two constraints compound rather than substitute.
+
+The canonical illustration is Long-Term Capital Management, whose models were calibrated on a long stretch of calm data with no sovereign-default episode in it, and which sized positions as though the unobserved was near-impossible. The failure was not in the mathematics; it was in mistaking "not present in the calibration window" for "unlikely." Restated as this document's own rule: **absence of a regime from the evidence window is not evidence about that regime, and no RP-xx threshold may be promoted on evidence that never contained the conditions it governs.**
+
+Accordingly, §12.5's data-depth requirement should be read as a *floor*, not a sufficient condition. A future campaign that clears the warm-up gate must additionally state, explicitly, which of §5's Tier-A regimes its evidence window actually contained, and must record "insufficient evidence" for every threshold governing a regime the window never produced.
+
 ### 12.5 What would actually let this campaign produce a diversity-bearing result
 
 Not a code change: more real 1h history. `ema_close_1h`'s burn-in needs ~600 1h candles *before* the window being evaluated even starts producing usable classifications — i.e., roughly 25 additional days of real ingestion history beyond what Milestone 65 fetched, for whichever instrument/timeframe is evaluated. `research.regime_validation.build_regime_validation_report` and `scripts/regime_validation_report.py` are both already built to re-run this exact campaign, unmodified, once that history exists — this was designed as a durable, reusable deliverable (matching `marketdata.data_quality_report`'s own Milestone 65 precedent), not a one-off script.
+
+**This is a floor, not a sufficient condition — see §12.4.1.** Clearing the warm-up gate makes classifications *possible*; it does not make the campaign *conclusive*. The evidence window must additionally contain the regimes whose thresholds are being validated, and a window sized only to clear the burn-in will not.
 
 ---
 *End of DOC-10.*
