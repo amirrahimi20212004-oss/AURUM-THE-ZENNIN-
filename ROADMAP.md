@@ -269,19 +269,68 @@ imply.
 
 ### M70 — Backtest Fill Model Finalization
 
-- **Goal:** Fully resolve B-09 (fill model — only partially resolved
-  since Milestone 4).
-- **Scope:** **Amending** [`docs/11-backtest-execution-model.md`](docs/11-backtest-execution-model.md)
-  (APPROVED-DRAFT since Milestone 4; numeric spread/slippage
-  magnitudes and the parity tolerance are the two pieces still open)
-  with real magnitudes and a defined tolerance, using M65's own
-  ingested spread data.
-- **Deliverables:** `docs/11` amended and re-approved; the
-  backtester's execution-simulation layer updated from its current
-  provisional/documented-simplification state to the final model.
-- **Dependencies:** M65 (spread data).
-- **Acceptance criteria:** Backtest/live parity harness (T-PARITY) runs
-  with a defined tolerance, not an undefined one.
+> **Dependency correction (2026-08-07).** This entry previously read
+> *"using M65's own ingested spread data"* with *"Dependencies: M65
+> (spread data)"*. **Both were false.** M65 ingested OHLCV only: the
+> real vendor payload for an `XAU/USD` bar contains exactly
+> `open/high/low/close/volume/symbol/ts`, `dataset_vendor_lse` sets
+> `bid=None, ask=None`, and **no bid/ask column exists at any
+> persistence layer** (`raw_bars`, `normalised_bars`, `candles` — all
+> verified by schema introspection). `docs/11` §11 had it right all
+> along: the magnitudes are blocked on **B-03**, not on M65. The
+> milestone is split below because its two halves have different, and
+> differently-distant, blockers.
+
+**M70 is split into M70a and M70b.** They were one milestone on the
+assumption that spread data existed; it does not, and the two halves
+are blocked on unrelated prerequisites — one on a data-vendor decision
+(Phase A territory), the other on live operation (Phase C).
+
+#### M70a — Spread/Slippage Magnitudes
+
+- **Goal:** Close the first half of B-09's residual — real numeric
+  spread/slippage magnitudes for XAU/USD in
+  [`docs/11`](docs/11-backtest-execution-model.md) §6.
+- **Scope:** Amending `docs/11` §6 with measured magnitudes and
+  updating `research.execution.CostModel`'s callers from
+  caller-supplied values to a documented default. **No number may be
+  invented**: `docs/11` §6 currently and deliberately gives the three
+  cost components no built-in default precisely because "any concrete
+  number here would be an unverified market claim."
+- **Deliverables:** `docs/11` §6 amended and re-approved; a real
+  bid/ask series ingested and persisted.
+- **Dependencies:** **B-03 (spread / bid-ask availability), not M65.**
+  Requires a vendor that publishes an XAU/USD bid/ask series, plus
+  persistence for it. Scope note: the L1 *contract* already models this
+  (`dataset_contract.ImportedBar` carries `bid`/`ask` as
+  `PriceQuad | None`), so B-03 is a **vendor + persistence** problem,
+  not a contract-design one — `normalised_bars`/`candles` need columns,
+  `ImportedBar` does not need redesigning.
+- **Acceptance criteria:** every magnitude in `docs/11` §6 traceable to
+  a real ingested series, with the same confirmed-vs-unconfirmed
+  discipline `docs/06`/`docs/12` use.
+
+#### M70b — Parity Tolerance
+
+- **Goal:** Close the second half of B-09's residual — the acceptable
+  numeric divergence between a live/shadow run and its backtest replay.
+- **Scope:** Defining the tolerance in `docs/11` and wiring T-PARITY to
+  assert against it.
+- **Dependencies:** **A recorded live or shadow window, which does not
+  exist.** T-PARITY's own definition (`docs/02`) is "replay a *recorded
+  live window* through the backtester"; live operation requires M77
+  (Phase C) and a broker (B-04/B-05, open). Existing `shadow` rows are
+  test-suite artefacts (`XAU/USD-SHADOW-SMOKE-*`), not recorded live
+  windows. **This is a Phase C-gated milestone sitting in Phase A's
+  numbering** — it cannot be completed before M77 regardless of B-03.
+- **Acceptance criteria:** T-PARITY runs with a defined tolerance
+  rather than an undefined one.
+
+**Sequencing consequence:** Phase A can no longer be read as
+"M64→M70 then Phase B." M70b is genuinely Phase C-gated. M70a is
+Phase A-shaped but needs a *second* vendor decision (bid/ask), which is
+independent of M64's OHLCV vendor in exactly the way M69's calendar
+vendor is — three separate real-world data relationships, not one.
 
 ---
 
@@ -325,11 +374,18 @@ Milestone 13 shipped.
 - **Deliverables:** `docs/14` amended to conform to the template and
   carried to real sign-off for the first time: two independent readers
   implementing the spec must arrive at identical logic.
-- **Dependencies:** M71 (template); M66, M67, M70 (the mechanics the
-  spec references must be finalized — M68's regime *validation*
+- **Dependencies:** M71 (template); M66, M67, **M70a** (the mechanics
+  the spec references must be finalized — M68's regime *validation*
   specifically is not required yet, since a spec can reference regime
   *concepts* qualitatively before their thresholds carry real
-  validation evidence).
+  validation evidence). **Corrected 2026-08-07**: this previously read
+  "M70", which after M70's split would have placed a Phase B milestone
+  behind M70b — a Phase C-gated parity-tolerance item. A strategy spec
+  references *fill semantics and cost magnitudes*, both of which are
+  M70a; the backtest/live parity tolerance is a validation-harness
+  concern a spec never cites. Note also that `docs/11`'s fill
+  *mechanism* (§3 gap handling, §4 stop-priority, §9 position states)
+  is already resolved and unblocked — only §6's magnitudes are not.
 - **Acceptance criteria:** Spec review sign-off completed *before* any
   implementation code is written, per `docs/05`'s own exit criterion.
 
