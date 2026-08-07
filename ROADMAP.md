@@ -688,11 +688,22 @@ toward the platform's standing mission
 monitor, retire, and replace edges). None of it changes whether
 Version 1.0's single strategy can go live.
 
+- **ResearchRunner (Continuous Research Operating Infrastructure) —
+  Implemented**, `docs/83`. Orchestrates Milestones 65-68's own real,
+  unmodified pipeline (import, integrity, certification, feature/regime
+  generation, validation reports, research metrics) behind one
+  fail-closed command, with an append-only campaign manifest/evidence/
+  report history, historical comparison, and an evidence-only dashboard.
+  A data-readiness-gated CLI stands in for a live worker, since no
+  daemon/deployment infrastructure exists yet — the honest version of
+  "continuous," today.
 - **Continuous Research Worker Loop** — turn `research_scheduler`'s
   existing deterministic single tick (`run_once()`, Milestone 26) into
   a supervised, continuously-running worker. Genuinely more valuable
   once Version 1.0 is live and unattended operation actually matters
-  than it is today.
+  than it is today. (Distinct from ResearchRunner above: this is about
+  `research_scheduler`'s own hypothesis-research job queue, not the
+  data/feature/regime pipeline.)
 - **Knowledge Graph Event-Sourcing Migration** — convert the sync from
   pull-based (Milestone 25) to genuinely event-sourced. High blast
   radius (new EventBus producers in `discovery`, `edge`, `challenger`,

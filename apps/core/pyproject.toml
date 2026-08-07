@@ -1326,3 +1326,29 @@ forbidden_modules = [
     "aurum_core.validation_intelligence",
 ]
 allow_indirect_imports = "True"
+
+[[tool.importlinter.contracts]]
+# ResearchRunner (Continuous Research Operating Infrastructure).
+# Orchestrates the existing research pipeline (marketdata -> intelligence
+# -> research -> registry) behind one reproducible command -- it
+# structurally needs the same broad reach `pipeline` already has for the
+# *live* decision path, for the *offline/batch* research path instead.
+# Forbidden from *directly* importing anything on the live decision/
+# execution/advisory surface (`strategies`/`risk`/`signals`/`ai_gateway`/
+# `pipeline`/`api`) so research_runner's own code can never construct or
+# call into one of those directly. `allow_indirect_imports` is required
+# for the same structural reason `decision_graph`'s/`edge_intelligence`'s
+# own contracts above need it: `research.regime_validation` (a real,
+# reused Milestone 68 primitive) needs `research.execution.TradeResult`,
+# which itself imports `risk`/`strategies` for unrelated type-shape
+# reasons (`RiskEvaluator`/`CandidateLike`) -- a real, pre-existing,
+# already-approved dependency of the `research` package this module
+# legitimately reuses, not a path research_runner's own code walks.
+name = "research_runner may not directly import strategies/risk/signals/ai_gateway/pipeline/api"
+type = "forbidden"
+source_modules = ["aurum_core.research_runner"]
+forbidden_modules = [
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.signals",
+    "aurum_core.ai_gateway", "aurum_core.pipeline", "aurum_core.api",
+]
+allow_indirect_imports = "True"

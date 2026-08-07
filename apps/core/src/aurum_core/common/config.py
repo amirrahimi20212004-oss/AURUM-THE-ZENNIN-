@@ -135,6 +135,9 @@ class Settings:
     itself remains schema-less (ADR-0054), same "one schema/role per
     top-level package, shared across its subpackages" convention as
     `portfolio_database_url`/`research_database_url`."""
+    research_runner_database_url: str = (
+        "postgresql+psycopg://aurum_research_runner:aurum_research_runner@localhost:5432/aurum"
+    )
 
     def __post_init__(self) -> None:
         if self.environment not in _VALID_ENVIRONMENTS:
@@ -186,6 +189,7 @@ class Settings:
             "decision_engine_database_url",
             "analytics_database_url",
             "operator_database_url",
+            "research_runner_database_url",
         ):
             value = getattr(self, field_name)
             if not value.startswith("postgresql+psycopg://"):
@@ -407,6 +411,11 @@ def get_settings() -> Settings:
         operator_database_url=_read(
             f"{_ENV_PREFIX}OPERATOR_DATABASE_URL",
             defaults.operator_database_url,
+            env_file_values,
+        ),
+        research_runner_database_url=_read(
+            f"{_ENV_PREFIX}RESEARCH_RUNNER_DATABASE_URL",
+            defaults.research_runner_database_url,
             env_file_values,
         ),
     )
