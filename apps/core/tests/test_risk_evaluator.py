@@ -1,6 +1,10 @@
 """`risk.DeterministicRiskEvaluator` (`docs/09`) — approvals, every one
 of the 22 veto reason codes, and T-PROP-style invariants. Pure, no
 database required (the evaluator itself never touches persistence).
+
+Milestone 67 adds execution venue constraint evaluation coverage (`docs/09`
+§11) at the bottom of this file — the same fixture builders above, plus
+test-only `VenueConstraintCheck` fixtures (never a real venue's rules).
 """
 
 from datetime import UTC, datetime, timedelta
@@ -19,6 +23,8 @@ from aurum_core.risk.account import (
 from aurum_core.risk.decisions import RiskApproval, RiskVeto
 from aurum_core.risk.evaluator import DeterministicRiskEvaluator
 from aurum_core.risk.profile import RiskProfile
+from aurum_core.risk.types import CandidateLike
+from aurum_core.risk.venue import VenueProfile
 
 _NOW = datetime(2026, 1, 5, 12, 0, tzinfo=UTC)
 
@@ -563,3 +569,241 @@ def test_reason_codes_are_always_drawn_from_the_closed_set() -> None:
         decision = _evaluator(**overrides).evaluate(_Candidate(), evaluation_time=_NOW)
         if isinstance(decision, RiskVeto):
             assert set(decision.reason_codes) <= reasons.ALL_VETO_REASON_CODES
+
+
+# --- Milestone 67: execution venue constraint evaluation (docs/09 §11) ----
+
+
+class _NeverViolates:
+    """Test-only fixture -- never a real venue's rule (docs/09 §11)."""
+
+    def check(
+        self,
+        candidate: CandidateLike,
+        *,
+        account_state: AccountState,
+        portfolio_state: PortfolioState,
+        evaluation_time: datetime,
+    ) -> str | None:
+        return None
+
+
+class _AlwaysViolates:
+    """Test-only fixture -- never a real venue's rule (docs/09 §11)."""
+
+    def __init__(self, code: str = "TEST_FIXTURE_VIOLATION") -> None:
+        self._code = code
+
+    def check(
+        self,
+        candidate: CandidateLike,
+        *,
+        account_state: AccountState,
+        portfolio_state: PortfolioState,
+        evaluation_time: datetime,
+    ) -> str | None:
+        return self._code
+
+
+class _RecordsInputs:
+    """Test-only fixture proving the evaluator passes through the real
+    account/portfolio state, not a stale or substitute copy."""
+
+    def __init__(self) -> None:
+        self.seen: list[tuple[AccountState, PortfolioState, datetime]] = []
+
+    def check(
+        self,
+        candidate: CandidateLike,
+        *,
+        account_state: AccountState,
+        portfolio_state: PortfolioState,
+        evaluation_time: datetime,
+    ) -> str | None:
+        self.seen.append((account_state, portfolio_state, evaluation_time))
+        return None
+
+
+def test_no_venue_profile_is_identical_to_pre_milestone_67_behaviour() -> None:
+    """The explicit invariant every one of this file's other 35+ tests
+    already exercises implicitly by never passing `venue_profile` at
+    all: omitting it must behave exactly as if this milestone's feature
+    did not exist."""
+    with_default = _evaluator()
+    explicit_none = _evaluator(venue_profile=None)
+    a = with_default.evaluate(_Candidate(), evaluation_time=_NOW)
+    b = explicit_none.evaluate(_Candidate(), evaluation_time=_NOW)
+    assert a == b
+    assert isinstance(a, RiskApproval)
+    assert a.venue_profile_id is None
+
+
+def test_venue_profile_with_no_constraints_approves_and_records_profile_id() -> None:
+    decision = _evaluator(
+        venue_profile=VenueProfile(venue_profile_id="paper-v1")
+    ).evaluate(_Candidate(), evaluation_time=_NOW)
+    assert isinstance(decision, RiskApproval)
+    assert decision.venue_profile_id == "paper-v1"
+
+
+def test_venue_constraint_violation_vetoes_with_new_code_and_detail() -> None:
+    decision = _evaluator(
+        venue_profile=VenueProfile(
+            venue_profile_id="funded-eval-v1",
+            constraints=(_AlwaysViolates("TRAILING_DRAWDOWN_BREACH"),),
+        )
+    ).evaluate(_Candidate(), evaluation_time=_NOW)
+    assert isinstance(decision, RiskVeto)
+    assert decision.reason_codes == (reasons.VENUE_CONSTRAINT_VIOLATION,)
+    assert decision.venue_constraint_violation_detail == ("TRAILING_DRAWDOWN_BREACH",)
+    assert decision.venue_profile_id == "funded-eval-v1"
+
+
+def test_multiple_venue_constraints_all_fire_and_are_recorded() -> None:
+    decision = _evaluator(
+        venue_profile=VenueProfile(
+            venue_profile_id="funded-eval-v1",
+            constraints=(
+                _AlwaysViolates("CONSISTENCY_RULE_BREACH"),
+                _NeverViolates(),
+                _AlwaysViolates("SCALING_PLAN_VIOLATION"),
+            ),
+        )
+    ).evaluate(_Candidate(), evaluation_time=_NOW)
+    assert isinstance(decision, RiskVeto)
+    assert decision.reason_codes == (reasons.VENUE_CONSTRAINT_VIOLATION,)
+    assert decision.venue_constraint_violation_detail == (
+        "CONSISTENCY_RULE_BREACH",
+        "SCALING_PLAN_VIOLATION",
+    )
+
+
+def test_bad_signal_never_reaches_venue_constraint_stage() -> None:
+    """Adversarial: a candidate that fails an RSK-01..12 check (here,
+    reward:risk too low) must be reported via the *existing*,
+    unchanged mechanism, never masked by a venue constraint that would
+    also have objected -- proving strict stage ordering (docs/09 §11.2:
+    "Signal Quality / Risk Evaluation" always run before "Execution
+    Venue Constraint Evaluation")."""
+
+    class BadRewardRisk(_Candidate):
+        # planned_r_multiple is an independently-supplied CandidateLike
+        # field (docs/09 §5.2 reads it directly), never derived by the
+        # evaluator from entry/stop/target -- override it directly.
+        @property
+        def planned_r_multiple(self) -> Decimal:
+            return Decimal("1.0")  # < RSK-07's 1.5 minimum
+
+    decision = _evaluator(
+        venue_profile=VenueProfile(
+            venue_profile_id="funded-eval-v1",
+            constraints=(_AlwaysViolates(),),
+        )
+    ).evaluate(BadRewardRisk(), evaluation_time=_NOW)
+    assert isinstance(decision, RiskVeto)
+    assert reasons.REWARD_RISK_TOO_LOW in decision.reason_codes
+    assert reasons.VENUE_CONSTRAINT_VIOLATION not in decision.reason_codes
+    assert decision.venue_constraint_violation_detail is None
+    # venue_profile_id is also None here: the venue stage never ran at
+    # all, so there is nothing to attribute the (non-)decision to.
+    assert decision.venue_profile_id is None
+
+
+def test_bad_account_state_never_reaches_venue_constraint_stage() -> None:
+    """Same invariant, for a Risk Evaluation (not Signal Quality)
+    failure: a daily-loss-limit breach must short-circuit before the
+    venue stage too."""
+    decision = _evaluator(
+        account_state=_account(realised_pnl_today=DecimalValue.from_str("-1000.00")),
+        venue_profile=VenueProfile(
+            venue_profile_id="funded-eval-v1",
+            constraints=(_AlwaysViolates(),),
+        ),
+    ).evaluate(_Candidate(), evaluation_time=_NOW)
+    assert isinstance(decision, RiskVeto)
+    assert reasons.DAILY_LOSS_LIMIT in decision.reason_codes
+    assert reasons.VENUE_CONSTRAINT_VIOLATION not in decision.reason_codes
+
+
+def test_venue_constraint_check_receives_the_real_account_and_portfolio_state() -> None:
+    recorder = _RecordsInputs()
+    account = _account(account_id="acct-recorder-check")
+    portfolio = _portfolio(full_risk_losses_today=1)
+    _evaluator(
+        account_state=account,
+        portfolio_state=portfolio,
+        venue_profile=VenueProfile(venue_profile_id="v1", constraints=(recorder,)),
+    ).evaluate(_Candidate(), evaluation_time=_NOW)
+    assert len(recorder.seen) == 1
+    seen_account, seen_portfolio, seen_time = recorder.seen[0]
+    assert seen_account == account
+    assert seen_portfolio == portfolio
+    assert seen_time == _NOW
+
+
+def test_venue_evaluation_is_deterministic() -> None:
+    evaluator = _evaluator(
+        venue_profile=VenueProfile(
+            venue_profile_id="funded-eval-v1",
+            constraints=(_AlwaysViolates("TRAILING_DRAWDOWN_BREACH"),),
+        )
+    )
+    first = evaluator.evaluate(_Candidate(), evaluation_time=_NOW)
+    second = evaluator.evaluate(_Candidate(), evaluation_time=_NOW)
+    assert first == second
+
+
+def test_venue_constraint_violation_reason_code_is_in_closed_set() -> None:
+    decision = _evaluator(
+        venue_profile=VenueProfile(
+            venue_profile_id="v1", constraints=(_AlwaysViolates(),)
+        )
+    ).evaluate(_Candidate(), evaluation_time=_NOW)
+    assert isinstance(decision, RiskVeto)
+    assert set(decision.reason_codes) <= reasons.ALL_VETO_REASON_CODES
+
+
+def test_venue_profile_never_fires_across_a_grid_of_account_and_profile_inputs() -> (
+    None
+):
+    """Profile-based regression sweep: a `VenueProfile` with only a
+    never-violating check must never change the underlying risk decision
+    across a grid of otherwise-varied account/profile inputs -- proving
+    the additive stage really is inert when nothing objects, not merely
+    for the one fixture scenario every other test above uses."""
+    balances = [Decimal("1000.00"), Decimal("50000.00"), Decimal("250000.00")]
+    risk_fractions = [
+        DecimalValue.from_str("0.0025"),
+        DecimalValue.from_str("0.01"),
+    ]
+    for balance in balances:
+        for fraction in risk_fractions:
+            plain = _evaluator(
+                account_state=_account(
+                    account_balance=DecimalValue.from_decimal(balance, scale=2),
+                    account_equity=DecimalValue.from_decimal(balance, scale=2),
+                    daily_start_equity=DecimalValue.from_decimal(balance, scale=2),
+                ),
+                risk_profile=_profile(risk_per_trade_fraction=fraction),
+            )
+            with_inert_venue = _evaluator(
+                account_state=_account(
+                    account_balance=DecimalValue.from_decimal(balance, scale=2),
+                    account_equity=DecimalValue.from_decimal(balance, scale=2),
+                    daily_start_equity=DecimalValue.from_decimal(balance, scale=2),
+                ),
+                risk_profile=_profile(risk_per_trade_fraction=fraction),
+                venue_profile=VenueProfile(
+                    venue_profile_id="inert-v1", constraints=(_NeverViolates(),)
+                ),
+            )
+            a = plain.evaluate(_Candidate(), evaluation_time=_NOW)
+            b = with_inert_venue.evaluate(_Candidate(), evaluation_time=_NOW)
+            assert type(a) is type(b)
+            if isinstance(a, RiskApproval):
+                assert isinstance(b, RiskApproval)
+                assert a.approved_size == b.approved_size
+                assert a.cash_risk == b.cash_risk
+            else:
+                assert isinstance(b, RiskVeto)
+                assert a.reason_codes == b.reason_codes

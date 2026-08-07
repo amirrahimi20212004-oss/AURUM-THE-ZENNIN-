@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Document ID | DOC-08 |
-| Status | APPROVED-DRAFT — **B-04/B-05 remain open** (see §7: this document defines the *model* and *interface*, and provides research-default/synthetic *values* so a real sizing engine can be built and tested today; it does not, and cannot, confirm a real broker's actual facts) |
-| Version | 0.1.0 |
+| Status | APPROVED-DRAFT — **B-04/B-05 remain open** (see §7: this document defines the *model* and *interface*, and provides research-default/synthetic *values* so a real sizing engine can be built and tested today; it does not, and cannot, confirm a real broker's actual facts); **"Broker" reviewed as an abstraction, confirmed already venue-neutral, no rename needed — Milestone 67, see §9** |
+| Version | 0.2.0 |
 | Resolves | Neither B-04 nor B-05 (both remain open — see §7). Unblocks the *structure* of the sizing arithmetic docs/03 §8 already flags as "blocked by B-04/B-05," per that same section's own distinction between the engine's structure (not blocked) and the sizing spec (blocked pending real broker facts) |
 | Written | Milestone 10, per direct instruction ("Do not assume missing documents exist. If docs/08 is absent, create it as part of this milestone") |
 | Scope discipline | This document owns the **account/instrument data model** — which fields exist, their types, and (clearly labelled) research-default values for testing. It does not own risk *rules* (docs/09), sizing *arithmetic* (docs/09 §5, implemented in `risk.sizing`), or execution/broker connectivity (out of scope for this and every prior milestone, NG-01). |
@@ -157,6 +157,45 @@ No component has a built-in default here either, for the identical DOC-11 §5 re
 - [x] AC-08-4: `PortfolioState`'s caller-supplied-snapshot design is justified against what the platform can actually compute today (§5), not silently assumed.
 - [x] AC-08-5: The instrument-keyed shape of `InstrumentMetadata`/`PortfolioState` does not hard-code a single-instrument future, even though XAU/USD is the only populated instance.
 - [x] AC-08-6: B-04/B-05 resolution status is stated precisely — neither resolved — with explicit, actionable next steps (§7).
+
+## 9. Milestone 67 — Is "Broker" the Correct Abstraction?
+
+Per ROADMAP.md M67: Aurum's intended deployment path is paper trading, then funded trading programs, then personal live brokerage accounts (`docs/23` §6). This section answers the milestone's own explicit question directly, before describing what it actually changed (`docs/09` §11 has the mechanism).
+
+### 9.1 Finding
+
+**No type in this document, or anywhere in `risk.account`, was ever actually named "Broker."** `AccountState`, `InstrumentMetadata`, `PortfolioState`, and `CostAssumptions` (§3–§6) are already exactly what a venue-neutral model should be: explicit, caller-supplied snapshots `risk` never fetches itself (§1/§2). A paper account, a funded-evaluation account, and a personal live broker account all construct the *same* four types — nothing here assumes any one of them specifically. "Broker" appears only in this document's own title and in the B-04/B-05 blocker names (`docs/01` §7), never as a code-level concept. **There is therefore nothing to rename, and no redesign is warranted** — the smallest architectural amendment necessary (per this milestone's own instruction) is exactly that: none, to these four types.
+
+### 9.2 What was genuinely missing
+
+Not the account/instrument *shape* — the ability to express a **constraint type** that does not fit any existing field. `docs/23` §6's three post-paper-trading stages (broker demo, live trial, scaled live) implicitly assume a personal-live-account model; nothing anywhere names or accounts for a funded-evaluation program's own distinct rule shapes — a trailing drawdown measured against a high-water mark (not this document's `daily_start_equity`/`weekly_start_equity` fixed-reset figures, docs/09 §5.5), a consistency rule, a scaling plan, a minimum-trading-days requirement. "Maximum position size" is explicitly *not* one of these gaps — it is already `InstrumentMetadata.max_size` (§4), constructed differently per venue like every other field here.
+
+`docs/09` §11 adds `risk.venue.VenueConstraintCheck` (a `Protocol`, zero concrete implementations shipped — see that section for the full design and why) and `risk.venue.VenueProfile` — a small, additive, downstream extension. **This document's own types (§3–§6) are completely unchanged by that addition.** The deterministic sizing engine itself (`risk.sizing`) is untouched; only `DeterministicRiskEvaluator`'s optional inputs grew a new, opt-in venue-specific channel.
+
+### 9.3 Alternatives considered
+
+1. **Rename `AccountState`/the document itself around "Venue" or "ExecutionVenue" terminology.** Rejected: nothing about the existing names is broker-specific in practice (§9.1); renaming working, tested, already-approved types for a purely cosmetic reason would be a needless breaking change this milestone's own "do not redesign" instruction explicitly warns against.
+2. **Add funded-program-specific fields directly to `AccountState`/`PortfolioState`** (e.g. `high_water_mark`, `trading_days_elapsed`). Rejected: with no real funded program's rules confirmed, any such field's exact definition (what resets it, what counts as a "trading day") would be invented, not confirmed — precisely what this milestone's own instructions prohibit. `docs/09` §11's Protocol-based extension point defers that definition entirely to whichever future milestone has real, confirmed rules to implement it against.
+3. **Model "venue kind" as a closed enum** (e.g. `Literal["paper", "funded_eval", "personal_live"]`) somewhere in this document. Rejected: `docs/09` §11's `VenueProfile.venue_profile_id` is an open string precisely so a future, real venue never needs this document or `risk.venue` edited to be named — "future execution venues should be addable without changing the sizing engine" (this milestone's own instruction) applies to *naming* a venue, not only to checking its rules.
+
+### 9.4 Assumptions
+
+- A funded-evaluation account and a personal-live account both fit `AccountState`/`InstrumentMetadata`/`PortfolioState`/`CostAssumptions`'s existing shape for everything these types already model (balance, equity, margin, exposure, cost) — only constraint *types* beyond RSK-01..12 needed new plumbing, not the account facts themselves.
+- `docs/23` §6's deployment-stage table remains the authoritative process gate for advancing between paper, funded, and personal-live execution — this document does not add or alter a stage.
+
+### 9.5 Relationship to `docs/09`'s deterministic risk evaluation
+
+Unchanged, restated precisely: this document owns the account/instrument/portfolio/cost **data model** (§2, unchanged); `docs/09` owns risk *rules* and sizing *arithmetic*, now including the optional venue-constraint stage (`docs/09` §11); execution/broker connectivity remains out of scope for both documents and for this milestone (NG-01, unchanged).
+
+### 9.6 §7's Acceptance Steps — Confirmed, Nothing to Replace
+
+Objective 3 of this milestone was to replace remaining synthetic values only where genuine confirmed information exists. **None exists.** B-04/B-05 remain exactly as open as §7 already states — no broker has been contacted, no funded-program contract obtained, no account model decided. Every value in §3.1/§4.1 remains `[RESEARCH DEFAULT — SYNTHETIC, NOT A CONFIRMED BROKER FACT]`, unchanged by this milestone. This is confirmed explicitly, not silently skipped.
+
+### 9.7 Remaining open questions
+
+- Which real venue(s) Aurum will actually use at each `docs/23` §6 stage remains an open business decision, same status as B-04/B-05/B-14 (`docs/01` §7).
+- No real funded-evaluation program's actual trailing-drawdown/consistency/scaling/minimum-trading-days rules are known — `docs/09` §11's `VenueConstraintCheck` Protocol exists for whichever future milestone has real, confirmed rules to implement against it.
+- Whether a real venue's rules ever need account/portfolio facts beyond what `AccountState`/`PortfolioState` already carry is unknown until such a venue's rules are confirmed (`docs/09` §11.5).
 
 ---
 *End of DOC-08.*

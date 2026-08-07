@@ -44,6 +44,17 @@ class RiskDecisionRow(Base):
     `reason_codes` includes `DAILY_LOSS_LIMIT`, with one or more of
     `risk.reasons.ALL_DAILY_LOSS_LIMIT_DETAIL_VALUES` (never a code from
     the closed 22-code `reason_codes` vocabulary itself)."""
+    venue_profile_id: Mapped[str | None] = mapped_column(String, nullable=True)
+    """Milestone 67 (`docs/09` §11) — populated for both an approval and
+    a veto whenever a `risk.venue.VenueProfile` was supplied to the
+    evaluator; `None` when none was."""
+    venue_constraint_violation_detail: Mapped[list[str] | None] = mapped_column(
+        ARRAY(String), nullable=True
+    )
+    """Milestone 67 — populated only for a veto whose `reason_codes`
+    includes `VENUE_CONSTRAINT_VIOLATION`, with one or more open-vocabulary
+    short codes from whichever `risk.venue.VenueConstraintCheck`(s) fired
+    (see `risk.reasons.VENUE_CONSTRAINT_VIOLATION`'s own docstring)."""
     approved_size_mantissa: Mapped[int | None] = mapped_column(
         BigInteger, nullable=True
     )

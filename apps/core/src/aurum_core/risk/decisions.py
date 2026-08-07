@@ -22,7 +22,7 @@ from datetime import datetime
 from aurum_contracts import DecimalValue
 
 from aurum_core.common.time import require_utc
-from aurum_core.risk.reasons import DAILY_LOSS_LIMIT
+from aurum_core.risk.reasons import DAILY_LOSS_LIMIT, VENUE_CONSTRAINT_VIOLATION
 
 
 def _require_nonempty(value: str, *, field_name: str) -> None:
@@ -50,6 +50,11 @@ class RiskApproval:
     margin_requirement: DecimalValue
     resulting_total_open_risk: DecimalValue
     calculation_fingerprint: str
+    venue_profile_id: str | None = None
+    """Milestone 67 (`docs/09` §11) — which `risk.venue.VenueProfile`
+    (if any) this decision was evaluated against, the same audit-trail
+    role `risk_profile_version` already plays for the `RiskProfile`.
+    `None` whenever no venue profile was supplied — never fabricated."""
 
     def __post_init__(self) -> None:
         _require_nonempty(
@@ -65,6 +70,8 @@ class RiskApproval:
             self.calculation_fingerprint, field_name="calculation_fingerprint"
         )
         require_utc(self.evaluated_at, field_name="evaluated_at")
+        if self.venue_profile_id is not None and not self.venue_profile_id.strip():
+            raise ValueError("venue_profile_id must be None or a non-empty string")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -87,6 +94,20 @@ class RiskVeto:
     snapshot and re-running §5.5's comparisons. `None` whenever
     `DAILY_LOSS_LIMIT` itself did not fire — never fabricated, exactly
     like `account_state_ref`/`calculation_fingerprint` above."""
+    venue_profile_id: str | None = None
+    # Milestone 67 (docs/09 §11) -- same role as RiskApproval.venue_profile_id
+    # above. Populated whenever a VenueProfile was supplied to the
+    # evaluator, regardless of whether venue_constraint_violation_detail
+    # itself is populated (a supplied-but-not-violated venue profile is
+    # still the profile this decision was evaluated against).
+    venue_constraint_violation_detail: tuple[str, ...] | None = None
+    # Milestone 67 (docs/09 §11) -- mirrors daily_loss_limit_detail's exact
+    # shape and validation rules. Which risk.venue.VenueConstraintCheck.
+    # check(...) short violation code(s) actually fired, populated only
+    # when VENUE_CONSTRAINT_VIOLATION is one of reason_codes. Deliberately
+    # an open, undeclared vocabulary (unlike ALL_DAILY_LOSS_LIMIT_DETAIL_
+    # VALUES's closed triad) -- venue constraint types are inherently
+    # open-ended; see risk.venue.
 
     def __post_init__(self) -> None:
         _require_nonempty(
@@ -109,6 +130,22 @@ class RiskVeto:
             raise ValueError(
                 "daily_loss_limit_detail must be None unless DAILY_LOSS_LIMIT "
                 "is one of reason_codes"
+            )
+        if self.venue_profile_id is not None and not self.venue_profile_id.strip():
+            raise ValueError("venue_profile_id must be None or a non-empty string")
+        if self.venue_constraint_violation_detail is not None and (
+            len(self.venue_constraint_violation_detail) == 0
+        ):
+            raise ValueError(
+                "venue_constraint_violation_detail must be None or a non-empty tuple"
+            )
+        if (
+            self.venue_constraint_violation_detail is not None
+            and VENUE_CONSTRAINT_VIOLATION not in self.reason_codes
+        ):
+            raise ValueError(
+                "venue_constraint_violation_detail must be None unless "
+                "VENUE_CONSTRAINT_VIOLATION is one of reason_codes"
             )
 
 

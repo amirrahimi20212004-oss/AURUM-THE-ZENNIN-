@@ -40,6 +40,7 @@ from aurum_core.risk.reference import (
 )
 from aurum_core.risk.repository import get_risk_decision, persist_risk_decision
 from aurum_core.risk.types import CandidateLike
+from aurum_core.risk.venue import VenueConstraintCheck, VenueProfile
 
 __all__ = [
     "NO_APPROVED_RISK_PROFILE_VERSION",
@@ -57,6 +58,8 @@ __all__ = [
     "RiskEvaluator",
     "RiskProfile",
     "RiskVeto",
+    "VenueConstraintCheck",
+    "VenueProfile",
     "compute_account_state_ref",
     "compute_candidate_params_hash",
     "compute_cost_assumptions_ref",

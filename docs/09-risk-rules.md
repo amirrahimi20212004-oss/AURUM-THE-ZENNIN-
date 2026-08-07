@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Document ID | DOC-09 |
-| Status | APPROVED-DRAFT — **B-04/B-05 remain open** (see §9: a real, deterministic v1 risk engine is activated against docs/08's synthetic account/instrument model and this document's own research-default thresholds; nothing here is validated against a real account or broker) |
-| Version | 0.1.0 |
+| Status | APPROVED-DRAFT — **B-04/B-05 remain open** (see §9: a real, deterministic v1 risk engine is activated against docs/08's synthetic account/instrument model and this document's own research-default thresholds; nothing here is validated against a real account or broker); **execution venue constraint evaluation formalized, Milestone 67, see §11** — additive extension point only, no real venue's rules known |
+| Version | 0.2.0 |
 | Resolves | Neither B-04 nor B-05. Retires the specific blocking condition `risk.reference.AlwaysVetoRiskEvaluator`'s docstring names ("Do not implement production account sizing or live risk rules unless DOC-09 is approved") — this document *is* that approval, for a research-scoped evaluator only (§8). |
 | Depends on | `docs/08` (account/instrument/portfolio/cost model), PD-12 (`docs/01` §4), `docs/11` §5 (cost model precedent) |
 | Written | Milestone 10, per direct instruction ("If docs/09 is absent, create it as part of this milestone") |
@@ -190,6 +190,56 @@ A caller obtains a portfolio-assigned budget from `aurum_core.portfolio.budgetin
 - [x] AC-09-4: Every veto reason code in §6 is exactly one of Part F's given 22 — none invented, none omitted; every reuse (weekly/loss-streak under `DAILY_LOSS_LIMIT`, instrument under `TOTAL_OPEN_RISK_LIMIT`) is explicitly disclosed.
 - [x] AC-09-5: Pipeline integration (§7) does not change the live coordinator's fail-closed default.
 - [x] AC-09-6: B-04/B-05 resolution status is stated precisely — neither resolved (§9).
+
+## 11. Milestone 67 — Execution Venue Constraint Evaluation
+
+Per ROADMAP.md M67: primarily a formalization/parameterization milestone, not a redesign. Aurum's intended deployment path — paper trading, then funded trading programs, then personal live brokerage accounts (`docs/23` §6's own stage table) — means a high-quality signal may still be rejected, resized, or delayed because the *active execution venue* imposes a deterministic constraint the signal or the account's ordinary risk state does not otherwise trip: a funded-evaluation account's trailing drawdown (a high-water-mark concept, not this document's fixed daily/weekly reset), a consistency rule, a scaling plan, a minimum-trading-days requirement, a weekend- or news-trading restriction specific to one venue. Before this milestone, none of these had any representation anywhere in this platform.
+
+### 11.1 Is "Broker" the correct abstraction? (answered in `docs/08` §9)
+
+No type anywhere in `risk.account` (`AccountState`, `InstrumentMetadata`, `PortfolioState`, `CostAssumptions`) was ever actually named "Broker" — every one is already a caller-supplied, venue-neutral snapshot (§2). "Broker" appears only in this document pair's own title and in the B-04/B-05 blocker names. There is therefore nothing to rename. See `docs/08` §9 for the full reasoning; this section covers only what *was* genuinely missing: a way to express a constraint *type* the fixed RSK-01..12 threshold set (§4) does not cover.
+
+### 11.2 Final definition
+
+**`risk.venue.VenueConstraintCheck`** — a `Protocol`-typed extension point (the same "narrow interface, zero or minimal concrete implementations shipped" pattern `ARCHITECTURE.md` §5 already names for every other seam in this platform: `StateHandler`, `VerificationCheck`, `ResearchProvider`, ...). `check(candidate, *, account_state, portfolio_state, evaluation_time) -> str | None` returns a short, code-like violation identifier or `None`. **`risk.venue.VenueProfile`** bundles zero or more checks under one `venue_profile_id`, recorded on the resulting decision the same way `risk_profile_version` already is.
+
+`DeterministicRiskEvaluator` gains one new, optional constructor parameter, `venue_profile: VenueProfile | None = None`. When `None` (every pre-existing caller, unconditionally), this stage is skipped entirely — zero behaviour change, verified by every one of this document's own 36 pre-existing T-VETO tests passing unmodified. When supplied, its checks run in a genuinely new, fourth stage — **after** every RSK-01..12 check (§5) has already passed, never before and never instead of them:
+
+1. **Signal Quality** — the candidate's own geometry/structural validity (§6: `INVALID_ENTRY`/`INVALID_STOP`/`INVALID_TARGET`, `STOP_DISTANCE_TOO_SMALL`/`_TOO_LARGE`, `REWARD_RISK_TOO_LOW`) — unchanged.
+2. **Risk Evaluation** — sizing, margin, portfolio-limit, and loss-circuit-breaker checks (§5.4/§5.5) — unchanged.
+3. **Execution Venue Constraint Evaluation** (new) — every `VenueConstraintCheck` in the supplied `VenueProfile`, evaluated only once stages 1–2 have both already cleared.
+4. **Final Decision** — `RiskApproval` if nothing above objected; `RiskVeto` otherwise.
+
+A **new veto reason code**, `VENUE_CONSTRAINT_VIOLATION`, is emitted if and only if stage 3 finds a violation — never co-occurring with any of §6's original 22 codes, since stage 3 never runs unless stages 1–2 already fully cleared. A new, additive `RiskVeto.venue_constraint_violation_detail: tuple[str, ...] | None` field (mirroring Milestone 15 Part D's `daily_loss_limit_detail` exactly — same shape, same "`None` unless the parent code fired" validation rule) carries which check(s) actually fired. A new `venue_profile_id: str | None` field on **both** `RiskApproval` and `RiskVeto` records which profile (if any) the decision was evaluated against, whether or not it objected — mirroring `risk_profile_version`'s own audit-trail role. This is precisely the mechanism that distinguishes "bad signal" (any of §6's original 22 codes — the candidate or the account's own risk state was the problem) from "good signal rejected because venue constraints prohibit execution" (`VENUE_CONSTRAINT_VIOLATION` alone, on a candidate that had already cleared every other check).
+
+**§5's sizing arithmetic is byte-for-byte unchanged.** No RSK-xx threshold changed meaning, no formula step was added or reordered — the new stage is strictly additive, running after, never instead of, the existing computation.
+
+### 11.3 Why not extend §6's 22-code list directly, or fold this into `DAILY_LOSS_LIMIT`'s pattern outright?
+
+AC-09-4 certifies that §6's list, **as Milestone 10 originally wrote it**, is exactly Part F's given 22 codes — a claim about that milestone's own deliverable, not a promise that no future milestone may ever add a code for a genuinely new capability that milestone never covered. `VENUE_CONSTRAINT_VIOLATION` is added via this addendum, not by silently editing §6's original text, and `risk.reasons`'s own module-level documentation states plainly why this is not a retroactive violation of AC-09-4. The `daily_loss_limit_detail` precedent could not be reused *as-is*, because its three sub-conditions (daily/weekly/loss-streak) are a closed, fully-known triad the evaluator already fully understands — venue constraint *types* are the opposite: open-ended, vendor-specific, and (per this milestone's explicit instruction) never to be invented here. One new code plus an *undeclared*, open-vocabulary detail field is the smallest faithful extension of that same pattern to a genuinely open-ended case.
+
+### 11.4 Alternatives considered
+
+1. **Extend `RiskProfile`'s existing RSK-xx fields directly** (e.g. add `max_trailing_drawdown_fraction`). Rejected: every existing RSK-xx threshold is a single number checked once against a fixed comparison (§5); trailing drawdown needs a high-water-mark concept `AccountState`/`PortfolioState` do not carry at all, and a consistency rule or scaling plan is not expressible as a single threshold under any comparison this evaluator already performs. Adding fields for constraint *shapes* that don't exist yet would be exactly the kind of speculative, unconfirmed modelling this milestone's own instructions prohibit.
+2. **A wholly separate evaluator/module the caller chains after `DeterministicRiskEvaluator`.** Rejected as unnecessarily invasive: it would require every caller to learn and wire a second `RiskEvaluator`-shaped object, duplicate the `RiskDecision`-construction/persistence machinery, and still need some way to distinguish its own vetoes from this evaluator's — all of which the chosen in-evaluator, additive-stage design already provides for free, at far smaller diff size, with zero change to any existing call site.
+3. **Reuse an existing code** (e.g. `MARKET_CLOSED` or `RISK_PROFILE_MISSING`) for venue-constraint rejections. Rejected: both already have a distinct, documented meaning (§6); overloading either would make an existing, already-tested caller's interpretation of that code silently wrong the moment a venue profile is supplied.
+
+### 11.5 Assumptions
+
+- **A venue-constraint check never fires unless the candidate is otherwise fully risk-approved.** This is a design choice (§11.2, stage ordering), not a discovered fact — it is what makes the "bad signal vs. good-signal-rejected-by-venue" distinction structurally guaranteed rather than merely usually true.
+- **Venue constraint checks are pure and stateless** (`VenueConstraintCheck.check`'s own docstring) — same inputs, same output, always (P-01), the identical discipline `RiskEvaluator.evaluate` itself already follows. A future real check needing state beyond `candidate`/`account_state`/`portfolio_state`/`evaluation_time` (e.g. a running trading-day counter) is that future milestone's own problem to solve with real, confirmed requirements in hand — this milestone does not speculatively pre-provision for it.
+- **No real venue's rules are known.** Every field in `docs/08` remains exactly as synthetic as before (`docs/08` §7 unchanged); this addendum adds a mechanism, not a value.
+
+### 11.6 Relationship between execution venue and deterministic risk evaluation
+
+Unchanged relationship, restated precisely: `risk.venue` is downstream of and strictly additive to everything §2–§10 already define. `RiskProfile`/`AccountState`/`InstrumentMetadata`/`PortfolioState`/`CostAssumptions` are untouched; §5's formula is untouched; §6's original 22 codes are untouched; `pipeline.coordinator`'s `AlwaysVetoRiskEvaluator` default is untouched (§7, still true) — this milestone does not wire `DeterministicRiskEvaluator` into any live path, exactly as `docs/23` §9 already prohibits outside a separately-scoped future milestone. Deployment-stage governance (paper → funded evaluation → personal live) is `docs/23` §6's own territory; this addendum does not restate or duplicate it — a `VenueProfile` is simply the mechanism a future, real venue's confirmed constraints would plug into once `docs/23`'s own gates are satisfied.
+
+### 11.7 Remaining open questions
+
+- No real venue (paper, funded-evaluation, or personal-live) has confirmed constraint rules — B-04/B-05 remain exactly as open as `docs/08` §7/§9 state; this addendum resolves neither.
+- Zero concrete `VenueConstraintCheck` implementations are shipped anywhere in this codebase as of this milestone — deliberately; see `docs/08` §9.
+- Whether a future real venue's rules need data this Protocol's signature does not carry (e.g. a trading-day counter) is unknown until such a venue's rules are actually confirmed.
+- `docs/23`'s own deployment-stage go/no-go checklist (§8) is entirely unaffected and remains the actual gate on ever using any of this in a live path.
 
 ---
 *End of DOC-09.*

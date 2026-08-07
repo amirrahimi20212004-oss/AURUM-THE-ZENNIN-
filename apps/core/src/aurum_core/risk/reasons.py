@@ -27,6 +27,20 @@ DUPLICATE_EXPOSURE = "DUPLICATE_EXPOSURE"
 MARKET_CLOSED = "MARKET_CLOSED"
 DATA_STALE = "DATA_STALE"
 EMERGENCY_HALT = "EMERGENCY_HALT"
+VENUE_CONSTRAINT_VIOLATION = "VENUE_CONSTRAINT_VIOLATION"
+"""Milestone 67 (`docs/09` §11) — the one new code this milestone adds,
+on top of `docs/09` §6's original, Milestone-10-scoped 22-code list
+(AC-09-4 remains true of that list *as originally written*; this is a
+disclosed, documented extension for a genuinely new concept that
+milestone's own brief never covered, not a silent edit to it — see
+`docs/09` §11 for the full rationale). Emitted only when every RSK-01..12
+check has already passed (the candidate is otherwise risk-approved) and
+at least one `risk.venue.VenueConstraintCheck` supplied via a
+`VenueProfile` found a violation — `RiskVeto.venue_constraint_violation_
+detail` (mirroring `daily_loss_limit_detail`'s own precedent exactly)
+carries which check(s) fired. Never emitted when `venue_profile` is not
+supplied at all (`risk.evaluator.DeterministicRiskEvaluator`'s default,
+zero-behavior-change state)."""
 
 ALL_VETO_REASON_CODES: frozenset[str] = frozenset(
     {
@@ -53,12 +67,20 @@ ALL_VETO_REASON_CODES: frozenset[str] = frozenset(
         MARKET_CLOSED,
         DATA_STALE,
         EMERGENCY_HALT,
+        VENUE_CONSTRAINT_VIOLATION,
     }
 )
-"""`docs/09` §6's exhaustive, closed 22-code list (AC-09-4) — frozen.
-Milestone 15 Part D adds no code here (that would violate AC-09-4);
-see `ALL_DAILY_LOSS_LIMIT_DETAIL_VALUES` below for the separate,
-additive disambiguation channel it does add."""
+"""`docs/09` §6's original, Milestone-10-scoped list is exactly 22 codes
+and remains frozen (AC-09-4, unchanged) — `VENUE_CONSTRAINT_VIOLATION`
+(Milestone 67, `docs/09` §11) is a disclosed, additive 23rd entry for a
+genuinely new capability that milestone never covered, not a retroactive
+edit to §6's own text. Milestone 15 Part D's `daily_loss_limit_detail`
+remains the separate, additive disambiguation channel it always was (see
+`ALL_DAILY_LOSS_LIMIT_DETAIL_VALUES` below). Unlike that closed,
+fully-known triad (daily/weekly/loss-streak), no equivalent closed
+vocabulary is declared for venue-constraint violation details: venue
+constraint *types* are inherently open-ended and vendor-specific, and no
+real venue's rules are known yet (`docs/09` §11)."""
 
 DAILY_LOSS_LIMIT_DETAIL_DAILY = "DAILY"
 DAILY_LOSS_LIMIT_DETAIL_WEEKLY = "WEEKLY"

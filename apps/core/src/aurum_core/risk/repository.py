@@ -62,6 +62,7 @@ def persist_risk_decision(decision: RiskDecision) -> int:
                 resulting_total_open_risk_scale=decision.resulting_total_open_risk.scale,
                 evaluated_at=decision.evaluated_at,
                 created_at=datetime.now(UTC),
+                venue_profile_id=decision.venue_profile_id,
             )
         else:
             row = RiskDecisionRow(
@@ -82,6 +83,12 @@ def persist_risk_decision(decision: RiskDecision) -> int:
                 calculation_fingerprint=decision.calculation_fingerprint,
                 evaluated_at=decision.evaluated_at,
                 created_at=datetime.now(UTC),
+                venue_profile_id=decision.venue_profile_id,
+                venue_constraint_violation_detail=(
+                    list(decision.venue_constraint_violation_detail)
+                    if decision.venue_constraint_violation_detail is not None
+                    else None
+                ),
             )
         session.add(row)
         session.flush()
@@ -189,6 +196,7 @@ def _row_to_decision(row: RiskDecisionRow) -> RiskDecision:
                 scale=row.resulting_total_open_risk_scale,
             ),
             evaluated_at=row.evaluated_at,
+            venue_profile_id=row.venue_profile_id,
         )
     assert row.reason_codes is not None
     return RiskVeto(
@@ -201,6 +209,12 @@ def _row_to_decision(row: RiskDecisionRow) -> RiskDecision:
         daily_loss_limit_detail=(
             tuple(row.daily_loss_limit_detail)
             if row.daily_loss_limit_detail is not None
+            else None
+        ),
+        venue_profile_id=row.venue_profile_id,
+        venue_constraint_violation_detail=(
+            tuple(row.venue_constraint_violation_detail)
+            if row.venue_constraint_violation_detail is not None
             else None
         ),
     )

@@ -34,18 +34,23 @@ some earlier point we failed to notice" (the identical semantics DOC-24
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Literal
 
+from aurum_core.intelligence.sessions import MajorSessionKind
 from aurum_core.intelligence.sessions import (
-    london_session_window_utc,
-    new_york_session_window_utc,
+    opening_drive_active_session_utc as _opening_drive_active_session_utc,
 )
 from aurum_core.strategies.framework.types import CandleLike
 
 Direction = Literal["long", "short"]
-SessionKind = Literal["london", "new_york"]
+SessionKind = MajorSessionKind
+"""Alias, preserved for backward compatibility with every existing
+caller/test of this module — the type itself now lives in
+`intelligence.sessions.MajorSessionKind` (docs/07 §16, Milestone 66:
+`select_active_session`'s rule was promoted there so it is reusable
+outside this one strategy's own rules module, not duplicated)."""
 
 
 def _open(candle: CandleLike) -> Decimal:
@@ -64,33 +69,15 @@ def _close(candle: CandleLike) -> Decimal:
     return Decimal(candle.close.as_decimal_string())
 
 
-def _most_recent_session_open(
-    evaluation_time: datetime,
-    window_fn: Callable[[datetime], tuple[datetime, datetime]],
-) -> datetime:
-    """The most recent instant at or before `evaluation_time` at which
-    this session (per `window_fn`) opened — today's occurrence if it has
-    already started (regardless of whether it has *closed* yet, unlike
-    DOC-24 `rules.py`'s `_most_recent_completed_session_window`, which
-    requires the whole window closed), else yesterday's."""
-    start, _end = window_fn(evaluation_time)
-    if start <= evaluation_time:
-        return start
-    return window_fn(evaluation_time - timedelta(days=1))[0]
-
-
 def select_active_session(evaluation_time: datetime) -> tuple[SessionKind, datetime]:
-    """DOC-25 §5.1 OW-01: whichever of London/New York opened most
-    recently at or before `evaluation_time`. Ties (both open at the
-    identical instant — not possible under docs/07 §4/§5's real hours,
-    kept only for totality) are broken by fixed priority: London wins —
-    arbitrary but fixed and documented, the same convention DOC-24 §5.2
-    OD-3 already establishes for its own level-kind tie-break."""
-    london_open = _most_recent_session_open(evaluation_time, london_session_window_utc)
-    ny_open = _most_recent_session_open(evaluation_time, new_york_session_window_utc)
-    if ny_open > london_open:
-        return "new_york", ny_open
-    return "london", london_open
+    """DOC-25 §5.1 OW-01, formalized as docs/07 §16 (Milestone 66):
+    whichever of London/New York opened most recently at or before
+    `evaluation_time`. Delegates entirely to `intelligence.sessions.
+    opening_drive_active_session_utc` — this wrapper exists only so
+    every pre-existing caller/test of this module (and `strategy.py`)
+    keeps working unchanged; the implementation itself now lives in the
+    shared session-mechanics module, not duplicated here."""
+    return _opening_drive_active_session_utc(evaluation_time)
 
 
 OpeningDriveCycleState = Literal[

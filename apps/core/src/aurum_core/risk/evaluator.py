@@ -49,6 +49,7 @@ from aurum_core.risk.sizing import riskable_equity as compute_riskable_equity
 from aurum_core.risk.sizing import round_trip_price_adjustment as compute_rtpa
 from aurum_core.risk.sizing import stop_distance as compute_stop_distance
 from aurum_core.risk.types import CandidateLike
+from aurum_core.risk.venue import VenueProfile
 
 _NO_PROFILE_VERSION = "risk-v1-no-profile-supplied"
 
@@ -69,6 +70,7 @@ class DeterministicRiskEvaluator:
         portfolio_state: PortfolioState | None,
         cost_assumptions: CostAssumptions | None,
         market_open: bool = True,
+        venue_profile: VenueProfile | None = None,
     ) -> None:
         self._risk_profile = risk_profile
         self._instrument_metadata = instrument_metadata
@@ -76,6 +78,12 @@ class DeterministicRiskEvaluator:
         self._portfolio_state = portfolio_state
         self._cost_assumptions = cost_assumptions
         self._market_open = market_open
+        self._venue_profile = venue_profile
+        # Milestone 67 (docs/09 §11): `venue_profile=None` (the default)
+        # means this constructor arg is never even inspected during
+        # `evaluate()` -- zero behavior change for every pre-existing
+        # caller. See `risk.venue` for why this is a separate, additive
+        # evaluation stage rather than a change to any RSK-01..12 check.
         # A plain (settable) instance attribute, not a `@property` —
         # `RiskEvaluator` declares `risk_profile_version` as a plain
         # attribute, and mypy's structural Protocol matching requires a
@@ -277,6 +285,37 @@ class DeterministicRiskEvaluator:
                 ),
             )
 
+        # Execution Venue Constraint Evaluation (Milestone 67, docs/09
+        # §11) -- deliberately a separate stage, run only once Signal
+        # Quality and Risk Evaluation (every RSK-01..12 check above) have
+        # already passed: a "bad signal" is always reported via the
+        # unchanged mechanism above, never masked by a venue constraint.
+        # `self._venue_profile is None` (every pre-existing caller) skips
+        # this block entirely -- zero behavior change.
+        venue_violations: list[str] = []
+        venue_profile_id: str | None = None
+        if self._venue_profile is not None:
+            venue_profile_id = self._venue_profile.venue_profile_id
+            for check in self._venue_profile.constraints:
+                violation = check.check(
+                    candidate,
+                    account_state=account,
+                    portfolio_state=portfolio,
+                    evaluation_time=evaluation_time,
+                )
+                if violation is not None:
+                    venue_violations.append(violation)
+        if venue_violations:
+            return self._veto(
+                candidate_params_hash,
+                version,
+                (reasons.VENUE_CONSTRAINT_VIOLATION,),
+                evaluation_time,
+                account_state=account,
+                venue_profile_id=venue_profile_id,
+                venue_constraint_violation_detail=tuple(venue_violations),
+            )
+
         account_ref = compute_account_state_ref(account)
         instrument_ref = compute_instrument_metadata_ref(instrument)
         cost_ref = compute_cost_assumptions_ref(cost)
@@ -322,6 +361,7 @@ class DeterministicRiskEvaluator:
             resulting_total_open_risk=to_cash_decimal_value(prospective_total),
             calculation_fingerprint=fingerprint,
             evaluated_at=evaluation_time,
+            venue_profile_id=venue_profile_id,
         )
 
     def _check_preconditions(self, evaluation_time: datetime) -> tuple[str, ...]:
@@ -380,6 +420,8 @@ class DeterministicRiskEvaluator:
         *,
         account_state: AccountState | None = None,
         daily_loss_limit_detail: tuple[str, ...] | None = None,
+        venue_profile_id: str | None = None,
+        venue_constraint_violation_detail: tuple[str, ...] | None = None,
     ) -> RiskVeto:
         account_ref = (
             compute_account_state_ref(account_state)
@@ -394,4 +436,6 @@ class DeterministicRiskEvaluator:
             calculation_fingerprint=None,
             evaluated_at=evaluation_time,
             daily_loss_limit_detail=daily_loss_limit_detail,
+            venue_profile_id=venue_profile_id,
+            venue_constraint_violation_detail=venue_constraint_violation_detail,
         )

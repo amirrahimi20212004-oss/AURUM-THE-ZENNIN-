@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Document ID | DOC-07 |
-| Status | APPROVED-DRAFT — **B-08 partially resolved** (mechanical session/time semantics fixed; Opening Drive strategy definition explicitly left open, see §11) |
-| Version | 0.1.0 |
+| Status | APPROVED-DRAFT — **B-08 partially resolved** (mechanical session/time semantics fixed since Milestone 3; Opening Drive's own session-*selection* rule formalized, Milestone 66, see §16; the empirical research half remains open, see §11/§16.6) |
+| Version | 0.2.0 |
 | Normative for | All session/calendar/DST mechanics referenced by `docs/03` §4 (Sessions category), `docs/04` §5, `docs/17` §4.1, `docs/18` §4 |
 
 Conventions: P-xx (DOC-02), B-xx (DOC-01 §7), PD-xx (DOC-01 §4), GM-xx claims (DOC-16 §11).
@@ -108,6 +108,48 @@ No claim that any session boundary is tradeable (that is `docs/16`'s and any fut
 - [x] AC-07-3: Opening Drive's research question is explicitly left open and distinguished from its mechanical-time inputs (§11).
 - [x] AC-07-4: Half-days/holidays are explicitly marked unresolved rather than invented (§10).
 - [x] AC-07-5: Expected-vs-unexplained gap classification rule is defined precisely enough to implement, with today's actual (partial) implementation state stated honestly (§12).
+
+## 16. Milestone 66 — Opening Drive Session-Selection Formalization
+
+Per ROADMAP.md M66: an implementation/formalization milestone, not a strategy-validation campaign. This addendum formalizes the **mechanical** half of B-08 — which of London's/New York's already-fixed (§4/§5) open instants counts as "the active session" for Opening Drive purposes at any evaluation time — by promoting and documenting a rule Milestone 8 had already designed and implemented for exactly this purpose (`docs/25` §5.1 OW-01), not inventing a new one. §0's own boundary is unchanged and fully respected: this addendum states a mechanical selection procedure only; it makes no trading-edge claim and does not resolve B-08's empirical research half.
+
+### 16.1 Final definition
+
+**`opening_drive_active_session_utc(evaluation_time)`** (`intelligence.sessions`, formalizing `docs/25` §5.1 OW-01): at any UTC evaluation instant, the active Opening-Drive candidate session is whichever of the London session (§4) or the New York session (§5) most recently opened at or before that instant — computed by pure composition of the already-approved `london_session_window_utc`/`new_york_session_window_utc` functions; no new DST/timezone logic. The two sessions are treated as **mutually exclusive**: at any instant, exactly one is "active," never both concurrently (an instant before either session has opened *today* falls back to whichever most recently opened *yesterday*). A theoretical tie (both opening at the identical UTC instant) — not reachable under §4/§5's real session hours, since London opens `08:00 Europe/London` and New York opens `08:00 America/New_York`, and these never coincide in UTC — is broken by fixed, documented priority: London wins, matching the tie-break convention `docs/24` §5.2 already establishes elsewhere in this platform.
+
+### 16.2 Architectural rationale
+
+- This is a **mechanical selection rule**, not a trading-edge claim — the identical category §9's daily-candle-boundary decision already established as "a mechanical decision... not a research or predictive claim." It does not touch determinism, look-ahead prevention, lineage, risk authority, or AI safety, and needs no DOC-15 registration of its own (only the strategy that *uses* this selection to decide entries does, and already has one — `docs/25` §13).
+- The rule was not invented for this addendum: it is `docs/25` §5.1 OW-01, Milestone 8's own strategy-design proposal — the only alternative among its own §15 OD-3 list backed by any documented rationale (§16.3) — already implemented and exercised as `strategies.opening_drive.rules.select_active_session` since Milestone 8. This addendum formalizes it into this document's own normative record, fulfilling §11's own forward-reference ("reusable by whichever spec eventually resolves the research half"), and promotes its implementation into `intelligence.sessions` — the shared, general session-mechanics module this document is itself normative for (header table) — so it is reusable by any future consumer, not trapped inside one strategy's private rules module. `strategies.opening_drive.rules.select_active_session` now delegates to it; every pre-existing caller and test keeps working unchanged (verified: all 24 pre-existing `strategies.opening_drive` tests pass unmodified).
+- No new DST/timezone computation exists anywhere in this rule: it is pure composition of §4/§5's already-approved, already-tested primitives — satisfying "reuse existing infrastructure, no duplicated logic" structurally, not merely by convention.
+
+### 16.3 Alternatives considered
+
+Per `docs/25` §15 OD-3, three alternatives exist alongside the adopted rule, none supported by any documented rationale elsewhere in this project:
+
+1. **London-only.** Rejected as the *sole* definition: nothing in `docs/16`'s own epistemic-tier claims singles out London's open as uniquely significant over New York's; discarding New York data pre-emptively would narrow the hypothesis before any validation evidence exists to justify doing so.
+2. **New York-only.** Rejected for the symmetric reason.
+3. **Both, independently, as separate concurrent cycles** (a London-anchored cycle and a New York-anchored cycle simultaneously "live"). Rejected because `docs/25`'s own state machine (§6) and duplicate-prevention rule (§5.5 DUP-01, keyed on `(session_kind, session_date, direction)`) are built around exactly one active cycle at a time; concurrent cycles would be a materially different, more complex state model that no existing specification, ADR, or design principle calls for — exactly the kind of speculative future functionality this milestone's own instructions prohibit introducing.
+
+The adopted rule — mutually exclusive, most-recently-opened — is the only option with a documented design rationale anywhere in the project and is already implemented, tested, and running through Milestone 8's research-only validation posture.
+
+### 16.4 Assumptions
+
+- **London and New York never open at the exact same UTC instant**, true under §4/§5's real session-hours for every date this platform's research period could plausibly cover; the tie-break (§16.1) exists for structural totality only, not because it is expected to fire.
+- **"Most recently opened" is evaluated purely from the already-fixed §4/§5 windows** — this addendum introduces no new session-hours assumption, no new holiday/half-day assumption (§10 remains unresolved, unaffected), and no new weekend-closure assumption (§2/§3 unchanged).
+- **This rule says nothing about session close.** Only the *open* instant is used for selection; how long a session's own opening window (`docs/25` §5.2 OW-02) or subsequent trigger/invalidation logic runs is entirely `docs/25`'s own concern, unaffected by this addendum.
+
+### 16.5 Interaction with existing session definitions
+
+- Depends directly on §4 (London session) and §5 (New York session) — both unchanged, unamended by this addendum.
+- Independent of §6 (overlap window), §7 (Asian session), §9 (daily-candle boundary), §10 (holidays, still unresolved) — none of these interact with the Opening-Drive selection rule.
+- Independent of §2/§3 (weekly closure) mechanically: the selection rule does not itself check for weekend closure. A session "opening" during a period `marketdata` would flag as an unexpected gap is a data-quality question, caught by `docs/25`'s own manifest/data-health check (C-06, `INSUFFICIENT_DATA`), not by this function.
+
+### 16.6 Remaining open questions (unchanged by this addendum)
+
+- **B-08's research half remains open.** Whether either session's open — or this specific "most-recently-opened" selection — shows any real, validatable directional drift is not established here, was never claimed to be, and requires the `docs/25` §13 DOC-15/Phase 5 validation campaign against real, `verified` market data, broken out by `session_kind` exactly as that section already specifies.
+- **`docs/25` itself remains PROPOSED — UNAPPROVED.** Formalizing this one rule (§5.1 OW-01) does not sign `docs/25` §16's approval checklist, does not resolve that document's other open decisions (§15 OD-1, OD-2, OD-4, OD-5, OD-6), and does not change `opening_drive`'s registry `activation_state` from `research_only`. B-07 (all four strategy specifications) remains open.
+- **Holiday/half-day closures remain unresolved** (§10) — a session "opening" on a bank holiday with genuinely thin or absent data is not distinguished from a normal session by this rule or by anything else in this document.
 
 ---
 *End of DOC-07.*

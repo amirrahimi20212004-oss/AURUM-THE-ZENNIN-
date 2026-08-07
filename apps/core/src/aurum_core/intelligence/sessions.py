@@ -11,6 +11,7 @@ Contains **zero trading-edge claims** (docs/07 §0): this module answers
 """
 
 from datetime import UTC, date, datetime, time, timedelta
+from typing import Literal
 from zoneinfo import ZoneInfo
 
 from aurum_core.common.time import require_utc
@@ -135,3 +136,69 @@ def week_open_utc(reference: datetime) -> datetime:
     if candidate > reference:
         candidate -= timedelta(days=7)
     return candidate
+
+
+MajorSessionKind = Literal["london", "new_york"]
+
+
+def _most_recent_session_open(
+    evaluation_time: datetime, *, tz: ZoneInfo, session_start: time
+) -> datetime:
+    """The most recent instant at or before `evaluation_time` at which a
+    session starting at `session_start` local civil time in `tz` opened —
+    today's local-calendar occurrence if it has already started
+    (regardless of whether it has *closed* yet), else the most recent
+    prior local-calendar day's.
+
+    **Bug fixed by this milestone (66), found via its own DST-transition
+    test suite**: "yesterday" must be computed as the local calendar's
+    own previous date (`date - timedelta(days=1)`, pure date arithmetic,
+    never timezone-dependent), never by subtracting a fixed 24-hour UTC
+    duration and re-deriving the local date from that. A fixed UTC
+    subtraction can straddle a DST transition and land on the *wrong*
+    local calendar date — up to a full extra day stale — silently
+    returning an incorrect session-open instant for a real window of
+    evaluation instants near every spring-forward transition. This
+    function's original form (moved here unchanged from `strategies.
+    opening_drive.rules` when this milestone promoted it) carried exactly
+    that flaw; see `test_intelligence_sessions_opening_drive_dst.py` for
+    the regression coverage."""
+    local_date = evaluation_time.astimezone(tz).date()
+    start = datetime.combine(local_date, session_start, tzinfo=tz).astimezone(UTC)
+    if start <= evaluation_time:
+        return start
+    previous_date = local_date - timedelta(days=1)
+    return datetime.combine(previous_date, session_start, tzinfo=tz).astimezone(UTC)
+
+
+def opening_drive_active_session_utc(
+    evaluation_time: datetime,
+) -> tuple[MajorSessionKind, datetime]:
+    """docs/07 §16 (formalizing docs/25 §5.1 OW-01): Opening Drive's own
+    session-selection rule — whichever of London (§4) / New York (§5)
+    most recently opened at or before `evaluation_time`, treated as
+    mutually exclusive (never concurrent candidates). Pure composition
+    of the already-approved `london_session_window_utc`/
+    `new_york_session_window_utc` — no new DST logic is introduced here.
+    Ties (both opening at the identical instant — not reachable under
+    §4/§5's real session hours, kept only for totality) are broken by a
+    fixed, documented, arbitrary priority: London wins, the same
+    tie-break convention `docs/24` §5.2 already establishes for its own
+    level-kind tie-break.
+
+    **Mechanical only** (docs/07 §0): this function answers *which
+    session is currently the candidate*, never *whether that session's
+    open shows real predictive drift* — that empirical question is
+    Opening Drive's own, still-unresolved research half (docs/07 §16;
+    `docs/25` §13), unaffected by this function's existence.
+    """
+    require_utc(evaluation_time, field_name="evaluation_time")
+    london_open = _most_recent_session_open(
+        evaluation_time, tz=LONDON_TZ, session_start=LONDON_SESSION[0]
+    )
+    ny_open = _most_recent_session_open(
+        evaluation_time, tz=NEW_YORK_TZ, session_start=NEW_YORK_SESSION[0]
+    )
+    if ny_open > london_open:
+        return "new_york", ny_open
+    return "london", london_open
