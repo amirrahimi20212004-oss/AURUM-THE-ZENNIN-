@@ -104,8 +104,14 @@ def validate_candidate(
         reasons.append("SESSION_INCOMPATIBLE")
 
     # news restrictions
-    if registration["required_news_context"] and context.news_context.in_blackout:
-        reasons.append("NEWS_BLACKOUT_ACTIVE")
+    if registration["required_news_context"]:
+        # docs/12 §7.2 fail-closed: a known blackout and an unavailable
+        # calendar are different facts and get distinct reason codes, but
+        # both block a strategy that declared it depends on news context.
+        if context.news_context.in_blackout:
+            reasons.append("NEWS_BLACKOUT_ACTIVE")
+        elif context.news_context.calendar_status == "unavailable":
+            reasons.append("NEWS_CALENDAR_UNAVAILABLE")
 
     # stale setup — validated against the *current* pipeline clock, not
     # the candidate's own evaluation_time (a multi-strategy loop may

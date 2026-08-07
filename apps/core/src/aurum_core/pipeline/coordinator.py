@@ -46,7 +46,6 @@ from aurum_core.common.eventbus import EventBus
 from aurum_core.common.identifiers import new_id
 from aurum_core.intelligence import (
     CURRENT_FEATURE_ENGINE_VERSION,
-    EMPTY_CALENDAR,
     FEATURE_VECTOR_SCHEMA_VERSION,
     FeatureEngine,
     RegimeEngine,
@@ -197,9 +196,11 @@ class UltronCoordinator:
         persist_regime_record(record=regime_record, instrument=self._instrument)
 
         session_id = classify_session(event.close_time)
-        news_context = evaluate_news_context(
-            evaluation_time=event.close_time, calendar=EMPTY_CALENDAR
-        )
+        # `calendar=None` -> `calendar_status="unavailable"` (docs/12 §7):
+        # no calendar vendor is configured yet (B-10 Phase 2), and passing
+        # `EMPTY_CALENDAR` here would assert a "verified clear" window
+        # Aurum cannot demonstrate.
+        news_context = evaluate_news_context(evaluation_time=event.close_time)
         regime_id = regime_record.regime
 
         eligible_candidates: list[EvaluatedSetupCandidate] = []

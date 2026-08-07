@@ -4,14 +4,33 @@
 minutes until/since event, macro references. LLMs never determine
 eligibility.").
 
-No calendar *vendor* exists (B-10 open) — this module is the mechanical
-interface only. `evaluate_news_context` takes an explicit, injected
-calendar (a plain sequence of `NewsEvent`); it never fetches one itself.
-The production default is `EMPTY_CALENDAR` — so `in_blackout` is always
-`False` today, an honest absence (no vendor to source events from), not
-a fabricated "confirmed no news" claim. Nothing here has any AI
+No calendar *vendor* is configured yet (B-10 partially resolved by
+`docs/12`; Phase 2 credentials outstanding) — this module is the
+mechanical interface only. `evaluate_news_context` takes an explicit,
+injected calendar; it never fetches one itself. Nothing here has any AI
 dependency: this module cannot be reached by `ai_gateway` (docs/03 §4),
 and no field here is free text an LLM could write to.
+
+**"Unavailable" and "clear" are different facts and are represented
+differently (`docs/12` §7, Milestone 69).** Before this milestone both
+collapsed to `in_blackout=False`, so a system with no calendar vendor
+was indistinguishable from one that had checked a real calendar and
+found nothing — the module docstring disclosed the absence honestly but
+the *type* could not express it, and `pipeline` consumers could not act
+on it. Now:
+
+- `calendar=None` (the production default): no vendor configured ->
+  `calendar_status="unavailable"`. Not a blackout claim in either
+  direction; an admission of ignorance.
+- `calendar=EMPTY_CALENDAR`: a calendar genuinely was consulted and
+  returned no events in range -> `calendar_status="available"`,
+  `in_blackout=False`. A real "clear" signal.
+
+`NewsContext.blocks_news_dependent_strategy` folds both into the one
+fail-closed predicate consumers should gate on (`docs/12` §7.2): a
+strategy that declares `required_news_context` may not trade during a
+known blackout *or* while the calendar is unavailable, because in the
+second case Aurum cannot show the window is clear.
 """
 
 from collections.abc import Sequence
@@ -23,6 +42,11 @@ from aurum_core.common.time import require_utc
 
 EventSeverity = Literal["low", "medium", "high"]
 _SEVERITY_RANK: dict[EventSeverity, int] = {"low": 0, "medium": 1, "high": 2}
+
+CalendarStatus = Literal["available", "unavailable"]
+"""`docs/12` §7. `"unavailable"` means no calendar source was consulted
+at all (no vendor configured, or a fetch failed) — it is never a claim
+about whether news is scheduled."""
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -62,14 +86,18 @@ class NewsEvent:
 
 
 EMPTY_CALENDAR: tuple[NewsEvent, ...] = ()
-"""The production default until a calendar vendor exists (B-10 open) —
-an explicit, honestly-empty calendar, never a fabricated "verified
-clear" signal."""
+"""A calendar that genuinely *was* consulted and contained no events in
+range -- `calendar_status="available"`, `in_blackout=False`, a real
+"clear" signal. **Not** the production default: that is `calendar=None`
+(`"unavailable"`), since no vendor is configured yet. Passing
+`EMPTY_CALENDAR` when no calendar was actually consulted would fabricate
+exactly the "verified clear" claim `docs/12` §7 forbids."""
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class NewsContext:
     evaluation_time: datetime
+    calendar_status: CalendarStatus
     in_blackout: bool
     active_event_refs: tuple[str, ...]
     highest_active_severity: EventSeverity | None
@@ -82,18 +110,52 @@ class NewsContext:
             raise ValueError("in_blackout=True requires at least one active_event_ref")
         if not self.in_blackout and len(self.active_event_refs) != 0:
             raise ValueError("active_event_refs must be empty when in_blackout=False")
+        if self.calendar_status == "unavailable" and self.in_blackout:
+            raise ValueError(
+                "calendar_status='unavailable' can never assert in_blackout=True -- "
+                "an unconsulted calendar makes no claim about scheduled news "
+                "(docs/12 §7)"
+            )
+
+    @property
+    def blocks_news_dependent_strategy(self) -> bool:
+        """`docs/12` §7.2 — the one fail-closed predicate `pipeline`
+        consumers should gate on. True during a known blackout **and**
+        whenever the calendar is unavailable: in the second case Aurum
+        cannot demonstrate the window is clear, and "we did not look" is
+        never grounds to proceed. Strategies that do not declare
+        `required_news_context` are unaffected — this predicate only
+        matters where a caller has already decided news matters."""
+        return self.in_blackout or self.calendar_status == "unavailable"
 
 
 def evaluate_news_context(
-    *, evaluation_time: datetime, calendar: Sequence[NewsEvent] = EMPTY_CALENDAR
+    *, evaluation_time: datetime, calendar: Sequence[NewsEvent] | None = None
 ) -> NewsContext:
     """Pure, deterministic function of `(evaluation_time, calendar)` —
     no wall clock, no live feed access, no randomness (P-01). Mechanical
     windowing only: this module makes no claim about whether a given
     event class *matters* to any strategy (that is a strategy manifest's
     `required_news_context` declaration, evaluated by
-    `pipeline.eligibility`, never decided here)."""
+    `pipeline.eligibility`, never decided here).
+
+    `calendar=None` (the default, and the current production state) is
+    **"unavailable"**, not "empty": every derived field is `None`/empty
+    because nothing was consulted, and `blocks_news_dependent_strategy`
+    is `True`. Pass `EMPTY_CALENDAR` only when a calendar really was
+    consulted and really had no events in range."""
     require_utc(evaluation_time, field_name="evaluation_time")
+
+    if calendar is None:
+        return NewsContext(
+            evaluation_time=evaluation_time,
+            calendar_status="unavailable",
+            in_blackout=False,
+            active_event_refs=(),
+            highest_active_severity=None,
+            minutes_until_next_event=None,
+            minutes_since_last_event=None,
+        )
 
     active = [
         event
@@ -128,6 +190,7 @@ def evaluate_news_context(
 
     return NewsContext(
         evaluation_time=evaluation_time,
+        calendar_status="available",
         in_blackout=len(active) > 0,
         active_event_refs=tuple(event.event_id for event in active),
         highest_active_severity=highest_severity,

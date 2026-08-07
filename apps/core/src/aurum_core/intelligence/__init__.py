@@ -45,6 +45,7 @@ from aurum_core.intelligence.identity import (
 )
 from aurum_core.intelligence.news import (
     EMPTY_CALENDAR,
+    CalendarStatus,
     EventSeverity,
     NewsContext,
     NewsEvent,
@@ -105,6 +106,7 @@ __all__ = [
     "NEW_YORK_TZ",
     "ROLLING_LOOKBACK_PARAMETER_ID",
     "ROLLING_LOOKBACK_PARAMETER_VERSION",
+    "CalendarStatus",
     "EventSeverity",
     "FeatureEngine",
     "FeatureRegistrationError",

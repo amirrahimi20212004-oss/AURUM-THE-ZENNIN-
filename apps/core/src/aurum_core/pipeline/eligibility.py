@@ -131,8 +131,14 @@ def evaluate_eligibility(
     if not context.data_quality_ok:
         reasons.append("DATA_QUALITY_INSUFFICIENT")
 
-    if registration["required_news_context"] and context.news_context.in_blackout:
-        reasons.append("NEWS_BLACKOUT_ACTIVE")
+    if registration["required_news_context"]:
+        # docs/12 §7.2 fail-closed: a known blackout and an unavailable
+        # calendar are different facts and get distinct reason codes, but
+        # both block a strategy that declared it depends on news context.
+        if context.news_context.in_blackout:
+            reasons.append("NEWS_BLACKOUT_ACTIVE")
+        elif context.news_context.calendar_status == "unavailable":
+            reasons.append("NEWS_CALENDAR_UNAVAILABLE")
 
     if state["health_state"] == "degraded":
         reasons.append("HEALTH_DEGRADED")

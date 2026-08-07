@@ -236,3 +236,43 @@ def test_all_checks_passed_is_eligible() -> None:
     )
     assert result.status == "eligible"
     assert result.reason_codes == ("ALL_CHECKS_PASSED",)
+
+
+def test_unavailable_calendar_gates_news_dependent_strategies_fail_closed() -> None:
+    """`docs/12` §7.2: an unavailable calendar blocks a strategy that
+    declared it depends on news context, under its own reason code —
+    distinct from a known blackout, because the operator response
+    differs ("configure a vendor" vs "wait for the window")."""
+    calendar_unavailable = evaluate_news_context(
+        evaluation_time=datetime(2026, 1, 5, tzinfo=UTC)
+    )
+    assert calendar_unavailable.calendar_status == "unavailable"
+
+    news_sensitive_registration = dict(
+        _REGISTRATION, required_news_context=["macro_blackout"]
+    )
+    result = evaluate_eligibility(
+        registration=news_sensitive_registration,
+        state=_HEALTHY_LIVE_STATE,
+        clock_mode="simulated",
+        context=_context(news_context=calendar_unavailable),
+    )
+    assert result.status == "ineligible"
+    assert "NEWS_CALENDAR_UNAVAILABLE" in result.reason_codes
+    assert "NEWS_BLACKOUT_ACTIVE" not in result.reason_codes
+
+
+def test_unavailable_calendar_does_not_gate_news_indifferent_strategies() -> None:
+    """`docs/12` §7.3 — blast radius today is zero: every registered
+    strategy declares `required_news_context=[]`, so the fail-closed
+    rule changes no current decision."""
+    calendar_unavailable = evaluate_news_context(
+        evaluation_time=datetime(2026, 1, 5, tzinfo=UTC)
+    )
+    result = evaluate_eligibility(
+        registration=_REGISTRATION,  # required_news_context=[]
+        state=_HEALTHY_LIVE_STATE,
+        clock_mode="simulated",
+        context=_context(news_context=calendar_unavailable),
+    )
+    assert result.status == "eligible"

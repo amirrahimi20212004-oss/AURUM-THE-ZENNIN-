@@ -10,8 +10,9 @@ for that `reconciliation.py` does not cover: tolerance-based price
 timing disagreement, not just exact-key duplication), per-provider
 out-of-order delivery, weekend-closure mismatch, holiday mismatch
 (caller-supplied windows only — no fabricated calendar, the same
-honest-absence convention `intelligence.news`'s `EMPTY_CALENDAR`
-established), and bid/ask/spread disagreement (structurally present,
+honest-absence convention `intelligence.news` established — since
+Milestone 69 expressed as its explicit `calendar_status="unavailable"`
+state, `docs/12` §7), and bid/ask/spread disagreement (structurally present,
 reports "not applicable" rather than guessing when a source carries no
 bid/ask at all — B-03 remains open).
 

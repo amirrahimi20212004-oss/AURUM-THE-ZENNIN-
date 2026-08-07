@@ -254,3 +254,21 @@ def test_validation_result_requires_at_least_one_reason_code() -> None:
             status="accepted",
             reason_codes=(),
         )
+
+
+def test_unavailable_calendar_rejects_candidate_when_strategy_requires_news() -> None:
+    """`docs/12` §8: the identical fail-closed rule on the candidate
+    path, so a candidate produced while a calendar was reachable cannot
+    be validated after it became unavailable."""
+    registration = dict(_REGISTRATION, required_news_context=["macro_blackout"])
+    calendar_unavailable = evaluate_news_context(evaluation_time=_EVAL_TIME)
+    assert calendar_unavailable.calendar_status == "unavailable"
+
+    evaluated = EvaluatedSetupCandidate(raw=_candidate(), correlation_id="corr-m69")
+    result = validate_candidate(
+        candidate=evaluated,
+        registration=registration,
+        context=_context(news_context=calendar_unavailable),
+    )
+    assert result.status == "rejected"
+    assert "NEWS_CALENDAR_UNAVAILABLE" in result.reason_codes
