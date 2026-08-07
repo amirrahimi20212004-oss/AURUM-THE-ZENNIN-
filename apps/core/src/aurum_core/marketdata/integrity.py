@@ -10,16 +10,22 @@ staleness, UTC/timeframe validators) are independently callable and
 independently tested, for a caller/future orchestrator to combine as
 needed.
 
-**Explicitly not implemented: "gaps caused by expected market closure
-versus unexplained gaps."** Distinguishing the two requires a session/
-market-hours convention (which days/hours this instrument is expected to
-have no data) — `docs/07-sessions-and-time.md` does not exist yet (B-08
-unresolved; see docs/05 §8 checklist item 2). Inventing a boundary (e.g.
-"gold is closed all of Saturday UTC") would be exactly the kind of
-session assumption this milestone's instructions prohibit guessing at.
-Every gap here is surfaced as an undifferentiated `MISSING_INTERVAL`
-finding; closure-classification is a documented blocker, not a bug —
-see the Milestone 2 completion report.
+**"Gaps caused by expected market closure versus unexplained gaps"
+(docs/07 §12) — partially implemented (Milestone 68).** Originally a
+documented blocker here (`docs/07-sessions-and-time.md` did not exist
+yet at Milestone 2; B-08 was unresolved). docs/07 now exists and §12
+defines the classification rule in priority order: (1) `EXPECTED_
+CLOSURE` for a gap entirely inside the weekly closure window (§2/§3,
+`[Friday 22:00 UTC, Sunday 22:00 UTC]`) — implemented below
+(`check_missing_intervals`'s `_is_within_weekly_closure`), since §3
+itself names this module as the rule's intended owner; (2)
+`EXPECTED_CLOSURE` (holiday) — still not implemented, §10 remains
+unresolved (no confirmed holiday calendar source exists; inventing one
+would still be exactly the "guessing a session boundary" this module
+always prohibited); (3) `UNEXPLAINED_GAP` otherwise — the original,
+still-correct fail-closed default for everything (1)/(2) don't cover,
+including any other intraday closure (e.g. a recurring daily
+maintenance pause) with no confirmed calendar source of its own.
 """
 
 from dataclasses import dataclass
@@ -86,11 +92,55 @@ def validate_utc_timestamp(value: datetime) -> IntegrityFinding:
     return IntegrityFinding(NON_UTC_TIMESTAMP, passed=True, reasons=())
 
 
+def _is_within_weekly_closure(instant: datetime) -> bool:
+    """docs/07 §2/§3: `[Friday 22:00 UTC, Sunday 22:00 UTC]` is
+    *expected closure*, not a data gap — the one `EXPECTED_CLOSURE`
+    category docs/07 §12 authorizes this module to apply today (holiday/
+    half-day closures remain explicitly unresolved, docs/07 §10, and
+    correctly stay fail-closed as `UNEXPLAINED_GAP` below — inventing a
+    holiday calendar is exactly the "guessing a session boundary" this
+    module's own header once flagged as prohibited, and remains so).
+
+    A separate, minimal re-implementation of `intelligence.sessions.
+    is_weekend_closure`'s identical boundary, not an import of it:
+    `marketdata` may not import `intelligence` (import-linter contract,
+    docs/03) — docs/07 §3 itself names `marketdata.integrity` as this
+    rule's intended owner, so the boundary is restated here rather than
+    imported across a layer this platform deliberately keeps one-way."""
+    weekday = instant.weekday()  # Monday=0 ... Sunday=6
+    if weekday == 4:  # Friday
+        return instant.hour >= 22
+    if weekday == 5:  # Saturday
+        return True
+    if weekday == 6:  # Sunday
+        return instant.hour < 22
+    return False
+
+
 def check_missing_intervals(
     *, instrument: str, timeframe: str, start: datetime, end: datetime
 ) -> IntegrityFinding:
+    """docs/07 §12: a missing interval entirely inside the weekly
+    closure window is `EXPECTED_CLOSURE`, not counted as missing; every
+    other gap remains `UNEXPLAINED_GAP`, exactly as before this
+    document existed (Milestone 2's original, still-correct fail-closed
+    default for anything docs/07 doesn't yet resolve — e.g. holidays,
+    §10, or any other intraday closure with no confirmed calendar
+    source).
+
+    Compares actual expected-slot identity against actual present
+    `close_time`s, not raw counts (Milestone 68 fix): a real candle
+    that happens to fall inside the declared closure window (docs/07
+    §2's own disclosed "immaterial ~1h DST discrepancy" between the
+    fixed-UTC weekly boundary and a vendor's true daylight-time close)
+    must not silently cancel out a genuinely missing slot elsewhere
+    through pure count arithmetic — the original count-only comparison
+    could do exactly that, undetected until exercised against real,
+    multi-week, gap-containing data (Milestone 68)."""
     duration = timedelta(seconds=TIMEFRAME_SECONDS[timeframe])
-    expected = int((end - start) / duration)
+    expected_slots = {
+        start + duration * i for i in range(1, int((end - start) / duration) + 1)
+    }
     with session_scope() as session:
         present = set(
             session.execute(
@@ -104,13 +154,20 @@ def check_missing_intervals(
             .scalars()
             .all()
         )
-    missing = expected - len(present)
-    if missing <= 0:
+    missing_slots = expected_slots - present
+    unexplained = {
+        slot for slot in missing_slots if not _is_within_weekly_closure(slot)
+    }
+    if not unexplained:
         return IntegrityFinding(MISSING_INTERVAL, passed=True, reasons=())
     return IntegrityFinding(
         MISSING_INTERVAL,
         passed=False,
-        reasons=(f"{missing} of {expected} expected {timeframe} candle(s) missing",),
+        reasons=(
+            f"{len(unexplained)} of {len(expected_slots)} expected {timeframe} "
+            f"candle(s) missing ({len(missing_slots) - len(unexplained)} "
+            "additional gap slot(s) excluded as docs/07 §12 EXPECTED_CLOSURE)",
+        ),
     )
 
 

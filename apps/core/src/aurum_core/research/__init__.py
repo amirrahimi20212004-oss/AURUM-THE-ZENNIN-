@@ -62,6 +62,12 @@ from aurum_core.research.promotion import (
     describe_recommendation,
     recommend_promotion,
 )
+from aurum_core.research.regime_validation import (
+    RegimeEpisode,
+    RegimeValidationReport,
+    build_regime_validation_report,
+    serialise_regime_validation_report,
+)
 from aurum_core.research.reports import (
     FamilyValidationReport,
     ResearchReport,
@@ -147,6 +153,8 @@ __all__ = [
     "PositionOutcome",
     "PromotionAssessment",
     "PromotionRecommendation",
+    "RegimeEpisode",
+    "RegimeValidationReport",
     "ResearchMetrics",
     "ResearchReport",
     "ResolutionCandle",
@@ -166,6 +174,7 @@ __all__ = [
     "assert_not_holdout",
     "bonferroni_adjusted_confidence_level",
     "bootstrap_confidence_interval",
+    "build_regime_validation_report",
     "check_contamination",
     "check_feasibility",
     "check_frictionless_gate",
@@ -211,6 +220,7 @@ __all__ = [
     "run_backtest",
     "run_validation_pipeline",
     "serialise_metrics",
+    "serialise_regime_validation_report",
     "simulate_missed_trades",
     "stress_cost_model",
 ]

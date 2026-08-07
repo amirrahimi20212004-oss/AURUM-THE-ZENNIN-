@@ -5,8 +5,8 @@
 | Field | Value |
 |---|---|
 | Document ID | DOC-10 |
-| Status | APPROVED-DRAFT — **B-06 further resolved, not fully closed** (see §9: a real, deterministic v1 classifier is activated; every threshold below is an honest research default, not a validated one) |
-| Version | 0.1.0 |
+| Status | APPROVED-DRAFT — **B-06 further resolved, not fully closed** (see §9: a real, deterministic v1 classifier is activated; every threshold below is an honest research default, not a validated one); **descriptive validation campaign run against real data, Milestone 68, see §12** — an honest "insufficient evidence" result (real data too shallow to exercise the thresholds at all), not a threshold-quality finding; no `RP-xx` value changed |
+| Version | 0.2.0 |
 | Resolves | B-06 (partially — see §9 for exactly what remains) |
 | Written | Milestone 9, continuing `docs/17`'s own explicit hand-off ("`docs/10` owns: the approved regime taxonomy *configuration*... validated RP parameter values, regime reason codes, validation evidence references, and per-regime activation status") |
 | Scope discipline | This document does **not** restate `docs/17`'s engine architecture (interfaces, hysteresis mechanism design, output schema, failure behaviour, testing requirements) — see `docs/17` for all of that. This document owns *values*: which RP-xx inputs are actually computable today, what threshold each uses, and which regimes are consequently reachable. |
@@ -150,6 +150,8 @@ This is a disclosed, honest limitation of activating within the existing schema,
 - **RESOLVED**: `intelligence.RegimeEngine.classify()` is a real, deterministic, priority-ordered classifier (§5), no longer structurally confined to `"uncertain"`. Every threshold is traceable to a stated (if unvalidated) rationale (§4). Tier B remains structurally unreachable (unchanged). Hysteresis (§7) is real, not a placeholder.
 - **NOT RESOLVED**: none of §4's thresholds have been validated against real market data — B-01 remains open, so no `verified` historical XAU/USD data exists to run `docs/17` §12's validation campaign (distribution report, stability report, persistence check, labelled-episode agreement, robustness-under-perturbation) against. §3.4's deferred RP-xx inputs (swing structure, persistence, efficiency, volume, macro proximity) remain genuinely absent, not approximated.
 
+**Update — Milestone 68.** The premise above is now partially stale: B-01 resolved in Milestone 65 (a real LSE historical feed exists), and `verified` real data now exists for at least one instrument/timeframe (§12 below). Step 2 of the acceptance list has therefore been attempted for the first time, against real data, not a synthetic fixture. The result is still **NOT RESOLVED**, but for a more specific and more fundamental reason than "no real data exists": the real data's own *depth* (how far back real history goes) is currently too shallow to satisfy `ema_close_1h`'s own 600-candle warmup requirement (docs/14 §4), so every real classification attempted so far resolved to `uncertain` via data insufficiency — meaning **none of §4's thresholds (RP-06/07/08/12/16-22) were actually exercised against real market conditions even once**, not that they were exercised and found wanting. §12 gives the full evidence and explicitly does not treat this as grounds to touch any threshold value.
+
 ### Acceptance steps to fully resolve B-06 (explicit, actionable, none require guessing)
 
 1. Resolve B-01 (a confirmed vendor with real historical XAU/USD data, `docs/28` §11's OANDA/Twelve Data recommendation).
@@ -175,6 +177,44 @@ This is a disclosed, honest limitation of activating within the existing schema,
 - [x] AC-10-4: Transition/hysteresis rules are concrete enough to implement and test (§7), with every simplification relative to `docs/17` §7 disclosed.
 - [x] AC-10-5: The confidence model is stated without inventing a schema field or a fabricated probability (§8).
 - [x] AC-10-6: B-06's resolution status is stated precisely — activated, not validated — with explicit, actionable next steps (§9) rather than a forced claim of full closure.
+
+## 12. Milestone 68 — Regime Threshold Validation (Descriptive Campaign)
+
+**This section is a validation report, not a threshold revision.** Every number below describes what the unmodified §4/§5/§7 classifier actually produced against real history. **None of it is evidence that any RP-xx threshold should change, and none was changed.** Reading a skewed distribution, a 100% `uncertain` fraction, or zero strategy activity as "the thresholds are wrong" would misuse this section — this milestone deliberately attempts only the "document the negative finding" half of §9 step 4, never the "tighten or replace a threshold" half.
+
+### 12.1 What this milestone did
+
+Per the acceptance-step-2 instruction in §9 ("run the full `docs/17` §12 validation campaign against real data using this document's §4 defaults"), this milestone ran the real, unmodified `intelligence.RegimeEngine` (via `pipeline.UltronCoordinator`/`research.backtest.run_backtest`, no parallel classification path) against the real historical XAU/USD, EUR/USD, and NAS100 candles Milestone 65 ingested, and built a new, reusable descriptive-statistics module (`research.regime_validation`, plus a CLI wrapper) covering: regime frequency distribution, average episode duration, transition matrix, time spent per regime, regime stability (flip rate), confidence/ambiguity (`MARGINAL` and `INSUFFICIENT_DATA` fractions), and descriptive strategy performance by regime (reusing `research.metrics.compute_regime_breakdown`, not a new statistics path).
+
+### 12.2 A prerequisite fix: real data could not reach the live pipeline at all before this milestone
+
+Before any classification could run, this milestone found that `marketdata.market_view.MarketView.candles()` — the function `pipeline`/`research.backtest` actually read candles through — only ever serves a candle region marked `DataQualityState.new_state == "verified"`. `marketdata.integrity.check_missing_intervals` computed "expected candle count" with no concept of market closures at all, so it marked *every* real multi-day window `bad` (normal weekend/session gaps counted as "missing"). This was not a Milestone 68-introduced defect: `docs/07` §12 (written at Milestone 8) had already defined the correct classification rule and explicitly flagged wiring it into `marketdata.integrity` as "a small, explicitly-noted follow-up... not executed silently" — that follow-up had simply never been done, so the real Milestone 65 data had never actually been reachable by the live/backtest pipeline until now.
+
+Milestone 68 implemented exactly that pre-authorized, narrowly-scoped follow-up: `check_missing_intervals` now excludes the docs/07 §2/§3 weekly closure window (`[Friday 22:00 UTC, Sunday 22:00 UTC]`) from "expected," classifying a gap inside it as `EXPECTED_CLOSURE` rather than `MISSING_INTERVAL`/`UNEXPLAINED_GAP` — exactly docs/07 §12 category (1), nothing broader. Holiday closures (§12 category (2)) remain unimplemented and correctly fail-closed, per docs/07 §10's own explicit scope boundary. The exact before/after `check_missing_intervals` behaviour against the real Milestone 65 data is in this milestone's own completion report, not restated here.
+
+**This fix does not fully unblock every real instrument.** XAU/USD and NAS100 (both CME-family instruments) still show a real, ~1-hour daily settlement gap (~21:00–22:00 UTC) that no confirmed calendar source in this codebase covers — correctly left as an unexplained, disclosed gap rather than papered over with an invented per-instrument closure rule (the same discipline `marketdata.instrument_templates`'s own `session_calendar_ref=None`/`weekend_rule=None` fields already apply). EUR/USD (interbank FX, confirmed empirically to trade continuously on weekdays in this dataset) is unaffected and reaches `verified` cleanly at the `1h` timeframe.
+
+### 12.3 The actual run and its result
+
+| Run | Instrument/timeframe | Integrity state | Evaluations | Regime frequency | Trades |
+|---|---|---|---|---|---|
+| Primary (PD-01's approved v1 instrument) | XAU/USD @ 5m | `bad` (daily CME-style gap, §12.2) | 0 (candle region never served) | — | 0 |
+| Supplementary (demonstrates the §12.2 fix end-to-end) | EUR/USD @ 1h | `verified` | 243 | `uncertain`: 100% (243/243) | 0 |
+
+The EUR/USD run's `condition_trace` shows the cause precisely: **every** evaluation carries `INSUFFICIENT_DATA:ema_close_1h:WARMUP`. `ema_close_1h` requires `ema_period(50) * burn_in_multiple(12) = 600` 1h candles of history (docs/14 §4, `FP-0003`); the real Milestone 65 ingestion window has only ~229–244 1h candles total, per instrument. Per §7 step 1 ("data insufficiency always wins immediately"), this means **the RP-06/07/08/12/16-22 conditions in §5 were never reached at all** on any of the 243 evaluations — not "reached and found to disagree with reality," but structurally never evaluated. `marginal_fraction = 0` and `flip_count = 0` are direct, uninteresting consequences of the same fact (nothing but `uncertain` was ever produced, so there is nothing to be marginal about and nothing to flip between). Trend Pullback (the strategy whose `supported_regimes` most directly names `bull_trend`/`bear_trend`) correctly produced zero `SetupCandidate`s the entire run, since `uncertain` is never in its `_REGIME_TO_DIRECTION` mapping — a structural, engine-wide consequence (every regime-gated strategy behaves identically here), not specific to Trend Pullback.
+
+### 12.4 Interpretation — explicitly bounded
+
+This is a genuine **"insufficient evidence"** outcome (§9 step 4's own pre-authorized category, "a valid, honest result, not a failure to fix") — but the specific thing there is insufficient evidence *about* is narrower than "whether the RP-xx thresholds are well-calibrated": it is "whether real market data can currently reach the point where those thresholds are even checked." It cannot yet, for any instrument, at the real data depth ingested so far. Concretely:
+
+- **Not evidence the thresholds are wrong.** They were never exercised.
+- **Not evidence the classifier is broken.** `uncertain` via `INSUFFICIENT_DATA` is its documented, correct behaviour (§6) when a required feature is genuinely still in `WARMUP` — exactly what should happen with 244 of 600 required candles.
+- **A real, disclosed data-depth gap**, distinct from B-01 (real data source, resolved) and from §3.4's deferred-feature gap (unimplemented inputs): real 1h history simply does not yet span the ~25 days `ema_close_1h`'s own burn-in window needs, on top of an actual evaluation window.
+- **Not attempted, disclosed rather than silently skipped**: `docs/17` §12's labelled-episode agreement (needs a separately-produced hand-labelled episode set this milestone was not asked to build) and robustness-under-RP-perturbation (would itself be an optimisation-flavoured analysis, explicitly out of scope for "a validation milestone, not an optimisation milestone") are both deferred, not silently dropped from the report.
+
+### 12.5 What would actually let this campaign produce a diversity-bearing result
+
+Not a code change: more real 1h history. `ema_close_1h`'s burn-in needs ~600 1h candles *before* the window being evaluated even starts producing usable classifications — i.e., roughly 25 additional days of real ingestion history beyond what Milestone 65 fetched, for whichever instrument/timeframe is evaluated. `research.regime_validation.build_regime_validation_report` and `scripts/regime_validation_report.py` are both already built to re-run this exact campaign, unmodified, once that history exists — this was designed as a durable, reusable deliverable (matching `marketdata.data_quality_report`'s own Milestone 65 precedent), not a one-off script.
 
 ---
 *End of DOC-10.*

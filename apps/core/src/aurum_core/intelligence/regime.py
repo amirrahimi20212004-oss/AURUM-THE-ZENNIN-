@@ -602,6 +602,36 @@ def get_latest_regime_record(
         return _row_to_record(row)
 
 
+def list_regime_records(
+    *, instrument: str, start: datetime, end: datetime
+) -> tuple[RegimeRecord, ...]:
+    """Every persisted `RegimeRecord` for `instrument` with
+    `start <= evaluation_time < end`, ascending by `evaluation_time` --
+    the read a descriptive validation report (docs/10 §9 step 2, docs/17
+    §12; Milestone 68) needs to reconstruct frequency/duration/
+    transition/stability statistics over already-classified history.
+    Unlike `get_latest_regime_record` (one row, `<=` a single instant)
+    or `get_regime_record_by_ref` (point lookup by ref), this returns
+    the full ordered series for range-level aggregation."""
+    require_utc(start, field_name="start")
+    require_utc(end, field_name="end")
+    with session_scope() as session:
+        rows = (
+            session.execute(
+                select(RegimeRecordRow)
+                .where(
+                    RegimeRecordRow.instrument == instrument,
+                    RegimeRecordRow.evaluation_time >= start,
+                    RegimeRecordRow.evaluation_time < end,
+                )
+                .order_by(RegimeRecordRow.evaluation_time.asc())
+            )
+            .scalars()
+            .all()
+        )
+        return tuple(_row_to_record(row) for row in rows)
+
+
 def get_regime_record_by_ref(classification_ref: str) -> RegimeRecord | None:
     """Point lookup by `classification_ref` (ADR-0011) — the read
     `research`'s Milestone 11 regime-breakdown reporting needs (a

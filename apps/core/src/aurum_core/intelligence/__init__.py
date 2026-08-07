@@ -57,6 +57,7 @@ from aurum_core.intelligence.regime import (
     RegimeEngine,
     get_latest_regime_record,
     get_regime_record_by_ref,
+    list_regime_records,
     persist_regime_record,
 )
 from aurum_core.intelligence.sessions import (
@@ -128,6 +129,7 @@ __all__ = [
     "get_regime_record_by_ref",
     "is_weekend_closure",
     "list_feature_definitions",
+    "list_regime_records",
     "london_session_window_utc",
     "new_york_session_window_utc",
     "opening_drive_active_session_utc",
