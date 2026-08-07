@@ -348,7 +348,7 @@ answered by different tools, and none needs to wait on the others.**
 nothing this phase doesn't already have since
 Milestone 13 shipped.
 
-### M71 — Strategy Specification Template
+### M71 — Strategy Specification Template ✅ COMPLETE
 
 - **Goal:** Produce the mandatory template every future strategy spec
   (including the three not-yet-approved drafts named in
@@ -356,12 +356,36 @@ Milestone 13 shipped.
 - **Scope:** Writing the genuinely new `docs/13-strategy-spec-template.md`
   (regimes, conditions, invalidation, stop/target rules, parameters
   and ranges, required data, validation criteria).
-- **Deliverables:** `docs/13`, approved.
-- **Dependencies:** None at all — this has no dependency on Phase A and
-  can start immediately, in parallel with everything above.
+- **Deliverables:** `docs/13`, approved. **Delivered.**
+- **Dependencies:** None at all — this had no dependency on Phase A and
+  could start immediately, in parallel with everything above.
 - **Acceptance criteria:** The template is generic enough that it could
   retrofit any of the platform's existing draft strategy specs, not
-  written narrowly around Trend Pullback alone.
+  written narrowly around Trend Pullback alone. **Met** — `docs/13` §6
+  maps all three drafts uniformly.
+
+**Outcome.** The pre-write audit found that `docs/14`, `docs/24` and
+`docs/25` already share a byte-identical nineteen-section structure —
+a template already existed in practice, enforced by nothing. `docs/13`
+therefore *codifies* that structure rather than competing with it, which
+keeps M72's retrofit additive: §§1–18 keep their exact numbers, and only
+Traceability renumbers (19 → 22).
+
+Five elements no existing draft carried were added as new requirements:
+mechanism reasoning promoted to a distinct element (§1.1), counterparty
+reasoning (§1.2), cost assumptions (§19), risk constraints (§20), and
+monitoring requirements (§21). The mechanism promotion closes a real
+inconsistency — `research.hypotheses.register_hypothesis` already
+*hard-rejects* an empty `mechanism_reasoning`, so code was stricter than
+the document format it was supposed to mirror.
+
+Scope discipline held: no strategy, rule, threshold, or indicator was
+created. The cost section explicitly forbids inventing spread/slippage
+magnitudes while B-03 is open, and states that "untestable until B-03
+resolves" is a *conforming* answer — so the template cannot be used to
+launder an unverifiable claim past review. Conformance is also
+deliberately distinguished from approval: a fully conforming spec may
+still be rejected, and B-07 still requires human sign-off per strategy.
 
 ### M72 — Trend Pullback Spec Retrofit & Sign-off
 

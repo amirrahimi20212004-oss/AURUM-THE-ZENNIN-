@@ -29,7 +29,7 @@ Hypothesis (to be tested, not assumed): during established directional regimes i
 | Bid/ask availability (B-03) | Unresolved | §11 spread-related parameter units depend on it. |
 | Broker/account model (B-04/B-05) | Unresolved | Sizing is not this strategy's concern (§12); no dependency on rules here. |
 | Sessions doc (`docs/07`) | Not written | This strategy proposes **no session filter** in v0.1 (§14); any later session filter is a new spec version. |
-| Spec template (`docs/13`) | Not written | This document embeds the intended template structure; DOC-13 should be extracted from it. |
+| Spec template (`docs/13`) | **Written (Milestone 71)** | DOC-13 was extracted from this document's structure, as this row anticipated — §§1–18 here are already conforming and keep their numbers. Retrofit to full conformance is Milestone 72: add §1.1 mechanism, §1.2 counterparty, §19 cost, §20 risk, §21 monitoring; extend §13 with multiplicity and regime coverage; renumber §19 Traceability → §22. This spec is **not yet conforming** until that is done. |
 
 ## 3. Compatible Regimes [PROPOSED]
 
