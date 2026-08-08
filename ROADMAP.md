@@ -389,6 +389,24 @@ still be rejected, and B-07 still requires human sign-off per strategy.
 
 ### M72 — Trend Pullback Spec Retrofit & Sign-off
 
+**M72 is split into M72a and M72b (2026-08-08).** They were one
+milestone on the assumption that retrofitting a spec to a template and
+signing it off were the same act. The retrofit turned out to be
+mechanical and behaviour-neutral, while sign-off is blocked on inputs
+no engineering work can produce — two of them requiring the strategy
+owner personally. Keeping them fused would have meant either marking a
+blocked milestone complete or withholding a finished, verified
+deliverable. Same split rationale as M70a/M70b above.
+
+- **M72a — DOC-13 Retrofit.** ✅ **COMPLETE.** Structure, vocabulary,
+  and disclosure only.
+- **M72b — Spec Sign-off.** **BLOCKED.** Owner input on §1.1/§1.2;
+  historical analysis for §20; a backtest baseline for §21; OD-1…OD-7.
+
+**M73's dependency is M72b, not M72a** — `docs/05` §8 gates
+implementation on an *approved* spec, and a retrofit-only completion
+must not be readable as satisfying that gate.
+
 - **Goal:** Resolve the prerequisite for B-07 by bringing the one
   existing draft strategy spec to real, signed-off approval.
 - **Scope:** **Retrofitting and amending** the existing
@@ -409,9 +427,49 @@ still be rejected, and B-07 still requires human sign-off per strategy.
   M70a; the backtest/live parity tolerance is a validation-harness
   concern a spec never cites. Note also that `docs/11`'s fill
   *mechanism* (§3 gap handling, §4 stop-priority, §9 position states)
-  is already resolved and unblocked — only §6's magnitudes are not.
+  is already resolved and unblocked — only §5's magnitudes are not.
+  (That last clause read "§6" until 2026-08-08; DOC-11 §5 is the Cost
+  Model, §6 is Partial Fills.)
 - **Acceptance criteria:** Spec review sign-off completed *before* any
   implementation code is written, per `docs/05`'s own exit criterion.
+
+**Status: retrofit COMPLETE, sign-off BLOCKED.** `docs/14` is now
+structurally conforming to `docs/13` — §§1–18 keep their original
+numbers, §§19–21 (cost, risk, monitoring) are new, Traceability moved
+§19 → §22, and §13 gained multiplicity and regime-coverage reporting.
+No rule, threshold, parameter, indicator, or behaviour changed; the
+26 `trend_pullback` tests plus the regime-integration and two-strategy
+validation suites all pass unchanged.
+
+It is **not** substantively complete, and the second half of this
+milestone's goal — real sign-off — cannot be reached yet. Four
+requirements are recorded as **UNKNOWN** rather than inferred, each now
+a §16 approval item:
+
+1. **§1.1 mechanism reasoning.** Absent. §1 states a pattern plus a
+   risk-definition claim, not a causal mechanism about participants.
+   The audit also found the one real pre-registered hypothesis carries
+   `mechanism_reasoning = "See docs/14 §1 / docs/24 §1."` — so
+   `register_hypothesis`'s non-empty guard passed on a **circular
+   reference**. The M71 claim that code enforced mechanism reasoning
+   holds formally but not substantively.
+2. **§1.2 counterparty reasoning.** Absent everywhere; recorded as an
+   open gap rather than an N/A, since no one has made the reasoned
+   claim that no counterparty is identifiable either.
+3. **§20 stop-distance conformance** against RSK-08/09 — never
+   measured, because the strategy has produced zero real trades.
+4. **§21 degradation signal** — undefinable without a validated
+   baseline to degrade from (B-11 open).
+
+Two further findings, both recorded without changing behaviour:
+`atr_floor` is implemented as `0` with range `0–0`, so **§7's C-05
+volatility floor is inert** and every result to date was produced
+without one; and a 5-minute candidate-freshness window is implemented
+but was unspecified by the spec, now logged as OD-7.
+
+Supplying items 1 and 2 is a strategy-design act reserved to the owner
+— inventing either to clear a checklist is the fabrication P-11/P-14
+forbid, so this milestone deliberately stops short of it.
 
 ### M73 — Trend Pullback Implementation
 
@@ -421,7 +479,9 @@ still be rejected, and B-07 still requires human sign-off per strategy.
   needed.
 - **Deliverables:** The strategy module, passing its own unit tests
   against the spec's own conditions/invalidation rules.
-- **Dependencies:** M72.
+- **Dependencies:** **M72b** (corrected 2026-08-08 from "M72" — the
+  retrofit half, M72a, does not satisfy `docs/05` §8's approved-spec
+  gate; only sign-off does).
 - **Acceptance criteria:** The strategy runs only in its declared
   regimes; a look-ahead audit is green over every decision it produces
   in a fixture backtest.

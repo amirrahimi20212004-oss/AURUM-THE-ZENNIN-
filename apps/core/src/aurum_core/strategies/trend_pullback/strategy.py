@@ -66,10 +66,14 @@ _REGIME_TO_DIRECTION: dict[str, Direction] = {
     "bull_trend": "long",
     "bear_trend": "short",
 }
-"""DOC-14 §3 uses the legacy `"bullish_trend"`/`"bearish_trend"` labels;
-ADR-0002's adopted ten-regime taxonomy calls these `"bull_trend"`/
-`"bear_trend"`. This is that mapping — DOC-14's rule (`R-01`) is
-unchanged, only the taxonomy's own spelling of it."""
+"""DOC-14 §3's `R-01`, in ADR-0002's adopted ten-regime taxonomy.
+
+DOC-14 §3 originally used the legacy `"bullish_trend"`/`"bearish_trend"`
+labels, so this mapping existed to reconcile them; the Milestone 72
+DOC-13 retrofit corrected §3 to the canonical `"bull_trend"`/
+`"bear_trend"` spellings this dict has always used, making the two
+consistent. The mapping itself is unchanged — it was never a rule
+change, only the taxonomy's own spelling of one."""
 
 _REQUIRED_ATR_FEATURE = ("atr", "v1")
 _REQUIRED_EMA_FEATURE = ("ema_close_1h", "v1")
