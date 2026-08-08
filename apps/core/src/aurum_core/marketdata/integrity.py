@@ -41,7 +41,14 @@ from aurum_core.marketdata.adapters.base import SUPPORTED_TIMEFRAMES
 from aurum_core.marketdata.candles import TIMEFRAME_SECONDS
 from aurum_core.marketdata.db import session_scope
 from aurum_core.marketdata.identity import compute_data_region_ref
+from aurum_core.marketdata.instrument_registry import try_get_instrument_metadata
 from aurum_core.marketdata.models import Candle, DataQualityState, NormalisedBar, RawBar
+from aurum_core.marketdata.session_calendars import (
+    SessionCalendar,
+    get_session_calendar,
+    is_within_daily_closure,
+    is_within_weekly_closure,
+)
 
 _QualityState = Literal["verified", "suspect", "bad"]
 
@@ -117,6 +124,40 @@ def _is_within_weekly_closure(instant: datetime) -> bool:
     return False
 
 
+def _resolve_session_calendar(instrument: str) -> SessionCalendar | None:
+    """docs/07 §3a: an instrument's declared session calendar, or `None`.
+
+    `None` — no metadata registered, no `session_calendar_ref`, or an
+    unrecognised ref — always means "keep docs/07 §2's fixed-UTC
+    default," which is the fail-closed direction: more gaps stay
+    `UNEXPLAINED_GAP`, never fewer.
+    """
+    metadata = try_get_instrument_metadata(instrument)
+    if metadata is None:
+        return None
+    return get_session_calendar(metadata.session_calendar_ref)
+
+
+def _is_expected_closure(
+    slot: datetime, *, duration: timedelta, calendar: SessionCalendar | None
+) -> bool:
+    """docs/07 §12 categories (1) and (2), in priority order.
+
+    Without a declared calendar this is exactly `_is_within_weekly_
+    closure` — the pre-Milestone-73 behaviour, unchanged for every
+    instrument that has not opted in (e.g. EUR/USD, interbank FX, which
+    genuinely does trade continuously on weekdays).
+    """
+    if calendar is None:
+        return _is_within_weekly_closure(slot)
+    # (1) weekly closure, resolved wholly in the calendar's own timezone
+    #     rather than docs/07 §2's fixed-UTC instants (§2 amendment).
+    if is_within_weekly_closure(calendar, slot=slot, duration=duration):
+        return True
+    # (2) recurring venue daily closure.
+    return is_within_daily_closure(calendar, slot=slot, duration=duration)
+
+
 def check_missing_intervals(
     *, instrument: str, timeframe: str, start: datetime, end: datetime
 ) -> IntegrityFinding:
@@ -155,8 +196,11 @@ def check_missing_intervals(
             .all()
         )
     missing_slots = expected_slots - present
+    calendar = _resolve_session_calendar(instrument)
     unexplained = {
-        slot for slot in missing_slots if not _is_within_weekly_closure(slot)
+        slot
+        for slot in missing_slots
+        if not _is_expected_closure(slot, duration=duration, calendar=calendar)
     }
     if not unexplained:
         return IntegrityFinding(MISSING_INTERVAL, passed=True, reasons=())

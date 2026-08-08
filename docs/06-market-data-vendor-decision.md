@@ -199,5 +199,26 @@ These gate M77 (live adapter work) and any future commercial commitment — they
 
 No genuine blocker was found during this review that would prevent LSE from fulfilling Aurum's documented Version-1 requirements. Per ROADMAP.md M64: **London Strategic Edge is confirmed as Aurum's selected primary Version-1 market data provider**, on the strength of the evidence in §12/ADR-0024. The items in §13.5/§13.6 are carried forward explicitly as pre-implementation validation work — relevant chiefly to M77 and to any future licensing/commercial step — not as unresolved selection criteria. This addendum changes no code and does not alter the vendor-neutral adapter architecture (§7) in any way.
 
+## 16. Milestone 73 — Vendor-Confirmed Session Facts, XAU/USD (2026-08-08)
+
+`marketdata.instrument_templates` carries `trading_timezone`, `session_calendar_ref` and `weekend_rule` as `None` for every instrument, with the standing note that each field *"must be reconfirmed against a real vendor connection before this instrument's data may be treated as production-grade."* A live LSE connection now exists, so this section records the first such confirmation. It is a **data-fact record**, not a vendor re-selection: §8's decision is unchanged.
+
+### 16.1 Confirmed facts
+
+| Field | Confirmed value | Evidence |
+|---|---|---|
+| Daily coverage | **23 hours per trading day** | Live probe, five sampled dates spanning 2022-01-05 → 2026-07-01, each returning exactly 23 `1h` candles |
+| Daily closure window | **17:00–18:00 `America/New_York`** | DOC-16 §1/§4 tier `[F]`; measured gap sits at 21:00–22:00 UTC in July = 17:00–18:00 EDT |
+| Weekly reopen | **Sunday 18:00 `America/New_York`** | Measured: exactly one unexplained slot per Sunday against DOC-07 §2's fixed 22:00 UTC boundary, on both `1h` and `5m` |
+| `session_calendar_ref` | **`cme-metals-v1`** | DOC-07 §3a |
+| Historical depth | **≥ 2022-01** | Probe returned a full 23-candle day at 2022-01-05 |
+
+### 16.2 Scope and limits of this confirmation
+
+- **XAU/USD only.** NAS100 exhibits the same symptom (both are CME-family) but has **not** been probed; its template stays `None` until independently confirmed. EUR/USD is interbank FX, genuinely trades continuously on weekdays, and correctly declares no session calendar.
+- **Does not address B-03.** No bid/ask series is available from this vendor; `bid_ask_available` remains unconfirmed and B-03 stays open.
+- **Does not resolve holidays.** The 2026-07-03 early close is visible in the same data and remains an unexplained gap by design (DOC-07 §10, open). Confirming a daily pause is not confirming a holiday calendar.
+- **Observed effect, not causal identity.** DOC-16 §1 documents the pause for *COMEX futures*; retail spot XAU/USD is LP-aggregated and follows CME conventions. The probe confirms the observed 23h/day coverage of **this vendor's series**, which is what integrity classification actually consumes — it does not assert that the spot feed *is* the futures venue.
+
 ---
 *End of DOC-06.*

@@ -55,6 +55,8 @@ The vendor adapter (PD-09) is the only component aware of vendor specifics. Cont
 
 Every dataset region (instrument × time range × layer) carries an integrity state: `verified` (passed gap/spike/ordering/staleness checks; consumable by decisions), `suspect` (anomaly detected, pending resolution; never consumable), `bad` (confirmed defective; never consumable; retained for audit). State transitions are recorded events (`DataQualityChanged`, DOC-03 §5.2) with reasons. MarketView refuses non-`verified` data by construction. Failure semantics: any `suspect|bad` region overlapping the pipeline's required lookback halts signal production (P-08, T-FAIL).
 
+**Session-calendar interaction (Milestone 73 amendment).** Gap detection compares expected slots against present ones. Where an instrument declares a session calendar (DOC-07 §3a), slots falling entirely within that calendar's declared daily closure are **not expected** and therefore cannot produce a gap, and that instrument's weekly reopen is resolved from the calendar rather than DOC-07 §2's fixed-UTC boundary. **Where no calendar is declared, continuous trading outside the fixed-UTC weekly closure is assumed and every gap is flagged** — the conservative default, unchanged. A session calendar narrows what is *expected*; it never suppresses a detected anomaly, never widens what counts as `verified`, and may only be declared from a `[F]`-tier venue fact plus vendor confirmation (DOC-16 §0, DOC-06 §16).
+
 ## 5. Time Handling
 
 - All stored timestamps are UTC (PD-02), timezone-aware, never naive, at every layer.

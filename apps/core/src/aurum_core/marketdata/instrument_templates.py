@@ -238,6 +238,65 @@ V2_INSTRUMENT_TEMPLATES = (
     NAS100_TEMPLATE_V2,
 )
 
+# ---------------------------------------------------------------------------
+# v3: vendor-confirmed session facts, XAU/USD only (docs/06 §16, docs/07 §3a).
+#
+# A live probe against the vendor's own /vault/candles endpoint returned
+# exactly 23 1h candles per trading day on five sampled dates spanning
+# 2022-01 -> 2026-07, and the measured gap sits at 17:00-18:00
+# America/New_York — matching DOC-16 §1/§4's tier-[F] CME maintenance
+# pause. DOC-16 §0 permits relying on an [F] mechanic only "after
+# confirmation against the chosen vendor/venue"; that confirmation is
+# what this version records.
+#
+# XAU/USD alone advances: NAS100 shows the same symptom (also CME-family)
+# but has NOT been probed, and EUR/USD is interbank FX that genuinely
+# trades continuously on weekdays, so both correctly stay at v2 with no
+# session calendar. New version, never an edit to the v2 rows — the same
+# insert-only discipline ADR-0024 established above, and a *required*
+# one: `register_instrument_metadata` treats re-registering an existing
+# `(canonical_symbol, metadata_version)` as a no-op, so amending fields
+# under v2 would silently do nothing.
+# ---------------------------------------------------------------------------
+
+_TEMPLATE_METADATA_VERSION_V3 = "v3-session-confirmed"
+
+XAU_USD_TEMPLATE_V3 = InstrumentMetadata(
+    canonical_symbol="XAU/USD",
+    metadata_version=_TEMPLATE_METADATA_VERSION_V3,
+    asset_class="metal",
+    series_type="cash_session",
+    base_currency="XAU",
+    quote_currency="USD",
+    price_precision=3,
+    tick_size=None,
+    trading_timezone="America/New_York",
+    session_calendar_ref="cme-metals-v1",
+    weekend_rule=None,
+    dst_behavior=None,
+    expected_timeframes=_EXPECTED_TIMEFRAMES,
+    volume_semantics="unknown",
+    bid_ask_available=None,
+    provider_symbol_map={
+        "sample": "XAUUSD",
+        "oanda": "XAU_USD",
+        "london_strategic_edge": "XAU/USD",
+    },
+    requires_provider_verification=True,
+    verification_notes=XAU_USD_TEMPLATE_V2.verification_notes
+    + " Session facts additionally confirmed (docs/06 §16, Milestone 73): "
+    "23h per trading day across five sampled dates 2022-01 to 2026-07, "
+    "daily closure 17:00-18:00 America/New_York, weekly reopen Sunday "
+    "18:00 America/New_York — consumed by marketdata.integrity via "
+    "docs/07 §3a. trading_timezone and session_calendar_ref are therefore "
+    "no longer placeholders. weekend_rule/dst_behavior remain None (both "
+    "are now expressed by the session calendar itself rather than as "
+    "free-text fields), and bid_ask_available remains None — B-03 is "
+    "still open, and this confirmation did not address it.",
+)
+
+V3_INSTRUMENT_TEMPLATES = (XAU_USD_TEMPLATE_V3,)
+
 
 def register_v1_instrument_templates() -> None:
     """Idempotently seed every registered Version-1 instrument template
@@ -246,5 +305,9 @@ def register_v1_instrument_templates() -> None:
     rows are never edited or removed, only ever superseded by a later
     version resolving as "latest" via `get_instrument_metadata`'s own
     highest-id lookup."""
-    for template in (*V1_INSTRUMENT_TEMPLATES, *V2_INSTRUMENT_TEMPLATES):
+    for template in (
+        *V1_INSTRUMENT_TEMPLATES,
+        *V2_INSTRUMENT_TEMPLATES,
+        *V3_INSTRUMENT_TEMPLATES,
+    ):
         register_instrument_metadata(template)
