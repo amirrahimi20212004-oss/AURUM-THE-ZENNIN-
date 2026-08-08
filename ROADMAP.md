@@ -290,14 +290,14 @@ are blocked on unrelated prerequisites — one on a data-vendor decision
 
 - **Goal:** Close the first half of B-09's residual — real numeric
   spread/slippage magnitudes for XAU/USD in
-  [`docs/11`](docs/11-backtest-execution-model.md) §6.
-- **Scope:** Amending `docs/11` §6 with measured magnitudes and
+  [`docs/11`](docs/11-backtest-execution-model.md) §5.
+- **Scope:** Amending `docs/11` §5 with measured magnitudes and
   updating `research.execution.CostModel`'s callers from
   caller-supplied values to a documented default. **No number may be
-  invented**: `docs/11` §6 currently and deliberately gives the three
+  invented**: `docs/11` §5 currently and deliberately gives the three
   cost components no built-in default precisely because "any concrete
   number here would be an unverified market claim."
-- **Deliverables:** `docs/11` §6 amended and re-approved; a real
+- **Deliverables:** `docs/11` §5 amended and re-approved; a real
   bid/ask series ingested and persisted.
 - **Dependencies:** **B-03 (spread / bid-ask availability), not M65.**
   Requires a vendor that publishes an XAU/USD bid/ask series, plus
@@ -306,9 +306,16 @@ are blocked on unrelated prerequisites — one on a data-vendor decision
   `PriceQuad | None`), so B-03 is a **vendor + persistence** problem,
   not a contract-design one — `normalised_bars`/`candles` need columns,
   `ImportedBar` does not need redesigning.
-- **Acceptance criteria:** every magnitude in `docs/11` §6 traceable to
+- **Acceptance criteria:** every magnitude in `docs/11` §5 traceable to
   a real ingested series, with the same confirmed-vs-unconfirmed
   discipline `docs/06`/`docs/12` use.
+- **Additional blocker surfaced 2026-08-08 (M72b analysis):** even with
+  a bid/ask vendor, **XAU/USD has never reached `verified`** — every
+  integrity state is `bad`/`suspect` (5m: "1332 of 4080 expected
+  candles missing"), the disclosed CME-family settlement-gap issue
+  (`docs/10` §11). Measuring magnitudes on unverified data would
+  inherit that limitation, so this milestone needs the gap resolved or
+  explicitly accepted, not just a new vendor.
 
 #### M70b — Parity Tolerance
 
@@ -400,8 +407,38 @@ deliverable. Same split rationale as M70a/M70b above.
 
 - **M72a — DOC-13 Retrofit.** ✅ **COMPLETE.** Structure, vocabulary,
   and disclosure only.
-- **M72b — Spec Sign-off.** **BLOCKED.** Owner input on §1.1/§1.2;
-  historical analysis for §20; a backtest baseline for §21; OD-1…OD-7.
+- **M72b — Spec Sign-off.** **BLOCKED — PENDING OWNER POLICY.** §20 is
+  now half-resolved by measurement (below); §21 needs a baseline;
+  OD-1…OD-7 remain. §1.1/§1.2 are blocked on a *policy* question, not a
+  drafting one: DOC-16 §0 forbids a strategy relying on a `[H]`-tier
+  claim, and GM-11 — the only claim DOC-16 routes to `docs/14` — is
+  `[H]`. Satisfying `docs/13` §4.2 may therefore be structurally
+  impossible until GM-11's own DOC-15 validation obligation is
+  discharged. A decision memo enumerated six candidate mechanisms and
+  five candidate counterparties against four filters (intraday
+  timescale, long/short symmetry, observability, participant-causal
+  rather than statistical); **none passed all four**, and none was
+  selected. The owner must rule on what evidence standard sign-off
+  requires before drafting can resume.
+
+**M72b evidence added 2026-08-08 (UNKNOWN-3, stop-distance).** Measured
+over 2,734 ATR observations from real non-synthetic XAU/USD 5m candles:
+**RSK-09 (5% ceiling) shows no evidence of incompatibility** — zero
+observations approach it, and breaching would need a total stop of ≥13.7
+ATRs against `L-02`'s ≥3 ATR leg requirement. **RSK-08 (0.05% floor) is
+the binding constraint and is materially at risk** — at default
+parameters the ATR buffers supply a median 0.0366%, *below* the floor,
+so conformance rests entirely on the unmeasured structural term; at the
+§11 range minimum the buffers never suffice in any observation. The
+residual question needs candidate generation, hence §4's 600-candle
+warm-up — so this half of M72b is gated on **B-01 data depth, not owner
+input**, unlike §1.1/§1.2.
+
+**Blocker surfaced, not previously visible in this roadmap: XAU/USD has
+never reached `verified`.** Every integrity state is `bad`/`suspect`
+(5m: "1332 of 4080 expected candles missing"), the disclosed CME-family
+settlement-gap issue. **M70a targets the same instrument and corpus and
+will hit the same wall.**
 
 **M73's dependency is M72b, not M72a** — `docs/05` §8 gates
 implementation on an *approved* spec, and a retrofit-only completion

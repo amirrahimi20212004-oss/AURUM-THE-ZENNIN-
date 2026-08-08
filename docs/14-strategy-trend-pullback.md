@@ -11,6 +11,7 @@
 | Milestone 5 note | Milestone 5's task explicitly directed a **research-only** implementation of this spec ahead of §16 sign-off, so the hypothesis can be run through the Milestone 4 validation pipeline. This is not an approval: §16 remains fully unsigned, B-07 remains open, spec version stays `0.1.0-PROPOSED`, and `registry.strategies` records `trend_pullback`'s `activation_state` as permanently non-live-eligible while B-06 (regime thresholds) and B-07 remain open. Every rule below was implemented exactly as written, including its still-open items (§15); nothing was tuned, resolved, or silently strengthened to make implementation easier. |
 | Approval procedure | Owner signs each item in §16; spec version becomes 1.0.0; registry records it; only then may **live** implementation start |
 | No-profit clause | This spec asserts a testable hypothesis only. Nothing here claims or implies profitability (P-14). "Insufficient evidence" is an acceptable validation outcome. |
+| Sign-off status | **PENDING OWNER POLICY on mechanism requirements.** §1.1 cannot be signed until the owner rules on a prior question this spec cannot settle for itself: DOC-16 §0 forbids a strategy *relying* on a `[H]`-tier claim, and GM-11 — the only claim DOC-16 routes to this spec — is `[H]`. So it may be structurally impossible to satisfy `docs/13` §4.2 before GM-11's own DOC-15 validation obligation is discharged. The Milestone 72 decision memo enumerated six candidate mechanisms and five candidate counterparties; **none passed all four applicable filters**, and no candidate was selected. This is a policy question about what evidence standard sign-off requires, not a drafting gap. |
 | Template conformance | **Structurally conforming to `docs/13` (Milestone 72); not substantively complete.** §§1–18 keep their original numbers, §§19–21 are new, Traceability moved §19 → §22. Four `docs/13` requirements are recorded as **UNKNOWN** rather than inferred — §1.1 mechanism, §1.2 counterparty, §20's RSK-08/09 conformance, §21's degradation signal. Conformance is not approval (`docs/13` §2): §16 remains unsigned and B-07 remains open. |
 | Milestone 72 scope | Retrofit only. **No rule, threshold, parameter, indicator, or behaviour changed.** Regime labels in §3 are corrected to `docs/10` §5's taxonomy, which the implementation (`strategies/trend_pullback/strategy.py`) has always mapped internally — a spelling correction, not a rule change. |
 
@@ -20,7 +21,14 @@ Conventions: principles P-xx (DOC-02), blockers B-xx (DOC-01 §7), tests T-xx (D
 
 ## 1. Purpose and Hypothesis
 
-Hypothesis (to be tested, not assumed): during established directional regimes in XAU/USD, price movements that retrace a bounded fraction of a qualified impulse leg and then resume in the regime direction offer entries whose risk can be structurally defined at the pullback extreme. This spec expresses that idea as deterministic rules so the hypothesis can be validated or rejected by the DOC-05 Phase 5 battery.
+Hypothesis (to be tested, not assumed — DOC-16 **GM-11**, tier **[H]**): *"HTF trend persistence exploitable at 1h/4h"* — specifically, during established directional regimes in XAU/USD, price movements that retrace a bounded fraction of a qualified impulse leg and then resume in the regime direction offer entries whose risk can be structurally defined at the pullback extreme. This spec expresses that idea as deterministic rules so the hypothesis can be validated or rejected by the DOC-05 Phase 5 battery.
+
+Following DOC-25's citation pattern, the empirically-supported substrate is separated from the hypothesised tradeable consequence: DOC-16 §7 records that gold exhibits long directional phases at secular scale, tier **[E]**; that any of this is *exploitable at 1h/4h after costs* is **[H]** and is exactly what validation must decide.
+
+**Citation added by the Milestone 72 GM-ID compliance fix.** DOC-16 §11's normative rule — *"a strategy spec or engine doc citing this document must cite GM-IDs, and any [E]/[C]/[H] citation creates a validation obligation in DOC-15 before the dependent rule may be approved"* — was previously unmet here: this spec cited no GM-ID at all, despite GM-11 being routed to DOC-14 by name in DOC-16's own claim register. Two consequences follow, neither of which changes any rule:
+
+- A **DOC-15 validation obligation** is now formally on the record for GM-11 (§13, §22).
+- DOC-16 §0 states a `[H]` claim **may not be relied on** by a strategy. Citing GM-11 therefore records this spec's provenance; it does **not** authorise reliance on it, and it does **not** discharge §1.1 — GM-11 is a persistence claim, not a participant-level causal mechanism (§1.1).
 
 ### 1.1 Mechanism Reasoning — **UNKNOWN / NOT STATED**
 
@@ -60,6 +68,7 @@ Recorded as an open gap rather than an N/A: an N/A is a *reasoned* claim that no
 | Bid/ask availability (B-03) | **Unresolved** | §11 spread-related parameter units and §19's cost magnitudes both depend on it. Milestone 65 confirmed empirically that the real vendor corpus carries no bid/ask at any layer (`docs/11` §11). |
 | Broker/account model (B-04/B-05) | Unresolved | Sizing is not this strategy's concern (§12); no dependency on rules here. See §20 for what this strategy *requires* of the Risk Engine. |
 | Sessions doc (`docs/07`) | **Written (Milestone 3)** | This strategy proposes **no session filter** in v0.1 (§14); any later session filter is a new spec version. Unchanged by DOC-07's existence. |
+| Gold market knowledge base (`docs/16`) | **Written; GM-11 cited (Milestone 72)** | Supplies this spec's provenance claim **GM-11 `[H]`** (§1) and the participant inventory §1.2 draws on. DOC-16 §11 creates a DOC-15 validation obligation for every `[E]`/`[C]`/`[H]` citation *before the dependent rule may be approved*; DOC-16 §0 forbids a strategy *relying* on a `[H]` claim. Both bear directly on whether §1.1 can be signed at all — see the sign-off policy note in the header table. |
 | Observability (`docs/19`) | **Written (Milestone 12)** | Supplies the metrics catalogue §21 references. B-12 remains open — no alert delivery channel exists, so §21's monitoring is defined but not deliverable. |
 | Spec template (`docs/13`) | **Written (Milestone 71); retrofitted (Milestone 72)** | DOC-13 was extracted from this document's structure, as this row originally anticipated. The retrofit added §1.1, §1.2, §19, §20, §21, extended §13, and renumbered Traceability §19 → §22. **Structurally conforming; substantively incomplete** — four requirements are recorded as UNKNOWN rather than inferred (see the header table and §16). |
 
@@ -337,7 +346,8 @@ Missing/non-`verified` manifest data → `NoTrade(INSUFFICIENT_DATA)`, never a g
 
 | Section | Tests | Principles / blockers |
 |---|---|---|
-| §1.1 mechanism, §1.2 counterparty | — (not testable; owner input required) | P-11, P-14, B-07; nearest source material DOC-16 §8 **GM-11** `[H]` and DOC-16 §2 participant inventory — neither sufficient, see §1.1/§1.2 |
+| §1 provenance | DOC-15 validation obligation, **open** | DOC-16 **GM-11** `[H]`, DOC-16 §11 citation rule |
+| §1.1 mechanism, §1.2 counterparty | — (not testable; owner policy required) | P-11, P-14, B-07; DOC-16 §0 (`[H]` may not be relied on) — see the sign-off policy note in the header table |
 | §3 regimes | T-UNIT, regime integration tests | B-06, DOC-10 §12 |
 | §4 manifest/warm-up | T-IMPORT, T-LOOKAHEAD | P-02, P-08, B-01 |
 | §5–§8 rules | T-UNIT, T-PROP, golden files | P-01, P-02 |
