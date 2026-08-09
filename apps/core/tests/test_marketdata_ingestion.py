@@ -258,6 +258,11 @@ def test_raw_bar_records_lineage_fields() -> None:
         row = session.execute(
             select(RawBar).where(
                 RawBar.instrument == "XAU/USD",
+                # Resolution is part of the natural key: without it this
+                # matches every resolution ingested at this instant, and
+                # `scalar_one()` raises once XAU/USD carries more than
+                # one (real 1h/5m history now does).
+                RawBar.resolution == "1m",
                 RawBar.vendor_open_time == datetime(2024, 1, 2, 0, 20, tzinfo=UTC),
             )
         ).scalar_one()

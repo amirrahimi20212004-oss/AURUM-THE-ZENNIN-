@@ -99,16 +99,24 @@ def test_5m_candle_aggregates_1m_bars_correctly() -> None:
     with session_scope() as session:
         candle = session.execute(
             select(Candle).where(
-                Candle.instrument == "XAU/USD", Candle.close_time == end
+                Candle.instrument == "XAU/USD",
+                Candle.timeframe == "5m",
+                Candle.close_time == end,
             )
         ).scalar_one()
         from aurum_core.marketdata.models import NormalisedBar
 
+        # Resolution/timeframe are part of the natural key. Without them
+        # these match every resolution XAU/USD carries at these instants
+        # — this assertion counted 7 rows (5 fixture 1m + one 5m + one
+        # 1h) once real history was ingested, rather than the 5 source
+        # bars the aggregation under test actually consumes.
         source_bars = (
             session.execute(
                 select(NormalisedBar)
                 .where(
                     NormalisedBar.instrument == "XAU/USD",
+                    NormalisedBar.resolution == "1m",
                     NormalisedBar.open_time >= start,
                     NormalisedBar.open_time < end,
                 )

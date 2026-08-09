@@ -334,19 +334,30 @@ def test_run_integrity_checks_excludes_synthetic_source_from_verified() -> None:
 
 
 def test_run_integrity_checks_bad_on_missing_intervals() -> None:
+    # Unique per invocation (same reasoning as the two tests below).
+    # This test's premise is that the 5m slot closing at `full_end` has
+    # *no* data, so the missing-interval check fails. A shared "XAU/USD"
+    # cannot guarantee that against a persistent database: real XAU/USD
+    # history now covers 2022-2026, which fills the very slot the test
+    # needs empty and flips the verdict to "verified". The instrument is
+    # isolated rather than the assertion relaxed — the behaviour under
+    # test is unchanged, only its precondition is made real.
+    instrument = f"XAU/USD-MISSING-INTERVAL-TEST-{uuid4().hex[:8]}"
     start = datetime(2024, 1, 2, 2, 20, tzinfo=UTC)
     incomplete_end = datetime(2024, 1, 2, 2, 23, tzinfo=UTC)
     full_end = datetime(2024, 1, 2, 2, 25, tzinfo=UTC)
     window: IngestWindow = {
-        "instrument": "XAU/USD",
+        "instrument": instrument,
         "resolution": "1m",
         "start": start,
         "end": incomplete_end,
     }
-    ingest_historical_bars(FixtureFileAdapter(_FIXTURE_DIR), **window)
+    ingest_historical_bars(
+        FakeAdapter(generate_1m_bars(instrument, start, incomplete_end)), **window
+    )
     normalise_raw_bars(**window)
     report = run_integrity_checks(
-        instrument="XAU/USD", timeframe="5m", start=start, end=full_end
+        instrument=instrument, timeframe="5m", start=start, end=full_end
     )
     assert report.new_state == "bad"
 

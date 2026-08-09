@@ -37,6 +37,11 @@ def test_normalisation_preserves_exact_price_from_fixture_text() -> None:
         row = session.execute(
             select(NormalisedBar).where(
                 NormalisedBar.instrument == "XAU/USD",
+                # Resolution is part of the natural key: without it this
+                # matches every resolution normalised at this instant, and
+                # `scalar_one()` raises once XAU/USD carries more than
+                # one (real 1h/5m history now does).
+                NormalisedBar.resolution == "1m",
                 NormalisedBar.open_time == datetime(2024, 1, 2, 0, 0, tzinfo=UTC),
             )
         ).scalar_one()
