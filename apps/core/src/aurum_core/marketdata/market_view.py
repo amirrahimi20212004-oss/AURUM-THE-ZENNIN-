@@ -28,7 +28,7 @@ convention).
 """
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from aurum_contracts import CandleId, Price
 from sqlalchemy import and_, func, select
@@ -49,6 +49,12 @@ class ServedCandle:
     close: Price
     open_time: datetime
     close_time: datetime
+
+
+_MIN_CLOSE_TIME_STEP = timedelta(microseconds=1)
+"""Smallest step that moves a keyset cursor strictly past a `close_time`
+without risking skipping a distinct one — `TIMESTAMPTZ` resolves to
+microseconds, so this is exactly one representable tick."""
 
 
 def _is_verified(*, instrument: str, timeframe: str, close_time: datetime) -> bool:
@@ -144,6 +150,112 @@ class MarketView:
                 instrument=instrument, timeframe=timeframe, close_time=row.close_time
             ):
                 continue
+            served.append(
+                ServedCandle(
+                    candle_id=row.candle_id,
+                    instrument=row.instrument,
+                    timeframe=row.timeframe,
+                    open=Price(mantissa=row.open_mantissa, scale=row.open_scale),
+                    high=Price(mantissa=row.high_mantissa, scale=row.high_scale),
+                    low=Price(mantissa=row.low_mantissa, scale=row.low_scale),
+                    close=Price(mantissa=row.close_mantissa, scale=row.close_scale),
+                    open_time=row.open_time,
+                    close_time=row.close_time,
+                )
+            )
+            self._served_candle_ids.append(row.candle_id)
+        return tuple(served)
+
+    def latest_candles(
+        self, *, instrument: str, timeframe: str, count: int
+    ) -> tuple[ServedCandle, ...]:
+        """The most recent `count` **verified** candles at or before
+        `evaluation_time`, ascending — a count-bounded sibling of
+        `candles()`, for callers whose requirement is a number of candles
+        rather than a span of clock time.
+
+        **Why this exists.** A warm-up requirement like `ema_close_1h`'s
+        (`ema_period * burn_in_multiple` candles) is expressed in
+        candles at both ends: `intelligence.engine` computes a count, and
+        `intelligence.features.ema_close` gates on `len(candles)`.
+        Converting that count into a clock-time span in between is only
+        equivalent for an instrument trading 24/7. XAU/USD trades ~23h a
+        day, five days a week, so a 600-hour span yields at most ~438
+        hourly candles — measured across the whole corpus — and the
+        warm-up could never complete regardless of how much history
+        existed. Asking for a count directly removes the trading
+        calendar from the question entirely.
+
+        Returns fewer than `count` when the corpus cannot supply them —
+        an honest short return, never padded or imputed (DOC-18 FE-P12).
+        Verification is the *same* `_is_verified` newest-state-wins
+        lookup `candles()` applies, called on the same rows, so the two
+        methods can never disagree about what "verified" means.
+        """
+        if count <= 0:
+            raise ValueError(f"count must be positive, got {count}")
+
+        collected: list[Candle] = []
+        # Keyset pagination on close_time, newest-first. A page is sized
+        # to `count`, so the common case (every candle in range verified)
+        # costs exactly one query; unverified rows cost one extra page
+        # each rather than a widening guess.
+        cursor = self._evaluation_time
+        while len(collected) < count:
+            with session_scope() as session:
+                latest_versions = (
+                    select(
+                        Candle.close_time.label("close_time"),
+                        func.max(Candle.candle_build_version).label("max_version"),
+                    )
+                    .where(
+                        Candle.instrument == instrument,
+                        Candle.timeframe == timeframe,
+                        Candle.close_time <= cursor,
+                    )
+                    .group_by(Candle.close_time)
+                    .subquery()
+                )
+                page = (
+                    session.execute(
+                        select(Candle)
+                        .join(
+                            latest_versions,
+                            and_(
+                                Candle.close_time == latest_versions.c.close_time,
+                                Candle.candle_build_version
+                                == latest_versions.c.max_version,
+                            ),
+                        )
+                        .where(
+                            Candle.instrument == instrument,
+                            Candle.timeframe == timeframe,
+                        )
+                        .order_by(Candle.close_time.desc())
+                        .limit(count)
+                    )
+                    .scalars()
+                    .all()
+                )
+            if not page:
+                break
+            for row in page:
+                if not _is_verified(
+                    instrument=instrument,
+                    timeframe=timeframe,
+                    close_time=row.close_time,
+                ):
+                    continue
+                collected.append(row)
+                if len(collected) == count:
+                    break
+            if len(page) < count:
+                # Corpus exhausted for this instrument/timeframe.
+                break
+            cursor = page[-1].close_time - _MIN_CLOSE_TIME_STEP
+
+        served: list[ServedCandle] = []
+        for row in reversed(collected):  # newest-first -> ascending
             served.append(
                 ServedCandle(
                     candle_id=row.candle_id,

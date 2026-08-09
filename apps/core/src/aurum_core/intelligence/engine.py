@@ -27,6 +27,7 @@ Not implemented here, by task scope: nothing in this module reads
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from types import MappingProxyType
 
 from aurum_contracts import (
     CandleId,
@@ -56,7 +57,7 @@ from aurum_core.registry import (
 )
 
 CURRENT_FEATURE_ENGINE_VERSION = "v1"
-FEATURE_VECTOR_SCHEMA_VERSION = "fv-v3"
+FEATURE_VECTOR_SCHEMA_VERSION = "fv-v4"
 """DOC-18 §8.1's "vector schema version": the *canonical ordering* of
 `_FEATURE_SPECS` below, plus the `(feature_id, version)` set it binds —
 any change to either (a new feature added to the vector, a reorder, a
@@ -65,7 +66,13 @@ edit of this one (docs/04 §8's append-only convention, applied to
 schemas). Milestone 5 bumped `fv-v1` -> `fv-v2` when `atr`/`ema_close_1h`
 were added for DOC-14 (Trend Pullback). Milestone 9 bumped `fv-v2` ->
 `fv-v3` when `close_price` was added for DOC-10's regime classifier
-(docs/10 §3.1)."""
+(docs/10 §3.1). Milestone 73 bumped `fv-v3` -> `fv-v4` when
+`ema_close_1h` went `v1` -> `v2`: its computation is unchanged, but its
+1h candles are now retrieved by count rather than by clock-time span,
+so its *status* changes from a permanent `WARMUP` to real values for
+every instrument that does not trade 24/7 — a bound `(feature_id,
+version)` change, which this docstring's own rule makes a new vector
+schema version."""
 
 ROLLING_LOOKBACK_PARAMETER_ID = "FP-0001"
 """The one rolling-window length this milestone's foundational features
@@ -306,7 +313,7 @@ _FEATURE_SPECS: tuple[_FeatureSpec, ...] = (
     ),
     _FeatureSpec(
         feature_id="ema_close_1h",
-        version="v1",
+        version="v2",
         name="EMA of Close (1h)",
         purpose="Trend-following smoothed close level, 1h timeframe (DOC-14 §4/§11's `ema_period`).",
         description=(
@@ -331,6 +338,20 @@ _FEATURE_SPECS: tuple[_FeatureSpec, ...] = (
 FEATURE_IDS_IN_CANONICAL_ORDER: tuple[str, ...] = tuple(
     spec.feature_id for spec in _FEATURE_SPECS
 )
+
+CURRENT_FEATURE_VERSIONS: Mapping[str, str] = MappingProxyType(
+    {spec.feature_id: spec.version for spec in _FEATURE_SPECS}
+)
+"""Each feature's current definition version, derived from `_FEATURE_
+SPECS` rather than restated. Consumers that must pin a `(feature_id,
+version)` pair — `intelligence.regime`'s required-feature list, a
+strategy's `required_features`, a test constructing a `FeatureVector` —
+should read it from here so a version bump cannot silently desynchronise
+them. It fails loudly (a missing feature, hence `INSUFFICIENT_DATA`)
+rather than quietly returning a wrong value, but "loudly" still means
+"only when something exercises that path", which is how Milestone 73's
+`ema_close_1h` `v1` -> `v2` bump surfaced as 33 unrelated-looking
+regime-test failures."""
 
 
 def bootstrap_feature_registry() -> None:
@@ -497,11 +518,22 @@ class FeatureEngine:
         candles_1h: tuple[ServedCandle, ...] = ()
         if needs_1h:
             hourly_candle_count = params[EMA_PERIOD_PARAMETER_ID] * EMA_BURN_IN_MULTIPLE
-            hourly_window_start = self._evaluation_time - _window_span(
-                "1h", hourly_candle_count
-            )
-            candles_1h = self._market_view.candles(
-                instrument=self._instrument, timeframe="1h", start=hourly_window_start
+            # Count-bounded, not span-bounded. `ema_close`'s warm-up gate
+            # is `len(candles) < period * burn_in_multiple` — a count —
+            # and converting that count into a clock-time span (as this
+            # did until Milestone 73) is only equivalent for an
+            # instrument trading 24/7. XAU/USD trades ~23h a day, five
+            # days a week, so a 600-hour span yields at most ~438 hourly
+            # candles (measured across the entire corpus) and the warm-up
+            # could never complete no matter how much history existed.
+            # The 5m primary window above deliberately still uses
+            # `_window_span`: changing it would alter
+            # `rolling_data_availability`'s served/requested ratio, a
+            # feature-value change out of this milestone's scope.
+            candles_1h = self._market_view.latest_candles(
+                instrument=self._instrument,
+                timeframe="1h",
+                count=hourly_candle_count,
             )
 
         entries: list[FeatureValueEntry] = []

@@ -152,9 +152,9 @@ def _build_context(
             evaluation_time=evaluation_time,
         )
     if ema_status_ok:
-        values[("ema_close_1h", "v1")] = fake_ok_feature(
+        values[("ema_close_1h", "v2")] = fake_ok_feature(
             feature_id="ema_close_1h",
-            version="v1",
+            version="v2",
             value=ema_value,
             evaluation_time=evaluation_time,
         )

@@ -49,6 +49,59 @@ def generate_1m_bars(
     return bars
 
 
+def generate_1h_bars_with_closures(
+    instrument: str, start: datetime, end: datetime
+) -> list[HistoricalBar]:
+    """One synthetic 1h bar per hour in `[start, end)`, **skipping
+    weekends and a one-hour daily maintenance pause** — the shape a real
+    CME-family instrument actually has (DOC-16 §1/§4, DOC-07 §3a).
+
+    This exists because `generate_1m_bars` above is *continuous*: it
+    emits a bar every minute including weekends, so for fixture
+    instruments a span of N hours contains exactly N hourly candles.
+    That equivalence is false for every real instrument, and it is
+    precisely why a count-vs-clock-time defect in the feature engine's
+    warm-up window went undetected for three milestones — every
+    `ema_close_1h = OK` value ever produced came from continuous
+    synthetic fixtures. Any test asserting warm-up behaviour must use a
+    generator that models closure, or it proves nothing about real data.
+
+    Closure model, deliberately simple and mechanical (no calendar
+    source is claimed): Saturday/Sunday omitted entirely, plus the
+    21:00-22:00 UTC hour omitted on weekdays. Content is flat and
+    deterministic for the same reason `generate_1m_bars` is — only the
+    *presence and spacing* of candles matters here.
+    """
+    bars = []
+    current = start.replace(minute=0, second=0, microsecond=0)
+    while current < end:
+        is_weekend = current.weekday() >= 5
+        is_daily_pause = current.hour == 21
+        if not is_weekend and not is_daily_pause:
+            bars.append(
+                HistoricalBar(
+                    vendor="fake-test-vendor",
+                    instrument=instrument,
+                    resolution="1h",
+                    open_time=current,
+                    open="1900.00",
+                    high="1900.01",
+                    low="1899.99",
+                    close="1900.00",
+                    volume="100",
+                    raw_payload={
+                        "open": "1900.00",
+                        "high": "1900.01",
+                        "low": "1899.99",
+                        "close": "1900.00",
+                        "volume": "100",
+                    },
+                )
+            )
+        current += timedelta(hours=1)
+    return bars
+
+
 class FakeAdapter:
     def __init__(self, bars: list[HistoricalBar], *, is_synthetic: bool = True) -> None:
         self._bars = bars

@@ -14,6 +14,7 @@ report's "what's blocked" section).
 
 import dataclasses
 from datetime import UTC, datetime, timedelta
+from uuid import uuid4
 
 import pytest
 
@@ -30,7 +31,11 @@ from aurum_core.marketdata.market_view import (
     build_market_view,
 )
 from aurum_core.marketdata.models import DataQualityState
-from support.marketdata_fake_adapter import FakeAdapter, generate_1m_bars
+from support.marketdata_fake_adapter import (
+    FakeAdapter,
+    generate_1h_bars_with_closures,
+    generate_1m_bars,
+)
 from support.marketdata_window import IngestWindow
 
 
@@ -191,3 +196,119 @@ def test_served_candle_exposes_no_vendor_or_mode_field() -> None:
     assert "vendor" not in field_names
     assert "mode" not in field_names
     assert "clock_mode" not in field_names
+
+
+def _prepare_verified_1h_with_closures(
+    instrument: str, start: datetime, end: datetime
+) -> None:
+    """Ingest 1h candles that skip weekends and a daily maintenance hour,
+    then mark the region verified — the shape a real CME-family
+    instrument has, unlike `_prepare_verified`'s continuous minute data."""
+    window: IngestWindow = {
+        "instrument": instrument,
+        "resolution": "1h",
+        "start": start,
+        "end": end,
+    }
+    adapter = FakeAdapter(
+        generate_1h_bars_with_closures(instrument, start, end), is_synthetic=False
+    )
+    ingest_historical_bars(adapter, **window)
+    normalise_raw_bars(**window)
+    build_candles(
+        instrument=instrument,
+        source_resolution="1h",
+        target_timeframe="1h",
+        start=start,
+        end=end,
+    )
+    _seed_state(instrument, "L2", "1h", start, end, "verified")
+
+
+def test_latest_candles_rejects_non_positive_count() -> None:
+    view = MarketView(evaluation_time=datetime(2024, 1, 8, tzinfo=UTC))
+    for bad in (0, -1):
+        with pytest.raises(ValueError, match="count must be positive"):
+            view.latest_candles(instrument="X", timeframe="1h", count=bad)
+
+
+def test_latest_candles_returns_exactly_count_ascending() -> None:
+    instrument = f"XAU/USD-LATEST-N-{uuid4().hex[:8]}"
+    start = datetime(2024, 1, 8, tzinfo=UTC)
+    end = datetime(2024, 1, 20, tzinfo=UTC)
+    _prepare_verified_1h_with_closures(instrument, start, end)
+    view = MarketView(evaluation_time=end)
+    served = view.latest_candles(instrument=instrument, timeframe="1h", count=10)
+    assert len(served) == 10
+    assert [c.close_time for c in served] == sorted(c.close_time for c in served)
+    assert all(c.close_time <= end for c in served)
+
+
+def test_latest_candles_returns_fewer_when_corpus_is_short() -> None:
+    """Honest short return, never padded (DOC-18 FE-P12)."""
+    instrument = f"XAU/USD-LATEST-SHORT-{uuid4().hex[:8]}"
+    start = datetime(2024, 1, 8, tzinfo=UTC)
+    end = datetime(2024, 1, 10, tzinfo=UTC)
+    _prepare_verified_1h_with_closures(instrument, start, end)
+    view = MarketView(evaluation_time=end)
+    served = view.latest_candles(instrument=instrument, timeframe="1h", count=5000)
+    assert 0 < len(served) < 5000
+
+
+def test_latest_candles_skips_unverified_without_counting_them() -> None:
+    instrument = f"XAU/USD-LATEST-UNVERIFIED-{uuid4().hex[:8]}"
+    start = datetime(2024, 1, 8, tzinfo=UTC)
+    end = datetime(2024, 1, 20, tzinfo=UTC)
+    _prepare_verified_1h_with_closures(instrument, start, end)
+    view = MarketView(evaluation_time=end)
+    baseline = len(
+        view.latest_candles(instrument=instrument, timeframe="1h", count=5000)
+    )
+    # Supersede the tail with a newer `bad` state: newest-state-wins, so
+    # those candles must stop being served and must not occupy the quota.
+    _seed_state(instrument, "L2", "1h", datetime(2024, 1, 17, tzinfo=UTC), end, "bad")
+    after = MarketView(evaluation_time=end).latest_candles(
+        instrument=instrument, timeframe="1h", count=5000
+    )
+    assert len(after) < baseline
+    assert all(c.close_time <= datetime(2024, 1, 17, tzinfo=UTC) for c in after)
+
+
+def test_latest_candles_records_source_candle_ids() -> None:
+    instrument = f"XAU/USD-LATEST-IDS-{uuid4().hex[:8]}"
+    start = datetime(2024, 1, 8, tzinfo=UTC)
+    end = datetime(2024, 1, 20, tzinfo=UTC)
+    _prepare_verified_1h_with_closures(instrument, start, end)
+    view = MarketView(evaluation_time=end)
+    served = view.latest_candles(instrument=instrument, timeframe="1h", count=8)
+    assert view.source_candle_ids() == tuple(c.candle_id for c in served)
+
+
+def test_latest_candles_obtains_600_where_span_fetch_cannot() -> None:
+    """Regression for the Milestone 73 warm-up defect.
+
+    `ema_close_1h` needs 600 *candles*. The engine used to convert that
+    into a 600-clock-hour span, which for a non-24/7 instrument yields
+    far fewer — measured at a maximum of 438 across the real XAU/USD
+    corpus, making the warm-up permanently unreachable. This asserts the
+    two fetches genuinely disagree on closure-containing data, and that
+    the count-based one satisfies the requirement.
+    """
+    instrument = f"XAU/USD-WARMUP-600-{uuid4().hex[:8]}"
+    start = datetime(2024, 1, 1, tzinfo=UTC)
+    end = datetime(2024, 3, 1, tzinfo=UTC)  # ~60 days -> ~1,000 open hours
+    _prepare_verified_1h_with_closures(instrument, start, end)
+    view = MarketView(evaluation_time=end)
+
+    by_span = view.candles(
+        instrument=instrument,
+        timeframe="1h",
+        start=end - timedelta(hours=600),
+    )
+    by_count = MarketView(evaluation_time=end).latest_candles(
+        instrument=instrument, timeframe="1h", count=600
+    )
+
+    assert len(by_span) < 600, "fixture must actually contain closures"
+    assert len(by_count) == 600
+    assert [c.close_time for c in by_count] == sorted(c.close_time for c in by_count)

@@ -28,7 +28,7 @@ values DOC-14 §11 specifies. Duplicating them as separate strategy
 parameters would let the strategy's assumed period drift from the
 Feature Engine's actual computation with no structural guarantee they
 match. Instead, the strategy declares its dependency on those exact
-values through `required_features` (`atr:v1`, `ema_close_1h:v1` — each
+values through `required_features` (`atr:v1`, `ema_close_1h:v2` — each
 version string *is* the period pin) rather than through its own
 parameter mapping.
 """

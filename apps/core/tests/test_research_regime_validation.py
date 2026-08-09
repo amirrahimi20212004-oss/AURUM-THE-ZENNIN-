@@ -16,6 +16,7 @@ from aurum_contracts import (
     FeatureVector,
 )
 
+from aurum_core.intelligence.engine import CURRENT_FEATURE_VERSIONS
 from aurum_core.intelligence.regime import RegimeEngine, persist_regime_record
 from aurum_core.research.execution import TradeResult
 from aurum_core.research.regime_validation import (
@@ -29,7 +30,10 @@ _T0 = datetime(2026, 1, 5, 12, 0, tzinfo=UTC)
 def _entry(feature_id: str, value: str) -> FeatureValueEntry:
     return FeatureValueEntry(
         feature_id=FeatureId(feature_id),
-        definition_version="v1",
+        # Read the real version rather than pinning a literal: a feature
+        # version bump otherwise desynchronises silently, surfacing as
+        # INSUFFICIENT_DATA/uncertain far from its actual cause.
+        definition_version=CURRENT_FEATURE_VERSIONS.get(feature_id, "v1"),
         value=DecimalValue.from_str(value),
         status="OK",
     )

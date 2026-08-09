@@ -31,6 +31,7 @@ from aurum_contracts import (
     RegimeRecord,
 )
 
+from aurum_core.intelligence.engine import CURRENT_FEATURE_VERSIONS
 from aurum_core.intelligence.regime import RegimeEngine
 from aurum_core.strategies.failed_breakout import FailedBreakoutStrategy
 from aurum_core.strategies.failed_breakout.parameters import (
@@ -59,7 +60,10 @@ _INSTRUMENT = "XAU/USD"
 def _feature_entry(feature_id: str, value: str) -> FeatureValueEntry:
     return FeatureValueEntry(
         feature_id=FeatureId(feature_id),
-        definition_version="v1",
+        # Read the real version rather than pinning a literal: a feature
+        # version bump otherwise desynchronises silently, surfacing as
+        # INSUFFICIENT_DATA/uncertain far from its actual cause.
+        definition_version=CURRENT_FEATURE_VERSIONS.get(feature_id, "v1"),
         value=DecimalValue.from_str(value),
         status="OK",
     )
@@ -168,9 +172,9 @@ def test_trend_pullback_triggers_under_a_real_bull_trend_classification() -> Non
                 value=Decimal("11"),
                 evaluation_time=evaluation_time,
             ),
-            ("ema_close_1h", "v1"): fake_ok_feature(
+            ("ema_close_1h", "v2"): fake_ok_feature(
                 feature_id="ema_close_1h",
-                version="v1",
+                version="v2",
                 value=Decimal("1850"),
                 evaluation_time=evaluation_time,
             ),

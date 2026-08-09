@@ -168,9 +168,9 @@ def _real_trend_pullback_candidate() -> SetupCandidate:
                 value=Decimal("11"),
                 evaluation_time=evaluation_time,
             ),
-            ("ema_close_1h", "v1"): fake_ok_feature(
+            ("ema_close_1h", "v2"): fake_ok_feature(
                 feature_id="ema_close_1h",
-                version="v1",
+                version="v2",
                 value=Decimal("1850"),
                 evaluation_time=evaluation_time,
             ),

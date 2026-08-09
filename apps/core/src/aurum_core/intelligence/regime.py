@@ -120,7 +120,7 @@ _REQUIRED_FEATURES: tuple[tuple[str, str], ...] = (
     ("atr", "v1"),
     ("true_range", "v1"),
     ("rolling_range", "v1"),
-    ("ema_close_1h", "v1"),
+    ("ema_close_1h", "v2"),
     ("rolling_data_availability", "v1"),
 )
 

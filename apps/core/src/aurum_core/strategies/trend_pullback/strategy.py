@@ -76,7 +76,7 @@ consistent. The mapping itself is unchanged — it was never a rule
 change, only the taxonomy's own spelling of one."""
 
 _REQUIRED_ATR_FEATURE = ("atr", "v1")
-_REQUIRED_EMA_FEATURE = ("ema_close_1h", "v1")
+_REQUIRED_EMA_FEATURE = ("ema_close_1h", "v2")
 
 
 def _decimal_param(context: StrategyContext, parameter_id: str) -> Decimal:
