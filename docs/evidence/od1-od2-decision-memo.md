@@ -280,10 +280,17 @@ here should be cited as though it were.
 
 ## 4. Sign-off
 
-| Decision | Recommendation | Signature | Date |
+| Decision | Recommendation | Status | Date |
 |---|---|---|---|
-| **OD-1** Entry mechanism | Stop-entry at buffer (option A) | | |
-| **OD-2** Trigger definition | Structural close-above anchored to `reference_level`; E-01 wording corrected | | |
+| **OD-1** Entry mechanism | Stop-entry at buffer (option A) | **APPROVED** | 2026-08-11 |
+| **OD-2** Trigger definition | Structural close-above anchored to `reference_level`; E-01 wording corrected | **APPROVED** | 2026-08-11 |
+
+Approval was given by direct owner authorization and recorded in
+`docs/14` §15 as `RESOLVED 2026-08-11`. It authorised a documentation
+sign-off only: **no production code, threshold, parameter or measurement
+was changed**, and post-sign-off validation confirmed the §20 result is
+byte-identical to the one measured before it (digest `3f97958c…`, 583
+candidates, 363/220, 0 RSK-08 and 0 RSK-09 violations).
 
 Signing both permits `docs/14` §16 items "§15 open decisions OD-1…OD-7
 resolved" (partial) and "§11 parameter defaults and ranges" to proceed.

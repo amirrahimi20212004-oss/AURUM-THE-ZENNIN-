@@ -165,7 +165,7 @@ State is recomputed from MarketView at every 5m close (stateless re-derivation �
 | C-01 | Regime = `bullish_trend` (R-01) |
 | C-02 | Last closed 1h candle: `close > ema(close, ema_period)` |
 | C-03 | Qualified leg exists (L-01..L-03) and pullback depth satisfies `r_min ≤ d ≤ r_max` at, or at any closed candle since, the deepest pullback candle |
-| C-04 | Trigger: current 5m close > high of the deepest pullback candle AND > previous 5m candle's high |
+| C-04 | Trigger: current 5m close > high of the deepest pullback candle AND > previous 5m candle's high. **`reference_level`** — the anchor E-01 builds entry from — is `max(H_pb, H_prev)` for a long and `min(L_pb, L_prev)` for a short, and is deliberately **not** the trigger candle's own high or low: that bar's extreme is whatever it happened to print and may be an unrepresentative wick, whereas `reference_level` is the level price was required to clear (OD-2, resolved). |
 | C-05 | Volatility floor: `atr(atr_period) ≥ atr_floor` |
 | C-06 | Data health: all manifest items `verified` (else `INSUFFICIENT_DATA`) |
 | C-07 | Planned R:R ≥ `min_rr` computed per §9 (else `NoTrade(reason=RR_TOO_LOW)`) |
@@ -185,7 +185,7 @@ If all true → emit `SetupCandidate`; else `NoTrade` with the first failing rul
 
 ## 9. Entry, Stop, Target [PROPOSED]
 
-- E-01 Entry logic: **stop-entry order** at `trigger_close_high + entry_buffer_atr × atr(atr_period)` where `trigger_close_high` = high of the C-04 trigger candle. Order validity: `trigger_expiry` closed 5m candles. (Fill semantics per DOC-11/B-09. Alternative — market-on-next-open — listed in §15.)
+- E-01 Entry logic: **stop-entry order** at `reference_level + entry_buffer_atr × atr(atr_period)` for a long and `reference_level − entry_buffer_atr × atr(atr_period)` for a short, where `reference_level` is defined in C-04 (§7) — the structural level the trigger close was required to clear, **not** the trigger candle's own high. Order validity: `trigger_expiry` closed 5m candles. (Fill semantics per DOC-11/B-09.) Both alternatives were fully specified, measured against the verified XAU/USD population, and rejected **on that measured evidence** — see `docs/evidence/od1-od2-decision-memo.md`. **Any change to E-01 voids the §20 measurement** (entry enters both the numerator and denominator of `distance_fraction`) and requires re-running `scripts/rsk08_conformance_report.py` with a re-baselined `EXPECTED_FRACTION_DIGEST` and a recorded reason.
 - S-01 Initial stop: `L_pb − stop_buffer_atr × atr(atr_period)`, both evaluated at the trigger candle close. The strategy never proposes a wider stop later; stop modification other than tightening-by-rule is prohibited system-wide (PD-12, enforced by Risk Engine).
 - T-01 Target: single target at `entry + target_r × (entry − stop)`.
 - C-07 check: `target_r ≥ min_rr` must hold by construction; if `entry − stop ≤ 0` (degenerate) → `NoTrade(reason=DEGENERATE_GEOMETRY)`.
@@ -249,8 +249,8 @@ No session filter (any London/NY-open bias — including the provisional "London
 
 | # | Question | Options |
 |---|---|---|
-| OD-1 | Entry mechanism (E-01) | stop-entry at buffer (proposed) vs market-on-next-open vs limit at retest |
-| OD-2 | Trigger definition (C-04) | structural close-above (proposed) vs EMA-reclaim vs momentum threshold |
+| OD-1 | Entry mechanism (E-01) | **RESOLVED 2026-08-11 — stop-entry at buffer.** Both alternatives were fully specified and therefore testable, and both were measured against the real 583-candidate verified population and rejected **on that evidence**: market-on-next-open widens median stop distance +10.2% and makes unmeasured execution cost load-bearing while B-03 is open; limit-at-retest cuts RSK-08 headroom from 18.5% to 5.8% and its measured population assumes fills a resting limit may never receive. Candidate count (583) and long/short split (363/220) were invariant under all three, and all three produced 0 RSK-08 and 0 RSK-09 violations. See `docs/evidence/od1-od2-decision-memo.md`. |
+| OD-2 | Trigger definition (C-04) | **RESOLVED 2026-08-11 — structural close-above, anchored to `reference_level`** (defined in C-04). The spec-literal reading anchoring entry to the trigger candle's own high was fully specified, measured (median stop distance +24.8%, min +28.0%) and rejected **on that evidence**. EMA-reclaim and momentum-threshold are **deferred pending specification — not rejected**: neither names an indicator or a threshold value, so neither can be measured without first inventing the parameter under test, which DOC-16 §0 forbids. **No evidence exists for or against either, and this resolution asserts none.** Adopting either later requires writing that specification first, then a new spec version carrying its own parameters and its own §20 re-measurement. See `docs/evidence/od1-od2-decision-memo.md`. |
 | OD-3 | `atr_floor` unit | absolute USD vs trailing-window percentile (deterministic) vs drop C-05 entirely |
 | OD-4 | Target style (T-01) | fixed R (proposed) vs structural (leg extension) vs min(structural, fixed) |
 | OD-5 | Shared vs per-direction parameters | shared (proposed) vs separate long/short configs |
