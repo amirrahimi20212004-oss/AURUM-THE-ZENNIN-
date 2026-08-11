@@ -188,13 +188,17 @@ NoTrade histogram is caught (exit 3).
 That protection was incomplete until PR-5c; see **H3 — Demonstrated and
 Closed** below.
 
-A reviewer should still not read a green run as proof that strategy
-behaviour is unchanged. Since PR-5d it proves that the **entire measured
-distance-fraction vector** is unchanged, together with the candidate
-count, the long/short split and the NoTrade histogram. It does not pin
-target geometry, direction labels or candidate identity; those are held
-by CI invariants and by the input window digests respectively. See
-**H8** below for the scope boundary and its demonstration.
+**A green run does not establish that strategy behaviour is unchanged,
+and this document does not claim it does.** What PR-5d establishes is
+narrower and exact: the **authenticated distance-fraction vector** is
+unchanged, together with the candidate count, the long/short split and
+the NoTrade histogram. Behavioural equivalence is a property of the wider
+CI suite and the strategy invariants, not of this digest — the digest
+authenticates one quantity and makes no statement about any other.
+
+The digest does not pin target geometry, direction labels or candidate
+identity. Those are held elsewhere, and deliberately so; see **H8** for
+the scope boundary and its demonstration.
 
 ### H3 — Demonstrated and Closed
 
@@ -272,15 +276,63 @@ the layer that owns it. Input identity — instrument, timeframe, timestamps
 and build version — is held by the window digests, because
 `compute_candle_id` embeds all four and the id is hashed into them.
 
-Nine adversarial mutations were executed in total. Exactly one preserved
-the digest and reproduction PASS, and it was caught by CI.
+Ten adversarial mutations were executed in total. Exactly one preserved
+the digest and reproduction PASS — the reward-leg change above — and it
+was caught by CI. One more (R6, below) could not be constructed at all.
 
-**Not closed by this:** three symmetry arguments (a post-computation
-long/short relabelling of a balanced pair; a permutation among candidates
-whose raw quotients are bit-identical; a substitution preserving a raw
-quotient exactly). No witness was constructed for any of them in the real
-population. They are recorded as reviewer disclosures rather than
-findings, per the project's demonstrated-defects rule.
+### H8a — The three residual symmetry attacks, resolved
+
+Three attacks against the digest were identified by reasoning alone. Each
+was then pursued to an executable witness rather than left as a
+disclosure. None survived, and the reasons differ.
+
+**R6 — post-computation long/short relabelling of a balanced pair.**
+Flipping one long to short and one short to long preserves the 363/220
+split, every price, and therefore the digest. A witness was constructed
+and executed. It is **structurally impossible**: `SetupCandidate`'s own
+`__post_init__` (`strategies/framework/outputs.py`) enforces the
+direction/geometry contract — `stop < entry < target` for a long,
+`target < entry < stop` for a short — so a relabelled candidate cannot be
+constructed at all:
+
+```
+ValueError: short candidate must satisfy target < entry < stop,
+got target=4098.6850, entry=4068.7850, stop=4053.8350
+```
+
+The defence is a type invariant, not a test. Direction is not merely
+*checked* against geometry; it is inseparable from it.
+
+**R7 — permutation among candidates with bit-identical raw quotients.**
+This requires at least one non-singleton equivalence class in the
+measured vector. Measured directly against the real population:
+
+| Property | Value |
+|---|---|
+| Candidates | 583 |
+| Distinct canonical strings | **583** |
+| Exact duplicates | **0** |
+| Minimum neighbour separation | 1.913 × 10⁻⁸ |
+| Significant digits per value | 25 – 28 |
+
+Every equivalence class is a singleton, so no permutation preserves the
+vector. R7 is **provably impossible against this population**, not merely
+unwitnessed. The measurement also vindicates PR-5d's raw-quotient choice
+from a second direction: the closest pair is separated by roughly two
+units in the 8th decimal, so the 8dp diagnostics retain distinctness here
+with only ~2× margin.
+
+**R8 — substitution preserving a raw quotient exactly.** No witness. A
+substituted candidate would have to match an existing quotient across 25–
+28 significant digits, i.e. satisfy `(e′ − s′)·e == (e − s)·e′` exactly on
+the 4dp price grid. Such proportional pairs exist in the abstract, but the
+measured population contains **zero** coincidences even among its own 583
+members, and producing one would require deliberately searching the price
+grid for a proportional pair *and* a code change emitting it at exactly
+the displaced position. That is a targeted forgery, not a drift or a
+refactor. R8 is therefore recorded as a reviewer disclosure — the honest
+statement is "no witness, and none obtainable without deliberate
+construction", not "impossible".
 
 ## Digest governance
 
