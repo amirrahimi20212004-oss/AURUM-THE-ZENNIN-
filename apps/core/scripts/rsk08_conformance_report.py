@@ -40,6 +40,15 @@ Exit codes:
     1  measurement reproduced, but RSK-08/09 violations found
     2  provenance mismatch — measurement not attempted
     3  measurement ran but did not reproduce the published population
+    4  unexpected error — aborted before reaching a verdict
+
+Code **4** exists because of audit finding F-1. Python exits `1` on an
+uncaught exception, which collided with "reproduced, but violations
+found" — a crash and a real violation report were indistinguishable by
+exit code alone. Every code below 4 now means a verdict was reached and
+printed; 4 means no verdict exists. A crash could never produce a false
+green (exit 0 is returned only after all fault lists are empty), so this
+corrected a misleading *red*, never a false pass.
 """
 
 from __future__ import annotations
@@ -48,6 +57,7 @@ import bisect
 import hashlib
 import subprocess
 import sys
+import traceback
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -828,4 +838,18 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    # F-1: map an unexpected abort to its own code so it can never be
+    # read as "reproduced, but violations found" (exit 1). `SystemExit`
+    # and `KeyboardInterrupt` derive from `BaseException`, not
+    # `Exception`, so both still propagate untouched.
+    try:
+        _exit_code = main()
+    except Exception:
+        traceback.print_exc()
+        print(
+            "\n  RESULT                 : ERROR — aborted before reaching a "
+            "verdict (no measurement was produced)"
+        )
+        print("=" * 70)
+        raise SystemExit(4) from None
+    raise SystemExit(_exit_code)

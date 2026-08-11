@@ -79,6 +79,17 @@ Exit codes:
 | **1** | Reproduced, but RSK-08/09 violations found |
 | **2** | Provenance mismatch — measurement not attempted |
 | **3** | Measurement ran but did **not** reproduce the published population |
+| **4** | Unexpected error — aborted before reaching a verdict (audit finding F-1) |
+
+**F-1, closed.** Python exits `1` on an uncaught exception, which
+collided with "reproduced, but violations found" — a crash and a real
+violation report were indistinguishable by exit code. Demonstrated with a
+`Decimal * float` `TypeError` injected into `strategy.py`: the run exited
+`1` with no report. Every code below 4 now means a verdict was reached and
+printed; **4 means no verdict exists**. The same injection now exits `4`
+under an explicit `ERROR — aborted before reaching a verdict` label.
+F-1 could never have produced a false green — exit `0` is returned only
+after every fault list is empty — so this corrected a misleading *red*.
 
 Exit **3** exists because conformance and reproduction are different
 questions. A drifted strategy could emit a different population that
