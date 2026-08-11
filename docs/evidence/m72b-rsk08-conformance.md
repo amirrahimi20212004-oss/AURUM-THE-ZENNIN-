@@ -400,3 +400,31 @@ destroys the evidentiary value the digest exists to provide.
 
 Re-run this script if OD-1 or OD-2 resolve to anything other than the
 proposed option.
+
+## Closure — M72b §20 engineering scope
+
+Recorded 2026-08-11. Verified immediately before closure: working tree
+clean; `c67e8fc` and `efde9c0` both ancestors of HEAD; baseline
+conformance `EXIT=0` reproducing 583 candidates, 363/220, 0 RSK-08 and 0
+RSK-09 violations, min 5.924 bp, digest
+`3f97958c7c5609c533017fb56c43c2b2a13fb9ff638a72fbeb927d1ca5498512`;
+verification suite 34/34 green.
+
+| Item | State |
+|---|---|
+| PR-5d — distance-fraction digest | **Implemented and demonstrated.** Reproduction is content-addressed, not statistically sampled |
+| M2 — band widen inside 0.005–0.02 | **Re-run under the digest; now fails reproduction** (exit 3) with min, median and max all unchanged — the defect the digest exists to close, demonstrated rather than inferred |
+| M5 — reward leg doubled | **Still passes reproduction**, correctly: §20 makes no claim about target geometry. Caught by two independent CI tests. Confirms the scope boundary is real in both directions |
+| R6 — long/short relabel | **Structurally impossible.** `SetupCandidate.__post_init__` enforces `stop < entry < target` / `target < entry < stop`; a relabelled candidate raises at construction |
+| R7 — permutation among equal quotients | **Impossible for the measured population.** 583 unique raw quotients, 0 duplicates, minimum separation 1.913e-8 across 25–28 significant digits |
+| R8 — quotient-preserving substitution | **Disclosure only — no witness constructed.** Would require an exact 25–28 significant-digit match plus emission at the displaced position |
+
+**Final assessment: A — closure justified.** No demonstrated false-green
+path remains against A2 (0 violations in 583) or A3 (reproducibility).
+
+This closes the **engineering** scope of §20 only. It is not a strategy
+sign-off. The eleven owner-gated §16 items, B-03 (bid/ask), the §21
+amendment tracked as PR-6/F1, and F-1's exit-code collision (an uncaught
+exception exits `1`, colliding with "reproduced but violations found" —
+a traceback with no report, never a false green) all remain open and are
+unaffected by this closure.
