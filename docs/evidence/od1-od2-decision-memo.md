@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | Decision memo for `docs/14` §15 OD-1 and OD-2 |
-| Status | READY FOR SIGN-OFF |
+| Status | **OWNER-DECIDED 2026-08-11** — a §15 decision record. **Not** a §16 sign-off; DOC-14 remains PROPOSED — UNAPPROVED and B-07 remains OPEN |
 | Prepared | 2026-08-11 |
 | Evidence base | `docs/evidence/m72b-rsk08-conformance.md`, commit `2dd050a` |
 | Measurement tool | `apps/core/scripts/rsk08_conformance_report.py` |
@@ -245,8 +245,8 @@ The wording, not the code, is what changes.
 |---|---|
 | Production code change | **None.** Both recommendations adopt current behaviour |
 | §20 measurement | **Preserved.** Digest `3f97958c…` remains valid |
-| Documentation change | §9 E-01 reworded; §15 OD-1/OD-2 marked RESOLVED; §16 checkboxes signed |
-| Unblocks | §11 parameter sign-off (was dependent on OD-1/OD-2) |
+| Documentation change | §9 E-01 reworded; §15 OD-1/OD-2 marked RESOLVED. **No §16 checkbox is signed by this action** |
+| Unblocks | §11 review of parameter *values* — buffer semantics are now fixed. §11's **structure** still depends on OD-5 (shared vs per-direction parameters), which remains open |
 | Engineering effort | ~0.5 day, documentation only |
 | Effort if an alternative is chosen instead | ~0.5 day, plus one measurement run, plus a re-baselined digest and re-issued evidence record |
 
@@ -278,17 +278,34 @@ here should be cited as though it were.
 
 ---
 
-## 4. Sign-off
+## 4. Owner decision record
 
-| Decision | Recommendation | Status | Date |
+| Decision | Resolution | Status | Date |
 |---|---|---|---|
-| **OD-1** Entry mechanism | Stop-entry at buffer (option A) | **APPROVED** | 2026-08-11 |
-| **OD-2** Trigger definition | Structural close-above anchored to `reference_level`; E-01 wording corrected | **APPROVED** | 2026-08-11 |
+| **OD-1** Entry mechanism | Stop-entry at buffer (option A) | **OWNER-DECIDED** (§15) | 2026-08-11 |
+| **OD-2** Trigger definition | Structural close-above anchored to `reference_level`; E-01 wording corrected | **OWNER-DECIDED** (§15) | 2026-08-11 |
 
-Approval was given by direct owner authorization and recorded in
-`docs/14` §15 as `RESOLVED 2026-08-11`. It authorised a documentation
-sign-off only: **no production code, threshold, parameter or measurement
-was changed**, and post-sign-off validation confirmed the §20 result is
+The owner decided both items by direct authorization on 2026-08-11,
+recorded in `docs/14` §15 as `RESOLVED 2026-08-11`.
+
+**This is an owner decision under §15. It is not approval, and it is not
+a §16 sign-off.** DOC-14's own approval procedure is "Owner signs each
+item in §16; spec version becomes 1.0.0; registry records it", and
+`docs/13` §34 reserves the word *approval* for human sign-off against
+B-07. None of that occurred here:
+
+- the decisions are **owner-decided under §15**;
+- DOC-14 remains at spec version **`0.1.0-PROPOSED`**;
+- **no §16 item has been signed** through this action;
+- **B-07 remains OPEN**;
+- **the specification remains unapproved.**
+
+Resolving OD-1 and OD-2 advances the §16 item "§15 open decisions
+OD-1…OD-7 resolved" from 0/7 to 2/7. That item stays unsignable until
+OD-3 through OD-7 are also resolved.
+
+The decision changed **no production code, threshold, parameter or
+measurement**, and post-decision validation confirmed the §20 result is
 byte-identical to the one measured before it (digest `3f97958c…`, 583
 candidates, 363/220, 0 RSK-08 and 0 RSK-09 violations).
 
