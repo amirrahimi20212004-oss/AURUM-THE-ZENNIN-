@@ -103,8 +103,11 @@ degenerate-geometry guard never fires under any interpretation.
 > close. `reference_level` is defined in C-04. Order validity:
 > `trigger_expiry` closed 5m candles. Fill semantics per DOC-11 §5.
 >
-> Market-on-next-open and limit-at-retest were measured against the
-> verified XAU/USD population and rejected (`docs/evidence/od1-od2-decision-memo.md`).
+> Market-on-next-open and limit-at-retest were each measured against the
+> verified XAU/USD population and rejected **on that measured evidence**
+> (`docs/evidence/od1-od2-decision-memo.md`). Unlike OD-2's EMA-reclaim
+> and momentum-threshold options, both were fully specified and therefore
+> testable; their rejection reflects results, not absence of results.
 > Market-on-next-open widens median stop distance 10.2% and makes
 > unmeasured execution cost load-bearing while B-03 is open.
 > Limit-at-retest reduces RSK-08 headroom from 18.5% to 5.8% and its
@@ -133,19 +136,27 @@ Three candidates:
 
 ### A finding that narrows the decision
 
-**Two of the three options cannot be evaluated on evidence, and this is
-not a resourcing problem.**
+**Two of the three options are not evaluable as written — and that is a
+statement about the specification, not about their merit.**
 
-EMA-reclaim requires choosing *which* EMA. Momentum-threshold requires
-inventing *a threshold value*. Both would mean fabricating specification
-content that no evidence supports — precisely what `docs/16` §0's
-epistemic tiers and this project's standing constraints forbid. No
-measurement was produced for B or C because producing one would have
-required inventing the thing being measured.
+EMA-reclaim names no EMA. Momentum-threshold names neither a measure nor
+a value. Neither is a specification; each is a category label. Measuring
+either would require first inventing the parameter under test, which
+`docs/16` §0's epistemic tiers and this project's standing constraints
+forbid.
 
-The consequence for the owner is direct: **B and C cannot be chosen on
-measured grounds today.** Choosing either means first writing a new
-specification and then measuring it, as a new spec version.
+**This is absence of evidence, not evidence against.** Nothing in this
+memo shows that an EMA-reclaim or a momentum trigger would perform worse
+than the structural close-above. No such comparison exists, and none can
+exist until the missing specification is written. B and C are therefore
+recorded as **deferred pending specification — not rejected**.
+
+The consequence for the owner is direct, and has two halves. B and C
+**cannot be chosen on measured grounds today**. Equally, adopting A is a
+decision made on the evidence that exists — it is **not** a demonstration
+that A is superior to two alternatives that were never tested. Choosing B
+or C later means writing the specification first, then measuring it, as a
+new spec version.
 
 ### The live divergence within option A
 
@@ -218,11 +229,13 @@ The wording, not the code, is what changes.
 > implementation in favour of the implementation, on the measured and
 > reasoned grounds in `docs/evidence/od1-od2-decision-memo.md`.
 >
-> EMA-reclaim and momentum-threshold alternatives are **rejected without
-> measurement, and the reason is recorded**: neither can be evaluated
-> without first inventing an indicator choice or a threshold value, which
-> DOC-16 §0 forbids. Revisiting either requires a new spec version
-> carrying its own stated parameters and its own §20 re-measurement.
+> EMA-reclaim and momentum-threshold are **deferred pending
+> specification — not rejected.** Neither names an indicator or a
+> threshold value, so neither can be measured without first inventing the
+> parameter under test, which DOC-16 §0 forbids. **No evidence exists for
+> or against either option, and this resolution asserts none.** Adopting
+> either later requires writing that specification first, then a new spec
+> version carrying its own parameters and its own §20 re-measurement.
 
 ---
 
@@ -243,6 +256,25 @@ four measured variants produced 0 RSK-08 and 0 RSK-09 violations across
 decision, not a safety decision. The one caveat worth carrying: option C
 (limit at retest) reduces RSK-08 headroom to 5.8%, which is the only
 measured result that approaches a hard rule.
+
+### Epistemic status of every option considered
+
+| Option | Status | Basis |
+|---|---|---|
+| OD-1 A — stop-entry at buffer | **Recommended** | Measured — 0 violations, widest RSK-08 headroom |
+| OD-1 B — market-on-next-open | **Rejected** | Measured — *evidence against*: median +10.2%, makes unmeasured execution cost load-bearing |
+| OD-1 C — limit at retest | **Rejected** | Measured — *evidence against*: headroom 18.5% → 5.8%, population assumes uncertain fills |
+| OD-2 A — structural reference level | **Recommended** | Measured — 0 violations |
+| OD-2 A′ — spec-literal trigger high | **Rejected** | Measured — *evidence against*: median +24.8%, single-bar anchoring |
+| OD-2 B — EMA-reclaim | **Deferred — underspecified** | **No evidence either way.** Names no EMA; not testable as written |
+| OD-2 C — momentum threshold | **Deferred — underspecified** | **No evidence either way.** Names no measure and no value; not testable as written |
+
+Five options carry measured evidence for or against them. Two carry none,
+and this memo asserts nothing about their merit. **"Deferred" is not a
+weaker form of "rejected"** — the two are different in kind. Only the
+specification's silence separates the deferred options from being
+testable; nothing about their likely performance is known, and nothing
+here should be cited as though it were.
 
 ---
 
