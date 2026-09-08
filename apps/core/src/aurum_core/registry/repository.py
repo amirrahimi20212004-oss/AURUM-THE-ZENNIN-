@@ -52,6 +52,86 @@ _VALID_HEALTH_STATES = frozenset({"healthy", "watch", "degraded", "suspended"})
 _VALID_ACTIVATION_STATES = frozenset({"unavailable", "research_only", "live_eligible"})
 
 
+class ParameterVersionConflictError(RuntimeError):
+    """Raised when a `parameter_id` — or a `(parameter_id, version)` pair —
+    that already has a row on record is re-registered with *different*
+    values: the key says "this is the same parameter", the fields say
+    otherwise. Never silently reconciled and never applied as an update
+    (P-06, ADR-0012). The remedy is always to **register a new version**
+    (or, for a catalogue entry, a new `parameter_id`), never to edit the
+    row that exists.
+
+    Mirrors `marketdata.dataset_certification.DatasetIdentityConflictError`,
+    which draws the same distinction for dataset content.
+    """
+
+
+def _bound_matches(
+    requested: DecimalValue | None, *, mantissa: int | None, scale: int | None
+) -> bool:
+    """Whether a stored `(mantissa, scale)` bound is the one presented.
+
+    Structural, not numeric: a scale change *is* a value change, so
+    `0.10` (mantissa 10, scale 2) and `0.100` (mantissa 100, scale 3) are
+    different bounds even though both equal one tenth. The registry
+    stores both components, so a precision re-declaration is part of the
+    recorded value and must not pass silently.
+    """
+    if requested is None:
+        return mantissa is None and scale is None
+    return requested.mantissa == mantissa and requested.scale == scale
+
+
+def _parameter_conflicts(
+    existing: Parameter,
+    *,
+    display_alias: str,
+    owner_module: str,
+    unit: str,
+    allowed_min: DecimalValue | None,
+    allowed_max: DecimalValue | None,
+) -> list[str]:
+    """Every field whose stored value differs from the presented one.
+
+    `description` is deliberately excluded: it is prose for a human
+    reader, not part of the parameter's identity, and re-wording it is
+    not a registry change. Every difference is collected rather than
+    raising on the first, so one message names them all — the same
+    accumulate-then-report discipline `scripts/rsk08_conformance_report.
+    py` uses for provenance faults.
+    """
+    conflicts: list[str] = []
+    if existing.display_alias != display_alias:
+        conflicts.append(
+            f"display_alias={existing.display_alias!r} (presented {display_alias!r})"
+        )
+    if existing.owner_module != owner_module:
+        conflicts.append(
+            f"owner_module={existing.owner_module!r} (presented {owner_module!r})"
+        )
+    if existing.unit != unit:
+        conflicts.append(f"unit={existing.unit!r} (presented {unit!r})")
+    if not _bound_matches(
+        allowed_min,
+        mantissa=existing.allowed_min_mantissa,
+        scale=existing.allowed_min_scale,
+    ):
+        conflicts.append(
+            f"allowed_min=(mantissa={existing.allowed_min_mantissa!r}, "
+            f"scale={existing.allowed_min_scale!r}) (presented {allowed_min!r})"
+        )
+    if not _bound_matches(
+        allowed_max,
+        mantissa=existing.allowed_max_mantissa,
+        scale=existing.allowed_max_scale,
+    ):
+        conflicts.append(
+            f"allowed_max=(mantissa={existing.allowed_max_mantissa!r}, "
+            f"scale={existing.allowed_max_scale!r}) (presented {allowed_max!r})"
+        )
+    return conflicts
+
+
 def ensure_phase1_empty_configuration_version() -> str:
     """Idempotently seed the one configuration version Milestone 1 needs:
     the empty Phase-1 pipeline config (zero strategies enabled).
@@ -225,15 +305,36 @@ def ensure_parameter(
 ) -> str:
     """Idempotently register a parameter's stable catalogue entry
     (ADR-0012). `parameter_id` (e.g. `"FP-0001"`) is never reused, even
-    after deprecation — registering the same id twice is a no-op read,
-    never a second row or a silent field update (insert-only, docs/02
-    P-06); if the existing row's fields differ from what's requested,
-    that is a caller bug (reusing an id for a different parameter), not
-    something this function silently reconciles.
+    after deprecation — registering the same id twice with the same
+    fields is a no-op read, never a second row or a silent field update
+    (insert-only, docs/02 P-06).
+
+    Presenting an *already-registered* id with different fields is a
+    caller bug (reusing an id for a different parameter), and is now
+    **detected** rather than merely disclaimed: it raises
+    `ParameterVersionConflictError`. `display_alias`, `owner_module`,
+    `unit`, `allowed_min` and `allowed_max` are compared;
+    `description` is not (see `_parameter_conflicts`).
     """
     with session_scope() as session:
         existing = session.get(Parameter, parameter_id)
         if existing is not None:
+            conflicts = _parameter_conflicts(
+                existing,
+                display_alias=display_alias,
+                owner_module=owner_module,
+                unit=unit,
+                allowed_min=allowed_min,
+                allowed_max=allowed_max,
+            )
+            if conflicts:
+                raise ParameterVersionConflictError(
+                    f"parameter_id={parameter_id!r} is already registered with "
+                    f"{'; '.join(conflicts)} — a catalogue entry is immutable "
+                    f"(P-06, ADR-0012). Register a new parameter_id for a "
+                    f"genuinely different parameter; this is never silently "
+                    f"reconciled. (`description` is not compared.)"
+                )
             return existing.parameter_id
         session.add(
             Parameter(
@@ -287,9 +388,15 @@ def register_parameter_version(
 ) -> str:
     """Idempotently register a parameter's versioned value (ADR-0012).
     Keyed by `(parameter_id, version)`: registering the same pair twice
-    is a no-op read. Changing a value is always a *new version*, never
-    an update (P-06) — `parameter_id` must already be registered via
-    `ensure_parameter`.
+    with the same value is a no-op read. Changing a value is always a
+    *new version*, never an update (P-06) — `parameter_id` must already
+    be registered via `ensure_parameter`.
+
+    Re-registering an existing `(parameter_id, version)` with a
+    *different* value raises `ParameterVersionConflictError` rather than
+    silently keeping the stored one. Comparison is structural: a scale
+    change is a value change, so `0.10` and `0.100` conflict.
+    `description` is not compared.
     """
     with session_scope() as session:
         if session.get(Parameter, parameter_id) is None:
@@ -304,6 +411,25 @@ def register_parameter_version(
             )
         ).scalar_one_or_none()
         if existing is not None:
+            if (
+                existing.value_mantissa != value.mantissa
+                or existing.value_scale != value.scale
+            ):
+                stored = DecimalValue(
+                    mantissa=existing.value_mantissa, scale=existing.value_scale
+                )
+                raise ParameterVersionConflictError(
+                    f"parameter_id={parameter_id!r} version={version!r} is already "
+                    f"registered with value {stored.as_decimal_string()} "
+                    f"(mantissa={existing.value_mantissa}, "
+                    f"scale={existing.value_scale}), but this registration presents "
+                    f"{value.as_decimal_string()} (mantissa={value.mantissa}, "
+                    f"scale={value.scale}) — a version's value is immutable "
+                    f"(P-06, ADR-0012). Register a new version for a genuinely new "
+                    f"value; this is never silently reconciled. Comparison is "
+                    f"structural, so a scale change is a value change. "
+                    f"(`description` is not compared.)"
+                )
             return existing.id
         row_id = new_id()
         session.add(

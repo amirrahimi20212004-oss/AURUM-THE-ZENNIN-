@@ -6,6 +6,11 @@ three real strategy instances. Requires a real Postgres with migrations
 applied.
 """
 
+import dataclasses
+from decimal import Decimal
+
+import pytest
+
 from aurum_core.pipeline import (
     bootstrap_failed_breakout_parameters,
     bootstrap_opening_drive_parameters,
@@ -16,7 +21,13 @@ from aurum_core.pipeline import (
     resolve_opening_drive_parameters,
     resolve_trend_pullback_parameters,
 )
-from aurum_core.registry import get_latest_strategy_state, get_strategy, list_strategies
+from aurum_core.registry import (
+    ParameterVersionConflictError,
+    get_latest_strategy_state,
+    get_parameter_value,
+    get_strategy,
+    list_strategies,
+)
 from aurum_core.strategies.failed_breakout import (
     STRATEGY_ID as FB_STRATEGY_ID,
 )
@@ -32,12 +43,16 @@ from aurum_core.strategies.opening_drive import (
 )
 from aurum_core.strategies.opening_drive import OpeningDriveStrategy
 from aurum_core.strategies.trend_pullback import (
+    PARAMETER_SPECS,
+    PARAMETER_VERSION,
+    TrendPullbackStrategy,
+)
+from aurum_core.strategies.trend_pullback import (
     STRATEGY_ID as TP_STRATEGY_ID,
 )
 from aurum_core.strategies.trend_pullback import (
     STRATEGY_VERSION as TP_STRATEGY_VERSION,
 )
-from aurum_core.strategies.trend_pullback import TrendPullbackStrategy
 
 
 def test_bootstrap_strategy_registry_is_idempotent() -> None:
@@ -152,3 +167,33 @@ def test_resolve_trend_pullback_parameters_still_works_alongside_the_others() ->
     assert set(tp_params).isdisjoint(set(fb_params))
     assert set(tp_params).isdisjoint(set(od_params))
     assert set(fb_params).isdisjoint(set(od_params))
+
+
+def test_bootstrap_raises_when_a_spec_default_changes_without_a_version_bump(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The defect F6 exists to close, at its real call site.
+
+    `bootstrap_trend_pullback_parameters` re-registers every DOC-14 §11
+    default on each run under a fixed `PARAMETER_VERSION`. Before F6,
+    editing a default without bumping that constant left the registry
+    holding the old value while the code carried the new one — silently.
+    It now fails loudly instead.
+    """
+    bootstrap_trend_pullback_parameters()  # establish the real §11 defaults
+    spec = PARAMETER_SPECS[0]
+    drifted = dataclasses.replace(
+        spec, default=str(Decimal(spec.default) + Decimal("1"))
+    )
+    monkeypatch.setattr(
+        "aurum_core.pipeline.strategy_bootstrap.PARAMETER_SPECS", (drifted,)
+    )
+
+    with pytest.raises(ParameterVersionConflictError, match="Register a new version"):
+        bootstrap_trend_pullback_parameters()
+
+    # Nothing was written: the registry still holds DOC-14 §11's own
+    # default, and the remedy stays "bump PARAMETER_VERSION".
+    assert get_parameter_value(
+        parameter_id=spec.parameter_id, version=PARAMETER_VERSION
+    ).to_decimal() == Decimal(spec.default)

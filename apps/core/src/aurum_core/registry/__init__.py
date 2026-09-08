@@ -8,6 +8,7 @@ Public interface (import from here, not `aurum_core.registry.models`/
 
 from aurum_core.registry.repository import (
     PHASE1_EMPTY_CONFIGURATION_VERSION,
+    ParameterVersionConflictError,
     ensure_dataset_snapshot_manifest,
     ensure_parameter,
     ensure_phase1_empty_configuration_version,
@@ -27,6 +28,7 @@ from aurum_core.registry.repository import (
 
 __all__ = [
     "PHASE1_EMPTY_CONFIGURATION_VERSION",
+    "ParameterVersionConflictError",
     "ensure_dataset_snapshot_manifest",
     "ensure_parameter",
     "ensure_phase1_empty_configuration_version",
