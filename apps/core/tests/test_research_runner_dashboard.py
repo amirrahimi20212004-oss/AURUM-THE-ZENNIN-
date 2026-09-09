@@ -120,7 +120,7 @@ def test_dashboard_flags_100_percent_insufficient_data_as_a_warning() -> None:
                 dataset_certification_id=None,
                 certification_status="CERTIFIED",
                 integrity_state="verified",
-                feature_engine_version="fv-v3",
+                feature_engine_version="v1",
                 regime_engine_version="v2",
                 regime_taxonomy_version="v1",
                 report_id=None,
