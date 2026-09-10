@@ -146,6 +146,7 @@ class UltronCoordinator:
         risk_evaluator: RiskEvaluator,
         trade_sink: TradeSink,
         strategy_parameters: Mapping[str, Mapping[str, DecimalValue]] | None = None,
+        configuration_version: str | None = None,
     ) -> None:
         self._clock = clock
         self._bus = bus
@@ -155,6 +156,14 @@ class UltronCoordinator:
         self._risk_evaluator = risk_evaluator
         self._trade_sink = trade_sink
         self._strategy_parameters = strategy_parameters or {}
+        self._configuration_version = configuration_version
+        """Which registered configuration version this coordinator runs, i.e.
+        which strategies are enabled (`registry.register_configuration_
+        version`). `None` keeps the Milestone-1 walking-skeleton default —
+        `phase1-empty-config-v1`, zero strategies enabled — which is what this
+        class hard-coded before the parameter existed, so every existing caller
+        behaves byte-identically. A caller that actually wants a strategy to run
+        must name a version; there is deliberately no implicit 'latest'."""
 
     def handle_candle_closed(self, event: CandleClosed) -> NoTradeRecorded | None:
         correlation_id = new_id()
@@ -197,7 +206,11 @@ class UltronCoordinator:
             },
         )
 
-        config_version = ensure_phase1_empty_configuration_version()
+        config_version = (
+            self._configuration_version
+            if self._configuration_version is not None
+            else ensure_phase1_empty_configuration_version()
+        )
         enabled_strategy_ids: list[str] = get_configuration_version_payload(
             config_version
         )["enabled_strategies"]

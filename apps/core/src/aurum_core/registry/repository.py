@@ -4,6 +4,7 @@ from `aurum_core.registry` (this module's re-exports), never
 `aurum_core.registry.models`/`db` directly.
 """
 
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from typing import Any
 
@@ -153,6 +154,55 @@ def ensure_phase1_empty_configuration_version() -> str:
         session.add(row)
         session.flush()
         return row.version
+
+
+class ConfigurationVersionConflictError(RuntimeError):
+    """A `version` already on record was re-registered with a different
+    payload. Configuration versions are immutable (P-06): enabling or
+    disabling a strategy is always a *new* version, never an edit of the
+    one a recorded decision's fingerprint already resolves to (docs/04
+    §8). Same discipline as `ParameterVersionConflictError`."""
+
+
+def register_configuration_version(
+    *, version: str, description: str, enabled_strategies: Sequence[str]
+) -> str:
+    """Register a real pipeline configuration version (docs/03 §9).
+
+    Until this existed, `ensure_phase1_empty_configuration_version` was the
+    only writer of a configuration version anywhere, and it writes
+    `{"enabled_strategies": []}` — so no production path could enable a
+    strategy at all, and every coordinator run took the
+    `NO_STRATEGIES_ENABLED` branch. `research.backtest`, `paper.broker` and
+    `shadow.runner` all inherited that.
+
+    Insert-only and idempotent on an identical payload; re-registering the
+    same `version` with a different strategy list raises
+    `ConfigurationVersionConflictError` rather than silently keeping either.
+    """
+    payload = {"enabled_strategies": list(enabled_strategies)}
+    with session_scope() as session:
+        existing = session.get(ConfigurationVersion, version)
+        if existing is not None:
+            if existing.payload != payload:
+                raise ConfigurationVersionConflictError(
+                    f"configuration version {version!r} is already registered with "
+                    f"{existing.payload!r}, but this registration presents "
+                    f"{payload!r} — a configuration version is immutable "
+                    f"(P-06). Register a new version instead; this is never "
+                    f"silently reconciled."
+                )
+            return existing.version
+        session.add(
+            ConfigurationVersion(
+                version=version,
+                description=description,
+                payload=payload,
+                created_at=datetime.now(UTC),
+            )
+        )
+        session.flush()
+        return version
 
 
 def ensure_dataset_snapshot_manifest(
