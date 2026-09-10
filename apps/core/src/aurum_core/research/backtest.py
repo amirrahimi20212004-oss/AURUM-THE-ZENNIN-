@@ -47,6 +47,7 @@ def run_backtest(
     risk_evaluator: RiskEvaluator,
     cost_model: CostModel,
     strategy_parameters: Mapping[str, Mapping[str, DecimalValue]] | None = None,
+    configuration_version: str | None = None,
 ) -> BacktestSummary:
     assert_not_holdout(manifest_id=dataset_manifest_id, evaluation_time=end)
 
@@ -62,6 +63,7 @@ def run_backtest(
         risk_evaluator=risk_evaluator,
         trade_sink=execution_simulator,
         strategy_parameters=strategy_parameters,
+        configuration_version=configuration_version,
     )
     replay_summary = run_replay(
         instrument=instrument,

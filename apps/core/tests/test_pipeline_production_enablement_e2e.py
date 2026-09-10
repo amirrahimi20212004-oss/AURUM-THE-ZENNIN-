@@ -23,12 +23,20 @@ strategy invocation.**
 Requires a real Postgres with migrations applied.
 """
 
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from typing import cast
 from uuid import uuid4
 
 import pytest
-from aurum_contracts import CandleClosed, CandleId, Price, RunCompleted
+from aurum_contracts import (
+    CandleClosed,
+    CandleId,
+    DecimalValue,
+    Price,
+    RunCompleted,
+)
 
 from aurum_core.common.clock import SimulatedClock
 from aurum_core.common.eventbus import EventBus
@@ -273,3 +281,156 @@ def test_first_candidate_reaches_risk_through_the_real_coordinator() -> None:
         "— ranking, validation, risk, paper, shadow, attribution — is "
         "unfalsifiable until one does."
     )
+
+
+# --- configuration_version must reach the coordinator from every caller -----
+#
+# `UltronCoordinator` gained `configuration_version` in c52cea4, but its three
+# production callers were not updated, so all three silently kept the
+# Milestone-1 empty config. Proven by execution before the fix: `run_backtest`
+# over a corpus known to yield candidates replayed 48 events and returned
+# `trades=()`, while `decisions.no_trade_records` showed
+# `{NO_STRATEGIES_ENABLED}` x48 — a clean summary, a valid stream fingerprint,
+# and nothing to distinguish it from "the strategy found no setups".
+#
+# That is the same defect class as F-A1: a fix that was correct at the
+# definition and incomplete at the call sites.
+
+
+def _threads_configuration_version(
+    build: Callable[..., object], **kwargs: object
+) -> None:
+    version = f"cfg-thread-{uuid4().hex[:8]}"
+    built = build(configuration_version=version, **kwargs)
+    coordinator = cast("UltronCoordinator", getattr(built, "coordinator", built))
+    assert coordinator._configuration_version == version
+    default = build(**kwargs)
+    default_coordinator = cast(
+        "UltronCoordinator", getattr(default, "coordinator", default)
+    )
+    assert default_coordinator._configuration_version is None
+
+
+def test_paper_coordinator_threads_the_configuration_version() -> None:
+    from aurum_core.paper import build_paper_coordinator
+    from aurum_core.risk import CostAssumptions, InstrumentMetadata
+
+    now = datetime(2026, 9, 1, tzinfo=UTC)
+    _threads_configuration_version(
+        build_paper_coordinator,
+        session_id=f"paper-{uuid4().hex[:8]}",
+        clock=SimulatedClock(),
+        instrument="XAU/USD-CFG-THREAD",
+        provider="test",
+        dataset_manifest_id="unused",
+        strategy_registry={},
+        risk_evaluator=AlwaysVetoRiskEvaluator(),
+        instrument_metadata=InstrumentMetadata(
+            instrument="XAU/USD-CFG-THREAD",
+            contract_size=DecimalValue.from_str("100"),
+            tick_size=DecimalValue.from_str("0.01"),
+            min_size=DecimalValue.from_str("0.01"),
+            max_size=DecimalValue.from_str("50"),
+            size_increment=DecimalValue.from_str("0.01"),
+            margin_requirement_rate=DecimalValue.from_str("0.05"),
+        ),
+        cost_assumptions=CostAssumptions(
+            spread=DecimalValue.from_str("0.02"),
+            slippage=DecimalValue.from_str("0.01"),
+            as_of=now,
+        ),
+        max_staleness_seconds=60,
+    )
+
+
+def test_shadow_coordinator_threads_the_configuration_version() -> None:
+    from aurum_core.shadow import build_shadow_coordinator
+
+    _threads_configuration_version(
+        build_shadow_coordinator,
+        session_id=f"shadow-{uuid4().hex[:8]}",
+        clock=SimulatedClock(),
+        instrument="XAU/USD-CFG-THREAD",
+        dataset_manifest_id="unused",
+        strategy_registry={},
+        risk_evaluator=AlwaysVetoRiskEvaluator(),
+    )
+
+
+def _no_trade_reasons_since(marker: datetime) -> set[str]:
+    """Reason codes recorded after `marker`. Keyed on `recorded_at`, not a
+    surrogate id — `no_trade_records`' primary key is `record_id` (a string),
+    so there is no monotonic integer to watermark against."""
+    from sqlalchemy import text
+
+    from aurum_core.pipeline.db import get_engine
+
+    with get_engine().connect() as connection:
+        rows = connection.execute(
+            text(
+                "SELECT reason_codes FROM decisions.no_trade_records "
+                "WHERE recorded_at > :marker"
+            ),
+            {"marker": marker},
+        ).fetchall()
+    return {code for (codes,) in rows for code in codes}
+
+
+def test_backtest_runs_the_strategy_only_when_a_configuration_enables_it() -> None:
+    """The defect at its real call site, both directions.
+
+    Deliberately uses a short corpus: the strategy cannot produce a candidate
+    here, and it does not need to. What separates the two runs is *which
+    branch the coordinator takes* — `NO_STRATEGIES_ENABLED` (no strategy was
+    ever consulted) versus a real DOC-14 rule rejection (it was).
+    """
+    from aurum_core.research import CostModel, run_backtest
+
+    instrument = f"XAU/USD-BT-CFG-{uuid4().hex[:8]}"
+    end = datetime(2026, 9, 2, 0, 0, tzinfo=UTC)
+    start = end - timedelta(minutes=5 * 12)
+    prepare_verified_candles(instrument, start, end, target_timeframe="5m")
+    bootstrap_feature_registry()
+    bootstrap_strategy_registry()
+    manifest_id = ensure_dataset_snapshot_manifest(
+        instrument=instrument,
+        content_hash=f"bt-cfg-{uuid4().hex[:8]}",
+        row_count=1,
+        created_by="test-suite",
+    )
+    zero = DecimalValue.from_str("0")
+    kwargs = {
+        "instrument": instrument,
+        "timeframe": "5m",
+        "start": start,
+        "end": end,
+        "dataset_manifest_id": manifest_id,
+        "strategy_registry": {"trend_pullback": TrendPullbackStrategy()},
+        "risk_evaluator": AlwaysVetoRiskEvaluator(),
+        "cost_model": CostModel(spread=zero, slippage=zero),
+        "strategy_parameters": {"trend_pullback": resolve_trend_pullback_parameters()},
+    }
+
+    def reasons_after(**extra: object) -> set[str]:
+        marker = datetime.now(UTC)
+        run_backtest(**kwargs, **extra)  # type: ignore[arg-type]
+        return _no_trade_reasons_since(marker)
+
+    default_reasons = reasons_after()
+    assert (
+        "NO_STRATEGIES_ENABLED" in default_reasons
+    ), "default must stay on the Milestone-1 empty config (backwards compatible)"
+
+    enabled_reasons = reasons_after(
+        configuration_version=register_configuration_version(
+            version=f"bt-cfg-{uuid4().hex[:8]}",
+            description="trend_pullback enabled",
+            enabled_strategies=["trend_pullback"],
+        )
+    )
+    assert (
+        "NO_STRATEGIES_ENABLED" not in enabled_reasons
+    ), f"the strategy was still never consulted: {sorted(enabled_reasons)}"
+    assert (
+        "STRATEGY_NO_TRADE" in enabled_reasons
+    ), f"expected a real DOC-14 rule rejection, got {sorted(enabled_reasons)}"

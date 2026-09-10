@@ -214,6 +214,7 @@ def build_shadow_coordinator(
     strategy_registry: Mapping[str, StrategyInterface],
     risk_evaluator: RiskEvaluator,
     strategy_parameters: Mapping[str, Mapping[str, object]] | None = None,
+    configuration_version: str | None = None,
 ) -> ShadowCoordinatorBundle:
     """Wires an `UltronCoordinator` identical in every respect to a
     live/backtest one, with a `ShadowTradeSink` (never submits orders)
@@ -230,6 +231,7 @@ def build_shadow_coordinator(
         strategy_registry=strategy_registry,
         risk_evaluator=risk_evaluator,
         trade_sink=ShadowTradeSink(),
+        configuration_version=configuration_version,
         strategy_parameters=strategy_parameters,  # type: ignore[arg-type]
     )
     return ShadowCoordinatorBundle(coordinator=coordinator, observer=observer, bus=bus)
