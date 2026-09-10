@@ -94,6 +94,28 @@ Re-running the identical command is **idempotent** — the same `dataset_id` and
 
 Nothing, automatically. Certification does not feed the live L0/L1/L2 pipeline, does not resample, and does not make the dataset available to any research module. `docs/40` documents the planned next milestone's use of a certified dataset (feature computation, regime classification, strategy backtests) — none of that exists yet, and none of it may claim real-data results unless the dataset genuinely certifies with `source_origin="real_market"` (`docs/36` §7).
 
-## 9. Getting Real Data Connected
+## 9. Real Data: Vendor and Credential
 
-See `docs/39` for the complete, current list of what blocks a genuine `source_origin="real_market"` import today (no vendor credential exists in this environment) and what would need to change first.
+**London Strategic Edge (LSE) is the configured data vendor.** `AURUM_MARKETDATA_ADAPTER` defaults to `london_strategic_edge` (`common.config.Settings`), so every deployment fetches from LSE unless it explicitly opts out. `"fixture"` — synthetic, test-only bars — must now be selected deliberately; it is no longer what an unconfigured deployment silently gets, because a silent fallback to invented data is exactly the failure P-11 exists to prevent.
+
+### Where the API key goes
+
+The key lives in **one** place, read by `common.config.get_settings()`:
+
+```
+AURUM_MARKETDATA_LSE_API_KEY=<key>
+```
+
+Set it either as a real process environment variable, or in `apps/core/.env`. The process environment always wins over `.env` (`common.config._read`).
+
+- **Never commit the key.** `.env` is gitignored; `.env.template` is the committed shape and carries a placeholder only. A key committed to git history is exposed permanently and cannot be withdrawn by a later deletion — rotate it at the vendor instead.
+- **On an ephemeral or remote container**, a local `.env` does not survive the container being reclaimed. Set the key in the environment's own configuration so it is present on every new session; `.env` is then only a local convenience.
+- The adapter never reads the environment itself (`LondonStrategicEdgeConfig` is a pure, mockable unit) — the **caller** resolves the key from settings and passes it in explicitly. `research_runner.import_bridge.import_and_certify_via_live_adapter(api_key=...)` is the supported entry point.
+
+Without a key, every fetch raises `VendorAdapterUnavailableError` and no data is produced. It fails closed; it never falls back to synthetic bars.
+
+### Status
+
+The adapter is confirmed end to end (ADR-0024, `docs/06` §16), not merely present: real XAU/USD, EUR/USD and NAS100 5m corpora have been ingested through it and certified with `source_origin="real_market"`, passing `assert_dataset_promotable_for_research`. `docs/39`'s account of B-01 as blocking is superseded for these instruments; the open item that remains is **B-03** — the LSE payload carries no bid/ask, so spread magnitudes still cannot be measured from this corpus (`docs/11` §11).
+
+Configuring a vendor here is **not** an activation claim. `marketdata.providers.activation` still reports at most `"credential_present_unverified"`, and neither this setting nor a configured key moves it further, by design.

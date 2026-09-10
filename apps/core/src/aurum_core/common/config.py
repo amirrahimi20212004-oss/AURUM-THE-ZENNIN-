@@ -45,8 +45,26 @@ class Settings:
     marketdata_database_url: str = (
         "postgresql+psycopg://aurum_marketdata:aurum_marketdata@localhost:5432/aurum"
     )
-    marketdata_adapter: str = "fixture"
+    marketdata_adapter: str = "london_strategic_edge"
+    """The historical-data vendor this deployment fetches from. Defaults
+    to London Strategic Edge: it is the one vendor whose adapter is
+    live-confirmed end to end (ADR-0024; `docs/06` §16), and real
+    XAU/USD, EUR/USD and NAS100 corpora have been ingested and certified
+    through it. `"fixture"` remains available for tests and offline work
+    and must be selected explicitly — a default of `"fixture"` meant a
+    misconfigured deployment silently fell back to synthetic data, which
+    is precisely the failure P-11 exists to prevent.
+
+    Selecting a vendor here is **not** an activation claim: nothing in
+    `marketdata.providers.activation` moves past
+    `"credential_present_unverified"` on the strength of this setting or
+    of a configured key, by design."""
     marketdata_lse_api_key: str | None = None
+    """London Strategic Edge API key. Resolved by the *caller* and passed
+    into `LondonStrategicEdgeConfig` explicitly — the adapter never reads
+    this (or any environment variable) itself, keeping it a pure,
+    mockable unit. Set it via the `AURUM_MARKETDATA_LSE_API_KEY`
+    environment variable or `apps/core/.env`; never commit its value."""
     marketdata_oanda_account_token: str | None = None
     """Milestone 15 Part F — credential-presence surface only; no code
     path reads this to activate real ingestion (`marketdata.providers.
