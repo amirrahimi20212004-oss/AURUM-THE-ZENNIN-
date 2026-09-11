@@ -1,8 +1,9 @@
-"""M84 Phase 4c — are the long-horizon cells real, or overlap noise?
+"""M84 Phase 4d — block ceilings at h=1 and h=12, on one estimator
 
-The horizon sweep shows the friction shortfall falling below 1.0 at multi-day
-horizons. Before that can mean anything, the estimator must be calibrated AT
-THOSE HORIZONS, where n is small and forward windows overlap almost completely.
+The crossover table originally mixed M81's size-matched null (horizon-
+independent at 0.00585) with block-permutation ceilings, which grow with
+horizon. This measures the block ceilings at the two short horizons so the whole
+column sits on one estimator.
 
 M77 once asserted an n/h effective-sample correction and RETRACTED it: for a
 correlation, what matters is the joint dependence of X and Y, established
@@ -14,21 +15,25 @@ overlap structure within a block and destroys the X-Y pairing across blocks.
 The ceiling is the 95th percentile of |IC| over permutations.
 """
 
+import pathlib
+import sys
+
+# the M83 scripts hold the shared statistical primitives and the workdir
+# resolution; importing them keeps one definition of `spearman` rather than
+# a second copy that could silently diverge from the one that produced M83.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "m83"))
 import json
 import sys
 import time
 from datetime import UTC, datetime
 
-sys.path.insert(
-    0,
-    "/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad",
-)
-from m83_lib import spearman
+from lib import SC as _SC
+from lib import spearman
 
 from aurum_core.common.rng import SeededRng
 from aurum_core.research_runner.state_sampler import sample_states
 
-SC = "/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad"
+SC = _SC
 HOLDOUT = datetime(2024, 7, 1, tzinfo=UTC)
 FROM = datetime(2021, 1, 1, tzinfo=UTC)
 SEED = 79079
