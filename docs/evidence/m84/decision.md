@@ -87,8 +87,9 @@ Five independent lines, any two of which would be sufficient:
    candles, and was used in none of M76–M83.
 5. **Friction cannot be argued away.** Even at an impossible zero spread, the
    gap does not close.
-6. **The two curves never overlap.** Signal-to-noise peaks at one hour (1.92×
-   its block-permutation ceiling) and decays to 1.05× by six hours, where
+6. **The two curves never overlap.** Signal-to-noise is flat at ~1.97× its
+   block-permutation ceiling from 5 to 60 minutes — the whole range where
+   friction is 20.6×–4.1× away — then collapses to 1.05× at six hours, where
    friction is still 2.1× away. Beyond that the effect is below its own noise
    floor. There is no horizon where the effect is both measurable and
    affordable.

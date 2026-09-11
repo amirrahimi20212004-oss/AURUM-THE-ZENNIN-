@@ -151,32 +151,31 @@ Put the signal-to-noise ratio and the friction shortfall on the same horizon
 axis. The first uses M81's clean block-permutation ratios at short horizons and
 this milestone's at long ones.
 
-> **Estimator caveat — read before using this table.** The 5-minute and
-> 60-minute ratios are M81's **size-matched** permutation null
-> (`null(n) = 2.888/√n`, which is horizon-independent at 0.00585 for
-> n=243,676). The 6-hour and longer ratios are **block-permutation** ceilings
-> measured here, which *grow* with horizon because overlapping forward windows
-> carry serial dependence — 0.00766 at h=72, 31% above the size-matched value.
-> Mixing them makes the decay look steeper than one estimator would show: on a
-> size-matched basis the 6-hour cell reads **1.37×**, not 1.05×. Block
-> ceilings at h=1 and h=12 are being measured to put this column on a single
-> estimator; until then the shape of the decay is directionally right and the
-> magnitude is overstated.
+Both columns are now on **one estimator**: block-permutation ceilings measured
+at every horizon (400 permutations × 3 block lengths). The earlier version of
+this table mixed M81's size-matched null with block ceilings and was corrected
+once the h=1 and h=12 block ceilings were measured.
 
-| horizon | \|IC\| / noise ceiling | friction shortfall |
-|---|---|---|
-| 5 min | 1.45× *(size-matched)* | 20.6× |
-| 60 min | **1.92×** *(size-matched)* | 4.1× |
-| 360 min (6h) | **1.05×** *(block)* | **2.1×** |
-| 18 h | 0.84× | 0.8× |
-| 1 day | 0.70× | 0.6× |
-| 2 days | 0.49× | 0.3× |
-| 12 days | 0.40× | 0.1× |
+| horizon | \|IC\| | block ceiling | \|IC\| / ceiling | friction shortfall |
+|---|---|---|---|---|
+| 5 min | 0.00836 | 0.00426 | **1.96×** | 20.6× |
+| 60 min | 0.01124 | 0.00568 | **1.98×** | 4.1× |
+| 360 min (6h) | 0.00801 | 0.00766 | **1.05×** | **2.1×** |
+| 18 h *(15m tf)* | 0.00995 | 0.01181 | **0.84×** | 0.8× |
+| 1 day *(1h tf)* | 0.01278 | 0.01814 | **0.70×** | 0.6× |
+| 2 days *(4h tf)* | 0.02283 | 0.04658 | **0.49×** | 0.3× |
+| 12 days *(4h tf)* | 0.02068 | 0.05218 | **0.40×** | 0.1× |
 
-Signal-to-noise peaks at one hour and decays to its floor by six. Friction
-shortfall falls monotonically throughout. **They cross at around six hours —
-where the effect has decayed to 1.05× its own noise ceiling and is still 2.1×
-short of paying for itself.**
+Signal-to-noise is **flat at ~1.97× from 5 minutes to 60 minutes**, then
+collapses: 1.05× by six hours and below 1.0 beyond. Friction shortfall falls
+monotonically throughout. **They cross at around six hours — where the effect
+has decayed to 1.05× its own noise ceiling and is still 2.1× short of paying
+for itself.**
+
+The corrected shape is not the smooth decline the mixed-estimator table implied.
+Signal-to-noise holds steady across the entire range where friction is
+unaffordable (20.6× to 4.1×), and falls away precisely where friction becomes
+reachable.
 
 There is no horizon anywhere on this axis where the effect is both meaningfully
 above its noise floor and within reach of friction. That is the whole result of
