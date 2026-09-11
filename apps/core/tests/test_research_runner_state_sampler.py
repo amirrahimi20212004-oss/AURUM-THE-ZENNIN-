@@ -118,3 +118,62 @@ def test_sampler_consults_no_strategy_and_emits_one_state_per_eligible_candle() 
         holdout_start=_HOLDOUT,
     )
     assert [s.evaluation_time for s in again] == [s.evaluation_time for s in short]
+
+
+def test_label_start_offset_removes_the_shared_price() -> None:
+    """M81's non-negotiable rule: a feature may not share any price the label
+    uses. With `label_start_offset=1` the outcome is anchored on C_t+1, which no
+    feature computed at t touches, so the state's own `close_price` feature and
+    its label have no price in common."""
+    instrument = f"XAU/USD-SAMPLER-OFFSET-{uuid4().hex[:8]}"
+    start = datetime(2024, 4, 8, 0, 0, tzinfo=UTC)
+    end = start + timedelta(hours=20)
+    _corpus(instrument, start, end)
+
+    contaminated = sample_states(
+        instrument=instrument,
+        timeframe="5m",
+        start=start,
+        end=end,
+        holdout_start=_HOLDOUT,
+        label_start_offset=0,
+    )
+    clean = sample_states(
+        instrument=instrument,
+        timeframe="5m",
+        start=start,
+        end=end,
+        holdout_start=_HOLDOUT,
+        label_start_offset=1,
+    )
+
+    assert contaminated and clean
+    # Same states sampled; only the labels differ.
+    assert [s.evaluation_time for s in clean] == [
+        s.evaluation_time for s in contaminated
+    ][: len(clean)]
+    # The offset costs exactly one labelled state at the tail.
+    assert len(clean) == len(contaminated) - 1
+    # Exact structural identity: anchoring state i at t+1 must give the same
+    # outcome as anchoring state i+1 at its own t. This holds on any corpus,
+    # including a flat fixture where every return is legitimately zero, so it
+    # tests the offset itself rather than the fixture's price path.
+    for i in range(min(20, len(clean))):
+        for horizon in HORIZONS:
+            if horizon in clean[i].outcomes and horizon in contaminated[i + 1].outcomes:
+                assert (
+                    clean[i].outcomes[horizon].forward_return
+                    == contaminated[i + 1].outcomes[horizon].forward_return
+                )
+
+
+def test_label_start_offset_rejects_negative_values() -> None:
+    with pytest.raises(ValueError, match="label_start_offset"):
+        sample_states(
+            instrument="XAU/USD",
+            timeframe="5m",
+            start=datetime(2024, 4, 1, tzinfo=UTC),
+            end=datetime(2024, 4, 2, tzinfo=UTC),
+            holdout_start=_HOLDOUT,
+            label_start_offset=-1,
+        )

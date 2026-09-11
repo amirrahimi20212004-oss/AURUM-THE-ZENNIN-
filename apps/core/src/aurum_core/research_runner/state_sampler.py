@@ -218,15 +218,28 @@ def _session_label(window: Sequence[ServedCandle]) -> str | None:
 
 
 def _label(
-    candles: Sequence[ServedCandle], index: int, atr: Decimal | None
+    candles: Sequence[ServedCandle],
+    index: int,
+    atr: Decimal | None,
+    *,
+    start_offset: int,
 ) -> dict[int, ForwardOutcome]:
-    close_now = _d(candles[index].close)
+    """Outcomes anchored `start_offset` candles after the state's own.
+
+    `start_offset=0` anchors on C_t — the state's own close — which is also an
+    input to six of the thirteen features. Noise in C_t then enters feature and
+    label with opposite signs and manufactures correlation from arithmetic
+    (M80: this predicted all ten measured IC signs from the formulas alone).
+    `start_offset=1` anchors on C_t+1, which no feature computed at t touches.
+    """
+    anchor = index + start_offset
+    close_now = _d(candles[anchor].close)
     outcomes: dict[int, ForwardOutcome] = {}
     for h in HORIZONS:
-        end = index + h
+        end = anchor + h
         if end >= len(candles):
             continue
-        forward = candles[index + 1 : end + 1]
+        forward = candles[anchor + 1 : end + 1]
         close_then = _d(candles[end].close)
         move = close_then - close_now
         outcomes[h] = ForwardOutcome(
@@ -246,6 +259,7 @@ def sample_states(
     start: datetime,
     end: datetime,
     holdout_start: datetime,
+    label_start_offset: int = 0,
 ) -> tuple[MarketState, ...]:
     """Every eligible candle in `[start, end)` as a labelled state.
 
@@ -265,11 +279,13 @@ def sample_states(
             f"(holdout_start={holdout_start.isoformat()}) — DOC-15 §5.4"
         )
 
+    if label_start_offset < 0:
+        raise ValueError("label_start_offset must be >= 0")
     candles = _verified_candles(
         instrument=instrument, timeframe=timeframe, start=start, end=end
     )
     warmup = max(DEFAULT_ATR_PERIOD + 1, DEFAULT_ROLLING_LOOKBACK)
-    max_h = max(HORIZONS)
+    max_h = max(HORIZONS) + label_start_offset
 
     with intelligence_session() as session:
         regimes = {
@@ -306,7 +322,7 @@ def sample_states(
                 dwell_count=dwell,
                 features=feats,
                 session=session_label,
-                outcomes=_label(candles, i, atr),
+                outcomes=_label(candles, i, atr, start_offset=label_start_offset),
             )
         )
     return tuple(states)
