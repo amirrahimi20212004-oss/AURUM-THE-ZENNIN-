@@ -97,7 +97,15 @@ permutations, ceiling at the 95th percentile of |IC|.
 | 4h h=24 (4d) | 3,170 | 0.00504 | +0.034 | 0.05004 | **0.10×** |
 | 4h h=72 (12d) | 3,170 | 0.02068 | −0.012 | 0.05218 | **0.40×** |
 
-**Seven of seven sit below their own noise ceiling.** Not marginally above,
+A control cell was included: `5m h=72`, the only cell that is both fully
+measurable (n=243,676) and close to affordable (2.1× friction). It is **not**
+below its ceiling — but it is barely above it:
+
+| cell | n | \|IC\| | feature autocorr at lag h | worst ceiling | **\|IC\| / ceiling** |
+|---|---|---|---|---|---|
+| 5m h=72 (6h) — *control* | 243,676 | 0.00801 | +0.020 | 0.00766 | **1.05×** |
+
+**Seven of seven crossing cells sit below their own noise ceiling.** Not marginally above,
 not ambiguous — below. Block-permuted data routinely produces larger ICs than
 the real data does at these horizons. The feature autocorrelations (+0.004 to
 +0.054) confirm M77's retraction was correct and this calibration is the right
@@ -136,3 +144,41 @@ this platform — one where the measurement works and the economics cannot, and
 one where the economics might and the measurement cannot.** Aurum has been
 working in the first. The second is not reachable by any amount of effort on a
 3.5-year history.
+
+## The two curves cross where nothing is left
+
+Put the signal-to-noise ratio and the friction shortfall on the same horizon
+axis. The first uses M81's clean block-permutation ratios at short horizons and
+this milestone's at long ones.
+
+> **Estimator caveat — read before using this table.** The 5-minute and
+> 60-minute ratios are M81's **size-matched** permutation null
+> (`null(n) = 2.888/√n`, which is horizon-independent at 0.00585 for
+> n=243,676). The 6-hour and longer ratios are **block-permutation** ceilings
+> measured here, which *grow* with horizon because overlapping forward windows
+> carry serial dependence — 0.00766 at h=72, 31% above the size-matched value.
+> Mixing them makes the decay look steeper than one estimator would show: on a
+> size-matched basis the 6-hour cell reads **1.37×**, not 1.05×. Block
+> ceilings at h=1 and h=12 are being measured to put this column on a single
+> estimator; until then the shape of the decay is directionally right and the
+> magnitude is overstated.
+
+| horizon | \|IC\| / noise ceiling | friction shortfall |
+|---|---|---|
+| 5 min | 1.45× *(size-matched)* | 20.6× |
+| 60 min | **1.92×** *(size-matched)* | 4.1× |
+| 360 min (6h) | **1.05×** *(block)* | **2.1×** |
+| 18 h | 0.84× | 0.8× |
+| 1 day | 0.70× | 0.6× |
+| 2 days | 0.49× | 0.3× |
+| 12 days | 0.40× | 0.1× |
+
+Signal-to-noise peaks at one hour and decays to its floor by six. Friction
+shortfall falls monotonically throughout. **They cross at around six hours —
+where the effect has decayed to 1.05× its own noise ceiling and is still 2.1×
+short of paying for itself.**
+
+There is no horizon anywhere on this axis where the effect is both meaningfully
+above its noise floor and within reach of friction. That is the whole result of
+the timescale audit, and it is not a statement about which timescale Aurum
+chose.
