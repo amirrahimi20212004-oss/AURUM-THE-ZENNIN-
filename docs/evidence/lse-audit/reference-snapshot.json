@@ -1,0 +1,74 @@
+[
+ {
+  "dataset": "options_flow_1m",
+  "rows": 252056140,
+  "first": "2026-01-02 14:30:00",
+  "last": "2026-09-11 20:15:00"
+ },
+ {
+  "dataset": "options_flow",
+  "rows": 223256330,
+  "first": "2026-06-26 13:30:03.283291",
+  "last": "2026-09-11 20:15:00.100349"
+ },
+ {
+  "dataset": "insider_trades",
+  "rows": 12888472,
+  "first": "2003-12-23",
+  "last": "2026-09-10"
+ },
+ {
+  "dataset": "options_chain",
+  "rows": 1804428,
+  "first": "2026-06-11 14:53:25.633953",
+  "last": "2026-09-11 20:15:17.732709"
+ },
+ {
+  "dataset": "dividends",
+  "rows": 926140,
+  "first": "1970-01-19",
+  "last": "2027-04-08"
+ },
+ {
+  "dataset": "bond_yields",
+  "rows": 716820,
+  "first": "1990-01-01",
+  "last": "2026-09-10"
+ },
+ {
+  "dataset": "financial_reports",
+  "rows": 206218,
+  "first": "2013-04-30",
+  "last": "2026-08-31"
+ },
+ {
+  "dataset": "economic_calendar",
+  "rows": 139578,
+  "first": "2015-01-01",
+  "last": "2026-12-10"
+ },
+ {
+  "dataset": "stock_splits",
+  "rows": 46523,
+  "first": "1970-01-01",
+  "last": "2026-11-05"
+ },
+ {
+  "dataset": "cot",
+  "rows": 34247,
+  "first": "2015-01-06",
+  "last": "2026-09-01"
+ },
+ {
+  "dataset": "stock_fundamentals",
+  "rows": 8304,
+  "first": null,
+  "last": null
+ },
+ {
+  "dataset": "company_profiles",
+  "rows": 8304,
+  "first": null,
+  "last": null
+ }
+]
