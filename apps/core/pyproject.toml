@@ -54,6 +54,13 @@ ignore = ["E501"]
 [tool.ruff.lint.isort]
 known-first-party = ["aurum_core"]
 
+[tool.ruff.lint.per-file-ignores]
+# Statistical analysis scripts: single capitals are the conventional notation
+# for a data matrix (X), an outcome vector (Y) and a corpus (C). Renaming them
+# to snake_case would make the code harder to check against the formulas it
+# implements, which is the property that matters most in evidence code.
+"scripts/research/**/*.py" = ["N803", "N806"]
+
 [tool.black]
 target-version = ["py312"]
 line-length = 88
