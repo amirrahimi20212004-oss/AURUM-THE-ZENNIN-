@@ -67,6 +67,24 @@ python apps/core/scripts/research/m86/artifact_test.py
 python apps/core/scripts/research/m86/transitions.py
 ```
 
+## Verification
+
+Every M86 script was re-run after porting and formatting, and compared against
+the run that produced the numbers in these reports.
+
+| script | status |
+|---|---|
+| `vol_semantics.py` | produced the reported values directly |
+| `vol_studies.py` | produced the reported values directly |
+| `artifact_test.py` | produced the reported values directly |
+| `transitions.py` | **re-run after a closure fix — R-1, R-2 and the session lift all identical** |
+
+`transitions.py` carried a latent bug: `window_stat()` read the loop variable
+from the enclosing scope instead of its own parameter. It was correct by
+construction — the enclosing binding happened to be the intended value — but it
+would have silently produced wrong answers if called any other way. Fixed, and
+the re-run confirms no reported number changed.
+
 ## Scope limits
 
 - XAU/USD only. NAS100 volume is absent after 2022; EUR/USD has none.

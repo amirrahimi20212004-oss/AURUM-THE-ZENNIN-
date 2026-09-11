@@ -77,12 +77,17 @@ originals rather than assumed equivalent.
 | script | status |
 |---|---|
 | `execution.py` | **byte-identical** to the run that produced Phase 5 |
-| `efficiency.py` | **identical** on every numeric row (the only textual change is the header label `σ` → `SE`, made to clear a ruff ambiguous-character rule) |
-| `horizon_sweep.py` | re-run in progress at time of commit |
-| `timescale.py`, `longhorizon_null.py` | not yet re-run — each takes ~50 minutes |
+| `efficiency.py` | **identical** on every numeric row (the only textual change is the header label `σ` → `SE`, to clear a ruff ambiguous-character rule) |
+| `horizon_sweep.py` | **identical**, 24 of 24 rows |
+| `timescale.py` | **identical**, 12 of 12 rows |
+| `longhorizon_null.py` | **identical** on every number across 7 cells; only wall-clock timings differ |
+| `shorthorizon_null.py` | **identical** on both cells |
 
-One measurement is also still in flight: the block-permutation calibration of
-`5m h=72`, included as a **control** rather than as a crossing cell (its
-shortfall is 2.1×, not below 1.0). All seven cells that do cross below
-break-even were calibrated and all seven are reported. No claim in this
-package depends on the pending control.
+**All six verified.** Every number in this directory is reproducible from
+committed code.
+
+The `5m h=72` control measurement, pending when this package was first
+committed, has since completed: |IC| 0.00801 against a block ceiling of
+0.00766, a ratio of **1.05×**. It is the only cell that is both fully
+measurable (n=243,676) and close to affordable (2.1× friction), and it sits
+essentially at its own noise floor.
