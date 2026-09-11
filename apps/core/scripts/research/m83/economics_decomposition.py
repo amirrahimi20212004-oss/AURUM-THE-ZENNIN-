@@ -11,7 +11,7 @@ import json
 
 from lib import SC
 
-FRICTION = 0.25  # M77 measured: spread 0.15 + 2 x slippage 0.05, XAU/USD fills
+FRICTION = 0.25  # CONFIGURED, not measured (DOC-11 section 5/11, B-03 open)
 
 with open(f"{SC}/m83_cross.json") as fh:
     p7 = json.load(fh)["phases"]["7_economics"]

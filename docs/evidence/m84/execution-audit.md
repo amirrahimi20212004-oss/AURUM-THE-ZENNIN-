@@ -5,11 +5,19 @@ would a signal actually need to be?
 
 Every input is measured, not assumed — with one exception, flagged because it
 is load-bearing: the 0.15 spread inside the 0.25 friction has **never been
-measured**. Slippage (2 × 0.05) was measured on fills; the spread was not.
+measured**.
+
+> **Correction (M85 Phase 5).** This audit originally stated that slippage was
+> measured on fills and only the spread assumed. That is wrong. `CostModel` in
+> `research/execution.py` has **no defaults** on either component, and DOC-11
+> §5/§11 defers both magnitudes to B-03: *"the actual numeric spread/slippage
+> values for XAU/USD … remain explicitly deferred, not fabricated."* **The whole
+> 0.25 is configured, not measured.** What M77 measured is stop *overshoot* — an
+> intra-bar path property of the OHLC data, not broker friction.
 
 | input | value | source |
 |---|---|---|
-| round-trip friction | 0.25 price units | M77 (spread 0.15 **assumed** + 2 × slippage 0.05 measured) |
+| round-trip friction | 0.25 price units | **CONFIGURED, not measured** — DOC-11 §5/§11, B-03 open |
 | realised win | +1.750R | M77, designed 2.0 |
 | realised loss | −1.193R | M77, designed 1.0 — the stop-overshoot tax |
 | stops overshooting ≥0.15R | ~46% | M77, replicated on two independent samples |

@@ -43,7 +43,7 @@ costs a vendor metadata confirmation, not a data purchase.
 |---|---|---|---|
 | **Bid** | NO — B-03 open. An optional `bid` field exists only on `QuotedBar` in the provider-*comparison* layer; `HistoricalBar`, L1 `normalised_bars` and L2 `candles` have no such column. | NO | **YES** — would convert M83's bounce mechanism from inference to direct measurement. |
 | **Ask** | NO — same | NO | **YES** — same. |
-| **Spread** | NO — **and this is load-bearing.** The 0.25 friction is spread 0.15 + 2 × slippage 0.05. The slippage was measured on fills; **the 0.15 spread is an assumed value that has never been measured.** | NO (assumed) | **YES** — every economic verdict in M76–M83 rests on it. |
+| **Spread** | NO — **and this is load-bearing.** The whole 0.25 friction (spread 0.15 + 2 × slippage 0.05) is **configured, not measured**: `CostModel` has no defaults and DOC-11 §5/§11 defers both magnitudes to B-03. *(Corrected by M85 Phase 5, which found this audit had wrongly described the slippage as measured.)* | NO (assumed) | **YES** — every economic verdict in M76–M83 rests on it. |
 | **Order book / depth** | NO | NO | **Low** — would make "liquidity sweep" definable rather than undefinable, which is a new programme, not a rescue of M83. |
 | **Volume delta / trade direction** | NO | NO | **Moderate** — signed flow is the direct test of whether the residual is bounce or genuine pressure. |
 | **Queue position** | NO | NO | **None** at the horizons studied. |

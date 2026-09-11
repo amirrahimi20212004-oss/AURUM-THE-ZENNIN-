@@ -20,7 +20,10 @@ from lib import SC as _SC
 SC = _SC
 
 # ---- measured inputs -------------------------------------------------------
-FRICTION = 0.25  # M77: spread 0.15 + 2 x slippage 0.05, round trip, XAU/USD fills
+FRICTION = 0.25  # CONFIGURED, NOT MEASURED: spread 0.15 + 2 x slippage 0.05.
+# DOC-11 section 5/11 gives CostModel no defaults and defers the real magnitudes
+# to B-03 (no bid/ask series exists). What M77 measured is stop OVERSHOOT, an
+# intra-bar path property -- not broker friction. See M85 Phase 5.
 WIN_R = 1.750  # M77: realised payoff on winners (designed 2.0)
 LOSS_R = 1.193  # M77: realised payoff on losers (designed 1.0) -- overshoot tax
 ATR_MEDIAN = 1.0629  # M83: median ATR over the clean corpus

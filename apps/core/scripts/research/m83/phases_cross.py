@@ -155,7 +155,7 @@ out["phases"]["3_market_type"] = p3
 
 # ---- PHASE 7: economics, directly measured (no model) ----------------------
 print("\n=== PHASE 7 — ECONOMIC REALITY (directly measured deciles) ===", flush=True)
-FRICTION = 0.25  # M77 measured: spread 0.15 + 2 x slippage 0.05
+FRICTION = 0.25  # CONFIGURED, not measured (DOC-11 section 5/11, B-03 open)
 p7 = {}
 for inst, C in CORP.items():
     S = C["session"]
