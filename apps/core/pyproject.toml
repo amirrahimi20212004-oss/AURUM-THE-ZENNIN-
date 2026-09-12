@@ -143,6 +143,20 @@ source_modules = ["aurum_core.learning"]
 forbidden_modules = ["aurum_core.ai_gateway.internal"]
 
 [[tool.importlinter.contracts]]
+# M92 Part 6. The participant feature layer is pure: it takes data and returns
+# features, with no database, network or configuration. That is what makes its
+# leakage guarantee testable in isolation, so it is enforced rather than
+# documented.
+name = "participants is a pure feature layer (stdlib + itself only)"
+type = "forbidden"
+source_modules = ["aurum_core.participants"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.ai_gateway", "aurum_core.marketdata",
+    "aurum_core.intelligence", "aurum_core.strategies", "aurum_core.risk",
+    "aurum_core.pipeline", "aurum_core.research_runner",
+]
+
+[[tool.importlinter.contracts]]
 name = "research may not reach api/ai_gateway"
 type = "forbidden"
 source_modules = ["aurum_core.research"]

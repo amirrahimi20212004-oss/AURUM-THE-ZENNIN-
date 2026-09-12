@@ -38,6 +38,22 @@ from pathlib import Path
 
 CORPUS = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
+MODE = sys.argv[3] if len(sys.argv) > 3 else "strict"
+
+# Two ways to define "h bars forward", and they answer different questions.
+#
+#   strict    the h-bar window must be gap-free: ts[i+h] - ts[i] == h * 300s.
+#             This is the right definition for anything assuming uniform
+#             sampling. It makes h >= 288 UNMEASURABLE on 5m gold candles,
+#             because 288 bars is 24 hours and the instrument has a ~65-minute
+#             daily break, so no 24-hour window is gap-free.
+#
+#   calendar  h bars forward in corpus order regardless of session breaks. This
+#             is what a position actually experiences — you hold through the
+#             break — but it mixes windows of different elapsed time, so the
+#             elapsed-time distribution is reported alongside.
+if MODE not in ("strict", "calendar"):
+    raise SystemExit(f"mode must be strict or calendar; got {MODE!r}")
 
 HORIZONS = (1, 3, 6, 12, 24, 72, 144, 288, 720)
 BAR_SECONDS = 300
@@ -171,6 +187,7 @@ def main() -> None:
     print(f"  {n_rows:,} states loaded", flush=True)
 
     result: dict[str, object] = {
+        "mode": MODE,
         "n_states": n_rows,
         "horizons": list(HORIZONS),
         "bar_seconds": BAR_SECONDS,
@@ -185,13 +202,16 @@ def main() -> None:
         idx: list[int] = []
         move: list[float] = []
         move_atr: list[float] = []
+        elapsed: list[int] = []
         need = h * BAR_SECONDS
         for i in range(n_rows - h - 1):
             a = i + 1
             b = a + h
-            if ts[b] - ts[a] != need:
+            gap = ts[b] - ts[a]
+            if MODE == "strict" and gap != need:
                 continue  # a gap sits inside the window
             idx.append(i)
+            elapsed.append(gap)
             m = close[b] - close[a]
             move.append(m)
             move_atr.append(m / atr[i] if atr[i] > 0 else 0.0)
@@ -220,7 +240,18 @@ def main() -> None:
                 "mutual_information_bits": mutual_information(fv, move),
                 "size_matched_null": 2.888 / math.sqrt(n),
             }
-        result["by_horizon"][h] = {"n": n, "features": per_feature}
+        el = sorted(elapsed)
+        result["by_horizon"][h] = {
+            "n": n,
+            "elapsed_seconds": {
+                "nominal": need,
+                "median": el[len(el) // 2],
+                "p90": el[int(0.90 * len(el))],
+                "max": el[-1],
+                "fraction_exactly_nominal": sum(1 for x in elapsed if x == need) / n,
+            },
+            "features": per_feature,
+        }
         s = per_feature["distance_from_prev_low"]
         print(
             f"h={h:>4}: n={n:>7,}  IC={s['ic_raw']:+.5f}  "
@@ -259,13 +290,17 @@ def main() -> None:
 
     OUT.write_text(json.dumps(result, indent=1, default=float))
     print(f"\nwrote {OUT}")
-    print(f"\n{'feature':>26} {'observed exp':>13} {'ceiling exp':>12} "
-          f"{'ceiling faster?':>16}")
+    print(
+        f"\n{'feature':>26} {'observed exp':>13} {'ceiling exp':>12} "
+        f"{'ceiling faster?':>16}"
+    )
     for name in FEATURES:
         d = decay[name]
-        print(f"{name:>26} {d['observed_decay']['exponent']:>13.4f} "
-              f"{d['required_decay']['exponent']:>12.4f} "
-              f"{str(d['ceiling_falls_faster_than_effect']):>16}")
+        print(
+            f"{name:>26} {d['observed_decay']['exponent']:>13.4f} "
+            f"{d['required_decay']['exponent']:>12.4f} "
+            f"{d['ceiling_falls_faster_than_effect']!s:>16}"
+        )
 
 
 if __name__ == "__main__":
