@@ -224,9 +224,28 @@ M90's headline — that the configured 0.25 round-trip cost understates measured
 quoted friction by roughly 2.4× — is unaffected. Its tail and regime claims are
 withdrawn.
 
-Separately, M90 reported n = 9,554,056 for a file set containing 9,554,537 rows
-of which 3 have a null ask, leaving 9,554,534. The 478-row difference is
-**UNRECONCILED** and flagged for the M90 reproducibility audit.
+### 5.1 M90's tick count — reconciled
+
+M90 reported n = 9,554,056 against 9,554,537 rows in the files. The difference
+is fully accounted for:
+
+| | Rows |
+|---|---|
+| Rows in files | 9,554,537 |
+| − null bid or ask | 3 |
+| − **exact duplicates** `(ts, bid, ask)` | **478** |
+| = M90's n | **9,554,056** |
+
+M90 deduplicates on the `(ts, bid, ask)` triple; the 478 rows are byte-identical
+repeats of a tick already present. M90's count is correct and deliberate.
+**Nothing to fix.**
+
+Two notes follow from it. First, the LSE export contains a small number of
+exactly duplicated tick rows (0.005%) — worth knowing for any ingestion that
+assumes uniqueness. Second, the M91 scripts do **not** deduplicate and therefore
+work from 9,554,534 ticks rather than 9,554,056. The 478-row difference is
+0.005% of the sample and changes no reported figure, but the two milestones'
+counts differ for this reason and not by error.
 
 ---
 
