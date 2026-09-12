@@ -49,7 +49,19 @@ from aurum_core.marketdata.market_view import ServedCandle
 from aurum_core.marketdata.models import Candle, DataQualityState
 
 HORIZONS: tuple[int, ...] = (1, 3, 6, 12, 24, 72)
-"""Forward horizons in candles of the sampled timeframe (M79 brief)."""
+"""Forward horizons in candles of the sampled timeframe (M79 brief).
+
+The default. `sample_states(horizons=...)` overrides it without changing this
+constant, so existing callers keep the M79 set. M92 uses the override to add
+144, 288 and 720 for the horizon-decay study; see `EXTENDED_HORIZONS`.
+"""
+
+EXTENDED_HORIZONS: tuple[int, ...] = (1, 3, 6, 12, 24, 72, 144, 288, 720)
+"""M92 horizon-expansion set. On 5m candles 720 bars is 60 hours.
+
+Longer horizons cost states: a state needs `max(horizons) + label_start_offset`
+candles of future inside the window, so the sample shrinks from the end.
+"""
 
 _FIVE_MIN_FEATURES = (
     "candle_return",
@@ -223,6 +235,7 @@ def _label(
     atr: Decimal | None,
     *,
     start_offset: int,
+    horizons: Sequence[int] = HORIZONS,
 ) -> dict[int, ForwardOutcome]:
     """Outcomes anchored `start_offset` candles after the state's own.
 
@@ -235,7 +248,7 @@ def _label(
     anchor = index + start_offset
     close_now = _d(candles[anchor].close)
     outcomes: dict[int, ForwardOutcome] = {}
-    for h in HORIZONS:
+    for h in horizons:
         end = anchor + h
         if end >= len(candles):
             continue
@@ -260,12 +273,18 @@ def sample_states(
     end: datetime,
     holdout_start: datetime,
     label_start_offset: int = 0,
+    horizons: Sequence[int] = HORIZONS,
 ) -> tuple[MarketState, ...]:
     """Every eligible candle in `[start, end)` as a labelled state.
 
     A candle is *eligible* when it is certified-verified, its feature
     window is warm, and every horizon it is labelled at stays strictly
     before `holdout_start`.
+
+    `horizons` defaults to the M79 set. Passing a longer set (see
+    `EXTENDED_HORIZONS`) shortens the sample, because eligibility is decided by
+    the furthest horizon: the holdout guard and the end-of-window guard both key
+    off `max(horizons)`.
     """
     for name, value in (
         ("start", start),
@@ -281,11 +300,18 @@ def sample_states(
 
     if label_start_offset < 0:
         raise ValueError("label_start_offset must be >= 0")
+    horizons = tuple(horizons)
+    if not horizons:
+        raise ValueError("horizons must not be empty")
+    if any(h < 1 for h in horizons):
+        raise ValueError(f"every horizon must be >= 1; got {horizons}")
+    if len(set(horizons)) != len(horizons):
+        raise ValueError(f"horizons must be unique; got {horizons}")
     candles = _verified_candles(
         instrument=instrument, timeframe=timeframe, start=start, end=end
     )
     warmup = max(DEFAULT_ATR_PERIOD + 1, DEFAULT_ROLLING_LOOKBACK)
-    max_h = max(HORIZONS) + label_start_offset
+    max_h = max(horizons) + label_start_offset
 
     with intelligence_session() as session:
         regimes = {
@@ -322,7 +348,13 @@ def sample_states(
                 dwell_count=dwell,
                 features=feats,
                 session=session_label,
-                outcomes=_label(candles, i, atr, start_offset=label_start_offset),
+                outcomes=_label(
+                    candles,
+                    i,
+                    atr,
+                    start_offset=label_start_offset,
+                    horizons=horizons,
+                ),
             )
         )
     return tuple(states)

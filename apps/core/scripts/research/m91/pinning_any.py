@@ -13,7 +13,7 @@ import json
 import sys
 from array import array
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pyarrow.parquet as pq
@@ -40,7 +40,7 @@ def load(path: Path):
                 continue
             sym = s
             ts.append(int(t.timestamp() * 1_000_000))
-            sp.append(int(round((a - b) * 1e7)))
+            sp.append(round((a - b) * 1e7))
     return sym, ts, sp
 
 
@@ -75,8 +75,11 @@ def main() -> None:
                     if nearest >= 1:
                         err = abs(mins - nearest * 60.0)
                         align[
-                            "within_6s" if err <= 0.1
-                            else ("within_5min" if err <= 5 else "other")
+                            (
+                                "within_6s"
+                                if err <= 0.1
+                                else ("within_5min" if err <= 5 else "other")
+                            )
                         ] += 1
                     else:
                         align["under_1h"] += 1
@@ -84,7 +87,7 @@ def main() -> None:
 
         day = defaultdict(lambda: [0, 0])
         for i in range(n):
-            d = datetime.fromtimestamp(ts[i] / 1e6, timezone.utc).strftime("%Y-%m-%d")
+            d = datetime.fromtimestamp(ts[i] / 1e6, UTC).strftime("%Y-%m-%d")
             day[d][0] += 1
             day[d][1] += pinned[i]
 
@@ -95,11 +98,14 @@ def main() -> None:
             "pinned_frac": sum(pinned) / n,
             "stretch_alignment": dict(align),
             "by_day": {
-                d: {"ticks": t, "pinned_frac": p / t} for d, (t, p) in sorted(day.items())
+                d: {"ticks": t, "pinned_frac": p / t}
+                for d, (t, p) in sorted(day.items())
             },
         }
-        print(f"{f.stem:>12} {sym:>11}  n={n:>9,}  pinned={100*sum(pinned)/n:>6.2f}%  "
-              f"align={dict(align)}")
+        print(
+            f"{f.stem:>12} {sym:>11}  n={n:>9,}  pinned={100*sum(pinned)/n:>6.2f}%  "
+            f"align={dict(align)}"
+        )
         for d, v in res[f.stem]["by_day"].items():
             print(f"     {d}  n={v['ticks']:>8,}  pinned={100*v['pinned_frac']:>6.2f}%")
     OUT.write_text(json.dumps(res, indent=1, default=float))

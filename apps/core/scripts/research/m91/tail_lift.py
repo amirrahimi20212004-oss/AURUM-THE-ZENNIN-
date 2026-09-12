@@ -17,7 +17,6 @@ import json
 import sys
 from array import array
 from bisect import bisect_left
-from collections import Counter
 from pathlib import Path
 
 import pyarrow.parquet as pq
@@ -45,7 +44,7 @@ def main() -> None:
                 if BAD_START <= t.strftime("%Y-%m-%d") < BAD_END:
                     continue
                 ts.append(int(t.timestamp() * 1_000_000))
-                sp.append(int(round((a - b) * 100)))
+                sp.append(round((a - b) * 100))
     n = len(ts)
     segs = []
     s = 0
@@ -118,9 +117,11 @@ def main() -> None:
         P = [[c / sum(r) if sum(r) else None for c in r] for r in mat]
         # expected spread conditional on the starting state
         exp_spread = [
-            sum(P[i][j] * mean_spread[j] for j in range(3)) if all(
-                x is not None for x in P[i]
-            ) else None
+            (
+                sum(P[i][j] * mean_spread[j] for j in range(3))
+                if all(x is not None for x in P[i])
+                else None
+            )
             for i in range(3)
         ]
         out["horizons"][dt] = {
@@ -128,15 +129,11 @@ def main() -> None:
             "counts": mat,
             "P": P,
             "base_rate": dict(zip(STATES, base, strict=True)),
-            "P_stressed_given": {
-                STATES[i]: P[i][2] for i in range(3)
-            },
+            "P_stressed_given": {STATES[i]: P[i][2] for i in range(3)},
             "stressed_lift": {
                 STATES[i]: (P[i][2] / base[2] if base[2] else None) for i in range(3)
             },
-            "expected_spread_given_state": dict(
-                zip(STATES, exp_spread, strict=True)
-            ),
+            "expected_spread_given_state": dict(zip(STATES, exp_spread, strict=True)),
             "expected_spread_spread": (
                 max(x for x in exp_spread if x is not None)
                 - min(x for x in exp_spread if x is not None)
@@ -144,19 +141,25 @@ def main() -> None:
         }
 
     OUT.write_text(json.dumps(out, indent=1, default=float))
-    print(f"n={m:,}  mean spread by state: "
-          f"{ {s: round(x,4) for s, x in zip(STATES, mean_spread, strict=True)} }")
-    print(f"\n{'dt(s)':>6} {'base P(STR)':>12} "
-          f"{'P(STR|NORM)':>12} {'P(STR|ELEV)':>12} {'P(STR|STR)':>12} "
-          f"{'lift(STR)':>10} {'E[sp|NORM]':>11} {'E[sp|STR]':>10} {'delta':>7}")
+    print(
+        f"n={m:,}  mean spread by state: "
+        f"{ {s: round(x,4) for s, x in zip(STATES, mean_spread, strict=True)} }"
+    )
+    print(
+        f"\n{'dt(s)':>6} {'base P(STR)':>12} "
+        f"{'P(STR|NORM)':>12} {'P(STR|ELEV)':>12} {'P(STR|STR)':>12} "
+        f"{'lift(STR)':>10} {'E[sp|NORM]':>11} {'E[sp|STR]':>10} {'delta':>7}"
+    )
     for dt, h in out["horizons"].items():
         g = h["P_stressed_given"]
         e = h["expected_spread_given_state"]
-        print(f"{dt:>6} {h['base_rate']['STRESSED']:>12.4f} "
-              f"{g['NORMAL']:>12.4f} {g['ELEVATED']:>12.4f} {g['STRESSED']:>12.4f} "
-              f"{h['stressed_lift']['STRESSED']:>10.2f} "
-              f"{e['NORMAL']:>11.4f} {e['STRESSED']:>10.4f} "
-              f"{h['expected_spread_spread']:>7.4f}")
+        print(
+            f"{dt:>6} {h['base_rate']['STRESSED']:>12.4f} "
+            f"{g['NORMAL']:>12.4f} {g['ELEVATED']:>12.4f} {g['STRESSED']:>12.4f} "
+            f"{h['stressed_lift']['STRESSED']:>10.2f} "
+            f"{e['NORMAL']:>11.4f} {e['STRESSED']:>10.4f} "
+            f"{h['expected_spread_spread']:>7.4f}"
+        )
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ import json
 import sys
 from array import array
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pyarrow.parquet as pq
@@ -35,7 +35,7 @@ def main() -> None:
                 if a is None or b is None:
                     continue
                 ts.append(int(t.timestamp() * 1_000_000))
-                sp.append(int(round((a - b) * 100)))
+                sp.append(round((a - b) * 100))
     n = len(ts)
     segs = []
     s = 0
@@ -59,7 +59,7 @@ def main() -> None:
 
     day = defaultdict(lambda: [0, 0])  # [total, pinned]
     for i in range(n):
-        d = datetime.fromtimestamp(ts[i] / 1e6, timezone.utc).strftime("%Y-%m-%d")
+        d = datetime.fromtimestamp(ts[i] / 1e6, UTC).strftime("%Y-%m-%d")
         day[d][0] += 1
         day[d][1] += pinned[i]
 
@@ -81,7 +81,9 @@ def main() -> None:
     OUT.write_text(json.dumps(out, indent=1, default=float))
     print(f"{'month':>9} {'ticks':>10} {'pinned':>10} {'pinned %':>9}")
     for m, v in out["by_month"].items():
-        print(f"{m:>9} {v['ticks']:>10,} {v['pinned']:>10,} {100*v['pinned_frac']:>8.2f}%")
+        print(
+            f"{m:>9} {v['ticks']:>10,} {v['pinned']:>10,} {100*v['pinned_frac']:>8.2f}%"
+        )
     print(f"\n{'day':>12} {'ticks':>9} {'pinned %':>9}")
     for d, v in out["by_day"].items():
         print(f"{d:>12} {v['ticks']:>9,} {100*v['pinned_frac']:>8.2f}%")

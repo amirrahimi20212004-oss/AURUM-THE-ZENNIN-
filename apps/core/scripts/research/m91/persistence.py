@@ -20,12 +20,11 @@ Two things this script is careful about:
 from __future__ import annotations
 
 import json
-import math
 import random
 import sys
 from array import array
 from bisect import bisect_left
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 import pyarrow.parquet as pq
@@ -55,7 +54,7 @@ def load(clean: bool = True):
                 if clean and BAD_START <= t.strftime("%Y-%m-%d") < BAD_END:
                     continue
                 ts.append(int(t.timestamp() * 1_000_000))
-                sp.append(int(round((a - b) * 100)))
+                sp.append(round((a - b) * 100))
     return ts, sp
 
 

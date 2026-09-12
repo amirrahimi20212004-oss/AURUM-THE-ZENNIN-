@@ -53,12 +53,12 @@ def main() -> None:
             ):
                 if ask is None or bid is None:
                     continue
-                cents = int(round((ask - bid) * 100))
+                cents = round((ask - bid) * 100)
                 hist[cents] += 1
                 day = ts.strftime("%Y-%m-%d")
                 inside = EPISODE_START <= day < EPISODE_END
                 # last two decimal digits of the bid -- the price grid
-                pg = int(round(bid * 100)) % 100
+                pg = round(bid * 100) % 100
                 if inside:
                     n_in += 1
                     hist_in[cents] += 1
@@ -93,6 +93,7 @@ def main() -> None:
         return {h: (d[h][0] / d[h][1] if d[h][1] else None) for h in range(24)}
 
     pi, po = prof(prof_in), prof(prof_out)
+
     # Coefficient of variation of the intraday mean-spread profile.
     def cv(p: dict[int, float | None]) -> float | None:
         v = [x for x in p.values() if x is not None]

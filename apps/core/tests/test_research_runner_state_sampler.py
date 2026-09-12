@@ -4,13 +4,17 @@ Requires a real Postgres with migrations applied.
 """
 
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 from uuid import uuid4
 
 import pytest
+from aurum_contracts import Price
 
 from aurum_core.research_runner.state_sampler import (
+    EXTENDED_HORIZONS,
     HORIZONS,
     ForwardOutcome,
+    _label,
     sample_states,
 )
 from support.verified_candles import prepare_verified_candles
@@ -176,4 +180,87 @@ def test_label_start_offset_rejects_negative_values() -> None:
             end=datetime(2024, 4, 2, tzinfo=UTC),
             holdout_start=_HOLDOUT,
             label_start_offset=-1,
+        )
+
+
+# --- M92 horizon expansion -------------------------------------------------
+# These exercise the `horizons` override. Argument validation happens before
+# any database access, so they run without Postgres; `_label` is pure.
+
+
+def _ramp_candles(n: int, step_cents: int = 100):
+    """A ramp of `n` candles whose close rises by `step_cents` each bar.
+
+    Prices use the integer mantissa/scale contract (ADR-0003/0010), starting at
+    100.00, so a `step_cents` of 100 is +1.00 per bar and the h-bar move is
+    exactly `h` price units.
+    """
+
+    class _C:
+        def __init__(self, i: int) -> None:
+            self.close = Price(mantissa=10_000 + step_cents * i, scale=2)
+            self.high = self.close
+            self.low = self.close
+
+    return [_C(i) for i in range(n)]
+
+
+def test_default_horizons_are_unchanged_by_the_override_parameter() -> None:
+    assert HORIZONS == (1, 3, 6, 12, 24, 72)
+    assert EXTENDED_HORIZONS[: len(HORIZONS)] == HORIZONS
+    assert EXTENDED_HORIZONS[len(HORIZONS) :] == (144, 288, 720)
+
+
+def test_label_uses_the_default_horizon_set_when_not_overridden() -> None:
+    out = _label(_ramp_candles(800), 0, None, start_offset=0)
+    assert sorted(out) == sorted(HORIZONS)
+
+
+def test_label_honours_an_explicit_horizon_set() -> None:
+    out = _label(_ramp_candles(800), 0, None, start_offset=0, horizons=(144, 288, 720))
+    assert sorted(out) == [144, 288, 720]
+    # A ramp of +1 per bar starting at 100: the h-bar move is exactly h.
+    for h in (144, 288, 720):
+        assert out[h].forward_return == Decimal(h) / Decimal(100)
+
+
+def test_label_drops_horizons_that_run_past_the_available_candles() -> None:
+    out = _label(_ramp_candles(300), 0, None, start_offset=0, horizons=(144, 288, 720))
+    # 288 needs index 288 (available); 720 does not exist in a 300-bar window.
+    assert sorted(out) == [144, 288]
+
+
+def test_sampler_rejects_an_empty_horizon_set() -> None:
+    with pytest.raises(ValueError, match="must not be empty"):
+        sample_states(
+            instrument="XAU/USD",
+            timeframe="5m",
+            start=datetime(2024, 4, 1, tzinfo=UTC),
+            end=datetime(2024, 4, 2, tzinfo=UTC),
+            holdout_start=_HOLDOUT,
+            horizons=(),
+        )
+
+
+def test_sampler_rejects_a_non_positive_horizon() -> None:
+    with pytest.raises(ValueError, match=">= 1"):
+        sample_states(
+            instrument="XAU/USD",
+            timeframe="5m",
+            start=datetime(2024, 4, 1, tzinfo=UTC),
+            end=datetime(2024, 4, 2, tzinfo=UTC),
+            holdout_start=_HOLDOUT,
+            horizons=(1, 0, 12),
+        )
+
+
+def test_sampler_rejects_duplicate_horizons() -> None:
+    with pytest.raises(ValueError, match="unique"):
+        sample_states(
+            instrument="XAU/USD",
+            timeframe="5m",
+            start=datetime(2024, 4, 1, tzinfo=UTC),
+            end=datetime(2024, 4, 2, tzinfo=UTC),
+            holdout_start=_HOLDOUT,
+            horizons=(1, 3, 3),
         )

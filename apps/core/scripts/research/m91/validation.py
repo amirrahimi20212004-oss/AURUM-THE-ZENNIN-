@@ -22,8 +22,8 @@ import json
 import random
 import sys
 from array import array
-from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from collections import defaultdict
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pyarrow.parquet as pq
@@ -42,6 +42,7 @@ SEED = 20260912
 
 try:
     from aurum_core.market_calendar import classify_session  # type: ignore
+
     HAVE_SESSION = True
 except Exception:  # pragma: no cover - resolved at runtime below
     HAVE_SESSION = False
@@ -77,7 +78,7 @@ def load_varying():
                 if BAD_START <= t.strftime("%Y-%m-%d") < BAD_END:
                     continue
                 ts.append(int(t.timestamp() * 1_000_000))
-                sp.append(int(round((a - b) * 100)))
+                sp.append(round((a - b) * 100))
     n = len(ts)
     segs = []
     s = 0
@@ -116,13 +117,13 @@ def load_varying():
 
 def excess(st, bounds, t_lo=None, t_hi=None, ts=None):
     """Empirical k-step diagonal minus first-order Markov P^k diagonal."""
+
     def mat(k):
         m = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
         for a, b in bounds:
             for i in range(a, b - k):
-                if ts is not None and t_lo is not None:
-                    if not (t_lo <= ts[i] < t_hi):
-                        continue
+                if ts is not None and t_lo is not None and not (t_lo <= ts[i] < t_hi):
+                    continue
                 m[st[i]][st[i + k]] += 1
         return m
 
@@ -164,7 +165,7 @@ def main() -> None:
     # ---- month folds ------------------------------------------------------
     months = defaultdict(list)
     for i in range(m):
-        months[datetime.fromtimestamp(ts[i] / 1e6, timezone.utc).strftime("%Y-%m")].append(i)
+        months[datetime.fromtimestamp(ts[i] / 1e6, UTC).strftime("%Y-%m")].append(i)
     month_res = {}
     for mo in sorted(months):
         idx = months[mo]
@@ -189,10 +190,10 @@ def main() -> None:
                 "test_fold": f + 1,
                 "thresholds_from_train_cents": {"p75": a75, "p90": a90},
                 "train_start": datetime.fromtimestamp(
-                    ts[fold_edges[f]] / 1e6, timezone.utc
+                    ts[fold_edges[f]] / 1e6, UTC
                 ).isoformat(),
-                "test_start": datetime.fromtimestamp(lo / 1e6, timezone.utc).isoformat(),
-                "test_end": datetime.fromtimestamp(hi / 1e6, timezone.utc).isoformat(),
+                "test_start": datetime.fromtimestamp(lo / 1e6, UTC).isoformat(),
+                "test_end": datetime.fromtimestamp(hi / 1e6, UTC).isoformat(),
                 "result": excess(st_f, bounds, lo, hi, ts),
             }
         )
@@ -202,7 +203,7 @@ def main() -> None:
     if HAVE_SESSION:
         sess = defaultdict(list)
         for i in range(m):
-            dt = datetime.fromtimestamp(ts[i] / 1e6, timezone.utc)
+            dt = datetime.fromtimestamp(ts[i] / 1e6, UTC)
             sess[str(classify_session(dt))].append(i)
         sres = {}
         for s_name, idx in sess.items():
@@ -237,10 +238,13 @@ def main() -> None:
                 continue
             ex = r[k]["excess"]
             sign = "".join("+" if x > 0 else ("0" if x == 0 else "-") for x in ex)
-            print(f"  {tag:>26} k={k:>3} excess="
-                  f"[{ex[0]:+.4f} {ex[1]:+.4f} {ex[2]:+.4f}] signs={sign}")
+            print(
+                f"  {tag:>26} k={k:>3} excess="
+                f"[{ex[0]:+.4f} {ex[1]:+.4f} {ex[2]:+.4f}] signs={sign}"
+            )
 
-    print("FULL SAMPLE"); show("full", res["full_sample"])
+    print("FULL SAMPLE")
+    show("full", res["full_sample"])
     print("\nBY MONTH")
     for mo, v in month_res.items():
         show(f"{mo} (n={v['n']:,})", v["result"])

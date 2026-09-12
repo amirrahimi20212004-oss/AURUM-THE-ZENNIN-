@@ -8,7 +8,6 @@ price is the bid; fx files carry (bid, ask).
 from __future__ import annotations
 
 import json
-import math
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -75,8 +74,12 @@ def main() -> None:
     res["XAUUSD_clean"] = pcts(clean)
     res["XAUUSD_excluded_ticks"] = excluded
     res["XAUUSD_daily_clean"] = {
-        d: {"n": len(v), "median": pcts(v)["median"], "p95": pcts(v)["p95"],
-            "max": pcts(v)["max"]}
+        d: {
+            "n": len(v),
+            "median": pcts(v)["median"],
+            "p95": pcts(v)["p95"],
+            "max": pcts(v)["max"],
+        }
         for d, v in sorted(by_day.items())
     }
 
@@ -119,8 +122,10 @@ def main() -> None:
     )
     for k, v in xm.items():
         o = v["overall"]
-        print(f"  {k}: n={o['n']:,} median={o['median']:.6f} max={o['max']:.6f} "
-              f"ratio_in/out={v['ratio_median_inside_over_outside']}")
+        print(
+            f"  {k}: n={o['n']:,} median={o['median']:.6f} max={o['max']:.6f} "
+            f"ratio_in/out={v['ratio_median_inside_over_outside']}"
+        )
 
 
 if __name__ == "__main__":

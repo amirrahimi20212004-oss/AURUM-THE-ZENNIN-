@@ -68,7 +68,7 @@ def main() -> None:
                 if BAD_START <= t.strftime("%Y-%m-%d") < BAD_END:
                     continue
                 ts.append(int(t.timestamp() * 1_000_000))
-                sp.append(int(round((a - b) * 100)))
+                sp.append(round((a - b) * 100))
     n = len(ts)
 
     segs = []
@@ -139,19 +139,25 @@ def main() -> None:
         }
     OUT.write_text(json.dumps(out, indent=1, default=float))
 
-    print(f"varying n={m:,}  occupancy="
-          f"{ {s: round(occ[i]/m, 4) for i, s in enumerate(STATES)} }")
+    print(
+        f"varying n={m:,}  occupancy="
+        f"{ {s: round(occ[i]/m, 4) for i, s in enumerate(STATES)} }"
+    )
     print("\nP (one step):")
     for i, s in enumerate(STATES):
         print(f"  {s:>9} -> " + "  ".join(f"{p1[i][j]:.4f}" for j in range(3)))
-    print(f"\n{'k':>4} {'state':>9} {'empirical':>10} {'Markov P^k':>11} "
-          f"{'excess':>9} {'occupancy':>10}")
+    print(
+        f"\n{'k':>4} {'state':>9} {'empirical':>10} {'Markov P^k':>11} "
+        f"{'excess':>9} {'occupancy':>10}"
+    )
     for k in HORIZONS:
         cm = out["comparison"][k]
         for i, s in enumerate(STATES):
-            print(f"{k:>4} {s:>9} {cm['diag_empirical'][i]:>10.4f} "
-                  f"{cm['diag_markov'][i]:>11.4f} "
-                  f"{cm['excess_over_markov'][i]:>+9.4f} {occ[i]/m:>10.4f}")
+            print(
+                f"{k:>4} {s:>9} {cm['diag_empirical'][i]:>10.4f} "
+                f"{cm['diag_markov'][i]:>11.4f} "
+                f"{cm['excess_over_markov'][i]:>+9.4f} {occ[i]/m:>10.4f}"
+            )
 
 
 if __name__ == "__main__":

@@ -58,7 +58,7 @@ def load_varying():
                 if BAD_START <= t.strftime("%Y-%m-%d") < BAD_END:
                     continue
                 ts.append(int(t.timestamp() * 1_000_000))
-                sp.append(int(round((a - b) * 100)))
+                sp.append(round((a - b) * 100))
     n = len(ts)
     segs = []
     s = 0
@@ -111,7 +111,7 @@ def analyse(joint: dict, n: int) -> dict:
     bayes_hits = 0
     hcond = 0.0
     tgt = Counter()
-    for ctx, cnt in joint.items():
+    for cnt in joint.values():
         tot = sum(cnt.values())
         bayes_hits += max(cnt.values())
         hcond += (tot / n) * entropy(list(cnt.values()))
@@ -201,7 +201,9 @@ def main() -> None:
             mis.append(analyse(joint, nn)["mutual_information_bits"])
         mis.sort()
         entry["mi_permutation_null"] = {
-            "min": mis[0], "median": mis[len(mis) // 2], "max": mis[-1]
+            "min": mis[0],
+            "median": mis[len(mis) // 2],
+            "max": mis[-1],
         }
         entry["mi_exceeds_null"] = (
             entry["history_1"]["mutual_information_bits"] > mis[-1]
@@ -233,27 +235,35 @@ def main() -> None:
 
     OUT.write_text(json.dumps(res, indent=1, default=float))
 
-    print(f"n={m:,} usable={usable:,} majority={STATES[majority]} "
-          f"acc={occ[majority]/m:.4f}")
-    print(f"\n{'k':>4} {'persist':>8} {'bayes|1':>8} {'bayes|3':>8} {'bayes|5':>8} "
-          f"{'MI|1':>7} {'null max':>9} {'>null':>6}")
+    print(
+        f"n={m:,} usable={usable:,} majority={STATES[majority]} "
+        f"acc={occ[majority]/m:.4f}"
+    )
+    print(
+        f"\n{'k':>4} {'persist':>8} {'bayes|1':>8} {'bayes|3':>8} {'bayes|5':>8} "
+        f"{'MI|1':>7} {'null max':>9} {'>null':>6}"
+    )
     for k in TICK_HORIZONS:
         e = res["tick_horizons"][k]
-        print(f"{k:>4} {e['persistence_rule_accuracy']:>8.4f} "
-              f"{e['history_1']['bayes_accuracy']:>8.4f} "
-              f"{e['history_3']['bayes_accuracy']:>8.4f} "
-              f"{e['history_5']['bayes_accuracy']:>8.4f} "
-              f"{e['history_1']['mutual_information_bits']:>7.4f} "
-              f"{e['mi_permutation_null']['max']:>9.6f} "
-              f"{str(e['mi_exceeds_null']):>6}")
+        print(
+            f"{k:>4} {e['persistence_rule_accuracy']:>8.4f} "
+            f"{e['history_1']['bayes_accuracy']:>8.4f} "
+            f"{e['history_3']['bayes_accuracy']:>8.4f} "
+            f"{e['history_5']['bayes_accuracy']:>8.4f} "
+            f"{e['history_1']['mutual_information_bits']:>7.4f} "
+            f"{e['mi_permutation_null']['max']:>9.6f} "
+            f"{e['mi_exceeds_null']!s:>6}"
+        )
     print(f"\n{'sec':>5} {'persist':>8} {'bayes':>8} {'MI bits':>8} {'MI/H':>7}")
     for dt in TIME_HORIZONS_S:
         w = res["wall_clock"].get(dt)
         if w:
-            print(f"{dt:>5} {w['persistence_rule_accuracy']:>8.4f} "
-                  f"{w['bayes_accuracy']:>8.4f} "
-                  f"{w['mutual_information_bits']:>8.4f} "
-                  f"{w['mi_fraction_of_H']:>7.4f}")
+            print(
+                f"{dt:>5} {w['persistence_rule_accuracy']:>8.4f} "
+                f"{w['bayes_accuracy']:>8.4f} "
+                f"{w['mutual_information_bits']:>8.4f} "
+                f"{w['mi_fraction_of_H']:>7.4f}"
+            )
 
 
 if __name__ == "__main__":

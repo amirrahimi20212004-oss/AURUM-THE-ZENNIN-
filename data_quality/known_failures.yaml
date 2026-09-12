@@ -1,0 +1,147 @@
+# Methodological failures in Aurum's own pipeline, and operational failures
+# against vendor APIs. Distinct from vendor_artifacts.yaml: these are ours.
+version: 1
+updated: 2026-09-12
+
+failures:
+
+  - id: KF-001
+    title: Shared-price contamination — a state and its outcome sharing one close
+    status: VERIFIED
+    class: methodological
+    severity: critical
+    description: >
+      Anchoring a forward outcome at C_t, the state's own close, puts the same
+      price in both the feature and the label. Six of thirteen 5m features are
+      computed from C_t. Noise in C_t then enters feature and label with
+      opposite signs and manufactures correlation from arithmetic alone.
+    magnitude: >
+      M80 predicted all TEN measured IC signs from the feature formulas alone,
+      before looking at the data. 78% of the programme's headline finding was
+      this effect. It is the single largest measurement error in M76-M92.
+    detection: >
+      Predict the sign of each feature's IC from its formula assuming pure
+      noise. If the predictions match the measurements, the correlation is
+      arithmetic.
+    mitigation: >
+      `label_start_offset=1` — anchor outcomes at C_{t+1}, which no feature
+      computed at t touches. Enforced in
+      aurum_core.research_runner.state_sampler and covered by tests.
+    evidence: docs/evidence/archive-m76-m82/
+    status_now: FIXED in M81; every corpus since is built with the offset.
+
+  - id: KF-002
+    title: ATR-normalisation artifact — the denominator inverting the relationship
+    status: VERIFIED
+    class: methodological
+    severity: high
+    description: >
+      `forward_return_atr` divides the forward move by ATR AT THE STATE. Any
+      feature correlated with ATR inherits a spurious negative correlation with
+      the normalised magnitude through the denominator alone.
+    magnitude: >
+      Four of four tested cells invert sign. Volume percentile against |raw
+      return| is +0.318 at h=3; against the ATR-normalised label it reads
+      -0.017. The true relationship — volatility clustering, among the most
+      replicated facts in empirical finance, and ~25x larger than any
+      directional effect the programme ever found — was being reported as a weak
+      negative.
+    scope_limit: >
+      ATR is strictly positive, so it CANNOT flip the sign of a signed return.
+      Every DIRECTIONAL IC in M76-M85 is unaffected. Only MAGNITUDE statements
+      are.
+    detection: Recompute the same correlation against the raw forward return.
+    mitigation: >
+      Use raw forward moves for magnitude work. Report ATR-normalised readings
+      only for comparability with M76-M84, never as a headline.
+    evidence: docs/evidence/m86/atr-normalisation-artifact.md
+
+  - id: KF-003
+    title: Naive COT join leaks future information into 60.84% of rows
+    status: VERIFIED
+    class: methodological
+    severity: critical
+    description: >
+      COT data carries two dates: the snapshot date (when positions were held)
+      and the release date (when the public could see them). Joining on the
+      snapshot date attaches information that did not exist yet.
+    magnitude: 60.84% of corpus rows affected under a naive snapshot-date join.
+    detection: >
+      For each row, compare the state's evaluation_time against the attached
+      report's RELEASE date. Any row where evaluation_time < release_date is
+      leaking.
+    mitigation: >
+      Attach on publication date only, via bisect on release_date. Implemented
+      in the participant feature layer with a leakage validator that exits
+      non-zero on any violation.
+    evidence: docs/evidence/m89/section-c-attachment-rules.md
+
+  - id: KF-004
+    title: M83's mechanism (Roll bid-ask bounce) was asserted and is falsified
+    status: VERIFIED
+    class: methodological
+    severity: medium
+    description: >
+      M83 concluded its surviving effect was Roll (1984) bid-ask bounce. Aurum's
+      corpus is a pure bid series (SD-002), and a bid-only tape cannot exhibit
+      bounce. M86 Phase 1 built BID, MID and ASK series from the same ticks over
+      the same window: the IC changes by 0.2% at h=3 and 0.1% at h=12. A
+      spread-driven effect must attenuate when the spread is averaged out; this
+      one does not move.
+    magnitude: >
+      Does not change M83's Grade F, which rests on sign reversals and a
+      non-monotone decile profile. It changes the EXPLANATION: the effect moves
+      from "measurement artifact" back to "unknown".
+    detection: Rebuild the price series from bid, mid and ask and re-measure.
+    mitigation: >
+      Do not assert a mechanism without a test that could falsify it. Aurum
+      spent a milestone confident about a mechanism it then disproved.
+    evidence: docs/evidence/m86-phase1/mechanism-falsified.md
+
+  - id: KF-005
+    title: Cloudflare error 1010 blocks the default Python User-Agent
+    status: VERIFIED
+    class: operational
+    severity: low
+    vendor: London Strategic Edge
+    description: >
+      Requests sent with urllib's default User-Agent are rejected by Cloudflare
+      with error 1010 (403). The API itself is reachable; the client is being
+      fingerprinted.
+    detection: A 403 with a Cloudflare error page rather than a JSON body.
+    mitigation: Set an explicit User-Agent on every request. Aurum's `_lse_http` does.
+
+  - id: KF-006
+    title: Export rate limit is 5 per hour and is enforced strictly
+    status: VERIFIED
+    class: operational
+    severity: medium
+    vendor: London Strategic Edge
+    description: >
+      The documented limits are 2.5M rows per job, 5 jobs per hour, 200 calls
+      per minute, 50GB per month. The hourly job cap is the binding one for tick
+      research. Exceeding it returns
+      {"detail": "too many export requests; try again shortly"} as a 200
+      response, not an HTTP 429.
+    magnitude: >
+      Cost real time twice in M90/M91: a pull paced at four exports per 16
+      minutes (~15/hour) failed after five successes and lost a 17-year series.
+    detection: Check for `job_id` in the response body, not the HTTP status.
+    mitigation: >
+      Pace at one export per 13-15 minutes, and retry deferred jobs on a later
+      pass rather than skipping them.
+
+  - id: KF-007
+    title: A 2.5M-row export cap silently truncates a requested date range
+    status: VERIFIED
+    class: operational
+    severity: medium
+    vendor: London Strategic Edge
+    description: >
+      An export requesting more than 2.5M rows returns exactly 2,500,000 rows
+      and stops, without an error or any indication of truncation. Three of the
+      four XAU/USD tick files hit the cap exactly.
+    detection: >
+      A returned row count of exactly 2,500,000, or a max timestamp earlier than
+      the requested end.
+    mitigation: Compare the returned max timestamp against the requested end on every pull.

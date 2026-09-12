@@ -18,7 +18,7 @@ import json
 import math
 import sys
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pyarrow.parquet as pq
@@ -89,7 +89,7 @@ def main() -> None:
                 h["mid_max"] = max(h["mid_max"], mid)
 
                 # Spread rounded to 1/100 of a unit -- the quote grid.
-                cents = int(round(sp * 100))
+                cents = round(sp * 100)
                 if sp < NARROW_CUT:
                     grid_narrow[cents] += 1
                 elif sp > WIDE_CUT:

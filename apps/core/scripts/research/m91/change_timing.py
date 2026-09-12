@@ -15,7 +15,6 @@ from __future__ import annotations
 import json
 import sys
 from collections import Counter
-from datetime import datetime, timezone
 from pathlib import Path
 
 import pyarrow.parquet as pq
@@ -48,7 +47,7 @@ def main() -> None:
                     continue
                 if BAD_START <= t.strftime("%Y-%m-%d") < BAD_END:
                     continue
-                c = int(round((a - b) * 100))
+                c = round((a - b) * 100)
                 if prev_sp is not None and c != prev_sp:
                     changes += 1
                     minute_of_change[t.minute] += 1
@@ -81,12 +80,12 @@ def main() -> None:
         "changes_at_minute_00": on_hour,
         "changes_off_hour": off_hour,
         "fraction_on_hour": on_hour / changes if changes else None,
-        "minute_of_change_top": sorted(
-            minute_of_change.items(), key=lambda kv: -kv[1]
-        )[:15],
-        "second_of_change_top": sorted(
-            second_of_change.items(), key=lambda kv: -kv[1]
-        )[:15],
+        "minute_of_change_top": sorted(minute_of_change.items(), key=lambda kv: -kv[1])[
+            :15
+        ],
+        "second_of_change_top": sorted(second_of_change.items(), key=lambda kv: -kv[1])[
+            :15
+        ],
         "block_duration_minutes_top": sorted(
             block_minutes.items(), key=lambda kv: -kv[1]
         )[:25],
@@ -97,8 +96,10 @@ def main() -> None:
         "off_hour_examples": off_hour_examples,
     }
     OUT.write_text(json.dumps(result, indent=1, default=float))
-    print(f"changes={changes:,}  on_minute_00={on_hour:,} "
-          f"({100*on_hour/changes:.2f}%)  off={off_hour:,}")
+    print(
+        f"changes={changes:,}  on_minute_00={on_hour:,} "
+        f"({100*on_hour/changes:.2f}%)  off={off_hour:,}"
+    )
     print("top minutes:", result["minute_of_change_top"][:8])
     print("top block durations (min):", result["block_duration_minutes_top"][:10])
 

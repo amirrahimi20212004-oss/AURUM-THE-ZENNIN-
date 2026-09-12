@@ -52,7 +52,7 @@ def load():
                 if BAD_START <= t.strftime("%Y-%m-%d") < BAD_END:
                     continue
                 ts.append(int(t.timestamp() * 1_000_000))
-                sp.append(int(round((a - b) * 100)))
+                sp.append(round((a - b) * 100))
     return ts, sp
 
 
@@ -77,12 +77,8 @@ def diag(seq, bounds, horizons=HORIZONS):
         res.append(
             {
                 "counts": m,
-                "P": [
-                    [c / sum(r) if sum(r) else None for c in r] for r in m
-                ],
-                "diag": [
-                    m[i][i] / sum(m[i]) if sum(m[i]) else None for i in range(3)
-                ],
+                "P": [[c / sum(r) if sum(r) else None for c in r] for r in m],
+                "diag": [m[i][i] / sum(m[i]) if sum(m[i]) else None for i in range(3)],
             }
         )
     return res
@@ -146,7 +142,9 @@ def main() -> None:
         nearest = round(m / 60.0)
         if nearest >= 1:
             err = abs(m - nearest * 60.0)
-            align["within_6s" if err <= 0.1 else ("within_5min" if err <= 5 else "other")] += 1
+            align[
+                "within_6s" if err <= 0.1 else ("within_5min" if err <= 5 else "other")
+            ] += 1
         else:
             align["under_1h"] += 1
 
@@ -232,18 +230,24 @@ def main() -> None:
     }
     OUT.write_text(json.dumps(result, indent=1, default=float))
     v = result["varying_subset"]
-    print(f"clean={n:,}  pinned={n_pinned:,} ({100*n_pinned/n:.2f}%)  "
-          f"varying={m:,} in {len(vbounds)} segments")
+    print(
+        f"clean={n:,}  pinned={n_pinned:,} ({100*n_pinned/n:.2f}%)  "
+        f"varying={m:,} in {len(vbounds)} segments"
+    )
     print(f"alignment: {dict(align)}")
-    print(f"thresholds p75={t75} p90={t90}  occupancy="
-          f"{ {k: round(x,4) for k,x in v['occupancy'].items()} }")
+    print(
+        f"thresholds p75={t75} p90={t90}  occupancy="
+        f"{ {k: round(x,4) for k,x in v['occupancy'].items()} }"
+    )
     print(f"quote_unchanged_rate(varying)={v['quote_unchanged_rate']:.4f}")
-    for hi, k in enumerate(HORIZONS):
-        for si, s in enumerate(STATES):
+    for k in HORIZONS:
+        for s in STATES:
             c = result["transitions"][k]["by_state"][s]
             flag = "ABOVE" if c["exceeds_null"] else "INSIDE"
-            print(f"  k={k:>3} {s:>9}: obs={c['observed_diag']:.4f} "
-                  f"null[{c['null']['min']:.4f},{c['null']['max']:.4f}] -> {flag}")
+            print(
+                f"  k={k:>3} {s:>9}: obs={c['observed_diag']:.4f} "
+                f"null[{c['null']['min']:.4f},{c['null']['max']:.4f}] -> {flag}"
+            )
 
 
 if __name__ == "__main__":

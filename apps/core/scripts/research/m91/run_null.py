@@ -25,7 +25,7 @@ import random
 import sys
 from array import array
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pyarrow.parquet as pq
@@ -54,7 +54,7 @@ def load():
                 if BAD_START <= t.strftime("%Y-%m-%d") < BAD_END:
                     continue
                 ts.append(int(t.timestamp() * 1_000_000))
-                sp.append(int(round((a - b) * 100)))
+                sp.append(round((a - b) * 100))
     return ts, sp
 
 
@@ -90,12 +90,8 @@ def main() -> None:
             if ln >= LONG:
                 long_runs.append(
                     {
-                        "start": datetime.fromtimestamp(
-                            ts[i] / 1e6, timezone.utc
-                        ).isoformat(),
-                        "end": datetime.fromtimestamp(
-                            ts[j - 1] / 1e6, timezone.utc
-                        ).isoformat(),
+                        "start": datetime.fromtimestamp(ts[i] / 1e6, UTC).isoformat(),
+                        "end": datetime.fromtimestamp(ts[j - 1] / 1e6, UTC).isoformat(),
                         "ticks": ln,
                         "spread": sp[i] / 100.0,
                         "minutes": (ts[j - 1] - ts[i]) / 6e7,
@@ -179,14 +175,18 @@ def main() -> None:
         "n_permutations": N_PERM,
     }
     OUT.write_text(json.dumps(result, indent=1, default=float))
-    print(f"n={n:,} long_runs={len(long_runs)} inside={inside_long:,} "
-          f"({100*inside_long/n:.2f}%)")
+    print(
+        f"n={n:,} long_runs={len(long_runs)} inside={inside_long:,} "
+        f"({100*inside_long/n:.2f}%)"
+    )
     for hi, k in enumerate(HORIZONS):
         for si, s in enumerate(STATES):
             b = band(hi, si)
             flag = "ABOVE" if obs[hi][si] > b["max"] else "inside"
-            print(f"  k={k:>3} {s:>9}: obs={obs[hi][si]:.4f} "
-                  f"null[{b['min']:.4f},{b['max']:.4f}] -> {flag}")
+            print(
+                f"  k={k:>3} {s:>9}: obs={obs[hi][si]:.4f} "
+                f"null[{b['min']:.4f},{b['max']:.4f}] -> {flag}"
+            )
 
 
 if __name__ == "__main__":
