@@ -19,7 +19,7 @@ import json
 import math
 import sys
 from array import array
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 import pyarrow.parquet as pq
@@ -85,7 +85,9 @@ def varying(ts, sp):
 
 
 def matmul(a, b):
-    return [[sum(a[i][t] * b[t][j] for t in range(3)) for j in range(3)] for i in range(3)]
+    return [
+        [sum(a[i][t] * b[t][j] for t in range(3)) for j in range(3)] for i in range(3)
+    ]
 
 
 def mpow(p, k):
@@ -142,9 +144,7 @@ def main() -> None:
     res["in_sample"] = {
         "ticks": len(b_v),
         "thresholds": {"p75": t75, "p90": t90},
-        "occupancy": {
-            STATES[i]: Counter(b_st)[i] / len(b_st) for i in range(3)
-        },
+        "occupancy": {STATES[i]: Counter(b_st)[i] / len(b_st) for i in range(3)},
         "table": b_tab,
     }
     print(f"IN-SAMPLE   n={len(b_v):,} t75={t75:.4f} t90={t90:.4f}")
@@ -158,14 +158,14 @@ def main() -> None:
     res["out_of_sample"] = {
         "ticks": len(e_v),
         "thresholds_from": "in_sample window, unchanged",
-        "occupancy": {
-            STATES[i]: Counter(e_st)[i] / len(e_st) for i in range(3)
-        },
+        "occupancy": {STATES[i]: Counter(e_st)[i] / len(e_st) for i in range(3)},
         "table": e_tab,
     }
     print(f"OUT-OF-SAMPLE n={len(e_v):,} (thresholds unchanged)")
-    print(f"\n{'k':>4} {'state':>9} {'in-sample':>10} {'out-of-sample':>14} "
-          f"{'sign':>6}")
+    print(
+        f"\n{'k':>4} {'state':>9} {'in-sample':>10} {'out-of-sample':>14} "
+        f"{'sign':>6}"
+    )
     reversals = 0
     for k in HORIZONS:
         for i, s in enumerate(STATES):
@@ -174,8 +174,10 @@ def main() -> None:
             same = (a > 0) == (c > 0)
             if not same:
                 reversals += 1
-            print(f"{k:>4} {s:>9} {a:>+10.4f} {c:>+14.4f} "
-                  f"{'ok' if same else 'REVERSAL':>6}")
+            print(
+                f"{k:>4} {s:>9} {a:>+10.4f} {c:>+14.4f} "
+                f"{'ok' if same else 'REVERSAL':>6}"
+            )
     res["sign_reversals_in_sample_vs_oos"] = reversals
 
     # ---- cross-market propagation (Section 4b) ----------------------------
@@ -213,8 +215,10 @@ def main() -> None:
         for idx, i in enumerate(keep):
             gg[ts[i] // 60_000_000] = classify(v[idx], a75, a90)
         grids[f.stem] = gg
-        print(f"  cross-market {f.stem}: {len(v):,} varying ticks, "
-              f"{len(gg):,} minutes")
+        print(
+            f"  cross-market {f.stem}: {len(v):,} varying ticks, "
+            f"{len(gg):,} minutes"
+        )
 
     xm: dict[str, object] = {}
     base = grids["XAUUSD"]
@@ -267,10 +271,12 @@ def main() -> None:
                 (x for x in v["agreement_by_lag"].items() if x[1]["agreement"]),
                 key=lambda kv: kv[1]["agreement"],
             )
-            print(f"  {name}: shared={v['shared_minutes']:,} "
-                  f"cramers_v={v['cramers_v']:.4f} "
-                  f"best lag={best[0]} agreement={best[1]['agreement']:.4f} "
-                  f"(lag0={v['agreement_by_lag'][0]['agreement']:.4f})")
+            print(
+                f"  {name}: shared={v['shared_minutes']:,} "
+                f"cramers_v={v['cramers_v']:.4f} "
+                f"best lag={best[0]} agreement={best[1]['agreement']:.4f} "
+                f"(lag0={v['agreement_by_lag'][0]['agreement']:.4f})"
+            )
 
 
 if __name__ == "__main__":

@@ -63,14 +63,24 @@ mechanism remains **falsified**, now on evidence that could have shown otherwise
 
 ## 4. The other half of the table — and it is not good news
 
-| h | BID ratio to ceiling | MID | ASK |
+| h | series | ratio to ceiling | permutation p |
 |---|---|---|---|
-| 3 | **1.075** | 1.025 | 1.048 |
-| 12 | **0.601** | 0.619 | 0.628 |
+| 3 | BID | **1.075** | **0.0399** |
+| 3 | MID | 1.025 | 0.0449 |
+| 3 | ASK | 1.048 | 0.0424 |
+| 12 | BID | **0.601** | **0.2219** |
+| 12 | MID | 0.619 | 0.1995 |
+| 12 | ASK | 0.628 | 0.1845 |
 
 M86 Phase 1 reported 1.12–1.14 across all six cells. On live-spread data the
 h=3 ratio falls to 1.03–1.08 and **h=12 falls to 0.60–0.63 — below the
 permutation ceiling**.
+
+The permutation p-values say the same thing more directly. At h=3 the effect is
+**marginally** distinguishable from block-permuted noise (p ≈ 0.04, against 400
+draws). At h=12 it is **not distinguishable at all** (p ≈ 0.18–0.22): roughly one
+block permutation in five produces a correlation this large with the
+relationship destroyed.
 
 So the effect passes the price-definition branch while sitting at or beneath its
 own noise floor in this sample. Passing an invariance test is not the same as

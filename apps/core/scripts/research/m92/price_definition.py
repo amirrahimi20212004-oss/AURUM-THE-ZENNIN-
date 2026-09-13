@@ -170,10 +170,15 @@ def main() -> None:
         for h in HORIZONS:
             per_h[h] = measure(order, bars, h, rnd)
         res["series"][which] = {"bars": len(order), "by_horizon": per_h}
-        print(f"{which.upper():>4} bars={len(order):,} " + "  ".join(
-            f"h={h}: IC={per_h[h]['ic']:+.5f} ratio={per_h[h]['ratio_to_ceiling']:.3f}"
-            for h in HORIZONS if per_h[h]
-        ), flush=True)
+        print(
+            f"{which.upper():>4} bars={len(order):,} "
+            + "  ".join(
+                f"h={h}: IC={per_h[h]['ic']:+.5f} ratio={per_h[h]['ratio_to_ceiling']:.3f}"
+                for h in HORIZONS
+                if per_h[h]
+            ),
+            flush=True,
+        )
 
     # attenuation, relative to BID (what Aurum's corpus actually is)
     att = {}
@@ -188,30 +193,37 @@ def main() -> None:
                 continue
             row[which] = {
                 "ic": v["ic"],
-                "pct_change_vs_bid": 100 * (v["abs_ic"] - base["abs_ic"]) / base["abs_ic"],
+                "pct_change_vs_bid": 100
+                * (v["abs_ic"] - base["abs_ic"])
+                / base["abs_ic"],
                 "sign_changed": (v["ic"] > 0) != (base["ic"] > 0),
             }
         worst = max((abs(r["pct_change_vs_bid"]) for r in row.values()), default=0.0)
         row["max_abs_pct_change"] = worst
         row["kr3_breached"] = bool(
-            worst > 20 or any(r.get("sign_changed") for r in row.values() if isinstance(r, dict))
+            worst > 20
+            or any(r.get("sign_changed") for r in row.values() if isinstance(r, dict))
         )
         att[h] = row
     res["attenuation_vs_bid"] = att
 
     OUT.write_text(json.dumps(res, indent=1, default=float))
     print(f"\nwrote {OUT}")
-    print(f"\n{'h':>4} {'bid IC':>10} {'mid IC':>10} {'ask IC':>10} "
-          f"{'max |Δ%|':>9} {'KR-3':>10}")
+    print(
+        f"\n{'h':>4} {'bid IC':>10} {'mid IC':>10} {'ask IC':>10} "
+        f"{'max |Δ%|':>9} {'KR-3':>10}"
+    )
     for h in HORIZONS:
         if h not in att:
             continue
         b = res["series"]["bid"]["by_horizon"][h]["ic"]
         m = att[h]["mid"]["ic"]
         a = att[h]["ask"]["ic"]
-        print(f"{h:>4} {b:>+10.5f} {m:>+10.5f} {a:>+10.5f} "
-              f"{att[h]['max_abs_pct_change']:>8.2f}% "
-              f"{'BREACHED' if att[h]['kr3_breached'] else 'pass':>10}")
+        print(
+            f"{h:>4} {b:>+10.5f} {m:>+10.5f} {a:>+10.5f} "
+            f"{att[h]['max_abs_pct_change']:>8.2f}% "
+            f"{'BREACHED' if att[h]['kr3_breached'] else 'pass':>10}"
+        )
 
 
 if __name__ == "__main__":
