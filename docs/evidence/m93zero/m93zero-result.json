@@ -1,0 +1,896 @@
+{
+ "BTC-USD": {
+  "product": "BTC-USD",
+  "window_seconds": 2620.160408258438,
+  "ticker_updates": 7769,
+  "trades": 7768,
+  "trade_rate_per_s": 2.9647039835867206,
+  "spread_bps": {
+   "median": 0.001294097755337142,
+   "mean": 0.055144045617276136,
+   "p95": 0.3154646729991884
+  },
+  "horizons": {
+   "0.5": {
+    "n_move_samples": 7766,
+    "perfect_foresight_bps": 0.0874717238289334,
+    "median_abs_move_bps": 0.0,
+    "n_markout_samples": 7765,
+    "aggressor_markout_bps": 0.07086155124463986,
+    "markout_stderr_bps": 0.0035493455713393332,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.0007289310319077783,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.0017494344765786678,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.00874717238289334,
+      "viable": false
+     }
+    }
+   },
+   "1": {
+    "n_move_samples": 7765,
+    "perfect_foresight_bps": 0.12553139304267164,
+    "median_abs_move_bps": 0.0,
+    "n_markout_samples": 7764,
+    "aggressor_markout_bps": 0.08860159250255041,
+    "markout_stderr_bps": 0.004786696051899421,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.0010460949420222636,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.002510627860853433,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.012553139304267163,
+      "viable": false
+     }
+    }
+   },
+   "2": {
+    "n_move_samples": 7763,
+    "perfect_foresight_bps": 0.1651909340289974,
+    "median_abs_move_bps": 0.0,
+    "n_markout_samples": 7762,
+    "aggressor_markout_bps": 0.08744059211719277,
+    "markout_stderr_bps": 0.00528554021009428,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.0013765911169083117,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.003303818680579948,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.01651909340289974,
+      "viable": false
+     }
+    }
+   },
+   "5": {
+    "n_move_samples": 7757,
+    "perfect_foresight_bps": 0.3000589546856028,
+    "median_abs_move_bps": 0.029787010568673992,
+    "n_markout_samples": 7756,
+    "aggressor_markout_bps": 0.11193910349858674,
+    "markout_stderr_bps": 0.008782697055772901,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.00250049128904669,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.006001179093712056,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.03000589546856028,
+      "viable": false
+     }
+    }
+   },
+   "10": {
+    "n_move_samples": 7742,
+    "perfect_foresight_bps": 0.4445490928980893,
+    "median_abs_move_bps": 0.1474718951249698,
+    "n_markout_samples": 7741,
+    "aggressor_markout_bps": 0.10712832034450849,
+    "markout_stderr_bps": 0.009723683452713986,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.0037045757741507443,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.008890981857961786,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.04445490928980893,
+      "viable": false
+     }
+    }
+   },
+   "30": {
+    "n_move_samples": 7679,
+    "perfect_foresight_bps": 0.8454512756301671,
+    "median_abs_move_bps": 0.47059653994074613,
+    "n_markout_samples": 7678,
+    "aggressor_markout_bps": 0.14355514263247093,
+    "markout_stderr_bps": 0.014792934771284906,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.007045427296918059,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.016909025512603343,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.08454512756301671,
+      "viable": false
+     }
+    }
+   },
+   "60": {
+    "n_move_samples": 7604,
+    "perfect_foresight_bps": 1.2900329661455405,
+    "median_abs_move_bps": 0.7824788373447611,
+    "n_markout_samples": 7603,
+    "aggressor_markout_bps": 0.1829763926958109,
+    "markout_stderr_bps": 0.021617772311300822,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.010750274717879505,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.02580065932291081,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.12900329661455406,
+      "viable": false
+     }
+    }
+   },
+   "300": {
+    "n_move_samples": 7067,
+    "perfect_foresight_bps": 3.8515973594368726,
+    "median_abs_move_bps": 3.618786271495036,
+    "n_markout_samples": 7066,
+    "aggressor_markout_bps": 0.39090782474385893,
+    "markout_stderr_bps": 0.055422432597492334,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.03209664466197394,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.07703194718873746,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.38515973594368724,
+      "viable": false
+     }
+    }
+   }
+  },
+  "minimum_viable_horizon_s": {
+   "retail (tier 1)": null,
+   "mid volume": null,
+   "best published": null
+  },
+  "volatility_scaling": {
+   "form": "E[|move|] = a * h^b, bps",
+   "a": 0.11962179250332418,
+   "b_exponent": 0.5900101956068557,
+   "note": "b ~ 0.5 is diffusive; the fit is over the measured range"
+  },
+  "extrapolated_min_viable_horizon": {
+   "retail (tier 1)": {
+    "round_trip_bps": 120.0,
+    "horizon_seconds": 122174.75688384085,
+    "horizon_human": "1.4 days"
+   },
+   "mid volume": {
+    "round_trip_bps": 50.0,
+    "horizon_seconds": 27705.55063714197,
+    "horizon_human": "7.7 hours"
+   },
+   "best published": {
+    "round_trip_bps": 10.0,
+    "horizon_seconds": 1810.8911045844723,
+    "horizon_human": "30.2 min"
+   }
+  },
+  "maker_economics_bps": {
+   "h=1s / retail (tier 1)": {
+    "half_spread_earned": 0.000647048877668571,
+    "adverse_selection": 0.08860159250255041,
+    "maker_fee": 40.0,
+    "net": -40.08795454362488
+   },
+   "h=1s / mid volume": {
+    "half_spread_earned": 0.000647048877668571,
+    "adverse_selection": 0.08860159250255041,
+    "maker_fee": 15.0,
+    "net": -15.087954543624882
+   },
+   "h=1s / best published": {
+    "half_spread_earned": 0.000647048877668571,
+    "adverse_selection": 0.08860159250255041,
+    "maker_fee": 0.0,
+    "net": -0.08795454362488184
+   },
+   "h=10s / retail (tier 1)": {
+    "half_spread_earned": 0.000647048877668571,
+    "adverse_selection": 0.10712832034450849,
+    "maker_fee": 40.0,
+    "net": -40.10648127146684
+   },
+   "h=10s / mid volume": {
+    "half_spread_earned": 0.000647048877668571,
+    "adverse_selection": 0.10712832034450849,
+    "maker_fee": 15.0,
+    "net": -15.10648127146684
+   },
+   "h=10s / best published": {
+    "half_spread_earned": 0.000647048877668571,
+    "adverse_selection": 0.10712832034450849,
+    "maker_fee": 0.0,
+    "net": -0.10648127146683992
+   },
+   "h=60s / retail (tier 1)": {
+    "half_spread_earned": 0.000647048877668571,
+    "adverse_selection": 0.1829763926958109,
+    "maker_fee": 40.0,
+    "net": -40.18232934381814
+   },
+   "h=60s / mid volume": {
+    "half_spread_earned": 0.000647048877668571,
+    "adverse_selection": 0.1829763926958109,
+    "maker_fee": 15.0,
+    "net": -15.182329343818143
+   },
+   "h=60s / best published": {
+    "half_spread_earned": 0.000647048877668571,
+    "adverse_selection": 0.1829763926958109,
+    "maker_fee": 0.0,
+    "net": -0.18232934381814234
+   }
+  }
+ },
+ "DOGE-USD": {
+  "product": "DOGE-USD",
+  "window_seconds": 2519.058037519455,
+  "ticker_updates": 429,
+  "trades": 429,
+  "trade_rate_per_s": 0.1703017531197658,
+  "spread_bps": {
+   "median": 2.3719165085396257,
+   "mean": 2.885172265867788,
+   "p95": 4.742708086317094
+  },
+  "horizons": {
+   "0.5": {
+    "n_move_samples": 428,
+    "perfect_foresight_bps": 0.3638979511143037,
+    "median_abs_move_bps": 0.0,
+    "n_markout_samples": 427,
+    "aggressor_markout_bps": 0.3771343183336449,
+    "markout_stderr_bps": 0.04994756403816298,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.0030324829259525308,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.007277959022286074,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.03638979511143037,
+      "viable": false
+     }
+    }
+   },
+   "1": {
+    "n_move_samples": 428,
+    "perfect_foresight_bps": 0.39565550017577,
+    "median_abs_move_bps": 0.0,
+    "n_markout_samples": 427,
+    "aggressor_markout_bps": 0.40618837084061443,
+    "markout_stderr_bps": 0.0575502569547833,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.0032971291681314165,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.0079131100035154,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.039565550017577,
+      "viable": false
+     }
+    }
+   },
+   "2": {
+    "n_move_samples": 428,
+    "perfect_foresight_bps": 0.40671826535826133,
+    "median_abs_move_bps": 0.0,
+    "n_markout_samples": 427,
+    "aggressor_markout_bps": 0.389583709096177,
+    "markout_stderr_bps": 0.05775241261804159,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.0033893188779855112,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.008134365307165227,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.040671826535826135,
+      "viable": false
+     }
+    }
+   },
+   "5": {
+    "n_move_samples": 428,
+    "perfect_foresight_bps": 0.5368412477592068,
+    "median_abs_move_bps": 0.5911388294709975,
+    "n_markout_samples": 427,
+    "aggressor_markout_bps": 0.2913027592261984,
+    "markout_stderr_bps": 0.0615816827756729,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.0044736770646600565,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.010736824955184137,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.05368412477592068,
+      "viable": false
+     }
+    }
+   },
+   "10": {
+    "n_move_samples": 428,
+    "perfect_foresight_bps": 0.7263751544239483,
+    "median_abs_move_bps": 0.592066311427472,
+    "n_markout_samples": 427,
+    "aggressor_markout_bps": 0.3064376877760593,
+    "markout_stderr_bps": 0.07095025727947371,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.0060531262868662354,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.014527503088478966,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.07263751544239483,
+      "viable": false
+     }
+    }
+   },
+   "30": {
+    "n_move_samples": 428,
+    "perfect_foresight_bps": 1.476335139895532,
+    "median_abs_move_bps": 1.184132622854944,
+    "n_markout_samples": 427,
+    "aggressor_markout_bps": 0.3590583835233153,
+    "markout_stderr_bps": 0.10661161353243949,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.012302792832462767,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.02952670279791064,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.1476335139895532,
+      "viable": false
+     }
+    }
+   },
+   "60": {
+    "n_move_samples": 424,
+    "perfect_foresight_bps": 2.2301972300763273,
+    "median_abs_move_bps": 1.7763041032609683,
+    "n_markout_samples": 423,
+    "aggressor_markout_bps": 0.2574057840371165,
+    "markout_stderr_bps": 0.14750270782617764,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.018584976917302726,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.04460394460152654,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.22301972300763273,
+      "viable": false
+     }
+    }
+   },
+   "300": {
+    "n_move_samples": 383,
+    "perfect_foresight_bps": 7.276866410875495,
+    "median_abs_move_bps": 6.52122361868621,
+    "n_markout_samples": 382,
+    "aggressor_markout_bps": 0.856195712607865,
+    "markout_stderr_bps": 0.4442570785575619,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.060640553423962455,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.1455373282175099,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.7276866410875494,
+      "viable": false
+     }
+    }
+   }
+  },
+  "minimum_viable_horizon_s": {
+   "retail (tier 1)": null,
+   "mid volume": null,
+   "best published": null
+  },
+  "volatility_scaling": {
+   "form": "E[|move|] = a * h^b, bps",
+   "a": 0.3395047191880976,
+   "b_exponent": 0.4698065618629511,
+   "note": "b ~ 0.5 is diffusive; the fit is over the measured range"
+  },
+  "extrapolated_min_viable_horizon": {
+   "retail (tier 1)": {
+    "round_trip_bps": 120.0,
+    "horizon_seconds": 265596.7325829618,
+    "horizon_human": "3.1 days"
+   },
+   "mid volume": {
+    "round_trip_bps": 50.0,
+    "horizon_seconds": 41203.06828521198,
+    "horizon_human": "11.4 hours"
+   },
+   "best published": {
+    "round_trip_bps": 10.0,
+    "horizon_seconds": 1340.1302445249737,
+    "horizon_human": "22.3 min"
+   }
+  },
+  "maker_economics_bps": {
+   "h=1s / retail (tier 1)": {
+    "half_spread_earned": 1.1859582542698128,
+    "adverse_selection": 0.40618837084061443,
+    "maker_fee": 40.0,
+    "net": -39.220230116570804
+   },
+   "h=1s / mid volume": {
+    "half_spread_earned": 1.1859582542698128,
+    "adverse_selection": 0.40618837084061443,
+    "maker_fee": 15.0,
+    "net": -14.220230116570802
+   },
+   "h=1s / best published": {
+    "half_spread_earned": 1.1859582542698128,
+    "adverse_selection": 0.40618837084061443,
+    "maker_fee": 0.0,
+    "net": 0.7797698834291984
+   },
+   "h=10s / retail (tier 1)": {
+    "half_spread_earned": 1.1859582542698128,
+    "adverse_selection": 0.3064376877760593,
+    "maker_fee": 40.0,
+    "net": -39.12047943350625
+   },
+   "h=10s / mid volume": {
+    "half_spread_earned": 1.1859582542698128,
+    "adverse_selection": 0.3064376877760593,
+    "maker_fee": 15.0,
+    "net": -14.120479433506247
+   },
+   "h=10s / best published": {
+    "half_spread_earned": 1.1859582542698128,
+    "adverse_selection": 0.3064376877760593,
+    "maker_fee": 0.0,
+    "net": 0.8795205664937535
+   },
+   "h=60s / retail (tier 1)": {
+    "half_spread_earned": 1.1859582542698128,
+    "adverse_selection": 0.2574057840371165,
+    "maker_fee": 40.0,
+    "net": -39.071447529767305
+   },
+   "h=60s / mid volume": {
+    "half_spread_earned": 1.1859582542698128,
+    "adverse_selection": 0.2574057840371165,
+    "maker_fee": 15.0,
+    "net": -14.071447529767303
+   },
+   "h=60s / best published": {
+    "half_spread_earned": 1.1859582542698128,
+    "adverse_selection": 0.2574057840371165,
+    "maker_fee": 0.0,
+    "net": 0.9285524702326964
+   }
+  }
+ },
+ "ETH-USD": {
+  "product": "ETH-USD",
+  "window_seconds": 2610.7331550121307,
+  "ticker_updates": 5951,
+  "trades": 5950,
+  "trade_rate_per_s": 2.2790532952696014,
+  "spread_bps": {
+   "median": 0.0398718518671531,
+   "mean": 0.27227828659929665,
+   "p95": 1.1557583667937215
+  },
+  "horizons": {
+   "0.5": {
+    "n_move_samples": 5949,
+    "perfect_foresight_bps": 0.31590209655003304,
+    "median_abs_move_bps": 0.0,
+    "n_markout_samples": 5948,
+    "aggressor_markout_bps": 0.28574898413906263,
+    "markout_stderr_bps": 0.01153904228475659,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.0026325174712502754,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.006318041931000661,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.0315902096550033,
+      "viable": false
+     }
+    }
+   },
+   "1": {
+    "n_move_samples": 5948,
+    "perfect_foresight_bps": 0.3924226093300128,
+    "median_abs_move_bps": 0.0,
+    "n_markout_samples": 5947,
+    "aggressor_markout_bps": 0.3130191437719082,
+    "markout_stderr_bps": 0.013348533817036918,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.0032701884110834397,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.007848452186600255,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.039242260933001274,
+      "viable": false
+     }
+    }
+   },
+   "2": {
+    "n_move_samples": 5948,
+    "perfect_foresight_bps": 0.4708389341754374,
+    "median_abs_move_bps": 0.019935846446571488,
+    "n_markout_samples": 5947,
+    "aggressor_markout_bps": 0.3130046668822619,
+    "markout_stderr_bps": 0.013663396048172299,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.003923657784795312,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.009416778683508747,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.04708389341754374,
+      "viable": false
+     }
+    }
+   },
+   "5": {
+    "n_move_samples": 5945,
+    "perfect_foresight_bps": 0.673126433545392,
+    "median_abs_move_bps": 0.19914606168820856,
+    "n_markout_samples": 5944,
+    "aggressor_markout_bps": 0.41138889277636054,
+    "markout_stderr_bps": 0.01676705512465637,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.0056093869462116005,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.013462528670907841,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.06731264335453921,
+      "viable": false
+     }
+    }
+   },
+   "10": {
+    "n_move_samples": 5943,
+    "perfect_foresight_bps": 0.9622902907694912,
+    "median_abs_move_bps": 0.3987153391749953,
+    "n_markout_samples": 5942,
+    "aggressor_markout_bps": 0.5190501278763108,
+    "markout_stderr_bps": 0.023828146091569496,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.008019085756412426,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.019245805815389826,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.09622902907694912,
+      "viable": false
+     }
+    }
+   },
+   "30": {
+    "n_move_samples": 5931,
+    "perfect_foresight_bps": 1.4958765226894564,
+    "median_abs_move_bps": 0.9174037473931314,
+    "n_markout_samples": 5930,
+    "aggressor_markout_bps": 0.4337729788165223,
+    "markout_stderr_bps": 0.029906118729053032,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.012465637689078803,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.02991753045378913,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.14958765226894563,
+      "viable": false
+     }
+    }
+   },
+   "60": {
+    "n_move_samples": 5907,
+    "perfect_foresight_bps": 1.9897584736843545,
+    "median_abs_move_bps": 1.0764369935512725,
+    "n_markout_samples": 5906,
+    "aggressor_markout_bps": 0.39760586814600785,
+    "markout_stderr_bps": 0.038587649887480105,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.016581320614036287,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.03979516947368709,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.19897584736843546,
+      "viable": false
+     }
+    }
+   },
+   "300": {
+    "n_move_samples": 5660,
+    "perfect_foresight_bps": 4.846511795011412,
+    "median_abs_move_bps": 3.549511262596568,
+    "n_markout_samples": 5659,
+    "aggressor_markout_bps": 0.2253548430330236,
+    "markout_stderr_bps": 0.0864730284696689,
+    "cost_comparison": {
+     "retail (tier 1)": {
+      "round_trip_bps": 120.0,
+      "perfect_foresight_over_cost": 0.040387598291761764,
+      "viable": false
+     },
+     "mid volume": {
+      "round_trip_bps": 50.0,
+      "perfect_foresight_over_cost": 0.09693023590022824,
+      "viable": false
+     },
+     "best published": {
+      "round_trip_bps": 10.0,
+      "perfect_foresight_over_cost": 0.48465117950114117,
+      "viable": false
+     }
+    }
+   }
+  },
+  "minimum_viable_horizon_s": {
+   "retail (tier 1)": null,
+   "mid volume": null,
+   "best published": null
+  },
+  "volatility_scaling": {
+   "form": "E[|move|] = a * h^b, bps",
+   "a": 0.3744415936487987,
+   "b_exponent": 0.4238299254458698,
+   "note": "b ~ 0.5 is diffusive; the fit is over the measured range"
+  },
+  "extrapolated_min_viable_horizon": {
+   "retail (tier 1)": {
+    "round_trip_bps": 120.0,
+    "horizon_seconds": 817091.1191179542,
+    "horizon_human": "9.5 days"
+   },
+   "mid volume": {
+    "round_trip_bps": 50.0,
+    "horizon_seconds": 103558.56544818069,
+    "horizon_human": "1.2 days"
+   },
+   "best published": {
+    "round_trip_bps": 10.0,
+    "horizon_seconds": 2322.792143685086,
+    "horizon_human": "38.7 min"
+   }
+  },
+  "maker_economics_bps": {
+   "h=1s / retail (tier 1)": {
+    "half_spread_earned": 0.01993592593357655,
+    "adverse_selection": 0.3130191437719082,
+    "maker_fee": 40.0,
+    "net": -40.29308321783833
+   },
+   "h=1s / mid volume": {
+    "half_spread_earned": 0.01993592593357655,
+    "adverse_selection": 0.3130191437719082,
+    "maker_fee": 15.0,
+    "net": -15.293083217838332
+   },
+   "h=1s / best published": {
+    "half_spread_earned": 0.01993592593357655,
+    "adverse_selection": 0.3130191437719082,
+    "maker_fee": 0.0,
+    "net": -0.29308321783833163
+   },
+   "h=10s / retail (tier 1)": {
+    "half_spread_earned": 0.01993592593357655,
+    "adverse_selection": 0.5190501278763108,
+    "maker_fee": 40.0,
+    "net": -40.49911420194273
+   },
+   "h=10s / mid volume": {
+    "half_spread_earned": 0.01993592593357655,
+    "adverse_selection": 0.5190501278763108,
+    "maker_fee": 15.0,
+    "net": -15.499114201942735
+   },
+   "h=10s / best published": {
+    "half_spread_earned": 0.01993592593357655,
+    "adverse_selection": 0.5190501278763108,
+    "maker_fee": 0.0,
+    "net": -0.4991142019427342
+   },
+   "h=60s / retail (tier 1)": {
+    "half_spread_earned": 0.01993592593357655,
+    "adverse_selection": 0.39760586814600785,
+    "maker_fee": 40.0,
+    "net": -40.37766994221243
+   },
+   "h=60s / mid volume": {
+    "half_spread_earned": 0.01993592593357655,
+    "adverse_selection": 0.39760586814600785,
+    "maker_fee": 15.0,
+    "net": -15.377669942212432
+   },
+   "h=60s / best published": {
+    "half_spread_earned": 0.01993592593357655,
+    "adverse_selection": 0.39760586814600785,
+    "maker_fee": 0.0,
+    "net": -0.3776699422124313
+   }
+  }
+ }
+}
