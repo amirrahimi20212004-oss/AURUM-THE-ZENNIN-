@@ -39,21 +39,32 @@ changes:
     evidence: docs/evidence/m91/05-sample-scope.md
 
   - id: EC-002
-    title: NAS100/USD spread encoding — post-2026-07-22 state unverified
-    status: UNKNOWN
+    title: NAS100/USD spread encoding switched on the same day as XAU/USD
+    status: VERIFIED
     vendor: London Strategic Edge
     dataset: index
     instrument: NAS100/USD
     field: spread
+    changed_between: {after: "2026-07-17", before: "2026-07-22"}
+    completed_on: 2026-07-22
     description: >
-      NAS100/USD is 100.00% hour-stamped over 2026-06-10 .. 2026-06-23, with 66
-      stretches within six seconds of an integer hour — the same signature as
-      XAU/USD. Whether it switched to live encoding on 2026-07-22 as XAU/USD did
-      has not been established.
+      NAS100/USD is 100.00% hour-stamped through 2026-07-17, with stretches
+      within six seconds of an integer hour — the same signature as XAU/USD —
+      then 0.00% from 2026-07-23. Measured on a 2026-07-22..2026-08-04 export:
+
+        2026-07-22   19.36% pinned   (the single mixed day)
+        2026-07-23 onward   0.00% on every day
+
+      XAU/USD's mixed day reads 20.55% on the same date. Both instruments
+      switch together, so the change is DATASET-WIDE rather than
+      instrument-specific. EUR/USD (fx) was never stamped and is unaffected.
     impact: >
-      If NAS100 did not switch, cross-instrument execution-state work is limited
-      to XAU/USD and EUR/USD, and the three-instrument comparison in the M91
-      brief reduces to two.
-    detection: Per-day pinned fraction on a post-2026-07-22 NAS100 export.
-    mitigation: Check before using NAS100 for any dynamic spread statistic.
-    evidence: docs/evidence/m91/05-sample-scope.md
+      Cross-instrument execution-state work is possible from 2026-07-22 for both
+      XAU/USD (commodity) and NAS100/USD (index), and throughout for EUR/USD.
+      M91 Section 4b used all three.
+    detection: Per-day pinned fraction (see vendor_artifacts.yaml VA-002).
+    mitigation: >
+      Treat 2026-07-22 as the left boundary for NAS100/USD dynamic spread work,
+      exactly as for XAU/USD.
+    cause: UNKNOWN
+    evidence: docs/evidence/m91/07-completion-oos-and-crossmarket.md
