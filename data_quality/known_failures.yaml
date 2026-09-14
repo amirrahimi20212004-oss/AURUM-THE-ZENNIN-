@@ -145,3 +145,60 @@ failures:
       A returned row count of exactly 2,500,000, or a max timestamp earlier than
       the requested end.
     mitigation: Compare the returned max timestamp against the requested end on every pull.
+
+  - id: KF-008
+    title: LSE /candles silently ignores unknown query parameters
+    status: VERIFIED
+    class: operational
+    severity: high
+    description: >
+      The vendor's /candles endpoint accepts `timeframe` to select bar
+      resolution. An unknown parameter — `interval`, for instance — is
+      discarded without error or warning, and the endpoint returns its
+      default 1-minute bars. The response carries no field naming the
+      resolution actually served, so a request for daily bars that used the
+      wrong parameter name returns minute bars that look entirely plausible.
+    magnitude: >
+      Measured 2026-09-14 during M98. `interval=1d` on EUR/USD from
+      2023-01-01 returned 5,000 rows spanning 2023-01-01 to 2023-01-05 —
+      1-minute bars. The same request with `timeframe=1d` from 2015-01-01
+      returned 3,717 rows spanning 2015-01-01 to 2026-08-31. No error was
+      raised in either case.
+    detection: >
+      After any ad-hoc fetch, assert that the median spacing between
+      consecutive bar timestamps matches the requested resolution. Do not
+      trust the parameter to have been honoured.
+    mitigation: >
+      Use `timeframe`, never `interval`. aurum_core.marketdata.
+      dataset_vendor_lse already does this correctly; the risk is one-off
+      research scripts written against the API directly.
+    evidence: docs/evidence/m98/
+    status_now: DOCUMENTED. No pipeline code is affected; research scripts must assert.
+
+  - id: KF-009
+    title: LSE equity catalogue is a survivors' list
+    status: VERIFIED
+    class: data-quality
+    severity: high
+    description: >
+      The stocks dataset carries 3,982 symbols of which 3,855 (96.8%) are
+      live. Every one of the 127 non-live names has a last tick in 2026. A
+      real equity universe loses roughly 5-10% of its names each year to
+      delisting, acquisition and bankruptcy, so a panel reaching back twenty
+      years should contain dead names spread across every year and should be
+      several times larger than the current universe.
+    magnitude: >
+      Unquantified, and it points one way. Any cross-sectional equity study
+      on this catalogue inherits an upward bias. M92 found the same defect on
+      a smaller panel; this is the same error at 24x the scale.
+    detection: >
+      Histogram `last_tick` year for non-live symbols. A healthy panel shows
+      attrition across all years; this one shows a single spike at the
+      current year.
+    mitigation: >
+      Ask the vendor whether delisted names are retained and retrievable. Until
+      answered, run the first pre-registered cross-sectional tests on FX,
+      crypto and futures (108 instruments, no delisting mechanism), and treat
+      every equity result as an upper bound in the pre-registration itself.
+    evidence: docs/evidence/m98/
+    status_now: OPEN. Vendor query not yet sent.
