@@ -18,7 +18,10 @@ a `Forecast` has no outcome and so cannot be written retrospectively; a
 Brier, ECE, MCE, reliability buckets, probability and confidence drift —
 already exists in `edge.calibration` and is not reimplemented here.
 `forecast.scoring` adds only the distributional metrics the platform
-lacked: log loss, multi-class Brier, CRPS and PIT. The division is the
+lacked: log loss, multi-class Brier, CRPS and PIT. `forecast.expectancy`
+likewise adds only what was absent: `edge.metrics.compute_expectancy`
+scores *realised* observations, and nothing converted a *forward*
+distribution into the expected value of taking an action. The division is the
 same single-source-of-truth discipline `probability.calibration`
 documents in its own module docstring.
 
@@ -28,6 +31,17 @@ build if that changes. It has to be a leaf because `edge` already imports
 `research`, so a registry both can reach cannot live in either.
 """
 
+from aurum_core.forecast.expectancy import (
+    Action,
+    ActionEV,
+    ActionPayoffs,
+    ExpectancyError,
+    OpportunityVerdict,
+    choose_action,
+    compute_action_ev,
+    required_edge,
+    scenario_distribution,
+)
 from aurum_core.forecast.identity import compute_forecast_id
 from aurum_core.forecast.models import (
     PROBABILITY_SUM_TOLERANCE,
@@ -56,20 +70,29 @@ from aurum_core.forecast.scoring import (
 __all__ = [
     "LOG_LOSS_CLAMP",
     "PROBABILITY_SUM_TOLERANCE",
+    "Action",
+    "ActionEV",
+    "ActionPayoffs",
+    "ExpectancyError",
     "Forecast",
     "ForecastInvariantError",
     "ForecastRegistry",
     "ForecastType",
     "InMemoryForecastRegistry",
+    "OpportunityVerdict",
     "Outcome",
     "RegistryError",
     "Resolution",
     "Score",
     "ScoringError",
+    "choose_action",
+    "compute_action_ev",
     "compute_crps",
     "compute_forecast_id",
     "compute_log_loss",
     "compute_multiclass_brier",
     "compute_pit",
     "pit_histogram",
+    "required_edge",
+    "scenario_distribution",
 ]
