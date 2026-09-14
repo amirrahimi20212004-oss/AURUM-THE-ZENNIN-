@@ -1,6 +1,7 @@
 # M101 — The First Complete Learning Cycle, Executed End to End
 
 **Date:** 2026-09-14
+**Published artifact:** https://claude.ai/artifact/MWCbtsUyLFgFK2aPKPBHF8
 **Instruction followed:** wire existing modules before creating new intelligence;
 prefer execution over architecture, reachability over sophistication, measurable
 learning over theoretical complexity.
