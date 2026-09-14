@@ -1,7 +1,7 @@
 # Methodological failures in Aurum's own pipeline, and operational failures
 # against vendor APIs. Distinct from vendor_artifacts.yaml: these are ours.
 version: 1
-updated: 2026-09-12
+updated: 2026-09-14
 
 failures:
 
@@ -204,7 +204,7 @@ failures:
     status_now: OPEN. Vendor query not yet sent.
 
   - id: KF-010
-    title: pytest terminal reporter crashes under --junit-xml, silently truncating the run
+    title: pytest terminal reporter crashes folding long skip reasons; under --junit-xml it silently truncates the run
     status: VERIFIED
     class: operational
     severity: critical
@@ -232,6 +232,17 @@ failures:
     mitigation: >
       Assert in CI that passed+skipped equals the collected count, or stop
       using --junit-xml until the conftest skip reason is shortened to a form
-      the reporter folds without asserting.
-    evidence: docs/evidence/m99/
+      the reporter folds without asserting. `--no-summary` suppresses the
+      crashing path and is currently the only way to obtain counts from a
+      full run in a container without Postgres.
+    amendment_2026_09_14: >
+      The original title attributed the crash to --junit-xml. That is too
+      narrow: the same `_folded_skips` AssertionError fires at the END of a
+      plain `pytest -q --continue-on-collection-errors` run, with no
+      --junit-xml anywhere. --junit-xml changes WHEN the crash lands (partway
+      through, hence the silent truncation), not WHETHER it happens. The
+      trigger is the long-form skip reason itself. Re-measured with
+      --no-summary: 13,303 passed, 3,324 skipped, 0 failed, 18 collection
+      errors (all `psycopg.OperationalError: connection refused`, port 5432).
+    evidence: docs/evidence/m99/, docs/evidence/m101/
     status_now: OPEN. CI configuration not yet checked for --junit-xml use.

@@ -1,0 +1,227 @@
+[
+ {
+  "instrument": "EUR/USD",
+  "bars": 3717,
+  "forecasts": 12785,
+  "unresolvable": 0,
+  "decisions": {
+   "long": 41,
+   "short": 288,
+   "flat": 12456
+  },
+  "producers": [
+   {
+    "producer": "climatology/1.0",
+    "n": 3507,
+    "hit_rate": "0.4907",
+    "baseline": "0.4907",
+    "lift": "0.0000",
+    "n_eff": 701,
+    "z": "0.00",
+    "abstention": "0.008",
+    "recent_lift": "0.0000",
+    "status": "DEAD",
+    "posterior_mean": "0.4944",
+    "brier": "0.2508"
+   },
+   {
+    "producer": "persistence/1.0",
+    "n": 3501,
+    "hit_rate": "0.4787",
+    "baseline": "0.4907",
+    "lift": "-0.0120",
+    "n_eff": 700,
+    "z": "-0.63",
+    "abstention": "0.017",
+    "recent_lift": "0.0000",
+    "status": "DEAD",
+    "posterior_mean": "0.4864",
+    "brier": "0.2511"
+   },
+   {
+    "producer": "random_walk/1.0",
+    "n": 3507,
+    "hit_rate": "0.0000",
+    "baseline": "0.4907",
+    "lift": "-0.4907",
+    "n_eff": 701,
+    "z": "-25.99",
+    "abstention": "1.000",
+    "recent_lift": "-0.4333",
+    "status": "INSUFFICIENT",
+    "posterior_mean": "0.4939",
+    "brier": "0.2500"
+   },
+   {
+    "producer": "regime_conditional/1.0:volatility_compressed",
+    "n": 2251,
+    "hit_rate": "0.4798",
+    "baseline": "0.4816",
+    "lift": "-0.0018",
+    "n_eff": 450,
+    "z": "-0.08",
+    "abstention": "0.009",
+    "recent_lift": "0.0000",
+    "status": "DEAD",
+    "posterior_mean": "0.4838",
+    "brier": "0.2514"
+   }
+  ],
+  "ranked": [
+   "climatology/1.0",
+   "regime_conditional/1.0:volatility_compressed",
+   "persistence/1.0",
+   "random_walk/1.0"
+  ]
+ },
+ {
+  "instrument": "GBP/USD",
+  "bars": 3712,
+  "forecasts": 12679,
+  "unresolvable": 13,
+  "decisions": {
+   "long": 8,
+   "short": 180,
+   "flat": 12491
+  },
+  "producers": [
+   {
+    "producer": "climatology/1.0",
+    "n": 3498,
+    "hit_rate": "0.4791",
+    "baseline": "0.4791",
+    "lift": "0.0000",
+    "n_eff": 699,
+    "z": "0.00",
+    "abstention": "0.010",
+    "recent_lift": "0.0000",
+    "status": "DEAD",
+    "posterior_mean": "0.4817",
+    "brier": "0.2508"
+   },
+   {
+    "producer": "persistence/1.0",
+    "n": 3493,
+    "hit_rate": "0.4896",
+    "baseline": "0.4790",
+    "lift": "0.0106",
+    "n_eff": 698,
+    "z": "0.56",
+    "abstention": "0.011",
+    "recent_lift": "0.1333",
+    "status": "DEAD",
+    "posterior_mean": "0.4959",
+    "brier": "0.2509"
+   },
+   {
+    "producer": "random_walk/1.0",
+    "n": 3498,
+    "hit_rate": "0.0000",
+    "baseline": "0.4791",
+    "lift": "-0.4791",
+    "n_eff": 699,
+    "z": "-25.34",
+    "abstention": "1.000",
+    "recent_lift": "-0.3333",
+    "status": "INSUFFICIENT",
+    "posterior_mean": "0.4946",
+    "brier": "0.2500"
+   },
+   {
+    "producer": "regime_conditional/1.0:volatility_compressed",
+    "n": 2158,
+    "hit_rate": "0.4944",
+    "baseline": "0.4615",
+    "lift": "0.0329",
+    "n_eff": 431,
+    "z": "1.37",
+    "abstention": "0.008",
+    "recent_lift": "0.4667",
+    "status": "DEAD",
+    "posterior_mean": "0.5005",
+    "brier": "0.2517"
+   }
+  ],
+  "ranked": [
+   "regime_conditional/1.0:volatility_compressed",
+   "persistence/1.0",
+   "climatology/1.0",
+   "random_walk/1.0"
+  ]
+ },
+ {
+  "instrument": "BTC/USD",
+  "bars": 3147,
+  "forecasts": 9631,
+  "unresolvable": 0,
+  "decisions": {
+   "long": 1462,
+   "short": 28,
+   "flat": 8141
+  },
+  "producers": [
+   {
+    "producer": "climatology/1.0",
+    "n": 2937,
+    "hit_rate": "0.5247",
+    "baseline": "0.5247",
+    "lift": "0.0000",
+    "n_eff": 587,
+    "z": "0.00",
+    "abstention": "0.000",
+    "recent_lift": "0.0000",
+    "status": "DEAD",
+    "posterior_mean": "0.5247",
+    "brier": "0.2506"
+   },
+   {
+    "producer": "persistence/1.0",
+    "n": 2937,
+    "hit_rate": "0.5220",
+    "baseline": "0.5247",
+    "lift": "-0.0027",
+    "n_eff": 587,
+    "z": "-0.13",
+    "abstention": "0.003",
+    "recent_lift": "0.0000",
+    "status": "DEAD",
+    "posterior_mean": "0.5243",
+    "brier": "0.2505"
+   },
+   {
+    "producer": "random_walk/1.0",
+    "n": 2937,
+    "hit_rate": "0.0000",
+    "baseline": "0.5247",
+    "lift": "-0.5247",
+    "n_eff": 587,
+    "z": "-25.42",
+    "abstention": "1.000",
+    "recent_lift": "-0.5833",
+    "status": "INSUFFICIENT",
+    "posterior_mean": "0.5247",
+    "brier": "0.2500"
+   },
+   {
+    "producer": "regime_conditional/1.0:volatility_compressed",
+    "n": 805,
+    "hit_rate": "0.5068",
+    "baseline": "0.5466",
+    "lift": "-0.0398",
+    "n_eff": 161,
+    "z": "-1.01",
+    "abstention": "0.009",
+    "recent_lift": "0.0000",
+    "status": "DEAD",
+    "posterior_mean": "0.5105",
+    "brier": "0.2538"
+   }
+  ],
+  "ranked": [
+   "climatology/1.0",
+   "persistence/1.0",
+   "regime_conditional/1.0:volatility_compressed",
+   "random_walk/1.0"
+  ]
+ }
+]

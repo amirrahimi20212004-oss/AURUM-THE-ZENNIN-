@@ -56,6 +56,8 @@ class ForecastRegistry(Protocol):
 
     def scores_for(self, forecast_id: str) -> tuple[Score, ...]: ...
 
+    def all_forecasts(self) -> tuple[Forecast, ...]: ...
+
     def due_for_resolution(self, *, now: datetime) -> tuple[Forecast, ...]: ...
 
     def dead_forecasts(self, *, now: datetime) -> tuple[Forecast, ...]: ...
@@ -137,6 +139,12 @@ class InMemoryForecastRegistry:
 
     def scores_for(self, forecast_id: str) -> tuple[Score, ...]:
         return tuple(self._scores.get(forecast_id, ()))
+
+    def all_forecasts(self) -> tuple[Forecast, ...]:
+        """Every recorded forecast. Exists so callers never reach into private
+        state to count what they produced — a script that does is a script that
+        breaks when storage moves behind the port."""
+        return tuple(self._forecasts.values())
 
     def due_for_resolution(self, *, now: datetime) -> tuple[Forecast, ...]:
         """Forecasts past `resolves_at` with no resolution yet — the resolver's work queue."""
