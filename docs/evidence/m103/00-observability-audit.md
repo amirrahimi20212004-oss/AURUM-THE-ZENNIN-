@@ -1,6 +1,7 @@
 # M103 — Participant Intelligence: What Is Actually Observable
 
 **Date:** 2026-09-14
+**Published artifact:** https://claude.ai/artifact/8gvwvM39k8maDqsfFosF3d
 **Method:** queried the vendor API directly. Nothing on this page is inferred
 from module names or docstrings.
 **Executable form:** `aurum_core.forecast.conditions.UNOBSERVABLE` — and

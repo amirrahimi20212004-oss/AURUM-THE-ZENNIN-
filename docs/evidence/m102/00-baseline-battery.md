@@ -1,6 +1,7 @@
 # M101–M102 — The Baseline Battery and the First Real Forecast Producers
 
 **Date:** 2026-09-14
+**Published artifact:** https://claude.ai/artifact/8gvwvM39k8maDqsfFosF3d
 **Reproduce:** `apps/core/scripts/research/m102/battery.py "EUR/USD" "GBP/USD" "BTC/USD"`
 **Raw output:** [`battery_result.json`](battery_result.json) — byte-identical across re-runs.
 **Companion:** [M103 observability audit](../m103/00-observability-audit.md)
