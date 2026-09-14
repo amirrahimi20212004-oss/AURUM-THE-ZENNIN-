@@ -25,6 +25,15 @@ defined in **30 modules** instead of `common/`; `LifecycleError` in 16;
 4,303 run in a clean checkout** — the rest are gated behind Postgres. Both are the
 same defect: database access made a module-level concern instead of an injected one.
 
+> **ERRATUM — 2026-09-14.** The "only 4,303 run" claim above is **wrong**, and so is
+> the cause attributed to it. 4,303 was an artefact of running pytest with
+> `--junit-xml`, which crashes the terminal reporter partway through and truncates
+> the session (now recorded as **KF-010**). Run without it, the suite completes:
+> **16,574 collected, 13,250 passed, 3,324 skipped, 0 failed, 18 collection errors.**
+> About 80% of the suite does run without a database, not 26%. The 30 copies of
+> `Base`/`get_engine`/`session_scope` are still real and still worth consolidating;
+> the test-gating consequence I attached to them was not.
+
 ---
 
 Four of the seven metrics you specified exist and work today. The three that are missing are exactly the three you need — and they are missing for a reason worth understanding, not an oversight worth scolding.

@@ -202,3 +202,36 @@ failures:
       every equity result as an upper bound in the pre-registration itself.
     evidence: docs/evidence/m98/
     status_now: OPEN. Vendor query not yet sent.
+
+  - id: KF-010
+    title: pytest terminal reporter crashes under --junit-xml, silently truncating the run
+    status: VERIFIED
+    class: operational
+    severity: critical
+    description: >
+      The test suite's conftest carries a safety net that skips a test with a
+      long-form reason when Postgres is unreachable. pytest's `_folded_skips`
+      terminal-reporter path asserts on the shape of that skip report and
+      raises AssertionError. Under `--junit-xml` the crash happens partway
+      through the session: the run stops, reports a PASSING summary for the
+      subset that completed, and writes a junit file containing only that
+      subset. Nothing in the output says the run was truncated except an
+      INTERNALERROR line above the summary.
+    magnitude: >
+      Measured 2026-09-14. Without --junit-xml the suite completes: 13,250
+      passed, 3,324 skipped, 0 failed, 18 collection errors, 72s. With
+      --junit-xml it reports "3432 passed, 853 skipped" and stops at
+      tests/test_edge_ingestion.py — 165 of 699 test files produced results.
+      A CI job using --junit-xml therefore reports green while silently
+      skipping 9,818 tests, including every test file alphabetically after
+      "test_edge_i".
+    detection: >
+      Compare the collected count against passed+skipped+failed. A full
+      collection reports 16,574; a truncated run reports 4,303. Any gap means
+      the session ended early.
+    mitigation: >
+      Assert in CI that passed+skipped equals the collected count, or stop
+      using --junit-xml until the conftest skip reason is shortened to a form
+      the reporter folds without asserting.
+    evidence: docs/evidence/m99/
+    status_now: OPEN. CI configuration not yet checked for --junit-xml use.
