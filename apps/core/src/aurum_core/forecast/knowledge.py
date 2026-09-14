@@ -90,6 +90,18 @@ class KnowledgeEntry:
     """Lift over the standard error on the EFFECTIVE sample. The number the
     status actually turns on."""
 
+    baseline_beaten: bool | None
+    """Whether the producer beat its declared baseline on a **paired proper
+    scoring rule** (`skill.compare_skill`), or `None` when no comparison was
+    supplied.
+
+    Separate from `lifetime_lift` on purpose, because the two can disagree
+    and the disagreement is informative: lift compares directional hit
+    rates, skill compares whole distributions on the same windows. A
+    producer can call direction better while forecasting worse. When they
+    disagree the paired test governs -- it removes the difficulty common to
+    both producers, which the hit-rate comparison cannot."""
+
     abstention_rate: Decimal
     """Fraction of forecasts at exactly 0.5 — no view expressed.
 
@@ -144,7 +156,10 @@ def _baseline_rate(outcomes: list[ConditionOutcome]) -> Decimal:
 
 
 def build_entry(
-    outcomes: list[ConditionOutcome], *, overlap: int = 1
+    outcomes: list[ConditionOutcome],
+    *,
+    overlap: int = 1,
+    baseline_beaten: bool | None = None,
 ) -> KnowledgeEntry:
     """Recompute one entry from every scored forecast for its condition.
 
@@ -190,6 +205,14 @@ def build_entry(
         status = "INSUFFICIENT"  # expressed no view; there is nothing to judge
     elif n < MIN_SAMPLE_FOR_STATUS:
         status = "INSUFFICIENT"
+    elif baseline_beaten is False:
+        # The platform's rule is beat the baseline AND pass significance.
+        # A positive, significant hit-rate lift on a producer whose whole
+        # distribution scores worse than its baseline is not an edge; it is
+        # the hit-rate metric flattering a producer the proper score
+        # rejects. The conjunction is enforced here so a caller cannot read
+        # ACTIVE off half of it.
+        status = "DEAD"
     elif lift <= 0 or abs(lift_z) < SIGNIFICANCE_Z:
         # Not merely "small" — indistinguishable from chance on the
         # *effective* sample. A lift that fails this test is not a weak
@@ -212,6 +235,7 @@ def build_entry(
         lifetime_lift=lift,
         effective_sample=effective,
         lift_z=lift_z,
+        baseline_beaten=baseline_beaten,
         abstention_rate=abstention_rate,
         recent_sample=len(recent),
         recent_lift=recent_lift,

@@ -1,0 +1,4649 @@
+[
+ {
+  "instrument": "EUR/USD",
+  "horizon": "1d",
+  "producer": "climatology/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 3466,
+  "n_eff": 3466,
+  "log_loss": "1.0979",
+  "brier": "0.6660",
+  "crps": "0.4573",
+  "pit_histogram": [
+   0,
+   1155,
+   86,
+   0,
+   209,
+   812,
+   0,
+   0,
+   1204,
+   0
+  ],
+  "posterior_mean": "0.3449",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0147",
+   "mce": "0.0147"
+  },
+  "calibration_flat": {
+   "ece": "0.0252",
+   "mce": "0.0406"
+  },
+  "calibration_down": {
+   "ece": "0.0105",
+   "mce": "0.0420"
+  },
+  "paired_n": 3466,
+  "skill_score": "0.0006",
+  "skill_z": "0.27",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "1d",
+  "producer": "mean_reversion/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3466,
+  "n_eff": 3466,
+  "log_loss": "1.0990",
+  "brier": "0.6667",
+  "crps": "0.4577",
+  "pit_histogram": [
+   0,
+   1184,
+   57,
+   0,
+   550,
+   471,
+   0,
+   116,
+   1088,
+   0
+  ],
+  "posterior_mean": "0.3593",
+  "lift": "-0.0802",
+  "lift_z": "-9.44",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0202",
+   "mce": "0.0476"
+  },
+  "calibration_flat": {
+   "ece": "0.0311",
+   "mce": "0.0943"
+  },
+  "calibration_down": {
+   "ece": "0.0064",
+   "mce": "0.0699"
+  },
+  "paired_n": 3466,
+  "skill_score": "-0.0010",
+  "skill_z": "-1.36",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "1d",
+  "producer": "momentum/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3466,
+  "n_eff": 3466,
+  "log_loss": "1.0984",
+  "brier": "0.6663",
+  "crps": "0.4575",
+  "pit_histogram": [
+   0,
+   1164,
+   77,
+   0,
+   471,
+   550,
+   0,
+   22,
+   1182,
+   0
+  ],
+  "posterior_mean": "0.3379",
+  "lift": "-0.0877",
+  "lift_z": "-10.33",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0146",
+   "mce": "0.0764"
+  },
+  "calibration_flat": {
+   "ece": "0.0283",
+   "mce": "0.0857"
+  },
+  "calibration_down": {
+   "ece": "0.0101",
+   "mce": "0.0629"
+  },
+  "paired_n": 3466,
+  "skill_score": "-0.0004",
+  "skill_z": "-0.94",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "1d",
+  "producer": "persistence/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3466,
+  "n_eff": 3466,
+  "log_loss": "1.0984",
+  "brier": "0.6663",
+  "crps": "0.4575",
+  "pit_histogram": [
+   0,
+   1164,
+   77,
+   0,
+   471,
+   550,
+   0,
+   22,
+   1182,
+   0
+  ],
+  "posterior_mean": "0.3379",
+  "lift": "-0.0877",
+  "lift_z": "-10.33",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0146",
+   "mce": "0.0764"
+  },
+  "calibration_flat": {
+   "ece": "0.0283",
+   "mce": "0.0857"
+  },
+  "calibration_down": {
+   "ece": "0.0101",
+   "mce": "0.0629"
+  },
+  "paired_n": 3466,
+  "skill_score": "-0.0004",
+  "skill_z": "-0.94",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "1d",
+  "producer": "random_walk/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 3466,
+  "n_eff": 3466,
+  "log_loss": "1.0986",
+  "brier": "0.6667",
+  "crps": "0.4574",
+  "pit_histogram": [
+   0,
+   1241,
+   0,
+   0,
+   1021,
+   0,
+   0,
+   0,
+   1204,
+   0
+  ],
+  "posterior_mean": "0.0003",
+  "lift": "-0.5747",
+  "lift_z": "-67.67",
+  "status": "INSUFFICIENT",
+  "calibration_up": {
+   "ece": "0.0140",
+   "mce": "0.0140"
+  },
+  "calibration_flat": {
+   "ece": "0.0388",
+   "mce": "0.0388"
+  },
+  "calibration_down": {
+   "ece": "0.0247",
+   "mce": "0.0247"
+  },
+  "baseline_beaten": null,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:mean_reversion_stretch",
+  "baseline_id": "climatology/2.0",
+  "n": 429,
+  "n_eff": 429,
+  "log_loss": "1.0888",
+  "brier": "0.6605",
+  "crps": "0.4723",
+  "pit_histogram": [
+   0,
+   133,
+   37,
+   0,
+   9,
+   97,
+   0,
+   0,
+   153,
+   0
+  ],
+  "posterior_mean": "0.3875",
+  "lift": "0.0769",
+  "lift_z": "3.19",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0110",
+   "mce": "0.0110"
+  },
+  "calibration_flat": {
+   "ece": "0.0187",
+   "mce": "0.0996"
+  },
+  "calibration_down": {
+   "ece": "0.0484",
+   "mce": "0.2654"
+  },
+  "paired_n": 429,
+  "skill_score": "-0.0050",
+  "skill_z": "-0.87",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:momentum_continuation",
+  "baseline_id": "climatology/2.0",
+  "n": 876,
+  "n_eff": 876,
+  "log_loss": "1.0946",
+  "brier": "0.6639",
+  "crps": "0.4643",
+  "pit_histogram": [
+   0,
+   327,
+   1,
+   0,
+   58,
+   181,
+   0,
+   44,
+   265,
+   0
+  ],
+  "posterior_mean": "0.3610",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0208",
+   "mce": "0.0500"
+  },
+  "calibration_flat": {
+   "ece": "0.0228",
+   "mce": "0.2700"
+  },
+  "calibration_down": {
+   "ece": "0.0021",
+   "mce": "0.2371"
+  },
+  "paired_n": 876,
+  "skill_score": "-0.0024",
+  "skill_z": "-1.21",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:trend_exhaustion",
+  "baseline_id": "climatology/2.0",
+  "n": 738,
+  "n_eff": 738,
+  "log_loss": "1.0979",
+  "brier": "0.6660",
+  "crps": "0.4644",
+  "pit_histogram": [
+   0,
+   275,
+   0,
+   0,
+   73,
+   131,
+   0,
+   85,
+   174,
+   0
+  ],
+  "posterior_mean": "0.3554",
+  "lift": "-0.0285",
+  "lift_z": "-1.55",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0357",
+   "mce": "0.1042"
+  },
+  "calibration_flat": {
+   "ece": "0.0304",
+   "mce": "0.0707"
+  },
+  "calibration_down": {
+   "ece": "0.0052",
+   "mce": "0.0052"
+  },
+  "paired_n": 738,
+  "skill_score": "-0.0055",
+  "skill_z": "-1.87",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:trend_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1702,
+  "n_eff": 1702,
+  "log_loss": "1.0996",
+  "brier": "0.6671",
+  "crps": "0.4550",
+  "pit_histogram": [
+   0,
+   576,
+   41,
+   0,
+   24,
+   491,
+   0,
+   6,
+   564,
+   0
+  ],
+  "posterior_mean": "0.3427",
+  "lift": "0.0417",
+  "lift_z": "3.44",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0138",
+   "mce": "0.0729"
+  },
+  "calibration_flat": {
+   "ece": "0.0362",
+   "mce": "0.1080"
+  },
+  "calibration_down": {
+   "ece": "0.0085",
+   "mce": "0.0673"
+  },
+  "paired_n": 1702,
+  "skill_score": "0.0008",
+  "skill_z": "0.95",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:volatility_compression",
+  "baseline_id": "climatology/2.0",
+  "n": 1834,
+  "n_eff": 1834,
+  "log_loss": "1.0929",
+  "brier": "0.6627",
+  "crps": "0.4675",
+  "pit_histogram": [
+   0,
+   688,
+   0,
+   0,
+   404,
+   78,
+   0,
+   175,
+   489,
+   0
+  ],
+  "posterior_mean": "0.3497",
+  "lift": "-0.1783",
+  "lift_z": "-15.27",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0305",
+   "mce": "0.1802"
+  },
+  "calibration_flat": {
+   "ece": "0.0267",
+   "mce": "0.0747"
+  },
+  "calibration_down": {
+   "ece": "0.0037",
+   "mce": "0.0037"
+  },
+  "paired_n": 1834,
+  "skill_score": "-0.0037",
+  "skill_z": "-1.87",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:volatility_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1632,
+  "n_eff": 1632,
+  "log_loss": "1.1028",
+  "brier": "0.6694",
+  "crps": "0.4471",
+  "pit_histogram": [
+   0,
+   466,
+   87,
+   0,
+   72,
+   467,
+   0,
+   0,
+   540,
+   0
+  ],
+  "posterior_mean": "0.3103",
+  "lift": "-0.0037",
+  "lift_z": "-0.30",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0051",
+   "mce": "0.0051"
+  },
+  "calibration_flat": {
+   "ece": "0.0259",
+   "mce": "0.0599"
+  },
+  "calibration_down": {
+   "ece": "0.0208",
+   "mce": "0.0560"
+  },
+  "paired_n": 1632,
+  "skill_score": "0.0048",
+  "skill_z": "2.44",
+  "beats_baseline": true,
+  "skill_verdict": "SKILL",
+  "baseline_beaten": true,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "3d",
+  "producer": "climatology/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 3464,
+  "n_eff": 1154,
+  "log_loss": "0.9864",
+  "brier": "0.6030",
+  "crps": "0.4929",
+  "pit_histogram": [
+   0,
+   0,
+   1556,
+   0,
+   0,
+   435,
+   0,
+   1448,
+   25,
+   0
+  ],
+  "posterior_mean": "0.4492",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0031",
+   "mce": "0.1136"
+  },
+  "calibration_flat": {
+   "ece": "0.0127",
+   "mce": "0.0432"
+  },
+  "calibration_down": {
+   "ece": "0.0158",
+   "mce": "0.0673"
+  },
+  "paired_n": 3464,
+  "skill_score": "0.1022",
+  "skill_z": "8.28",
+  "beats_baseline": true,
+  "skill_verdict": "SKILL",
+  "baseline_beaten": true,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "3d",
+  "producer": "mean_reversion/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3464,
+  "n_eff": 1154,
+  "log_loss": "0.9874",
+  "brier": "0.6033",
+  "crps": "0.4930",
+  "pit_histogram": [
+   0,
+   0,
+   1556,
+   0,
+   234,
+   201,
+   0,
+   1216,
+   257,
+   0
+  ],
+  "posterior_mean": "0.4567",
+  "lift": "-0.0600",
+  "lift_z": "-4.08",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0246",
+   "mce": "0.1912"
+  },
+  "calibration_flat": {
+   "ece": "0.0131",
+   "mce": "0.0422"
+  },
+  "calibration_down": {
+   "ece": "0.0059",
+   "mce": "0.0751"
+  },
+  "paired_n": 3464,
+  "skill_score": "-0.0011",
+  "skill_z": "-0.45",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "3d",
+  "producer": "momentum/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3464,
+  "n_eff": 1154,
+  "log_loss": "0.9866",
+  "brier": "0.6028",
+  "crps": "0.4926",
+  "pit_histogram": [
+   0,
+   0,
+   1556,
+   0,
+   140,
+   295,
+   0,
+   1281,
+   192,
+   0
+  ],
+  "posterior_mean": "0.4328",
+  "lift": "-0.0606",
+  "lift_z": "-4.12",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0051",
+   "mce": "0.0287"
+  },
+  "calibration_flat": {
+   "ece": "0.0126",
+   "mce": "0.0379"
+  },
+  "calibration_down": {
+   "ece": "0.0149",
+   "mce": "0.0512"
+  },
+  "paired_n": 3464,
+  "skill_score": "-0.0002",
+  "skill_z": "-0.11",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "3d",
+  "producer": "persistence/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3464,
+  "n_eff": 1154,
+  "log_loss": "0.9869",
+  "brier": "0.6033",
+  "crps": "0.4932",
+  "pit_histogram": [
+   0,
+   0,
+   1556,
+   0,
+   24,
+   411,
+   0,
+   1342,
+   131,
+   0
+  ],
+  "posterior_mean": "0.4406",
+  "lift": "-0.0167",
+  "lift_z": "-1.14",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0122",
+   "mce": "0.1089"
+  },
+  "calibration_flat": {
+   "ece": "0.0126",
+   "mce": "0.0360"
+  },
+  "calibration_down": {
+   "ece": "0.0157",
+   "mce": "0.0514"
+  },
+  "paired_n": 3464,
+  "skill_score": "-0.0006",
+  "skill_z": "-0.47",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "3d",
+  "producer": "random_walk/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 3464,
+  "n_eff": 1154,
+  "log_loss": "1.0986",
+  "brier": "0.6667",
+  "crps": "0.5137",
+  "pit_histogram": [
+   0,
+   1556,
+   0,
+   0,
+   435,
+   0,
+   0,
+   0,
+   1473,
+   0
+  ],
+  "posterior_mean": "0.0003",
+  "lift": "-0.5748",
+  "lift_z": "-39.05",
+  "status": "INSUFFICIENT",
+  "calibration_up": {
+   "ece": "0.0919",
+   "mce": "0.0919"
+  },
+  "calibration_flat": {
+   "ece": "0.2078",
+   "mce": "0.2078"
+  },
+  "calibration_down": {
+   "ece": "0.1159",
+   "mce": "0.1159"
+  },
+  "baseline_beaten": null,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:mean_reversion_stretch",
+  "baseline_id": "climatology/2.0",
+  "n": 429,
+  "n_eff": 143,
+  "log_loss": "0.9655",
+  "brier": "0.5941",
+  "crps": "0.4991",
+  "pit_histogram": [
+   0,
+   11,
+   189,
+   0,
+   8,
+   37,
+   0,
+   170,
+   14,
+   0
+  ],
+  "posterior_mean": "0.3991",
+  "lift": "-0.0932",
+  "lift_z": "-2.23",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0172",
+   "mce": "0.2391"
+  },
+  "calibration_flat": {
+   "ece": "0.0209",
+   "mce": "0.1215"
+  },
+  "calibration_down": {
+   "ece": "0.0169",
+   "mce": "0.1992"
+  },
+  "paired_n": 429,
+  "skill_score": "-0.0051",
+  "skill_z": "-0.57",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:momentum_continuation",
+  "baseline_id": "climatology/2.0",
+  "n": 875,
+  "n_eff": 291,
+  "log_loss": "1.0022",
+  "brier": "0.6108",
+  "crps": "0.4926",
+  "pit_histogram": [
+   0,
+   0,
+   394,
+   0,
+   27,
+   92,
+   0,
+   362,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4310",
+  "lift": "-0.0537",
+  "lift_z": "-1.83",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0181",
+   "mce": "0.1397"
+  },
+  "calibration_flat": {
+   "ece": "0.0176",
+   "mce": "0.0452"
+  },
+  "calibration_down": {
+   "ece": "0.0005",
+   "mce": "0.0005"
+  },
+  "paired_n": 875,
+  "skill_score": "-0.0016",
+  "skill_z": "-0.40",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:trend_exhaustion",
+  "baseline_id": "climatology/2.0",
+  "n": 736,
+  "n_eff": 245,
+  "log_loss": "1.0248",
+  "brier": "0.6226",
+  "crps": "0.4889",
+  "pit_histogram": [
+   0,
+   0,
+   334,
+   0,
+   0,
+   116,
+   0,
+   32,
+   254,
+   0
+  ],
+  "posterior_mean": "0.4485",
+  "lift": "-0.0054",
+  "lift_z": "-0.17",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0320",
+   "mce": "0.1090"
+  },
+  "calibration_flat": {
+   "ece": "0.0065",
+   "mce": "0.0806"
+  },
+  "calibration_down": {
+   "ece": "0.0053",
+   "mce": "0.0953"
+  },
+  "paired_n": 736,
+  "skill_score": "0.0049",
+  "skill_z": "0.61",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:trend_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1700,
+  "n_eff": 566,
+  "log_loss": "1.0140",
+  "brier": "0.6168",
+  "crps": "0.4899",
+  "pit_histogram": [
+   0,
+   0,
+   760,
+   0,
+   0,
+   252,
+   0,
+   372,
+   316,
+   0
+  ],
+  "posterior_mean": "0.4471",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0308",
+   "mce": "0.0366"
+  },
+  "calibration_flat": {
+   "ece": "0.0166",
+   "mce": "0.0768"
+  },
+  "calibration_down": {
+   "ece": "0.0165",
+   "mce": "0.1820"
+  },
+  "paired_n": 1700,
+  "skill_score": "0.0022",
+  "skill_z": "0.76",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:volatility_compression",
+  "baseline_id": "climatology/2.0",
+  "n": 1832,
+  "n_eff": 610,
+  "log_loss": "0.9960",
+  "brier": "0.6091",
+  "crps": "0.4949",
+  "pit_histogram": [
+   0,
+   20,
+   799,
+   0,
+   96,
+   144,
+   0,
+   773,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4128",
+  "lift": "-0.0879",
+  "lift_z": "-4.34",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0172",
+   "mce": "0.3002"
+  },
+  "calibration_flat": {
+   "ece": "0.0077",
+   "mce": "0.0480"
+  },
+  "calibration_down": {
+   "ece": "0.0095",
+   "mce": "0.3671"
+  },
+  "paired_n": 1832,
+  "skill_score": "-0.0018",
+  "skill_z": "-0.61",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:volatility_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1632,
+  "n_eff": 544,
+  "log_loss": "0.9821",
+  "brier": "0.6010",
+  "crps": "0.4952",
+  "pit_histogram": [
+   0,
+   0,
+   737,
+   0,
+   0,
+   194,
+   1,
+   643,
+   57,
+   0
+  ],
+  "posterior_mean": "0.4517",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0089",
+   "mce": "0.0717"
+  },
+  "calibration_flat": {
+   "ece": "0.0174",
+   "mce": "0.0276"
+  },
+  "calibration_down": {
+   "ece": "0.0263",
+   "mce": "0.1046"
+  },
+  "paired_n": 1632,
+  "skill_score": "-0.0046",
+  "skill_z": "-1.94",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "5d",
+  "producer": "climatology/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 3462,
+  "n_eff": 692,
+  "log_loss": "0.9196",
+  "brier": "0.5724",
+  "crps": "0.4982",
+  "pit_histogram": [
+   0,
+   0,
+   1611,
+   0,
+   20,
+   259,
+   0,
+   1562,
+   10,
+   0
+  ],
+  "posterior_mean": "0.4506",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0046",
+   "mce": "0.3751"
+  },
+  "calibration_flat": {
+   "ece": "0.0051",
+   "mce": "0.0051"
+  },
+  "calibration_down": {
+   "ece": "0.0096",
+   "mce": "0.0716"
+  },
+  "paired_n": 3462,
+  "skill_score": "0.1630",
+  "skill_z": "9.50",
+  "beats_baseline": true,
+  "skill_verdict": "SKILL",
+  "baseline_beaten": true,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "5d",
+  "producer": "mean_reversion/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3462,
+  "n_eff": 692,
+  "log_loss": "0.9213",
+  "brier": "0.5735",
+  "crps": "0.4993",
+  "pit_histogram": [
+   0,
+   45,
+   1566,
+   0,
+   146,
+   133,
+   0,
+   1565,
+   7,
+   0
+  ],
+  "posterior_mean": "0.4734",
+  "lift": "-0.0130",
+  "lift_z": "-0.68",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0114",
+   "mce": "0.6039"
+  },
+  "calibration_flat": {
+   "ece": "0.0059",
+   "mce": "0.0059"
+  },
+  "calibration_down": {
+   "ece": "0.0156",
+   "mce": "0.1835"
+  },
+  "paired_n": 3462,
+  "skill_score": "-0.0018",
+  "skill_z": "-0.55",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "5d",
+  "producer": "momentum/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3462,
+  "n_eff": 692,
+  "log_loss": "0.9203",
+  "brier": "0.5727",
+  "crps": "0.4984",
+  "pit_histogram": [
+   0,
+   0,
+   1611,
+   0,
+   109,
+   170,
+   0,
+   1559,
+   13,
+   0
+  ],
+  "posterior_mean": "0.4685",
+  "lift": "-0.0069",
+  "lift_z": "-0.36",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0026",
+   "mce": "0.1315"
+  },
+  "calibration_flat": {
+   "ece": "0.0049",
+   "mce": "0.0049"
+  },
+  "calibration_down": {
+   "ece": "0.0102",
+   "mce": "0.1159"
+  },
+  "paired_n": 3462,
+  "skill_score": "-0.0007",
+  "skill_z": "-0.49",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "5d",
+  "producer": "persistence/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3462,
+  "n_eff": 692,
+  "log_loss": "0.9206",
+  "brier": "0.5729",
+  "crps": "0.4986",
+  "pit_histogram": [
+   0,
+   0,
+   1611,
+   0,
+   54,
+   225,
+   0,
+   1542,
+   30,
+   0
+  ],
+  "posterior_mean": "0.4443",
+  "lift": "-0.0165",
+  "lift_z": "-0.87",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0046",
+   "mce": "0.1403"
+  },
+  "calibration_flat": {
+   "ece": "0.0059",
+   "mce": "0.1032"
+  },
+  "calibration_down": {
+   "ece": "0.0095",
+   "mce": "0.0860"
+  },
+  "paired_n": 3462,
+  "skill_score": "-0.0011",
+  "skill_z": "-0.63",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "5d",
+  "producer": "random_walk/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 3462,
+  "n_eff": 692,
+  "log_loss": "1.0986",
+  "brier": "0.6667",
+  "crps": "0.5287",
+  "pit_histogram": [
+   0,
+   1611,
+   0,
+   0,
+   279,
+   0,
+   0,
+   0,
+   1572,
+   0
+  ],
+  "posterior_mean": "0.0003",
+  "lift": "-0.5243",
+  "lift_z": "-27.58",
+  "status": "INSUFFICIENT",
+  "calibration_up": {
+   "ece": "0.1207",
+   "mce": "0.1207"
+  },
+  "calibration_flat": {
+   "ece": "0.2527",
+   "mce": "0.2527"
+  },
+  "calibration_down": {
+   "ece": "0.1320",
+   "mce": "0.1320"
+  },
+  "baseline_beaten": null,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:mean_reversion_stretch",
+  "baseline_id": "climatology/2.0",
+  "n": 428,
+  "n_eff": 85,
+  "log_loss": "0.8992",
+  "brier": "0.5658",
+  "crps": "0.5042",
+  "pit_histogram": [
+   0,
+   0,
+   193,
+   0,
+   13,
+   15,
+   0,
+   204,
+   3,
+   0
+  ],
+  "posterior_mean": "0.4349",
+  "lift": "-0.0164",
+  "lift_z": "-0.30",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0256",
+   "mce": "0.6190"
+  },
+  "calibration_flat": {
+   "ece": "0.0066",
+   "mce": "0.1050"
+  },
+  "calibration_down": {
+   "ece": "0.0280",
+   "mce": "0.1897"
+  },
+  "paired_n": 428,
+  "skill_score": "-0.0077",
+  "skill_z": "-0.96",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:momentum_continuation",
+  "baseline_id": "climatology/2.0",
+  "n": 875,
+  "n_eff": 175,
+  "log_loss": "0.9317",
+  "brier": "0.5777",
+  "crps": "0.4981",
+  "pit_histogram": [
+   0,
+   0,
+   420,
+   0,
+   5,
+   71,
+   0,
+   379,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4595",
+  "lift": "-0.0023",
+  "lift_z": "-0.06",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0066",
+   "mce": "0.2651"
+  },
+  "calibration_flat": {
+   "ece": "0.0055",
+   "mce": "0.1042"
+  },
+  "calibration_down": {
+   "ece": "0.0170",
+   "mce": "0.1211"
+  },
+  "paired_n": 875,
+  "skill_score": "-0.0012",
+  "skill_z": "-0.27",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:trend_exhaustion",
+  "baseline_id": "climatology/2.0",
+  "n": 736,
+  "n_eff": 147,
+  "log_loss": "0.9205",
+  "brier": "0.5734",
+  "crps": "0.5004",
+  "pit_histogram": [
+   0,
+   0,
+   349,
+   0,
+   8,
+   50,
+   0,
+   319,
+   10,
+   0
+  ],
+  "posterior_mean": "0.4377",
+  "lift": "-0.0177",
+  "lift_z": "-0.43",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0090",
+   "mce": "0.5000"
+  },
+  "calibration_flat": {
+   "ece": "0.0075",
+   "mce": "0.0590"
+  },
+  "calibration_down": {
+   "ece": "0.0192",
+   "mce": "0.0632"
+  },
+  "paired_n": 736,
+  "skill_score": "-0.0050",
+  "skill_z": "-1.08",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:trend_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1700,
+  "n_eff": 340,
+  "log_loss": "0.9371",
+  "brier": "0.5806",
+  "crps": "0.4985",
+  "pit_histogram": [
+   0,
+   4,
+   783,
+   0,
+   24,
+   129,
+   0,
+   760,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4172",
+  "lift": "-0.0418",
+  "lift_z": "-1.54",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0134",
+   "mce": "0.1132"
+  },
+  "calibration_flat": {
+   "ece": "0.0153",
+   "mce": "0.0153"
+  },
+  "calibration_down": {
+   "ece": "0.0048",
+   "mce": "0.6023"
+  },
+  "paired_n": 1700,
+  "skill_score": "-0.0013",
+  "skill_z": "-0.38",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:volatility_compression",
+  "baseline_id": "climatology/2.0",
+  "n": 1830,
+  "n_eff": 366,
+  "log_loss": "0.9146",
+  "brier": "0.5710",
+  "crps": "0.5002",
+  "pit_histogram": [
+   0,
+   3,
+   849,
+   0,
+   92,
+   48,
+   0,
+   838,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4116",
+  "lift": "-0.0847",
+  "lift_z": "-3.24",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0099",
+   "mce": "0.1963"
+  },
+  "calibration_flat": {
+   "ece": "0.0019",
+   "mce": "0.1000"
+  },
+  "calibration_down": {
+   "ece": "0.0080",
+   "mce": "0.6225"
+  },
+  "paired_n": 1830,
+  "skill_score": "-0.0021",
+  "skill_z": "-0.72",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "EUR/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:volatility_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1632,
+  "n_eff": 326,
+  "log_loss": "0.9291",
+  "brier": "0.5769",
+  "crps": "0.4988",
+  "pit_histogram": [
+   0,
+   0,
+   759,
+   0,
+   22,
+   117,
+   0,
+   734,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4351",
+  "lift": "-0.0233",
+  "lift_z": "-0.84",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0015",
+   "mce": "0.5033"
+  },
+  "calibration_flat": {
+   "ece": "0.0091",
+   "mce": "0.0091"
+  },
+  "calibration_down": {
+   "ece": "0.0088",
+   "mce": "0.0612"
+  },
+  "paired_n": 1632,
+  "skill_score": "-0.0019",
+  "skill_z": "-0.79",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "1d",
+  "producer": "climatology/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 3461,
+  "n_eff": 3461,
+  "log_loss": "1.0879",
+  "brier": "0.6598",
+  "crps": "0.4658",
+  "pit_histogram": [
+   0,
+   1049,
+   219,
+   0,
+   346,
+   564,
+   0,
+   0,
+   1283,
+   0
+  ],
+  "posterior_mean": "0.3586",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0014",
+   "mce": "0.0014"
+  },
+  "calibration_flat": {
+   "ece": "0.0187",
+   "mce": "0.0187"
+  },
+  "calibration_down": {
+   "ece": "0.0174",
+   "mce": "0.0202"
+  },
+  "paired_n": 3461,
+  "skill_score": "0.0098",
+  "skill_z": "3.23",
+  "beats_baseline": true,
+  "skill_verdict": "SKILL",
+  "baseline_beaten": true,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "1d",
+  "producer": "mean_reversion/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3461,
+  "n_eff": 3461,
+  "log_loss": "1.0886",
+  "brier": "0.6603",
+  "crps": "0.4661",
+  "pit_histogram": [
+   0,
+   1090,
+   178,
+   0,
+   447,
+   463,
+   0,
+   111,
+   1172,
+   0
+  ],
+  "posterior_mean": "0.3696",
+  "lift": "-0.0170",
+  "lift_z": "-2.01",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0044",
+   "mce": "0.7009"
+  },
+  "calibration_flat": {
+   "ece": "0.0177",
+   "mce": "0.1488"
+  },
+  "calibration_down": {
+   "ece": "0.0134",
+   "mce": "0.0487"
+  },
+  "paired_n": 3461,
+  "skill_score": "-0.0007",
+  "skill_z": "-0.90",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "1d",
+  "producer": "momentum/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3461,
+  "n_eff": 3461,
+  "log_loss": "1.0887",
+  "brier": "0.6603",
+  "crps": "0.4662",
+  "pit_histogram": [
+   0,
+   1085,
+   183,
+   0,
+   389,
+   521,
+   0,
+   0,
+   1283,
+   0
+  ],
+  "posterior_mean": "0.3471",
+  "lift": "-0.0274",
+  "lift_z": "-3.23",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0020",
+   "mce": "0.0020"
+  },
+  "calibration_flat": {
+   "ece": "0.0187",
+   "mce": "0.3008"
+  },
+  "calibration_down": {
+   "ece": "0.0167",
+   "mce": "0.0395"
+  },
+  "paired_n": 3461,
+  "skill_score": "-0.0008",
+  "skill_z": "-1.98",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "1d",
+  "producer": "persistence/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3461,
+  "n_eff": 3461,
+  "log_loss": "1.0887",
+  "brier": "0.6603",
+  "crps": "0.4662",
+  "pit_histogram": [
+   0,
+   1085,
+   183,
+   0,
+   389,
+   521,
+   0,
+   0,
+   1283,
+   0
+  ],
+  "posterior_mean": "0.3471",
+  "lift": "-0.0274",
+  "lift_z": "-3.23",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0020",
+   "mce": "0.0020"
+  },
+  "calibration_flat": {
+   "ece": "0.0187",
+   "mce": "0.3008"
+  },
+  "calibration_down": {
+   "ece": "0.0167",
+   "mce": "0.0395"
+  },
+  "paired_n": 3461,
+  "skill_score": "-0.0008",
+  "skill_z": "-1.98",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "1d",
+  "producer": "random_walk/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 3461,
+  "n_eff": 3461,
+  "log_loss": "1.0986",
+  "brier": "0.6667",
+  "crps": "0.4679",
+  "pit_histogram": [
+   0,
+   1268,
+   0,
+   0,
+   910,
+   0,
+   0,
+   0,
+   1283,
+   0
+  ],
+  "posterior_mean": "0.0003",
+  "lift": "-0.5175",
+  "lift_z": "-60.89",
+  "status": "INSUFFICIENT",
+  "calibration_up": {
+   "ece": "0.0374",
+   "mce": "0.0374"
+  },
+  "calibration_flat": {
+   "ece": "0.0704",
+   "mce": "0.0704"
+  },
+  "calibration_down": {
+   "ece": "0.0330",
+   "mce": "0.0330"
+  },
+  "baseline_beaten": null,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:mean_reversion_stretch",
+  "baseline_id": "climatology/2.0",
+  "n": 435,
+  "n_eff": 435,
+  "log_loss": "1.0854",
+  "brier": "0.6585",
+  "crps": "0.4739",
+  "pit_histogram": [
+   0,
+   144,
+   22,
+   0,
+   6,
+   99,
+   0,
+   0,
+   164,
+   0
+  ],
+  "posterior_mean": "0.3570",
+  "lift": "0.0299",
+  "lift_z": "1.25",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0198",
+   "mce": "0.0897"
+  },
+  "calibration_flat": {
+   "ece": "0.0105",
+   "mce": "0.0688"
+  },
+  "calibration_down": {
+   "ece": "0.0145",
+   "mce": "0.0783"
+  },
+  "paired_n": 435,
+  "skill_score": "-0.0067",
+  "skill_z": "-1.86",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:momentum_continuation",
+  "baseline_id": "climatology/2.0",
+  "n": 853,
+  "n_eff": 853,
+  "log_loss": "1.0846",
+  "brier": "0.6578",
+  "crps": "0.4709",
+  "pit_histogram": [
+   0,
+   254,
+   63,
+   0,
+   112,
+   99,
+   0,
+   0,
+   325,
+   0
+  ],
+  "posterior_mean": "0.3731",
+  "lift": "-0.0481",
+  "lift_z": "-2.81",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0065",
+   "mce": "0.2754"
+  },
+  "calibration_flat": {
+   "ece": "0.0165",
+   "mce": "0.8022"
+  },
+  "calibration_down": {
+   "ece": "0.0178",
+   "mce": "0.0537"
+  },
+  "paired_n": 853,
+  "skill_score": "-0.0027",
+  "skill_z": "-2.04",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:trend_exhaustion",
+  "baseline_id": "climatology/2.0",
+  "n": 678,
+  "n_eff": 678,
+  "log_loss": "1.0864",
+  "brier": "0.6590",
+  "crps": "0.4703",
+  "pit_histogram": [
+   0,
+   246,
+   0,
+   0,
+   147,
+   23,
+   0,
+   1,
+   261,
+   0
+  ],
+  "posterior_mean": "0.3794",
+  "lift": "-0.1180",
+  "lift_z": "-6.14",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0129",
+   "mce": "0.2648"
+  },
+  "calibration_flat": {
+   "ece": "0.0099",
+   "mce": "0.1472"
+  },
+  "calibration_down": {
+   "ece": "0.0024",
+   "mce": "0.0024"
+  },
+  "paired_n": 678,
+  "skill_score": "-0.0017",
+  "skill_z": "-0.54",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:trend_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1703,
+  "n_eff": 1703,
+  "log_loss": "1.0901",
+  "brier": "0.6612",
+  "crps": "0.4651",
+  "pit_histogram": [
+   0,
+   601,
+   15,
+   0,
+   127,
+   328,
+   0,
+   0,
+   632,
+   0
+  ],
+  "posterior_mean": "0.3507",
+  "lift": "-0.0065",
+  "lift_z": "-0.53",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0036",
+   "mce": "0.0036"
+  },
+  "calibration_flat": {
+   "ece": "0.0100",
+   "mce": "0.0100"
+  },
+  "calibration_down": {
+   "ece": "0.0136",
+   "mce": "0.1143"
+  },
+  "paired_n": 1703,
+  "skill_score": "0.0004",
+  "skill_z": "0.44",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:volatility_compression",
+  "baseline_id": "climatology/2.0",
+  "n": 1757,
+  "n_eff": 1757,
+  "log_loss": "1.0787",
+  "brier": "0.6541",
+  "crps": "0.4722",
+  "pit_histogram": [
+   0,
+   609,
+   46,
+   0,
+   327,
+   92,
+   0,
+   129,
+   554,
+   0
+  ],
+  "posterior_mean": "0.3633",
+  "lift": "-0.0945",
+  "lift_z": "-7.92",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0068",
+   "mce": "0.0287"
+  },
+  "calibration_flat": {
+   "ece": "0.0120",
+   "mce": "0.0120"
+  },
+  "calibration_down": {
+   "ece": "0.0073",
+   "mce": "0.0342"
+  },
+  "paired_n": 1757,
+  "skill_score": "-0.0008",
+  "skill_z": "-0.61",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:volatility_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1704,
+  "n_eff": 1704,
+  "log_loss": "1.0959",
+  "brier": "0.6649",
+  "crps": "0.4594",
+  "pit_histogram": [
+   0,
+   549,
+   64,
+   0,
+   43,
+   448,
+   0,
+   0,
+   600,
+   0
+  ],
+  "posterior_mean": "0.3476",
+  "lift": "0.0751",
+  "lift_z": "6.20",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0041",
+   "mce": "0.0041"
+  },
+  "calibration_flat": {
+   "ece": "0.0230",
+   "mce": "0.1836"
+  },
+  "calibration_down": {
+   "ece": "0.0157",
+   "mce": "0.0530"
+  },
+  "paired_n": 1704,
+  "skill_score": "0.0021",
+  "skill_z": "1.52",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "3d",
+  "producer": "climatology/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 3459,
+  "n_eff": 1153,
+  "log_loss": "0.9634",
+  "brier": "0.5922",
+  "crps": "0.4950",
+  "pit_histogram": [
+   0,
+   0,
+   1527,
+   0,
+   56,
+   321,
+   0,
+   1550,
+   5,
+   0
+  ],
+  "posterior_mean": "0.4366",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0106",
+   "mce": "0.6012"
+  },
+  "calibration_flat": {
+   "ece": "0.0117",
+   "mce": "0.0139"
+  },
+  "calibration_down": {
+   "ece": "0.0223",
+   "mce": "0.1116"
+  },
+  "paired_n": 3459,
+  "skill_score": "0.1230",
+  "skill_z": "9.57",
+  "beats_baseline": true,
+  "skill_verdict": "SKILL",
+  "baseline_beaten": true,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "3d",
+  "producer": "mean_reversion/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3459,
+  "n_eff": 1153,
+  "log_loss": "0.9654",
+  "brier": "0.5933",
+  "crps": "0.4959",
+  "pit_histogram": [
+   0,
+   0,
+   1527,
+   0,
+   182,
+   193,
+   2,
+   1399,
+   156,
+   0
+  ],
+  "posterior_mean": "0.4499",
+  "lift": "-0.0225",
+  "lift_z": "-1.53",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0137",
+   "mce": "0.1627"
+  },
+  "calibration_flat": {
+   "ece": "0.0129",
+   "mce": "0.0180"
+  },
+  "calibration_down": {
+   "ece": "0.0226",
+   "mce": "0.3962"
+  },
+  "paired_n": 3459,
+  "skill_score": "-0.0020",
+  "skill_z": "-0.95",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "3d",
+  "producer": "momentum/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3459,
+  "n_eff": 1153,
+  "log_loss": "0.9646",
+  "brier": "0.5928",
+  "crps": "0.4955",
+  "pit_histogram": [
+   0,
+   0,
+   1527,
+   0,
+   58,
+   319,
+   0,
+   1546,
+   9,
+   0
+  ],
+  "posterior_mean": "0.4337",
+  "lift": "-0.0046",
+  "lift_z": "-0.31",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0097",
+   "mce": "0.6028"
+  },
+  "calibration_flat": {
+   "ece": "0.0116",
+   "mce": "0.0195"
+  },
+  "calibration_down": {
+   "ece": "0.0213",
+   "mce": "0.1014"
+  },
+  "paired_n": 3459,
+  "skill_score": "-0.0012",
+  "skill_z": "-1.06",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "3d",
+  "producer": "persistence/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3459,
+  "n_eff": 1153,
+  "log_loss": "0.9643",
+  "brier": "0.5926",
+  "crps": "0.4954",
+  "pit_histogram": [
+   0,
+   0,
+   1527,
+   0,
+   150,
+   227,
+   0,
+   1474,
+   81,
+   0
+  ],
+  "posterior_mean": "0.4340",
+  "lift": "-0.0295",
+  "lift_z": "-2.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0098",
+   "mce": "0.0651"
+  },
+  "calibration_flat": {
+   "ece": "0.0116",
+   "mce": "0.0154"
+  },
+  "calibration_down": {
+   "ece": "0.0214",
+   "mce": "0.0311"
+  },
+  "paired_n": 3459,
+  "skill_score": "-0.0009",
+  "skill_z": "-0.66",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "3d",
+  "producer": "random_walk/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 3459,
+  "n_eff": 1153,
+  "log_loss": "1.0986",
+  "brier": "0.6667",
+  "crps": "0.5192",
+  "pit_histogram": [
+   0,
+   1527,
+   0,
+   0,
+   377,
+   0,
+   0,
+   0,
+   1555,
+   0
+  ],
+  "posterior_mean": "0.0003",
+  "lift": "-0.5282",
+  "lift_z": "-35.87",
+  "status": "INSUFFICIENT",
+  "calibration_up": {
+   "ece": "0.1162",
+   "mce": "0.1162"
+  },
+  "calibration_flat": {
+   "ece": "0.2243",
+   "mce": "0.2243"
+  },
+  "calibration_down": {
+   "ece": "0.1081",
+   "mce": "0.1081"
+  },
+  "baseline_beaten": null,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:mean_reversion_stretch",
+  "baseline_id": "climatology/2.0",
+  "n": 433,
+  "n_eff": 144,
+  "log_loss": "0.9708",
+  "brier": "0.5958",
+  "crps": "0.4999",
+  "pit_histogram": [
+   0,
+   0,
+   194,
+   0,
+   15,
+   31,
+   0,
+   175,
+   18,
+   0
+  ],
+  "posterior_mean": "0.3954",
+  "lift": "-0.0647",
+  "lift_z": "-1.55",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0237",
+   "mce": "0.2660"
+  },
+  "calibration_flat": {
+   "ece": "0.0312",
+   "mce": "0.0410"
+  },
+  "calibration_down": {
+   "ece": "0.0269",
+   "mce": "0.6144"
+  },
+  "paired_n": 433,
+  "skill_score": "-0.0132",
+  "skill_z": "-1.36",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:momentum_continuation",
+  "baseline_id": "climatology/2.0",
+  "n": 853,
+  "n_eff": 284,
+  "log_loss": "0.9686",
+  "brier": "0.5941",
+  "crps": "0.4939",
+  "pit_histogram": [
+   0,
+   2,
+   350,
+   0,
+   71,
+   25,
+   0,
+   386,
+   19,
+   0
+  ],
+  "posterior_mean": "0.4538",
+  "lift": "-0.0234",
+  "lift_z": "-0.79",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0243",
+   "mce": "0.0522"
+  },
+  "calibration_flat": {
+   "ece": "0.0049",
+   "mce": "0.0698"
+  },
+  "calibration_down": {
+   "ece": "0.0243",
+   "mce": "0.2696"
+  },
+  "paired_n": 853,
+  "skill_score": "0.0020",
+  "skill_z": "0.40",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:trend_exhaustion",
+  "baseline_id": "climatology/2.0",
+  "n": 676,
+  "n_eff": 225,
+  "log_loss": "0.9639",
+  "brier": "0.5924",
+  "crps": "0.4967",
+  "pit_histogram": [
+   0,
+   51,
+   233,
+   0,
+   71,
+   1,
+   0,
+   320,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4631",
+  "lift": "-0.0355",
+  "lift_z": "-1.07",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0179",
+   "mce": "0.0479"
+  },
+  "calibration_flat": {
+   "ece": "0.0257",
+   "mce": "0.0379"
+  },
+  "calibration_down": {
+   "ece": "0.0265",
+   "mce": "0.1019"
+  },
+  "paired_n": 676,
+  "skill_score": "-0.0025",
+  "skill_z": "-0.29",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:trend_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1701,
+  "n_eff": 567,
+  "log_loss": "0.9617",
+  "brier": "0.5912",
+  "crps": "0.4954",
+  "pit_histogram": [
+   0,
+   0,
+   727,
+   0,
+   116,
+   66,
+   0,
+   767,
+   25,
+   0
+  ],
+  "posterior_mean": "0.4621",
+  "lift": "-0.0153",
+  "lift_z": "-0.73",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0179",
+   "mce": "0.0605"
+  },
+  "calibration_flat": {
+   "ece": "0.0156",
+   "mce": "0.0204"
+  },
+  "calibration_down": {
+   "ece": "0.0334",
+   "mce": "0.0431"
+  },
+  "paired_n": 1701,
+  "skill_score": "-0.0010",
+  "skill_z": "-0.48",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:volatility_compression",
+  "baseline_id": "climatology/2.0",
+  "n": 1755,
+  "n_eff": 585,
+  "log_loss": "0.9668",
+  "brier": "0.5941",
+  "crps": "0.4956",
+  "pit_histogram": [
+   0,
+   0,
+   766,
+   0,
+   162,
+   32,
+   0,
+   795,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4269",
+  "lift": "-0.0809",
+  "lift_z": "-3.91",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0042",
+   "mce": "0.0042"
+  },
+  "calibration_flat": {
+   "ece": "0.0112",
+   "mce": "0.0152"
+  },
+  "calibration_down": {
+   "ece": "0.0069",
+   "mce": "0.0069"
+  },
+  "paired_n": 1755,
+  "skill_score": "-0.0006",
+  "skill_z": "-0.28",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:volatility_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1704,
+  "n_eff": 568,
+  "log_loss": "0.9630",
+  "brier": "0.5923",
+  "crps": "0.4963",
+  "pit_histogram": [
+   0,
+   0,
+   761,
+   0,
+   0,
+   183,
+   0,
+   697,
+   63,
+   0
+  ],
+  "posterior_mean": "0.4402",
+  "lift": "0.0147",
+  "lift_z": "0.70",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0215",
+   "mce": "0.0672"
+  },
+  "calibration_flat": {
+   "ece": "0.0128",
+   "mce": "0.0183"
+  },
+  "calibration_down": {
+   "ece": "0.0343",
+   "mce": "0.0451"
+  },
+  "paired_n": 1704,
+  "skill_score": "-0.0026",
+  "skill_z": "-1.26",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "5d",
+  "producer": "climatology/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 3457,
+  "n_eff": 691,
+  "log_loss": "0.9325",
+  "brier": "0.5781",
+  "crps": "0.4976",
+  "pit_histogram": [
+   0,
+   0,
+   1596,
+   0,
+   10,
+   295,
+   0,
+   1556,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4420",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0006",
+   "mce": "0.0006"
+  },
+  "calibration_flat": {
+   "ece": "0.0101",
+   "mce": "0.0101"
+  },
+  "calibration_down": {
+   "ece": "0.0095",
+   "mce": "0.0095"
+  },
+  "paired_n": 3457,
+  "skill_score": "0.1512",
+  "skill_z": "8.67",
+  "beats_baseline": true,
+  "skill_verdict": "SKILL",
+  "baseline_beaten": true,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "5d",
+  "producer": "mean_reversion/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3457,
+  "n_eff": 691,
+  "log_loss": "0.9367",
+  "brier": "0.5814",
+  "crps": "0.5007",
+  "pit_histogram": [
+   0,
+   93,
+   1468,
+   41,
+   149,
+   125,
+   34,
+   1305,
+   242,
+   0
+  ],
+  "posterior_mean": "0.4602",
+  "lift": "-0.0231",
+  "lift_z": "-1.22",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0238",
+   "mce": "0.1811"
+  },
+  "calibration_flat": {
+   "ece": "0.0095",
+   "mce": "0.1000"
+  },
+  "calibration_down": {
+   "ece": "0.0260",
+   "mce": "0.7023"
+  },
+  "paired_n": 3457,
+  "skill_score": "-0.0045",
+  "skill_z": "-0.98",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "5d",
+  "producer": "momentum/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3457,
+  "n_eff": 691,
+  "log_loss": "0.9340",
+  "brier": "0.5791",
+  "crps": "0.4985",
+  "pit_histogram": [
+   0,
+   0,
+   1596,
+   0,
+   20,
+   285,
+   0,
+   1556,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4316",
+  "lift": "-0.0145",
+  "lift_z": "-0.76",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0016",
+   "mce": "0.0016"
+  },
+  "calibration_flat": {
+   "ece": "0.0098",
+   "mce": "0.0098"
+  },
+  "calibration_down": {
+   "ece": "0.0083",
+   "mce": "0.5013"
+  },
+  "paired_n": 3457,
+  "skill_score": "-0.0015",
+  "skill_z": "-1.78",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "5d",
+  "producer": "persistence/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 3457,
+  "n_eff": 691,
+  "log_loss": "0.9331",
+  "brier": "0.5784",
+  "crps": "0.4978",
+  "pit_histogram": [
+   0,
+   0,
+   1596,
+   0,
+   138,
+   167,
+   0,
+   1533,
+   23,
+   0
+  ],
+  "posterior_mean": "0.4579",
+  "lift": "-0.0214",
+  "lift_z": "-1.13",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0053",
+   "mce": "0.1495"
+  },
+  "calibration_flat": {
+   "ece": "0.0101",
+   "mce": "0.0101"
+  },
+  "calibration_down": {
+   "ece": "0.0087",
+   "mce": "0.0754"
+  },
+  "paired_n": 3457,
+  "skill_score": "-0.0006",
+  "skill_z": "-0.27",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "5d",
+  "producer": "random_walk/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 3457,
+  "n_eff": 691,
+  "log_loss": "1.0986",
+  "brier": "0.6667",
+  "crps": "0.5261",
+  "pit_histogram": [
+   0,
+   1596,
+   0,
+   0,
+   305,
+   0,
+   0,
+   0,
+   1556,
+   0
+  ],
+  "posterior_mean": "0.0003",
+  "lift": "-0.5268",
+  "lift_z": "-27.69",
+  "status": "INSUFFICIENT",
+  "calibration_up": {
+   "ece": "0.1168",
+   "mce": "0.1168"
+  },
+  "calibration_flat": {
+   "ece": "0.2451",
+   "mce": "0.2451"
+  },
+  "calibration_down": {
+   "ece": "0.1283",
+   "mce": "0.1283"
+  },
+  "baseline_beaten": null,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:mean_reversion_stretch",
+  "baseline_id": "climatology/2.0",
+  "n": 431,
+  "n_eff": 86,
+  "log_loss": "0.9445",
+  "brier": "0.5839",
+  "crps": "0.4992",
+  "pit_histogram": [
+   0,
+   0,
+   210,
+   0,
+   0,
+   40,
+   0,
+   169,
+   12,
+   0
+  ],
+  "posterior_mean": "0.4873",
+  "lift": "0.0371",
+  "lift_z": "0.69",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0274",
+   "mce": "0.3444"
+  },
+  "calibration_flat": {
+   "ece": "0.0105",
+   "mce": "0.0180"
+  },
+  "calibration_down": {
+   "ece": "0.0315",
+   "mce": "0.0658"
+  },
+  "paired_n": 431,
+  "skill_score": "-0.0045",
+  "skill_z": "-0.45",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:momentum_continuation",
+  "baseline_id": "climatology/2.0",
+  "n": 853,
+  "n_eff": 170,
+  "log_loss": "0.9577",
+  "brier": "0.5894",
+  "crps": "0.4966",
+  "pit_histogram": [
+   0,
+   0,
+   366,
+   0,
+   73,
+   15,
+   0,
+   397,
+   2,
+   0
+  ],
+  "posterior_mean": "0.3965",
+  "lift": "-0.0914",
+  "lift_z": "-2.38",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0028",
+   "mce": "0.6020"
+  },
+  "calibration_flat": {
+   "ece": "0.0306",
+   "mce": "0.0307"
+  },
+  "calibration_down": {
+   "ece": "0.0256",
+   "mce": "0.2235"
+  },
+  "paired_n": 853,
+  "skill_score": "0.0019",
+  "skill_z": "0.30",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:trend_exhaustion",
+  "baseline_id": "climatology/2.0",
+  "n": 676,
+  "n_eff": 135,
+  "log_loss": "0.9509",
+  "brier": "0.5878",
+  "crps": "0.5005",
+  "pit_histogram": [
+   0,
+   42,
+   259,
+   4,
+   61,
+   0,
+   0,
+   310,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4587",
+  "lift": "-0.0547",
+  "lift_z": "-1.27",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0377",
+   "mce": "0.0751"
+  },
+  "calibration_flat": {
+   "ece": "0.0190",
+   "mce": "0.0373"
+  },
+  "calibration_down": {
+   "ece": "0.0202",
+   "mce": "0.0951"
+  },
+  "paired_n": 676,
+  "skill_score": "-0.0040",
+  "skill_z": "-0.38",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:trend_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1701,
+  "n_eff": 340,
+  "log_loss": "0.9307",
+  "brier": "0.5773",
+  "crps": "0.4986",
+  "pit_histogram": [
+   0,
+   0,
+   765,
+   0,
+   125,
+   21,
+   0,
+   790,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4292",
+  "lift": "-0.0653",
+  "lift_z": "-2.41",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0062",
+   "mce": "0.1516"
+  },
+  "calibration_flat": {
+   "ece": "0.0155",
+   "mce": "0.0155"
+  },
+  "calibration_down": {
+   "ece": "0.0093",
+   "mce": "0.0093"
+  },
+  "paired_n": 1701,
+  "skill_score": "-0.0019",
+  "skill_z": "-0.56",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:volatility_compression",
+  "baseline_id": "climatology/2.0",
+  "n": 1753,
+  "n_eff": 350,
+  "log_loss": "0.9490",
+  "brier": "0.5861",
+  "crps": "0.4979",
+  "pit_histogram": [
+   0,
+   0,
+   781,
+   0,
+   151,
+   20,
+   0,
+   801,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4291",
+  "lift": "-0.0833",
+  "lift_z": "-3.12",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0099",
+   "mce": "0.5022"
+  },
+  "calibration_flat": {
+   "ece": "0.0134",
+   "mce": "0.0340"
+  },
+  "calibration_down": {
+   "ece": "0.0010",
+   "mce": "0.0010"
+  },
+  "paired_n": 1753,
+  "skill_score": "0.0006",
+  "skill_z": "0.17",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "GBP/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:volatility_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1704,
+  "n_eff": 340,
+  "log_loss": "0.9189",
+  "brier": "0.5720",
+  "crps": "0.4993",
+  "pit_histogram": [
+   0,
+   0,
+   815,
+   0,
+   0,
+   134,
+   0,
+   755,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4742",
+  "lift": "0.0211",
+  "lift_z": "0.78",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0109",
+   "mce": "0.5000"
+  },
+  "calibration_flat": {
+   "ece": "0.0084",
+   "mce": "0.0084"
+  },
+  "calibration_down": {
+   "ece": "0.0478",
+   "mce": "0.0802"
+  },
+  "paired_n": 1704,
+  "skill_score": "-0.0042",
+  "skill_z": "-0.97",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "1d",
+  "producer": "climatology/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 2896,
+  "n_eff": 2896,
+  "log_loss": "0.8515",
+  "brier": "0.5440",
+  "crps": "0.4995",
+  "pit_histogram": [
+   0,
+   0,
+   1354,
+   0,
+   135,
+   0,
+   0,
+   1407,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4859",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0194",
+   "mce": "0.0200"
+  },
+  "calibration_flat": {
+   "ece": "0.0137",
+   "mce": "0.0137"
+  },
+  "calibration_down": {
+   "ece": "0.0057",
+   "mce": "0.0057"
+  },
+  "paired_n": 2896,
+  "skill_score": "0.2249",
+  "skill_z": "23.46",
+  "beats_baseline": true,
+  "skill_verdict": "SKILL",
+  "baseline_beaten": true,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "1d",
+  "producer": "mean_reversion/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 2896,
+  "n_eff": 2896,
+  "log_loss": "0.8568",
+  "brier": "0.5447",
+  "crps": "0.5000",
+  "pit_histogram": [
+   0,
+   0,
+   1354,
+   0,
+   132,
+   3,
+   0,
+   1407,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4814",
+  "lift": "-0.0035",
+  "lift_z": "-0.37",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0202",
+   "mce": "0.0354"
+  },
+  "calibration_flat": {
+   "ece": "0.0149",
+   "mce": "0.0149"
+  },
+  "calibration_down": {
+   "ece": "0.0066",
+   "mce": "0.5000"
+  },
+  "paired_n": 2896,
+  "skill_score": "-0.0063",
+  "skill_z": "-1.56",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "1d",
+  "producer": "momentum/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 2896,
+  "n_eff": 2896,
+  "log_loss": "0.8493",
+  "brier": "0.5415",
+  "crps": "0.4969",
+  "pit_histogram": [
+   0,
+   105,
+   1249,
+   1,
+   64,
+   70,
+   0,
+   1407,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5059",
+  "lift": "0.0439",
+  "lift_z": "4.72",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0209",
+   "mce": "0.0330"
+  },
+  "calibration_flat": {
+   "ece": "0.0138",
+   "mce": "0.0138"
+  },
+  "calibration_down": {
+   "ece": "0.0158",
+   "mce": "0.0278"
+  },
+  "paired_n": 2896,
+  "skill_score": "0.0026",
+  "skill_z": "1.11",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "1d",
+  "producer": "persistence/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 2896,
+  "n_eff": 2896,
+  "log_loss": "0.8493",
+  "brier": "0.5415",
+  "crps": "0.4969",
+  "pit_histogram": [
+   0,
+   105,
+   1249,
+   1,
+   64,
+   70,
+   0,
+   1407,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5059",
+  "lift": "0.0439",
+  "lift_z": "4.72",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0209",
+   "mce": "0.0330"
+  },
+  "calibration_flat": {
+   "ece": "0.0138",
+   "mce": "0.0138"
+  },
+  "calibration_down": {
+   "ece": "0.0158",
+   "mce": "0.0278"
+  },
+  "paired_n": 2896,
+  "skill_score": "0.0026",
+  "skill_z": "1.11",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "1d",
+  "producer": "random_walk/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 2896,
+  "n_eff": 2896,
+  "log_loss": "1.0986",
+  "brier": "0.6667",
+  "crps": "0.5400",
+  "pit_histogram": [
+   0,
+   1354,
+   0,
+   0,
+   135,
+   0,
+   0,
+   0,
+   1407,
+   0
+  ],
+  "posterior_mean": "0.0003",
+  "lift": "-0.4858",
+  "lift_z": "-52.29",
+  "status": "INSUFFICIENT",
+  "calibration_up": {
+   "ece": "0.1525",
+   "mce": "0.1525"
+  },
+  "calibration_flat": {
+   "ece": "0.2867",
+   "mce": "0.2867"
+  },
+  "calibration_down": {
+   "ece": "0.1342",
+   "mce": "0.1342"
+  },
+  "baseline_beaten": null,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:activity_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1474,
+  "n_eff": 1474,
+  "log_loss": "0.8302",
+  "brier": "0.5357",
+  "crps": "0.4997",
+  "pit_histogram": [
+   0,
+   0,
+   682,
+   0,
+   55,
+   0,
+   0,
+   737,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5000",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0209",
+   "mce": "0.0209"
+  },
+  "calibration_flat": {
+   "ece": "0.0139",
+   "mce": "0.0139"
+  },
+  "calibration_down": {
+   "ece": "0.0070",
+   "mce": "0.0070"
+  },
+  "paired_n": 1474,
+  "skill_score": "-0.0063",
+  "skill_z": "-2.40",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:mean_reversion_stretch",
+  "baseline_id": "climatology/2.0",
+  "n": 388,
+  "n_eff": 388,
+  "log_loss": "0.8107",
+  "brier": "0.5257",
+  "crps": "0.5053",
+  "pit_histogram": [
+   0,
+   56,
+   128,
+   4,
+   4,
+   0,
+   57,
+   139,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5051",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0586",
+   "mce": "0.0590"
+  },
+  "calibration_flat": {
+   "ece": "0.0055",
+   "mce": "0.0055"
+  },
+  "calibration_down": {
+   "ece": "0.0531",
+   "mce": "0.0595"
+  },
+  "paired_n": 388,
+  "skill_score": "-0.0377",
+  "skill_z": "-1.05",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:momentum_continuation",
+  "baseline_id": "climatology/2.0",
+  "n": 615,
+  "n_eff": 615,
+  "log_loss": "0.8262",
+  "brier": "0.5345",
+  "crps": "0.4998",
+  "pit_histogram": [
+   0,
+   0,
+   279,
+   0,
+   20,
+   2,
+   0,
+   314,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4895",
+  "lift": "-0.0195",
+  "lift_z": "-0.97",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0172",
+   "mce": "0.0935"
+  },
+  "calibration_flat": {
+   "ece": "0.0083",
+   "mce": "0.0083"
+  },
+  "calibration_down": {
+   "ece": "0.0056",
+   "mce": "0.5000"
+  },
+  "paired_n": 615,
+  "skill_score": "-0.0075",
+  "skill_z": "-2.34",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:trend_exhaustion",
+  "baseline_id": "climatology/2.0",
+  "n": 426,
+  "n_eff": 426,
+  "log_loss": "0.8693",
+  "brier": "0.5430",
+  "crps": "0.5022",
+  "pit_histogram": [
+   0,
+   0,
+   204,
+   0,
+   16,
+   2,
+   0,
+   204,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4463",
+  "lift": "-0.0329",
+  "lift_z": "-1.36",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0307",
+   "mce": "0.0329"
+  },
+  "calibration_flat": {
+   "ece": "0.0143",
+   "mce": "0.0143"
+  },
+  "calibration_down": {
+   "ece": "0.0261",
+   "mce": "0.2046"
+  },
+  "paired_n": 426,
+  "skill_score": "-0.0357",
+  "skill_z": "-1.28",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:trend_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1401,
+  "n_eff": 1401,
+  "log_loss": "0.8328",
+  "brier": "0.5372",
+  "crps": "0.5000",
+  "pit_histogram": [
+   0,
+   0,
+   644,
+   0,
+   54,
+   0,
+   0,
+   703,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5018",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0232",
+   "mce": "0.0232"
+  },
+  "calibration_flat": {
+   "ece": "0.0094",
+   "mce": "0.0094"
+  },
+  "calibration_down": {
+   "ece": "0.0138",
+   "mce": "0.0138"
+  },
+  "paired_n": 1401,
+  "skill_score": "-0.0049",
+  "skill_z": "-2.74",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:volatility_compression",
+  "baseline_id": "climatology/2.0",
+  "n": 1304,
+  "n_eff": 1304,
+  "log_loss": "0.8743",
+  "brier": "0.5494",
+  "crps": "0.4997",
+  "pit_histogram": [
+   0,
+   0,
+   631,
+   0,
+   18,
+   50,
+   0,
+   605,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4594",
+  "lift": "0.0330",
+  "lift_z": "2.38",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0165",
+   "mce": "0.0465"
+  },
+  "calibration_flat": {
+   "ece": "0.0169",
+   "mce": "0.0169"
+  },
+  "calibration_down": {
+   "ece": "0.0035",
+   "mce": "0.5000"
+  },
+  "paired_n": 1304,
+  "skill_score": "-0.0060",
+  "skill_z": "-0.68",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "1d",
+  "producer": "regime_conditional/2.0:volatility_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1592,
+  "n_eff": 1592,
+  "log_loss": "0.8408",
+  "brier": "0.5396",
+  "crps": "0.4992",
+  "pit_histogram": [
+   0,
+   0,
+   723,
+   0,
+   67,
+   0,
+   0,
+   802,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5038",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0221",
+   "mce": "0.0221"
+  },
+  "calibration_flat": {
+   "ece": "0.0137",
+   "mce": "0.0137"
+  },
+  "calibration_down": {
+   "ece": "0.0084",
+   "mce": "0.0084"
+  },
+  "paired_n": 1592,
+  "skill_score": "-0.0044",
+  "skill_z": "-2.43",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "3d",
+  "producer": "climatology/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 2894,
+  "n_eff": 964,
+  "log_loss": "0.7849",
+  "brier": "0.5214",
+  "crps": "0.5001",
+  "pit_histogram": [
+   0,
+   0,
+   1344,
+   0,
+   63,
+   0,
+   0,
+   1487,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5138",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0096",
+   "mce": "0.0096"
+  },
+  "calibration_flat": {
+   "ece": "0.0052",
+   "mce": "0.0052"
+  },
+  "calibration_down": {
+   "ece": "0.0044",
+   "mce": "0.0044"
+  },
+  "paired_n": 2894,
+  "skill_score": "0.2856",
+  "skill_z": "19.21",
+  "beats_baseline": true,
+  "skill_verdict": "SKILL",
+  "baseline_beaten": true,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "3d",
+  "producer": "mean_reversion/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 2894,
+  "n_eff": 964,
+  "log_loss": "0.7877",
+  "brier": "0.5219",
+  "crps": "0.5006",
+  "pit_histogram": [
+   0,
+   11,
+   1333,
+   0,
+   35,
+   28,
+   6,
+   1481,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4917",
+  "lift": "-0.0131",
+  "lift_z": "-0.82",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0215",
+   "mce": "0.2680"
+  },
+  "calibration_flat": {
+   "ece": "0.0047",
+   "mce": "0.0047"
+  },
+  "calibration_down": {
+   "ece": "0.0187",
+   "mce": "0.2680"
+  },
+  "paired_n": 2894,
+  "skill_score": "-0.0037",
+  "skill_z": "-0.52",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "3d",
+  "producer": "momentum/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 2894,
+  "n_eff": 964,
+  "log_loss": "0.7887",
+  "brier": "0.5221",
+  "crps": "0.5008",
+  "pit_histogram": [
+   0,
+   0,
+   1344,
+   0,
+   63,
+   0,
+   0,
+   1487,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5138",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0107",
+   "mce": "0.0107"
+  },
+  "calibration_flat": {
+   "ece": "0.0052",
+   "mce": "0.0052"
+  },
+  "calibration_down": {
+   "ece": "0.0055",
+   "mce": "0.0055"
+  },
+  "paired_n": 2894,
+  "skill_score": "-0.0048",
+  "skill_z": "-0.76",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "3d",
+  "producer": "persistence/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 2894,
+  "n_eff": 964,
+  "log_loss": "0.7883",
+  "brier": "0.5215",
+  "crps": "0.5002",
+  "pit_histogram": [
+   0,
+   3,
+   1341,
+   0,
+   63,
+   0,
+   1,
+   1486,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5138",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0100",
+   "mce": "0.4041"
+  },
+  "calibration_flat": {
+   "ece": "0.0052",
+   "mce": "0.0052"
+  },
+  "calibration_down": {
+   "ece": "0.0048",
+   "mce": "0.3552"
+  },
+  "paired_n": 2894,
+  "skill_score": "-0.0043",
+  "skill_z": "-0.68",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "3d",
+  "producer": "random_walk/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 2894,
+  "n_eff": 964,
+  "log_loss": "1.0986",
+  "brier": "0.6667",
+  "crps": "0.5483",
+  "pit_histogram": [
+   0,
+   1344,
+   0,
+   0,
+   63,
+   0,
+   0,
+   0,
+   1487,
+   0
+  ],
+  "posterior_mean": "0.0003",
+  "lift": "-0.5138",
+  "lift_z": "-31.91",
+  "status": "INSUFFICIENT",
+  "calibration_up": {
+   "ece": "0.1805",
+   "mce": "0.1805"
+  },
+  "calibration_flat": {
+   "ece": "0.3116",
+   "mce": "0.3116"
+  },
+  "calibration_down": {
+   "ece": "0.1311",
+   "mce": "0.1311"
+  },
+  "baseline_beaten": null,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:activity_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1473,
+  "n_eff": 491,
+  "log_loss": "0.7871",
+  "brier": "0.5219",
+  "crps": "0.5000",
+  "pit_histogram": [
+   0,
+   7,
+   668,
+   0,
+   33,
+   0,
+   0,
+   765,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5193",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0142",
+   "mce": "0.0142"
+  },
+  "calibration_flat": {
+   "ece": "0.0075",
+   "mce": "0.0075"
+  },
+  "calibration_down": {
+   "ece": "0.0067",
+   "mce": "0.3036"
+  },
+  "paired_n": 1473,
+  "skill_score": "-0.0027",
+  "skill_z": "-1.25",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:mean_reversion_stretch",
+  "baseline_id": "climatology/2.0",
+  "n": 388,
+  "n_eff": 129,
+  "log_loss": "0.7782",
+  "brier": "0.5142",
+  "crps": "0.5014",
+  "pit_histogram": [
+   0,
+   40,
+   131,
+   0,
+   5,
+   0,
+   35,
+   177,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5462",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0367",
+   "mce": "0.1313"
+  },
+  "calibration_flat": {
+   "ece": "0.0058",
+   "mce": "0.0058"
+  },
+  "calibration_down": {
+   "ece": "0.0309",
+   "mce": "0.1096"
+  },
+  "paired_n": 388,
+  "skill_score": "-0.0390",
+  "skill_z": "-0.64",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:momentum_continuation",
+  "baseline_id": "climatology/2.0",
+  "n": 615,
+  "n_eff": 205,
+  "log_loss": "0.8272",
+  "brier": "0.5231",
+  "crps": "0.4899",
+  "pit_histogram": [
+   0,
+   140,
+   108,
+   0,
+   20,
+   1,
+   36,
+   310,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5494",
+  "lift": "-0.0114",
+  "lift_z": "-0.33",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0147",
+   "mce": "0.0901"
+  },
+  "calibration_flat": {
+   "ece": "0.0111",
+   "mce": "0.0111"
+  },
+  "calibration_down": {
+   "ece": "0.0602",
+   "mce": "0.1118"
+  },
+  "paired_n": 615,
+  "skill_score": "-0.0105",
+  "skill_z": "-0.32",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:trend_exhaustion",
+  "baseline_id": "climatology/2.0",
+  "n": 426,
+  "n_eff": 142,
+  "log_loss": "0.7590",
+  "brier": "0.5187",
+  "crps": "0.5070",
+  "pit_histogram": [
+   0,
+   23,
+   182,
+   1,
+   4,
+   0,
+   1,
+   215,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5070",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0337",
+   "mce": "0.3567"
+  },
+  "calibration_flat": {
+   "ece": "0.0027",
+   "mce": "0.0027"
+  },
+  "calibration_down": {
+   "ece": "0.0364",
+   "mce": "0.2714"
+  },
+  "paired_n": 426,
+  "skill_score": "-0.0057",
+  "skill_z": "-0.40",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:trend_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1401,
+  "n_eff": 467,
+  "log_loss": "0.7826",
+  "brier": "0.5217",
+  "crps": "0.5014",
+  "pit_histogram": [
+   0,
+   31,
+   605,
+   3,
+   26,
+   0,
+   15,
+   721,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5253",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0183",
+   "mce": "0.2295"
+  },
+  "calibration_flat": {
+   "ece": "0.0035",
+   "mce": "0.0035"
+  },
+  "calibration_down": {
+   "ece": "0.0149",
+   "mce": "0.1899"
+  },
+  "paired_n": 1401,
+  "skill_score": "-0.0037",
+  "skill_z": "-0.79",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:volatility_compression",
+  "baseline_id": "climatology/2.0",
+  "n": 1304,
+  "n_eff": 434,
+  "log_loss": "0.7761",
+  "brier": "0.5205",
+  "crps": "0.5023",
+  "pit_histogram": [
+   0,
+   0,
+   636,
+   0,
+   17,
+   7,
+   0,
+   644,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4433",
+  "lift": "-0.0452",
+  "lift_z": "-1.89",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0452",
+   "mce": "0.0752"
+  },
+  "calibration_flat": {
+   "ece": "0.0012",
+   "mce": "0.0012"
+  },
+  "calibration_down": {
+   "ece": "0.0159",
+   "mce": "0.2194"
+  },
+  "paired_n": 1304,
+  "skill_score": "0.0024",
+  "skill_z": "0.66",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "3d",
+  "producer": "regime_conditional/2.0:volatility_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1590,
+  "n_eff": 530,
+  "log_loss": "0.7976",
+  "brier": "0.5224",
+  "crps": "0.4984",
+  "pit_histogram": [
+   0,
+   8,
+   700,
+   0,
+   39,
+   0,
+   1,
+   842,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5302",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0072",
+   "mce": "0.5026"
+  },
+  "calibration_flat": {
+   "ece": "0.0070",
+   "mce": "0.0070"
+  },
+  "calibration_down": {
+   "ece": "0.0022",
+   "mce": "0.0799"
+  },
+  "paired_n": 1590,
+  "skill_score": "-0.0090",
+  "skill_z": "-0.73",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "5d",
+  "producer": "climatology/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 2892,
+  "n_eff": 578,
+  "log_loss": "0.7738",
+  "brier": "0.5176",
+  "crps": "0.5006",
+  "pit_histogram": [
+   0,
+   0,
+   1350,
+   0,
+   50,
+   0,
+   0,
+   1492,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5159",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0143",
+   "mce": "0.1653"
+  },
+  "calibration_flat": {
+   "ece": "0.0069",
+   "mce": "0.0069"
+  },
+  "calibration_down": {
+   "ece": "0.0074",
+   "mce": "0.0074"
+  },
+  "paired_n": 2892,
+  "skill_score": "0.2956",
+  "skill_z": "13.98",
+  "beats_baseline": true,
+  "skill_verdict": "SKILL",
+  "baseline_beaten": true,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "5d",
+  "producer": "mean_reversion/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 2892,
+  "n_eff": 578,
+  "log_loss": "0.7789",
+  "brier": "0.5193",
+  "crps": "0.5022",
+  "pit_histogram": [
+   0,
+   27,
+   1323,
+   0,
+   44,
+   6,
+   7,
+   1485,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4896",
+  "lift": "-0.0249",
+  "lift_z": "-1.20",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0403",
+   "mce": "0.3357"
+  },
+  "calibration_flat": {
+   "ece": "0.0062",
+   "mce": "0.0062"
+  },
+  "calibration_down": {
+   "ece": "0.0155",
+   "mce": "0.3486"
+  },
+  "paired_n": 2892,
+  "skill_score": "-0.0066",
+  "skill_z": "-0.75",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "5d",
+  "producer": "momentum/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 2892,
+  "n_eff": 578,
+  "log_loss": "0.7778",
+  "brier": "0.5186",
+  "crps": "0.5016",
+  "pit_histogram": [
+   0,
+   6,
+   1344,
+   0,
+   49,
+   1,
+   4,
+   1488,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5107",
+  "lift": "-0.0048",
+  "lift_z": "-0.23",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0187",
+   "mce": "0.1530"
+  },
+  "calibration_flat": {
+   "ece": "0.0069",
+   "mce": "0.0069"
+  },
+  "calibration_down": {
+   "ece": "0.0118",
+   "mce": "0.2083"
+  },
+  "paired_n": 2892,
+  "skill_score": "-0.0051",
+  "skill_z": "-0.60",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "5d",
+  "producer": "persistence/2.0",
+  "baseline_id": "climatology/2.0",
+  "n": 2892,
+  "n_eff": 578,
+  "log_loss": "0.7759",
+  "brier": "0.5172",
+  "crps": "0.5002",
+  "pit_histogram": [
+   0,
+   0,
+   1350,
+   0,
+   50,
+   0,
+   0,
+   1492,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5131",
+  "lift": "-0.0028",
+  "lift_z": "-0.13",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0181",
+   "mce": "0.2670"
+  },
+  "calibration_flat": {
+   "ece": "0.0068",
+   "mce": "0.0068"
+  },
+  "calibration_down": {
+   "ece": "0.0096",
+   "mce": "0.3336"
+  },
+  "paired_n": 2892,
+  "skill_score": "-0.0027",
+  "skill_z": "-0.28",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "5d",
+  "producer": "random_walk/2.0",
+  "baseline_id": "random_walk/2.0",
+  "n": 2892,
+  "n_eff": 578,
+  "log_loss": "1.0986",
+  "brier": "0.6667",
+  "crps": "0.5498",
+  "pit_histogram": [
+   0,
+   1350,
+   0,
+   0,
+   50,
+   0,
+   0,
+   0,
+   1492,
+   0
+  ],
+  "posterior_mean": "0.0003",
+  "lift": "-0.5159",
+  "lift_z": "-24.81",
+  "status": "INSUFFICIENT",
+  "calibration_up": {
+   "ece": "0.1826",
+   "mce": "0.1826"
+  },
+  "calibration_flat": {
+   "ece": "0.3160",
+   "mce": "0.3160"
+  },
+  "calibration_down": {
+   "ece": "0.1335",
+   "mce": "0.1335"
+  },
+  "baseline_beaten": null,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:activity_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1471,
+  "n_eff": 294,
+  "log_loss": "0.7855",
+  "brier": "0.5199",
+  "crps": "0.5005",
+  "pit_histogram": [
+   0,
+   0,
+   677,
+   0,
+   29,
+   0,
+   0,
+   765,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5200",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0201",
+   "mce": "0.0201"
+  },
+  "calibration_flat": {
+   "ece": "0.0084",
+   "mce": "0.0084"
+  },
+  "calibration_down": {
+   "ece": "0.0116",
+   "mce": "0.0116"
+  },
+  "paired_n": 1471,
+  "skill_score": "-0.0081",
+  "skill_z": "-0.51",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:mean_reversion_stretch",
+  "baseline_id": "climatology/2.0",
+  "n": 387,
+  "n_eff": 77,
+  "log_loss": "0.7994",
+  "brier": "0.5226",
+  "crps": "0.5048",
+  "pit_histogram": [
+   0,
+   30,
+   143,
+   0,
+   7,
+   0,
+   18,
+   189,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5347",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0354",
+   "mce": "0.2389"
+  },
+  "calibration_flat": {
+   "ece": "0.0119",
+   "mce": "0.0119"
+  },
+  "calibration_down": {
+   "ece": "0.0358",
+   "mce": "0.2389"
+  },
+  "paired_n": 387,
+  "skill_score": "-0.0412",
+  "skill_z": "-0.58",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:momentum_continuation",
+  "baseline_id": "climatology/2.0",
+  "n": 615,
+  "n_eff": 123,
+  "log_loss": "0.7671",
+  "brier": "0.5111",
+  "crps": "0.4983",
+  "pit_histogram": [
+   0,
+   0,
+   272,
+   0,
+   8,
+   0,
+   0,
+   335,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5284",
+  "lift": "-0.0163",
+  "lift_z": "-0.36",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0060",
+   "mce": "0.0681"
+  },
+  "calibration_flat": {
+   "ece": "0.0057",
+   "mce": "0.0057"
+  },
+  "calibration_down": {
+   "ece": "0.0095",
+   "mce": "0.0848"
+  },
+  "paired_n": 615,
+  "skill_score": "-0.0227",
+  "skill_z": "-0.53",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:trend_exhaustion",
+  "baseline_id": "climatology/2.0",
+  "n": 426,
+  "n_eff": 85,
+  "log_loss": "0.7673",
+  "brier": "0.5152",
+  "crps": "0.5058",
+  "pit_histogram": [
+   0,
+   0,
+   214,
+   0,
+   3,
+   1,
+   0,
+   208,
+   0,
+   0
+  ],
+  "posterior_mean": "0.3668",
+  "lift": "-0.1197",
+  "lift_z": "-2.21",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0835",
+   "mce": "0.0981"
+  },
+  "calibration_flat": {
+   "ece": "0.0025",
+   "mce": "0.0025"
+  },
+  "calibration_down": {
+   "ece": "0.1059",
+   "mce": "0.2031"
+  },
+  "paired_n": 426,
+  "skill_score": "-0.0259",
+  "skill_z": "-0.42",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:trend_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1400,
+  "n_eff": 280,
+  "log_loss": "0.7754",
+  "brier": "0.5181",
+  "crps": "0.5019",
+  "pit_histogram": [
+   0,
+   17,
+   629,
+   1,
+   22,
+   0,
+   9,
+   722,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5207",
+  "lift": "-0.0014",
+  "lift_z": "-0.05",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0255",
+   "mce": "0.2551"
+  },
+  "calibration_flat": {
+   "ece": "0.0064",
+   "mce": "0.0064"
+  },
+  "calibration_down": {
+   "ece": "0.0155",
+   "mce": "0.2455"
+  },
+  "paired_n": 1400,
+  "skill_score": "-0.0114",
+  "skill_z": "-0.67",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:volatility_compression",
+  "baseline_id": "climatology/2.0",
+  "n": 1304,
+  "n_eff": 260,
+  "log_loss": "0.7733",
+  "brier": "0.5182",
+  "crps": "0.5031",
+  "pit_histogram": [
+   0,
+   0,
+   642,
+   0,
+   7,
+   13,
+   0,
+   642,
+   0,
+   0
+  ],
+  "posterior_mean": "0.4242",
+  "lift": "-0.0583",
+  "lift_z": "-1.88",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0312",
+   "mce": "0.0904"
+  },
+  "calibration_flat": {
+   "ece": "0.0056",
+   "mce": "0.0056"
+  },
+  "calibration_down": {
+   "ece": "0.0504",
+   "mce": "0.0622"
+  },
+  "paired_n": 1304,
+  "skill_score": "0.0018",
+  "skill_z": "0.24",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ },
+ {
+  "instrument": "BTC/USD",
+  "horizon": "5d",
+  "producer": "regime_conditional/2.0:volatility_expansion",
+  "baseline_id": "climatology/2.0",
+  "n": 1588,
+  "n_eff": 317,
+  "log_loss": "0.7801",
+  "brier": "0.5174",
+  "crps": "0.4988",
+  "pit_histogram": [
+   0,
+   14,
+   694,
+   1,
+   29,
+   0,
+   8,
+   842,
+   0,
+   0
+  ],
+  "posterior_mean": "0.5352",
+  "lift": "0.0000",
+  "lift_z": "0.00",
+  "status": "DEAD",
+  "calibration_up": {
+   "ece": "0.0198",
+   "mce": "0.2025"
+  },
+  "calibration_flat": {
+   "ece": "0.0070",
+   "mce": "0.0070"
+  },
+  "calibration_down": {
+   "ece": "0.0128",
+   "mce": "0.2313"
+  },
+  "paired_n": 1588,
+  "skill_score": "-0.0090",
+  "skill_z": "-0.59",
+  "beats_baseline": false,
+  "skill_verdict": "NO_SKILL",
+  "baseline_beaten": false,
+  "unresolvable": 0
+ }
+]

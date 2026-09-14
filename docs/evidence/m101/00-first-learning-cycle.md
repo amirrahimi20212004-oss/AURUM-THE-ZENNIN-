@@ -5,7 +5,22 @@
 **Instruction followed:** wire existing modules before creating new intelligence;
 prefer execution over architecture, reachability over sophistication, measurable
 learning over theoretical complexity.
-**Reproduce:** `apps/core/scripts/research/m101/run_loop.py "EUR/USD" "GBP/USD" "BTC/USD"`
+**Reproduce:** superseded — see the amendment below.
+
+> **Amendment, 2026-09-14 (M102).** The producers this run used were
+> **binary** (`up` / `down`, with exactly-flat days recorded as
+> unresolvable). M102 replaced them with ternary producers
+> (`down` / `flat` / `up`), because a two-outcome direction forecast has to
+> either call a flat day `down` — biasing every hit rate — or drop it,
+> which stops the forecast covering what happened.
+>
+> `run_loop.py` was deleted rather than ported: `scripts/research/m102/battery.py`
+> does everything it did and more. **The consequence, stated plainly: the
+> numbers on this page can no longer be reproduced by current code.** They
+> are a historical record of the binary producers, recoverable at commit
+> `2f7909e`. The findings that carried forward — that nothing beat chance,
+> and that the knowledge registry needed a significance gate — were
+> re-derived independently by the ternary battery in `docs/evidence/m102/`.
 **Raw output:** [`loop_result.json`](loop_result.json) — byte-identical across re-runs.
 
 ## What ran

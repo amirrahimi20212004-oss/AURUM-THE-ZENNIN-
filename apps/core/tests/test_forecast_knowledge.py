@@ -253,3 +253,47 @@ class TestRanking:
         assert sharp.effective_sample == vague.effective_sample
         assert sharp.mean_abs_calibration_error < vague.mean_abs_calibration_error
         assert [e.condition for e in rank_entries([vague, sharp])] == ["sharp", "vague"]
+
+
+class TestBaselineGate:
+    """The platform's rule is beat the baseline AND pass significance.
+
+    These pin the second half, added after the M102 battery produced two
+    cells whose hit-rate lift was large and significant while their whole
+    distribution scored *worse* than the baseline they were supposed to
+    beat. A registry that reports those as ACTIVE is reporting half a rule.
+    """
+
+    def test_a_significant_lift_is_dead_if_the_baseline_was_not_beaten(self) -> None:
+        outcomes = _cell(4000, 2400, 2000)
+        without = build_entry(outcomes, overlap=5)
+        assert without.lift_z > SIGNIFICANCE_Z
+        assert without.status == "ACTIVE", "the lift alone would pass"
+
+        with_gate = build_entry(outcomes, overlap=5, baseline_beaten=False)
+        assert with_gate.lift_z == without.lift_z, "the measurement is unchanged"
+        assert with_gate.status == "DEAD", "the verdict is not"
+        assert with_gate.baseline_beaten is False
+
+    def test_beating_the_baseline_does_not_rescue_an_insignificant_lift(self) -> None:
+        """The gate only ever subtracts. A producer that beat its baseline
+        on the proper score but shows no significant directional lift is
+        still not ACTIVE on the lift measure."""
+        entry = build_entry(_cell(3493, 1783, 1746), overlap=5, baseline_beaten=True)
+        assert abs(entry.lift_z) < SIGNIFICANCE_Z
+        assert entry.status == "DEAD"
+
+    def test_no_comparison_supplied_leaves_the_verdict_on_lift_alone(self) -> None:
+        entry = build_entry(_cell(4000, 2400, 2000), overlap=5)
+        assert entry.baseline_beaten is None
+        assert entry.status == "ACTIVE"
+
+    def test_the_gbp_usd_1d_volatility_expansion_cell_is_dead(self) -> None:
+        """Observed in the M102 battery: lift +0.0751 at z=6.20, and a
+        paired log-loss skill_z of only 1.52 against climatology. The
+        directional hit rate flattered a producer the proper score refused."""
+        n = 3600
+        hits = int(n * (Decimal("0.5") + Decimal("0.0751") / 2))
+        entry = build_entry(_cell(n, hits, n // 2), overlap=1, baseline_beaten=False)
+        assert entry.lift_z > SIGNIFICANCE_Z, "the lift really is significant"
+        assert entry.status == "DEAD"
