@@ -1,7 +1,7 @@
 # Methodological failures in Aurum's own pipeline, and operational failures
 # against vendor APIs. Distinct from vendor_artifacts.yaml: these are ours.
 version: 1
-updated: 2026-09-14
+updated: 2026-09-15
 
 failures:
 
@@ -246,3 +246,74 @@ failures:
       errors (all `psycopg.OperationalError: connection refused`, port 5432).
     evidence: docs/evidence/m99/, docs/evidence/m101/
     status_now: OPEN. CI configuration not yet checked for --junit-xml use.
+
+  - id: KF-011
+    title: a bar-count horizon is not a constant-length horizon, and weekday conditioning exposes it
+    status: VERIFIED
+    class: methodological
+    severity: high
+    description: >
+      Every forecast horizon on this platform is counted in BARS, not
+      calendar time. For a daily series the two coincide Monday to Thursday
+      and diverge sharply on Friday, whose next bar is Monday. Any signal
+      conditioned on weekday therefore silently conditions on horizon
+      LENGTH as well, and a conditional distribution that correctly learns
+      "moves are bigger and flats are rarer" scores far better than a
+      baseline fitted across all weekdays.
+    magnitude: >
+      Measured 2026-09-15 on SPY: mean calendar days to the next bar is
+      1.01 from Monday, 1.01 Tuesday, 1.03 Wednesday, 1.10 Thursday and
+      3.09 from Friday. In the M105 census, F_dow_fri at a 1-bar horizon
+      produced a log-loss improvement of +0.1138 and a combined skill z of
+      8.79 -- the second largest in a 145-edge family -- while carrying
+      directional lift of exactly 0.0000 on 11 of 13 instruments and
+      economic value of +0.00 bps on 12 of 13. Per instrument the log-loss
+      improvement reached +0.519 on GBP/USD and +0.343 on EUR/USD.
+    detection: >
+      A signal with a large proper-scoring-rule improvement, near-zero
+      directional lift and near-zero economic value is conditioning on
+      horizon length rather than on direction. Compare the mean calendar
+      gap to the next bar across the condition's on and off days.
+    mitigation: >
+      Either measure horizons in calendar time, or exclude weekday-derived
+      conditions from scoring comparisons against an all-weekday baseline,
+      or compare each weekday only against its own weekday baseline. None
+      of these is implemented; the census reports the artifact instead of
+      correcting it.
+    evidence: docs/evidence/m105/
+
+  - id: KF-012
+    title: paired skill z explodes when the two forecasts are nearly identical
+    status: VERIFIED
+    class: methodological
+    severity: high
+    description: >
+      `skill.compare_skill` divides the mean paired loss difference by the
+      standard error of those differences. When a conditional forecast is
+      almost the same distribution as its baseline, the per-window
+      differences take only a handful of near-equal values, their variance
+      approaches zero, and the z-statistic grows without bound on an effect
+      size that is negligible. The statistic is not wrong -- the difference
+      really is that consistent -- but it is read as importance and it
+      measures only consistency.
+    magnitude: >
+      Measured 2026-09-15. ETH/USD, B_meanrev_stretch at a 20-bar horizon:
+      conditional P(up)=0.5236 against baseline P(up)=0.5220, a mean log
+      loss difference of +0.003036, and skill z = +67.83. Across 120 test
+      windows the paired differences took exactly TWO distinct values
+      (0.002937 and 0.003157). Every other instrument for the same signal
+      scored between -0.15 and +0.87. That single cell lifted the combined
+      z to 19.48 and made the signal the census's top-ranked candidate.
+    detection: >
+      Compare the effect size against the z. A large z with a negligible
+      mean loss difference, or a cell whose z exceeds every sibling
+      instrument by an order of magnitude, indicates denominator collapse
+      rather than an effect. Counting the distinct paired-difference values
+      confirms it directly.
+    mitigation: >
+      Report effect size beside every z and never rank on z alone; treat a
+      single instrument dominating a combined statistic as disqualifying
+      until explained. A minimum-effect-size gate was deliberately NOT
+      added: choosing that threshold on this data would be the parameter
+      search the programme forbids.
+    evidence: docs/evidence/m105/
