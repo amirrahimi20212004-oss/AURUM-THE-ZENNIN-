@@ -317,3 +317,71 @@ failures:
       added: choosing that threshold on this data would be the parameter
       search the programme forbids.
     evidence: docs/evidence/m105/
+
+  - id: KF-013
+    title: insider_trades filing dates are unusable; the dataset cannot be dated without leaking
+    status: VERIFIED
+    class: vendor
+    severity: critical
+    description: >
+      The vendor's insider_trades dataset carries both `transaction_date`
+      and `filing_date`. An insider transaction is not public information
+      until it is filed, so `filing_date` is the only field that may be used
+      to date the observation. The delivered `filing_date` values are not
+      filing dates: they lag the transaction by years, where SEC Form 4
+      requires filing within two business days. Using `transaction_date`
+      instead dates the observation before the market could have known it,
+      which is a look-ahead leak. The dataset therefore cannot be dated
+      correctly at all as delivered.
+    magnitude: >
+      Measured 2026-09-15 over 18,698 rows sampled from 2018, 2020, 2022 and
+      2024. Filing lag (filing_date minus transaction_date): min 1 day, p25
+      797 days, median 1,499 days, p75 2,153 days, max 3,053 days. 93.4% of
+      rows exceed the two-business-day Form 4 requirement and 88.3% exceed
+      one year. No negative lags. The rows also cluster on very few dates:
+      18,698 rows span just 65 distinct transaction dates and 42 distinct
+      filing dates.
+    detection: >
+      Compute filing_date minus transaction_date and compare the median
+      against the two-business-day statutory requirement. A median in the
+      hundreds or thousands of days means the field is not a filing date --
+      most likely an ingestion or scrape timestamp.
+    mitigation: >
+      Do not use this dataset for any forecast until the vendor clarifies
+      what `filing_date` records. M106 ranked it fourth of twenty-nine on
+      measured properties (13.1M rows, 22 years of history); that ranking
+      was a queue and this is the measurement that replaced it. No
+      workaround exists: one available date leaks and the other is wrong.
+    evidence: docs/evidence/m107/
+
+  - id: KF-014
+    title: every vendor endpoint caps at 5,000 rows, silently, and returns the most recent rows when undated
+    status: VERIFIED
+    class: operational
+    severity: high
+    description: >
+      Every endpoint returns at most 5,000 rows regardless of the `limit`
+      requested, with no error, no truncation flag and no cursor in the
+      response. A request for 200,000 rows returns 5,000 and looks
+      successful. When no date range is supplied the rows returned are the
+      MOST RECENT ones, so an undated bulk fetch of a historical dataset
+      silently yields a thin recent slice rather than the history asked for.
+    magnitude: >
+      Measured 2026-09-15. /ref/insider_trades with limit=100,000 returns
+      5,000; with limit=5,000 returns 5,000; with limit=100 returns 100.
+      /options/flow with no date range and limit=200,000 returned rows
+      spanning a few minutes of one afternoon, which aligned to ZERO trading
+      days against a daily target. /ref/economic_calendar fetched the same
+      way returned 5,000 of 139,826 rows, all recent, leaving 147 aligned
+      observations and an effective sample of 29 after overlap correction --
+      enough to look like a measurement and far too few to be one.
+    detection: >
+      Compare the returned row count against the requested limit. Equality
+      at exactly 5,000 means truncation. Compare the returned date range
+      against the requested one.
+    mitigation: >
+      Page every reference and options fetch by an explicit date window
+      narrow enough that the window holds fewer than 5,000 rows, and assert
+      the returned count is below the cap. Note the date filter applies to
+      `transaction_date` for insider_trades, not to `filing_date`.
+    evidence: docs/evidence/m107/
