@@ -277,6 +277,95 @@ def activity_expansion(
     return _above_trailing_median(volumes, short=short, lookback=lookback)
 
 
+def participation_collapse(
+    bars: Sequence[OhlcBar], *, short: int = SHORT_WINDOW, lookback: int = LOOKBACK
+) -> tuple[bool, ...] | None:
+    """Recent volume **below** its trailing median — participation draining
+    away. `None` where the instrument has no volume, for the same reason
+    `activity_expansion` returns `None`."""
+    _check(bars)
+    if any(b.volume is None for b in bars):
+        return None
+    volumes = [b.volume for b in bars if b.volume is not None]
+    surging = _above_trailing_median(volumes, short=short, lookback=lookback)
+    enough = [i + 1 >= short + lookback for i in range(len(bars))]
+    return tuple(e and not x for e, x in zip(enough, surging, strict=True))
+
+
+def volume_shock(
+    bars: Sequence[OhlcBar], *, lookback: int = LOOKBACK
+) -> tuple[bool, ...] | None:
+    """Volume above every one of the preceding `lookback` bars.
+
+    A trailing **maximum** rather than a multiple of the average: "more than
+    it has been in three months" needs no coefficient, where "2.5x the
+    20-day average" has two numbers somebody chose. `None` without volume.
+    """
+    _check(bars)
+    if any(b.volume is None for b in bars):
+        return None
+    volumes = [b.volume for b in bars if b.volume is not None]
+    out: list[bool] = []
+    for i in range(len(volumes)):
+        if i < lookback:
+            out.append(False)
+            continue
+        out.append(volumes[i] > max(volumes[i - lookback : i]))
+    return tuple(out)
+
+
+def regime_transition(
+    bars: Sequence[OhlcBar], *, short: int = SHORT_WINDOW, lookback: int = LOOKBACK
+) -> tuple[bool, ...]:
+    """The volatility regime changed sides on this bar.
+
+    Measures the *transition* rather than the level. A regime that has held
+    for months and a regime entered yesterday are different observations,
+    and every other condition here reports only the level.
+    """
+    _check(bars)
+    expanded = volatility_expansion(bars, short=short, lookback=lookback)
+    settled = [i + 1 >= short + lookback for i in range(len(bars))]
+    out = [False]
+    for i in range(1, len(bars)):
+        out.append(settled[i] and settled[i - 1] and expanded[i] != expanded[i - 1])
+    return tuple(out)
+
+
+def cross_market_confirmation(
+    bars: Sequence[OhlcBar],
+    reference: Sequence[OhlcBar],
+    *,
+    short: int = SHORT_WINDOW,
+) -> tuple[bool, ...]:
+    """Both this instrument and a reference moved the same way over `short`
+    bars.
+
+    **Alignment is by date, not by index.** Two instruments trade on
+    different calendars — crypto has weekends, FX does not — so zipping
+    them positionally silently compares Monday against Saturday. Bars whose
+    date has no counterpart in the reference are `False`: not confirmed,
+    because nothing was observed to confirm them.
+    """
+    _check(bars)
+    _check(reference)
+    ref_close = {b.date: b.close for b in reference}
+    out: list[bool] = []
+    for i in range(len(bars)):
+        if i < short:
+            out.append(False)
+            continue
+        here = bars[i].close - bars[i - short].close
+        then = ref_close.get(bars[i].date)
+        prior = ref_close.get(bars[i - short].date)
+        if then is None or prior is None:
+            out.append(False)
+            continue
+        there = then - prior
+        out.append((here > 0 and there > 0) or (here < 0 and there < 0))
+    return tuple(out)
+
+
 OBSERVABLE_CONDITIONS: dict[str, str] = {
     "volatility_expansion": "recent true range above its trailing median",
     "volatility_compression": "recent true range below its trailing median",
@@ -285,6 +374,10 @@ OBSERVABLE_CONDITIONS: dict[str, str] = {
     "momentum_continuation": f"{RUN_LENGTH} consecutive closes the same way",
     "mean_reversion_stretch": "close at the extreme of its trailing range",
     "activity_expansion": "volume above its trailing median (volume-bearing instruments only)",
+    "participation_collapse": "volume below its trailing median (volume-bearing instruments only)",
+    "volume_shock": "volume above every bar in the trailing window (volume-bearing instruments only)",
+    "regime_transition": "the volatility regime changed sides on this bar",
+    "cross_market_confirmation": "this instrument and a reference moved the same way, aligned by date",
 }
 """The conditions that survive the observability audit, with what each one
 measures. Anything not in this register and not in `UNOBSERVABLE` has not

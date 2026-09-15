@@ -1,0 +1,1071 @@
+{
+ "cells": [
+  {
+   "instrument": "EUR/USD",
+   "horizon": "1d",
+   "forecasts": 14003,
+   "hypotheses": 8,
+   "posteriors": {
+    "volatility_expansion": "0.3103",
+    "volatility_compression": "0.3497",
+    "trend_expansion": "0.3427",
+    "trend_exhaustion": "0.3554",
+    "momentum_continuation": "0.3610",
+    "mean_reversion_stretch": "0.3875",
+    "regime_transition": "0.2962",
+    "cross_market_confirmation": "0.3197"
+   }
+  },
+  {
+   "instrument": "EUR/USD",
+   "horizon": "3d",
+   "forecasts": 13992,
+   "hypotheses": 8,
+   "posteriors": {
+    "volatility_expansion": "0.4517",
+    "volatility_compression": "0.4128",
+    "trend_expansion": "0.4471",
+    "trend_exhaustion": "0.4485",
+    "momentum_continuation": "0.4310",
+    "mean_reversion_stretch": "0.3991",
+    "regime_transition": "0.4303",
+    "cross_market_confirmation": "0.4330"
+   }
+  },
+  {
+   "instrument": "EUR/USD",
+   "horizon": "5d",
+   "forecasts": 13985,
+   "hypotheses": 8,
+   "posteriors": {
+    "volatility_expansion": "0.4351",
+    "volatility_compression": "0.4116",
+    "trend_expansion": "0.4172",
+    "trend_exhaustion": "0.4377",
+    "momentum_continuation": "0.4595",
+    "mean_reversion_stretch": "0.4349",
+    "regime_transition": "0.4477",
+    "cross_market_confirmation": "0.4341"
+   }
+  },
+  {
+   "instrument": "GBP/USD",
+   "horizon": "1d",
+   "forecasts": 13855,
+   "hypotheses": 8,
+   "posteriors": {
+    "volatility_expansion": "0.3476",
+    "volatility_compression": "0.3633",
+    "trend_expansion": "0.3507",
+    "trend_exhaustion": "0.3794",
+    "momentum_continuation": "0.3731",
+    "mean_reversion_stretch": "0.3570",
+    "regime_transition": "0.3299",
+    "cross_market_confirmation": "0.3473"
+   }
+  },
+  {
+   "instrument": "GBP/USD",
+   "horizon": "3d",
+   "forecasts": 13843,
+   "hypotheses": 8,
+   "posteriors": {
+    "volatility_expansion": "0.4402",
+    "volatility_compression": "0.4269",
+    "trend_expansion": "0.4621",
+    "trend_exhaustion": "0.4631",
+    "momentum_continuation": "0.4538",
+    "mean_reversion_stretch": "0.3954",
+    "regime_transition": "0.4282",
+    "cross_market_confirmation": "0.4269"
+   }
+  },
+  {
+   "instrument": "GBP/USD",
+   "horizon": "5d",
+   "forecasts": 13835,
+   "hypotheses": 8,
+   "posteriors": {
+    "volatility_expansion": "0.4742",
+    "volatility_compression": "0.4291",
+    "trend_expansion": "0.4292",
+    "trend_exhaustion": "0.4587",
+    "momentum_continuation": "0.3965",
+    "mean_reversion_stretch": "0.4873",
+    "regime_transition": "0.4457",
+    "cross_market_confirmation": "0.4516"
+   }
+  },
+  {
+   "instrument": "BTC/USD",
+   "horizon": "1d",
+   "forecasts": 13185,
+   "hypotheses": 11,
+   "posteriors": {
+    "volatility_expansion": "0.5038",
+    "volatility_compression": "0.4594",
+    "trend_expansion": "0.5018",
+    "trend_exhaustion": "0.4463",
+    "momentum_continuation": "0.4895",
+    "mean_reversion_stretch": "0.5051",
+    "regime_transition": "0.3747",
+    "cross_market_confirmation": "0.4865",
+    "activity_expansion": "0.5000",
+    "participation_collapse": "0.4066",
+    "volume_shock": "0.5111"
+   }
+  },
+  {
+   "instrument": "BTC/USD",
+   "horizon": "3d",
+   "forecasts": 13177,
+   "hypotheses": 11,
+   "posteriors": {
+    "volatility_expansion": "0.5302",
+    "volatility_compression": "0.4433",
+    "trend_expansion": "0.5253",
+    "trend_exhaustion": "0.5070",
+    "momentum_continuation": "0.5494",
+    "mean_reversion_stretch": "0.5462",
+    "regime_transition": "0.4516",
+    "cross_market_confirmation": "0.5033",
+    "activity_expansion": "0.5193",
+    "participation_collapse": "0.4895",
+    "volume_shock": "0.6000"
+   }
+  },
+  {
+   "instrument": "BTC/USD",
+   "horizon": "5d",
+   "forecasts": 13169,
+   "hypotheses": 11,
+   "posteriors": {
+    "volatility_expansion": "0.5352",
+    "volatility_compression": "0.4242",
+    "trend_expansion": "0.5207",
+    "trend_exhaustion": "0.3668",
+    "momentum_continuation": "0.5284",
+    "mean_reversion_stretch": "0.5347",
+    "regime_transition": "0.4467",
+    "cross_market_confirmation": "0.4951",
+    "activity_expansion": "0.5200",
+    "participation_collapse": "0.5007",
+    "volume_shock": "0.5556"
+   }
+  }
+ ],
+ "family_size": 52,
+ "driver_count": 11,
+ "pair_count": 41,
+ "pair_family_size_if_all_computable": 55,
+ "drivers": [
+  {
+   "driver_id": "volatility_compression",
+   "sample_count": 14673,
+   "cell_count": 9,
+   "independent_groups": 3,
+   "win_rate": "0.4414",
+   "lift": "-0.0810",
+   "brier": "0.5906",
+   "log_loss": "0.9486",
+   "z_score": "-7.542",
+   "p_value": "0.000000",
+   "family_size": 52,
+   "survives_bonferroni": true,
+   "survives_bh": true,
+   "status": "SUPPORTED",
+   "direction": "negative",
+   "cells": [
+    "BTC/USD:1d",
+    "BTC/USD:3d",
+    "BTC/USD:5d",
+    "EUR/USD:1d",
+    "EUR/USD:3d",
+    "EUR/USD:5d",
+    "GBP/USD:1d",
+    "GBP/USD:3d",
+    "GBP/USD:5d"
+   ]
+  },
+  {
+   "driver_id": "regime_transition",
+   "sample_count": 5475,
+   "cell_count": 9,
+   "independent_groups": 3,
+   "win_rate": "0.4584",
+   "lift": "-0.0762",
+   "brier": "0.5971",
+   "log_loss": "0.9665",
+   "z_score": "-5.298",
+   "p_value": "0.000000",
+   "family_size": 52,
+   "survives_bonferroni": true,
+   "survives_bh": true,
+   "status": "SUPPORTED",
+   "direction": "negative",
+   "cells": [
+    "BTC/USD:1d",
+    "BTC/USD:3d",
+    "BTC/USD:5d",
+    "EUR/USD:1d",
+    "EUR/USD:3d",
+    "EUR/USD:5d",
+    "GBP/USD:1d",
+    "GBP/USD:3d",
+    "GBP/USD:5d"
+   ]
+  },
+  {
+   "driver_id": "trend_exhaustion",
+   "sample_count": 5518,
+   "cell_count": 9,
+   "independent_groups": 3,
+   "win_rate": "0.4842",
+   "lift": "-0.0442",
+   "brier": "0.5959",
+   "log_loss": "0.9593",
+   "z_score": "-2.731",
+   "p_value": "0.006316",
+   "family_size": 52,
+   "survives_bonferroni": false,
+   "survives_bh": false,
+   "status": "REJECTED",
+   "direction": "negative",
+   "cells": [
+    "BTC/USD:1d",
+    "BTC/USD:3d",
+    "BTC/USD:5d",
+    "EUR/USD:1d",
+    "EUR/USD:3d",
+    "EUR/USD:5d",
+    "GBP/USD:1d",
+    "GBP/USD:3d",
+    "GBP/USD:5d"
+   ]
+  },
+  {
+   "driver_id": "momentum_continuation",
+   "sample_count": 7030,
+   "cell_count": 9,
+   "independent_groups": 3,
+   "win_rate": "0.5081",
+   "lift": "-0.0309",
+   "brier": "0.5913",
+   "log_loss": "0.9542",
+   "z_score": "-1.834",
+   "p_value": "0.066651",
+   "family_size": 52,
+   "survives_bonferroni": false,
+   "survives_bh": false,
+   "status": "REJECTED",
+   "direction": "negative",
+   "cells": [
+    "BTC/USD:1d",
+    "BTC/USD:3d",
+    "BTC/USD:5d",
+    "EUR/USD:1d",
+    "EUR/USD:3d",
+    "EUR/USD:5d",
+    "GBP/USD:1d",
+    "GBP/USD:3d",
+    "GBP/USD:5d"
+   ]
+  },
+  {
+   "driver_id": "participation_collapse",
+   "sample_count": 4262,
+   "cell_count": 3,
+   "independent_groups": 1,
+   "win_rate": "0.4740",
+   "lift": "-0.0232",
+   "brier": "0.5312",
+   "log_loss": "0.8146",
+   "z_score": "-1.474",
+   "p_value": "0.140513",
+   "family_size": 52,
+   "survives_bonferroni": false,
+   "survives_bh": false,
+   "status": "REJECTED",
+   "direction": "negative",
+   "cells": [
+    "BTC/USD:1d",
+    "BTC/USD:3d",
+    "BTC/USD:5d"
+   ]
+  },
+  {
+   "driver_id": "volatility_expansion",
+   "sample_count": 14778,
+   "cell_count": 9,
+   "independent_groups": 3,
+   "win_rate": "0.5483",
+   "lift": "0.0098",
+   "brier": "0.5849",
+   "log_loss": "0.9364",
+   "z_score": "1.259",
+   "p_value": "0.208014",
+   "family_size": 52,
+   "survives_bonferroni": false,
+   "survives_bh": false,
+   "status": "REJECTED",
+   "direction": "positive",
+   "cells": [
+    "BTC/USD:1d",
+    "BTC/USD:3d",
+    "BTC/USD:5d",
+    "EUR/USD:1d",
+    "EUR/USD:3d",
+    "EUR/USD:5d",
+    "GBP/USD:1d",
+    "GBP/USD:3d",
+    "GBP/USD:5d"
+   ]
+  },
+  {
+   "driver_id": "cross_market_confirmation",
+   "sample_count": 19153,
+   "cell_count": 9,
+   "independent_groups": 3,
+   "win_rate": "0.5214",
+   "lift": "-0.0096",
+   "brier": "0.5969",
+   "log_loss": "0.9635",
+   "z_score": "-1.046",
+   "p_value": "0.295528",
+   "family_size": 52,
+   "survives_bonferroni": false,
+   "survives_bh": false,
+   "status": "REJECTED",
+   "direction": "negative",
+   "cells": [
+    "BTC/USD:1d",
+    "BTC/USD:3d",
+    "BTC/USD:5d",
+    "EUR/USD:1d",
+    "EUR/USD:3d",
+    "EUR/USD:5d",
+    "GBP/USD:1d",
+    "GBP/USD:3d",
+    "GBP/USD:5d"
+   ]
+  },
+  {
+   "driver_id": "trend_expansion",
+   "sample_count": 14409,
+   "cell_count": 9,
+   "independent_groups": 3,
+   "win_rate": "0.5261",
+   "lift": "-0.0104",
+   "brier": "0.5894",
+   "log_loss": "0.9447",
+   "z_score": "-0.349",
+   "p_value": "0.727071",
+   "family_size": 52,
+   "survives_bonferroni": false,
+   "survives_bh": false,
+   "status": "REJECTED",
+   "direction": "negative",
+   "cells": [
+    "BTC/USD:1d",
+    "BTC/USD:3d",
+    "BTC/USD:5d",
+    "EUR/USD:1d",
+    "EUR/USD:3d",
+    "EUR/USD:5d",
+    "GBP/USD:1d",
+    "GBP/USD:3d",
+    "GBP/USD:5d"
+   ]
+  },
+  {
+   "driver_id": "mean_reversion_stretch",
+   "sample_count": 3748,
+   "cell_count": 9,
+   "independent_groups": 3,
+   "win_rate": "0.5293",
+   "lift": "-0.0035",
+   "brier": "0.5822",
+   "log_loss": "0.9316",
+   "z_score": "0.200",
+   "p_value": "0.841647",
+   "family_size": 52,
+   "survives_bonferroni": false,
+   "survives_bh": false,
+   "status": "REJECTED",
+   "direction": "positive",
+   "cells": [
+    "BTC/USD:1d",
+    "BTC/USD:3d",
+    "BTC/USD:5d",
+    "EUR/USD:1d",
+    "EUR/USD:3d",
+    "EUR/USD:5d",
+    "GBP/USD:1d",
+    "GBP/USD:3d",
+    "GBP/USD:5d"
+   ]
+  },
+  {
+   "driver_id": "activity_expansion",
+   "sample_count": 4418,
+   "cell_count": 3,
+   "independent_groups": 1,
+   "win_rate": "0.5131",
+   "lift": "0.0000",
+   "brier": "0.5258",
+   "log_loss": "0.8010",
+   "z_score": "0.000",
+   "p_value": "1.000000",
+   "family_size": 52,
+   "survives_bonferroni": false,
+   "survives_bh": false,
+   "status": "REJECTED",
+   "direction": "neutral",
+   "cells": [
+    "BTC/USD:1d",
+    "BTC/USD:3d",
+    "BTC/USD:5d"
+   ]
+  },
+  {
+   "driver_id": "volume_shock",
+   "sample_count": 129,
+   "cell_count": 3,
+   "independent_groups": 1,
+   "win_rate": "0.5581",
+   "lift": "0.0000",
+   "brier": "0.5324",
+   "log_loss": "0.9623",
+   "z_score": "0.000",
+   "p_value": "1.000000",
+   "family_size": 52,
+   "survives_bonferroni": false,
+   "survives_bh": false,
+   "status": "REJECTED",
+   "direction": "neutral",
+   "cells": [
+    "BTC/USD:1d",
+    "BTC/USD:3d",
+    "BTC/USD:5d"
+   ]
+  }
+ ],
+ "top_positive": [
+  "volatility_expansion",
+  "mean_reversion_stretch"
+ ],
+ "top_negative": [
+  "volatility_compression",
+  "regime_transition",
+  "trend_exhaustion",
+  "momentum_continuation",
+  "participation_collapse"
+ ],
+ "pairs": [
+  {
+   "pair_id": "activity_expansion+volatility_expansion",
+   "co_occurrences": 1260,
+   "effective_sample": 252,
+   "lift": "0.0391",
+   "z_score": "1.240",
+   "p_value": "0.214971",
+   "excess_over_marginals": "0.0297"
+  },
+  {
+   "pair_id": "activity_expansion+trend_expansion",
+   "co_occurrences": 889,
+   "effective_sample": 177,
+   "lift": "0.0381",
+   "z_score": "1.012",
+   "p_value": "0.311319",
+   "excess_over_marginals": "0.0381"
+  },
+  {
+   "pair_id": "activity_expansion+momentum_continuation",
+   "co_occurrences": 337,
+   "effective_sample": 67,
+   "lift": "0.0549",
+   "z_score": "0.898",
+   "p_value": "0.369163",
+   "excess_over_marginals": "0.0549"
+  },
+  {
+   "pair_id": "participation_collapse+volatility_expansion",
+   "co_occurrences": 328,
+   "effective_sample": 65,
+   "lift": "0.0488",
+   "z_score": "0.787",
+   "p_value": "0.431142",
+   "excess_over_marginals": "0.0395"
+  },
+  {
+   "pair_id": "regime_transition+volatility_compression",
+   "co_occurrences": 915,
+   "effective_sample": 183,
+   "lift": "-0.0287",
+   "z_score": "-0.776",
+   "p_value": "0.437620",
+   "excess_over_marginals": "0.0457"
+  },
+  {
+   "pair_id": "activity_expansion+mean_reversion_stretch",
+   "co_occurrences": 287,
+   "effective_sample": 57,
+   "lift": "0.0510",
+   "z_score": "0.770",
+   "p_value": "0.441249",
+   "excess_over_marginals": "0.0510"
+  },
+  {
+   "pair_id": "cross_market_confirmation+regime_transition",
+   "co_occurrences": 1238,
+   "effective_sample": 247,
+   "lift": "-0.0232",
+   "z_score": "-0.729",
+   "p_value": "0.465846",
+   "excess_over_marginals": "-0.0153"
+  },
+  {
+   "pair_id": "trend_expansion+volatility_expansion",
+   "co_occurrences": 2963,
+   "effective_sample": 592,
+   "lift": "0.0134",
+   "z_score": "0.650",
+   "p_value": "0.515557",
+   "excess_over_marginals": "0.0040"
+  },
+  {
+   "pair_id": "activity_expansion+volatility_compression",
+   "co_occurrences": 211,
+   "effective_sample": 42,
+   "lift": "-0.0480",
+   "z_score": "-0.623",
+   "p_value": "0.533582",
+   "excess_over_marginals": "-0.0480"
+  },
+  {
+   "pair_id": "regime_transition+trend_exhaustion",
+   "co_occurrences": 412,
+   "effective_sample": 82,
+   "lift": "-0.0321",
+   "z_score": "-0.582",
+   "p_value": "0.560598",
+   "excess_over_marginals": "0.0137"
+  },
+  {
+   "pair_id": "momentum_continuation+participation_collapse",
+   "co_occurrences": 278,
+   "effective_sample": 55,
+   "lift": "0.0366",
+   "z_score": "0.542",
+   "p_value": "0.587615",
+   "excess_over_marginals": "0.0598"
+  },
+  {
+   "pair_id": "cross_market_confirmation+mean_reversion_stretch",
+   "co_occurrences": 936,
+   "effective_sample": 187,
+   "lift": "-0.0180",
+   "z_score": "-0.491",
+   "p_value": "0.623207",
+   "excess_over_marginals": "-0.0146"
+  },
+  {
+   "pair_id": "mean_reversion_stretch+volatility_compression",
+   "co_occurrences": 467,
+   "effective_sample": 93,
+   "lift": "-0.0233",
+   "z_score": "-0.450",
+   "p_value": "0.652460",
+   "excess_over_marginals": "-0.0200"
+  },
+  {
+   "pair_id": "mean_reversion_stretch+regime_transition",
+   "co_occurrences": 236,
+   "effective_sample": 47,
+   "lift": "-0.0327",
+   "z_score": "-0.448",
+   "p_value": "0.654212",
+   "excess_over_marginals": "-0.0293"
+  },
+  {
+   "pair_id": "mean_reversion_stretch+trend_exhaustion",
+   "co_occurrences": 328,
+   "effective_sample": 65,
+   "lift": "-0.0274",
+   "z_score": "-0.442",
+   "p_value": "0.658660",
+   "excess_over_marginals": "-0.0240"
+  },
+  {
+   "pair_id": "trend_exhaustion+trend_expansion",
+   "co_occurrences": 1838,
+   "effective_sample": 367,
+   "lift": "-0.0101",
+   "z_score": "-0.386",
+   "p_value": "0.699349",
+   "excess_over_marginals": "-0.0002"
+  },
+  {
+   "pair_id": "trend_exhaustion+volatility_compression",
+   "co_occurrences": 1838,
+   "effective_sample": 367,
+   "lift": "-0.0101",
+   "z_score": "-0.386",
+   "p_value": "0.699349",
+   "excess_over_marginals": "0.0357"
+  },
+  {
+   "pair_id": "trend_expansion+volatility_compression",
+   "co_occurrences": 1838,
+   "effective_sample": 367,
+   "lift": "-0.0101",
+   "z_score": "-0.386",
+   "p_value": "0.699349",
+   "excess_over_marginals": "-0.0002"
+  },
+  {
+   "pair_id": "mean_reversion_stretch+volatility_expansion",
+   "co_occurrences": 812,
+   "effective_sample": 162,
+   "lift": "0.0142",
+   "z_score": "0.362",
+   "p_value": "0.717089",
+   "excess_over_marginals": "0.0049"
+  },
+  {
+   "pair_id": "cross_market_confirmation+volatility_expansion",
+   "co_occurrences": 3184,
+   "effective_sample": 636,
+   "lift": "-0.0068",
+   "z_score": "-0.342",
+   "p_value": "0.732538",
+   "excess_over_marginals": "-0.0161"
+  },
+  {
+   "pair_id": "momentum_continuation+trend_exhaustion",
+   "co_occurrences": 655,
+   "effective_sample": 131,
+   "lift": "-0.0145",
+   "z_score": "-0.331",
+   "p_value": "0.740689",
+   "excess_over_marginals": "0.0151"
+  },
+  {
+   "pair_id": "cross_market_confirmation+participation_collapse",
+   "co_occurrences": 632,
+   "effective_sample": 126,
+   "lift": "0.0144",
+   "z_score": "0.323",
+   "p_value": "0.746514",
+   "excess_over_marginals": "0.0223"
+  },
+  {
+   "pair_id": "participation_collapse+regime_transition",
+   "co_occurrences": 240,
+   "effective_sample": 48,
+   "lift": "0.0220",
+   "z_score": "0.305",
+   "p_value": "0.760559",
+   "excess_over_marginals": "0.0452"
+  },
+  {
+   "pair_id": "cross_market_confirmation+volatility_compression",
+   "co_occurrences": 3196,
+   "effective_sample": 639,
+   "lift": "-0.0052",
+   "z_score": "-0.263",
+   "p_value": "0.792745",
+   "excess_over_marginals": "0.0027"
+  },
+  {
+   "pair_id": "regime_transition+volatility_expansion",
+   "co_occurrences": 916,
+   "effective_sample": 183,
+   "lift": "-0.0096",
+   "z_score": "-0.259",
+   "p_value": "0.795967",
+   "excess_over_marginals": "-0.0189"
+  },
+  {
+   "pair_id": "momentum_continuation+trend_expansion",
+   "co_occurrences": 1511,
+   "effective_sample": 302,
+   "lift": "0.0073",
+   "z_score": "0.252",
+   "p_value": "0.801020",
+   "excess_over_marginals": "0.0171"
+  },
+  {
+   "pair_id": "participation_collapse+volatility_compression",
+   "co_occurrences": 1093,
+   "effective_sample": 218,
+   "lift": "0.0084",
+   "z_score": "0.249",
+   "p_value": "0.803421",
+   "excess_over_marginals": "0.0316"
+  },
+  {
+   "pair_id": "mean_reversion_stretch+participation_collapse",
+   "co_occurrences": 100,
+   "effective_sample": 20,
+   "lift": "0.0270",
+   "z_score": "0.241",
+   "p_value": "0.809219",
+   "excess_over_marginals": "0.0304"
+  },
+  {
+   "pair_id": "cross_market_confirmation+trend_exhaustion",
+   "co_occurrences": 1423,
+   "effective_sample": 284,
+   "lift": "-0.0069",
+   "z_score": "-0.232",
+   "p_value": "0.816837",
+   "excess_over_marginals": "0.0011"
+  },
+  {
+   "pair_id": "mean_reversion_stretch+trend_expansion",
+   "co_occurrences": 1067,
+   "effective_sample": 213,
+   "lift": "0.0078",
+   "z_score": "0.227",
+   "p_value": "0.820556",
+   "excess_over_marginals": "0.0111"
+  },
+  {
+   "pair_id": "activity_expansion+regime_transition",
+   "co_occurrences": 167,
+   "effective_sample": 33,
+   "lift": "-0.0180",
+   "z_score": "-0.207",
+   "p_value": "0.836370",
+   "excess_over_marginals": "-0.0180"
+  },
+  {
+   "pair_id": "participation_collapse+trend_expansion",
+   "co_occurrences": 511,
+   "effective_sample": 102,
+   "lift": "0.0078",
+   "z_score": "0.157",
+   "p_value": "0.875504",
+   "excess_over_marginals": "0.0176"
+  },
+  {
+   "pair_id": "momentum_continuation+volatility_expansion",
+   "co_occurrences": 1183,
+   "effective_sample": 236,
+   "lift": "0.0050",
+   "z_score": "0.154",
+   "p_value": "0.877335",
+   "excess_over_marginals": "-0.0043"
+  },
+  {
+   "pair_id": "momentum_continuation+volatility_compression",
+   "co_occurrences": 1160,
+   "effective_sample": 232,
+   "lift": "0.0048",
+   "z_score": "0.145",
+   "p_value": "0.884905",
+   "excess_over_marginals": "0.0343"
+  },
+  {
+   "pair_id": "activity_expansion+cross_market_confirmation",
+   "co_occurrences": 590,
+   "effective_sample": 118,
+   "lift": "-0.0064",
+   "z_score": "-0.139",
+   "p_value": "0.889473",
+   "excess_over_marginals": "-0.0064"
+  },
+  {
+   "pair_id": "cross_market_confirmation+trend_expansion",
+   "co_occurrences": 3551,
+   "effective_sample": 710,
+   "lift": "-0.0023",
+   "z_score": "-0.123",
+   "p_value": "0.902329",
+   "excess_over_marginals": "0.0056"
+  },
+  {
+   "pair_id": "regime_transition+trend_expansion",
+   "co_occurrences": 950,
+   "effective_sample": 190,
+   "lift": "-0.0041",
+   "z_score": "-0.112",
+   "p_value": "0.910893",
+   "excess_over_marginals": "0.0058"
+  },
+  {
+   "pair_id": "momentum_continuation+regime_transition",
+   "co_occurrences": 444,
+   "effective_sample": 88,
+   "lift": "0.0037",
+   "z_score": "0.070",
+   "p_value": "0.943911",
+   "excess_over_marginals": "0.0333"
+  },
+  {
+   "pair_id": "cross_market_confirmation+momentum_continuation",
+   "co_occurrences": 1627,
+   "effective_sample": 325,
+   "lift": "0.0010",
+   "z_score": "0.036",
+   "p_value": "0.971576",
+   "excess_over_marginals": "0.0089"
+  },
+  {
+   "pair_id": "participation_collapse+trend_exhaustion",
+   "co_occurrences": 351,
+   "effective_sample": 70,
+   "lift": "-0.0016",
+   "z_score": "-0.026",
+   "p_value": "0.978877",
+   "excess_over_marginals": "0.0216"
+  },
+  {
+   "pair_id": "mean_reversion_stretch+momentum_continuation",
+   "co_occurrences": 635,
+   "effective_sample": 127,
+   "lift": "-0.0006",
+   "z_score": "-0.015",
+   "p_value": "0.988408",
+   "excess_over_marginals": "0.0027"
+  }
+ ],
+ "placebo_gate": {
+  "volatility_compression": {
+   "real_z": "-7.542",
+   "parametric_p": "0.000000",
+   "rotations": 24,
+   "placebo_min": "-6.716",
+   "placebo_median": "-0.880",
+   "placebo_max": "3.356",
+   "placebos_at_least_as_extreme": 0,
+   "empirical_p": "0.0400",
+   "family_bonferroni_alpha": "0.000962",
+   "rotations_needed_to_certify": 1039,
+   "final_status": "CANDIDATE"
+  },
+  "regime_transition": {
+   "real_z": "-5.298",
+   "parametric_p": "0.000000",
+   "rotations": 24,
+   "placebo_min": "-5.865",
+   "placebo_median": "-2.676",
+   "placebo_max": "1.492",
+   "placebos_at_least_as_extreme": 1,
+   "empirical_p": "0.0800",
+   "family_bonferroni_alpha": "0.000962",
+   "rotations_needed_to_certify": 1039,
+   "final_status": "REJECTED_BY_PLACEBO"
+  },
+  "trend_exhaustion": {
+   "real_z": "-2.731",
+   "parametric_p": "0.006316",
+   "rotations": 24,
+   "placebo_min": "-4.733",
+   "placebo_median": "-2.094",
+   "placebo_max": "1.414",
+   "placebos_at_least_as_extreme": 8,
+   "empirical_p": "0.3600",
+   "family_bonferroni_alpha": "0.000962",
+   "rotations_needed_to_certify": 1039,
+   "final_status": "REJECTED_BY_PLACEBO"
+  },
+  "momentum_continuation": {
+   "real_z": "-1.834",
+   "parametric_p": "0.066651",
+   "rotations": 24,
+   "placebo_min": "-6.570",
+   "placebo_median": "-1.791",
+   "placebo_max": "0.660",
+   "placebos_at_least_as_extreme": 11,
+   "empirical_p": "0.4800",
+   "family_bonferroni_alpha": "0.000962",
+   "rotations_needed_to_certify": 1039,
+   "final_status": "REJECTED_BY_PLACEBO"
+  }
+ },
+ "research_objects": [
+  {
+   "big_moves": 139,
+   "of_days": 3462,
+   "driver_presence": [
+    {
+     "driver": "cross_market_confirmation",
+     "share_before_big_moves": "0.727",
+     "base_rate_all_days": "0.745",
+     "excess": "-0.018"
+    },
+    {
+     "driver": "trend_expansion",
+     "share_before_big_moves": "0.633",
+     "base_rate_all_days": "0.491",
+     "excess": "0.142"
+    },
+    {
+     "driver": "volatility_expansion",
+     "share_before_big_moves": "0.604",
+     "base_rate_all_days": "0.471",
+     "excess": "0.133"
+    },
+    {
+     "driver": "volatility_compression",
+     "share_before_big_moves": "0.396",
+     "base_rate_all_days": "0.529",
+     "excess": "-0.133"
+    },
+    {
+     "driver": "momentum_continuation",
+     "share_before_big_moves": "0.324",
+     "base_rate_all_days": "0.253",
+     "excess": "0.071"
+    },
+    {
+     "driver": "regime_transition",
+     "share_before_big_moves": "0.187",
+     "base_rate_all_days": "0.215",
+     "excess": "-0.028"
+    },
+    {
+     "driver": "mean_reversion_stretch",
+     "share_before_big_moves": "0.165",
+     "base_rate_all_days": "0.129",
+     "excess": "0.036"
+    },
+    {
+     "driver": "trend_exhaustion",
+     "share_before_big_moves": "0.158",
+     "base_rate_all_days": "0.213",
+     "excess": "-0.054"
+    }
+   ]
+  },
+  {
+   "big_moves": 220,
+   "of_days": 3457,
+   "driver_presence": [
+    {
+     "driver": "cross_market_confirmation",
+     "share_before_big_moves": "0.782",
+     "base_rate_all_days": "0.746",
+     "excess": "0.036"
+    },
+    {
+     "driver": "volatility_expansion",
+     "share_before_big_moves": "0.632",
+     "base_rate_all_days": "0.493",
+     "excess": "0.139"
+    },
+    {
+     "driver": "trend_expansion",
+     "share_before_big_moves": "0.568",
+     "base_rate_all_days": "0.492",
+     "excess": "0.076"
+    },
+    {
+     "driver": "volatility_compression",
+     "share_before_big_moves": "0.368",
+     "base_rate_all_days": "0.507",
+     "excess": "-0.139"
+    },
+    {
+     "driver": "momentum_continuation",
+     "share_before_big_moves": "0.214",
+     "base_rate_all_days": "0.247",
+     "excess": "-0.033"
+    },
+    {
+     "driver": "mean_reversion_stretch",
+     "share_before_big_moves": "0.155",
+     "base_rate_all_days": "0.129",
+     "excess": "0.026"
+    },
+    {
+     "driver": "regime_transition",
+     "share_before_big_moves": "0.141",
+     "base_rate_all_days": "0.197",
+     "excess": "-0.056"
+    },
+    {
+     "driver": "trend_exhaustion",
+     "share_before_big_moves": "0.141",
+     "base_rate_all_days": "0.196",
+     "excess": "-0.055"
+    }
+   ]
+  },
+  {
+   "big_moves": 1986,
+   "of_days": 2892,
+   "driver_presence": [
+    {
+     "driver": "volatility_expansion",
+     "share_before_big_moves": "0.560",
+     "base_rate_all_days": "0.549",
+     "excess": "0.011"
+    },
+    {
+     "driver": "activity_expansion",
+     "share_before_big_moves": "0.537",
+     "base_rate_all_days": "0.509",
+     "excess": "0.028"
+    },
+    {
+     "driver": "trend_expansion",
+     "share_before_big_moves": "0.497",
+     "base_rate_all_days": "0.484",
+     "excess": "0.013"
+    },
+    {
+     "driver": "participation_collapse",
+     "share_before_big_moves": "0.463",
+     "base_rate_all_days": "0.491",
+     "excess": "-0.028"
+    },
+    {
+     "driver": "volatility_compression",
+     "share_before_big_moves": "0.440",
+     "base_rate_all_days": "0.451",
+     "excess": "-0.011"
+    },
+    {
+     "driver": "cross_market_confirmation",
+     "share_before_big_moves": "0.422",
+     "base_rate_all_days": "0.423",
+     "excess": "-0.001"
+    },
+    {
+     "driver": "momentum_continuation",
+     "share_before_big_moves": "0.220",
+     "base_rate_all_days": "0.213",
+     "excess": "0.007"
+    },
+    {
+     "driver": "trend_exhaustion",
+     "share_before_big_moves": "0.144",
+     "base_rate_all_days": "0.147",
+     "excess": "-0.004"
+    },
+    {
+     "driver": "regime_transition",
+     "share_before_big_moves": "0.141",
+     "base_rate_all_days": "0.141",
+     "excess": "0.000"
+    },
+    {
+     "driver": "mean_reversion_stretch",
+     "share_before_big_moves": "0.140",
+     "base_rate_all_days": "0.134",
+     "excess": "0.006"
+    },
+    {
+     "driver": "volume_shock",
+     "share_before_big_moves": "0.024",
+     "base_rate_all_days": "0.021",
+     "excess": "0.003"
+    }
+   ]
+  }
+ ]
+}
