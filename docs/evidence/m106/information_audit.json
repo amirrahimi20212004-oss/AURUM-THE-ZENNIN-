@@ -1,0 +1,1933 @@
+{
+ "meta": {
+  "datasets": [
+   "bond_futures",
+   "bonds",
+   "commodity",
+   "corporate_bonds",
+   "credit_indices",
+   "crypto",
+   "currency_index",
+   "economics",
+   "etf",
+   "futures",
+   "fx",
+   "fx_derivatives",
+   "index",
+   "interest_rates",
+   "options",
+   "sovereign_yields",
+   "stocks",
+   "volatility"
+  ],
+  "candle_classes": [
+   "commodity",
+   "crypto",
+   "etf",
+   "futures",
+   "fx",
+   "index",
+   "stocks"
+  ],
+  "synth_candle_classes": [
+   "currency_index",
+   "interest_rates",
+   "volatility"
+  ],
+  "timeframes": [
+   "1s",
+   "5s",
+   "15s",
+   "30s",
+   "1m",
+   "3m",
+   "5m",
+   "15m",
+   "30m",
+   "1h",
+   "4h",
+   "1d",
+   "1w",
+   "1mo"
+  ],
+  "reference": [
+   "bond_yields",
+   "company_profiles",
+   "cot",
+   "dividends",
+   "economic_calendar",
+   "financial_reports",
+   "insider_trades",
+   "stock_fundamentals",
+   "stock_splits"
+  ],
+  "options": {
+   "chain": true,
+   "flow": true,
+   "flow_1m": true
+  },
+  "options_timeframes": [
+   "1m",
+   "3m",
+   "5m",
+   "15m",
+   "30m",
+   "1h",
+   "4h",
+   "1d",
+   "1w",
+   "1mo"
+  ],
+  "series_classes": [
+   "bond_futures",
+   "bonds",
+   "corporate_bonds",
+   "credit_indices",
+   "economics",
+   "fx_derivatives",
+   "sovereign_yields"
+  ],
+  "series_timeframes": {
+   "bonds": [
+    "1d",
+    "1h"
+   ]
+  },
+  "access": {
+   "stocks": [
+    "candles",
+    "export"
+   ],
+   "fx": [
+    "candles",
+    "export"
+   ],
+   "crypto": [
+    "candles",
+    "export"
+   ],
+   "options": [
+    "export",
+    "options"
+   ],
+   "etf": [
+    "candles",
+    "export"
+   ],
+   "index": [
+    "candles",
+    "export"
+   ],
+   "commodity": [
+    "candles",
+    "export"
+   ],
+   "volatility": [
+    "candles",
+    "export"
+   ],
+   "interest_rates": [
+    "candles",
+    "export"
+   ],
+   "currency_index": [
+    "candles",
+    "export"
+   ],
+   "futures": [
+    "candles",
+    "export"
+   ],
+   "economics": [
+    "export",
+    "series"
+   ],
+   "bonds": [
+    "export",
+    "series"
+   ],
+   "sovereign_yields": [
+    "export",
+    "series"
+   ],
+   "corporate_bonds": [
+    "export",
+    "series"
+   ],
+   "credit_indices": [
+    "export",
+    "series"
+   ],
+   "bond_futures": [
+    "export",
+    "series"
+   ],
+   "fx_derivatives": [
+    "export",
+    "series"
+   ]
+  },
+  "preview_classes": [
+   "bond_futures",
+   "bonds",
+   "commodity",
+   "corporate_bonds",
+   "credit_indices",
+   "crypto",
+   "economics",
+   "etf",
+   "futures",
+   "fx",
+   "fx_derivatives",
+   "index",
+   "sovereign_yields",
+   "stocks"
+  ]
+ },
+ "catalog_entries": 22966,
+ "catalog_by_dataset": {
+  "bond_futures": 2,
+  "bonds": 202,
+  "commodity": 23,
+  "corporate_bonds": 192,
+  "credit_indices": 79,
+  "crypto": 58,
+  "currency_index": 1,
+  "economics": 14911,
+  "etf": 25,
+  "futures": 68,
+  "fx": 62,
+  "fx_derivatives": 63,
+  "index": 19,
+  "interest_rates": 4,
+  "options": 3186,
+  "sovereign_yields": 88,
+  "stocks": 3982,
+  "volatility": 1
+ },
+ "reference_datasets": [
+  {
+   "dataset": "options_flow_1m",
+   "rows": 255655788,
+   "first": "2026-01-02 14:30:00",
+   "last": "2026-09-15 17:34:00"
+  },
+  {
+   "dataset": "options_flow",
+   "rows": 230813092,
+   "first": "2026-06-26 13:30:03.283291",
+   "last": "2026-09-15 19:20:59.336886"
+  },
+  {
+   "dataset": "insider_trades",
+   "rows": 13142050,
+   "first": "2003-12-23",
+   "last": "2026-09-14"
+  },
+  {
+   "dataset": "options_chain",
+   "rows": 2165379,
+   "first": "2026-06-11 14:53:25.633953",
+   "last": "2026-09-15 19:20:28.716668"
+  },
+  {
+   "dataset": "financial_reports",
+   "rows": 2061937,
+   "first": "1984-12-31",
+   "last": "2026-12-31"
+  },
+  {
+   "dataset": "dividends",
+   "rows": 926329,
+   "first": "1970-01-19",
+   "last": "2027-04-08"
+  },
+  {
+   "dataset": "bond_yields",
+   "rows": 716820,
+   "first": "1990-01-01",
+   "last": "2026-09-10"
+  },
+  {
+   "dataset": "economic_calendar",
+   "rows": 139826,
+   "first": "2015-01-01",
+   "last": "2026-12-14"
+  },
+  {
+   "dataset": "stock_splits",
+   "rows": 46561,
+   "first": "1970-01-01",
+   "last": "2026-11-05"
+  },
+  {
+   "dataset": "cot",
+   "rows": 34307,
+   "first": "2015-01-06",
+   "last": "2026-09-08"
+  },
+  {
+   "dataset": "company_profiles",
+   "rows": 8304,
+   "first": null,
+   "last": null
+  },
+  {
+   "dataset": "stock_fundamentals",
+   "rows": 8304,
+   "first": null,
+   "last": null
+  }
+ ],
+ "verification_log": [
+  {
+   "dataset": "options_flow",
+   "endpoint": "/options/flow",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "options_flow_1m",
+   "endpoint": "/options/flow",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "options_chain",
+   "endpoint": "/options/chain",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "cot",
+   "endpoint": "/ref/cot",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "economic_calendar",
+   "endpoint": "/ref/economic_calendar",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "sovereign_yields",
+   "endpoint": "/series",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "bond_yields",
+   "endpoint": "/ref/bond_yields",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "credit_indices",
+   "endpoint": "/series",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "corporate_bonds",
+   "endpoint": "/series",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "bond_futures",
+   "endpoint": "/series",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "fx_derivatives",
+   "endpoint": "/series",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "economics",
+   "endpoint": "/series",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "insider_trades",
+   "endpoint": "/ref/insider_trades",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "stock_fundamentals",
+   "endpoint": "/ref/stock_fundamentals",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "financial_reports",
+   "endpoint": "/ref/financial_reports",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "dividends",
+   "endpoint": "/ref/dividends",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "stock_splits",
+   "endpoint": "/ref/stock_splits",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "company_profiles",
+   "endpoint": "/ref/company_profiles",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "stocks",
+   "endpoint": "/candles",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "fx",
+   "endpoint": "/candles",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "crypto",
+   "endpoint": "/candles",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "etf",
+   "endpoint": "/candles",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "commodity",
+   "endpoint": "/candles",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "index",
+   "endpoint": "/candles",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "futures",
+   "endpoint": "/candles",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "bonds",
+   "endpoint": "/series",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "volatility",
+   "endpoint": "/candles",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "interest_rates",
+   "endpoint": "/candles",
+   "verified": true,
+   "detail": ""
+  },
+  {
+   "dataset": "currency_index",
+   "endpoint": "/candles",
+   "verified": true,
+   "detail": ""
+  }
+ ],
+ "datasets_used_by_repo": [
+  "commodity",
+  "cot",
+  "crypto",
+  "economics",
+  "futures",
+  "fx",
+  "index",
+  "options_chain",
+  "volatility"
+ ],
+ "datasets_never_used": [
+  "bond_futures",
+  "bond_yields",
+  "bonds",
+  "company_profiles",
+  "corporate_bonds",
+  "credit_indices",
+  "currency_index",
+  "dividends",
+  "economic_calendar",
+  "etf",
+  "financial_reports",
+  "fx_derivatives",
+  "insider_trades",
+  "interest_rates",
+  "options_flow",
+  "options_flow_1m",
+  "sovereign_yields",
+  "stock_fundamentals",
+  "stock_splits",
+  "stocks"
+ ],
+ "sources": [
+  {
+   "source_id": "options_flow",
+   "category": "OPTIONS",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "equity",
+    "etf"
+   ],
+   "rows": 230813092,
+   "coverage": 3186,
+   "history_available": "2026-06-26",
+   "history_days": 81,
+   "verified": true,
+   "endpoint": "/options/flow",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "options_flow_1m",
+   "category": "OPTIONS",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "equity",
+    "etf"
+   ],
+   "rows": 255655788,
+   "coverage": 3186,
+   "history_available": "2026-01-02",
+   "history_days": 256,
+   "verified": true,
+   "endpoint": "/options/flow",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "options_chain",
+   "category": "OPTIONS",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "equity",
+    "etf"
+   ],
+   "rows": 2165379,
+   "coverage": 3186,
+   "history_available": "2026-06-11",
+   "history_days": 96,
+   "verified": true,
+   "endpoint": "/options/chain",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "cot",
+   "category": "POSITIONING",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "fx",
+    "commodity",
+    "index"
+   ],
+   "rows": 34307,
+   "coverage": 0,
+   "history_available": "2015-01-06",
+   "history_days": 4263,
+   "verified": true,
+   "endpoint": "/ref/cot",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "economic_calendar",
+   "category": "MACRO",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "fx",
+    "index",
+    "rates"
+   ],
+   "rows": 139826,
+   "coverage": 0,
+   "history_available": "2015-01-01",
+   "history_days": 4365,
+   "verified": true,
+   "endpoint": "/ref/economic_calendar",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "sovereign_yields",
+   "category": "YIELD_CURVES",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "rates"
+   ],
+   "rows": 11126482,
+   "coverage": 88,
+   "history_available": "2010-01-01",
+   "history_days": 6100,
+   "verified": true,
+   "endpoint": "/series",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "bond_yields",
+   "category": "YIELD_CURVES",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "rates"
+   ],
+   "rows": 716820,
+   "coverage": 0,
+   "history_available": "1990-01-01",
+   "history_days": 13401,
+   "verified": true,
+   "endpoint": "/ref/bond_yields",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "credit_indices",
+   "category": "CREDIT",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "credit"
+   ],
+   "rows": 5249304,
+   "coverage": 79,
+   "history_available": "2010-01-04",
+   "history_days": 6094,
+   "verified": true,
+   "endpoint": "/series",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "corporate_bonds",
+   "category": "CREDIT",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "credit"
+   ],
+   "rows": 3266877,
+   "coverage": 192,
+   "history_available": "2020-01-01",
+   "history_days": 2448,
+   "verified": true,
+   "endpoint": "/series",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "bond_futures",
+   "category": "YIELD_CURVES",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "rates"
+   ],
+   "rows": 144703,
+   "coverage": 2,
+   "history_available": "2010-01-04",
+   "history_days": 6097,
+   "verified": true,
+   "endpoint": "/series",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "fx_derivatives",
+   "category": "POSITIONING",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "fx"
+   ],
+   "rows": 2242706,
+   "coverage": 63,
+   "history_available": "2015-01-01",
+   "history_days": 4274,
+   "verified": true,
+   "endpoint": "/series",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "economics",
+   "category": "MACRO",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "macro"
+   ],
+   "rows": 3436384,
+   "coverage": 14911,
+   "history_available": "1900-01-01",
+   "history_days": 46445,
+   "verified": true,
+   "endpoint": "/series",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "insider_trades",
+   "category": "PARTICIPANT",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "equity"
+   ],
+   "rows": 13142050,
+   "coverage": 0,
+   "history_available": "2003-12-23",
+   "history_days": 8301,
+   "verified": true,
+   "endpoint": "/ref/insider_trades",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "stock_fundamentals",
+   "category": "EARNINGS",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "equity"
+   ],
+   "rows": 8304,
+   "coverage": 0,
+   "history_available": "none",
+   "history_days": 0,
+   "verified": true,
+   "endpoint": "/ref/stock_fundamentals",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "financial_reports",
+   "category": "EARNINGS",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "equity"
+   ],
+   "rows": 2061937,
+   "coverage": 0,
+   "history_available": "1984-12-31",
+   "history_days": 15340,
+   "verified": true,
+   "endpoint": "/ref/financial_reports",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "dividends",
+   "category": "FUND_FLOWS",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "equity",
+    "etf"
+   ],
+   "rows": 926329,
+   "coverage": 0,
+   "history_available": "1970-01-19",
+   "history_days": 20898,
+   "verified": true,
+   "endpoint": "/ref/dividends",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "stock_splits",
+   "category": "ALTERNATIVE_DATA",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "equity"
+   ],
+   "rows": 46561,
+   "coverage": 0,
+   "history_available": "1970-01-01",
+   "history_days": 20762,
+   "verified": true,
+   "endpoint": "/ref/stock_splits",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "company_profiles",
+   "category": "ALTERNATIVE_DATA",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "equity"
+   ],
+   "rows": 8304,
+   "coverage": 0,
+   "history_available": "none",
+   "history_days": 0,
+   "verified": true,
+   "endpoint": "/ref/company_profiles",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "stocks",
+   "category": "PRICE",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "equity"
+   ],
+   "rows": 71495280614,
+   "coverage": 3982,
+   "history_available": "2003-09-10",
+   "history_days": 8406,
+   "verified": true,
+   "endpoint": "/candles",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "fx",
+   "category": "PRICE",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "fx"
+   ],
+   "rows": 36528630103,
+   "coverage": 62,
+   "history_available": "2009-09-25",
+   "history_days": 6199,
+   "verified": true,
+   "endpoint": "/candles",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "crypto",
+   "category": "PRICE",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "crypto"
+   ],
+   "rows": 16977737203,
+   "coverage": 58,
+   "history_available": "2017-08-17",
+   "history_days": 3316,
+   "verified": true,
+   "endpoint": "/candles",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "etf",
+   "category": "PRICE",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "etf"
+   ],
+   "rows": 286501471,
+   "coverage": 25,
+   "history_available": "2026-04-27",
+   "history_days": 140,
+   "verified": true,
+   "endpoint": "/candles",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "commodity",
+   "category": "PRICE",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "commodity"
+   ],
+   "rows": 67062677,
+   "coverage": 23,
+   "history_available": "2026-04-27",
+   "history_days": 141,
+   "verified": true,
+   "endpoint": "/candles",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "index",
+   "category": "PRICE",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "index"
+   ],
+   "rows": 239684673,
+   "coverage": 19,
+   "history_available": "2023-02-14",
+   "history_days": 1309,
+   "verified": true,
+   "endpoint": "/candles",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "futures",
+   "category": "PRICE",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "futures"
+   ],
+   "rows": 230203158,
+   "coverage": 68,
+   "history_available": "2016-03-27",
+   "history_days": 3824,
+   "verified": true,
+   "endpoint": "/candles",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "bonds",
+   "category": "YIELD_CURVES",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "rates"
+   ],
+   "rows": 716820,
+   "coverage": 202,
+   "history_available": "1990-01-01",
+   "history_days": 13401,
+   "verified": true,
+   "endpoint": "/series",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "volatility",
+   "category": "VOLATILITY",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "index"
+   ],
+   "rows": 272764,
+   "coverage": 1,
+   "history_available": "2026-07-01",
+   "history_days": 75,
+   "verified": true,
+   "endpoint": "/candles",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "interest_rates",
+   "category": "REAL_RATES",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "rates"
+   ],
+   "rows": 1552331,
+   "coverage": 4,
+   "history_available": "2026-06-30",
+   "history_days": 77,
+   "verified": true,
+   "endpoint": "/candles",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  },
+  {
+   "source_id": "currency_index",
+   "category": "PRICE",
+   "vendor": "London Strategic Edge",
+   "asset_classes": [
+    "fx"
+   ],
+   "rows": 1071860,
+   "coverage": 1,
+   "history_available": "2026-06-30",
+   "history_days": 77,
+   "verified": true,
+   "endpoint": "/candles",
+   "live_available": true,
+   "cost": "included in existing subscription"
+  }
+ ],
+ "capabilities": [
+  {
+   "source_id": "options_flow",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": true,
+   "supports_execution": true,
+   "supports_portfolio": false,
+   "breadth": 4
+  },
+  {
+   "source_id": "options_flow_1m",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": true,
+   "supports_execution": true,
+   "supports_portfolio": false,
+   "breadth": 4
+  },
+  {
+   "source_id": "options_chain",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": true,
+   "supports_execution": true,
+   "supports_portfolio": false,
+   "breadth": 4
+  },
+  {
+   "source_id": "cot",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": true,
+   "supports_execution": false,
+   "supports_portfolio": true,
+   "breadth": 4
+  },
+  {
+   "source_id": "economic_calendar",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": false,
+   "supports_portfolio": true,
+   "breadth": 3
+  },
+  {
+   "source_id": "sovereign_yields",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": false,
+   "supports_portfolio": true,
+   "breadth": 3
+  },
+  {
+   "source_id": "bond_yields",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": false,
+   "supports_portfolio": true,
+   "breadth": 3
+  },
+  {
+   "source_id": "credit_indices",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": false,
+   "supports_portfolio": true,
+   "breadth": 3
+  },
+  {
+   "source_id": "corporate_bonds",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": false,
+   "supports_portfolio": true,
+   "breadth": 3
+  },
+  {
+   "source_id": "bond_futures",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": false,
+   "supports_portfolio": true,
+   "breadth": 3
+  },
+  {
+   "source_id": "fx_derivatives",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": true,
+   "supports_execution": false,
+   "supports_portfolio": true,
+   "breadth": 4
+  },
+  {
+   "source_id": "economics",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": false,
+   "supports_portfolio": true,
+   "breadth": 3
+  },
+  {
+   "source_id": "insider_trades",
+   "supports_forecasting": true,
+   "supports_regime_detection": false,
+   "supports_participant_analysis": true,
+   "supports_execution": false,
+   "supports_portfolio": false,
+   "breadth": 2
+  },
+  {
+   "source_id": "stock_fundamentals",
+   "supports_forecasting": true,
+   "supports_regime_detection": false,
+   "supports_participant_analysis": false,
+   "supports_execution": false,
+   "supports_portfolio": false,
+   "breadth": 1
+  },
+  {
+   "source_id": "financial_reports",
+   "supports_forecasting": true,
+   "supports_regime_detection": false,
+   "supports_participant_analysis": false,
+   "supports_execution": false,
+   "supports_portfolio": false,
+   "breadth": 1
+  },
+  {
+   "source_id": "dividends",
+   "supports_forecasting": true,
+   "supports_regime_detection": false,
+   "supports_participant_analysis": true,
+   "supports_execution": false,
+   "supports_portfolio": true,
+   "breadth": 3
+  },
+  {
+   "source_id": "stock_splits",
+   "supports_forecasting": false,
+   "supports_regime_detection": false,
+   "supports_participant_analysis": false,
+   "supports_execution": false,
+   "supports_portfolio": false,
+   "breadth": 0
+  },
+  {
+   "source_id": "company_profiles",
+   "supports_forecasting": false,
+   "supports_regime_detection": false,
+   "supports_participant_analysis": false,
+   "supports_execution": false,
+   "supports_portfolio": false,
+   "breadth": 0
+  },
+  {
+   "source_id": "stocks",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": true,
+   "supports_portfolio": true,
+   "breadth": 4
+  },
+  {
+   "source_id": "fx",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": true,
+   "supports_portfolio": true,
+   "breadth": 4
+  },
+  {
+   "source_id": "crypto",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": true,
+   "supports_portfolio": true,
+   "breadth": 4
+  },
+  {
+   "source_id": "etf",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": true,
+   "supports_portfolio": true,
+   "breadth": 4
+  },
+  {
+   "source_id": "commodity",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": true,
+   "supports_portfolio": true,
+   "breadth": 4
+  },
+  {
+   "source_id": "index",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": true,
+   "supports_portfolio": true,
+   "breadth": 4
+  },
+  {
+   "source_id": "futures",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": true,
+   "supports_portfolio": true,
+   "breadth": 4
+  },
+  {
+   "source_id": "bonds",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": false,
+   "supports_portfolio": true,
+   "breadth": 3
+  },
+  {
+   "source_id": "volatility",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": true,
+   "supports_portfolio": true,
+   "breadth": 4
+  },
+  {
+   "source_id": "interest_rates",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": false,
+   "supports_portfolio": true,
+   "breadth": 3
+  },
+  {
+   "source_id": "currency_index",
+   "supports_forecasting": true,
+   "supports_regime_detection": true,
+   "supports_participant_analysis": false,
+   "supports_execution": true,
+   "supports_portfolio": true,
+   "breadth": 4
+  }
+ ],
+ "assessments": [
+  {
+   "priority_rank": 1,
+   "source_id": "sovereign_yields",
+   "novelty_score": "1.0000",
+   "availability_score": "0.9760",
+   "quality_score": "1.0000",
+   "forecast_value_score": "1.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.9904"
+  },
+  {
+   "priority_rank": 2,
+   "source_id": "credit_indices",
+   "novelty_score": "1.0000",
+   "availability_score": "0.9580",
+   "quality_score": "1.0000",
+   "forecast_value_score": "1.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.9832"
+  },
+  {
+   "priority_rank": 3,
+   "source_id": "fx_derivatives",
+   "novelty_score": "1.0000",
+   "availability_score": "0.9260",
+   "quality_score": "1.0000",
+   "forecast_value_score": "1.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.9704"
+  },
+  {
+   "priority_rank": 4,
+   "source_id": "insider_trades",
+   "novelty_score": "1.0000",
+   "availability_score": "0.8000",
+   "quality_score": "1.0000",
+   "forecast_value_score": "1.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.9200"
+  },
+  {
+   "priority_rank": 5,
+   "source_id": "bond_yields",
+   "novelty_score": "1.0000",
+   "availability_score": "0.8000",
+   "quality_score": "0.8301",
+   "forecast_value_score": "1.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.8520"
+  },
+  {
+   "priority_rank": 6,
+   "source_id": "options_flow_1m",
+   "novelty_score": "1.0000",
+   "availability_score": "0.7210",
+   "quality_score": "0.6281",
+   "forecast_value_score": "1.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.7396"
+  },
+  {
+   "priority_rank": 7,
+   "source_id": "bonds",
+   "novelty_score": "1.0000",
+   "availability_score": "1.0000",
+   "quality_score": "0.8301",
+   "forecast_value_score": "0.5000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.7320"
+  },
+  {
+   "priority_rank": 8,
+   "source_id": "options_flow",
+   "novelty_score": "1.0000",
+   "availability_score": "0.7067",
+   "quality_score": "0.6089",
+   "forecast_value_score": "1.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.7262"
+  },
+  {
+   "priority_rank": 9,
+   "source_id": "economic_calendar",
+   "novelty_score": "1.0000",
+   "availability_score": "0.8000",
+   "quality_score": "0.4839",
+   "forecast_value_score": "1.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.7136"
+  },
+  {
+   "priority_rank": 10,
+   "source_id": "corporate_bonds",
+   "novelty_score": "1.0000",
+   "availability_score": "0.9012",
+   "quality_score": "0.8683",
+   "forecast_value_score": "0.5000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.7078"
+  },
+  {
+   "priority_rank": 11,
+   "source_id": "stocks",
+   "novelty_score": "1.0000",
+   "availability_score": "1.0000",
+   "quality_score": "1.0000",
+   "forecast_value_score": "0.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.6000"
+  },
+  {
+   "priority_rank": 12,
+   "source_id": "financial_reports",
+   "novelty_score": "1.0000",
+   "availability_score": "0.8000",
+   "quality_score": "1.0000",
+   "forecast_value_score": "1.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "0.0159",
+   "priority_score": "1.5263"
+  },
+  {
+   "priority_rank": 13,
+   "source_id": "bond_futures",
+   "novelty_score": "1.0000",
+   "availability_score": "0.8040",
+   "quality_score": "0.4868",
+   "forecast_value_score": "0.5000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.5163"
+  },
+  {
+   "priority_rank": 14,
+   "source_id": "interest_rates",
+   "novelty_score": "1.0000",
+   "availability_score": "0.5143",
+   "quality_score": "0.6084",
+   "forecast_value_score": "0.5000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.4491"
+  },
+  {
+   "priority_rank": 15,
+   "source_id": "options_chain",
+   "novelty_score": "0.0000",
+   "availability_score": "0.7079",
+   "quality_score": "0.6105",
+   "forecast_value_score": "1.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.3274"
+  },
+  {
+   "priority_rank": 16,
+   "source_id": "dividends",
+   "novelty_score": "1.0000",
+   "availability_score": "0.8000",
+   "quality_score": "0.9558",
+   "forecast_value_score": "0.5000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "0.0159",
+   "priority_score": "1.3087"
+  },
+  {
+   "priority_rank": 17,
+   "source_id": "etf",
+   "novelty_score": "1.0000",
+   "availability_score": "0.5615",
+   "quality_score": "0.6153",
+   "forecast_value_score": "0.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.2707"
+  },
+  {
+   "priority_rank": 18,
+   "source_id": "currency_index",
+   "novelty_score": "1.0000",
+   "availability_score": "0.5083",
+   "quality_score": "0.6084",
+   "forecast_value_score": "0.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.2467"
+  },
+  {
+   "priority_rank": 19,
+   "source_id": "economics",
+   "novelty_score": "0.0000",
+   "availability_score": "1.0000",
+   "quality_score": "1.0000",
+   "forecast_value_score": "1.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "0.0476",
+   "priority_score": "1.2190"
+  },
+  {
+   "priority_rank": 20,
+   "source_id": "futures",
+   "novelty_score": "0.0000",
+   "availability_score": "0.9360",
+   "quality_score": "1.0000",
+   "forecast_value_score": "0.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.1744"
+  },
+  {
+   "priority_rank": 21,
+   "source_id": "fx",
+   "novelty_score": "0.0000",
+   "availability_score": "0.9240",
+   "quality_score": "1.0000",
+   "forecast_value_score": "0.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.1696"
+  },
+  {
+   "priority_rank": 22,
+   "source_id": "crypto",
+   "novelty_score": "0.0000",
+   "availability_score": "0.8885",
+   "quality_score": "0.9634",
+   "forecast_value_score": "0.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.1408"
+  },
+  {
+   "priority_rank": 23,
+   "source_id": "stock_splits",
+   "novelty_score": "1.0000",
+   "availability_score": "0.8000",
+   "quality_score": "0.4279",
+   "forecast_value_score": "0.5000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "0.0040",
+   "priority_score": "1.0928"
+  },
+  {
+   "priority_rank": 24,
+   "source_id": "volatility",
+   "novelty_score": "0.0000",
+   "availability_score": "0.5082",
+   "quality_score": "0.1719",
+   "forecast_value_score": "1.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "1.0720"
+  },
+  {
+   "priority_rank": 25,
+   "source_id": "cot",
+   "novelty_score": "0.0000",
+   "availability_score": "0.8000",
+   "quality_score": "0.4206",
+   "forecast_value_score": "1.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "0.2063",
+   "priority_score": "0.9708"
+  },
+  {
+   "priority_rank": 26,
+   "source_id": "index",
+   "novelty_score": "0.0000",
+   "availability_score": "0.6456",
+   "quality_score": "0.7435",
+   "forecast_value_score": "0.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "0.9556"
+  },
+  {
+   "priority_rank": 27,
+   "source_id": "commodity",
+   "novelty_score": "0.0000",
+   "availability_score": "0.5576",
+   "quality_score": "0.6155",
+   "forecast_value_score": "0.0000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "1.0000",
+   "priority_score": "0.8692"
+  },
+  {
+   "priority_rank": 28,
+   "source_id": "stock_fundamentals",
+   "novelty_score": "1.0000",
+   "availability_score": "0.5000",
+   "quality_score": "0.0050",
+   "forecast_value_score": "0.5000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "0.0159",
+   "priority_score": "0.8083"
+  },
+  {
+   "priority_rank": 29,
+   "source_id": "company_profiles",
+   "novelty_score": "1.0000",
+   "availability_score": "0.5000",
+   "quality_score": "0.0050",
+   "forecast_value_score": "0.5000",
+   "implementation_cost": "0.0000",
+   "validation_speed": "0.0000",
+   "priority_score": "0.8020"
+  }
+ ],
+ "resolution_plans": {
+  "bond_yields": {
+   "forecast_question": "P(instrument up over h | yield level change)",
+   "resolving_observation": "instrument close at t+h",
+   "baseline": "climatology/2.0",
+   "horizon": "5-20d"
+  },
+  "cot": {
+   "forecast_question": "P(instrument up over h | non-commercial net position percentile)",
+   "resolving_observation": "instrument close at t+h",
+   "baseline": "climatology/2.0",
+   "horizon": "5-20d"
+  },
+  "credit_indices": {
+   "forecast_question": "P(equity index up over h | credit spread change)",
+   "resolving_observation": "index close at t+h",
+   "baseline": "climatology/2.0",
+   "horizon": "5-20d"
+  },
+  "economic_calendar": {
+   "forecast_question": "P(instrument up over h | release surprise = actual - consensus)",
+   "resolving_observation": "instrument close at t+h",
+   "baseline": "climatology/2.0",
+   "horizon": "1-5d"
+  },
+  "economics": {
+   "forecast_question": "P(instrument up over h | macro series release)",
+   "resolving_observation": "instrument close at t+h",
+   "baseline": "climatology/2.0",
+   "horizon": "20d"
+  },
+  "financial_reports": {
+   "forecast_question": "P(stock up over h | earnings surprise)",
+   "resolving_observation": "stock close at t+h",
+   "baseline": "climatology/2.0",
+   "horizon": "1-5d"
+  },
+  "fx_derivatives": {
+   "forecast_question": "P(spot up over h | forward points / swap spread)",
+   "resolving_observation": "spot close at t+h",
+   "baseline": "climatology/2.0",
+   "horizon": "5-20d"
+  },
+  "insider_trades": {
+   "forecast_question": "P(stock up over h | net insider buying in window)",
+   "resolving_observation": "stock close at t+h",
+   "baseline": "climatology/2.0",
+   "horizon": "20-60d"
+  },
+  "options_chain": {
+   "forecast_question": "P(realised vol exceeds implied over h)",
+   "resolving_observation": "realised vol from close-to-close at t+h",
+   "baseline": "climatology/2.0",
+   "horizon": "5-20d"
+  },
+  "options_flow": {
+   "forecast_question": "P(underlying up over h | net call-put premium imbalance today)",
+   "resolving_observation": "underlying close at t+h",
+   "baseline": "climatology/2.0",
+   "horizon": "1-5d"
+  },
+  "options_flow_1m": {
+   "forecast_question": "P(underlying up over h | intraday premium imbalance)",
+   "resolving_observation": "underlying close at t+h",
+   "baseline": "climatology/2.0",
+   "horizon": "1d"
+  },
+  "sovereign_yields": {
+   "forecast_question": "P(equity index up over h | 10y-2y slope change)",
+   "resolving_observation": "index close at t+h",
+   "baseline": "climatology/2.0",
+   "horizon": "5-20d"
+  },
+  "volatility": {
+   "forecast_question": "P(index up over h | volatility index level percentile)",
+   "resolving_observation": "index close at t+h",
+   "baseline": "climatology/2.0",
+   "horizon": "5-20d"
+  }
+ },
+ "gaps": [
+  {
+   "category": "PRICE",
+   "status": "AVAILABLE",
+   "reason": "8 verified dataset(s); best is stocks with 71,495,280,614 observations over 8406 days",
+   "best_available_source": "stocks"
+  },
+  {
+   "category": "VOLUME",
+   "status": "PARTIAL",
+   "reason": "present on equities, ETFs, crypto and metals; absent on FX spot, which has no consolidated tape. Measured in M103 and unchanged.",
+   "best_available_source": "stocks"
+  },
+  {
+   "category": "VOLATILITY",
+   "status": "AVAILABLE",
+   "reason": "1 verified dataset(s); best is volatility with 272,764 observations over 75 days",
+   "best_available_source": "volatility"
+  },
+  {
+   "category": "OPTIONS",
+   "status": "AVAILABLE",
+   "reason": "3 verified dataset(s); best is options_flow_1m with 255,655,788 observations over 256 days",
+   "best_available_source": "options_flow_1m"
+  },
+  {
+   "category": "FUND_FLOWS",
+   "status": "AVAILABLE",
+   "reason": "1 verified dataset(s); best is dividends with 926,329 observations over 20898 days",
+   "best_available_source": "dividends"
+  },
+  {
+   "category": "ETF_FLOWS",
+   "status": "MISSING",
+   "reason": "creation/redemption baskets are not offered. ETF prices and volume are available; the flow that moves them is not.",
+   "best_available_source": "etf"
+  },
+  {
+   "category": "YIELD_CURVES",
+   "status": "AVAILABLE",
+   "reason": "4 verified dataset(s); best is sovereign_yields with 11,126,482 observations over 6100 days",
+   "best_available_source": "sovereign_yields"
+  },
+  {
+   "category": "REAL_RATES",
+   "status": "AVAILABLE",
+   "reason": "1 verified dataset(s); best is interest_rates with 1,552,331 observations over 77 days",
+   "best_available_source": "interest_rates"
+  },
+  {
+   "category": "CREDIT",
+   "status": "AVAILABLE",
+   "reason": "2 verified dataset(s); best is credit_indices with 5,249,304 observations over 6094 days",
+   "best_available_source": "credit_indices"
+  },
+  {
+   "category": "MACRO",
+   "status": "AVAILABLE",
+   "reason": "2 verified dataset(s); best is economics with 3,436,384 observations over 46445 days",
+   "best_available_source": "economics"
+  },
+  {
+   "category": "EARNINGS",
+   "status": "AVAILABLE",
+   "reason": "2 verified dataset(s); best is financial_reports with 2,061,937 observations over 15340 days",
+   "best_available_source": "financial_reports"
+  },
+  {
+   "category": "ANALYST_REVISIONS",
+   "status": "MISSING",
+   "reason": "consensus estimate revisions are not offered. economic_calendar carries macro consensus, which is the same shape for a different universe.",
+   "best_available_source": "economic_calendar"
+  },
+  {
+   "category": "POSITIONING",
+   "status": "AVAILABLE",
+   "reason": "2 verified dataset(s); best is fx_derivatives with 2,242,706 observations over 4274 days",
+   "best_available_source": "fx_derivatives"
+  },
+  {
+   "category": "SENTIMENT",
+   "status": "MISSING",
+   "reason": "no news, text or survey feed is offered by this vendor.",
+   "best_available_source": ""
+  },
+  {
+   "category": "PARTICIPANT",
+   "status": "AVAILABLE",
+   "reason": "1 verified dataset(s); best is insider_trades with 13,142,050 observations over 8301 days",
+   "best_available_source": "insider_trades"
+  },
+  {
+   "category": "ORDER_FLOW",
+   "status": "UNOBSERVABLE",
+   "reason": "no trades, ticks, quotes, depth or book endpoint exists; per-trade aggressor side cannot be identified for any instrument. Confirmed again in this audit. Options flow is trade-level but covers options, not the underlying's tape.",
+   "best_available_source": "options_flow"
+  },
+  {
+   "category": "ALTERNATIVE_DATA",
+   "status": "AVAILABLE",
+   "reason": "2 verified dataset(s); best is stock_splits with 46,561 observations over 20762 days",
+   "best_available_source": "stock_splits"
+  }
+ ],
+ "governance": [
+  {
+   "source_id": "options_flow",
+   "permitted": true,
+   "failures": []
+  },
+  {
+   "source_id": "options_flow_1m",
+   "permitted": true,
+   "failures": []
+  },
+  {
+   "source_id": "options_chain",
+   "permitted": true,
+   "failures": []
+  },
+  {
+   "source_id": "cot",
+   "permitted": true,
+   "failures": []
+  },
+  {
+   "source_id": "economic_calendar",
+   "permitted": true,
+   "failures": []
+  },
+  {
+   "source_id": "sovereign_yields",
+   "permitted": true,
+   "failures": []
+  },
+  {
+   "source_id": "bond_yields",
+   "permitted": true,
+   "failures": []
+  },
+  {
+   "source_id": "credit_indices",
+   "permitted": true,
+   "failures": []
+  },
+  {
+   "source_id": "corporate_bonds",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "bond_futures",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "fx_derivatives",
+   "permitted": true,
+   "failures": []
+  },
+  {
+   "source_id": "economics",
+   "permitted": true,
+   "failures": []
+  },
+  {
+   "source_id": "insider_trades",
+   "permitted": true,
+   "failures": []
+  },
+  {
+   "source_id": "stock_fundamentals",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "financial_reports",
+   "permitted": true,
+   "failures": []
+  },
+  {
+   "source_id": "dividends",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "stock_splits",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "company_profiles",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "stocks",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "fx",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "crypto",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "etf",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "commodity",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "index",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "futures",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "bonds",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "volatility",
+   "permitted": true,
+   "failures": []
+  },
+  {
+   "source_id": "interest_rates",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  },
+  {
+   "source_id": "currency_index",
+   "permitted": false,
+   "failures": [
+    "no validation plan: the forecast, resolving observation, baseline and horizon must be named before integration, not after"
+   ]
+  }
+ ],
+ "governance_permitted": [
+  "options_flow",
+  "options_flow_1m",
+  "options_chain",
+  "cot",
+  "economic_calendar",
+  "sovereign_yields",
+  "bond_yields",
+  "credit_indices",
+  "fx_derivatives",
+  "economics",
+  "insider_trades",
+  "financial_reports",
+  "volatility"
+ ],
+ "gap_status_counts": {
+  "AVAILABLE": 12,
+  "PARTIAL": 1,
+  "MISSING": 3,
+  "UNOBSERVABLE": 1
+ }
+}
