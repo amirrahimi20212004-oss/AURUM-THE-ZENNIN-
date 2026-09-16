@@ -1,0 +1,1078 @@
+{
+ "measured_cells": 24,
+ "refused_cells": 0,
+ "phase3_confirmatory": {
+  "n_cells": 23,
+  "strata": 4,
+  "spearman": "0.22925",
+  "null_median": "0.20850",
+  "empirical_p": "0.43426",
+  "permutations": 1079,
+  "p_floor": "0.000926",
+  "direction_expected": "negative",
+  "direction_observed": "positive",
+  "consistent_with_hypothesis": false,
+  "significant_at_0_05": false,
+  "notes": "4 strata, largest holds 6 cells; 1079 distinct within-group arrangements exist and 1079 were used, producing 380 distinct null values"
+ },
+ "phase8_cross_asset": [
+  {
+   "asset_class": "COMMODITY",
+   "cells": 6,
+   "cells_with_half_life": 5,
+   "median_half_life_minutes": "4.8952",
+   "statuses": {
+    "DECAYING": 2,
+    "ABSORBED": 2,
+    "DEAD": 1,
+    "PERSISTING": 1
+   }
+  },
+  {
+   "asset_class": "CRYPTO",
+   "cells": 6,
+   "cells_with_half_life": 6,
+   "median_half_life_minutes": "9.0385",
+   "statuses": {
+    "DECAYING": 6
+   }
+  },
+  {
+   "asset_class": "FX",
+   "cells": 12,
+   "cells_with_half_life": 12,
+   "median_half_life_minutes": "4.7327",
+   "statuses": {
+    "DECAYING": 11,
+    "ABSORBED": 1
+   }
+  }
+ ],
+ "phase7_efficiency": [
+  {
+   "cell": "XAU/USD|2025-03",
+   "asset_class": "COMMODITY",
+   "mean_rank": "1.000",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 1,
+   "half_life_minutes": "2.5540",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "XAU/USD|2024-10",
+   "asset_class": "COMMODITY",
+   "mean_rank": "1.333",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 1,
+   "half_life_minutes": "2.5810",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "EUR/USD|2024-10",
+   "asset_class": "FX",
+   "mean_rank": "1.667",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 1,
+   "half_life_minutes": "2.6709",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "BTC/USD|2025-03",
+   "asset_class": "CRYPTO",
+   "mean_rank": "3.000",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 5,
+   "half_life_minutes": "3.1592",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "EUR/USD|2025-11",
+   "asset_class": "FX",
+   "mean_rank": "5.000",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 30,
+   "half_life_minutes": "3.2112",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "USD/JPY|2026-03",
+   "asset_class": "FX",
+   "mean_rank": "5.000",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 5,
+   "half_life_minutes": "4.7327",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "EUR/USD|2026-03",
+   "asset_class": "FX",
+   "mean_rank": "5.667",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 15,
+   "half_life_minutes": "4.7213",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "USD/JPY|2025-03",
+   "asset_class": "FX",
+   "mean_rank": "5.667",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 30,
+   "half_life_minutes": "3.5830",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "EUR/USD|2025-03",
+   "asset_class": "FX",
+   "mean_rank": "6.333",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 60,
+   "half_life_minutes": "3.5254",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "USD/JPY|2024-10",
+   "asset_class": "FX",
+   "mean_rank": "6.667",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 15,
+   "half_life_minutes": "5.5463",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "EUR/USD|2024-07",
+   "asset_class": "FX",
+   "mean_rank": "7.000",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 60,
+   "half_life_minutes": "4.4453",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "BTC/USD|2025-07",
+   "asset_class": "CRYPTO",
+   "mean_rank": "9.333",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 60,
+   "half_life_minutes": "9.0385",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "XAU/USD|2025-11",
+   "asset_class": "COMMODITY",
+   "mean_rank": "9.667",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 240,
+   "half_life_minutes": "4.8952",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "BTC/USD|2024-07",
+   "asset_class": "CRYPTO",
+   "mean_rank": "10.333",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 30,
+   "half_life_minutes": "16.9682",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "BTC/USD|2024-10",
+   "asset_class": "CRYPTO",
+   "mean_rank": "10.333",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 240,
+   "half_life_minutes": "7.2352",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "USD/JPY|2025-11",
+   "asset_class": "FX",
+   "mean_rank": "10.333",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 60,
+   "half_life_minutes": "11.2774",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "BTC/USD|2026-03",
+   "asset_class": "CRYPTO",
+   "mean_rank": "10.667",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 240,
+   "half_life_minutes": "7.5086",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "USD/JPY|2024-07",
+   "asset_class": "FX",
+   "mean_rank": "11.000",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 60,
+   "half_life_minutes": "12.7980",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "EUR/USD|2025-07",
+   "asset_class": "FX",
+   "mean_rank": "11.333",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 240,
+   "half_life_minutes": "9.4646",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "USD/JPY|2025-07",
+   "asset_class": "FX",
+   "mean_rank": "11.667",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 240,
+   "half_life_minutes": "10.8443",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "XAU/USD|2024-07",
+   "asset_class": "COMMODITY",
+   "mean_rank": "13.667",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 240,
+   "half_life_minutes": "30.4108",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "XAU/USD|2026-03",
+   "asset_class": "COMMODITY",
+   "mean_rank": "15.333",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": 1440,
+   "half_life_minutes": "27.8666",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "BTC/USD|2025-11",
+   "asset_class": "CRYPTO",
+   "mean_rank": "15.667",
+   "peak_horizon_minutes": 5,
+   "absorption_minutes": 5,
+   "half_life_minutes": "12.2015",
+   "cells_ranked": 24
+  },
+  {
+   "cell": "XAU/USD|2025-07",
+   "asset_class": "COMMODITY",
+   "mean_rank": "16.333",
+   "peak_horizon_minutes": 1,
+   "absorption_minutes": null,
+   "half_life_minutes": null,
+   "cells_ranked": 24
+  }
+ ],
+ "phase6_predictability": {
+  "sequences": 4,
+  "transitions": 20,
+  "accuracy": "0.7000",
+  "base_rate": "0.7500",
+  "lift": "-0.0500",
+  "empirical_p": "0.80010",
+  "permutations": 2000,
+  "significant_at_0_05": false,
+  "notes": "4 distinct next-states; the most common accounts for 0.75 of transitions, which is the bar"
+ },
+ "phase5_registry": [
+  {
+   "cell": "EUR/USD|2024-07",
+   "instrument": "EUR/USD",
+   "asset_class": "FX",
+   "status": "DECAYING",
+   "control_days": 45,
+   "p_floor": "0.02174",
+   "gate_reachable": false,
+   "half_life_minutes": "4.4453",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "EUR/USD|2024-07: DECAYING on 45 control days, p-floor 0.02174 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 50 events, peak at 1m, last separable at 60m"
+  },
+  {
+   "cell": "EUR/USD|2024-10",
+   "instrument": "EUR/USD",
+   "asset_class": "FX",
+   "status": "ABSORBED",
+   "control_days": 38,
+   "p_floor": "0.02564",
+   "gate_reachable": false,
+   "half_life_minutes": "2.6709",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "EUR/USD|2024-10: ABSORBED on 38 control days, p-floor 0.02564 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 51 events, peak at 1m, last separable at 1m"
+  },
+  {
+   "cell": "EUR/USD|2025-03",
+   "instrument": "EUR/USD",
+   "asset_class": "FX",
+   "status": "DECAYING",
+   "control_days": 61,
+   "p_floor": "0.01613",
+   "gate_reachable": false,
+   "half_life_minutes": "3.5254",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "EUR/USD|2025-03: DECAYING on 61 control days, p-floor 0.01613 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 48 events, peak at 1m, last separable at 60m"
+  },
+  {
+   "cell": "EUR/USD|2025-07",
+   "instrument": "EUR/USD",
+   "asset_class": "FX",
+   "status": "DECAYING",
+   "control_days": 111,
+   "p_floor": "0.00893",
+   "gate_reachable": false,
+   "half_life_minutes": "9.4646",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "EUR/USD|2025-07: DECAYING on 111 control days, p-floor 0.00893 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 32 events, peak at 1m, last separable at 240m"
+  },
+  {
+   "cell": "EUR/USD|2025-11",
+   "instrument": "EUR/USD",
+   "asset_class": "FX",
+   "status": "DECAYING",
+   "control_days": 93,
+   "p_floor": "0.01064",
+   "gate_reachable": false,
+   "half_life_minutes": "3.2112",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "EUR/USD|2025-11: DECAYING on 93 control days, p-floor 0.01064 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 36 events, peak at 1m, last separable at 30m"
+  },
+  {
+   "cell": "EUR/USD|2026-03",
+   "instrument": "EUR/USD",
+   "asset_class": "FX",
+   "status": "DECAYING",
+   "control_days": 48,
+   "p_floor": "0.02041",
+   "gate_reachable": false,
+   "half_life_minutes": "4.7213",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "EUR/USD|2026-03: DECAYING on 48 control days, p-floor 0.02041 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 51 events, peak at 1m, last separable at 15m"
+  },
+  {
+   "cell": "USD/JPY|2024-07",
+   "instrument": "USD/JPY",
+   "asset_class": "FX",
+   "status": "DECAYING",
+   "control_days": 45,
+   "p_floor": "0.02174",
+   "gate_reachable": false,
+   "half_life_minutes": "12.7980",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "USD/JPY|2024-07: DECAYING on 45 control days, p-floor 0.02174 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 50 events, peak at 1m, last separable at 60m"
+  },
+  {
+   "cell": "USD/JPY|2024-10",
+   "instrument": "USD/JPY",
+   "asset_class": "FX",
+   "status": "DECAYING",
+   "control_days": 38,
+   "p_floor": "0.02564",
+   "gate_reachable": false,
+   "half_life_minutes": "5.5463",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "USD/JPY|2024-10: DECAYING on 38 control days, p-floor 0.02564 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 51 events, peak at 1m, last separable at 15m"
+  },
+  {
+   "cell": "USD/JPY|2025-03",
+   "instrument": "USD/JPY",
+   "asset_class": "FX",
+   "status": "DECAYING",
+   "control_days": 61,
+   "p_floor": "0.01613",
+   "gate_reachable": false,
+   "half_life_minutes": "3.5830",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "USD/JPY|2025-03: DECAYING on 61 control days, p-floor 0.01613 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 48 events, peak at 1m, last separable at 30m"
+  },
+  {
+   "cell": "USD/JPY|2025-07",
+   "instrument": "USD/JPY",
+   "asset_class": "FX",
+   "status": "DECAYING",
+   "control_days": 111,
+   "p_floor": "0.00893",
+   "gate_reachable": false,
+   "half_life_minutes": "10.8443",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "USD/JPY|2025-07: DECAYING on 111 control days, p-floor 0.00893 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 32 events, peak at 1m, last separable at 240m"
+  },
+  {
+   "cell": "USD/JPY|2025-11",
+   "instrument": "USD/JPY",
+   "asset_class": "FX",
+   "status": "DECAYING",
+   "control_days": 93,
+   "p_floor": "0.01064",
+   "gate_reachable": false,
+   "half_life_minutes": "11.2774",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "USD/JPY|2025-11: DECAYING on 93 control days, p-floor 0.01064 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 36 events, peak at 1m, last separable at 60m"
+  },
+  {
+   "cell": "USD/JPY|2026-03",
+   "instrument": "USD/JPY",
+   "asset_class": "FX",
+   "status": "DECAYING",
+   "control_days": 48,
+   "p_floor": "0.02041",
+   "gate_reachable": false,
+   "half_life_minutes": "4.7327",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "USD/JPY|2026-03: DECAYING on 48 control days, p-floor 0.02041 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 51 events, peak at 1m, last separable at 5m"
+  },
+  {
+   "cell": "XAU/USD|2024-07",
+   "instrument": "XAU/USD",
+   "asset_class": "COMMODITY",
+   "status": "DECAYING",
+   "control_days": 45,
+   "p_floor": "0.02174",
+   "gate_reachable": false,
+   "half_life_minutes": "30.4108",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "XAU/USD|2024-07: DECAYING on 45 control days, p-floor 0.02174 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 50 events, peak at 1m, last separable at 240m"
+  },
+  {
+   "cell": "XAU/USD|2024-10",
+   "instrument": "XAU/USD",
+   "asset_class": "COMMODITY",
+   "status": "ABSORBED",
+   "control_days": 38,
+   "p_floor": "0.02564",
+   "gate_reachable": false,
+   "half_life_minutes": "2.5810",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "XAU/USD|2024-10: ABSORBED on 38 control days, p-floor 0.02564 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 51 events, peak at 1m, last separable at 1m"
+  },
+  {
+   "cell": "XAU/USD|2025-03",
+   "instrument": "XAU/USD",
+   "asset_class": "COMMODITY",
+   "status": "ABSORBED",
+   "control_days": 53,
+   "p_floor": "0.01852",
+   "gate_reachable": false,
+   "half_life_minutes": "2.5540",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "XAU/USD|2025-03: ABSORBED on 53 control days, p-floor 0.01852 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 48 events, peak at 1m, last separable at 1m"
+  },
+  {
+   "cell": "XAU/USD|2025-07",
+   "instrument": "XAU/USD",
+   "asset_class": "COMMODITY",
+   "status": "DEAD",
+   "control_days": 111,
+   "p_floor": "0.00893",
+   "gate_reachable": false,
+   "half_life_minutes": null,
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": false
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "reaction_established",
+    "survives_shuffled_null",
+    "survives_day_shift_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "XAU/USD|2025-07: DEAD on 111 control days, p-floor 0.00893 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 32 events, peak at 1m, last separable at Nonem"
+  },
+  {
+   "cell": "XAU/USD|2025-11",
+   "instrument": "XAU/USD",
+   "asset_class": "COMMODITY",
+   "status": "DECAYING",
+   "control_days": 93,
+   "p_floor": "0.01064",
+   "gate_reachable": false,
+   "half_life_minutes": "4.8952",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "XAU/USD|2025-11: DECAYING on 93 control days, p-floor 0.01064 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 36 events, peak at 1m, last separable at 240m"
+  },
+  {
+   "cell": "XAU/USD|2026-03",
+   "instrument": "XAU/USD",
+   "asset_class": "COMMODITY",
+   "status": "PERSISTING",
+   "control_days": 42,
+   "p_floor": "0.02326",
+   "gate_reachable": false,
+   "half_life_minutes": "27.8666",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "XAU/USD|2026-03: PERSISTING on 42 control days, p-floor 0.02326 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 50 events, peak at 1m, last separable at 1440m"
+  },
+  {
+   "cell": "BTC/USD|2024-07",
+   "instrument": "BTC/USD",
+   "asset_class": "CRYPTO",
+   "status": "DECAYING",
+   "control_days": 89,
+   "p_floor": "0.01111",
+   "gate_reachable": false,
+   "half_life_minutes": "16.9682",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "BTC/USD|2024-07: DECAYING on 89 control days, p-floor 0.01111 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 37 events, peak at 1m, last separable at 30m"
+  },
+  {
+   "cell": "BTC/USD|2024-10",
+   "instrument": "BTC/USD",
+   "asset_class": "CRYPTO",
+   "status": "DECAYING",
+   "control_days": 69,
+   "p_floor": "0.01429",
+   "gate_reachable": false,
+   "half_life_minutes": "7.2352",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "BTC/USD|2024-10: DECAYING on 69 control days, p-floor 0.01429 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 38 events, peak at 1m, last separable at 240m"
+  },
+  {
+   "cell": "BTC/USD|2025-03",
+   "instrument": "BTC/USD",
+   "asset_class": "CRYPTO",
+   "status": "DECAYING",
+   "control_days": 138,
+   "p_floor": "0.00719",
+   "gate_reachable": false,
+   "half_life_minutes": "3.1592",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "BTC/USD|2025-03: DECAYING on 138 control days, p-floor 0.00719 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 48 events, peak at 1m, last separable at 5m"
+  },
+  {
+   "cell": "BTC/USD|2025-07",
+   "instrument": "BTC/USD",
+   "asset_class": "CRYPTO",
+   "status": "DECAYING",
+   "control_days": 144,
+   "p_floor": "0.00690",
+   "gate_reachable": false,
+   "half_life_minutes": "9.0385",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "BTC/USD|2025-07: DECAYING on 144 control days, p-floor 0.00690 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 32 events, peak at 1m, last separable at 60m"
+  },
+  {
+   "cell": "BTC/USD|2025-11",
+   "instrument": "BTC/USD",
+   "asset_class": "CRYPTO",
+   "status": "DECAYING",
+   "control_days": 145,
+   "p_floor": "0.00685",
+   "gate_reachable": false,
+   "half_life_minutes": "12.2015",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "BTC/USD|2025-11: DECAYING on 145 control days, p-floor 0.00685 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 36 events, peak at 5m, last separable at 5m"
+  },
+  {
+   "cell": "BTC/USD|2026-03",
+   "instrument": "BTC/USD",
+   "asset_class": "CRYPTO",
+   "status": "DECAYING",
+   "control_days": 124,
+   "p_floor": "0.00800",
+   "gate_reachable": false,
+   "half_life_minutes": "7.5086",
+   "survives_all_nulls": false,
+   "nulls": [
+    {
+     "name": "shuffled_event",
+     "survived": false
+    },
+    {
+     "name": "day_shift",
+     "survived": true
+    },
+    {
+     "name": "regime_shift",
+     "survived": false
+    }
+   ],
+   "failures": [
+    "survives_shuffled_null",
+    "survives_regime_shift_null",
+    "gate_reachable"
+   ],
+   "evidence": "BTC/USD|2026-03: DECAYING on 124 control days, p-floor 0.00800 above the family threshold 0.002083333333333333333333333333. THE GATE IS UNREACHABLE: this cell could not have produced a significant result at this family size however real the effect, so a negative here is not evidence of absence. 52 events, peak at 1m, last separable at 240m"
+  }
+ ],
+ "registry_family_alpha": "0.002083333333333333333333333333",
+ "status_counts": {
+  "DECAYING": 19,
+  "ABSORBED": 3,
+  "DEAD": 1,
+  "PERSISTING": 1
+ },
+ "exploratory_multiplicity": {
+  "family_size": 23,
+  "bonferroni_alpha": "0.002173913043478260869565217391",
+  "expected_false_positives": "1.15",
+  "survives_bonferroni": [],
+  "survives_bh": [
+   "BTC/USD|2024-07",
+   "BTC/USD|2024-10",
+   "BTC/USD|2025-03",
+   "BTC/USD|2025-07",
+   "BTC/USD|2025-11",
+   "BTC/USD|2026-03",
+   "EUR/USD|2024-07",
+   "EUR/USD|2024-10",
+   "EUR/USD|2025-03",
+   "EUR/USD|2025-07",
+   "EUR/USD|2025-11",
+   "EUR/USD|2026-03",
+   "USD/JPY|2024-07",
+   "USD/JPY|2024-10",
+   "USD/JPY|2025-03",
+   "USD/JPY|2025-07",
+   "USD/JPY|2025-11",
+   "USD/JPY|2026-03",
+   "XAU/USD|2024-07",
+   "XAU/USD|2024-10",
+   "XAU/USD|2025-03",
+   "XAU/USD|2025-11",
+   "XAU/USD|2026-03"
+  ]
+ },
+ "asset_classes": {
+  "BTC/USD": "CRYPTO",
+  "EUR/USD": "FX",
+  "GLD": "COMMODITY",
+  "HYG": "CREDIT",
+  "QQQ": "EQUITY",
+  "SPY": "EQUITY",
+  "TLT": "TREASURY",
+  "USD/JPY": "FX",
+  "XAU/USD": "COMMODITY"
+ },
+ "seconds": 0.1
+}

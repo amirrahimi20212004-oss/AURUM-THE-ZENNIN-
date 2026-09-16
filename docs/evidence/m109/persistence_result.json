@@ -1,0 +1,977 @@
+{
+ "study_window": {
+  "start": "2024-07-01",
+  "end": "2026-07-01"
+ },
+ "train_window": [
+  "2024-07-01",
+  "2025-09-18"
+ ],
+ "test_window": [
+  "2025-12-04",
+  "2026-07-01"
+ ],
+ "period_days": 122,
+ "shifts_requested": 200,
+ "horizons": [
+  [
+   "1m",
+   1
+  ],
+  [
+   "5m",
+   5
+  ],
+  [
+   "15m",
+   15
+  ],
+  [
+   "30m",
+   30
+  ],
+  [
+   "1h",
+   60
+  ],
+  [
+   "4h",
+   240
+  ],
+  [
+   "1d",
+   1440
+  ]
+ ],
+ "phase1_persistence_curves": [
+  {
+   "cell": "0830|EUR/USD|full",
+   "instrument": "EUR/USD",
+   "status": "DECAYING",
+   "events": 87,
+   "control_days": 68,
+   "p_floor": "0.01449",
+   "reference_excess": "3.0583",
+   "half_life_minutes": "3.281",
+   "last_significant_minutes": 30,
+   "points": [
+    {
+     "horizon_minutes": 1,
+     "persistence": "1.0000",
+     "excess_ratio": "4.0583",
+     "p": "0.01449",
+     "significant": true
+    },
+    {
+     "horizon_minutes": 5,
+     "persistence": "0.3227",
+     "excess_ratio": "1.9869",
+     "p": "0.01449",
+     "significant": true
+    },
+    {
+     "horizon_minutes": 15,
+     "persistence": "0.3244",
+     "excess_ratio": "1.9921",
+     "p": "0.01449",
+     "significant": true
+    },
+    {
+     "horizon_minutes": 30,
+     "persistence": "0.1227",
+     "excess_ratio": "1.3751",
+     "p": "0.01449",
+     "significant": true
+    },
+    {
+     "horizon_minutes": 60,
+     "persistence": "0.0117",
+     "excess_ratio": "1.0359",
+     "p": "0.43478",
+     "significant": false
+    },
+    {
+     "horizon_minutes": 240,
+     "persistence": "-0.0164",
+     "excess_ratio": "0.9499",
+     "p": "0.60870",
+     "significant": false
+    },
+    {
+     "horizon_minutes": 1440,
+     "persistence": "-0.0215",
+     "excess_ratio": "0.9343",
+     "p": "0.71014",
+     "significant": false
+    }
+   ],
+   "notes": "separable through 30m and not at 1440m"
+  },
+  {
+   "cell": "0830|USD/JPY|full",
+   "instrument": "USD/JPY",
+   "status": "DECAYING",
+   "events": 87,
+   "control_days": 68,
+   "p_floor": "0.01449",
+   "reference_excess": "2.6855",
+   "half_life_minutes": "4.518",
+   "last_significant_minutes": 60,
+   "points": [
+    {
+     "horizon_minutes": 1,
+     "persistence": "1.0000",
+     "excess_ratio": "3.6855",
+     "p": "0.01449",
+     "significant": true
+    },
+    {
+     "horizon_minutes": 5,
+     "persistence": "0.4664",
+     "excess_ratio": "2.2525",
+     "p": "0.01449",
+     "significant": true
+    },
+    {
+     "horizon_minutes": 15,
+     "persistence": "0.2171",
+     "excess_ratio": "1.5829",
+     "p": "0.01449",
+     "significant": true
+    },
+    {
+     "horizon_minutes": 30,
+     "persistence": "0.0930",
+     "excess_ratio": "1.2498",
+     "p": "0.08696",
+     "significant": false
+    },
+    {
+     "horizon_minutes": 60,
+     "persistence": "0.1167",
+     "excess_ratio": "1.3134",
+     "p": "0.02899",
+     "significant": true
+    },
+    {
+     "horizon_minutes": 240,
+     "persistence": "-0.0010",
+     "excess_ratio": "0.9973",
+     "p": "0.46377",
+     "significant": false
+    },
+    {
+     "horizon_minutes": 1440,
+     "persistence": "-0.0296",
+     "excess_ratio": "0.9205",
+     "p": "0.71014",
+     "significant": false
+    }
+   ],
+   "notes": "separable through 60m and not at 1440m"
+  },
+  {
+   "cell": "0830|XAU/USD|full",
+   "instrument": "XAU/USD",
+   "status": "DECAYING",
+   "events": 86,
+   "control_days": 67,
+   "p_floor": "0.01471",
+   "reference_excess": "1.0259",
+   "half_life_minutes": "7.603",
+   "last_significant_minutes": 240,
+   "points": [
+    {
+     "horizon_minutes": 1,
+     "persistence": "1.0000",
+     "excess_ratio": "2.0259",
+     "p": "0.01471",
+     "significant": true
+    },
+    {
+     "horizon_minutes": 5,
+     "persistence": "0.6142",
+     "excess_ratio": "1.6301",
+     "p": "0.01471",
+     "significant": true
+    },
+    {
+     "horizon_minutes": 15,
+     "persistence": "0.3149",
+     "excess_ratio": "1.3230",
+     "p": "0.08824",
+     "significant": false
+    },
+    {
+     "horizon_minutes": 30,
+     "persistence": "0.2712",
+     "excess_ratio": "1.2782",
+     "p": "0.11765",
+     "significant": false
+    },
+    {
+     "horizon_minutes": 60,
+     "persistence": "-0.0532",
+     "excess_ratio": "0.9454",
+     "p": "0.58824",
+     "significant": false
+    },
+    {
+     "horizon_minutes": 240,
+     "persistence": "0.2263",
+     "excess_ratio": "1.2321",
+     "p": "0.02941",
+     "significant": true
+    },
+    {
+     "horizon_minutes": 1440,
+     "persistence": "0.0397",
+     "excess_ratio": "1.0407",
+     "p": "0.39706",
+     "significant": false
+    }
+   ],
+   "notes": "separable through 240m and not at 1440m"
+  },
+  {
+   "cell": "0830|BTC/USD|full",
+   "instrument": "BTC/USD",
+   "status": "DECAYING",
+   "events": 88,
+   "control_days": 183,
+   "p_floor": "0.00543",
+   "reference_excess": "1.0959",
+   "half_life_minutes": "11.633",
+   "last_significant_minutes": 5,
+   "points": [
+    {
+     "horizon_minutes": 1,
+     "persistence": "1.0000",
+     "excess_ratio": "2.0959",
+     "p": "0.00543",
+     "significant": true
+    },
+    {
+     "horizon_minutes": 5,
+     "persistence": "0.8327",
+     "excess_ratio": "1.9126",
+     "p": "0.00543",
+     "significant": true
+    },
+    {
+     "horizon_minutes": 15,
+     "persistence": "0.3998",
+     "excess_ratio": "1.4382",
+     "p": "0.08696",
+     "significant": false
+    },
+    {
+     "horizon_minutes": 30,
+     "persistence": "0.2950",
+     "excess_ratio": "1.3233",
+     "p": "0.07065",
+     "significant": false
+    },
+    {
+     "horizon_minutes": 60,
+     "persistence": "0.1737",
+     "excess_ratio": "1.1904",
+     "p": "0.14130",
+     "significant": false
+    },
+    {
+     "horizon_minutes": 240,
+     "persistence": "0.2919",
+     "excess_ratio": "1.3199",
+     "p": "0.11413",
+     "significant": false
+    },
+    {
+     "horizon_minutes": 1440,
+     "persistence": "0.1000",
+     "excess_ratio": "1.1096",
+     "p": "0.25000",
+     "significant": false
+    }
+   ],
+   "notes": "separable through 5m and not at 1440m"
+  }
+ ],
+ "cells": [
+  {
+   "cell": "EUR/USD|2024-07",
+   "instrument": "EUR/USD",
+   "asset_class": "FX",
+   "period_start": "2024-07-01",
+   "realised_volatility": "0.00011047510645273554",
+   "status": "DECAYING",
+   "events": 50,
+   "control_days": 45,
+   "p_floor": "0.02174",
+   "half_life_minutes": "4.4453",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 60
+  },
+  {
+   "cell": "EUR/USD|2024-10",
+   "instrument": "EUR/USD",
+   "asset_class": "FX",
+   "period_start": "2024-10-31",
+   "realised_volatility": "0.0001902067141901072",
+   "status": "ABSORBED",
+   "events": 51,
+   "control_days": 38,
+   "p_floor": "0.02564",
+   "half_life_minutes": "2.6709",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 1
+  },
+  {
+   "cell": "EUR/USD|2025-03",
+   "instrument": "EUR/USD",
+   "asset_class": "FX",
+   "period_start": "2025-03-02",
+   "realised_volatility": "0.00018557932177785724",
+   "status": "DECAYING",
+   "events": 48,
+   "control_days": 61,
+   "p_floor": "0.01613",
+   "half_life_minutes": "3.5254",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 60
+  },
+  {
+   "cell": "EUR/USD|2025-07",
+   "instrument": "EUR/USD",
+   "asset_class": "FX",
+   "period_start": "2025-07-02",
+   "realised_volatility": "0.00012345686706531652",
+   "status": "DECAYING",
+   "events": 32,
+   "control_days": 111,
+   "p_floor": "0.00893",
+   "half_life_minutes": "9.4646",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 240
+  },
+  {
+   "cell": "EUR/USD|2025-11",
+   "instrument": "EUR/USD",
+   "asset_class": "FX",
+   "period_start": "2025-11-01",
+   "realised_volatility": "0.00011057558989442824",
+   "status": "DECAYING",
+   "events": 36,
+   "control_days": 93,
+   "p_floor": "0.01064",
+   "half_life_minutes": "3.2112",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 30
+  },
+  {
+   "cell": "EUR/USD|2026-03",
+   "instrument": "EUR/USD",
+   "asset_class": "FX",
+   "period_start": "2026-03-03",
+   "realised_volatility": "0.00030633607291948115",
+   "status": "DECAYING",
+   "events": 51,
+   "control_days": 48,
+   "p_floor": "0.02041",
+   "half_life_minutes": "4.7213",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 15
+  },
+  {
+   "cell": "USD/JPY|2024-07",
+   "instrument": "USD/JPY",
+   "asset_class": "FX",
+   "period_start": "2024-07-01",
+   "realised_volatility": "0.00022662031362244095",
+   "status": "DECAYING",
+   "events": 50,
+   "control_days": 45,
+   "p_floor": "0.02174",
+   "half_life_minutes": "12.7980",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 60
+  },
+  {
+   "cell": "USD/JPY|2024-10",
+   "instrument": "USD/JPY",
+   "asset_class": "FX",
+   "period_start": "2024-10-31",
+   "realised_volatility": "0.0002969525295257929",
+   "status": "DECAYING",
+   "events": 51,
+   "control_days": 38,
+   "p_floor": "0.02564",
+   "half_life_minutes": "5.5463",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 15
+  },
+  {
+   "cell": "USD/JPY|2025-03",
+   "instrument": "USD/JPY",
+   "asset_class": "FX",
+   "period_start": "2025-03-02",
+   "realised_volatility": "0.00019941405484742212",
+   "status": "DECAYING",
+   "events": 48,
+   "control_days": 61,
+   "p_floor": "0.01613",
+   "half_life_minutes": "3.5830",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 30
+  },
+  {
+   "cell": "USD/JPY|2025-07",
+   "instrument": "USD/JPY",
+   "asset_class": "FX",
+   "period_start": "2025-07-02",
+   "realised_volatility": "0.00015074760976816655",
+   "status": "DECAYING",
+   "events": 32,
+   "control_days": 111,
+   "p_floor": "0.00893",
+   "half_life_minutes": "10.8443",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 240
+  },
+  {
+   "cell": "USD/JPY|2025-11",
+   "instrument": "USD/JPY",
+   "asset_class": "FX",
+   "period_start": "2025-11-01",
+   "realised_volatility": "0.0001444996924347833",
+   "status": "DECAYING",
+   "events": 36,
+   "control_days": 93,
+   "p_floor": "0.01064",
+   "half_life_minutes": "11.2774",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 60
+  },
+  {
+   "cell": "USD/JPY|2026-03",
+   "instrument": "USD/JPY",
+   "asset_class": "FX",
+   "period_start": "2026-03-03",
+   "realised_volatility": "0.00011952403592411935",
+   "status": "DECAYING",
+   "events": 51,
+   "control_days": 48,
+   "p_floor": "0.02041",
+   "half_life_minutes": "4.7327",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 5
+  },
+  {
+   "cell": "XAU/USD|2024-07",
+   "instrument": "XAU/USD",
+   "asset_class": "COMMODITY",
+   "period_start": "2024-07-01",
+   "realised_volatility": "0.00023730232889006777",
+   "status": "DECAYING",
+   "events": 50,
+   "control_days": 45,
+   "p_floor": "0.02174",
+   "half_life_minutes": "30.4108",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 240
+  },
+  {
+   "cell": "XAU/USD|2024-10",
+   "instrument": "XAU/USD",
+   "asset_class": "COMMODITY",
+   "period_start": "2024-10-31",
+   "realised_volatility": "0.00023236290455400612",
+   "status": "ABSORBED",
+   "events": 51,
+   "control_days": 38,
+   "p_floor": "0.02564",
+   "half_life_minutes": "2.5810",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 1
+  },
+  {
+   "cell": "XAU/USD|2025-03",
+   "instrument": "XAU/USD",
+   "asset_class": "COMMODITY",
+   "period_start": "2025-03-02",
+   "realised_volatility": "0.0003422347237235229",
+   "status": "ABSORBED",
+   "events": 48,
+   "control_days": 53,
+   "p_floor": "0.01852",
+   "half_life_minutes": "2.5540",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 1
+  },
+  {
+   "cell": "XAU/USD|2025-07",
+   "instrument": "XAU/USD",
+   "asset_class": "COMMODITY",
+   "period_start": "2025-07-02",
+   "realised_volatility": "0.0003130473942539362",
+   "status": "DEAD",
+   "events": 32,
+   "control_days": 111,
+   "p_floor": "0.00893",
+   "half_life_minutes": null,
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": null
+  },
+  {
+   "cell": "XAU/USD|2025-11",
+   "instrument": "XAU/USD",
+   "asset_class": "COMMODITY",
+   "period_start": "2025-11-01",
+   "realised_volatility": "0.0005510133338731452",
+   "status": "DECAYING",
+   "events": 36,
+   "control_days": 93,
+   "p_floor": "0.01064",
+   "half_life_minutes": "4.8952",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 240
+  },
+  {
+   "cell": "XAU/USD|2026-03",
+   "instrument": "XAU/USD",
+   "asset_class": "COMMODITY",
+   "period_start": "2026-03-03",
+   "realised_volatility": "0.0005209728711181778",
+   "status": "PERSISTING",
+   "events": 50,
+   "control_days": 42,
+   "p_floor": "0.02326",
+   "half_life_minutes": "27.8666",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 1440
+  },
+  {
+   "cell": "BTC/USD|2024-07",
+   "instrument": "BTC/USD",
+   "asset_class": "CRYPTO",
+   "period_start": "2024-07-01",
+   "realised_volatility": "0.0007304248171897548",
+   "status": "DECAYING",
+   "events": 37,
+   "control_days": 89,
+   "p_floor": "0.01111",
+   "half_life_minutes": "16.9682",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 30
+  },
+  {
+   "cell": "BTC/USD|2024-10",
+   "instrument": "BTC/USD",
+   "asset_class": "CRYPTO",
+   "period_start": "2024-10-31",
+   "realised_volatility": "0.0007744589543981212",
+   "status": "DECAYING",
+   "events": 38,
+   "control_days": 69,
+   "p_floor": "0.01429",
+   "half_life_minutes": "7.2352",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 240
+  },
+  {
+   "cell": "BTC/USD|2025-03",
+   "instrument": "BTC/USD",
+   "asset_class": "CRYPTO",
+   "period_start": "2025-03-02",
+   "realised_volatility": "0.0006484644349967295",
+   "status": "DECAYING",
+   "events": 48,
+   "control_days": 138,
+   "p_floor": "0.00719",
+   "half_life_minutes": "3.1592",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 5
+  },
+  {
+   "cell": "BTC/USD|2025-07",
+   "instrument": "BTC/USD",
+   "asset_class": "CRYPTO",
+   "period_start": "2025-07-02",
+   "realised_volatility": "0.0004978320032883812",
+   "status": "DECAYING",
+   "events": 32,
+   "control_days": 144,
+   "p_floor": "0.00690",
+   "half_life_minutes": "9.0385",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 60
+  },
+  {
+   "cell": "BTC/USD|2025-11",
+   "instrument": "BTC/USD",
+   "asset_class": "CRYPTO",
+   "period_start": "2025-11-01",
+   "realised_volatility": "0.0007313820309846139",
+   "status": "DECAYING",
+   "events": 36,
+   "control_days": 145,
+   "p_floor": "0.00685",
+   "half_life_minutes": "12.2015",
+   "peak_horizon_minutes": 5,
+   "last_significant_minutes": 5
+  },
+  {
+   "cell": "BTC/USD|2026-03",
+   "instrument": "BTC/USD",
+   "asset_class": "CRYPTO",
+   "period_start": "2026-03-03",
+   "realised_volatility": "0.0006100997497254697",
+   "status": "DECAYING",
+   "events": 52,
+   "control_days": 124,
+   "p_floor": "0.00800",
+   "half_life_minutes": "7.5086",
+   "peak_horizon_minutes": 1,
+   "last_significant_minutes": 240
+  }
+ ],
+ "phase2_regimes": [
+  {
+   "instrument": "EUR/USD",
+   "kind": "VOLATILITY",
+   "basis": "trailing RMS one-bar return of this instrument",
+   "cut_value": "0.00009932258724543186",
+   "lookback_minutes": 1440,
+   "sides": {
+    "HIGH": {
+     "events": 43,
+     "control_days": 169,
+     "p_floor": "0.00588",
+     "status": "DECAYING",
+     "half_life_minutes": "19.7435"
+    },
+    "LOW": {
+     "events": 44,
+     "control_days": 177,
+     "p_floor": "0.00562",
+     "status": "DEAD",
+     "half_life_minutes": null
+    }
+   },
+   "half_life_difference": null,
+   "worst_p_floor": "0.00588"
+  },
+  {
+   "instrument": "EUR/USD",
+   "kind": "TREND",
+   "basis": "trailing lag-1 autocorrelation of this instrument",
+   "cut_value": "-0.09880604214815864743976729028",
+   "lookback_minutes": 1440,
+   "sides": {
+    "MEAN_REVERTING": {
+     "events": 44,
+     "control_days": 143,
+     "p_floor": "0.00694",
+     "status": "DECAYING",
+     "half_life_minutes": "4.1396"
+    },
+    "TRENDING": {
+     "events": 43,
+     "control_days": 141,
+     "p_floor": "0.00704",
+     "status": "DEAD",
+     "half_life_minutes": null
+    }
+   },
+   "half_life_difference": null,
+   "worst_p_floor": "0.00704"
+  },
+  {
+   "instrument": "EUR/USD",
+   "kind": "CROSS_ASSET",
+   "basis": "trailing return of this instrument minus USD/JPY: the observable behind the risk-on / risk-off labels",
+   "cut_value": "-0.0009783702558177970674220254467",
+   "lookback_minutes": 1440,
+   "sides": {
+    "OFF": {
+     "events": 44,
+     "control_days": 154,
+     "p_floor": "0.00645",
+     "status": "DEAD",
+     "half_life_minutes": null
+    },
+    "ON": {
+     "events": 43,
+     "control_days": 182,
+     "p_floor": "0.00546",
+     "status": "DECAYING",
+     "half_life_minutes": "4.2694"
+    }
+   },
+   "half_life_difference": null,
+   "worst_p_floor": "0.00645"
+  },
+  {
+   "instrument": "USD/JPY",
+   "kind": "VOLATILITY",
+   "basis": "trailing RMS one-bar return of this instrument",
+   "cut_value": "0.00011577514590026018",
+   "lookback_minutes": 1440,
+   "sides": {
+    "HIGH": {
+     "events": 43,
+     "control_days": 164,
+     "p_floor": "0.00606",
+     "status": "DECAYING",
+     "half_life_minutes": "11.3381"
+    },
+    "LOW": {
+     "events": 44,
+     "control_days": 150,
+     "p_floor": "0.00662",
+     "status": "DEAD",
+     "half_life_minutes": null
+    }
+   },
+   "half_life_difference": null,
+   "worst_p_floor": "0.00662"
+  },
+  {
+   "instrument": "USD/JPY",
+   "kind": "TREND",
+   "basis": "trailing lag-1 autocorrelation of this instrument",
+   "cut_value": "-0.07995739027302780538543863647",
+   "lookback_minutes": 1440,
+   "sides": {
+    "MEAN_REVERTING": {
+     "events": 44,
+     "control_days": 156,
+     "p_floor": "0.00637",
+     "status": "DEAD",
+     "half_life_minutes": null
+    },
+    "TRENDING": {
+     "events": 43,
+     "control_days": 176,
+     "p_floor": "0.00565",
+     "status": "DECAYING",
+     "half_life_minutes": "6.7373"
+    }
+   },
+   "half_life_difference": null,
+   "worst_p_floor": "0.00637"
+  },
+  {
+   "instrument": "USD/JPY",
+   "kind": "CROSS_ASSET",
+   "basis": "trailing return of this instrument minus USD/JPY: the observable behind the risk-on / risk-off labels",
+   "cut_value": "0E-31",
+   "lookback_minutes": 1440,
+   "sides": {
+    "OFF": {
+     "events": 87,
+     "control_days": 68,
+     "p_floor": "0.01449",
+     "status": "DECAYING",
+     "half_life_minutes": "4.5179"
+    }
+   },
+   "half_life_difference": null,
+   "worst_p_floor": "0.01449"
+  },
+  {
+   "instrument": "XAU/USD",
+   "kind": "VOLATILITY",
+   "basis": "trailing RMS one-bar return of this instrument",
+   "cut_value": "0.000384676703383153",
+   "lookback_minutes": 1440,
+   "sides": {
+    "HIGH": {
+     "events": 42,
+     "control_days": 166,
+     "p_floor": "0.00599",
+     "status": "DECAYING",
+     "half_life_minutes": "19.3879"
+    },
+    "LOW": {
+     "events": 44,
+     "control_days": 163,
+     "p_floor": "0.00610",
+     "status": "DEAD",
+     "half_life_minutes": null
+    }
+   },
+   "half_life_difference": null,
+   "worst_p_floor": "0.00610"
+  },
+  {
+   "instrument": "XAU/USD",
+   "kind": "TREND",
+   "basis": "trailing lag-1 autocorrelation of this instrument",
+   "cut_value": "-0.03743658926357655105143832149",
+   "lookback_minutes": 1440,
+   "sides": {
+    "MEAN_REVERTING": {
+     "events": 43,
+     "control_days": 156,
+     "p_floor": "0.00637",
+     "status": "DEAD",
+     "half_life_minutes": null
+    },
+    "TRENDING": {
+     "events": 43,
+     "control_days": 182,
+     "p_floor": "0.00546",
+     "status": "PERSISTING",
+     "half_life_minutes": "4.6078"
+    }
+   },
+   "half_life_difference": null,
+   "worst_p_floor": "0.00637"
+  },
+  {
+   "instrument": "XAU/USD",
+   "kind": "CROSS_ASSET",
+   "basis": "trailing return of this instrument minus USD/JPY: the observable behind the risk-on / risk-off labels",
+   "cut_value": "-0.001759333856444270391978855296",
+   "lookback_minutes": 1440,
+   "sides": {
+    "OFF": {
+     "events": 44,
+     "control_days": 162,
+     "p_floor": "0.00613",
+     "status": "DECAYING",
+     "half_life_minutes": "34.9023"
+    },
+    "ON": {
+     "events": 42,
+     "control_days": 171,
+     "p_floor": "0.00581",
+     "status": "DEAD",
+     "half_life_minutes": null
+    }
+   },
+   "half_life_difference": null,
+   "worst_p_floor": "0.00613"
+  },
+  {
+   "instrument": "BTC/USD",
+   "kind": "VOLATILITY",
+   "basis": "trailing RMS one-bar return of this instrument",
+   "cut_value": "0.0006451394386425986",
+   "lookback_minutes": 1440,
+   "sides": {
+    "HIGH": {
+     "events": 43,
+     "control_days": 200,
+     "p_floor": "0.00498",
+     "status": "DECAYING",
+     "half_life_minutes": "41.6073"
+    },
+    "LOW": {
+     "events": 45,
+     "control_days": 196,
+     "p_floor": "0.00508",
+     "status": "DEAD",
+     "half_life_minutes": null
+    }
+   },
+   "half_life_difference": null,
+   "worst_p_floor": "0.00508"
+  },
+  {
+   "instrument": "BTC/USD",
+   "kind": "TREND",
+   "basis": "trailing lag-1 autocorrelation of this instrument",
+   "cut_value": "-0.01153967436333228428662088707",
+   "lookback_minutes": 1440,
+   "sides": {
+    "MEAN_REVERTING": {
+     "events": 45,
+     "control_days": 197,
+     "p_floor": "0.00505",
+     "status": "DECAYING",
+     "half_life_minutes": "9.4631"
+    },
+    "TRENDING": {
+     "events": 43,
+     "control_days": 199,
+     "p_floor": "0.00500",
+     "status": "DEAD",
+     "half_life_minutes": null
+    }
+   },
+   "half_life_difference": null,
+   "worst_p_floor": "0.00505"
+  },
+  {
+   "instrument": "BTC/USD",
+   "kind": "CROSS_ASSET",
+   "basis": "trailing return of this instrument minus USD/JPY: the observable behind the risk-on / risk-off labels",
+   "cut_value": "-0.005189790181511691092526487721",
+   "lookback_minutes": 1440,
+   "sides": {
+    "OFF": {
+     "events": 44,
+     "control_days": 200,
+     "p_floor": "0.00498",
+     "status": "DECAYING",
+     "half_life_minutes": "11.3388"
+    },
+    "ON": {
+     "events": 43,
+     "control_days": 200,
+     "p_floor": "0.00498",
+     "status": "DEAD",
+     "half_life_minutes": null
+    }
+   },
+   "half_life_difference": null,
+   "worst_p_floor": "0.00498"
+  }
+ ],
+ "phase4_tiers": {
+  "ranked_classes": 95,
+  "ranking_window": [
+   "2024-07-01",
+   "2025-09-18"
+  ],
+  "strength_basis": "mean absolute 5-minute EUR/USD move, train window only",
+  "cuts": [
+   "0.0009976001604580687025453434513",
+   "0.0006720073312427797265497402598"
+  ],
+  "tier_counts": {
+   "A": 33,
+   "B": 34,
+   "C": 28
+  },
+  "tiers": {
+   "A": {
+    "events": 28,
+    "control_days": 182,
+    "p_floor": "0.00546",
+    "status": "DECAYING",
+    "reference_excess": "4.7931",
+    "half_life_minutes": "6.3395"
+   },
+   "B": {
+    "events": 45,
+    "control_days": 138,
+    "p_floor": "0.00719",
+    "status": "DEAD",
+    "reference_excess": "0.2192",
+    "half_life_minutes": null
+   },
+   "C": {
+    "events": 35,
+    "control_days": 181,
+    "p_floor": "0.00549",
+    "status": "DEAD",
+    "reference_excess": "0.3869",
+    "half_life_minutes": null
+   }
+  }
+ },
+ "seconds": 68.2
+}
