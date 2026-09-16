@@ -1,7 +1,7 @@
 # Methodological failures in Aurum's own pipeline, and operational failures
 # against vendor APIs. Distinct from vendor_artifacts.yaml: these are ours.
 version: 1
-updated: 2026-09-15
+updated: 2026-09-16
 
 failures:
 
@@ -385,3 +385,122 @@ failures:
       the returned count is below the cap. Note the date filter applies to
       `transaction_date` for insider_trades, not to `filing_date`.
     evidence: docs/evidence/m107/
+
+  - id: KF-015
+    title: economic_calendar timestamps are offset from UTC, and the vendor CHANGED the offset mid-archive
+    status: VERIFIED
+    class: correctness
+    severity: critical
+    description: >
+      The `datetime` and `time` fields on /ref/economic_calendar are stamped
+      in a timezone that is neither UTC nor stable, while /candles `ts` is
+      plain UTC throughout. Until around 2025-09 the calendar was stamped at
+      a fixed UTC+1 that did not observe daylight saving; from 2025-12-04 it
+      is plain UTC and does track US daylight saving. Between the two there
+      is a span of about ten weeks where the same release carries
+      contradictory stamps. Joining calendar and candles without a
+      date-dependent correction misplaces every release on one side of the
+      change by an hour. At the daily resolution M107 worked at this was
+      invisible; at the one-minute resolution an event study needs, an hour
+      is sixty bars and the study measures an arbitrary window.
+    magnitude: >
+      Measured 2026-09-16 against US Initial Jobless Claims, published at
+      08:30 America/New_York every Thursday by statute, so its true UTC time
+      is known exactly for every release date. Across 109 release days from
+      2024-07 to 2026-09: offset +1 on all 65 days from 2024-07-03 to
+      2025-09-17; ambiguous from 2025-09-18, where two days carry both +1
+      and 0 for the same release and 2025-11-18 carries minus 2; offset 0 on
+      all 41 days from 2025-12-04 onward. The Fed rate decision (14:00 ET)
+      confirms the early regime independently at a different hour: 19:00 in
+      summer, 20:00 in winter.
+      THE COST OF ASSUMING A CONSTANT OFFSET IS MEASURED, NOT HYPOTHETICAL.
+      The first M108 run applied a uniform minus-one-hour correction derived
+      from 2024 data. A filter for 08:30 ET releases then returned 12 to 14
+      a month through 2025-11 and about one a month afterwards, leaving 7 of
+      208 events inside the test split. The collapse looked exactly like
+      missing vendor data; the vendor data was complete and the correction
+      was wrong.
+    detection: >
+      Take a release whose publication time is fixed by statute, compute its
+      true UTC time per release date, and subtract the vendor stamp. Do this
+      PER DAY across the whole archive and look for changes -- a single
+      year, or a monthly aggregate, cannot distinguish a stable offset from
+      one that changed. A constant excess in both DST regimes means a fixed
+      offset; an excess that tracks DST means the feed is UTC.
+    mitigation: >
+      Carry a table of measured offset regimes rather than a constant, and
+      return no timestamp at all inside the ambiguous span rather than a
+      best guess; scripts/research/m108/market.py does this via
+      OFFSET_REGIMES and release_time_utc, and
+      scripts/research/m108/offset_regimes.py re-derives the table. Any
+      study spanning 2025-09-18 to 2025-12-03 must exclude it. The M108 run
+      additionally re-derives the offset from price behaviour per regime and
+      refuses to continue if the market disagrees with the table.
+    evidence: docs/evidence/m108/calendar_offset_regimes.json
+
+  - id: KF-016
+    title: candle `ts` is the bar's OPEN, so using its close as the price at `ts` back-dates every price by one bar
+    status: VERIFIED
+    class: correctness
+    severity: high
+    description: >
+      /candles returns `ts` as the time the bar opened. The `close` on that
+      row is therefore the price at `ts + interval`, not at `ts`. Treating
+      the row as `(ts, close)` -- the obvious reading -- places every price
+      one interval before the moment it existed. In an event study that is a
+      one-bar look-ahead leak at every anchor, which at a one-minute horizon
+      is the entire measurement; in a lead/lag scan it shifts one series
+      against another by a whole bar and manufactures precedence.
+    magnitude: >
+      Measured 2026-09-15. SPY 5-minute bars for the 2024-06-17 session run
+      13:30 to 19:55, not 13:35 to 20:00, so the last bar opens at 19:55 and
+      closes at 20:00 -- the session close. The same session's 1-minute bars
+      run 13:30 to 19:59. A close labelled by its open is wrong by one full
+      interval on every row.
+    detection: >
+      Request a timeframe coarser than one minute for a session with a known
+      close, and check the last bar's `ts`. A last bar at close-minus-one-
+      interval means `ts` is the open.
+    mitigation: >
+      Relabel each close to `ts + interval` on ingestion;
+      scripts/research/m108/market.py:candles does this. Do not compensate
+      by shifting horizons instead -- that fixes the event study and leaves
+      the lead/lag scan wrong.
+    evidence: docs/evidence/m108/
+
+  - id: KF-017
+    title: /options/flow returns the LAST rows of a window and its archive begins 2026-06-26
+    status: VERIFIED
+    class: operational
+    severity: medium
+    description: >
+      Two separate properties, which together produced M107's wrong
+      conclusion that the dataset was sparse. First, the 5,000-row cap
+      truncates from the START of the requested window, so a wide request
+      returns one dense slice from the end of each period rather than a
+      sample across it. Second, coverage is a rolling archive roughly three
+      months deep rather than a history. The data itself is neither sparse
+      nor poor: it carries gamma, vega, delta, theta, rho, iv, strike,
+      expiry, dte, premium and contract_type per print, at roughly forty
+      prints a second.
+    magnitude: >
+      Measured 2026-09-15. A one-hour request (18:00-19:00) returns 5,000
+      rows covering 18:59:40-18:59:59 -- the final twenty seconds. A
+      ten-second probe returns 414 prints, implying about a million per
+      session and about 200 paged requests to reconstruct one day. A
+      weekday ladder from 2026-09-15 back to 2026-06-01 returns data on
+      every probed date to 2026-06-26 and zero on every date at or before
+      2026-06-23. M107 recorded this dataset as yielding "20000 rows -> 4
+      days" and ranked it accordingly; the rows were four end-of-window
+      slices, not four days of coverage.
+    detection: >
+      Request a window and compare the returned timestamp span against the
+      requested one. A span far shorter than requested, anchored at the
+      window's end, is this failure rather than sparse data.
+    mitigation: >
+      Page backwards: set `end` to the earliest timestamp already returned
+      and repeat. Timestamps must be truncated to second resolution -- the
+      microsecond form the API itself returns is rejected with HTTP 400.
+      Budget about 200 requests per session-day, and do not plan a study
+      that needs options flow before 2026-06-26.
+    evidence: docs/evidence/m108/options_flow_probe.json

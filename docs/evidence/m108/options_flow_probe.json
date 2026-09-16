@@ -1,0 +1,161 @@
+{
+ "fields": [
+  "contract_type",
+  "delta",
+  "dte",
+  "expiry",
+  "gamma",
+  "id",
+  "iv",
+  "last_price",
+  "premium",
+  "rho",
+  "strike",
+  "theta",
+  "ticker",
+  "ts",
+  "underlying",
+  "underlying_price",
+  "vega",
+  "volume"
+ ],
+ "required_fields_present": [
+  "contract_type",
+  "delta",
+  "dte",
+  "expiry",
+  "gamma",
+  "iv",
+  "premium",
+  "strike",
+  "theta",
+  "underlying_price",
+  "vega"
+ ],
+ "required_fields_missing": [],
+ "prints_per_10s": 2285,
+ "one_hour_request": {
+  "rows": 5000,
+  "covers_from": "2026-09-15 18:59:40",
+  "covers_to": "2026-09-15 18:59:59",
+  "note": "a one-hour request returns only the final seconds of it"
+ },
+ "backward_paging": {
+  "works": true,
+  "prints_recovered": 20000,
+  "pages": 4,
+  "note": "microsecond stamps are rejected with HTTP 400; truncate to seconds"
+ },
+ "coverage_ladder": [
+  {
+   "date": "2026-09-15",
+   "prints": 2285
+  },
+  {
+   "date": "2026-09-09",
+   "prints": 165
+  },
+  {
+   "date": "2026-09-03",
+   "prints": 1442
+  },
+  {
+   "date": "2026-08-31",
+   "prints": 1520
+  },
+  {
+   "date": "2026-08-28",
+   "prints": 3668
+  },
+  {
+   "date": "2026-08-25",
+   "prints": 1088
+  },
+  {
+   "date": "2026-08-19",
+   "prints": 1661
+  },
+  {
+   "date": "2026-08-13",
+   "prints": 3774
+  },
+  {
+   "date": "2026-08-10",
+   "prints": 772
+  },
+  {
+   "date": "2026-08-07",
+   "prints": 3330
+  },
+  {
+   "date": "2026-08-04",
+   "prints": 1641
+  },
+  {
+   "date": "2026-07-29",
+   "prints": 1741
+  },
+  {
+   "date": "2026-07-23",
+   "prints": 380
+  },
+  {
+   "date": "2026-07-20",
+   "prints": 147
+  },
+  {
+   "date": "2026-07-17",
+   "prints": 2361
+  },
+  {
+   "date": "2026-07-14",
+   "prints": 1038
+  },
+  {
+   "date": "2026-07-08",
+   "prints": 1398
+  },
+  {
+   "date": "2026-07-02",
+   "prints": 156
+  },
+  {
+   "date": "2026-06-29",
+   "prints": 3048
+  },
+  {
+   "date": "2026-06-26",
+   "prints": 1223
+  },
+  {
+   "date": "2026-06-23",
+   "prints": 0
+  },
+  {
+   "date": "2026-06-17",
+   "prints": 0
+  },
+  {
+   "date": "2026-06-11",
+   "prints": 0
+  },
+  {
+   "date": "2026-06-08",
+   "prints": 0
+  },
+  {
+   "date": "2026-06-05",
+   "prints": 0
+  },
+  {
+   "date": "2026-06-02",
+   "prints": 0
+  }
+ ],
+ "earliest_with_data": "2026-06-26",
+ "verdict": {
+  "status": "AVAILABLE_BUT_OUT_OF_WINDOW",
+  "reason": "every Phase 7 field is present and the feed is dense and pageable, but coverage begins around 2026-06-26 while M108's diffusion window runs 2024-07-01 to 2026-07-01; the archive is younger than the study it would join",
+  "recommendation": "a dedicated milestone on a 2026-06-26-onward window, budgeting roughly 200 paged requests per session-day"
+ }
+}

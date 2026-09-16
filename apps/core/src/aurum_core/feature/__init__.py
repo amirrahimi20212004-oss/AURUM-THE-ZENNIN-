@@ -54,6 +54,13 @@ from aurum_core.feature.intelligence import (
     shapley_values,
     sign_stability,
 )
+from aurum_core.feature.lifespan import (
+    CONSECUTIVE_DEAD_PERIODS,
+    DEATH_ALPHA,
+    FeatureLifespan,
+    FeaturePeriodScore,
+    build_lifespan,
+)
 from aurum_core.feature.models import (
     Feature,
     FeatureError,
@@ -76,6 +83,8 @@ from aurum_core.feature.registry import (
 
 __all__ = [
     "BINS",
+    "CONSECUTIVE_DEAD_PERIODS",
+    "DEATH_ALPHA",
     "FEATURE_GATES",
     "FEATURE_ID_PREFIX",
     "MAX_SHAPLEY_FEATURES",
@@ -85,8 +94,10 @@ __all__ = [
     "SYNTHETIC_THRESHOLD",
     "Feature",
     "FeatureError",
+    "FeatureLifespan",
     "FeatureLineage",
     "FeatureObservation",
+    "FeaturePeriodScore",
     "FeatureRegistry",
     "FeatureReliability",
     "FeatureScore",
@@ -99,6 +110,7 @@ __all__ = [
     "RecoverabilityReport",
     "assess_information_value",
     "assess_recoverability",
+    "build_lifespan",
     "build_reliability",
     "compute_feature_id",
     "conditional_entropy",
