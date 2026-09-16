@@ -579,12 +579,20 @@ def main() -> int:
     primary_names = sorted(sources, key=lambda n: -len(sources[n]))[
         :PRIMARY_FAMILY_SOURCES
     ]
-    floors = [
-        Decimal(1) / Decimal(1 + int(str(r["placements"])))
+    floor_by_cell = {
+        f"{r['source']}|{r['instrument']}": Decimal(1)
+        / Decimal(1 + int(str(r["placements"])))
         for r in reactions
         if r.get("placements")
-    ]
-    worst_floor = max(floors) if floors else Decimal(1)
+    }
+    attempted = {
+        "reaction_confirmatory": sum(
+            1 for r in reactions if str(r["source"]) in primary_names
+        ),
+        "reaction_exploratory": sum(
+            1 for r in reactions if str(r["source"]) not in primary_names
+        ),
+    }
 
     for label, subset in (
         (
@@ -599,9 +607,18 @@ def main() -> int:
         if not subset:
             continue
         family = assess_family(subset)
+        # The floor must come from THIS family's own cells. Taking the worst
+        # across every cell in the run reports one family's power ceiling
+        # against another family's threshold, which is not a statement about
+        # either.
+        worst_floor = max(
+            (floor_by_cell[k] for k in subset if k in floor_by_cell),
+            default=Decimal(1),
+        )
         reachable = worst_floor <= family.bonferroni_alpha
         verdicts[label] = {
             "family_size": family.family_size,
+            "cells_attempted": attempted[label],
             "bonferroni_alpha": str(family.bonferroni_alpha),
             "worst_p_floor": str(round(worst_floor, 6)),
             "bonferroni_gate_reachable": reachable,
