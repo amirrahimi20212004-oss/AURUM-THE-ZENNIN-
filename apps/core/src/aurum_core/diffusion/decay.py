@@ -23,11 +23,11 @@ reversal.
 
 **Absorption is defined by the null, not by a tolerance.** The first draft
 of this module used "excess ratio within 10% of 1", which is a threshold,
-and a threshold on a research statistic is a parameter waiting to be
-tuned until the answer is interesting. Instead a horizon counts as absorbed
-when its own rotation p rises above `ABSORPTION_ALPHA` — the response there
-is not separable from rotating the same events to arbitrary times. The
-number that decides is the same one the rest of the platform gates on.
+and a threshold on a research statistic is a parameter waiting to be tuned
+until the answer is interesting. Instead a horizon counts as absorbed when
+its own null p rises above `ABSORPTION_ALPHA` — the response there is not
+separable from the same events placed at the same clock time on other days.
+The number that decides is the same one the rest of the platform gates on.
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ from decimal import Decimal
 from aurum_core.diffusion.models import DecayProfile, DiffusionError, ReactionCurve
 
 ABSORPTION_ALPHA = Decimal("0.05")
-"""A horizon is absorbed once its own rotation p exceeds this. The same
+"""A horizon is absorbed once its own null p exceeds this. The same
 0.05 the platform gates on everywhere else, for the same reason
 `causal_discovery.DEFAULT_ALPHA` is one value: a platform with several
 significance bars would eventually quote whichever one passed."""
@@ -78,7 +78,7 @@ def build_decay_profile(curve: ReactionCurve) -> DecayProfile:
         raise DiffusionError("cannot profile a curve with no horizons")
     if any(p.empirical_p is None for p in curve.points):
         raise DiffusionError(
-            "a decay profile needs each horizon's own rotation p; absorption "
+            "a decay profile needs each horizon's own null p; absorption "
             "is defined by the null rather than by a tolerance, and a curve "
             "measured without per-horizon nulls cannot supply it"
         )
@@ -90,7 +90,8 @@ def build_decay_profile(curve: ReactionCurve) -> DecayProfile:
     after_peak = [p for p in ordered if p.horizon_minutes > peak.horizon_minutes]
 
     # Nothing to describe unless the peak itself beat its null. A curve that
-    # never rose above what rotating the events produces has no decay: the
+    # never rose above what the same clock time on other days produces has
+    # no decay to describe: the
     # crossing points would be readings of noise, so they are `None` and the
     # p that says so is carried on the profile.
     assert peak.empirical_p is not None  # guarded above

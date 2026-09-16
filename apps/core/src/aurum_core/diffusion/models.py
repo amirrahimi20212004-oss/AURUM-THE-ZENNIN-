@@ -22,8 +22,11 @@ information flow at all:
    many lags are scanned. Something always wins.
 
 Every one is handled explicitly: `SynchronisedWindow` refuses a pair
-without genuine overlap, every statistic is read against a rotation null,
-and the family is the whole scan.
+without genuine overlap; every statistic is read against a null that holds
+fixed whatever the measurement must not be credited for — whole-day shifts
+for an event study, so time of day is controlled, and rotation within the
+shared sequence for lead/lag, where both series are already observed at the
+same moments; and the family is the whole scan.
 """
 
 from __future__ import annotations
@@ -159,7 +162,7 @@ class ReactionPoint:
     n: int
 
     empirical_p: Decimal | None
-    """This horizon's own rotation p, **uncorrected for the other six**. It
+    """This horizon's own null p, **uncorrected for the other six**. It
     exists to describe the curve's shape — `decay` uses it to say where the
     response stops being detectable — and it is not a gate. The gate is
     `ReactionCurve.empirical_p`, which pays for the whole scan."""
@@ -235,7 +238,7 @@ class DecayProfile:
     anyone could act."""
 
     peak_empirical_p: Decimal | None
-    """The peak horizon's own rotation p. **This decides whether the rest of
+    """The peak horizon's own null p. **This decides whether the rest of
     the profile means anything.** A curve whose best horizon the null
     explains has no decay to describe, and `half_life_minutes` and
     `absorption_minutes` are `None` rather than a reading of noise — an

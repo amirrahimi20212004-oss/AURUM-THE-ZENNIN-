@@ -164,8 +164,9 @@ def classify_source(
     The order of the checks is the argument:
 
     1. **Not detectable** → `UNDETERMINED`. A source whose reaction the
-       rotation null explains has no position in the order at all, which is
-       a different statement from "it arrives last" and is kept separate.
+       null explains — the same events at the same clock time on other days
+       move the market as much — has no position in the order at all, which
+       is a different statement from "it arrives last" and is kept separate.
     2. **The market moved first** → `LAGGING`, whatever the post-event
        reaction looks like. This check comes before the others precisely
        because a large, clean, significant reaction to an anticipated
@@ -194,7 +195,7 @@ def classify_source(
     if not detected:
         status = "UNDETERMINED"
         notes = (
-            "no reaction separable from the rotation null; the source has no "
+            "no reaction separable from its null; the source has no "
             "measured position in the diffusion order"
         )
     elif anticipated:

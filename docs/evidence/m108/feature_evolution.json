@@ -1,0 +1,300 @@
+{
+ "period_days": 182,
+ "cells": [
+  {
+   "source": "us_release_0830_et",
+   "instrument": "EUR/USD",
+   "periods": [
+    {
+     "period_start": "2024-07-01",
+     "period_end": "2024-12-30",
+     "events": 74,
+     "placements": 67,
+     "peak_excess": "6.1439",
+     "peak_horizon": "1m",
+     "empirical_p": "0.01471"
+    },
+    {
+     "period_start": "2024-12-30",
+     "period_end": "2025-06-30",
+     "events": 72,
+     "placements": 66,
+     "peak_excess": "3.4432",
+     "peak_horizon": "1m",
+     "empirical_p": "0.01493"
+    },
+    {
+     "period_start": "2025-06-30",
+     "period_end": "2025-12-29",
+     "events": 41,
+     "placements": 92,
+     "peak_excess": "5.6048",
+     "peak_horizon": "1m",
+     "empirical_p": "0.01075"
+    },
+    {
+     "period_start": "2025-12-29",
+     "period_end": "2026-06-29",
+     "events": 74,
+     "placements": 57,
+     "peak_excess": "3.6694",
+     "peak_horizon": "1m",
+     "empirical_p": "0.01724"
+    },
+    {
+     "period_start": "2026-06-29",
+     "period_end": "2026-07-01",
+     "refused": "series spans less than the horizon range (0 minutes back, 7200 forward); no event could be measured at every horizon"
+    }
+   ],
+   "periods_measured": 4,
+   "lifespan": {
+    "birth_date": "2024-07-01",
+    "death_date": null,
+    "is_alive": true,
+    "peak_value": "6.1439",
+    "periods_alive": 4,
+    "periods_measured": 4,
+    "half_life_periods": null,
+    "decay_rate_per_period": "-0.17181",
+    "notes": "passing its null as of 2025-12-29; alive in 4 of 4 measured periods"
+   }
+  },
+  {
+   "source": "us_release_0830_et",
+   "instrument": "USD/JPY",
+   "periods": [
+    {
+     "period_start": "2024-07-01",
+     "period_end": "2024-12-30",
+     "events": 74,
+     "placements": 67,
+     "peak_excess": "7.5421",
+     "peak_horizon": "1m",
+     "empirical_p": "0.01471"
+    },
+    {
+     "period_start": "2024-12-30",
+     "period_end": "2025-06-30",
+     "events": 72,
+     "placements": 66,
+     "peak_excess": "4.6966",
+     "peak_horizon": "1m",
+     "empirical_p": "0.01493"
+    },
+    {
+     "period_start": "2025-06-30",
+     "period_end": "2025-12-29",
+     "events": 41,
+     "placements": 92,
+     "peak_excess": "5.9777",
+     "peak_horizon": "1m",
+     "empirical_p": "0.01075"
+    },
+    {
+     "period_start": "2025-12-29",
+     "period_end": "2026-06-29",
+     "events": 74,
+     "placements": 57,
+     "peak_excess": "3.5019",
+     "peak_horizon": "1m",
+     "empirical_p": "0.01724"
+    },
+    {
+     "period_start": "2026-06-29",
+     "period_end": "2026-07-01",
+     "refused": "series spans less than the horizon range (0 minutes back, 7200 forward); no event could be measured at every horizon"
+    }
+   ],
+   "periods_measured": 4,
+   "lifespan": {
+    "birth_date": "2024-07-01",
+    "death_date": null,
+    "is_alive": true,
+    "peak_value": "7.5421",
+    "periods_alive": 4,
+    "periods_measured": 4,
+    "half_life_periods": "2.891",
+    "decay_rate_per_period": "-0.25573",
+    "notes": "passing its null as of 2025-12-29; alive in 4 of 4 measured periods"
+   }
+  },
+  {
+   "source": "us_release_0830_et",
+   "instrument": "XAU/USD",
+   "periods": [
+    {
+     "period_start": "2024-07-01",
+     "period_end": "2024-12-30",
+     "events": 74,
+     "placements": 67,
+     "peak_excess": "3.4666",
+     "peak_horizon": "1m",
+     "empirical_p": "0.01471"
+    },
+    {
+     "period_start": "2024-12-30",
+     "period_end": "2025-06-30",
+     "events": 72,
+     "placements": 62,
+     "peak_excess": "1.9590",
+     "peak_horizon": "1m",
+     "empirical_p": "0.01587"
+    },
+    {
+     "period_start": "2025-06-30",
+     "period_end": "2025-12-29",
+     "events": 41,
+     "placements": 92,
+     "peak_excess": "1.8660",
+     "peak_horizon": "5m",
+     "empirical_p": "0.07527"
+    },
+    {
+     "period_start": "2025-12-29",
+     "period_end": "2026-06-29",
+     "events": 73,
+     "placements": 57,
+     "peak_excess": "2.0503",
+     "peak_horizon": "1m",
+     "empirical_p": "0.01724"
+    },
+    {
+     "period_start": "2026-06-29",
+     "period_end": "2026-07-01",
+     "refused": "series spans less than the horizon range (0 minutes back, 7200 forward); no event could be measured at every horizon"
+    }
+   ],
+   "periods_measured": 4,
+   "lifespan": {
+    "birth_date": "2024-07-01",
+    "death_date": null,
+    "is_alive": true,
+    "peak_value": "3.4666",
+    "periods_alive": 3,
+    "periods_measured": 4,
+    "half_life_periods": null,
+    "decay_rate_per_period": "-0.17505",
+    "notes": "passing its null as of 2025-12-29; alive in 3 of 4 measured periods"
+   }
+  },
+  {
+   "source": "us_release_0830_et",
+   "instrument": "BTC/USD",
+   "periods": [
+    {
+     "period_start": "2024-07-01",
+     "period_end": "2024-12-30",
+     "events": 48,
+     "placements": 111,
+     "peak_excess": "3.7730",
+     "peak_horizon": "1m",
+     "empirical_p": "0.00893"
+    },
+    {
+     "period_start": "2024-12-30",
+     "period_end": "2025-06-30",
+     "events": 72,
+     "placements": 116,
+     "peak_excess": "3.8445",
+     "peak_horizon": "1m",
+     "empirical_p": "0.00855"
+    },
+    {
+     "period_start": "2025-06-30",
+     "period_end": "2025-12-29",
+     "events": 41,
+     "placements": 120,
+     "peak_excess": "4.0512",
+     "peak_horizon": "1m",
+     "empirical_p": "0.00826"
+    },
+    {
+     "period_start": "2025-12-29",
+     "period_end": "2026-06-29",
+     "events": 75,
+     "placements": 114,
+     "peak_excess": "1.9814",
+     "peak_horizon": "1m",
+     "empirical_p": "0.00870"
+    },
+    {
+     "period_start": "2026-06-29",
+     "period_end": "2026-07-01",
+     "refused": "series spans less than the horizon range (0 minutes back, 7200 forward); no event could be measured at every horizon"
+    }
+   ],
+   "periods_measured": 4,
+   "lifespan": {
+    "birth_date": "2024-07-01",
+    "death_date": null,
+    "is_alive": true,
+    "peak_value": "4.0512",
+    "periods_alive": 4,
+    "periods_measured": 4,
+    "half_life_periods": "0.979",
+    "decay_rate_per_period": "-0.21468",
+    "notes": "passing its null as of 2025-12-29; alive in 4 of 4 measured periods"
+   }
+  },
+  {
+   "source": "us_release_1030_et",
+   "instrument": "SPY",
+   "periods": [
+    {
+     "period_start": "2024-07-01",
+     "period_end": "2024-12-30",
+     "events": 61,
+     "placements": 64,
+     "peak_excess": "1.2370",
+     "peak_horizon": "1d",
+     "empirical_p": "0.49231"
+    },
+    {
+     "period_start": "2024-12-30",
+     "period_end": "2025-06-30",
+     "events": 62,
+     "placements": 60,
+     "peak_excess": "1.2292",
+     "peak_horizon": "4h",
+     "empirical_p": "0.52459"
+    },
+    {
+     "period_start": "2025-06-30",
+     "period_end": "2025-12-29",
+     "events": 37,
+     "placements": 84,
+     "peak_excess": "1.0867",
+     "peak_horizon": "1h",
+     "empirical_p": "0.81176"
+    },
+    {
+     "period_start": "2025-12-29",
+     "period_end": "2026-06-29",
+     "events": 59,
+     "placements": 66,
+     "peak_excess": "1.3047",
+     "peak_horizon": "1d",
+     "empirical_p": "0.40299"
+    },
+    {
+     "period_start": "2026-06-29",
+     "period_end": "2026-07-01",
+     "refused": "series spans less than the horizon range (0 minutes back, 7200 forward); no event could be measured at every horizon"
+    }
+   ],
+   "periods_measured": 4,
+   "lifespan": {
+    "birth_date": "2024-07-01",
+    "death_date": null,
+    "is_alive": false,
+    "peak_value": "1.3047",
+    "periods_alive": 0,
+    "periods_measured": 4,
+    "half_life_periods": null,
+    "decay_rate_per_period": "0.01776",
+    "notes": "never passed its null in any of 4 measured periods; it was never alive, so it has no death date and nothing decayed"
+   }
+  }
+ ]
+}
