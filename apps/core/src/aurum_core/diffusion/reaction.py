@@ -14,8 +14,13 @@ public — the anchor bar must be within one bar-spacing of the event. The
 probe behind this rule is concrete: on 2024-06-17, SPY and TLT return
 exactly 390 one-minute bars covering 13:30-19:59 UTC and nothing outside
 it, while EUR/USD and BTC/USD return 1,439 bars covering all 24 hours.
-A US-hours event is unmeasurable on a US equity for three quarters of the
-day, and that shows up as `dropped_events` rather than as a flat curve.
+
+Extended-hours bars do exist for the ETFs, but on **46 of 509 days** — nine
+per cent. So a pre-open event is not merely unmeasurable most of the time;
+it is unmeasurable on an unrepresentative nine per cent *and* has almost no
+control days to be compared against, which is why the day-shift null below
+refuses these cells outright rather than reporting the handful that
+happen to land on a day with extended-hours data.
 
 **2. The horizons must share one event sample.** If the 5-day horizon
 silently drops events near the end of the series, the curve's shape is a

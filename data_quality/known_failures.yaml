@@ -504,3 +504,41 @@ failures:
       Budget about 200 requests per session-day, and do not plan a study
       that needs options flow before 2026-06-26.
     evidence: docs/evidence/m108/options_flow_probe.json
+
+  - id: KF-018
+    title: US ETF extended-hours bars exist on only 9% of days, making any pre-open event study unviable
+    status: VERIFIED
+    class: coverage
+    severity: medium
+    description: >
+      /candles returns pre-market and post-market one-minute bars for US
+      ETFs on a small minority of days and none at all on the rest. The
+      danger is not the absence -- an absence is visible -- but the
+      presence: an event study anchored on "the last bar at or before the
+      release" will silently measure the 9% of days that happen to carry
+      extended-hours data, which is an unrepresentative sample, and will
+      report a result that looks like a measurement of all days.
+    magnitude: >
+      Measured 2026-09-16 on SPY, 2024-07-01 to 2026-07-01. Bars appear in
+      UTC hours 08 through 12 (pre-open) with roughly 2,200 bars per hour
+      across the whole window, but on only 46 of 509 trading days. The
+      regular session (hours 13-19) carries 10,000 to 30,000 bars per hour.
+      Consequence: of 87 US 08:30 ET releases in the test window, 20 had a
+      live SPY anchor -- all of them on those 46 days -- and only 19 day-
+      shift control placements could be built, below the 20 required, so
+      the cell was refused rather than reported. The same releases measured
+      on EUR/USD, USD/JPY, XAU/USD and BTC/USD, which trade continuously,
+      yielded 85 to 87 measurable events each.
+    detection: >
+      Count distinct dates carrying at least one bar outside the regular
+      session and compare against the total number of trading days. A ratio
+      far below 1 means extended-hours coverage is sporadic rather than
+      absent, which is the dangerous case.
+    mitigation: >
+      Require an event's anchor bar to be within one bar-spacing of the
+      event and require the control placements to satisfy the same rule;
+      aurum_core.diffusion.reaction does both and refuses a cell that
+      cannot raise enough controls. Do not study pre-open reactions on US
+      ETFs with this vendor: use continuously traded instruments, which for
+      08:30 ET releases are the only markets open anyway.
+    evidence: docs/evidence/m108/
