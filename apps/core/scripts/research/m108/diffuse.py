@@ -73,15 +73,33 @@ because the two halves are not adjacent and were not even stamped the same
 way. A relationship that holds across both survived a vendor change as well
 as a calendar one."""
 
-REACTION_ROTATIONS = 800
-"""Floors the empirical p at 1/801 = 0.00125, below the Bonferroni alpha of
-a 36-cell reaction family (0.05/36 = 0.00139). Chosen from the family size
-rather than picked round: a rotation count below that floor makes the gate
-unreachable however real the effect, which is the constraint
-`test_the_rotation_count_bounds_what_a_scan_can_conclude` records."""
+REACTION_ROTATIONS = 200
+"""Requested **whole-day** null placements. Not rotations to arbitrary
+offsets: scheduled releases land at busy minutes, and a null that scatters
+them across all hours compares a busy minute against a quiet one. Measured
+on a synthetic series whose volatility peaks daily, events carrying *zero*
+information scored excess ratios of 5.12, 9.08, 9.00, 13.56 and 29.72
+against an all-hours baseline, and 1.04, 0.97, 0.99, 0.86 and 1.14 against
+the same clock time on other days.
+
+The number usable is bounded by the days in the window and by how many days
+carry no event, so `rotations_used` is what sets the p floor and it is
+reported per cell rather than assumed."""
+
+PRIMARY_FAMILY_SOURCES = 1
+"""**The confirmatory family is one source across all instruments.** Nine
+cells give a Bonferroni alpha of 0.00556, which needs 180 usable placements
+— achievable in a window of this length. Eighteen cells would need 360,
+which a 209-day test window cannot supply, so a two-source confirmatory
+family would be unreachable however real the effect. The remaining sources
+are measured and reported as exploratory under Benjamini-Hochberg, and
+labelled as such rather than quietly folded into the headline."""
 
 LEADLAG_ROTATIONS = 400
-"""Floors p at 1/401 = 0.00249, below the ten-pair alpha of 0.005."""
+"""Floors p at 1/401 = 0.00249, below the ten-pair alpha of 0.005. The
+lead/lag null rotates within the shared sequence rather than shifting by
+days: it tests alignment between two series measured at the *same* moments,
+so time of day is already held fixed on both sides."""
 
 MIN_SOURCE_EVENTS = 60
 MAX_SOURCES = 4
@@ -366,6 +384,8 @@ def main() -> int:
                 {
                     "events_measured": curve.event_count,
                     "events_dropped": curve.dropped_events,
+                    "placements": curve.rotations_used,
+                    "relocation_fraction": str(round(curve.relocation_fraction, 4)),
                     "empirical_p": str(curve.empirical_p),
                     "in_sample_p": str(in_sample_p) if in_sample_p else None,
                     "pre_event_p": str(pre_p) if pre_p else None,
@@ -402,10 +422,11 @@ def main() -> int:
             )
             reactions.append(record)
             log(
-                f"  {name:<22} {symbol:<9} n={curve.event_count:<5} "
-                f"drop={curve.dropped_events:<5} peak={profile.peak_excess:.3f}"
-                f"@{profile.peak_horizon_minutes}m p={curve.empirical_p} "
-                f"pre_p={pre_p}"
+                f"  {name:<22} {symbol:<9} n={curve.event_count:<4} "
+                f"drop={curve.dropped_events:<4} place={curve.rotations_used:<4} "
+                f"peak={profile.peak_excess:.3f}@{profile.peak_horizon_minutes}m "
+                f"p={float(curve.empirical_p):.4f} "
+                f"pre_p={float(pre_p) if pre_p else None}"
             )
 
     # ------------------------------------------------------------ phase 4 ---
@@ -555,21 +576,48 @@ def main() -> int:
     # ------------------------------------------------------------ phase 6 ---
     log("\nPHASE 6 — multiplicity across the whole scan")
     verdicts: dict[str, object] = {}
-    if p_values:
-        family = assess_family(p_values)
-        verdicts["reaction"] = {
+    primary_names = sorted(sources, key=lambda n: -len(sources[n]))[
+        :PRIMARY_FAMILY_SOURCES
+    ]
+    floors = [
+        Decimal(1) / Decimal(1 + int(str(r["placements"])))
+        for r in reactions
+        if r.get("placements")
+    ]
+    worst_floor = max(floors) if floors else Decimal(1)
+
+    for label, subset in (
+        (
+            "reaction_confirmatory",
+            {k: v for k, v in p_values.items() if k.split("|")[0] in primary_names},
+        ),
+        (
+            "reaction_exploratory",
+            {k: v for k, v in p_values.items() if k.split("|")[0] not in primary_names},
+        ),
+    ):
+        if not subset:
+            continue
+        family = assess_family(subset)
+        reachable = worst_floor <= family.bonferroni_alpha
+        verdicts[label] = {
             "family_size": family.family_size,
             "bonferroni_alpha": str(family.bonferroni_alpha),
+            "worst_p_floor": str(round(worst_floor, 6)),
+            "bonferroni_gate_reachable": reachable,
             "expected_false_positives": str(family.expected_false_positives),
             "survives_bonferroni": list(family.survives_bonferroni),
             "survives_bh": list(family.survives_bh),
         }
         log(
-            f"  reaction family={family.family_size} "
-            f"alpha={family.bonferroni_alpha} "
-            f"survivors={len(family.survives_bonferroni)} "
+            f"  {label}: family={family.family_size} "
+            f"alpha={family.bonferroni_alpha:.5f} floor={worst_floor:.5f} "
+            f"reachable={reachable} "
+            f"bonferroni={len(family.survives_bonferroni)} "
+            f"bh={len(family.survives_bh)} "
             f"(expected by chance: {family.expected_false_positives})"
         )
+    verdicts["primary_sources"] = primary_names
     if lead_p:
         family = assess_family(lead_p)
         verdicts["leadlag"] = {

@@ -130,12 +130,15 @@ class ReactionPoint:
     mean_abs_move_bps: Decimal
     mean_signed_move_bps: Decimal
     baseline_abs_move_bps: Decimal
-    """The same measurement at ordinary moments — every k-th bar of the
-    series, k chosen to cap the count, so the baseline is a deterministic
-    census rather than a sample and cannot vary between replays. An event
-    horizon is only informative relative to an ordinary one, and the ratio
-    is what matters: absolute moves grow with horizon whether or not
-    anything happened."""
+    """The same measurement **at the same clock time on other days** — the
+    mean over every usable whole-day shift, excluding days that carry an
+    event of their own.
+
+    Not an all-hours average, which is the reading that breaks the whole
+    measurement: scheduled releases land at busy minutes, so an all-hours
+    baseline makes every one of them look enormous on time-of-day alone.
+    An event horizon is only informative relative to a comparable one, and
+    comparable means the same minute of the same kind of day."""
 
     baseline_signed_move_bps: Decimal
     """The ordinary-moment *drift* over the same horizon. Subtracting it is
@@ -187,7 +190,20 @@ class ReactionCurve:
 
     points: tuple[ReactionPoint, ...]
     empirical_p: Decimal | None
-    """From rotating the event times against the price series."""
+    """From shifting the event times by whole days against the price
+    series, so the comparison holds time of day fixed."""
+
+    rotations_used: int
+    """Day-shift placements that actually relocated enough events onto
+    event-free tradeable days. **This, not the number requested, sets the
+    floor `1/(used+1)` on the p-value** — and therefore how large a family
+    the study may test and still be able to reject anything."""
+
+    relocation_fraction: Decimal
+    """Mean share of events that relocated per usable placement. A low value
+    is the signature of a source that fires on most days: there are few
+    ordinary moments left to compare it against, and the honest consequence
+    is a weak test rather than a strong one built from other release days."""
 
     def point(self, horizon: str) -> ReactionPoint | None:
         for p in self.points:

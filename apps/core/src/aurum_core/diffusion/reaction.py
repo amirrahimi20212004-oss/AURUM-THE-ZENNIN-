@@ -1,6 +1,6 @@
 """How much a market moves after information arrives, at each horizon.
 
-An event study is arithmetic. What makes it hard is that three ordinary
+An event study is arithmetic. What makes it hard is that four ordinary
 facts about market data each produce a convincing reaction curve when
 nothing happened, and each is handled here explicitly.
 
@@ -12,10 +12,10 @@ absorbed before it happened. So an event is measurable for an instrument
 only when the instrument was *trading* at the moment the information became
 public — the anchor bar must be within one bar-spacing of the event. The
 probe behind this rule is concrete: on 2024-06-17, SPY and TLT return
-exactly 390 one-minute bars covering 13:00-19:59 UTC and nothing outside
+exactly 390 one-minute bars covering 13:30-19:59 UTC and nothing outside
 it, while EUR/USD and BTC/USD return 1,439 bars covering all 24 hours.
-Roughly three quarters of the day, a US-hours event is unmeasurable on a US
-equity, and that shows up as `dropped_events` rather than as a flat curve.
+A US-hours event is unmeasurable on a US equity for three quarters of the
+day, and that shows up as `dropped_events` rather than as a flat curve.
 
 **2. The horizons must share one event sample.** If the 5-day horizon
 silently drops events near the end of the series, the curve's shape is a
@@ -24,17 +24,43 @@ is measured on the *same* events: an event enters only if the series covers
 the longest horizon past it.
 
 **3. Absolute moves grow with horizon regardless.** A five-day move is
-larger than a one-minute move in any series, event or not. The number that
-means anything is therefore the ratio to the same measurement at ordinary
-moments, and the curve's p-value comes from rotating the events against the
-price series — which preserves both the price series' autocorrelation and
-the events' own clustering, and destroys only their alignment.
+larger than a one-minute move in any series, event or not. So the number
+that means anything is a ratio to the same measurement at comparable
+moments.
+
+**4. And "comparable" means the same time of day. This is the one that
+invalidates the obvious implementation.** Scheduled releases do not occur
+at random moments: US macro data lands at 08:30 Eastern, and 08:30 Eastern
+is a busy minute whether or not anything is released. Compare that window
+against an all-hours baseline — which includes the Asian afternoon, the
+European lunch, and every other quiet minute of the day — and the event
+window wins by a mile on time-of-day alone. Worse, a null built by rotating
+events to *arbitrary* offsets scatters them across all those quiet hours
+too, so the null is systematically calmer than the events it is meant to
+test and **every scheduled release comes back significant.**
+
+The fix is the standard control for intraday event studies, and it is the
+only null this module offers: **the comparison set is the same clock time
+on other days.** A null placement shifts every event by a whole number of
+days, so 08:30 Eastern is compared against 08:30 Eastern, and only the
+calendar alignment is destroyed. Shifts that land on another day carrying
+an event in the same set are excluded, because a release day is not a
+control for a release day.
+
+This has a cost, and the cost is stated rather than hidden. It bounds the
+number of null placements by the number of days in the window, which bounds
+the smallest expressible p, which bounds how large a family the study may
+test. It also removes most of the power for a source that fires on nearly
+every weekday, because such a source has few ordinary moments to be
+compared against. `relocation_fraction` reports what was actually
+available, and a curve built on too few placements refuses rather than
+reports.
 
 **What the p-value covers.** The curve statistic is the *largest* excess
 ratio over all seven horizons, and the null is the largest excess ratio the
-rotated events achieve over the same seven. The null is allowed to pick its
-best horizon too, so scanning seven horizons is paid for inside the test
-rather than left for a reader to correct.
+day-shifted events achieve over the same seven. The null is allowed to pick
+its best horizon too, so scanning seven horizons is paid for inside the
+test rather than left for a reader to correct.
 """
 
 from __future__ import annotations
@@ -70,18 +96,22 @@ closure, which is what a holder experienced."""
 
 MIN_EVENTS = 20
 """[RESEARCH DEFAULT — UNVALIDATED] Below this the mean absolute move is
-dominated by one or two events and the rotation null cannot separate the
-curve from an arbitrary window. Disclosed as a round number."""
+dominated by one or two events and the null cannot separate the curve from
+an ordinary window. Disclosed as a round number."""
 
-DEFAULT_ROTATIONS = 200
-"""Floors the empirical p at 1/201 = 0.00498, which is below the tightest
-Bonferroni alpha these studies use. Fewer rotations would make the gate
-unreachable rather than strict — M104 shipped with 8 and a floor of 0.11,
-which made the placebo test decorative."""
+DEFAULT_SHIFTS = 200
+"""Requested day-shift placements. The number actually usable is bounded by
+the window — `rotations_used` reports it — and the smallest expressible p
+is `1 / (used + 1)`, which is what decides how large a family the study may
+test. M104 shipped with 8 placements and a floor of 0.11, which made its
+placebo gate decorative."""
 
-MAX_BASELINE_POINTS = 5000
-"""Baseline anchors are every k-th bar, k chosen so at most this many are
-used. Deterministic, replayable, and independent of the events."""
+MIN_RELOCATION_FRACTION = Decimal("0.25")
+"""[RESEARCH DEFAULT — UNVALIDATED] A day shift is usable only if at least
+this fraction of events relocate onto a tradeable, event-free day at the
+same clock time. Set low deliberately: a source firing most weekdays leaves
+few event-free days, and the honest response is a weak null that says so
+rather than a strong one built from release days."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -172,12 +202,29 @@ def _mean_abs_and_signed(
     return total_abs / count, total_signed / count
 
 
+def _shift_ladder(requested: int) -> list[int]:
+    """Whole-day offsets, alternating sign so a truncated ladder stays balanced.
+
+    Day shifts rather than arbitrary offsets: an arbitrary offset moves an
+    08:30 Eastern release to a random hour and compares a busy minute
+    against a quiet one.
+    """
+    ladder: list[int] = []
+    days = 1
+    while len(ladder) < requested:
+        ladder.append(days)
+        if len(ladder) < requested:
+            ladder.append(-days)
+        days += 1
+    return ladder
+
+
 def measure_reaction(
     events: Sequence[InformationEvent],
     series: Sequence[tuple[datetime, Decimal]],
     *,
     instrument: str,
-    rotations: int = DEFAULT_ROTATIONS,
+    rotations: int = DEFAULT_SHIFTS,
     horizons: Sequence[tuple[str, int]] = HORIZONS,
 ) -> ReactionCurve:
     """Measure one instrument's response to one class of event.
@@ -205,8 +252,8 @@ def measure_reaction(
         raise DiffusionError("a price series needs at least two bars")
     if rotations < 20:
         raise DiffusionError(
-            "at least 20 rotations are needed for an empirical p below 0.05 "
-            "to be expressible at all"
+            "at least 20 day-shift placements are needed for an empirical p "
+            "below 0.05 to be expressible at all"
         )
     if not horizons:
         raise DiffusionError("no horizons to measure")
@@ -219,12 +266,9 @@ def measure_reaction(
 
     # Valid anchors are a contiguous slice: every bar with the furthest
     # forward horizon still inside the data, and the furthest backward one
-    # too. Baselines and rotations both draw from exactly this slice, so a
-    # rotated event can never land somewhere a real event could not have.
-    # The backward bound exists for the pre-event study, which passes
-    # negative horizons to ask whether the market moved *before* a release.
-    floor = _index_at_or_before(times, times[0] + timedelta(minutes=backward))
-    floor = max(floor, 0)
+    # too. Real and shifted events both draw from exactly this slice, so a
+    # shifted event can never land somewhere a real one could not have.
+    floor = max(_index_at_or_before(times, times[0] + timedelta(minutes=backward)), 0)
     cut = _index_at_or_before(times, times[-1] - timedelta(minutes=forward)) + 1
     if cut - floor < 2:
         raise DiffusionError(
@@ -233,19 +277,26 @@ def measure_reaction(
             "horizon"
         )
 
-    anchors: list[int] = []
-    dropped = 0
-    for event in sorted(events, key=lambda e: (e.event_time, e.event_id)):
-        index = _index_at_or_before(times, event.event_time)
+    def anchor_for(when: datetime) -> int | None:
+        index = _index_at_or_before(times, when)
         if index < floor or index >= cut:
-            dropped += 1
-            continue
-        stale = (event.event_time - times[index]).total_seconds() / 60
-        if stale > spacing:
-            # The instrument was not trading when the information arrived.
+            return None
+        if (when - times[index]).total_seconds() / 60 > spacing:
+            return None  # the instrument was not trading at that moment
+        return index
+
+    ordered_events = sorted(events, key=lambda e: (e.event_time, e.event_id))
+    event_days = {e.event_time.date() for e in ordered_events}
+    anchors: list[int] = []
+    measurable: list[datetime] = []
+    dropped = 0
+    for event in ordered_events:
+        index = anchor_for(event.event_time)
+        if index is None:
             dropped += 1
             continue
         anchors.append(index)
+        measurable.append(event.event_time)
 
     if len(anchors) < MIN_EVENTS:
         raise DiffusionError(
@@ -255,17 +306,43 @@ def measure_reaction(
             "when the information arrived or the series ended too soon"
         )
 
-    span = cut - floor
-    stride = max(1, span // MAX_BASELINE_POINTS)
-    baseline_anchors = list(range(floor, cut, stride))
+    # The comparison set: the same clock times on other, event-free days.
+    placements: list[list[int]] = []
+    relocated_total = 0
+    for shift in _shift_ladder(rotations):
+        moved: list[int] = []
+        for when in measurable:
+            shifted = when + timedelta(days=shift)
+            if shifted.date() in event_days:
+                continue  # a release day is not a control for a release day
+            index = anchor_for(shifted)
+            if index is not None:
+                moved.append(index)
+        if Decimal(len(moved)) >= MIN_RELOCATION_FRACTION * Decimal(len(anchors)):
+            placements.append(moved)
+            relocated_total += len(moved)
+    if len(placements) < 20:
+        raise DiffusionError(
+            f"only {len(placements)} day-shift placements relocated at least "
+            f"{MIN_RELOCATION_FRACTION} of {len(anchors)} events onto "
+            f"event-free tradeable days on {instrument}; the same clock time "
+            "on other days is the only valid comparison here and there is "
+            "not enough of it to test against"
+        )
 
     observed: dict[int, _Observed] = {}
+    per_placement: dict[int, list[Decimal]] = {}
     observed_excess = Decimal(0)
     for _label, minutes in horizons:
         mean_abs, mean_signed = _mean_abs_and_signed(times, prices, anchors, minutes)
-        baseline_abs, baseline_signed = _mean_abs_and_signed(
-            times, prices, baseline_anchors, minutes
-        )
+        nulls: list[Decimal] = []
+        signed_nulls: list[Decimal] = []
+        for moved in placements:
+            null_abs, null_signed = _mean_abs_and_signed(times, prices, moved, minutes)
+            nulls.append(null_abs)
+            signed_nulls.append(null_signed)
+        baseline_abs = sum(nulls, Decimal(0)) / Decimal(len(nulls))
+        baseline_signed = sum(signed_nulls, Decimal(0)) / Decimal(len(signed_nulls))
         excess = mean_abs / baseline_abs if baseline_abs > 0 else Decimal(0)
         observed_excess = max(observed_excess, excess)
         observed[minutes] = _Observed(
@@ -275,37 +352,29 @@ def measure_reaction(
             baseline_signed=baseline_signed,
             excess=excess,
         )
+        per_placement[minutes] = (
+            [n / baseline_abs for n in nulls] if baseline_abs > 0 else []
+        )
 
-    # One pass over the rotations serves both tests. The curve-level count
-    # compares the rotation's *best* horizon against the observed best, so
-    # the null gets the same seven attempts the measurement did; the
-    # per-horizon counts compare like with like and are left uncorrected,
-    # for describing the shape only.
+    # The curve-level count compares each placement's *best* horizon against
+    # the observed best, so the null gets the same seven attempts the
+    # measurement did; the per-horizon counts compare like with like and are
+    # left uncorrected, for describing the shape only.
     beaten = 0
-    beaten_at: dict[int, int] = {minutes: 0 for _label, minutes in horizons}
-    used = 0
-    for rotation in range(rotations):
-        offset = (span * (rotation + 1)) // (rotations + 1)
-        if offset == 0:
-            continue
-        used += 1
-        rotated = [floor + (a - floor + offset) % span for a in anchors]
+    beaten_at = {minutes: 0 for _label, minutes in horizons}
+    for index in range(len(placements)):
         null_excess = Decimal(0)
         for _label, minutes in horizons:
-            stats = observed[minutes]
-            if stats.baseline_abs <= 0:
+            ratios = per_placement[minutes]
+            if not ratios:
                 continue
-            mean_abs, _ = _mean_abs_and_signed(times, prices, rotated, minutes)
-            null_at_horizon = mean_abs / stats.baseline_abs
-            null_excess = max(null_excess, null_at_horizon)
-            if null_at_horizon >= stats.excess:
+            null_excess = max(null_excess, ratios[index])
+            if ratios[index] >= observed[minutes].excess:
                 beaten_at[minutes] += 1
         if null_excess >= observed_excess:
             beaten += 1
-    if used == 0:
-        raise DiffusionError("rotation null is empty")
 
-    denominator = Decimal(1 + used)
+    denominator = Decimal(1 + len(placements))
     points = tuple(
         ReactionPoint(
             horizon=label,
@@ -330,4 +399,8 @@ def measure_reaction(
         bar_spacing_minutes=spacing,
         points=points,
         empirical_p=Decimal(1 + beaten) / denominator,
+        rotations_used=len(placements),
+        relocation_fraction=(
+            Decimal(relocated_total) / Decimal(len(placements) * len(anchors))
+        ),
     )

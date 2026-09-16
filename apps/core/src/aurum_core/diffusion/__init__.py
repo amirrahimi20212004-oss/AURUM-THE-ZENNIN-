@@ -79,22 +79,24 @@ from aurum_core.diffusion.models import (
     compute_event_id,
 )
 from aurum_core.diffusion.reaction import (
+    DEFAULT_SHIFTS,
     HORIZONS,
-    MAX_BASELINE_POINTS,
     MIN_EVENTS,
+    MIN_RELOCATION_FRACTION,
     bar_spacing_minutes,
     measure_reaction,
 )
 
 __all__ = [
     "ABSORPTION_ALPHA",
+    "DEFAULT_SHIFTS",
     "DIFFUSION_GATES",
     "EVENT_ID_PREFIX",
     "HORIZONS",
     "LAG_LADDER_MINUTES",
-    "MAX_BASELINE_POINTS",
     "MIN_EVENTS",
     "MIN_OVERLAP_FRACTION",
+    "MIN_RELOCATION_FRACTION",
     "MIN_SHARED",
     "PERMUTATION_ALPHA",
     "STABILITY_BLOCKS",
