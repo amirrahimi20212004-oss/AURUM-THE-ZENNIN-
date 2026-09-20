@@ -1,0 +1,688 @@
+{
+ "phase2_geometry": [
+  {
+   "firm": "FTMO 100K",
+   "barrier_ratio": "0.5000",
+   "combined_pass": "0.2482",
+   "expected_attempts": "4.03",
+   "expected_fee": "1636",
+   "payout_size": "4000",
+   "expected_cycles": "1.503",
+   "elce": "3775",
+   "mean_days_per_attempt": "102.6",
+   "evidence": "ASSUMED",
+   "unmodelled": [
+    "fee tier varies by account size; $540 is the commonly cited 100K price",
+    "the newer one-step variant has different geometry entirely",
+    "CFD spreads and swaps are execution costs, not modelled here",
+    "no primary-source retrieval succeeded; all terms aggregator-sourced"
+   ]
+  },
+  {
+   "firm": "Apex 100K",
+   "barrier_ratio": "0.3333",
+   "combined_pass": "0.1538",
+   "expected_attempts": "6.50",
+   "expected_fee": "553",
+   "payout_size": "2500",
+   "expected_cycles": "0.270",
+   "elce": "41",
+   "mean_days_per_attempt": "6.9",
+   "evidence": "ASSUMED",
+   "unmodelled": [
+    "maximum 6 payouts per account is modelled; the rising ladder is not",
+    "5 qualifying days at $200+ per payout (time cost)",
+    "100% of first $25,000 then 90/10 - modelled at the flat 90%",
+    "heavy promotional discounting makes the headline fee unreliable",
+    "monthly fee is a discounted estimate, not a firm-published price"
+   ]
+  },
+  {
+   "firm": "Topstep 100K",
+   "barrier_ratio": "0.3333",
+   "combined_pass": "0.1652",
+   "expected_attempts": "6.05",
+   "expected_fee": "748",
+   "payout_size": "2700",
+   "expected_cycles": "0.195",
+   "elce": "-275",
+   "mean_days_per_attempt": "6.7",
+   "evidence": "ASSUMED",
+   "unmodelled": [
+    "5 winning days of $150+ required per payout request (time cost)",
+    "scaling plan constrains contracts as balance grows",
+    "3:10pm CT flat rule - no swing trading, intraday only",
+    "optional daily loss limit sold as an add-on",
+    "dollar parameters from an aggregator, not the firm's own page",
+    "minimum trading days for the Combine was not located; 2 is assumed",
+    "the 3% payout-cycle target is a modelling choice, not a firm rule: Topstep gates payouts on winning days, not on a profit percentage"
+   ]
+  }
+ ],
+ "phase4_minimum_viable_edge": [
+  {
+   "firm": "Topstep 100K",
+   "breakeven_expectancy_r": "0.0474",
+   "curve": [
+    [
+     "-0.1000",
+     "-1163"
+    ],
+    [
+     "-0.0750",
+     "-926"
+    ],
+    [
+     "-0.0500",
+     "-693"
+    ],
+    [
+     "-0.0250",
+     "-478"
+    ],
+    [
+     "0.0000",
+     "-299"
+    ],
+    [
+     "0.0250",
+     "-148"
+    ],
+    [
+     "0.0500",
+     "17"
+    ],
+    [
+     "0.0750",
+     "186"
+    ],
+    [
+     "0.1000",
+     "352"
+    ],
+    [
+     "0.1250",
+     "543"
+    ],
+    [
+     "0.1500",
+     "785"
+    ],
+    [
+     "0.1750",
+     "1037"
+    ],
+    [
+     "0.2000",
+     "1308"
+    ],
+    [
+     "0.2250",
+     "1564"
+    ],
+    [
+     "0.2500",
+     "1920"
+    ],
+    [
+     "0.2750",
+     "2254"
+    ],
+    [
+     "0.3000",
+     "2578"
+    ],
+    [
+     "0.3250",
+     "3058"
+    ],
+    [
+     "0.3500",
+     "3536"
+    ],
+    [
+     "0.3750",
+     "4025"
+    ],
+    [
+     "0.4000",
+     "4578"
+    ]
+   ]
+  },
+  {
+   "firm": "Apex 100K",
+   "breakeven_expectancy_r": "-0.0013",
+   "curve": [
+    [
+     "-0.1000",
+     "-941"
+    ],
+    [
+     "-0.0750",
+     "-623"
+    ],
+    [
+     "-0.0500",
+     "-380"
+    ],
+    [
+     "-0.0250",
+     "-167"
+    ],
+    [
+     "0.0000",
+     "9"
+    ],
+    [
+     "0.0250",
+     "179"
+    ],
+    [
+     "0.0500",
+     "366"
+    ],
+    [
+     "0.0750",
+     "552"
+    ],
+    [
+     "0.1000",
+     "722"
+    ],
+    [
+     "0.1250",
+     "913"
+    ],
+    [
+     "0.1500",
+     "1154"
+    ],
+    [
+     "0.1750",
+     "1411"
+    ],
+    [
+     "0.2000",
+     "1674"
+    ],
+    [
+     "0.2250",
+     "1989"
+    ],
+    [
+     "0.2500",
+     "2324"
+    ],
+    [
+     "0.2750",
+     "2622"
+    ],
+    [
+     "0.3000",
+     "2978"
+    ],
+    [
+     "0.3250",
+     "3357"
+    ],
+    [
+     "0.3500",
+     "3678"
+    ],
+    [
+     "0.3750",
+     "4147"
+    ],
+    [
+     "0.4000",
+     "4574"
+    ]
+   ]
+  },
+  {
+   "firm": "FTMO 100K",
+   "breakeven_expectancy_r": "-0.0287",
+   "curve": [
+    [
+     "-0.1000",
+     "-21959"
+    ],
+    [
+     "-0.0750",
+     "-8740"
+    ],
+    [
+     "-0.0500",
+     "-3290"
+    ],
+    [
+     "-0.0250",
+     "567"
+    ],
+    [
+     "0.0000",
+     "3403"
+    ],
+    [
+     "0.0250",
+     "6666"
+    ],
+    [
+     "0.0500",
+     "10803"
+    ],
+    [
+     "0.0750",
+     "17038"
+    ],
+    [
+     "0.1000",
+     "26151"
+    ],
+    [
+     "0.1250",
+     "36780"
+    ],
+    [
+     "0.1500",
+     "45827"
+    ],
+    [
+     "0.1750",
+     "56083"
+    ],
+    [
+     "0.2000",
+     "66700"
+    ],
+    [
+     "0.2250",
+     "74382"
+    ],
+    [
+     "0.2500",
+     "77291"
+    ],
+    [
+     "0.2750",
+     "79687"
+    ],
+    [
+     "0.3000",
+     "81342"
+    ],
+    [
+     "0.3250",
+     "82015"
+    ],
+    [
+     "0.3500",
+     "83551"
+    ],
+    [
+     "0.3750",
+     "82697"
+    ],
+    [
+     "0.4000",
+     "83727"
+    ]
+   ]
+  }
+ ],
+ "phase4b_sizing": [
+  {
+   "risk_per_trade": "0.0025",
+   "pass_flat": "0.3180",
+   "pass_trailing": "0.1208",
+   "expiry_share": "0.0000"
+  },
+  {
+   "risk_per_trade": "0.005",
+   "pass_flat": "0.3172",
+   "pass_trailing": "0.1652",
+   "expiry_share": "0.0000"
+  },
+  {
+   "risk_per_trade": "0.01",
+   "pass_flat": "0.2974",
+   "pass_trailing": "0.1660",
+   "expiry_share": "0.0000"
+  },
+  {
+   "risk_per_trade": "0.02",
+   "pass_flat": "0.3056",
+   "pass_trailing": "0.1018",
+   "expiry_share": "0.0000"
+  }
+ ],
+ "phase6_velocity": [
+  {
+   "activity": "Reading three firms' published terms",
+   "milestone": "P400",
+   "cost_days": "0.2",
+   "information_gain": "9",
+   "research_efficiency": "45.000",
+   "decisions_changed": 4,
+   "assumptions_falsified": 5,
+   "notes": "Falsified the 0.556 barrier ratio, the one-time fee, the uncapped payout, the 20-30% consistency band, and the unlimited payout count. Four hours of reading."
+  },
+  {
+   "activity": "Capital reality falsification",
+   "milestone": "P351",
+   "cost_days": "1",
+   "information_gain": "8",
+   "research_efficiency": "8.000",
+   "decisions_changed": 3,
+   "assumptions_falsified": 4,
+   "notes": "Falsified P350's counterparty warning, the daily-limit assumption, and its own consistency docstring. Produced the read-the-terms instruction this milestone acted on."
+  },
+  {
+   "activity": "Capital extraction pricing",
+   "milestone": "P350",
+   "cost_days": "2",
+   "information_gain": "4",
+   "research_efficiency": "2.000",
+   "decisions_changed": 2,
+   "assumptions_falsified": 1,
+   "notes": "Falsified 'the programme needs a positive edge'. Changed the research direction and the definition of the bottleneck."
+  },
+  {
+   "activity": "Information persistence",
+   "milestone": "M109",
+   "cost_days": "4",
+   "information_gain": "3",
+   "research_efficiency": "0.750",
+   "decisions_changed": 0,
+   "assumptions_falsified": 2,
+   "notes": "Falsified the shared-offset permutation null and its own power budget. No persistence signal survived."
+  },
+  {
+   "activity": "Information diffusion engine",
+   "milestone": "M108",
+   "cost_days": "6",
+   "information_gain": "3",
+   "research_efficiency": "0.500",
+   "decisions_changed": 0,
+   "assumptions_falsified": 2,
+   "notes": "Falsified the rotation null and the constant-calendar-offset assumption. Built reusable event-study machinery."
+  },
+  {
+   "activity": "Feature/edge discovery studies",
+   "milestone": "M102/M104/M105/M107",
+   "cost_days": "28",
+   "information_gain": "2",
+   "research_efficiency": "0.071",
+   "decisions_changed": 0,
+   "assumptions_falsified": 1,
+   "notes": "333 DEAD statuses, 0 ACTIVE. Falsified 'an edge is findable in this data with these methods'; changed no downstream decision."
+  }
+ ],
+ "phase6_portfolio_efficiency": "0.7039",
+ "phase6_wasted_fraction": "0.0000",
+ "phase3_edge_survival": [
+  {
+   "edge": "Cross-sectional momentum (equities)",
+   "family": "momentum",
+   "years_post_publication": 33,
+   "evidence_quality": "ASSUMED",
+   "decay_risk": "MEDIUM",
+   "aurum_can_test": false,
+   "markets": "global equities; replicated across developed markets",
+   "notes": "Survived three decades post-publication but with severe crash risk. Needs a cross-section of hundreds of names.",
+   "sources": [
+    "https://onlinelibrary.wiley.com/doi/abs/10.1111/jofi.12365"
+   ]
+  },
+  {
+   "edge": "Variance / volatility risk premium",
+   "family": "risk premium",
+   "years_post_publication": 23,
+   "evidence_quality": "VENDOR_PUBLISHED",
+   "decay_risk": "HIGH",
+   "aurum_can_test": true,
+   "markets": "equity indices, bonds, commodities, currencies; positive ~85% of observations",
+   "notes": "Structurally motivated rather than purely empirical, which is why it has survived. But a 2025 Chicago Fed working paper documents its DECLINE, and its payoff is short-volatility: the compensation clusters exactly where the tail lives. Aurum holds options-flow data and could test a version of this, subject to KF-017.",
+   "sources": [
+    "https://quantpedia.com/strategies/volatility-risk-premium-effect",
+    "https://www.chicagofed.org/-/media/publications/working-papers/2025/wp2025-17.pdf"
+   ]
+  },
+  {
+   "edge": "Time-series momentum (trend following)",
+   "family": "momentum",
+   "years_post_publication": 14,
+   "evidence_quality": "VENDOR_PUBLISHED",
+   "decay_risk": "MEDIUM",
+   "aurum_can_test": false,
+   "markets": "67 markets, 4 asset classes, positive every decade since 1880",
+   "notes": "The strongest survival evidence of any effect here: a century of out-of-sample data assembled AFTER the original publication, positive in every decade, and strong in 8 of the 10 largest 60/40 drawdowns. Requires multi-day to multi-month holding periods.",
+   "sources": [
+    "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2993026",
+    "https://www.sciencedirect.com/science/article/pii/S0304405X11002613"
+   ]
+  },
+  {
+   "edge": "Carry",
+   "family": "risk premium",
+   "years_post_publication": 8,
+   "evidence_quality": "ASSUMED",
+   "decay_risk": "MEDIUM",
+   "aurum_can_test": false,
+   "markets": "currencies, bonds, commodities, equities",
+   "notes": "Well documented across asset classes but with a short post-publication record and a crash profile correlated with risk-off regimes.",
+   "sources": []
+  },
+  {
+   "edge": "Novel intraday microstructure effects",
+   "family": "Aurum's own search",
+   "years_post_publication": null,
+   "evidence_quality": "MEASURED",
+   "decay_risk": "UNKNOWN",
+   "aurum_can_test": true,
+   "markets": "Aurum's archive: intraday bars, a handful of instruments",
+   "notes": "333 DEAD, 0 ACTIVE across six milestones. The only MEASURED row in this registry, and it measures an absence. Ranked last on survival because it has none - which is the correct ranking, and the one a backtest-scored registry would have hidden.",
+   "sources": [
+    "https://www.nber.org/papers/w23394",
+    "https://onlinelibrary.wiley.com/doi/abs/10.1111/jofi.12365"
+   ]
+  },
+  {
+   "edge": "Calendar and seasonality effects",
+   "family": "seasonality",
+   "years_post_publication": null,
+   "evidence_quality": "UNKNOWN",
+   "decay_risk": "HIGH",
+   "aurum_can_test": true,
+   "markets": "various, inconsistently",
+   "notes": "The family most exposed to the replication findings: cheap to test, cheap to p-hack, and heavily represented among the 64-85% that fail re-testing. Aurum can test these and has - M105 and M107 found nothing that survived its own nulls.",
+   "sources": [
+    "https://www.nber.org/papers/w23394"
+   ]
+  }
+ ],
+ "phase3_testable_here": [
+  "Variance / volatility risk premium",
+  "Calendar and seasonality effects",
+  "Novel intraday microstructure effects"
+ ],
+ "phase8_allocation": [
+  {
+   "budget": "1000",
+   "max_share": "1",
+   "expected_value": "41",
+   "concentration": "1.000",
+   "slices": [
+    {
+     "firm": "Apex 100K",
+     "accounts": 1,
+     "outlay": "553",
+     "expected_value": "41"
+    }
+   ],
+   "rationale": "Capped at 1 per firm, but the cap does not bind at this budget: the plan is worth 41, the same as concentrating on Apex 100K. Diversification is free here only because the budget cannot buy enough accounts to reach the cap."
+  },
+  {
+   "budget": "1000",
+   "max_share": "0.60",
+   "expected_value": "41",
+   "concentration": "1.000",
+   "slices": [
+    {
+     "firm": "Apex 100K",
+     "accounts": 1,
+     "outlay": "553",
+     "expected_value": "41"
+    }
+   ],
+   "rationale": "Capped at 0.60 per firm, but the cap does not bind at this budget: the plan is worth 41, the same as concentrating on Apex 100K. Diversification is free here only because the budget cannot buy enough accounts to reach the cap."
+  },
+  {
+   "budget": "5000",
+   "max_share": "1",
+   "expected_value": "11324",
+   "concentration": "1.000",
+   "slices": [
+    {
+     "firm": "FTMO 100K",
+     "accounts": 3,
+     "outlay": "4907",
+     "expected_value": "11324"
+    }
+   ],
+   "rationale": "Capped at 1 per firm, but the cap does not bind at this budget: the plan is worth 11324, the same as concentrating on FTMO 100K. Diversification is free here only because the budget cannot buy enough accounts to reach the cap."
+  },
+  {
+   "budget": "5000",
+   "max_share": "0.60",
+   "expected_value": "3982",
+   "concentration": "0.533",
+   "slices": [
+    {
+     "firm": "FTMO 100K",
+     "accounts": 1,
+     "outlay": "1636",
+     "expected_value": "3775"
+    },
+    {
+     "firm": "Apex 100K",
+     "accounts": 5,
+     "outlay": "2763",
+     "expected_value": "207"
+    }
+   ],
+   "rationale": "Capped at 0.60 per firm. Full concentration on FTMO 100K would be worth 11324; this plan is worth 3982, so diversifying costs 7342 and buys independence from one counterparty."
+  }
+ ],
+ "phase9_falsification": [
+  {
+   "perturbation": "base: zero edge, 0.5% risk, 3 trades/day",
+   "firm": "Topstep 100K",
+   "combined_pass": "0.1652",
+   "elce": "-275"
+  },
+  {
+   "perturbation": "edge +0.05 R",
+   "firm": "Topstep 100K",
+   "combined_pass": "0.2210",
+   "elce": "84"
+  },
+  {
+   "perturbation": "edge +0.10 R",
+   "firm": "Topstep 100K",
+   "combined_pass": "0.2824",
+   "elce": "428"
+  },
+  {
+   "perturbation": "edge -0.03 R",
+   "firm": "Topstep 100K",
+   "combined_pass": "0.1350",
+   "elce": "-493"
+  },
+  {
+   "perturbation": "risk 0.25% per trade",
+   "firm": "Topstep 100K",
+   "combined_pass": "0.1208",
+   "elce": "-630"
+  },
+  {
+   "perturbation": "risk 1.00% per trade",
+   "firm": "Topstep 100K",
+   "combined_pass": "0.1274",
+   "elce": "-837"
+  },
+  {
+   "perturbation": "12 trades per day at 0.25%",
+   "firm": "Topstep 100K",
+   "combined_pass": "0.1062",
+   "elce": "-669"
+  }
+ ],
+ "phase9b_structural": [
+  {
+   "assumption_removed": "FTMO fee refund is not real",
+   "firm": "FTMO 100K",
+   "elce": "3235",
+   "delta": "-540"
+  },
+  {
+   "assumption_removed": "Topstep consistency is 50% not 55%",
+   "firm": "Topstep 100K",
+   "elce": "-289",
+   "delta": "-15"
+  },
+  {
+   "assumption_removed": "Apex payout count is not capped at 6",
+   "firm": "Apex 100K",
+   "elce": "41",
+   "delta": "0"
+  },
+  {
+   "assumption_removed": "Topstep payout caps do not exist (P351's model)",
+   "firm": "Topstep 100K",
+   "elce": "-275",
+   "delta": "0"
+  }
+ ],
+ "phase9c_cycle_target": [
+  {
+   "payout_cycle_target_pct": "0.01",
+   "Topstep 100K": "-590",
+   "Apex 100K": "-339",
+   "FTMO 100K": "2461"
+  },
+  {
+   "payout_cycle_target_pct": "0.02",
+   "Topstep 100K": "-432",
+   "Apex 100K": "-125",
+   "FTMO 100K": "2768"
+  },
+  {
+   "payout_cycle_target_pct": "0.03",
+   "Topstep 100K": "-275",
+   "Apex 100K": "41",
+   "FTMO 100K": "4466"
+  },
+  {
+   "payout_cycle_target_pct": "0.05",
+   "Topstep 100K": "-221",
+   "Apex 100K": "-137",
+   "FTMO 100K": "3775"
+  },
+  {
+   "payout_cycle_target_pct": "0.08",
+   "Topstep 100K": "-458",
+   "Apex 100K": "-376",
+   "FTMO 100K": "3393"
+  }
+ ],
+ "provenance": [
+  "All firm terms retrieved from the web on 2026-09-20 and graded by retrieval, not plausibility: VENDOR_PUBLISHED only where read from the firm's own help centre, ASSUMED where read from an aggregator.",
+  "Nothing here is graded MEASURED. Aurum has not opened an account at any of these firms, so no term has been verified against reality.",
+  "Aggregator sites were observed contradicting each other and the primary source during retrieval, notably on Topstep's consistency denominator (profit target vs total net profit).",
+  "Dollar parameters for Topstep and Apex come from aggregators; only the consistency and payout mechanics were read from primary pages.",
+  "Every FirmRecord declares the rules it does NOT model. Each of them can only reduce the ELCE reported."
+ ],
+ "seconds": 16.1
+}

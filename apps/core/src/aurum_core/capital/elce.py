@@ -128,6 +128,7 @@ def compute_elce(
         pass_probability=combined,
         consistency_blocked=challenge.consistency_blocked,
         median_days_to_pass=challenge.median_days_to_pass,
+        mean_days_to_resolve=challenge.mean_days_to_resolve,
         expectancy_r=challenge.expectancy_r,
         zero_edge_barrier_ratio=challenge.zero_edge_barrier_ratio,
         seed=challenge.seed,

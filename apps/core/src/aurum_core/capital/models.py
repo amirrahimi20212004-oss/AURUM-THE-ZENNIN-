@@ -33,6 +33,23 @@ than error. At the position sizes a funded-account trader actually uses,
 the zero-edge pass probability sits **several points below** the barrier
 ratio, and betting bigger lowers it further.
 
+**That table was measured against a flat drawdown, and it reverses under a
+trailing one.** A trailing limit follows the high-water mark, so it
+ratchets once for every new high the balance sets - and the number of new
+highs grows with the number of trades. Smaller bets mean more trades, more
+ratchet events, and a floor that climbs to meet the balance. Measured on a
+6% target against a 3% drawdown, 5,000 paths (P400 phase 4B):
+
+    risk per trade    flat drawdown    trailing drawdown
+         0.25%            0.3180             0.1208
+         0.50%            0.3172             0.1652
+         1.00%            0.2974             0.1660
+
+So "size down" is correct advice against a static limit and wrong against a
+trailing one, where the pass probability has an interior optimum instead.
+Which limit a firm uses therefore decides the sizing rule, and the two
+cannot be reasoned about together.
+
 So the fee buys a lottery whose odds the trader cannot improve by sizing,
 by style, or by trade selection — only by edge. **Edge is the only input
 that raises the answer**, and everything else here quantifies by how much.
@@ -295,6 +312,15 @@ class ChallengeOutcome:
     that converts winning paths into losing ones."""
 
     median_days_to_pass: int | None
+
+    mean_days_to_resolve: Decimal
+    """Mean trading days a single attempt occupies, pass or fail.
+
+    **Median-days-to-pass cannot price a subscription.** Several firms
+    charge monthly rather than once, so the fee a programme pays is a
+    function of the calendar every attempt consumes — including the
+    attempts that fail, which the median of the winners never sees."""
+
     expectancy_r: Decimal
     zero_edge_barrier_ratio: Decimal
     """`AccountRules.barrier_ratio` — what this pass probability would be

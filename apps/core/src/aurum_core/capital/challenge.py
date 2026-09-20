@@ -75,6 +75,16 @@ def simulate_challenge(
     percentages and the trade profile — which is why a 10k and a 200k
     account with identical rules have identical pass probabilities and
     differ only in what a pass is worth.
+
+    **Check `expired` before drawing any conclusion from a comparison.**
+    `rules.max_days` of `None` means `DEFAULT_MAX_DAYS`, and at small risk
+    per trade a path can run out of days before either barrier resolves.
+    Those paths are counted as failures to pass, so a study that varies
+    position size, trade frequency or target distance can attribute to its
+    variable what is really the day limit. This has now been mistaken for
+    a finding three times in this repository (P351 phase 4B, P400 phase 4B,
+    and P400's own first test of it); a non-trivial `expired` share means
+    the comparison is measuring time, and the limit should be lifted.
     """
     if paths < 100:
         raise CapitalError(
@@ -100,6 +110,10 @@ def simulate_challenge(
     cap = float(rules.consistency_cap) if rules.consistency_cap is not None else None
     passed = failed_total = failed_daily = expired = consistency_blocked = 0
     days_to_pass: list[int] = []
+    # Every path's duration, pass or fail. A monthly subscription is charged
+    # on the calendar, not on the outcome, so a model that only knows how
+    # long a *winning* attempt ran cannot price one.
+    total_days = 0
     state = seed
 
     for _path in range(paths):
@@ -152,6 +166,7 @@ def simulate_challenge(
         # carry. That path is the rule's doing and belongs in its tally.
         if blocked_once:
             consistency_blocked += 1
+        total_days += day
 
         if outcome == "PASSED":
             passed += 1
@@ -164,6 +179,7 @@ def simulate_challenge(
             expired += 1
 
     median_days = sorted(days_to_pass)[len(days_to_pass) // 2] if days_to_pass else None
+    mean_days = Decimal(total_days) / Decimal(paths)
     return ChallengeOutcome(
         rules_name=rules.name,
         paths=paths,
@@ -174,6 +190,7 @@ def simulate_challenge(
         pass_probability=Decimal(passed) / Decimal(paths),
         consistency_blocked=consistency_blocked,
         median_days_to_pass=median_days,
+        mean_days_to_resolve=mean_days,
         expectancy_r=profile.expectancy_r,
         zero_edge_barrier_ratio=rules.barrier_ratio,
         seed=seed,
