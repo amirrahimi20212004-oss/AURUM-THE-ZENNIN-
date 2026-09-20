@@ -5,6 +5,7 @@
 **Raw output:** [`geometry.json`](geometry.json)
 **Registries:** `scripts/research/p400/registry.py` (firms), `edges.py` (edges)
 **Predecessors:** [P350](../p350/00-capital-extraction-intelligence.md), [P351](../p351/00-capital-reality-intelligence.md)
+**Report:** [Two Halves That Do Not Fit](https://claude.ai/artifact/AVKQ2KD3m94ftfmQcLcjq3)
 
 > ## Are edge and capital one problem?
 >
