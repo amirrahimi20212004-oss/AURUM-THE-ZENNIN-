@@ -1,6 +1,7 @@
 # M109 — Information Persistence Intelligence
 
 **Date:** 2026-09-16
+**Published artifact:** https://claude.ai/artifact/WkLjMzeJb2uU4kMNB3zTFX
 **Reproduce:** `apps/core/scripts/research/m109/{persist,analyse,falsify}.py`
 **Raw output:** [`persistence_result.json`](persistence_result.json) ·
 [`persistence_analysis.json`](persistence_analysis.json) ·
