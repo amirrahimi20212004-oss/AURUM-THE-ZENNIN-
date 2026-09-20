@@ -1,0 +1,268 @@
+{
+ "phase3_geometry": [
+  {
+   "structure": "baseline 8%/10% flat, 5% daily",
+   "combined_pass": "0.2693",
+   "elce": "3013"
+  },
+  {
+   "structure": "no daily limit",
+   "combined_pass": "0.2693",
+   "elce": "3013"
+  },
+  {
+   "structure": "daily 3% instead of 5%",
+   "combined_pass": "0.2693",
+   "elce": "3013"
+  },
+  {
+   "structure": "drawdown 12% instead of 10%",
+   "combined_pass": "0.2874",
+   "elce": "3941"
+  },
+  {
+   "structure": "drawdown 6% instead of 10%",
+   "combined_pass": "0.1910",
+   "elce": "-254"
+  },
+  {
+   "structure": "trailing drawdown in evaluation",
+   "combined_pass": "0.2224",
+   "elce": "2647"
+  },
+  {
+   "structure": "consistency cap 30%",
+   "combined_pass": "0.1762",
+   "elce": "2052"
+  },
+  {
+   "structure": "consistency cap 20%",
+   "combined_pass": "0.0544",
+   "elce": "-4234"
+  },
+  {
+   "structure": "fee $1000 instead of $500",
+   "combined_pass": "0.2693",
+   "elce": "1198"
+  }
+ ],
+ "phase4_sensitivity": [
+  {
+   "assumption": "firm annual survival",
+   "value": "0.86",
+   "elce": "2893",
+   "delta": "-120"
+  },
+  {
+   "assumption": "firm annual survival",
+   "value": "0.70",
+   "elce": "2735",
+   "delta": "-278"
+  },
+  {
+   "assumption": "firm annual survival",
+   "value": "0.50",
+   "elce": "2493",
+   "delta": "-519"
+  },
+  {
+   "assumption": "payout denial rate",
+   "value": "0.10",
+   "elce": "2530",
+   "delta": "-483"
+  },
+  {
+   "assumption": "payout denial rate",
+   "value": "0.25",
+   "elce": "1806",
+   "delta": "-1207"
+  },
+  {
+   "assumption": "payout denial rate",
+   "value": "0.50",
+   "elce": "599",
+   "delta": "-2414"
+  },
+  {
+   "assumption": "consistency cap",
+   "value": "0.30",
+   "elce": "2052",
+   "delta": "-961"
+  },
+  {
+   "assumption": "consistency cap",
+   "value": "0.20",
+   "elce": "-4234",
+   "delta": "-7247"
+  },
+  {
+   "assumption": "fee doubled",
+   "value": "1000",
+   "elce": "1198",
+   "delta": "-1815"
+  },
+  {
+   "assumption": "net expectancy -0.02 R",
+   "value": "see label",
+   "elce": "911",
+   "delta": "-2102"
+  },
+  {
+   "assumption": "net expectancy -0.05 R",
+   "value": "see label",
+   "elce": "-2498",
+   "delta": "-5511"
+  },
+  {
+   "assumption": "trades per day 10",
+   "value": "see label",
+   "elce": "2732",
+   "delta": "-281"
+  },
+  {
+   "assumption": "risk per trade 1%",
+   "value": "see label",
+   "elce": "3297",
+   "delta": "284"
+  }
+ ],
+ "base_elce": "3013",
+ "phase4b_consistency_exposure": [
+  {
+   "daily_risk_budget": "0.0025",
+   "trades_per_day": 1,
+   "risk_per_trade": "0.0025",
+   "pass_uncapped": "0.5330",
+   "pass_capped": "0.5330",
+   "pass_removed": "0.0000",
+   "expiry_share_uncapped": "0.0330"
+  },
+  {
+   "daily_risk_budget": "0.01",
+   "trades_per_day": 1,
+   "risk_per_trade": "0.01",
+   "pass_uncapped": "0.5398",
+   "pass_capped": "0.5398",
+   "pass_removed": "0.0000",
+   "expiry_share_uncapped": "0.0000"
+  },
+  {
+   "daily_risk_budget": "0.03",
+   "trades_per_day": 1,
+   "risk_per_trade": "0.03",
+   "pass_uncapped": "0.5036",
+   "pass_capped": "0.3460",
+   "pass_removed": "0.1576",
+   "expiry_share_uncapped": "0.0000"
+  },
+  {
+   "daily_risk_budget": "0.0075",
+   "trades_per_day": 3,
+   "risk_per_trade": "0.0025",
+   "pass_uncapped": "0.5474",
+   "pass_capped": "0.5474",
+   "pass_removed": "0.0000",
+   "expiry_share_uncapped": "0.0000"
+  },
+  {
+   "daily_risk_budget": "0.015",
+   "trades_per_day": 3,
+   "risk_per_trade": "0.005",
+   "pass_uncapped": "0.5224",
+   "pass_capped": "0.4856",
+   "pass_removed": "0.0368",
+   "expiry_share_uncapped": "0.0000"
+  },
+  {
+   "daily_risk_budget": "0.03",
+   "trades_per_day": 3,
+   "risk_per_trade": "0.01",
+   "pass_uncapped": "0.5196",
+   "pass_capped": "0.3654",
+   "pass_removed": "0.1542",
+   "expiry_share_uncapped": "0.0000"
+  },
+  {
+   "daily_risk_budget": "0.06",
+   "trades_per_day": 3,
+   "risk_per_trade": "0.02",
+   "pass_uncapped": "0.4106",
+   "pass_capped": "0.2126",
+   "pass_removed": "0.1980",
+   "expiry_share_uncapped": "0.0000"
+  },
+  {
+   "daily_risk_budget": "0.030",
+   "trades_per_day": 6,
+   "risk_per_trade": "0.005",
+   "pass_uncapped": "0.5146",
+   "pass_capped": "0.4064",
+   "pass_removed": "0.1082",
+   "expiry_share_uncapped": "0.0000"
+  },
+  {
+   "daily_risk_budget": "0.0300",
+   "trades_per_day": 12,
+   "risk_per_trade": "0.0025",
+   "pass_uncapped": "0.5390",
+   "pass_capped": "0.4854",
+   "pass_removed": "0.0536",
+   "expiry_share_uncapped": "0.0000"
+  },
+  {
+   "daily_risk_budget": "0.12",
+   "trades_per_day": 12,
+   "risk_per_trade": "0.01",
+   "pass_uncapped": "0.4554",
+   "pass_capped": "0.2194",
+   "pass_removed": "0.2360",
+   "expiry_share_uncapped": "0.0000"
+  },
+  {
+   "daily_risk_budget": "0.03000",
+   "trades_per_day": 24,
+   "risk_per_trade": "0.00125",
+   "pass_uncapped": "0.5384",
+   "pass_capped": "0.5266",
+   "pass_removed": "0.0118",
+   "expiry_share_uncapped": "0.0000"
+  }
+ ],
+ "phase5_stress": [
+  {
+   "case": "bull",
+   "survival": "0.95",
+   "denial": "0.05",
+   "consistency": "None",
+   "net": "0.02",
+   "combined_pass": "0.3615",
+   "elce": "4863"
+  },
+  {
+   "case": "base",
+   "survival": "0.86",
+   "denial": "0.15",
+   "consistency": "0.30",
+   "net": "0.00",
+   "combined_pass": "0.1762",
+   "elce": "1226"
+  },
+  {
+   "case": "bear",
+   "survival": "0.70",
+   "denial": "0.30",
+   "consistency": "0.20",
+   "net": "-0.03",
+   "combined_pass": "0.0189",
+   "elce": "-22927"
+  }
+ ],
+ "evidence_notes": [
+  "Firm failure prior: ~80-100 firms ceased operating Feb 2024 to late 2025, reported as 13-14% of global operators. Trade-press and industry-tracker sourced, not primary filings. Graded PARTIALLY VERIFIED.",
+  "Payout denial rate: no credible denominator found. Swept rather than assumed. Graded UNVERIFIED.",
+  "Consistency caps of 20-30% of total profit in one day are widely published by firms. Graded PARTIALLY VERIFIED.",
+  "Phase 4B lifts the evaluation day limit to 2,000 days so that expiries are not miscredited to the consistency cap: a path that never reaches the target cannot be refused for concentration. The expiry_share_uncapped column is the control. At the default 120 days the small-risk rows expire rather than fail, which is a real constraint on sizing down but a different measurement.",
+  "All rule structures remain representative shapes, not any named firm's verified current terms."
+ ],
+ "seconds": 56.7
+}

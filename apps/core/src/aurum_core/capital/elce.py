@@ -43,6 +43,20 @@ from aurum_core.capital.models import (
 )
 
 
+def _annual_to_period(annual_survival: Decimal, days: int) -> Decimal:
+    """Convert an annual survival probability into a per-period one.
+
+    `s ** (days / 365)`, in float, returned as `Decimal` — the same
+    disclosed boundary the rest of the package crosses for statistics that
+    are not money.
+    """
+    if annual_survival >= 1:
+        return Decimal(1)
+    if annual_survival <= 0:
+        return Decimal(0)
+    return Decimal(str(float(annual_survival) ** (days / 365.0)))
+
+
 def expected_payouts(survival_per_cycle: Decimal, max_cycles: int = 24) -> Decimal:
     """Expected number of payout cycles a funded account completes.
 
@@ -112,6 +126,7 @@ def compute_elce(
         failed_daily=challenge.failed_daily,
         expired=challenge.expired,
         pass_probability=combined,
+        consistency_blocked=challenge.consistency_blocked,
         median_days_to_pass=challenge.median_days_to_pass,
         expectancy_r=challenge.expectancy_r,
         zero_edge_barrier_ratio=challenge.zero_edge_barrier_ratio,
@@ -152,12 +167,25 @@ def compute_elce(
         notes="funded stage: same geometry, different stakes",
     )
     cycle = simulate_challenge(funded_rules, profile, paths=paths, seed=seed + 1)
-    payouts = expected_payouts(cycle.pass_probability, max_cycles=max_cycles)
 
     payout_size = rules.account_size * payout_cycle_target_pct * rules.profit_split
     attempts_per_funded = Decimal(1) / challenge.pass_probability
     expected_fee = attempts_per_funded * rules.fee
-    expected_value = payouts * payout_size
+
+    # Counterparty. Two independent haircuts, both of which P350 omitted:
+    #   * the firm may stop honouring payouts before the cycles complete;
+    #   * an earned payout may be refused on a rule technicality.
+    # Firm survival compounds over the calendar the cycles occupy, so a
+    # programme needing two years of cycles carries two years of hazard.
+    # Applying it per cycle rather than once is the difference between
+    # pricing a counterparty and assuming one away.
+    days_per_cycle = cycle.median_days_to_pass or 30
+    survival_per_cycle = _annual_to_period(rules.firm_annual_survival, days_per_cycle)
+    honoured = Decimal(1) - rules.payout_denial_rate
+    payouts = expected_payouts(
+        cycle.pass_probability * survival_per_cycle, max_cycles=max_cycles
+    )
+    expected_value = payouts * payout_size * honoured
     elce = expected_value - expected_fee
     per_fee = elce / expected_fee if expected_fee > 0 else Decimal(0)
 

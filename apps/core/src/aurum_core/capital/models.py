@@ -105,8 +105,65 @@ class AccountRules:
 
     min_trading_days: int
     max_days: int | None
+
     profit_split: Decimal
     """The trader's share of funded-account profit, e.g. 0.8."""
+
+    consistency_cap: Decimal | None = None
+    """Largest share of total profit any single day may contribute before a
+    payout is blocked, e.g. 0.30.
+
+    **P350 omitted this entirely and it is a payout gate, not a nuisance.**
+    Published formulations cap one day at 30% of funded-period profit, or
+    require the average day to be within 50% of the best day.
+
+    **What decides whether it bites is the spread of one day's P&L against
+    the profit target** — roughly `risk_pct * sqrt(trades_per_day) /
+    profit_target_pct` — and nothing else. A day that can move a large
+    fraction of the target on its own produces a concentrated pass; a day
+    that cannot, does not. Measured as the pass probability a 0.30 cap
+    removes, on an 8% target against a 10% drawdown, 5,000 paths, day
+    limit lifted so expiries cannot be miscredited to the cap
+    (`scripts/research/p351/reality.py`, phase 4B):
+
+        daily risk budget   trades/day   risk/trade   pass removed
+              3%                 1          3.00%        0.158
+              3%                 3          1.00%        0.154
+              3%                 6          0.50%        0.108
+              3%                12          0.25%        0.054
+              3%                24          0.125%       0.012
+
+    Holding the daily risk budget fixed, **more trades per day makes the
+    cap cheaper, not dearer**, because a day built from many small bets
+    lands near its mean and the profit spreads itself across days. An
+    earlier draft of this docstring asserted the opposite — that the cap
+    punishes few trades and large R — and the measurement refutes half of
+    it: large risk per trade does hurt (0.000, 0.037, 0.154, 0.198 as
+    risk rises 0.25%, 0.5%, 1%, 2% at three trades a day), but low trade
+    frequency, on its own, helps.
+
+    Note the raw `consistency_blocked` tally is **not** a measure of harm
+    and is non-monotone in daily scale: once days get large enough, fewer
+    paths survive to reach the target at all, so fewer are there to be
+    refused. Read the pass probability against an uncapped run instead.
+
+    `None` means the firm publishes no such rule; it does not mean the
+    rule is absent, and a rule set that has not been checked for one
+    should be graded `UNKNOWN`."""
+
+    firm_annual_survival: Decimal = Decimal(1)
+    """Probability the firm is still honouring payouts a year from now.
+
+    Default 1 is deliberately the *wrong* value: it reproduces P350, which
+    assumed the counterparty away. Reality Intelligence replaces it with a
+    measured prior, and the difference between the two is one of this
+    milestone's findings."""
+
+    payout_denial_rate: Decimal = Decimal(0)
+    """Probability an otherwise-earned payout is refused on a rule
+    technicality. Independent of `consistency_cap`, which is modelled
+    explicitly; this covers the residue — IP and VPN mismatches, news-window
+    violations, latency and copy-trading signatures."""
 
     evidence: EvidenceGrade = "UNKNOWN"
     notes: str = ""
@@ -134,6 +191,14 @@ class AccountRules:
             )
         if not (0 <= self.profit_split <= 1):
             raise CapitalError("profit_split must lie in [0, 1]")
+        if self.consistency_cap is not None and not (0 < self.consistency_cap <= 1):
+            raise CapitalError(
+                f"consistency_cap {self.consistency_cap} must lie in (0, 1]"
+            )
+        if not (0 <= self.firm_annual_survival <= 1):
+            raise CapitalError("firm_annual_survival must lie in [0, 1]")
+        if not (0 <= self.payout_denial_rate <= 1):
+            raise CapitalError("payout_denial_rate must lie in [0, 1]")
         if self.min_trading_days < 0:
             raise CapitalError("min_trading_days cannot be negative")
 
@@ -218,6 +283,17 @@ class ChallengeOutcome:
     failed_daily: int
     expired: int
     pass_probability: Decimal
+    consistency_blocked: int
+    """Paths that reached the profit target at least once and were refused,
+    because one day carried too much of the profit.
+
+    **This overlaps the outcome partition and does not extend it.** A
+    refused path keeps trading, so it still ends as a pass, a failure or an
+    expiry, and `passed + failed_total + failed_daily + expired` still sums
+    to `paths`. What this counts is how often the rule bit at all — the
+    diagnostic that separates a cap which merely delays payouts from one
+    that converts winning paths into losing ones."""
+
     median_days_to_pass: int | None
     expectancy_r: Decimal
     zero_edge_barrier_ratio: Decimal

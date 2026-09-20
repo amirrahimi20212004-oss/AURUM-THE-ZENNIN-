@@ -97,13 +97,16 @@ def simulate_challenge(
     max_days = rules.max_days or DEFAULT_MAX_DAYS
     trailing = rules.trailing_drawdown
 
-    passed = failed_total = failed_daily = expired = 0
+    cap = float(rules.consistency_cap) if rules.consistency_cap is not None else None
+    passed = failed_total = failed_daily = expired = consistency_blocked = 0
     days_to_pass: list[int] = []
     state = seed
 
     for _path in range(paths):
         equity = 0.0
         high_water = 0.0
+        best_day = 0.0
+        blocked_once = False
         outcome = "EXPIRED"
         day = 0
         for day in range(1, max_days + 1):
@@ -123,12 +126,32 @@ def simulate_challenge(
                     break
             if outcome != "EXPIRED":
                 break
+            day_profit = equity - day_start
+            if day_profit > best_day:
+                best_day = day_profit
             # The target is only checked at day end, and only once the
             # minimum-day rule is satisfied: a trader who is ahead on day
             # two cannot stop, and must carry the risk until day N.
             if equity >= target and day >= rules.min_trading_days:
-                outcome = "PASSED"
-                break
+                # A consistency rule gates the payout on how the profit was
+                # earned, not just how much. A target reached in a few large
+                # days is refused, and the only remedy is to keep trading
+                # until the best day's share dilutes — which means carrying
+                # the drawdown risk for longer. That is the cost, and it
+                # falls hardest on exactly the low-frequency, high-R profile
+                # a pure barrier model prefers.
+                if cap is None or equity <= 0 or best_day / equity <= cap:
+                    outcome = "PASSED"
+                    break
+                blocked_once = True
+
+        # Counted for every path the rule ever refused, whatever became of
+        # it afterwards. Counting only the ones that then ran out of days
+        # hides the worst case the rule produces: a path refused a payout,
+        # forced to keep trading, and killed by the drawdown it then had to
+        # carry. That path is the rule's doing and belongs in its tally.
+        if blocked_once:
+            consistency_blocked += 1
 
         if outcome == "PASSED":
             passed += 1
@@ -149,6 +172,7 @@ def simulate_challenge(
         failed_daily=failed_daily,
         expired=expired,
         pass_probability=Decimal(passed) / Decimal(paths),
+        consistency_blocked=consistency_blocked,
         median_days_to_pass=median_days,
         expectancy_r=profile.expectancy_r,
         zero_edge_barrier_ratio=rules.barrier_ratio,
