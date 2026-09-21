@@ -126,6 +126,29 @@ class AccountRules:
     profit_split: Decimal
     """The trader's share of funded-account profit, e.g. 0.8."""
 
+    trailing_end_of_day: bool = False
+    """Whether a trailing limit follows the END-OF-DAY balance rather than
+    intraday equity.
+
+    **P400 modelled intraday trailing and the published rule is
+    end-of-day**, which is strictly more forgiving: an intraday spike that
+    is given back before the close ratchets the floor under the intraday
+    rule and does not under this one. Topstep states it plainly - "the MLL
+    is a trailing limit. It rises as your end-of-day balance grows, but
+    never moves down." Modelling the harsher variant made the programme
+    look worse than the firm's own disclosed outcomes."""
+
+    trailing_locks_at_start: bool = False
+    """Whether the trailing floor stops rising once it reaches the starting
+    balance.
+
+    **The second rule P400 missed, and the larger of the two.** Under an
+    unbounded trail the floor chases the balance forever and the account
+    can never build a cushion. Topstep's locks: "once it reaches your
+    starting balance, it locks permanently." After that the account has a
+    fixed floor at breakeven and unlimited room above it, which is a
+    completely different instrument from the one P400 priced."""
+
     consistency_cap: Decimal | None = None
     """Largest share of total profit any single day may contribute before a
     payout is blocked, e.g. 0.30.

@@ -116,9 +116,13 @@ def simulate_challenge(
     total_days = 0
     state = seed
 
+    eod_style = rules.trailing_end_of_day
+    locks = rules.trailing_locks_at_start
+
     for _path in range(paths):
         equity = 0.0
         high_water = 0.0
+        eod_high_water = 0.0
         best_day = 0.0
         blocked_once = False
         outcome = "EXPIRED"
@@ -131,7 +135,13 @@ def simulate_challenge(
                 equity += (move - cost) * risk
                 if equity > high_water:
                     high_water = equity
-                floor = -total_dd + (high_water if trailing else 0.0)
+                # Which high-water mark the floor follows, and whether it
+                # is allowed to keep following it. Both are published rules
+                # that P400 assumed away in the harsh direction.
+                mark = eod_high_water if eod_style else high_water
+                if locks:
+                    mark = min(mark, total_dd)
+                floor = -total_dd + (mark if trailing else 0.0)
                 if equity <= floor:
                     outcome = "FAILED_TOTAL_DRAWDOWN"
                     break
@@ -140,6 +150,10 @@ def simulate_challenge(
                     break
             if outcome != "EXPIRED":
                 break
+            # The session has closed: this is where an end-of-day trail
+            # ratchets, and the only place it may.
+            if equity > eod_high_water:
+                eod_high_water = equity
             day_profit = equity - day_start
             if day_profit > best_day:
                 best_day = day_profit
