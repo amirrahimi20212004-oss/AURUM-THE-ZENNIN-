@@ -1,0 +1,83 @@
+{
+ "phase1_inventory": {
+  "packages": 60,
+  "python_files": 828,
+  "source_lines": 130429,
+  "network_capable_modules": [
+   {
+    "module": "marketdata/_lse_http.py",
+    "imports": [
+     "urllib.request"
+    ]
+   },
+   {
+    "module": "marketdata/providers/raw_response_capture.py",
+    "imports": [
+     "urllib.request"
+    ]
+   },
+   {
+    "module": "options/recorder.py",
+    "imports": [
+     "urllib.request"
+    ]
+   },
+   {
+    "module": "orderflow/recorder.py",
+    "imports": [
+     "urllib.request"
+    ]
+   }
+  ],
+  "order_capable_network_modules": [],
+  "order_placement_functions": [
+   "paper/broker.py: def cancel_order"
+  ],
+  "order_idempotency_modules": [
+   "execution/__init__.py",
+   "execution/engine.py",
+   "execution/identity.py",
+   "execution/machine.py",
+   "execution/models.py",
+   "execution/venue.py"
+  ],
+  "reconcile_definitions": [
+   "execution/engine.py: def reconcile(",
+   "marketdata/reconciliation.py: def reconcile("
+  ]
+ },
+ "phase1_verdict": {
+  "can_place_real_order": false,
+  "checks": [
+   {
+    "capability": "outbound client to a trading venue",
+    "present": false,
+    "note": "every network-capable module is a read-only market-data recorder"
+   },
+   {
+    "capability": "order state model covering venue uncertainty",
+    "present": true,
+    "note": "paper.broker models PENDING_ENTRY|OPEN; a venue produces nine states"
+   },
+   {
+    "capability": "idempotency key for orders",
+    "present": true,
+    "note": "nothing keyed an order before P402"
+   },
+   {
+    "capability": "position reconciliation against a venue",
+    "present": true,
+    "note": "the only reconciler compared candle data"
+   }
+  ],
+  "missing": [
+   "outbound client to a trading venue"
+  ]
+ },
+ "provenance": [
+  "Measured by scanning the source tree, not by reading documentation. Network capability is detected by AST-parsing imports, so the word 'socket' in a docstring is not counted.",
+  "A module is treated as read-only market data if it lives under marketdata/, options/ or orderflow/, or is named *recorder*. That classification is by path and is the scan's one judgement call.",
+  "Run this script to reproduce every number in Phase 1."
+ ],
+ "seconds": 1.3
+}
