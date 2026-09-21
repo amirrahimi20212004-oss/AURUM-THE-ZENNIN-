@@ -4,6 +4,7 @@
 **Reproduce:** `apps/core/scripts/research/p402/audit.py`
 **Raw output:** [`audit.json`](audit.json)
 **Built this milestone:** `aurum_core.execution` (contract 60), 31 tests
+**Report:** [One Thing Missing](https://claude.ai/artifact/1yhFtFFGytua6rW7rvALrf)
 **Predecessors:** [P350](../p350/00-capital-extraction-intelligence.md), [P351](../p351/00-capital-reality-intelligence.md), [P400](../p400/00-capital-geometry-intelligence.md), [P401](../p401/00-counterparty-reality-verification.md)
 
 > ## Can Aurum place a real order today?
