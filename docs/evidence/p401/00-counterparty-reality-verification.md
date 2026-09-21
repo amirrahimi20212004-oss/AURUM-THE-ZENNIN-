@@ -5,6 +5,7 @@
 **Verified registry:** `apps/core/scripts/research/p401/verified.py`
 **Raw output:** [`reality.json`](reality.json)
 **Predecessors:** [P350](../p350/00-capital-extraction-intelligence.md), [P351](../p351/00-capital-reality-intelligence.md), [P400](../p400/00-capital-geometry-intelligence.md)
+**Report:** [The Firm Answers Back](https://claude.ai/artifact/7oZpEybwk414mHnmRuwPdr)
 
 > ## Can capital acquisition be verified, not just modelled?
 >
