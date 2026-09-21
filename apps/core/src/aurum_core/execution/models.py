@@ -35,9 +35,35 @@ from typing import Literal
 
 Side = Literal["BUY", "SELL"]
 
+TimeInForce = Literal["GTC", "GTD", "GFD", "FOK", "IOC"]
+"""How long an order stays live if it does not fill immediately.
+
+**P402 omitted this field entirely and it is not optional at a real
+venue.** OANDA's v20 documentation restricts market orders to `FOK` or
+`IOC`; Tradovate's `placeOrder` requires `timeInForce`. An `OrderIntent`
+without it cannot express a valid order at either venue, which is the
+concrete form the warning P402 ended on actually took.
+
+The permitted set per order type is venue-specific and is therefore the
+adapter's business, not this record's: OANDA forbids `GTC` on a market
+order, others allow it. This type carries the intent; the adapter rejects
+what its venue will not take.
+"""
+
+PositionEffect = Literal["OPEN_ONLY", "REDUCE_FIRST", "REDUCE_ONLY", "DEFAULT"]
+"""What a fill is permitted to do to an existing position.
+
+Also absent from P402, and it changes what a fill *means*. Under
+`OPEN_ONLY` a buy always opens or extends a long. Under `REDUCE_FIRST` -
+OANDA's default for non-hedging accounts - the same buy first closes any
+short. A reconciler that assumes the first while the venue does the second
+computes the wrong local position from the right fills.
+"""
+
 OrderState = Literal[
     "CREATED",
     "SUBMITTED",
+    "AWAITING_CONFIRMATION",
     "ACKNOWLEDGED",
     "PARTIALLY_FILLED",
     "FILLED",
@@ -52,6 +78,15 @@ OrderState = Literal[
 for a simulator whose fills are deterministic and instantaneous. The seven
 extra states here are not embellishment; each one is a thing a venue
 actually does and a simulator never has to.
+
+**`AWAITING_CONFIRMATION` is here because IBKR does this.** Its Web API
+answers a submission with a *question* that must be answered at
+`/iserver/reply/{replyid}` before the order is accepted, and its
+documentation warns not to place another order until the previous one is
+fully acknowledged. So submission is two-phase there, and an order that
+has been sent but is waiting on an answer is neither submitted-and-working
+nor rejected. P403 found this by reading the documentation; P402 had
+predicted a session model it could not express and this is the instance.
 
 **`SUBMITTED` and `UNKNOWN` are the two that matter.** `SUBMITTED` means
 the request left this process and no response has come back: the order may
@@ -109,6 +144,22 @@ class OrderIntent:
     created_at: datetime
     account: str
     venue: str
+    time_in_force: TimeInForce = "IOC"
+    """Defaulted to `IOC` because the default has to be safe rather than
+    convenient: an order that does not fill immediately is cancelled
+    rather than left resting at a venue this system may lose contact
+    with. A resting order is a position the reconciler cannot see."""
+
+    position_effect: PositionEffect = "DEFAULT"
+    automated: bool = True
+    """Whether the order was generated without a human in the loop.
+
+    Tradovate's `placeOrder` requires `isAutomated` to be true when the
+    order is not made directly by a person, so this is a venue compliance
+    field rather than metadata. Defaulted true because everything this
+    system sends is automated by construction, and a wrong answer here is
+    a misrepresentation to the venue."""
+
     note: str = ""
 
     def __post_init__(self) -> None:
@@ -180,6 +231,22 @@ class VenueReject:
 
 
 @dataclass(frozen=True, slots=True)
+class VenueQuestion:
+    """The venue is asking something before it will accept the order.
+
+    IBKR's Web API returns these as order-reply messages that must be
+    confirmed at a reply endpoint. **Not an acknowledgement and not a
+    rejection** - the order does not exist at the venue yet, and treating
+    the response as either one loses it or duplicates it.
+    """
+
+    client_order_id: str
+    reply_id: str
+    question: str
+    received_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
 class VenueTimeout:
     """No response arrived. **This is not a rejection.**
 
@@ -193,7 +260,7 @@ class VenueTimeout:
     at: datetime
 
 
-VenueResponse = VenueAck | VenueReject | VenueTimeout
+VenueResponse = VenueAck | VenueReject | VenueTimeout | VenueQuestion
 
 
 @dataclass(frozen=True, slots=True)

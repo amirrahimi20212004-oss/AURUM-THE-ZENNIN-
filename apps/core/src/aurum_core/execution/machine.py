@@ -30,7 +30,26 @@ LEGAL: dict[OrderState, frozenset[OrderState]] = {
     # Sent, no response. Every venue outcome is still reachable, including
     # losing contact entirely.
     "SUBMITTED": frozenset(
-        {"ACKNOWLEDGED", "REJECTED", "FILLED", "PARTIALLY_FILLED", "UNKNOWN"}
+        {
+            "AWAITING_CONFIRMATION",
+            "ACKNOWLEDGED",
+            "REJECTED",
+            "FILLED",
+            "PARTIALLY_FILLED",
+            "UNKNOWN",
+        }
+    ),
+    # The venue asked a question and the order does not exist yet. It can
+    # be confirmed, refused, abandoned, or lost - but it cannot fill,
+    # because nothing has been accepted to fill.
+    #
+    # It can also be asked ANOTHER question: IBKR's documentation says to
+    # keep answering "until no further warnings are received deferring the
+    # client to the reply endpoint", so a confirmation can be met with a
+    # second one. A machine that forbade the self-transition would deadlock
+    # on the second warning.
+    "AWAITING_CONFIRMATION": frozenset(
+        {"AWAITING_CONFIRMATION", "ACKNOWLEDGED", "REJECTED", "CANCELLED", "UNKNOWN"}
     ),
     # The venue has it and is working it.
     "ACKNOWLEDGED": frozenset(
@@ -51,7 +70,14 @@ LEGAL: dict[OrderState, frozenset[OrderState]] = {
     # Resolvable only by asking the venue what actually happened. Every
     # outcome is reachable FROM here, and none of them without evidence.
     "UNKNOWN": frozenset(
-        {"ACKNOWLEDGED", "PARTIALLY_FILLED", "FILLED", "REJECTED", "CANCELLED"}
+        {
+            "AWAITING_CONFIRMATION",
+            "ACKNOWLEDGED",
+            "PARTIALLY_FILLED",
+            "FILLED",
+            "REJECTED",
+            "CANCELLED",
+        }
     ),
 }
 

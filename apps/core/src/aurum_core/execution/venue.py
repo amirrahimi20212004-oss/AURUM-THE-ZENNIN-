@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Protocol
 
@@ -32,6 +32,7 @@ from aurum_core.execution.models import (
     OrderIntent,
     VenueAck,
     VenuePosition,
+    VenueQuestion,
     VenueReject,
     VenueResponse,
     VenueTimeout,
@@ -61,6 +62,15 @@ class VenueAdapter(Protocol):
 
     def cancel(self, client_order_id: str) -> VenueResponse:
         """Request cancellation. Races against a fill and may lose."""
+        ...
+
+    def confirm(self, client_order_id: str, reply_id: str) -> VenueResponse:
+        """Answer a question the venue asked before accepting the order.
+
+        Present because IBKR's Web API requires it: a submission can be
+        answered with a question that must be confirmed at a reply
+        endpoint before the order exists. Venues without that step
+        implement this as a refusal, since they never ask."""
         ...
 
     def positions(self) -> tuple[VenuePosition, ...]:
@@ -94,8 +104,14 @@ class RecordingVenue:
     """Quantity to add to the venue's own book but not report as a fill -
     simulating a fill this system never learned about."""
 
+    ask_question: str = ""
+    """When set, the venue answers every submission with this question
+    rather than accepting - the IBKR reply/confirm flow."""
+
     submissions: int = 0
     accepted: dict[str, OrderIntent] = field(default_factory=dict)
+    pending_questions: dict[str, OrderIntent] = field(default_factory=dict)
+    _answered: dict[str, int] = field(default_factory=dict)
     _fills: dict[str, list[Fill]] = field(default_factory=dict)
     _cancelled: set[str] = field(default_factory=set)
 
@@ -115,6 +131,15 @@ class RecordingVenue:
             return VenueReject(
                 client_order_id=client_order_id,
                 reason=self.reject_reason,
+                received_at=now,
+            )
+        if self.ask_question:
+            # The order does NOT exist yet - it is held pending an answer.
+            self.pending_questions[client_order_id] = intent
+            return VenueQuestion(
+                client_order_id=client_order_id,
+                reply_id=f"r-{client_order_id[-6:]}",
+                question=self.ask_question,
                 received_at=now,
             )
         if self.timeout_after is not None and self.submissions >= self.timeout_after:
@@ -169,10 +194,41 @@ class RecordingVenue:
             return VenueReject(
                 client_order_id=client_order_id,
                 reason="unknown order",
-                received_at=datetime.now().astimezone(),
+                received_at=datetime.now(UTC),
             )
         self._cancelled.add(client_order_id)
         self._fills.pop(client_order_id, None)
+        return VenueAck(
+            client_order_id=client_order_id,
+            venue_order_id=f"v-{client_order_id[-8:]}",
+            received_at=intent.created_at,
+        )
+
+    questions_before_accepting: int = 1
+    """How many questions the venue asks before it will accept. IBKR can
+    ask more than one, so the double has to be able to as well."""
+
+    def confirm(self, client_order_id: str, reply_id: str) -> VenueResponse:
+        asked = self._answered.get(client_order_id, 0) + 1
+        self._answered[client_order_id] = asked
+        if asked < self.questions_before_accepting:
+            intent_pending = self.pending_questions.get(client_order_id)
+            if intent_pending is not None:
+                return VenueQuestion(
+                    client_order_id=client_order_id,
+                    reply_id=f"r-{client_order_id[-6:]}-{asked}",
+                    question=self.ask_question,
+                    received_at=intent_pending.created_at,
+                )
+        intent = self.pending_questions.pop(client_order_id, None)
+        if intent is None:
+            return VenueReject(
+                client_order_id=client_order_id,
+                reason=f"no question outstanding for reply_id {reply_id}",
+                received_at=datetime.now(UTC),
+            )
+        self.accepted[client_order_id] = intent
+        self._record_fills(client_order_id, intent)
         return VenueAck(
             client_order_id=client_order_id,
             venue_order_id=f"v-{client_order_id[-8:]}",

@@ -39,6 +39,7 @@ from aurum_core.execution.models import (
     OrderState,
     ReconciliationResult,
     VenueAck,
+    VenueQuestion,
     VenueReject,
     VenueTimeout,
 )
@@ -120,6 +121,16 @@ class ExecutionEngine:
                 detail=response.reason,
                 reject_reason=response.reason,
             )
+        if isinstance(response, VenueQuestion):
+            # The order does not exist at the venue yet. It is neither
+            # working nor refused, and answering is a separate call.
+            return advance(
+                record,
+                to_state="AWAITING_CONFIRMATION",
+                at=response.received_at,
+                cause="venue_question",
+                detail=f"reply_id={response.reply_id}: {response.question}",
+            )
         if isinstance(response, VenueTimeout):
             # The order may be live. Stop here and say so.
             return advance(
@@ -134,6 +145,33 @@ class ExecutionEngine:
             )
         raise ExecutionError(f"unrecognised venue response: {response!r}")
 
+    def confirm(
+        self, client_order_id: str, *, reply_id: str, accept: bool, at: datetime
+    ) -> OrderRecord:
+        """Answer a venue's question, which is what finally submits the order.
+
+        Declining is a real choice and produces a cancelled order rather
+        than a rejected one: nothing was refused by the venue, the order
+        was withdrawn before it existed.
+        """
+        record = self._require(client_order_id)
+        if record.state != "AWAITING_CONFIRMATION":
+            raise ExecutionError(
+                f"{client_order_id} is {record.state}, not awaiting confirmation"
+            )
+        if not accept:
+            return self._store(
+                advance(
+                    record,
+                    to_state="CANCELLED",
+                    at=at,
+                    cause="confirmation_declined",
+                    detail=f"reply_id={reply_id}",
+                )
+            )
+        response = self._venue.confirm(client_order_id, reply_id)
+        return self._store(self._apply_response(record, response, at=at))
+
     def collect_fills(self, client_order_id: str, *, at: datetime) -> OrderRecord:
         """Take whatever the venue reports and move the order accordingly.
 
@@ -146,6 +184,11 @@ class ExecutionEngine:
             raise ExecutionError(
                 f"{client_order_id} is UNKNOWN; reconcile before collecting "
                 "fills, or the local book will be built on a guess"
+            )
+        if record.state == "AWAITING_CONFIRMATION":
+            raise ExecutionError(
+                f"{client_order_id} is awaiting confirmation; it does not "
+                "exist at the venue yet and cannot have filled"
             )
         seen = {f.venue_fill_id for f in record.fills}
         for fill in self._venue.poll_fills(client_order_id):

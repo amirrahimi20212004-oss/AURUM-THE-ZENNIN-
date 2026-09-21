@@ -14,6 +14,7 @@ answers.
 
 from __future__ import annotations
 
+from dataclasses import fields, replace
 from datetime import UTC, datetime
 from decimal import Decimal
 
@@ -487,3 +488,185 @@ def test_an_order_for_another_account_is_refused() -> None:
     )
     with pytest.raises(ExecutionError, match="engine holds"):
         engine.place(other)
+
+
+# --------------------------------------------------------------------------
+# What real API documentation forced into the design (P403)
+# --------------------------------------------------------------------------
+
+
+def test_time_in_force_is_carried_and_defaults_to_the_safe_choice() -> None:
+    """**P402's OrderIntent could not express a valid OANDA market order.**
+
+    OANDA restricts market orders to FOK or IOC; Tradovate requires
+    timeInForce on every order. The default is IOC because an order that
+    does not fill immediately is cancelled rather than left resting at a
+    venue this system may lose contact with.
+    """
+    assert _intent().time_in_force == "IOC"
+    assert _intent().automated is True
+    assert _intent().position_effect == "DEFAULT"
+
+
+def test_time_in_force_changes_the_order_identity() -> None:
+    """GTC and IOC are different instructions, so they are different
+    orders and must not share an idempotency key."""
+    base = _intent()
+    resting = replace(base, time_in_force="GTC")
+    assert client_order_id(resting) != client_order_id(base)
+
+
+def test_position_effect_changes_the_order_identity() -> None:
+    """REDUCE_ONLY and OPEN_ONLY do different things to a position."""
+    base = _intent()
+    assert client_order_id(replace(base, position_effect="REDUCE_ONLY")) != (
+        client_order_id(base)
+    )
+
+
+def test_a_venue_question_is_neither_an_ack_nor_a_rejection() -> None:
+    """**IBKR does this.** A submission can be answered with a question
+    that must be confirmed at a reply endpoint before the order exists.
+    Treating it as an ack loses the order; treating it as a rejection and
+    resubmitting duplicates it."""
+    engine, venue = _engine(ask_question="Confirm this exceeds 5% of NAV?")
+    record = engine.place(_intent())
+
+    assert record.state == "AWAITING_CONFIRMATION"
+    assert not record.is_terminal
+    # The order does NOT exist at the venue yet.
+    assert venue.positions() == ()
+    assert engine.reconcile(at=NOW).agreed
+
+
+def test_an_unconfirmed_order_cannot_have_filled() -> None:
+    engine, _ = _engine(ask_question="Are you sure?")
+    record = engine.place(_intent())
+    with pytest.raises(ExecutionError, match="does not exist at the venue yet"):
+        engine.collect_fills(record.client_order_id, at=NOW)
+
+
+def test_confirming_a_question_is_what_submits_the_order() -> None:
+    engine, venue = _engine(ask_question="Are you sure?")
+    record = engine.place(_intent())
+    reply_id = record.events[-1].detail.split("=")[1].split(":")[0]
+
+    record = engine.confirm(
+        record.client_order_id, reply_id=reply_id, accept=True, at=NOW
+    )
+    assert record.state == "ACKNOWLEDGED"
+    assert venue.positions()[0].quantity == Decimal(3)
+
+    record = engine.collect_fills(record.client_order_id, at=NOW)
+    assert record.state == "FILLED"
+    assert engine.reconcile(at=NOW).agreed
+
+
+def test_declining_a_question_withdraws_rather_than_rejects() -> None:
+    """Nothing was refused by the venue; the order was withdrawn before it
+    existed. Recording that as a rejection would misattribute it."""
+    engine, venue = _engine(ask_question="Are you sure?")
+    record = engine.place(_intent())
+    record = engine.confirm(
+        record.client_order_id, reply_id="r-x", accept=False, at=NOW
+    )
+    assert record.state == "CANCELLED"
+    assert record.reject_reason == ""
+    assert venue.positions() == ()
+
+
+def test_confirming_an_order_that_asked_nothing_is_refused() -> None:
+    engine, _ = _engine()
+    record = engine.place(_intent())
+    with pytest.raises(ExecutionError, match="not awaiting confirmation"):
+        engine.confirm(record.client_order_id, reply_id="r-x", accept=True, at=NOW)
+
+
+def test_an_unconfirmed_order_can_still_be_lost() -> None:
+    """A question can go unanswered and contact can be lost while it is
+    outstanding, so AWAITING_CONFIRMATION must reach UNKNOWN."""
+    assert can_advance("AWAITING_CONFIRMATION", "UNKNOWN")
+    assert not can_advance("AWAITING_CONFIRMATION", "FILLED")
+    assert not can_advance("AWAITING_CONFIRMATION", "PARTIALLY_FILLED")
+
+
+NON_INSTRUCTION_FIELDS = frozenset({"note"})
+"""Fields that are commentary rather than instruction, and so are
+deliberately outside the idempotency key."""
+
+
+def test_every_instruction_field_is_inside_the_idempotency_key() -> None:
+    """**A structural guard, because enumerating cases missed one.**
+
+    P403 added three fields to `OrderIntent` and the first draft left them
+    out of the hash, so a GTC order and an IOC order shared a key and a
+    resubmission would have been silently suppressed. Three hand-written
+    tests would have caught those three; this catches the next one.
+
+    Each field is perturbed and the id must change. A field that can be
+    altered without changing the key is either commentary - in which case
+    it belongs in the exclusion set above, deliberately and visibly - or
+    an idempotency bug.
+    """
+    base = _intent()
+    baseline = client_order_id(base)
+
+    # Built with explicit `replace` calls rather than a kwargs splat so
+    # that coupled fields (a LIMIT order needs a limit price) stay valid.
+    perturbed: list[tuple[str, OrderIntent]] = [
+        ("correlation_id", replace(base, correlation_id="corr-2")),
+        ("instrument", replace(base, instrument="NQ")),
+        ("side", replace(base, side="SELL")),
+        ("quantity", replace(base, quantity=Decimal(4))),
+        (
+            "order_type",
+            replace(base, order_type="LIMIT", limit_price=Decimal(100)),
+        ),
+        (
+            "limit_price",
+            replace(base, order_type="LIMIT", limit_price=Decimal(101)),
+        ),
+        ("stop_price", replace(base, stop_price=Decimal(90))),
+        ("created_at", replace(base, created_at=datetime(2026, 9, 21, 15, tzinfo=UTC))),
+        ("account", replace(base, account="acct-2")),
+        ("venue", replace(base, venue="other")),
+        ("time_in_force", replace(base, time_in_force="GTC")),
+        ("position_effect", replace(base, position_effect="REDUCE_ONLY")),
+        ("automated", replace(base, automated=False)),
+        ("note", replace(base, note="commentary")),
+    ]
+
+    covered = {name for name, _ in perturbed}
+    declared = {f.name for f in fields(OrderIntent)}
+    assert covered == declared, (
+        "OrderIntent gained or lost a field; decide explicitly whether it "
+        f"belongs in the idempotency key. Uncovered: {declared - covered}"
+    )
+
+    for name, changed in perturbed:
+        altered = client_order_id(changed)
+        if name in NON_INSTRUCTION_FIELDS:
+            assert altered == baseline, f"{name} must not change the key"
+        else:
+            assert (
+                altered != baseline
+            ), f"{name} changes the instruction but not the key"
+
+
+def test_a_venue_can_ask_more_than_one_question() -> None:
+    """**IBKR's documentation says to keep answering** until no further
+    warnings defer the client to the reply endpoint. A machine that
+    forbade the self-transition would deadlock on the second warning.
+    """
+    engine, venue = _engine(
+        ask_question="Confirm order size?", questions_before_accepting=2
+    )
+    record = engine.place(_intent())
+    assert record.state == "AWAITING_CONFIRMATION"
+
+    record = engine.confirm(record.client_order_id, reply_id="r-1", accept=True, at=NOW)
+    assert record.state == "AWAITING_CONFIRMATION", "second warning must be legal"
+
+    record = engine.confirm(record.client_order_id, reply_id="r-2", accept=True, at=NOW)
+    assert record.state == "ACKNOWLEDGED"
+    assert venue.positions()[0].quantity == Decimal(3)

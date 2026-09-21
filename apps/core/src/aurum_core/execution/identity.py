@@ -57,17 +57,28 @@ def client_order_id(intent: OrderIntent) -> str:
     Every field that changes what the venue is being asked to do is
     included. `note` is excluded deliberately: it is commentary for humans
     and two orders differing only in their note are the same instruction.
+
+    **This list has to be maintained with the record.** P403 added
+    `time_in_force`, `position_effect` and `automated` to `OrderIntent`
+    and the first draft did not add them here, so a GTC order and an IOC
+    order shared a key - meaning the second would have been silently
+    suppressed as a duplicate of the first. A field that changes the
+    instruction and is missing from this payload is an idempotency bug,
+    not a hashing detail.
     """
     payload = {
         "account": intent.account,
+        "automated": intent.automated,
         "correlation_id": intent.correlation_id,
         "created_at": intent.created_at.isoformat(),
         "instrument": intent.instrument,
         "limit_price": _canonical(intent.limit_price),
         "order_type": intent.order_type,
+        "position_effect": intent.position_effect,
         "quantity": _canonical(intent.quantity),
         "side": intent.side,
         "stop_price": _canonical(intent.stop_price),
+        "time_in_force": intent.time_in_force,
         "venue": intent.venue,
     }
     encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"))
