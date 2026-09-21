@@ -3,6 +3,7 @@
 **Date:** 2026-09-21
 **Reproduce:** `apps/core/scripts/research/p500/tsmom.py`, `breadth.py`
 **Raw output:** [`tsmom.json`](tsmom.json), [`breadth.json`](breadth.json)
+**Report:** [Failed to Look](https://claude.ai/artifact/GxPYAsBjJpo6vXNhXJpgqW)
 **Predecessors:** [M105](../m105/00-edge-census.md), [P400](../p400/00-capital-geometry-intelligence.md), [P401](../p401/00-counterparty-reality-verification.md)
 
 > ## Why has Aurum never found an edge?
