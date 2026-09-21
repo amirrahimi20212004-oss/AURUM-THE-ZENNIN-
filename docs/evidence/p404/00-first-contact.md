@@ -4,6 +4,7 @@
 **Reproduce:** `apps/core/scripts/research/p404/contact.py`
 **Raw output:** [`contact.json`](contact.json)
 **Built this milestone:** `aurum_core.execution.oanda` — the adapter, 18 tests against recorded responses
+**Report:** [The Wire Answers](https://claude.ai/artifact/FzfpSa3bdvqQuwRLrtfqs8)
 **Predecessors:** [P350](../p350/00-capital-extraction-intelligence.md), [P351](../p351/00-capital-reality-intelligence.md), [P400](../p400/00-capital-geometry-intelligence.md), [P401](../p401/00-counterparty-reality-verification.md), [P402](../p402/00-execution-reality.md), [P403](../p403/00-reality-contact.md)
 
 > ## Can Aurum communicate with a real broker?
