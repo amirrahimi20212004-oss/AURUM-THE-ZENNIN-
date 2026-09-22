@@ -3,6 +3,7 @@
 **Date:** 2026-09-22
 **Reproduce:** `apps/core/scripts/research/p601/{inventory,context,layers}.py` — requires `tiktoken`, which is **not** declared in `pyproject.toml`; install with `uv pip install --python apps/core/.venv/bin/python tiktoken`
 **Raw output:** [`inventory.json`](inventory.json), [`context.json`](context.json), [`layers.json`](layers.json)
+**Report:** [The Rediscovery Tax](https://claude.ai/artifact/AEwwxgkeWs5kpnoBAZER1r)
 **Predecessors:** [P600](../p600/00-bottleneck-intelligence.md)
 
 > ## The brief's premise is measurably wrong, and the target is arithmetically impossible
