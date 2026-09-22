@@ -1,0 +1,212 @@
+{
+ "scope": "sessions present on this machine only; does not generalise to other machines or users",
+ "transcripts": 1,
+ "assistant_turns": 6049,
+ "tool_results": 2955,
+ "context_tokens_per_turn": {
+  "median": 383459,
+  "mean": 400200,
+  "p90": 700799,
+  "max": 782984,
+  "min": 0
+ },
+ "totals": {
+  "context_processed": 2420808160,
+  "cache_reads": 2334948841,
+  "cache_read_share": 0.9645,
+  "output": 9394205
+ },
+ "growth": {
+  "mean_first_decile": 336493,
+  "mean_last_decile": 416956
+ },
+ "reads": {
+  "distinct_files": 742,
+  "files_read_more_than_once": 171,
+  "total_read_operations": 1108,
+  "most_repeated": [
+   {
+    "path": "/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad/m108_run.txt",
+    "reads": 34
+   },
+   {
+    "path": "/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad/m109_falsify.txt",
+    "reads": 13
+   },
+   {
+    "path": "docs/evidence/p351/00-capital-reality-intelligence.md",
+    "reads": 9
+   },
+   {
+    "path": "data_quality/known_failures.yaml",
+    "reads": 9
+   },
+   {
+    "path": "/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad/m105_run.txt",
+    "reads": 9
+   },
+   {
+    "path": "scripts/research/m105/census.py",
+    "reads": 8
+   },
+   {
+    "path": "memo.md",
+    "reads": 8
+   },
+   {
+    "path": "tests/test_research_runner_state_sampler.py",
+    "reads": 7
+   },
+   {
+    "path": "src/aurum_core/forecast/producers.py",
+    "reads": 7
+   },
+   {
+    "path": "shot.py",
+    "reads": 7
+   },
+   {
+    "path": "pyproject.toml",
+    "reads": 7
+   },
+   {
+    "path": "apps/core/src/aurum_core/registry/repository.py",
+    "reads": 7
+   },
+   {
+    "path": "apps/core/src/aurum_core/intelligence/engine.py",
+    "reads": 7
+   },
+   {
+    "path": "ROADMAP.md",
+    "reads": 7
+   },
+   {
+    "path": "/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad/p351.txt",
+    "reads": 7
+   },
+   {
+    "path": "scripts/research/m108/diffuse.py",
+    "reads": 6
+   },
+   {
+    "path": "/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad/top.png",
+    "reads": 6
+   },
+   {
+    "path": "village-ic.md",
+    "reads": 5
+   },
+   {
+    "path": "tests/test_execution_engine.py",
+    "reads": 5
+   },
+   {
+    "path": "/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad/p403-tests.txt",
+    "reads": 5
+   },
+   {
+    "path": "tests/test_pipeline_production_enablement_e2e.py",
+    "reads": 4
+   },
+   {
+    "path": "tests/test_forecast_knowledge.py",
+    "reads": 4
+   },
+   {
+    "path": "src/aurum_core/marketdata/market_view.py",
+    "reads": 4
+   },
+   {
+    "path": "scripts/research/p500/tsmom.py",
+    "reads": 4
+   },
+   {
+    "path": "scripts/research/p351/reality.py",
+    "reads": 4
+   },
+   {
+    "path": "redteam.md",
+    "reads": 4
+   },
+   {
+    "path": "docs/evidence/programme-review/reachability.py",
+    "reads": 4
+   },
+   {
+    "path": "docs/09-risk-rules.md",
+    "reads": 4
+   },
+   {
+    "path": "/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad/p351-rerun2.txt",
+    "reads": 4
+   },
+   {
+    "path": "/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad/p351-rerun.txt",
+    "reads": 4
+   },
+   {
+    "path": "/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad/m107_run.txt",
+    "reads": 4
+   },
+   {
+    "path": "/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad/m104_run2.txt",
+    "reads": 4
+   },
+   {
+    "path": "tsmom.py",
+    "reads": 3
+   },
+   {
+    "path": "tests/test_intelligence_features.py",
+    "reads": 3
+   },
+   {
+    "path": "tests/test_forecast_producers.py",
+    "reads": 3
+   },
+   {
+    "path": "tests/test_config.py",
+    "reads": 3
+   },
+   {
+    "path": "tests/test_capital_challenge.py",
+    "reads": 3
+   },
+   {
+    "path": "src/aurum_core/research/robustness.py",
+    "reads": 3
+   },
+   {
+    "path": "src/aurum_core/pipeline/coordinator.py",
+    "reads": 3
+   },
+   {
+    "path": "src/aurum_core/marketdata/integrity.py",
+    "reads": 3
+   }
+  ]
+ },
+ "command_verbs": {
+  "cd": 585,
+  "cat": 285,
+  "SC=/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad": 253,
+  "sed": 166,
+  "python3": 162,
+  "grep": 157,
+  "echo": 132,
+  "SC=/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad;": 125,
+  "git": 95,
+  "timeout": 90,
+  ".venv/bin/python": 84,
+  "mkdir": 63,
+  "python": 55,
+  "ls": 49,
+  "tail": 37,
+  "until": 37,
+  ".venv/bin/python3": 33,
+  "docker": 29,
+  "for": 28,
+  "sleep": 28
+ }
+}
