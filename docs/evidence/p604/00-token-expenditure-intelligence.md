@@ -3,6 +3,7 @@
 **Date:** 2026-09-22
 **Reproduce:** `apps/core/scripts/research/p604/expenditure.py` (needs `tiktoken`)
 **Raw output:** [`expenditure.json`](expenditure.json)
+**Report:** [The Token-Turn](https://claude.ai/artifact/KwP4rjS5cKup9rqa63tShu)
 **Predecessors:** [P601](../p601/00-memory-intelligence.md), [P602](../p602/00-state-compression-validation.md), [P603](../p603/00-task-continuity-intelligence.md)
 
 > ## Where the tokens go, and why a 50% cut is impossible
