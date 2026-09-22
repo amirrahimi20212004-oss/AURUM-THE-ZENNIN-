@@ -3,6 +3,7 @@
 **Date:** 2026-09-22
 **Reproduce:** `apps/core/scripts/research/p603/continuity.py`
 **Raw output:** [`continuity.json`](continuity.json)
+**Report:** [The Work Moves On](https://claude.ai/artifact/HiLH9dXptxkMwrKBSBYbEs)
 **Predecessors:** [P601](../p601/00-memory-intelligence.md), [P602](../p602/00-state-compression-validation.md)
 
 > ## Answer: no. Terminating the line, with evidence.
