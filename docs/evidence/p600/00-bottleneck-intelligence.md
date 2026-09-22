@@ -3,6 +3,7 @@
 **Date:** 2026-09-22
 **Reproduce:** `apps/core/scripts/research/p600/bottleneck.py`, `waste.py`
 **Raw output:** [`bottleneck.json`](bottleneck.json), [`waste.json`](waste.json)
+**Report:** [Absence or Blindness](https://claude.ai/artifact/6baR1yu7KFZ1nfG5gqntZy)
 **Predecessors:** [M105](../m105/00-edge-census.md), [P400](../p400/00-capital-geometry-intelligence.md), [P401](../p401/00-counterparty-reality-verification.md), [P500](../p500/00-edge-or-die.md)
 
 > ## What is the single largest bottleneck?
