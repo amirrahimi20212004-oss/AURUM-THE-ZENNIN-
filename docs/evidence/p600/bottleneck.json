@@ -1,0 +1,225 @@
+{
+ "implied_power": {
+  "mde_pct_yr": 7.9,
+  "observed_excess_pct_yr": 2.0,
+  "alpha": 0.05,
+  "power": 0.155,
+  "interpretation": "probability that a rerun confirms the effect GIVEN the effect is real and exactly as documented"
+ },
+ "power_ceilings": [
+  {
+   "study": "M105",
+   "rotations": 100,
+   "p_floor": 0.009901,
+   "bar": 0.000345,
+   "gate_reachable": false
+  },
+  {
+   "study": "M107",
+   "rotations": 800,
+   "p_floor": 0.001248,
+   "bar": 0.00208,
+   "gate_reachable": true
+  },
+  {
+   "study": "M109",
+   "rotations": 1079,
+   "p_floor": 0.000926,
+   "bar": 0.05,
+   "gate_reachable": true
+  },
+  {
+   "study": "P500",
+   "rotations": 2000,
+   "p_floor": 0.0005,
+   "bar": 0.05,
+   "gate_reachable": true
+  }
+ ],
+ "p500_replication": [
+  {
+   "net_edge_r": "0.00",
+   "reading": "split",
+   "days": "45+45",
+   "phase1": 0.1992,
+   "phase2": 0.4522,
+   "both": 0.0901,
+   "max_expired_share": 0.5825
+  },
+  {
+   "net_edge_r": "0.00",
+   "reading": "median",
+   "days": "41+49",
+   "phase1": 0.3576,
+   "phase2": 0.4714,
+   "both": 0.1686,
+   "max_expired_share": 0.2993
+  },
+  {
+   "net_edge_r": "0.00",
+   "reading": "perphase",
+   "days": "90+90",
+   "phase1": 0.3576,
+   "phase2": 0.5732,
+   "both": 0.205,
+   "max_expired_share": 0.2662
+  },
+  {
+   "net_edge_r": "0.02",
+   "reading": "split",
+   "days": "45+45",
+   "phase1": 0.2469,
+   "phase2": 0.5111,
+   "both": 0.1262,
+   "max_expired_share": 0.5776
+  },
+  {
+   "net_edge_r": "0.02",
+   "reading": "median",
+   "days": "40+50",
+   "phase1": 0.4352,
+   "phase2": 0.5357,
+   "both": 0.2331,
+   "max_expired_share": 0.2758
+  },
+  {
+   "net_edge_r": "0.02",
+   "reading": "perphase",
+   "days": "90+90",
+   "phase1": 0.4352,
+   "phase2": 0.6414,
+   "both": 0.2791,
+   "max_expired_share": 0.265
+  },
+  {
+   "net_edge_r": "0.05",
+   "reading": "split",
+   "days": "45+45",
+   "phase1": 0.326,
+   "phase2": 0.5959,
+   "both": 0.1943,
+   "max_expired_share": 0.5511
+  },
+  {
+   "net_edge_r": "0.05",
+   "reading": "median",
+   "days": "39+51",
+   "phase1": 0.5579,
+   "phase2": 0.6298,
+   "both": 0.3513,
+   "max_expired_share": 0.2357
+  },
+  {
+   "net_edge_r": "0.05",
+   "reading": "perphase",
+   "days": "90+90",
+   "phase1": 0.5579,
+   "phase2": 0.7389,
+   "both": 0.4122,
+   "max_expired_share": 0.2357
+  },
+  {
+   "net_edge_r": "0.20",
+   "reading": "split",
+   "days": "45+45",
+   "phase1": 0.7465,
+   "phase2": 0.9082,
+   "both": 0.6779,
+   "max_expired_share": 0.2386
+  },
+  {
+   "net_edge_r": "0.20",
+   "reading": "median",
+   "days": "27+63",
+   "phase1": 0.9496,
+   "phase2": 0.9547,
+   "both": 0.9066,
+   "max_expired_share": 0.0306
+  },
+  {
+   "net_edge_r": "0.20",
+   "reading": "perphase",
+   "days": "90+90",
+   "phase1": 0.9496,
+   "phase2": 0.9751,
+   "both": 0.926,
+   "max_expired_share": 0.0306
+  }
+ ],
+ "p500_correction": [
+  {
+   "net_edge_r": "0.00",
+   "p500_published_as_90d": 0.2031,
+   "actually_180d": 0.205,
+   "corrected_90d": 0.1686,
+   "overstatement": 0.0345
+  },
+  {
+   "net_edge_r": "0.02",
+   "p500_published_as_90d": 0.278,
+   "actually_180d": 0.2791,
+   "corrected_90d": 0.2331,
+   "overstatement": 0.0449
+  },
+  {
+   "net_edge_r": "0.05",
+   "p500_published_as_90d": 0.4113,
+   "actually_180d": 0.4122,
+   "corrected_90d": 0.3513,
+   "overstatement": 0.06
+  },
+  {
+   "net_edge_r": "0.20",
+   "p500_published_as_90d": 0.926,
+   "actually_180d": 0.926,
+   "corrected_90d": 0.9066,
+   "overstatement": 0.0194
+  }
+ ],
+ "replication_summary": {
+  "p500_reading": "each phase received the full window",
+  "p500_matches_perphase_within": 0.0019,
+  "p500_overstates_90d_by_up_to": 0.06
+ },
+ "phase6": {
+  "ftmo_challenge_fee_usd": 0.0,
+  "pass_with_documented_edge_90d": 0.2331,
+  "pass_with_no_edge_90d": 0.1686,
+  "edge_contribution_90d": 0.0645,
+  "edge_contribution_180d": 0.0742,
+  "probability_further_search_confirms": 0.155,
+  "action_changes_on_either_outcome": false
+ },
+ "value_of_information": [
+  {
+   "uncertainty": "Can the pipeline see a PLANTED 2%/yr effect?",
+   "changes_an_action": true,
+   "reason": "Separates 'no edge in this data' from 'test too weak'. Nothing else in the repository separates them."
+  },
+  {
+   "uncertainty": "Does TSMOM survive on 26 symbols?",
+   "changes_an_action": false,
+   "reason": "Power there is still only 0.20. Both outcomes leave the same action."
+  },
+  {
+   "uncertainty": "Does TSMOM survive prop-firm rules?",
+   "changes_an_action": false,
+   "reason": "P401 verified the rules and P500 applied them; already answered for FTMO."
+  },
+  {
+   "uncertainty": "Can Aurum place a real order?",
+   "changes_an_action": false,
+   "reason": "P404 established the adapter works; the gap is an account token, and it gates nothing until there is something to trade."
+  },
+  {
+   "uncertainty": "What is the true cost per trade at a real broker?",
+   "changes_an_action": true,
+   "reason": "P350 put the break-even at 0.027 R. A measured cost above it would make deployment negative-EV."
+  },
+  {
+   "uncertainty": "Would more rotations rescue M105's census?",
+   "changes_an_action": false,
+   "reason": "Recomputed above: M105's observed z-scores are nowhere near its bar. Fixing the floor does not reach it."
+  }
+ ]
+}
