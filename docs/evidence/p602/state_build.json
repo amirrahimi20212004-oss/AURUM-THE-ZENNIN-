@@ -1,0 +1,8 @@
+{
+ "characters": 2316,
+ "estimated_tokens": 649,
+ "ceiling": 1500,
+ "within_ceiling": true,
+ "chars_per_token": 3.57,
+ "note": "token figure is an estimate from a measured chars-per-token ratio, not a tokenizer"
+}

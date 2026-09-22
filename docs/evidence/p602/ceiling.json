@@ -1,0 +1,88 @@
+{
+ "caveats": {
+  "classification": "by command shape, applied mechanically; unmatched commands are counted as UNCLASSIFIED and never assigned",
+  "ceiling_is_optimistic": "assumes the state file removes the entire global share and ignores the cost of reading it",
+  "n": "9 resets, one session"
+ },
+ "orientation_turns": 12,
+ "splits": [
+  {
+   "reset_index": 0,
+   "global_": 3,
+   "task_local": 1,
+   "unclassified": 2
+  },
+  {
+   "reset_index": 919,
+   "global_": 0,
+   "task_local": 6,
+   "unclassified": 1
+  },
+  {
+   "reset_index": 1840,
+   "global_": 0,
+   "task_local": 7,
+   "unclassified": 0
+  },
+  {
+   "reset_index": 2578,
+   "global_": 0,
+   "task_local": 6,
+   "unclassified": 0
+  },
+  {
+   "reset_index": 3173,
+   "global_": 1,
+   "task_local": 4,
+   "unclassified": 0
+  },
+  {
+   "reset_index": 3526,
+   "global_": 0,
+   "task_local": 5,
+   "unclassified": 0
+  },
+  {
+   "reset_index": 4255,
+   "global_": 1,
+   "task_local": 6,
+   "unclassified": 1
+  },
+  {
+   "reset_index": 4970,
+   "global_": 2,
+   "task_local": 3,
+   "unclassified": 2
+  },
+  {
+   "reset_index": 5743,
+   "global_": 4,
+   "task_local": 3,
+   "unclassified": 0
+  }
+ ],
+ "totals": {
+  "global": 11,
+  "task_local": 41,
+  "unclassified": 6,
+  "global_share_low": 0.1897,
+  "global_share_high": 0.2931
+ },
+ "ceiling": {
+  "ramp_mean": 41782,
+  "max_reduction_low": 7924,
+  "max_reduction_high": 12246
+ },
+ "rule_hits": {
+  "task_local: scratch output": 21,
+  "task_local: source file": 9,
+  "global: git state": 7,
+  "task_local: symbol search": 7,
+  "unclassified: no rule matched": 6,
+  "global: where evidence lives": 2,
+  "task_local: research script": 2,
+  "global: gate status": 2,
+  "task_local: data or output file": 1,
+  "task_local: test file": 1
+ }
+}
