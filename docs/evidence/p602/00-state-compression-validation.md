@@ -3,6 +3,7 @@
 **Date:** 2026-09-22
 **Reproduce:** `apps/core/scripts/research/p602/{power,ceiling,state}.py`
 **Raw output:** [`power.json`](power.json), [`ceiling.json`](ceiling.json), [`state_build.json`](state_build.json)
+**Report:** [Below the Noise Floor](https://claude.ai/artifact/HP895L5aTPAzegnaXdkjqc)
 **Treatment artefact:** [`docs/memory/CURRENT_AURUM_STATE.md`](../../memory/CURRENT_AURUM_STATE.md) — 653 tokens, **generated; the committed copy is stale by construction (see Risk 5)**
 **Predecessors:** [P600](../p600/00-bottleneck-intelligence.md), [P601](../p601/00-memory-intelligence.md)
 
