@@ -1,0 +1,230 @@
+{
+ "model": {
+  "unit": "token-turn: one token resident in context for one turn",
+  "measured_context_processed": 2499368992,
+  "reconstructed": 2226377919,
+  "reconstruction_error": -0.1092,
+  "turns": 6236,
+  "segments": 9,
+  "context_floor": 54820
+ },
+ "caveats": {
+  "attribution": "accounts for ~89% of measured spend; the residual is context the transcript does not expose as records",
+  "reasoning_residency": "thinking is charged at residency 1 because extended thinking is not guaranteed to persist across turns; this UNDERSTATES it by up to the segment length",
+  "classification": "mechanical by command shape, first match wins",
+  "scope": "one session, one machine"
+ },
+ "breakdown": [
+  {
+   "category": "file_reading",
+   "token_turns": 619071533,
+   "share": 0.2781,
+   "cumulative": 0.2781,
+   "raw_tokens": 1805147,
+   "calls": 884,
+   "reducibility": "MEDIUM - narrower ranges, fewer whole-file reads"
+  },
+  {
+   "category": "harness_overhead",
+   "token_turns": 538636357,
+   "share": 0.2419,
+   "cumulative": 0.52,
+   "raw_tokens": 1112454,
+   "calls": 0,
+   "reducibility": "NONE - injected by the harness, not by Aurum"
+  },
+  {
+   "category": "session_baseline",
+   "token_turns": 377760573,
+   "share": 0.1697,
+   "cumulative": 0.6897,
+   "raw_tokens": 545398,
+   "calls": 0,
+   "reducibility": "NONE - set by the platform, not the repository"
+  },
+  {
+   "category": "verification",
+   "token_turns": 188137092,
+   "share": 0.0845,
+   "cumulative": 0.7742,
+   "raw_tokens": 612139,
+   "calls": 581,
+   "reducibility": "HIGH - suppress passing output"
+  },
+  {
+   "category": "file_discovery",
+   "token_turns": 145598761,
+   "share": 0.0654,
+   "cumulative": 0.8396,
+   "raw_tokens": 435606,
+   "calls": 466,
+   "reducibility": "MEDIUM - narrower globs"
+  },
+  {
+   "category": "testing",
+   "token_turns": 75967685,
+   "share": 0.0341,
+   "cumulative": 0.8737,
+   "raw_tokens": 206260,
+   "calls": 237,
+   "reducibility": "HIGH - quiet flags, targeted selection"
+  },
+  {
+   "category": "refactoring",
+   "token_turns": 68661317,
+   "share": 0.0308,
+   "cumulative": 0.9045,
+   "raw_tokens": 283155,
+   "calls": 307,
+   "reducibility": "LOW - the edit must be expressed"
+  },
+  {
+   "category": "planning",
+   "token_turns": 56863378,
+   "share": 0.0255,
+   "cumulative": 0.9301,
+   "raw_tokens": 176771,
+   "calls": 73,
+   "reducibility": "LOW - small already"
+  },
+  {
+   "category": "user_instructions",
+   "token_turns": 50612882,
+   "share": 0.0227,
+   "cumulative": 0.9528,
+   "raw_tokens": 133023,
+   "calls": 0,
+   "reducibility": "NONE - the briefs themselves"
+  },
+  {
+   "category": "code_inspection",
+   "token_turns": 38074491,
+   "share": 0.0171,
+   "cumulative": 0.9699,
+   "raw_tokens": 85516,
+   "calls": 201,
+   "reducibility": "MEDIUM - tighter patterns, -m limits"
+  },
+  {
+   "category": "repository_navigation",
+   "token_turns": 34288249,
+   "share": 0.0154,
+   "cumulative": 0.9853,
+   "raw_tokens": 95217,
+   "calls": 160,
+   "reducibility": "HIGH - listings are cheap to trim"
+  },
+  {
+   "category": "publishing",
+   "token_turns": 13340767,
+   "share": 0.006,
+   "cumulative": 0.9913,
+   "raw_tokens": 39298,
+   "calls": 59,
+   "reducibility": "LOW - the artifact must be sent"
+  },
+  {
+   "category": "external_research",
+   "token_turns": 9268874,
+   "share": 0.0042,
+   "cumulative": 0.9955,
+   "raw_tokens": 24392,
+   "calls": 49,
+   "reducibility": "MEDIUM - fewer, narrower queries"
+  },
+  {
+   "category": "unclassified",
+   "token_turns": 7002489,
+   "share": 0.0031,
+   "cumulative": 0.9986,
+   "raw_tokens": 15427,
+   "calls": 32,
+   "reducibility": "UNKNOWN"
+  },
+  {
+   "category": "reasoning",
+   "token_turns": 3093471,
+   "share": 0.0014,
+   "cumulative": 1.0,
+   "raw_tokens": 3093471,
+   "calls": 0,
+   "reducibility": "LOW - it is the work itself"
+  }
+ ],
+ "not_addressable_share": 0.4343,
+ "addressable_share": 0.5657,
+ "repeats": {
+  "distinct_commands": 2682,
+  "repeated_commands": 80,
+  "first_run_token_turns": 331581610,
+  "repeat_token_turns": 15510270,
+  "repeat_share": 0.0447,
+  "most_repeated": [
+   {
+    "command": "SC=/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad; cd /home/user/AURUM-THE-ZENNIN-/apps/core && .venv/bin/python -c ",
+    "runs": 18
+   },
+   {
+    "command": "SC=/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad && python3 - <<'PY' import pathlib p = pathlib.Path(\"/tmp/claude-0",
+    "runs": 7
+   },
+   {
+    "command": "SC=/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad python3 - <<'PYEOF' import pathlib p = pathlib.Path(\"/tmp/claude-0",
+    "runs": 7
+   },
+   {
+    "command": ".venv/bin/python3 - <<'PY' import json, os, urllib.parse, urllib.request from pathlib import Path key = os.environ.get(\"AURUM_MARKETDATA_LSE_API_KEY\") if not ke",
+    "runs": 6
+   },
+   {
+    "command": "SC=/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad until grep -q \"LONG-HORIZON NULL COMPLETE\\|Traceback\" $SC/m84_long",
+    "runs": 5
+   },
+   {
+    "command": "sed -n '/PHASE 4/,$p' /tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad/m108_run.txt",
+    "runs": 5
+   },
+   {
+    "command": "for i in 1 2 3 4; do if git push -u origin claude/eager-tesla-90orqs 2>&1 | tail -3; then echo \"PUSH OK\"; break; else w=$((2**i)); echo \"retry in ${w}s\"; sleep ",
+    "runs": 5
+   },
+   {
+    "command": "SC=/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad python3 - <<'PYEOF' import pathlib SC=\"/tmp/claude-0/-home-user-AU",
+    "runs": 4
+   },
+   {
+    "command": "SC=/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad cd /home/user/AURUM-THE-ZENNIN-/apps/core && .venv/bin/python - <<",
+    "runs": 4
+   },
+   {
+    "command": "SC=/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad until grep -q \"TRANSITION FRAMEWORK COMPLETE\\|Traceback\" $SC/m86/v",
+    "runs": 4
+   },
+   {
+    "command": "cat > /tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad/progress.py <<'PY' from sqlalchemy import text from aurum_core.",
+    "runs": 3
+   },
+   {
+    "command": "cd apps/core 2>/dev/null; .venv/bin/python /tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad/bymonth.py 2>/dev/null | t",
+    "runs": 3
+   },
+   {
+    "command": "cd apps/core 2>/dev/null; python3 - <<'PYEOF' import pathlib p = pathlib.Path(\"/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/s",
+    "runs": 3
+   },
+   {
+    "command": "SC=/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad until grep -q \"HORIZON SWEEP COMPLETE\\|Traceback\" $SC/verify84/hor",
+    "runs": 3
+   },
+   {
+    "command": "SC=/tmp/claude-0/-home-user-AURUM-THE-ZENNIN-/d7f259bd-ec65-5fec-8a7d-ef324817a537/scratchpad until grep -q \"TRANSITION FRAMEWORK COMPLETE\\|Traceback\" $SC/m86/t",
+    "runs": 3
+   }
+  ]
+ },
+ "segment_lengths": {
+  "mean": 692.9,
+  "max": 921,
+  "min": 353
+ }
+}
