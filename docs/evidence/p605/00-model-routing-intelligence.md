@@ -3,6 +3,7 @@
 **Date:** 2026-09-23
 **Reproduce:** `apps/core/scripts/research/p605/routing.py`
 **Raw output:** [`routing.json`](routing.json)
+**Report:** [Residency, Not Price](https://claude.ai/artifact/GKKipqYUGjGHcDtw4bv89b)
 **Predecessors:** [P601](../p601/00-memory-intelligence.md), [P602](../p602/00-state-compression-validation.md), [P603](../p603/00-task-continuity-intelligence.md), [P604](../p604/00-token-expenditure-intelligence.md)
 
 > ## Yes — and it is the first proposal in this series that works
