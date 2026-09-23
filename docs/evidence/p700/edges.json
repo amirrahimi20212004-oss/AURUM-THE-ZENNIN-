@@ -1,0 +1,268 @@
+{
+ "post_publication_survival": 0.42,
+ "haircut_basis": "McLean & Pontiff (2016), Journal of Finance 71(1):5-32: portfolio returns are 26% lower out-of-sample and 58% lower post-publication across 97 predictors",
+ "bar": {
+  "risk_grid": [
+   "0.0025",
+   "0.005",
+   "0.0075",
+   "0.01"
+  ],
+  "min_losses_to_bust": 10,
+  "probability_of_that_streak_at_one_third_win_rate": 0.0173,
+  "mve_r": -0.027,
+  "target_pct": 0.1,
+  "max_drawdown_pct": 0.1,
+  "window_trading_days": 64
+ },
+ "edges": [
+  {
+   "name": "Time-series momentum",
+   "citation": "Moskowitz, Ooi & Pedersen (2012), Journal of Financial Economics 104(2):228-250",
+   "sample": "58 liquid futures and forwards, 1965-2009",
+   "reported": "trailing 12-month return sign predicts the next month; abnormal returns across asset classes",
+   "challenge": "Huang, Li, Wang & Zhou (2020), Journal of Financial Economics 135(3):774-794: 47 of 55 assets have t < 1.65, and the strategy performs about the same as one built on the historical sample mean",
+   "expectancy_r": 0.0083,
+   "conversion": "P500 measured 16.64 bps excess per 21-day block on the held universe. At 0.5% risk per trade that block return is 0.1664% / 0.5% = 0.333 R per block; spread across the ~40 trades a monthly rebalance of 13 instruments generates in a block, 0.0083 R per trade",
+   "trades_per_window": 40.0,
+   "instrument_class": "MACRO",
+   "needs_overnight": true,
+   "ftmo_permits": true,
+   "aurum_has_data": true
+  },
+  {
+   "name": "Pre-FOMC announcement drift",
+   "citation": "Lucca & Moench (2015), Journal of Finance 70(1):329-371",
+   "sample": "S&P 500, 8 scheduled FOMC meetings a year, Sept 1994 - Mar 2011",
+   "reported": "+49 bps average excess return in the 24 hours before a scheduled FOMC announcement, about 80% of the annual equity premium over the sample",
+   "challenge": "Kurov, Halova Wolfe & Gilbert (2021), Finance Research Letters 40: the drift essentially disappears after 2015-2016, in announcements with and without press conferences",
+   "expectancy_r": 0.49,
+   "conversion": "+0.49% expected return against a stop at one 24-hour S&P sigma, taken as 1.0%: 0.49 / 1.0 = 0.49 R. ASSUMES the stop is set at one daily sigma; a tighter stop raises R per trade and lowers the win rate",
+   "trades_per_window": 2.0,
+   "instrument_class": "MACRO",
+   "needs_overnight": true,
+   "ftmo_permits": true,
+   "aurum_has_data": false
+  },
+  {
+   "name": "Market intraday momentum",
+   "citation": "Gao, Han, Li & Zhou (2018), Journal of Financial Economics 129(2):394-414",
+   "sample": "SPY half-hourly, 1993-2013, plus ten other liquid ETFs",
+   "reported": "the first half-hour return predicts the last half-hour return; stronger on volatile, high-volume, recession and macro-release days",
+   "challenge": null,
+   "expectancy_r": 0.05,
+   "conversion": "the paper reports significance rather than a per-trade R. 0.05 R is a STATED PLACEHOLDER at the low end of what a significant daily intraday signal could carry, not a figure from the paper. Every conclusion below is therefore reported as a function of this number rather than resting on it",
+   "trades_per_window": 64.0,
+   "instrument_class": "ANY",
+   "needs_overnight": false,
+   "ftmo_permits": true,
+   "aurum_has_data": false
+  },
+  {
+   "name": "Currency carry",
+   "citation": "Brunnermeier, Nagel & Pedersen (2009), NBER Macroeconomics Annual 23:313-347",
+   "sample": "G10 currency pairs, 1986-2006",
+   "reported": "positive average returns to borrowing low-yield and lending high-yield currencies, with strongly negative skew",
+   "challenge": "Journal of International Financial Markets, Institutions & Money (2021): carry performance declines after the 2008 crisis; the full-sample Sharpe falls to 0.57 after a 20% loss in 2008",
+   "expectancy_r": 0.05,
+   "conversion": "a 0.57 full-sample Sharpe at roughly monthly rebalancing is 0.57 / sqrt(12) = 0.165 R per month; at three trades a month across a G10 basket, 0.055 R per trade, rounded down",
+   "trades_per_window": 9.0,
+   "instrument_class": "MACRO",
+   "needs_overnight": true,
+   "ftmo_permits": true,
+   "aurum_has_data": true
+  },
+  {
+   "name": "Scheduled macro release reaction",
+   "citation": "Aurum M108/M109, docs/evidence/m108 and m109 - measured in this repository, not imported",
+   "sample": "87 08:30 ET US releases against BTC/USD; 28 tier-A releases against EUR/USD, train and test windows separated",
+   "reported": "peak excess move 2.11 control sigma at 1 minute, empirical p at the rotation floor; survives the milestone's own Bonferroni bar - the ONLY result in this repository that does",
+   "challenge": "M109 graded the effect DECAYING, with a measured half-life of 6.3 minutes in tier A and 10.6 minutes on the BTC cell",
+   "expectancy_r": 0.3,
+   "conversion": "2.11 control sigma at peak, of which a manual execution capturing the move from minute 1 to minute 3 retains roughly one half-life; taken against a stop at one control sigma, and rounded DOWN heavily for slippage into a moving market",
+   "trades_per_window": 22.0,
+   "instrument_class": "MACRO",
+   "needs_overnight": false,
+   "ftmo_permits": true,
+   "aurum_has_data": true
+  }
+ ],
+ "feasibility": [
+  {
+   "name": "Time-series momentum",
+   "expectancy_r": 0.0083,
+   "haircut_expectancy_r": 0.003486,
+   "trades_per_window": 40.0,
+   "best_risk_pct": "0.01",
+   "pass_probability": 0.2522,
+   "zero_edge_reference": 0.2486,
+   "lift_over_zero_edge": 0.003599999999999992,
+   "expired_share": 0.5405,
+   "losses_to_bust": 10.0,
+   "clears_mve": true,
+   "ftmo_permits": true,
+   "aurum_has_data": true,
+   "verdict": "FEASIBLE",
+   "binding_constraint": "none found"
+  },
+  {
+   "name": "Pre-FOMC announcement drift",
+   "expectancy_r": 0.49,
+   "haircut_expectancy_r": 0.20579999999999998,
+   "trades_per_window": 2.0,
+   "best_risk_pct": "0.0025",
+   "pass_probability": 0.0,
+   "zero_edge_reference": 0.0,
+   "lift_over_zero_edge": 0.0,
+   "expired_share": 1.0,
+   "losses_to_bust": 40.0,
+   "clears_mve": true,
+   "ftmo_permits": true,
+   "aurum_has_data": false,
+   "verdict": "INFEASIBLE",
+   "binding_constraint": "only 2 firings in the window; pass probability 0.0000 even at the best allowed sizing"
+  },
+  {
+   "name": "Market intraday momentum",
+   "expectancy_r": 0.05,
+   "haircut_expectancy_r": 0.021,
+   "trades_per_window": 64.0,
+   "best_risk_pct": "0.01",
+   "pass_probability": 0.3901,
+   "zero_edge_reference": 0.35155,
+   "lift_over_zero_edge": 0.03855000000000003,
+   "expired_share": 0.3161,
+   "losses_to_bust": 10.0,
+   "clears_mve": true,
+   "ftmo_permits": true,
+   "aurum_has_data": false,
+   "verdict": "UNTESTABLE",
+   "binding_constraint": "no data held to verify it first"
+  },
+  {
+   "name": "Currency carry",
+   "expectancy_r": 0.05,
+   "haircut_expectancy_r": 0.021,
+   "trades_per_window": 9.0,
+   "best_risk_pct": "0.01",
+   "pass_probability": 0.0197,
+   "zero_edge_reference": 0.0178,
+   "lift_over_zero_edge": 0.001899999999999999,
+   "expired_share": 0.9803,
+   "losses_to_bust": 10.0,
+   "clears_mve": true,
+   "ftmo_permits": true,
+   "aurum_has_data": true,
+   "verdict": "INFEASIBLE",
+   "binding_constraint": "only 9 firings in the window; pass probability 0.0197 even at the best allowed sizing"
+  },
+  {
+   "name": "Scheduled macro release reaction",
+   "expectancy_r": 0.3,
+   "haircut_expectancy_r": 0.126,
+   "trades_per_window": 22.0,
+   "best_risk_pct": "0.01",
+   "pass_probability": 0.2264,
+   "zero_edge_reference": 0.12585,
+   "lift_over_zero_edge": 0.10055,
+   "expired_share": 0.7366,
+   "losses_to_bust": 10.0,
+   "clears_mve": true,
+   "ftmo_permits": true,
+   "aurum_has_data": true,
+   "verdict": "FEASIBLE",
+   "binding_constraint": "none found"
+  }
+ ],
+ "feasible_with_data": [
+  "Time-series momentum",
+  "Scheduled macro release reaction"
+ ],
+ "feasible_without_data": [
+  "Market intraday momentum"
+ ],
+ "binding_constraint": "trade frequency, not effect size",
+ "largest_lift": {
+  "name": "Scheduled macro release reaction",
+  "expectancy_r": 0.3,
+  "haircut_expectancy_r": 0.126,
+  "trades_per_window": 22.0,
+  "best_risk_pct": "0.01",
+  "pass_probability": 0.2264,
+  "zero_edge_reference": 0.12585,
+  "lift_over_zero_edge": 0.10055,
+  "expired_share": 0.7366,
+  "losses_to_bust": 10.0,
+  "clears_mve": true,
+  "ftmo_permits": true,
+  "aurum_has_data": true,
+  "verdict": "FEASIBLE",
+  "binding_constraint": "none found"
+ },
+ "conversion_sensitivity": [
+  {
+   "edge": "Scheduled macro release reaction",
+   "pre_haircut_r": 0.05,
+   "post_haircut_r": 0.021,
+   "pass_probability": 0.1405,
+   "lift": 0.0147
+  },
+  {
+   "edge": "Scheduled macro release reaction",
+   "pre_haircut_r": 0.1,
+   "post_haircut_r": 0.042,
+   "pass_probability": 0.1538,
+   "lift": 0.028
+  },
+  {
+   "edge": "Scheduled macro release reaction",
+   "pre_haircut_r": 0.2,
+   "post_haircut_r": 0.084,
+   "pass_probability": 0.1875,
+   "lift": 0.0616
+  },
+  {
+   "edge": "Scheduled macro release reaction",
+   "pre_haircut_r": 0.3,
+   "post_haircut_r": 0.126,
+   "pass_probability": 0.2264,
+   "lift": 0.1006
+  },
+  {
+   "edge": "Scheduled macro release reaction",
+   "pre_haircut_r": 0.45,
+   "post_haircut_r": 0.189,
+   "pass_probability": 0.2902,
+   "lift": 0.1644
+  },
+  {
+   "edge": "Market intraday momentum",
+   "pre_haircut_r": 0.01,
+   "post_haircut_r": 0.0042,
+   "pass_probability": 0.3579,
+   "lift": 0.0063
+  },
+  {
+   "edge": "Market intraday momentum",
+   "pre_haircut_r": 0.02,
+   "post_haircut_r": 0.0084,
+   "pass_probability": 0.366,
+   "lift": 0.0145
+  },
+  {
+   "edge": "Market intraday momentum",
+   "pre_haircut_r": 0.05,
+   "post_haircut_r": 0.021,
+   "pass_probability": 0.3901,
+   "lift": 0.0386
+  },
+  {
+   "edge": "Market intraday momentum",
+   "pre_haircut_r": 0.1,
+   "post_haircut_r": 0.042,
+   "pass_probability": 0.4314,
+   "lift": 0.0798
+  }
+ ],
+ "method_note": "feasibility is decided by simulate_challenge at each edge's own firing frequency, and read against a zero-edge control at the same frequency; an earlier draft used a drift budget and rejected every edge including the control"
+}
