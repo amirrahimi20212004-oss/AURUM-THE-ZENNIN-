@@ -3,6 +3,7 @@
 **Date:** 2026-09-23
 **Reproduce:** `apps/core/scripts/research/p606/{tasks,thresholds}.py`
 **Raw output:** [`tasks.json`](tasks.json), [`thresholds.json`](thresholds.json)
+**Report:** [Fabrication, Not Accuracy](https://claude.ai/artifact/TmdNsmXKRGVd7nFhwC9BkG)
 **Predecessors:** [P604](../p604/00-token-expenditure-intelligence.md), [P605](../p605/00-model-routing-intelligence.md)
 
 > ## The pilot is buildable, and two numbers reshape what it should test
