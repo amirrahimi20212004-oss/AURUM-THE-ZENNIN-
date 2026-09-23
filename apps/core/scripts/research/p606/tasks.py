@@ -46,6 +46,8 @@ from collections import defaultdict
 from pathlib import Path
 from typing import NamedTuple
 
+from aurum_core.routing import TaskSpec, WorkerReport, grade, parse_report
+
 ROOT = Path(__file__).resolve().parents[5]
 SRC = ROOT / "apps" / "core" / "src" / "aurum_core"
 TESTS = ROOT / "apps" / "core" / "tests"
@@ -217,44 +219,34 @@ def build(rng: random.Random) -> list[Task]:
 
 
 # ------------------------------------------------------------------ grading
+#
+# The grader lives in `aurum_core.routing`, not here. P607 built it as the
+# pilot's single implementation, and a second copy in this script would be
+# a grader that can silently drift from the one the benchmark runs -- so
+# the self-test below would then be validating the wrong thing.
 
 
-class Score(NamedTuple):
-    """How one worker answer scored against the computed ground truth."""
+def _report(task: Task, reported: list[str], confidence: float = 0.9) -> WorkerReport:
+    """A worker report claiming `reported`, for exercising the grader."""
+    return parse_report(
+        task.task_id,
+        json.dumps(
+            {
+                "findings": reported,
+                "evidence": [f"{path}:1 -- claim" for path in reported],
+                "confidence": confidence,
+            }
+        ),
+    )
 
-    task_id: str
-    truth: int
-    reported: int
-    correct: int
-    omissions: int
-    hallucinations: int
-    recall: float
-    precision: float
-    exact: bool
 
-
-def grade(task: Task, reported: list[str]) -> Score:
-    """Compare a worker's answer to the computed truth as a set.
-
-    Omissions and hallucinations are counted separately and never netted
-    against each other, because they have different consequences: an
-    omission costs a re-read, a hallucination costs wrong work.
-    """
-    truth = set(task.answer)
-    claimed = {r.strip().lstrip("./") for r in reported if r.strip()}
-    correct = truth & claimed
-    omissions = truth - claimed
-    hallucinations = claimed - truth
-    return Score(
+def _spec(task: Task) -> TaskSpec:
+    return TaskSpec(
         task_id=task.task_id,
-        truth=len(truth),
-        reported=len(claimed),
-        correct=len(correct),
-        omissions=len(omissions),
-        hallucinations=len(hallucinations),
-        recall=len(correct) / len(truth) if truth else 1.0,
-        precision=len(correct) / len(claimed) if claimed else 1.0,
-        exact=claimed == truth,
+        kind=task.kind,
+        question=task.question,
+        answer=task.answer,
+        scope_hint=task.scope_hint,
     )
 
 
@@ -262,25 +254,33 @@ def self_test(tasks: list[Task]) -> bool:
     """The grader must score a perfect answer perfectly and a bad one badly.
 
     An ungraded grader is the obvious way this pilot could produce a
-    confident wrong answer, so it is checked before any task ships.
+    confident wrong answer, so it is checked before any task ships. It
+    exercises `aurum_core.routing.grade` -- the one the benchmark uses.
     """
     ok = True
     for task in tasks[:3]:
-        perfect = grade(task, list(task.answer))
+        spec = _spec(task)
+
+        perfect = grade(spec, _report(task, list(task.answer)))
         if not (perfect.exact and perfect.recall == 1.0 and perfect.precision == 1.0):
             print(f"  FAIL: perfect answer not scored perfect on {task.task_id}")
             ok = False
-        empty = grade(task, [])
-        if empty.omissions != task.answer_size or empty.hallucinations:
+
+        empty = grade(spec, _report(task, []))
+        if len(empty.omissions) != task.answer_size or empty.hallucinations:
             print(f"  FAIL: empty answer mis-scored on {task.task_id}")
             ok = False
-        invented = grade(task, ["does/not/exist.py"])
-        if invented.hallucinations != 1 or invented.correct:
+
+        invented = grade(spec, _report(task, ["does/not/exist.py"]))
+        if len(invented.hallucinations) != 1 or invented.correct:
             print(f"  FAIL: invented answer mis-scored on {task.task_id}")
             ok = False
+
         half = list(task.answer)[: max(1, task.answer_size // 2)]
-        partial = grade(task, half)
-        if partial.hallucinations or partial.omissions != task.answer_size - len(half):
+        partial = grade(spec, _report(task, half))
+        if partial.hallucinations or len(partial.omissions) != (
+            task.answer_size - len(half)
+        ):
             print(f"  FAIL: partial answer mis-scored on {task.task_id}")
             ok = False
     return ok
@@ -323,12 +323,18 @@ def main() -> None:
     sample = max(tasks, key=lambda t: t.answer_size)
     print(f"  task: {sample.task_id}  ({sample.answer_size} correct answers)")
     keep = list(sample.answer)[: sample.answer_size - 2]
-    degraded = grade(sample, [*keep, "apps/core/src/aurum_core/imaginary.py"])
+    degraded = grade(
+        _spec(sample),
+        _report(sample, [*keep, "apps/core/src/aurum_core/imaginary.py"]),
+    )
     print("  worker drops 2 real answers and invents 1:")
-    print(f"    recall        {degraded.recall:>6.1%}   ({degraded.omissions} omitted)")
+    print(
+        f"    recall        {degraded.recall:>6.1%}   "
+        f"({len(degraded.omissions)} omitted)"
+    )
     print(
         f"    precision     {degraded.precision:>6.1%}   "
-        f"({degraded.hallucinations} hallucinated)"
+        f"({len(degraded.hallucinations)} hallucinated)"
     )
     print(f"    exact match   {degraded.exact!s:>6}")
 

@@ -99,51 +99,51 @@
    "scope_hint": "apps/core/src and apps/core/tests"
   },
   {
-   "task_id": "D-define-discover_feature_signals",
+   "task_id": "D-define-detect_selection_bias",
    "kind": "discovery",
-   "question": "Which file defines the public top-level symbol `discover_feature_signals`? Report the repository-relative path.",
+   "question": "Which file defines the public top-level symbol `detect_selection_bias`? Report the repository-relative path.",
    "answer": [
-    "apps/core/src/aurum_core/research_intelligence/feature_discovery.py"
+    "apps/core/src/aurum_core/research/validation_science/bias.py"
    ],
    "answer_size": 1,
    "scope_hint": "apps/core/src/aurum_core"
   },
   {
-   "task_id": "D-define-PublishedResearchOpportunity",
+   "task_id": "D-define-PublishedOpportunityView",
    "kind": "discovery",
-   "question": "Which file defines the public top-level symbol `PublishedResearchOpportunity`? Report the repository-relative path.",
+   "question": "Which file defines the public top-level symbol `PublishedOpportunityView`? Report the repository-relative path.",
    "answer": [
-    "apps/core/src/aurum_core/research_intelligence/publishing.py"
+    "apps/core/src/aurum_core/operator/operator_intelligence/opportunities.py"
    ],
    "answer_size": 1,
    "scope_hint": "apps/core/src/aurum_core"
   },
   {
-   "task_id": "D-define-CandleLike",
+   "task_id": "D-define-CandleBuildSummary",
    "kind": "discovery",
-   "question": "Which file defines the public top-level symbol `CandleLike`? Report the repository-relative path.",
+   "question": "Which file defines the public top-level symbol `CandleBuildSummary`? Report the repository-relative path.",
    "answer": [
-    "apps/core/src/aurum_core/strategies/framework/types.py"
+    "apps/core/src/aurum_core/marketdata/candles.py"
    ],
    "answer_size": 1,
    "scope_hint": "apps/core/src/aurum_core"
   },
   {
-   "task_id": "D-define-list_expired_studies",
+   "task_id": "D-define-list_evidence_by_candidate",
    "kind": "discovery",
-   "question": "Which file defines the public top-level symbol `list_expired_studies`? Report the repository-relative path.",
+   "question": "Which file defines the public top-level symbol `list_evidence_by_candidate`? Report the repository-relative path.",
    "answer": [
-    "apps/core/src/aurum_core/research/validation_science/repository.py"
+    "apps/core/src/aurum_core/alpha_discovery/repository.py"
    ],
    "answer_size": 1,
    "scope_hint": "apps/core/src/aurum_core"
   },
   {
-   "task_id": "D-define-ClassificationResult",
+   "task_id": "D-define-Citation",
    "kind": "discovery",
-   "question": "Which file defines the public top-level symbol `ClassificationResult`? Report the repository-relative path.",
+   "question": "Which file defines the public top-level symbol `Citation`? Report the repository-relative path.",
    "answer": [
-    "apps/core/src/aurum_core/analytics/regime/statistics.py"
+    "apps/core/src/aurum_core/knowledge_graph_engine/provenance.py"
    ],
    "answer_size": 1,
    "scope_hint": "apps/core/src/aurum_core"
