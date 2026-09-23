@@ -4,6 +4,7 @@
 **Built:** `apps/core/src/aurum_core/routing/` (8 modules, 1,082 lines), `apps/core/tests/test_routing_pilot.py` (27 tests)
 **Run:** `python apps/core/scripts/research/p607/run.py [--worker scripted:<shape>]`
 **Raw output:** [`run.json`](run.json)
+**Report:** [It Catches Liars](https://claude.ai/artifact/4S3gFo7Y61Yh5RuMDRd65k)
 **Predecessors:** [P605](../p605/00-model-routing-intelligence.md), [P606](../p606/00-routing-pilot.md)
 
 > ## The benchmark runs, and it catches liars
