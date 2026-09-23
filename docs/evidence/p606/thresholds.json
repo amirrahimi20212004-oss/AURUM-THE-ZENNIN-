@@ -1,0 +1,88 @@
+{
+ "caveats": {
+  "omission_model": "assumes an omission is always noticed and triggers exactly one re-read; an unnoticed omission is a silent error, not a token cost, and is not priced here",
+  "hallucination": "NOT priced in tokens - a fabricated answer is not detected, so its cost is wrong work and its threshold is set by consequence rather than arithmetic",
+  "inputs": "P605 economics, which are modelled from measured inputs"
+ },
+ "omission_breakeven": [
+  {
+   "scenario": "compression 5%, 2.5 turns/call",
+   "saving_per_delegation": 372769.2868844747,
+   "routed_per_delegation": 129895.53029430962,
+   "tolerable_omission_rate": 0.7415861905288086
+  },
+  {
+   "scenario": "compression 5%, 6.0 turns/call",
+   "saving_per_delegation": 341424.2762667164,
+   "routed_per_delegation": 161240.54091206787,
+   "tolerable_omission_rate": 0.6792285129143643
+  },
+  {
+   "scenario": "compression 10%, 2.5 turns/call",
+   "saving_per_delegation": 370963.4304810981,
+   "routed_per_delegation": 131701.3866976862,
+   "tolerable_omission_rate": 0.7379936247838815
+  },
+  {
+   "scenario": "compression 10%, 6.0 turns/call",
+   "saving_per_delegation": 339618.4198633406,
+   "routed_per_delegation": 163046.3973154437,
+   "tolerable_omission_rate": 0.6756359471694386
+  },
+  {
+   "scenario": "compression 25%, 2.5 turns/call",
+   "saving_per_delegation": 337392.60991404596,
+   "routed_per_delegation": 165272.20726473833,
+   "tolerable_omission_rate": 0.6712079269992841
+  },
+  {
+   "scenario": "compression 25%, 6.0 turns/call",
+   "saving_per_delegation": 306047.59929629,
+   "routed_per_delegation": 196617.2178824943,
+   "tolerable_omission_rate": 0.6088502493848443
+  },
+  {
+   "scenario": "compression 50%, 2.5 turns/call",
+   "saving_per_delegation": 223004.2996904183,
+   "routed_per_delegation": 279660.517488366,
+   "tolerable_omission_rate": 0.4436441383386132
+  },
+  {
+   "scenario": "compression 50%, 6.0 turns/call",
+   "saving_per_delegation": 191659.28907265858,
+   "routed_per_delegation": 311005.5281061257,
+   "tolerable_omission_rate": 0.38128646072416594
+  }
+ ],
+ "omission_tolerance": {
+  "worst": 0.3813,
+  "best": 0.7416
+ },
+ "detection_power": {
+  "pilot_items": 66,
+  "pilot_tasks": 15,
+  "upper_bound_on_clean_run": 0.0455,
+  "ladder": [
+   {
+    "items": 66,
+    "upper_bound_95": 0.0455
+   },
+   {
+    "items": 100,
+    "upper_bound_95": 0.03
+   },
+   {
+    "items": 200,
+    "upper_bound_95": 0.015
+   },
+   {
+    "items": 300,
+    "upper_bound_95": 0.01
+   },
+   {
+    "items": 600,
+    "upper_bound_95": 0.005
+   }
+  ]
+ }
+}
