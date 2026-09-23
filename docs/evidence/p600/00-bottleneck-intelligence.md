@@ -128,7 +128,7 @@ the row says so rather than inventing a number.
 | C | Edge exists but too small | **not separable from I** | Observed excess 2.0%/yr vs MDE 7.9%/yr (P500) | Cannot be distinguished from absence at this power |
 | D | Cannot survive costs | **low** | P350: break-even at 0.027 R | Never measured against a real broker fill — genuine open unknown |
 | E | Cannot survive prop rules | **~0** | Topstep's 3:10pm flat rule kills overnight families | P401 verified FTMO's rules permit TSMOM; the constraint is not binding there |
-| F | Lacks capital | **~0** | — | FTMO 100K challenge fee, verified: **$0** |
+| F | Lacks capital | **low** | — | **Corrected by P700.** The fee is ~$540, UNVERIFIED as to amount and refunded with the first Reward withdrawal. The original entry here read `phases[0].fee`, a deliberate zero |
 | G | Lacks execution | **~0** | `execution` module is unreachable today (P600) | P404 exchanged real packets; the gap is an account token, ~15 min |
 | H | Lacks discipline | **~0** | — | Nothing is deployed; there is no behaviour to be undisciplined about |
 | I | Insufficient statistical power | **dominant** | Implied power 0.155 (P600); MDE 7.9%/yr vs 2.0%/yr effect (P500) | M107, M109 had reachable gates and still found nothing |
@@ -326,9 +326,21 @@ Research consumes the 90 days and returns nothing that redirects anything.
 
 Two facts make this sharper than it looks:
 
-* **The FTMO 100K challenge fee, as verified in P401, is $0.** The capital
+* ~~**The FTMO 100K challenge fee, as verified in P401, is $0.** The capital
   barrier that the whole prop-firm thesis was built around does not exist
-  at this counterparty.
+  at this counterparty.~~
+  **WITHDRAWN BY P700 (2026-09-23).** Both sentences are wrong. This
+  milestone read `ftmo_verified().phases[0].fee`, which P401 sets to zero
+  *by design* so that a two-phase programme is not charged twice; the same
+  record carries `FeeSchedule(kind="ONE_TIME", amount=540,
+  refunded_on_pass=True)` and lists "fee is UNVERIFIED (price page not
+  retrieved)" in its own `unmodelled` tuple. The fee is an aggregator
+  figure of about 540 units, graded UNVERIFIED, and refunded with the
+  first Reward withdrawal on the 2-Step — a conditional deposit, not an
+  absent barrier. P700 re-priced the decision against the **breakeven
+  fee** rather than any point figure and found it to be 719 at the joint
+  optimum over sizing and payout target; see
+  `docs/evidence/p700/00-capital-acquisition-reset.md`.
 * **The documented edge is worth +0.065 on a 90-day pass probability of
   0.1686.** Most of the outcome is variance and geometry, both already
   measured.

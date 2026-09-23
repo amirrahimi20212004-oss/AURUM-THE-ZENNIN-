@@ -366,8 +366,19 @@ def main() -> int:
     log("PHASE 6 - TRADE THE DOCUMENTED EFFECT, OR KEEP RESEARCHING?")
     log("=" * 74)
     ftmo = ftmo_verified()
-    fee = float(ftmo.phases[0].fee)
-    log(f"  FTMO 100K challenge fee, as verified in P401: ${fee:,.0f}")
+    # CORRECTED BY P700. An earlier version of this line read
+    # `ftmo.phases[0].fee`, which P401 sets to zero BY DESIGN so that a
+    # two-phase programme is not charged twice, and reported the result as
+    # a verified fee of $0. The fee lives in the FeeSchedule, P401 grades
+    # its AMOUNT as UNVERIFIED (source=None, aggregator figure) and lists
+    # it under `unmodelled`, and only the refund condition is verified.
+    fee = float(ftmo.fees.amount)
+    refunded = ftmo.fees.refunded_on_pass
+    log(f"  FTMO 100K one-time fee, P401's aggregator figure: ${fee:,.0f}")
+    log(f"  refunded with the first Reward withdrawal:        {refunded}")
+    log("  the AMOUNT is UNVERIFIED; P401's price-page retrieval failed,")
+    log("  and P700 re-priced this decision against the BREAKEVEN fee")
+    log("  rather than any point figure. See docs/evidence/p700.")
     log("")
 
     p_deploy = by_mode["median"]["0.02"]
@@ -402,7 +413,9 @@ def main() -> int:
     log("  edge moves the outcome by under eight points either way, and the")
     log("  action does not change on any outcome of further search.")
     result["phase6"] = {
-        "ftmo_challenge_fee_usd": fee,
+        "ftmo_one_time_fee_aggregator_figure": fee,
+        "ftmo_fee_amount_grade": "UNVERIFIED (P401: source=None)",
+        "ftmo_fee_refunded_on_pass": refunded,
         "pass_with_documented_edge_90d": round(p_deploy, 4),
         "pass_with_no_edge_90d": round(p_null, 4),
         "edge_contribution_90d": round(p_deploy - p_null, 4),

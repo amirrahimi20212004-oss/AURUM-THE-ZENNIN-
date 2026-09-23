@@ -55,6 +55,7 @@ an assumption, the assumption is a named field, not a hidden constant.
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
@@ -147,6 +148,18 @@ class Edge(NamedTuple):
     """Whether this repository holds data that could test the edge. From
     M105's universe of 13 instruments and M108's event sources."""
 
+    directional: bool
+    """Whether the measured effect predicts a DIRECTION.
+
+    **The field that decides the whole milestone.** A stop-and-target
+    trade harvests drift, and drift is a signed quantity. An effect
+    measured on ABSOLUTE moves says a market will move, not which way, and
+    no amount of it converts into expectancy in a directional trade. It
+    needs a structure that is long volatility and flat delta - a straddle
+    or a strangle - which FTMO's 2-Step does not offer."""
+
+    harvest_structure: str
+
 
 EDGES: tuple[Edge, ...] = (
     Edge(
@@ -184,6 +197,8 @@ EDGES: tuple[Edge, ...] = (
         needs_overnight=True,
         ftmo_permits=True,
         aurum_has_data=True,
+        directional=True,
+        harvest_structure="directional stop-and-target",
     ),
     Edge(
         name="Pre-FOMC announcement drift",
@@ -211,6 +226,8 @@ EDGES: tuple[Edge, ...] = (
         needs_overnight=True,
         ftmo_permits=True,
         aurum_has_data=False,
+        directional=True,
+        harvest_structure="directional stop-and-target",
     ),
     Edge(
         name="Market intraday momentum",
@@ -237,6 +254,8 @@ EDGES: tuple[Edge, ...] = (
         needs_overnight=False,
         ftmo_permits=True,
         aurum_has_data=False,
+        directional=True,
+        harvest_structure="directional stop-and-target",
     ),
     Edge(
         name="Currency carry",
@@ -266,6 +285,8 @@ EDGES: tuple[Edge, ...] = (
         needs_overnight=True,
         ftmo_permits=True,
         aurum_has_data=True,
+        directional=True,
+        harvest_structure="directional carry position",
     ),
     Edge(
         name="Scheduled macro release reaction",
@@ -278,26 +299,42 @@ EDGES: tuple[Edge, ...] = (
             "against EUR/USD, train and test windows separated"
         ),
         reported=(
-            "peak excess move 2.11 control sigma at 1 minute, empirical "
-            "p at the rotation floor; survives the milestone's own "
-            "Bonferroni bar - the ONLY result in this repository that does"
+            "one-minute ABSOLUTE volatility raised 2.0x to 4.1x against "
+            "the same clock time on release-free days, half-lives 3.3 to "
+            "10.6 minutes; survives the milestone's own Bonferroni bar - "
+            "the ONLY result in this repository that does"
         ),
         challenge=(
-            "M109 graded the effect DECAYING, with a measured half-life of "
-            "6.3 minutes in tier A and 10.6 minutes on the BTC cell"
+            "M108 itself: 'Magnitude is elevated; direction is not "
+            "predictable. The drift-adjusted SIGNED excess at one minute "
+            "is -0.05, +0.82, -0.28 and -1.22 bps, essentially zero, "
+            "against absolute moves of 3.8 to 12.0 bps.' M109 then graded "
+            "the effect DECAYING, half-life 6.3 minutes in tier A"
         ),
-        expectancy_r=0.30,
+        # The signed excess IS the directional expectancy, and M108
+        # measured it at essentially zero. An earlier draft of this file
+        # read the 2.11x ABSOLUTE figure as 0.30 R of directional edge,
+        # which is the same error as reading a volatility forecast as a
+        # price forecast. Zero is not a conservative choice here; it is
+        # what the milestone measured.
+        expectancy_r=0.0,
         conversion=(
-            "2.11 control sigma at peak, of which a manual execution "
-            "capturing the move from minute 1 to minute 3 retains roughly "
-            "one half-life; taken against a stop at one control sigma, "
-            "and rounded DOWN heavily for slippage into a moving market"
+            "M108's drift-adjusted signed excess at one minute, taken "
+            "directly: -0.05 to +0.82 bps against absolute moves of 3.8 "
+            "to 12.0 bps, which is zero directional expectancy to the "
+            "precision the study resolves"
         ),
-        trades_per_window=22.0,
+        # Derived, not guessed: M109 measured 28 tier-A events across a
+        # 122-day test period, which is 28 / 122 x 90 = 20.7 firings in a
+        # 90-day window. Tiers B and C were graded DEAD, so counting them
+        # would inflate the frequency with events that carry no effect.
+        trades_per_window=21.0,
         instrument_class="MACRO",
         needs_overnight=False,
         ftmo_permits=True,
         aurum_has_data=True,
+        directional=False,
+        harvest_structure="long straddle or strangle - long vol, flat delta",
     ),
 )
 
@@ -320,9 +357,20 @@ class Feasibility(NamedTuple):
     the distance between the two."""
 
     lift_over_zero_edge: float
+    lift_standard_error: float
+    """Monte Carlo standard error of the DIFFERENCE of two independent
+    pass-probability estimates at `PATHS` paths each.
+
+    **A lift smaller than this is not a small edge; it is nothing.** Both
+    numbers are simulated, so their difference carries the error of both,
+    and reporting a lift inside that band as a finding would be reading
+    the random number generator."""
+
+    lift_is_resolvable: bool
     expired_share: float
     losses_to_bust: float
     clears_mve: bool
+    directional: bool
     ftmo_permits: bool
     aurum_has_data: bool
     verdict: str
@@ -378,10 +426,21 @@ def assess(edge: Edge) -> Feasibility:
     risk, passed, expired = best_pass(haircut, firings)
     _, reference, _ = best_pass(0.0, firings)
     lift = passed - reference
+    standard_error = math.sqrt(
+        passed * (1.0 - passed) / PATHS + reference * (1.0 - reference) / PATHS
+    )
+    resolvable = abs(lift) > 2.0 * standard_error
     losses = MAX_DRAWDOWN_PCT / float(risk) if risk else 0.0
 
     if not edge.ftmo_permits:
         verdict, binding = "BLOCKED", "FTMO does not offer the instrument"
+    elif not edge.directional:
+        verdict, binding = (
+            "BLOCKED",
+            f"the effect is on ABSOLUTE moves, so harvesting it needs a "
+            f"{edge.harvest_structure}, and FTMO's 2-Step is forex and "
+            "CFDs with no listed options",
+        )
     elif not clears:
         verdict, binding = (
             "INFEASIBLE",
@@ -392,7 +451,15 @@ def assess(edge: Edge) -> Feasibility:
         verdict, binding = (
             "INFEASIBLE",
             f"only {firings} firings in the window; pass probability "
-            f"{passed:.4f} even at the best allowed sizing",
+            f"{passed:.4f} even at the best allowed sizing, with "
+            f"{expired:.1%} of paths unresolved when the window closes",
+        )
+    elif not resolvable:
+        verdict, binding = (
+            "NOT RESOLVABLE",
+            f"lift {lift:+.4f} against a two-sigma Monte Carlo band of "
+            f"{2 * standard_error:.4f}: not separable from the zero-edge "
+            "control at 20,000 paths",
         )
     elif not edge.aurum_has_data:
         verdict, binding = "UNTESTABLE", "no data held to verify it first"
@@ -408,9 +475,12 @@ def assess(edge: Edge) -> Feasibility:
         pass_probability=passed,
         zero_edge_reference=reference,
         lift_over_zero_edge=lift,
+        lift_standard_error=standard_error,
+        lift_is_resolvable=resolvable,
         expired_share=expired,
         losses_to_bust=losses,
         clears_mve=clears,
+        directional=edge.directional,
         ftmo_permits=edge.ftmo_permits,
         aurum_has_data=edge.aurum_has_data,
         verdict=verdict,
@@ -453,23 +523,26 @@ def main() -> int:
     print("  risk swept over a grid capped at 1% so every cell absorbs ten")
     print(f"  consecutive losses (probability {(2 / 3) ** MIN_LOSSES_TO_BUST:.4f}).")
     print()
-    print("  READ THE LIFT COLUMN, NOT THE PASS COLUMN. At zero edge the")
-    print("  same geometry still passes, so what an edge is worth is the")
-    print("  distance between its pass probability and that control.")
+    print("  READ THE LIFT COLUMN AGAINST THE 2SE COLUMN, NOT THE PASS")
+    print("  COLUMN. At zero edge the same geometry still passes, so what an")
+    print("  edge is worth is its distance from that control - and both")
+    print("  numbers are simulated, so a lift inside the two-sigma Monte")
+    print("  Carlo band is the generator, not an edge.")
     print()
     print(
-        f"{'edge':<32}{'R/trade':>9}{'fire':>6}{'risk':>8}"
-        f"{'pass':>8}{'zero':>8}{'lift':>8}{'verdict':>12}"
+        f"{'edge':<34}{'R/trade':>9}{'fire':>6}{'risk':>7}"
+        f"{'pass':>8}{'zero':>8}{'lift':>8}{'2se':>8}{'verdict':>15}"
     )
-    print("-" * 78)
+    print("-" * 92)
     results = [assess(e) for e in EDGES]
     sensitivity: list[dict[str, object]] = []
     for row in results:
         print(
-            f"{row.name:<32}{row.haircut_expectancy_r:>9.4f}"
-            f"{row.trades_per_window:>6.0f}{row.best_risk_pct:>8}"
+            f"{row.name[:33]:<34}{row.haircut_expectancy_r:>9.4f}"
+            f"{row.trades_per_window:>6.0f}{row.best_risk_pct:>7}"
             f"{row.pass_probability:>8.4f}{row.zero_edge_reference:>8.4f}"
-            f"{row.lift_over_zero_edge:>+8.4f}{row.verdict:>12}"
+            f"{row.lift_over_zero_edge:>+8.4f}"
+            f"{2 * row.lift_standard_error:>8.4f}{row.verdict:>15}"
         )
     print()
     for row in results:
@@ -506,11 +579,22 @@ def main() -> int:
             f"expired {row.expired_share:>6.3f}  {row.name}"
         )
     print()
-    print("  The expired column is the mechanism. An edge that fires twice")
-    print("  leaves nearly every path unresolved when the window closes, and")
-    print("  an unresolved path is a failure to pass. Effect size cannot fix")
-    print("  that: the pre-FOMC drift is the largest effect in the table by a")
-    print("  factor of two after its haircut, and it fires least.")
+    print("  Two different constraints bind, and neither is effect size.")
+    print()
+    print("  STRUCTURE. The only result in this repository that survives its")
+    print("  own family correction is a VOLATILITY effect: 08:30 ET releases")
+    print("  raise one-minute ABSOLUTE moves 2.0x to 4.1x, while M108's own")
+    print("  signed excess is -0.05 to +0.82 bps - zero direction. A stop")
+    print("  and a target harvest drift; there is no drift here to harvest.")
+    print("  Harvesting it needs a straddle, and FTMO's 2-Step is forex and")
+    print("  CFDs. The best-evidenced effect Aurum owns is unreachable at the")
+    print("  venue Aurum would use.")
+    print()
+    print("  FREQUENCY. The expired column is the second mechanism. An edge")
+    print("  that fires twice leaves every path unresolved when the window")
+    print("  closes, and an unresolved path is a failure to pass. The")
+    print("  pre-FOMC drift is the largest surviving effect in the table and")
+    print("  it fires least.")
     best_row = max(results, key=lambda r: r.lift_over_zero_edge)
     print()
     print(
@@ -522,14 +606,18 @@ def main() -> int:
     print("=" * 78)
     print("SENSITIVITY - THE CONVERSION THE ANSWER RESTS ON")
     print("=" * 78)
-    print("  Two rows in this table carry a conversion that is an assumption")
-    print("  rather than a figure from a paper: the macro-release reaction")
-    print("  (2.11 control sigma read as 0.30 R) and intraday momentum (a")
-    print("  stated 0.05 R placeholder). The verdict must be reported as a")
-    print("  function of both, not as if either were measured.")
+    print("  The macro-release sweep below is NOT a sensitivity on the")
+    print("  verdict - that row is blocked on structure at every magnitude.")
+    print("  It prices the QUESTION instead: if the direction of a release")
+    print("  reaction could be predicted, what would it be worth? That is")
+    print("  the value of acquiring consensus and surprise data, and it is")
+    print("  carried into phase 6 as a number rather than an intuition.")
+    print()
+    print("  The intraday-momentum sweep IS a sensitivity: 0.05 R is a")
+    print("  stated placeholder of mine, not a figure from Gao et al.")
     print()
     for name, firings, grid in (
-        ("Scheduled macro release reaction", 22, (0.05, 0.10, 0.20, 0.30, 0.45)),
+        ("Release reaction IF made directional", 21, (0.05, 0.10, 0.20, 0.30, 0.45)),
         ("Market intraday momentum", 64, (0.01, 0.02, 0.05, 0.10)),
     ):
         print(f"  {name} - {firings} firings")
@@ -554,10 +642,10 @@ def main() -> int:
             )
         sensitivity.extend(cells)
         print()
-    print("  The macro-release row keeps a positive lift across its whole")
-    print("  range, so the RANKING does not depend on the conversion even")
-    print("  though the magnitude does. That is the claim this milestone")
-    print("  makes; a specific lift figure is not.")
+    print("  Directional content is worth between +0.015 and +0.164 on the")
+    print("  pass probability, across the whole plausible range. Nothing")
+    print("  else in this milestone moves the number that far, which is why")
+    print("  phase 6 prices the surprise data rather than more rotations.")
 
     payload = {
         "post_publication_survival": POST_PUBLICATION_SURVIVAL,

@@ -129,6 +129,13 @@ class Chain(NamedTuple):
     reward_reachable: bool
     """Whether the 14-day Reward wait fits inside what the window leaves."""
 
+    mean_days_to_resolve_phase1: float
+    """Mean trading days a phase-one attempt occupies, PASS OR FAIL.
+
+    **The statistic that decides whether a second attempt fits.** The
+    median-days-to-pass is the winners' clock; a programme that expects to
+    fail and retry runs on this one, which includes the failures."""
+
     p_payout_gross: float
     """P(reach a first reward) before counterparty haircuts."""
 
@@ -153,8 +160,11 @@ class Cell(NamedTuple):
     breakeven_fee: float
     ev_at_aggregator_fee: float
     days: int | None
+    mean_days_to_resolve_phase1: float
     p_phase1: float
     median_days_phase1: int | None
+    median_days_phase2: int | None
+    median_days_funded: int | None
 
 
 def run_chain(edge_r: str, payout_target: str, window: int) -> Chain:
@@ -215,6 +225,7 @@ def run_chain_profile(
             None,
             None,
             False,
+            float(a.mean_days_to_resolve),
             0.0,
             0.0,
             0.0,
@@ -269,6 +280,7 @@ def run_chain_profile(
         days_funded=effective_days,
         days_total=total,
         reward_reachable=reachable,
+        mean_days_to_resolve_phase1=float(a.mean_days_to_resolve),
         p_payout_gross=gross,
         p_payout_net=net,
         payout_value=value,
@@ -514,8 +526,13 @@ def main() -> int:
                     breakeven_fee=round(breakeven_fee(chain), 2),
                     ev_at_aggregator_fee=round(attempt_ev(chain, AGGREGATOR_FEE), 2),
                     days=chain.days_total,
+                    mean_days_to_resolve_phase1=round(
+                        chain.mean_days_to_resolve_phase1, 2
+                    ),
                     p_phase1=round(chain.p_phase1, 4),
                     median_days_phase1=chain.days_phase1,
+                    median_days_phase2=chain.days_phase2,
+                    median_days_funded=chain.days_funded,
                 )
             )
             print(
@@ -593,8 +610,11 @@ def main() -> int:
                 breakeven_fee=round(be, 2),
                 ev_at_aggregator_fee=round(attempt_ev(chain, AGGREGATOR_FEE), 2),
                 days=chain.days_total,
+                mean_days_to_resolve_phase1=round(chain.mean_days_to_resolve_phase1, 2),
                 p_phase1=round(chain.p_phase1, 4),
                 median_days_phase1=chain.days_phase1,
+                median_days_phase2=chain.days_phase2,
+                median_days_funded=chain.days_funded,
             )
         )
         print(
@@ -791,6 +811,87 @@ def main() -> int:
             "P600 listed 'what is the true cost per trade at a real broker' "
             "as one of two uncertainties that change an action; this is that "
             "uncertainty, quantified"
+        ),
+    }
+
+    print()
+    print("=" * 78)
+    print("RETRIES - WHAT THE WINDOW HAS ROOM FOR")
+    print("=" * 78)
+    print("  The joint optimum resolves faster than the profile every prior")
+    print("  milestone used, which leaves the window with room for a SECOND")
+    print("  attempt if the first fails. Since the fee is refunded only on")
+    print("  the attempt that pays out, a retry costs a full fee - so this")
+    print("  is a real decision, not free upside.")
+    print()
+    print("  Days a phase-one attempt occupies, pass or fail (the mean, not")
+    print(
+        f"  the winners' median):  "
+        f"{best_joint.mean_days_to_resolve_phase1:.1f} trading days"
+    )
+    median_path = best_joint.days or 0
+    print(f"  Days a WINNING path occupies, all three stages: {median_path}")
+    print(f"  Window budget:                                  {TRADING_DAYS_IN_WINDOW}")
+    print()
+    print("  ATTEMPTS THAT FIT. A failed attempt is re-entered the next day,")
+    print("  and the retry needs a full winning path in what remains.")
+    retries: list[dict[str, object]] = []
+    spent = 0.0
+    p_none = 1.0
+    attempt = 0
+    while True:
+        attempt += 1
+        remaining = TRADING_DAYS_IN_WINDOW - spent
+        if remaining < median_path:
+            print(
+                f"      attempt {attempt}: {remaining:.1f} days left, a "
+                f"winning path needs {median_path} - DOES NOT FIT"
+            )
+            break
+        p_none *= 1.0 - best_joint.p_payout_net
+        retries.append(
+            {
+                "attempt": attempt,
+                "days_remaining_at_start": round(remaining, 1),
+                "cumulative_p_at_least_one": round(1.0 - p_none, 5),
+                "cumulative_fee_at_540": attempt * 540,
+            }
+        )
+        print(
+            f"      attempt {attempt}: {remaining:.1f} days left, "
+            f"P(at least one payout so far) {1 - p_none:.4f}, "
+            f"fees paid {attempt * 540:,}"
+        )
+        spent += best_joint.mean_days_to_resolve_phase1
+    print()
+    print(f"  P(payout in 90 days), ONE attempt:  {best_joint.p_payout_net:.4f}")
+    print(f"  P(payout in 90 days), {len(retries)} attempts: {1 - p_none:.4f}")
+    print()
+    print("  TWO ASSUMPTIONS, BOTH STATED. Attempts are treated as")
+    print("  INDEPENDENT, which they are not if the trader's cost or")
+    print("  discipline is the thing failing them - the correlation runs")
+    print("  against the retry. And a failed attempt is charged the MEAN")
+    print("  phase-one resolve time, which understates the attempts that")
+    print("  fail in phase two or in the funded stage. Both push the true")
+    print("  figure BELOW the one above, so read it as a ceiling.")
+    print()
+    ev_multi = (1 - p_none) * best_joint.payout_value - sum(
+        (1 - best_joint.p_payout_net) ** i * float(AGGREGATOR_FEE)
+        for i in range(len(retries))
+    )
+    print(f"  EV of the multi-attempt programme at a 540 fee: {ev_multi:,.0f}")
+    print("  (each retry's fee is paid only if the previous attempt failed,")
+    print("   and the final fee comes back with the payout that arrives)")
+    result["retries"] = {
+        "attempts_that_fit": len(retries),
+        "schedule": retries,
+        "p_payout_one_attempt": best_joint.p_payout_net,
+        "p_payout_all_attempts": round(1.0 - p_none, 5),
+        "ev_multi_attempt_at_aggregator_fee": round(ev_multi, 2),
+        "assumptions": (
+            "attempts independent (optimistic if the trader is the cause "
+            "of failure); a failure charged the MEAN phase-one resolve "
+            "time (optimistic for failures later in the chain)",
         ),
     }
 

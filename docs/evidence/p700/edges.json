@@ -28,7 +28,9 @@
    "instrument_class": "MACRO",
    "needs_overnight": true,
    "ftmo_permits": true,
-   "aurum_has_data": true
+   "aurum_has_data": true,
+   "directional": true,
+   "harvest_structure": "directional stop-and-target"
   },
   {
    "name": "Pre-FOMC announcement drift",
@@ -42,7 +44,9 @@
    "instrument_class": "MACRO",
    "needs_overnight": true,
    "ftmo_permits": true,
-   "aurum_has_data": false
+   "aurum_has_data": false,
+   "directional": true,
+   "harvest_structure": "directional stop-and-target"
   },
   {
    "name": "Market intraday momentum",
@@ -56,7 +60,9 @@
    "instrument_class": "ANY",
    "needs_overnight": false,
    "ftmo_permits": true,
-   "aurum_has_data": false
+   "aurum_has_data": false,
+   "directional": true,
+   "harvest_structure": "directional stop-and-target"
   },
   {
    "name": "Currency carry",
@@ -70,21 +76,25 @@
    "instrument_class": "MACRO",
    "needs_overnight": true,
    "ftmo_permits": true,
-   "aurum_has_data": true
+   "aurum_has_data": true,
+   "directional": true,
+   "harvest_structure": "directional carry position"
   },
   {
    "name": "Scheduled macro release reaction",
    "citation": "Aurum M108/M109, docs/evidence/m108 and m109 - measured in this repository, not imported",
    "sample": "87 08:30 ET US releases against BTC/USD; 28 tier-A releases against EUR/USD, train and test windows separated",
-   "reported": "peak excess move 2.11 control sigma at 1 minute, empirical p at the rotation floor; survives the milestone's own Bonferroni bar - the ONLY result in this repository that does",
-   "challenge": "M109 graded the effect DECAYING, with a measured half-life of 6.3 minutes in tier A and 10.6 minutes on the BTC cell",
-   "expectancy_r": 0.3,
-   "conversion": "2.11 control sigma at peak, of which a manual execution capturing the move from minute 1 to minute 3 retains roughly one half-life; taken against a stop at one control sigma, and rounded DOWN heavily for slippage into a moving market",
-   "trades_per_window": 22.0,
+   "reported": "one-minute ABSOLUTE volatility raised 2.0x to 4.1x against the same clock time on release-free days, half-lives 3.3 to 10.6 minutes; survives the milestone's own Bonferroni bar - the ONLY result in this repository that does",
+   "challenge": "M108 itself: 'Magnitude is elevated; direction is not predictable. The drift-adjusted SIGNED excess at one minute is -0.05, +0.82, -0.28 and -1.22 bps, essentially zero, against absolute moves of 3.8 to 12.0 bps.' M109 then graded the effect DECAYING, half-life 6.3 minutes in tier A",
+   "expectancy_r": 0.0,
+   "conversion": "M108's drift-adjusted signed excess at one minute, taken directly: -0.05 to +0.82 bps against absolute moves of 3.8 to 12.0 bps, which is zero directional expectancy to the precision the study resolves",
+   "trades_per_window": 21.0,
    "instrument_class": "MACRO",
    "needs_overnight": false,
    "ftmo_permits": true,
-   "aurum_has_data": true
+   "aurum_has_data": true,
+   "directional": false,
+   "harvest_structure": "long straddle or strangle - long vol, flat delta"
   }
  ],
  "feasibility": [
@@ -97,13 +107,16 @@
    "pass_probability": 0.2522,
    "zero_edge_reference": 0.2486,
    "lift_over_zero_edge": 0.003599999999999992,
+   "lift_standard_error": 0.0043323965654127276,
+   "lift_is_resolvable": false,
    "expired_share": 0.5405,
    "losses_to_bust": 10.0,
    "clears_mve": true,
+   "directional": true,
    "ftmo_permits": true,
    "aurum_has_data": true,
-   "verdict": "FEASIBLE",
-   "binding_constraint": "none found"
+   "verdict": "NOT RESOLVABLE",
+   "binding_constraint": "lift +0.0036 against a two-sigma Monte Carlo band of 0.0087: not separable from the zero-edge control at 20,000 paths"
   },
   {
    "name": "Pre-FOMC announcement drift",
@@ -114,13 +127,16 @@
    "pass_probability": 0.0,
    "zero_edge_reference": 0.0,
    "lift_over_zero_edge": 0.0,
+   "lift_standard_error": 0.0,
+   "lift_is_resolvable": false,
    "expired_share": 1.0,
    "losses_to_bust": 40.0,
    "clears_mve": true,
+   "directional": true,
    "ftmo_permits": true,
    "aurum_has_data": false,
    "verdict": "INFEASIBLE",
-   "binding_constraint": "only 2 firings in the window; pass probability 0.0000 even at the best allowed sizing"
+   "binding_constraint": "only 2 firings in the window; pass probability 0.0000 even at the best allowed sizing, with 100.0% of paths unresolved when the window closes"
   },
   {
    "name": "Market intraday momentum",
@@ -131,9 +147,12 @@
    "pass_probability": 0.3901,
    "zero_edge_reference": 0.35155,
    "lift_over_zero_edge": 0.03855000000000003,
+   "lift_standard_error": 0.004826409573896521,
+   "lift_is_resolvable": true,
    "expired_share": 0.3161,
    "losses_to_bust": 10.0,
    "clears_mve": true,
+   "directional": true,
    "ftmo_permits": true,
    "aurum_has_data": false,
    "verdict": "UNTESTABLE",
@@ -148,92 +167,98 @@
    "pass_probability": 0.0197,
    "zero_edge_reference": 0.0178,
    "lift_over_zero_edge": 0.001899999999999999,
+   "lift_standard_error": 0.001356375132476263,
+   "lift_is_resolvable": false,
    "expired_share": 0.9803,
    "losses_to_bust": 10.0,
    "clears_mve": true,
+   "directional": true,
    "ftmo_permits": true,
    "aurum_has_data": true,
    "verdict": "INFEASIBLE",
-   "binding_constraint": "only 9 firings in the window; pass probability 0.0197 even at the best allowed sizing"
+   "binding_constraint": "only 9 firings in the window; pass probability 0.0197 even at the best allowed sizing, with 98.0% of paths unresolved when the window closes"
   },
   {
    "name": "Scheduled macro release reaction",
-   "expectancy_r": 0.3,
-   "haircut_expectancy_r": 0.126,
-   "trades_per_window": 22.0,
+   "expectancy_r": 0.0,
+   "haircut_expectancy_r": 0.0,
+   "trades_per_window": 21.0,
    "best_risk_pct": "0.01",
-   "pass_probability": 0.2264,
-   "zero_edge_reference": 0.12585,
-   "lift_over_zero_edge": 0.10055,
-   "expired_share": 0.7366,
+   "pass_probability": 0.11635,
+   "zero_edge_reference": 0.11635,
+   "lift_over_zero_edge": 0.0,
+   "lift_standard_error": 0.003206441602462144,
+   "lift_is_resolvable": false,
+   "expired_share": 0.8077,
    "losses_to_bust": 10.0,
    "clears_mve": true,
+   "directional": false,
    "ftmo_permits": true,
    "aurum_has_data": true,
-   "verdict": "FEASIBLE",
-   "binding_constraint": "none found"
+   "verdict": "BLOCKED",
+   "binding_constraint": "the effect is on ABSOLUTE moves, so harvesting it needs a long straddle or strangle - long vol, flat delta, and FTMO's 2-Step is forex and CFDs with no listed options"
   }
  ],
- "feasible_with_data": [
-  "Time-series momentum",
-  "Scheduled macro release reaction"
- ],
+ "feasible_with_data": [],
  "feasible_without_data": [
   "Market intraday momentum"
  ],
  "binding_constraint": "trade frequency, not effect size",
  "largest_lift": {
-  "name": "Scheduled macro release reaction",
-  "expectancy_r": 0.3,
-  "haircut_expectancy_r": 0.126,
-  "trades_per_window": 22.0,
+  "name": "Market intraday momentum",
+  "expectancy_r": 0.05,
+  "haircut_expectancy_r": 0.021,
+  "trades_per_window": 64.0,
   "best_risk_pct": "0.01",
-  "pass_probability": 0.2264,
-  "zero_edge_reference": 0.12585,
-  "lift_over_zero_edge": 0.10055,
-  "expired_share": 0.7366,
+  "pass_probability": 0.3901,
+  "zero_edge_reference": 0.35155,
+  "lift_over_zero_edge": 0.03855000000000003,
+  "lift_standard_error": 0.004826409573896521,
+  "lift_is_resolvable": true,
+  "expired_share": 0.3161,
   "losses_to_bust": 10.0,
   "clears_mve": true,
+  "directional": true,
   "ftmo_permits": true,
-  "aurum_has_data": true,
-  "verdict": "FEASIBLE",
-  "binding_constraint": "none found"
+  "aurum_has_data": false,
+  "verdict": "UNTESTABLE",
+  "binding_constraint": "no data held to verify it first"
  },
  "conversion_sensitivity": [
   {
-   "edge": "Scheduled macro release reaction",
+   "edge": "Release reaction IF made directional",
    "pre_haircut_r": 0.05,
    "post_haircut_r": 0.021,
-   "pass_probability": 0.1405,
-   "lift": 0.0147
+   "pass_probability": 0.129,
+   "lift": 0.0127
   },
   {
-   "edge": "Scheduled macro release reaction",
+   "edge": "Release reaction IF made directional",
    "pre_haircut_r": 0.1,
    "post_haircut_r": 0.042,
-   "pass_probability": 0.1538,
-   "lift": 0.028
+   "pass_probability": 0.1424,
+   "lift": 0.026
   },
   {
-   "edge": "Scheduled macro release reaction",
+   "edge": "Release reaction IF made directional",
    "pre_haircut_r": 0.2,
    "post_haircut_r": 0.084,
-   "pass_probability": 0.1875,
-   "lift": 0.0616
+   "pass_probability": 0.1759,
+   "lift": 0.0596
   },
   {
-   "edge": "Scheduled macro release reaction",
+   "edge": "Release reaction IF made directional",
    "pre_haircut_r": 0.3,
    "post_haircut_r": 0.126,
-   "pass_probability": 0.2264,
-   "lift": 0.1006
+   "pass_probability": 0.2107,
+   "lift": 0.0944
   },
   {
-   "edge": "Scheduled macro release reaction",
+   "edge": "Release reaction IF made directional",
    "pre_haircut_r": 0.45,
    "post_haircut_r": 0.189,
-   "pass_probability": 0.2902,
-   "lift": 0.1644
+   "pass_probability": 0.2671,
+   "lift": 0.1507
   },
   {
    "edge": "Market intraday momentum",

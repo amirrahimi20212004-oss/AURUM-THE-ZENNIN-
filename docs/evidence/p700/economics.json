@@ -23,6 +23,7 @@
    "days_funded": 10,
    "days_total": 58,
    "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 47.22765,
    "p_payout_gross": 0.075177602262,
    "p_payout_net": 0.0666049194495752,
    "payout_value": 800.0,
@@ -40,6 +41,7 @@
    "days_funded": 10,
    "days_total": 58,
    "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 47.22765,
    "p_payout_gross": 0.054298366794000005,
    "p_payout_net": 0.04810659342331684,
    "payout_value": 1600.0,
@@ -57,6 +59,7 @@
    "days_funded": 10,
    "days_total": 58,
    "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 47.22765,
    "p_payout_gross": 0.050612584596,
    "p_payout_net": 0.04484110983485506,
    "payout_value": 2400.0,
@@ -74,6 +77,7 @@
    "days_funded": 10,
    "days_total": 58,
    "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 47.22765,
    "p_payout_gross": 0.022979513592,
    "p_payout_net": 0.02035910438392931,
    "payout_value": 4000.0,
@@ -91,6 +95,7 @@
    "days_funded": 10,
    "days_total": 57,
    "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 46.85295,
    "p_payout_gross": 0.108264413578125,
    "p_payout_net": 0.09591876208682201,
    "payout_value": 800.0,
@@ -108,6 +113,7 @@
    "days_funded": 10,
    "days_total": 57,
    "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 46.85295,
    "p_payout_gross": 0.08121430985062499,
    "p_payout_net": 0.07195324675163178,
    "payout_value": 1600.0,
@@ -125,6 +131,7 @@
    "days_funded": 10,
    "days_total": 57,
    "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 46.85295,
    "p_payout_gross": 0.075696202465625,
    "p_payout_net": 0.06706438242457934,
    "payout_value": 2400.0,
@@ -142,6 +149,7 @@
    "days_funded": 10,
    "days_total": 57,
    "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 46.85295,
    "p_payout_gross": 0.037666771673124995,
    "p_payout_net": 0.033371539098449664,
    "payout_value": 4000.0,
@@ -269,6 +277,7 @@
    "days_funded": 10,
    "days_total": 58,
    "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 47.22765,
    "p_payout_gross": 0.022979513592,
    "p_payout_net": 0.02035910438392931,
    "payout_value": 4000.0,
@@ -287,8 +296,11 @@
     "breakeven_fee": 0.0,
     "ev_at_aggregator_fee": -540.0,
     "days": null,
+    "mean_days_to_resolve_phase1": 63.99,
     "p_phase1": 0.0007,
-    "median_days_phase1": 59
+    "median_days_phase1": 59,
+    "median_days_phase2": null,
+    "median_days_funded": null
    },
    {
     "payout_target_pct": "0.01",
@@ -300,8 +312,11 @@
     "breakeven_fee": 0.0,
     "ev_at_aggregator_fee": -540.0,
     "days": null,
+    "mean_days_to_resolve_phase1": 62.93,
     "p_phase1": 0.0355,
-    "median_days_phase1": 50
+    "median_days_phase1": 50,
+    "median_days_phase2": 12,
+    "median_days_funded": null
    },
    {
     "payout_target_pct": "0.01",
@@ -313,8 +328,11 @@
     "breakeven_fee": 0.0,
     "ev_at_aggregator_fee": -540.0,
     "days": null,
+    "mean_days_to_resolve_phase1": 58.11,
     "p_phase1": 0.1278,
-    "median_days_phase1": 43
+    "median_days_phase1": 43,
+    "median_days_phase2": 13,
+    "median_days_funded": null
    },
    {
     "payout_target_pct": "0.01",
@@ -326,8 +344,11 @@
     "breakeven_fee": 0.0,
     "ev_at_aggregator_fee": -540.0,
     "days": null,
+    "mean_days_to_resolve_phase1": 61.68,
     "p_phase1": 0.0674,
-    "median_days_phase1": 47
+    "median_days_phase1": 47,
+    "median_days_phase2": 13,
+    "median_days_funded": null
    },
    {
     "payout_target_pct": "0.01",
@@ -339,8 +360,11 @@
     "breakeven_fee": 57.09,
     "ev_at_aggregator_fee": -450.75,
     "days": 58,
+    "mean_days_to_resolve_phase1": 47.23,
     "p_phase1": 0.2823,
-    "median_days_phase1": 34
+    "median_days_phase1": 34,
+    "median_days_phase2": 14,
+    "median_days_funded": 10
    },
    {
     "payout_target_pct": "0.01",
@@ -352,8 +376,11 @@
     "breakeven_fee": 150.87,
     "ev_at_aggregator_fee": -327.39,
     "days": 46,
+    "mean_days_to_resolve_phase1": 32.67,
     "p_phase1": 0.4083,
-    "median_days_phase1": 24
+    "median_days_phase1": 24,
+    "median_days_phase2": 12,
+    "median_days_funded": 10
    },
    {
     "payout_target_pct": "0.01",
@@ -365,8 +392,11 @@
     "breakeven_fee": 117.59,
     "ev_at_aggregator_fee": -368.28,
     "days": 50,
+    "mean_days_to_resolve_phase1": 42.63,
     "p_phase1": 0.3515,
-    "median_days_phase1": 29
+    "median_days_phase1": 29,
+    "median_days_phase2": 11,
+    "median_days_funded": 10
    },
    {
     "payout_target_pct": "0.01",
@@ -378,8 +408,11 @@
     "breakeven_fee": 183.07,
     "ev_at_aggregator_fee": -290.46,
     "days": 34,
+    "mean_days_to_resolve_phase1": 21.63,
     "p_phase1": 0.4507,
-    "median_days_phase1": 17
+    "median_days_phase1": 17,
+    "median_days_phase2": 7,
+    "median_days_funded": 10
    },
    {
     "payout_target_pct": "0.01",
@@ -391,8 +424,11 @@
     "breakeven_fee": 41.59,
     "ev_at_aggregator_fee": -473.78,
     "days": 20,
+    "mean_days_to_resolve_phase1": 5.72,
     "p_phase1": 0.2371,
-    "median_days_phase1": 6
+    "median_days_phase1": 6,
+    "median_days_phase2": 4,
+    "median_days_funded": 10
    },
    {
     "payout_target_pct": "0.01",
@@ -404,8 +440,11 @@
     "breakeven_fee": 171.03,
     "ev_at_aggregator_fee": -303.98,
     "days": 26,
+    "mean_days_to_resolve_phase1": 14.11,
     "p_phase1": 0.4627,
-    "median_days_phase1": 10
+    "median_days_phase1": 10,
+    "median_days_phase2": 6,
+    "median_days_funded": 10
    },
    {
     "payout_target_pct": "0.01",
@@ -417,8 +456,11 @@
     "breakeven_fee": 13.22,
     "ev_at_aggregator_fee": -518.22,
     "days": 18,
+    "mean_days_to_resolve_phase1": 2.78,
     "p_phase1": 0.1746,
-    "median_days_phase1": 4
+    "median_days_phase1": 4,
+    "median_days_phase2": 4,
+    "median_days_funded": 10
    },
    {
     "payout_target_pct": "0.01",
@@ -430,8 +472,11 @@
     "breakeven_fee": 2.94,
     "ev_at_aggregator_fee": -535.1,
     "days": 18,
+    "mean_days_to_resolve_phase1": 2.1,
     "p_phase1": 0.0943,
-    "median_days_phase1": 4
+    "median_days_phase1": 4,
+    "median_days_phase2": 4,
+    "median_days_funded": 10
    }
   ],
   "best": {
@@ -444,8 +489,11 @@
    "breakeven_fee": 183.07,
    "ev_at_aggregator_fee": -290.46,
    "days": 34,
+   "mean_days_to_resolve_phase1": 21.63,
    "p_phase1": 0.4507,
-   "median_days_phase1": 17
+   "median_days_phase1": 17,
+   "median_days_phase2": 7,
+   "median_days_funded": 10
   },
   "worst": {
    "payout_target_pct": "0.01",
@@ -457,8 +505,11 @@
    "breakeven_fee": 0.0,
    "ev_at_aggregator_fee": -540.0,
    "days": null,
+   "mean_days_to_resolve_phase1": 63.99,
    "p_phase1": 0.0007,
-   "median_days_phase1": 59
+   "median_days_phase1": 59,
+   "median_days_phase2": null,
+   "median_days_funded": null
   },
   "span_on_p_payout": 0.18622,
   "edge_lever_for_comparison": 0.02931,
@@ -476,8 +527,11 @@
     "breakeven_fee": 183.07,
     "ev_at_aggregator_fee": -290.46,
     "days": 34,
+    "mean_days_to_resolve_phase1": 21.63,
     "p_phase1": 0.4507,
-    "median_days_phase1": 17
+    "median_days_phase1": 17,
+    "median_days_phase2": 7,
+    "median_days_funded": 10
    },
    {
     "payout_target_pct": "0.02",
@@ -489,8 +543,11 @@
     "breakeven_fee": 366.14,
     "ev_at_aggregator_fee": -141.49,
     "days": 34,
+    "mean_days_to_resolve_phase1": 21.63,
     "p_phase1": 0.4507,
-    "median_days_phase1": 17
+    "median_days_phase1": 17,
+    "median_days_phase2": 7,
+    "median_days_funded": 10
    },
    {
     "payout_target_pct": "0.03",
@@ -502,8 +559,11 @@
     "breakeven_fee": 538.61,
     "ev_at_aggregator_fee": -1.14,
     "days": 34,
+    "mean_days_to_resolve_phase1": 21.63,
     "p_phase1": 0.4507,
-    "median_days_phase1": 17
+    "median_days_phase1": 17,
+    "median_days_phase2": 7,
+    "median_days_funded": 10
    },
    {
     "payout_target_pct": "0.05",
@@ -515,8 +575,11 @@
     "breakeven_fee": 719.2,
     "ev_at_aggregator_fee": 151.89,
     "days": 34,
+    "mean_days_to_resolve_phase1": 21.63,
     "p_phase1": 0.4507,
-    "median_days_phase1": 17
+    "median_days_phase1": 17,
+    "median_days_phase2": 7,
+    "median_days_funded": 10
    }
   ],
   "best": {
@@ -529,8 +592,11 @@
    "breakeven_fee": 719.2,
    "ev_at_aggregator_fee": 151.89,
    "days": 34,
+   "mean_days_to_resolve_phase1": 21.63,
    "p_phase1": 0.4507,
-   "median_days_phase1": 17
+   "median_days_phase1": 17,
+   "median_days_phase2": 7,
+   "median_days_funded": 10
   },
   "zero_edge_breaks_even": true
  },
@@ -655,5 +721,28 @@
   ],
   "grade": "UNKNOWN - no measured cost from any venue",
   "p600_voi": "P600 listed 'what is the true cost per trade at a real broker' as one of two uncertainties that change an action; this is that uncertainty, quantified"
+ },
+ "retries": {
+  "attempts_that_fit": 2,
+  "schedule": [
+   {
+    "attempt": 1,
+    "days_remaining_at_start": 64.0,
+    "cumulative_p_at_least_one": 0.1524,
+    "cumulative_fee_at_540": 540
+   },
+   {
+    "attempt": 2,
+    "days_remaining_at_start": 42.4,
+    "cumulative_p_at_least_one": 0.28157,
+    "cumulative_fee_at_540": 1080
+   }
+  ],
+  "p_payout_one_attempt": 0.1524,
+  "p_payout_all_attempts": 0.28157,
+  "ev_multi_attempt_at_aggregator_fee": 128.59,
+  "assumptions": [
+   "attempts independent (optimistic if the trader is the cause of failure); a failure charged the MEAN phase-one resolve time (optimistic for failures later in the chain)"
+  ]
  }
 }
