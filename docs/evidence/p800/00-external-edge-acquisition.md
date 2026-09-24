@@ -4,6 +4,7 @@
 **Question:** what should Amir trade tomorrow, where, and what is the probability of a first payout inside 90 days?
 **Scripts:** [`census.py`](../../../apps/core/scripts/research/p800/census.py), [`firms.py`](../../../apps/core/scripts/research/p800/firms.py), [`survival.py`](../../../apps/core/scripts/research/p800/survival.py), [`blueprint.py`](../../../apps/core/scripts/research/p800/blueprint.py)
 **Raw output:** [`census.json`](census.json), [`firms.json`](firms.json), [`survival.json`](survival.json), [`blueprint.json`](blueprint.json)
+**Report:** [One Cell Of Fifteen](https://claude.ai/artifact/1nMK5mkyVWDaMtafb9Szjn)
 **Supersedes:** [P700](../p700/00-capital-acquisition-reset.md)'s firm choice, on evidence P700 did not have
 
 > ## The six answers
