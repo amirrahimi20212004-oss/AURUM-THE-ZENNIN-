@@ -1,0 +1,387 @@
+{
+ "edges": [
+  {
+   "name": "Time-series momentum / trend following",
+   "family": "Trend",
+   "source": "Moskowitz, Ooi & Pedersen (2012) JFE 104(2):228-250; Hurst, Ooi & Pedersen (2017) JPM 44(1):15-29",
+   "published": 2012,
+   "asset_classes": "futures: commodities, equity indices, bonds, FX",
+   "holding_period": "1-12 months",
+   "firings_per_90d": 3.0,
+   "sharpe": "UNKNOWN - not retrieved from the papers",
+   "max_drawdown": "UNKNOWN",
+   "replication": "67 markets, 1880-2016, positive in EVERY decade; the deepest out-of-sample record of any family here",
+   "failure_modes": "whipsaws at trend turns; long flat periods",
+   "decay": "MEDIUM",
+   "crowding": "HIGH",
+   "capacity": "HIGH",
+   "replication_quality": "HIGH",
+   "strength_today": "MODERATE",
+   "environments": [
+    {
+     "dimension": "MACRO",
+     "state": "equity/bond crisis drawdown",
+     "direction": "FAVOURS",
+     "grade": "DOCUMENTED",
+     "source": "Hurst, Ooi & Pedersen (2017): positive in 8 of the 10 largest 60/40 drawdowns of the century"
+    },
+    {
+     "dimension": "TREND",
+     "state": "persistent directional moves",
+     "direction": "FAVOURS",
+     "grade": "INFERRED",
+     "source": "the strategy IS the conditional; no separate paper measures trend-regime conditioning of trend following"
+    },
+    {
+     "dimension": "VOLATILITY",
+     "state": "rising volatility",
+     "direction": "FAVOURS",
+     "grade": "FOLKLORE",
+     "source": "widely repeated in CTA marketing; no measurement located"
+    }
+   ]
+  },
+  {
+   "name": "Cross-sectional momentum",
+   "family": "Momentum",
+   "source": "Jegadeesh & Titman (1993) JF 48(1):65-91",
+   "published": 1993,
+   "asset_classes": "single-name equities, hundreds of names required",
+   "holding_period": "3-12 months",
+   "firings_per_90d": 3.0,
+   "sharpe": "UNKNOWN",
+   "max_drawdown": "severe and documented",
+   "replication": "among the most replicated results in finance",
+   "failure_modes": "crashes after market bottoms; crowding",
+   "decay": "HIGH",
+   "crowding": "HIGH",
+   "capacity": "HIGH",
+   "replication_quality": "HIGH",
+   "strength_today": "MODERATE",
+   "environments": [
+    {
+     "dimension": "MACRO",
+     "state": "panic state: 2-year market return negative AND contemporaneous return positive",
+     "direction": "HURTS",
+     "grade": "DOCUMENTED",
+     "source": "Daniel & Moskowitz (2016) JFE 122:221-247: 14 of the 15 worst momentum returns occurred in exactly this state, and crashes are PARTLY FORECASTABLE"
+    },
+    {
+     "dimension": "VOLATILITY",
+     "state": "high market volatility",
+     "direction": "HURTS",
+     "grade": "DOCUMENTED",
+     "source": "Daniel & Moskowitz (2016): crashes occur when market volatility is high"
+    }
+   ]
+  },
+  {
+   "name": "Currency carry",
+   "family": "Carry",
+   "source": "Brunnermeier, Nagel & Pedersen (2009) NBER Macro Annual 23",
+   "published": 2009,
+   "asset_classes": "G10 FX; available as CME currency futures",
+   "holding_period": "weeks to months",
+   "firings_per_90d": 3.0,
+   "sharpe": "0.57 full-sample post-2008 (retrieved)",
+   "max_drawdown": "-20% in 2008 alone (retrieved)",
+   "replication": "extensively replicated across currency universes",
+   "failure_modes": "strongly negative skew; crash risk",
+   "decay": "HIGH",
+   "crowding": "HIGH",
+   "capacity": "HIGH",
+   "replication_quality": "HIGH",
+   "strength_today": "WEAK",
+   "environments": [
+    {
+     "dimension": "LIQUIDITY",
+     "state": "funding liquidity tightening",
+     "direction": "HURTS",
+     "grade": "DOCUMENTED",
+     "source": "Brunnermeier, Nagel & Pedersen (2009): carry unwinds are triggered by funding constraints, and returns are negatively skewed for that reason"
+    },
+    {
+     "dimension": "CORRELATION",
+     "state": "risk-off, correlations to one",
+     "direction": "HURTS",
+     "grade": "INFERRED",
+     "source": "the unwind mechanism implies it; measured indirectly"
+    }
+   ]
+  },
+  {
+   "name": "Volatility risk premium",
+   "family": "Volatility",
+   "source": "Bakshi & Kapadia (2003) RFS 16(2); Carr & Wu (2009) RFS 22(3)",
+   "published": 2003,
+   "asset_classes": "listed options and variance swaps",
+   "holding_period": "days to one month",
+   "firings_per_90d": 3.0,
+   "sharpe": "UNKNOWN",
+   "max_drawdown": "catastrophic left tail by construction",
+   "replication": "confirmed on indices; contested on single names",
+   "failure_modes": "short a large left tail, which a fixed drawdown limit cannot survive",
+   "decay": "HIGH",
+   "crowding": "HIGH",
+   "capacity": "MEDIUM",
+   "replication_quality": "MEDIUM",
+   "strength_today": "WEAK",
+   "environments": [
+    {
+     "dimension": "VOLATILITY",
+     "state": "elevated implied volatility",
+     "direction": "FAVOURS",
+     "grade": "INFERRED",
+     "source": "the premium is the gap between implied and realised; a wider gap is a larger premium, but the tail widens with it"
+    },
+    {
+     "dimension": "VOLATILITY",
+     "state": "volatility spike",
+     "direction": "HURTS",
+     "grade": "DOCUMENTED",
+     "source": "the left-tail loss IS the risk being compensated; the Chicago Fed (WP 2025-17) documents the premium's decline"
+    }
+   ]
+  },
+  {
+   "name": "Short-term reversal",
+   "family": "Reversal",
+   "source": "Jegadeesh (1990) JF 45(3):881-898; Lehmann (1990) QJE 105(1)",
+   "published": 1990,
+   "asset_classes": "single-name equities",
+   "holding_period": "1 week to 1 month",
+   "firings_per_90d": 13.0,
+   "sharpe": "about 2%/month gross in the original",
+   "max_drawdown": "UNKNOWN",
+   "replication": "replicated at weekly and monthly horizons",
+   "failure_modes": "consumed by transaction costs; concentrated in illiquid names",
+   "decay": "HIGH",
+   "crowding": "HIGH",
+   "capacity": "LOW",
+   "replication_quality": "MEDIUM",
+   "strength_today": "WEAK",
+   "environments": [
+    {
+     "dimension": "LIQUIDITY",
+     "state": "liquidity provision is scarce",
+     "direction": "FAVOURS",
+     "grade": "DOCUMENTED",
+     "source": "New York Fed Staff Report 513 decomposes the effect and attributes much of it to compensation for providing liquidity rather than to mispricing"
+    }
+   ]
+  },
+  {
+   "name": "Market intraday momentum",
+   "family": "Intraday",
+   "source": "Gao, Han, Li & Zhou (2018) JFE 129(2):394-414",
+   "published": 2018,
+   "asset_classes": "equity index ETFs and futures",
+   "holding_period": "one session",
+   "firings_per_90d": 64.0,
+   "sharpe": "UNKNOWN - the paper reports significance, not per-trade R",
+   "max_drawdown": "UNKNOWN",
+   "replication": "ten further ETFs inside the original; no independent out-of-sample replication located",
+   "failure_modes": "concentrates where the spread is widest",
+   "decay": "MEDIUM",
+   "crowding": "MEDIUM",
+   "capacity": "HIGH",
+   "replication_quality": "LOW",
+   "strength_today": "WEAK",
+   "environments": [
+    {
+     "dimension": "VOLATILITY",
+     "state": "high-volatility days",
+     "direction": "FAVOURS",
+     "grade": "DOCUMENTED",
+     "source": "Gao, Han, Li & Zhou (2018) state the predictability is stronger on more volatile days"
+    },
+    {
+     "dimension": "LIQUIDITY",
+     "state": "high-volume days",
+     "direction": "FAVOURS",
+     "grade": "DOCUMENTED",
+     "source": "same paper: stronger on higher volume days"
+    },
+    {
+     "dimension": "MACRO",
+     "state": "major macroeconomic release days",
+     "direction": "FAVOURS",
+     "grade": "DOCUMENTED",
+     "source": "same paper: stronger on major macro news release days"
+    },
+    {
+     "dimension": "MACRO",
+     "state": "recession",
+     "direction": "FAVOURS",
+     "grade": "DOCUMENTED",
+     "source": "same paper: stronger on recession days"
+    }
+   ]
+  },
+  {
+   "name": "Pre-FOMC announcement drift",
+   "family": "Event",
+   "source": "Lucca & Moench (2015) JF 70(1):329-371",
+   "published": 2015,
+   "asset_classes": "equity index futures",
+   "holding_period": "24 hours",
+   "firings_per_90d": 2.0,
+   "sharpe": "+49 bps per event in the original sample",
+   "max_drawdown": "UNKNOWN",
+   "replication": "replicated in other international indices",
+   "failure_modes": "arbitraged away after publication",
+   "decay": "HIGH",
+   "crowding": "HIGH",
+   "capacity": "HIGH",
+   "replication_quality": "HIGH",
+   "strength_today": "DEAD",
+   "environments": [
+    {
+     "dimension": "MACRO",
+     "state": "the 24 hours before a scheduled FOMC announcement",
+     "direction": "FAVOURS",
+     "grade": "DOCUMENTED",
+     "source": "Lucca & Moench (2015). Kurov, Halova Wolfe & Gilbert (2021) FRL 40 then measured it gone after 2015-2016"
+    }
+   ]
+  },
+  {
+   "name": "Scheduled macro release volatility expansion",
+   "family": "Event",
+   "source": "Aurum M108/M109 - measured here, not imported",
+   "published": 2026,
+   "asset_classes": "FX, gold, crypto; expressible in CME FX futures",
+   "holding_period": "1-60 minutes",
+   "firings_per_90d": 21.0,
+   "sharpe": "n/a - a volatility effect, not a return effect",
+   "max_drawdown": "n/a",
+   "replication": "alive in every measured half-year on four instruments, and fading in all four",
+   "failure_modes": "NO DIRECTIONAL CONTENT; needs a long-vol flat-delta structure that no ranked firm offers",
+   "decay": "HIGH",
+   "crowding": "LOW",
+   "capacity": "UNKNOWN",
+   "replication_quality": "HIGH",
+   "strength_today": "STRONG",
+   "environments": [
+    {
+     "dimension": "VOLATILITY",
+     "state": "high trailing volatility",
+     "direction": "FAVOURS",
+     "grade": "DOCUMENTED",
+     "source": "M109 phase2_regimes: HIGH alive and LOW dead on all four instruments. P801's sign test puts that at p=0.1250 against a family bar of 0.0167 -- SUGGESTIVE, NOT CERTIFIED, and the design's p floor is 0.1250"
+    },
+    {
+     "dimension": "TREND",
+     "state": "either side",
+     "direction": "FAVOURS",
+     "grade": "FOLKLORE",
+     "source": "M109 splits 2-2 across instruments, which is what coin flips produce. There is no trend conditional here"
+    },
+    {
+     "dimension": "SESSION",
+     "state": "08:30 ET, the release minute",
+     "direction": "FAVOURS",
+     "grade": "DOCUMENTED",
+     "source": "M108: the peak is at the FIRST horizon measured and the half-life is 3.3 to 10.6 minutes"
+    }
+   ]
+  },
+  {
+   "name": "Betting against beta / low volatility",
+   "family": "Risk",
+   "source": "Frazzini & Pedersen (2014) JFE 111(1):1-25",
+   "published": 2014,
+   "asset_classes": "equities, bonds, futures",
+   "holding_period": "months",
+   "firings_per_90d": 3.0,
+   "sharpe": "UNKNOWN",
+   "max_drawdown": "UNKNOWN",
+   "replication": "replicated across asset classes in the original; construction contested by Novy-Marx & Velikov (2022)",
+   "failure_modes": "requires the leverage a drawdown-limited account cannot carry",
+   "decay": "MEDIUM",
+   "crowding": "HIGH",
+   "capacity": "HIGH",
+   "replication_quality": "MEDIUM",
+   "strength_today": "WEAK",
+   "environments": [
+    {
+     "dimension": "LIQUIDITY",
+     "state": "funding constraints tightening",
+     "direction": "HURTS",
+     "grade": "DOCUMENTED",
+     "source": "Frazzini & Pedersen (2014), prediction 3: when funding constraints tighten, the BAB return is low"
+    }
+   ]
+  },
+  {
+   "name": "Opening range breakout",
+   "family": "Intraday",
+   "source": "NO PRIMARY ACADEMIC SOURCE LOCATED",
+   "published": 0,
+   "asset_classes": "futures, FX",
+   "holding_period": "one session",
+   "firings_per_90d": 64.0,
+   "sharpe": "UNKNOWN",
+   "max_drawdown": "UNKNOWN",
+   "replication": "none located in a peer-reviewed venue",
+   "failure_modes": "UNKNOWN",
+   "decay": "MEDIUM",
+   "crowding": "MEDIUM",
+   "capacity": "HIGH",
+   "replication_quality": "LOW",
+   "strength_today": "WEAK",
+   "environments": [
+    {
+     "dimension": "VOLATILITY",
+     "state": "expanding ranges",
+     "direction": "FAVOURS",
+     "grade": "FOLKLORE",
+     "source": "universally asserted in practitioner material; no peer-reviewed measurement located for this milestone"
+    }
+   ]
+  },
+  {
+   "name": "Regime-switching allocation",
+   "family": "Meta",
+   "source": "Hamilton (1989) Econometrica 57(2):357-384, the Markov switching model this whole family descends from",
+   "published": 1989,
+   "asset_classes": "any",
+   "holding_period": "varies",
+   "firings_per_90d": 3.0,
+   "sharpe": "UNKNOWN",
+   "max_drawdown": "UNKNOWN",
+   "replication": "the econometric method is standard; its PROFITABILITY as an allocation rule is a separate and much weaker literature",
+   "failure_modes": "regimes are identified with a lag; a model fitted on history labels the past confidently and the present ambiguously",
+   "decay": "MEDIUM",
+   "crowding": "LOW",
+   "capacity": "HIGH",
+   "replication_quality": "MEDIUM",
+   "strength_today": "WEAK",
+   "environments": []
+  }
+ ],
+ "strength_counts": {
+  "MODERATE": 2,
+  "WEAK": 7,
+  "DEAD": 1,
+  "STRONG": 1
+ },
+ "dimensions": [
+  "VOLATILITY",
+  "TREND",
+  "CORRELATION",
+  "LIQUIDITY",
+  "MACRO",
+  "SESSION"
+ ],
+ "claim_grades": {
+  "DOCUMENTED": 14,
+  "INFERRED": 3,
+  "FOLKLORE": 3
+ },
+ "documented_density": 0.2121,
+ "documented_favours": 9,
+ "documented_hurts": 5,
+ "documented_favours_from_gao_2018": 4,
+ "note": "the literature's conditional evidence is better at saying when NOT to trade than when to trade"
+}
