@@ -4,18 +4,38 @@
 **Question:** does a portfolio of documented strategies materially beat a single one, for a funded-account payout inside 90 days?
 **Scripts:** [`portfolio.py`](../../../apps/core/scripts/research/p803/portfolio.py), [`coverage.py`](../../../apps/core/scripts/research/p803/coverage.py), [`stack.py`](../../../apps/core/scripts/research/p803/stack.py)
 **Raw output:** [`portfolio.json`](portfolio.json), [`coverage.json`](coverage.json), [`stack.json`](stack.json)
+**Report:** [As Good As The Best](https://claude.ai/artifact/8pWHh6RkYnWAcvCDFJfJ2D)
 **Leaves unchanged:** [P802](../p802/00-proven-edge-acquisition.md)'s decision to validate the ORB before deploying it
 
-> ## The answer, in two halves that point opposite ways
+> ## The answer: no, on two independent measurements
 >
-> **A portfolio would help, and the amount is measured.** Five
-> uncorrelated strategies sharing one account and one risk budget lift
-> payout probability from **0.7560 to 0.8985** — **+0.1425**, far outside
-> the ±0.0071 Monte Carlo band. Ten lift it to 0.9204.
+> **First, the encouraging half.** Five *equally good* uncorrelated
+> strategies sharing one account and one risk budget lift payout
+> probability from **0.7560 to 0.8985** — **+0.1425**, fourteen times the
+> ±0.0100 Monte Carlo band. Ten lift it to 0.9204.
 >
-> **Aurum cannot build one.** P802's screens returned **one** deployable
-> strategy from thirteen. And the reason is structural, not a gap in the
-> search:
+> **Then the half that ends it.** That sweep gave every leg the ORB's own
+> +0.13 R, which is not the realistic case — you add strategies *because*
+> the good one is already in, so additions are weaker by construction.
+> Diluted:
+>
+> | Additions | Book | P(payout) | vs solo |
+> |---|---|---|---|
+> | +0.13 R (×4) | 0.1300 | 0.8985 | **+0.1424** |
+> | +0.05 R (×4) | 0.0660 | 0.6922 | **−0.0638** |
+> | 0.00 R (×4) | 0.0260 | 0.5612 | **−0.1949** |
+> | −0.05 R (×4) | −0.0140 | 0.4216 | **−0.3344** |
+>
+> > **A portfolio helps only if every member is as good as the best
+> > member.** Diversification here does not buy robustness — it buys
+> > variance reduction, and variance reduction is worth less than the drift
+> > it dilutes. P802 found exactly **one** strategy with a computable
+> > expectancy at all, so every candidate addition is weaker by an
+> > *unknown* amount against a *measured* penalty for guessing wrong.
+>
+> **And even if dilution were free, there is nothing to diversify into.**
+> P802's screens returned one deployable strategy from thirteen, and the
+> reason is structural:
 >
 > > A strategy is uncorrelated with the ORB **because** it trades a
 > > different instrument at a different horizon — and trading a different
@@ -84,9 +104,31 @@ The same money spread more ways, not more money at work.
 | 10 | 0.0 | 0.316 | 0.0150 | 0.6832 | **0.9204** | +0.1644 |
 | 10 | 0.3 | 0.608 | 0.0150 | 0.4761 | 0.8634 | +0.1074 |
 
-**At ρ = 1 the gain is +0.011 — inside the noise.** That is the mechanism
-confirming itself: perfectly correlated strategies are one strategy in N
-pieces, and the diversification factor says so.
+**At ρ = 1 the gain falls to +0.011 — level with the ±0.0100 two-sigma
+band**, against +0.14 at ρ = 0. That is the mechanism confirming itself:
+perfectly correlated strategies are one strategy in N pieces, and the
+diversification factor says so.
+
+### And the headline does not survive dilution
+
+Every leg above carried +0.13 R. Holding leg 1 at +0.13 and weakening the
+rest:
+
+| N | Additions | Book | P(payout) | vs solo |
+|---|---|---|---|---|
+| 3 | +0.13 R | 0.1300 | 0.8206 | +0.0646 |
+| 3 | +0.05 R | 0.0767 | 0.7595 | +0.0035 |
+| 3 | 0.00 R | 0.0433 | 0.6982 | −0.0578 |
+| 3 | −0.05 R | 0.0100 | 0.6199 | −0.1361 |
+| 5 | +0.13 R | 0.1300 | 0.8985 | +0.1424 |
+| 5 | +0.05 R | 0.0660 | 0.6922 | **−0.0638** |
+| 5 | 0.00 R | 0.0260 | 0.5612 | −0.1949 |
+| 5 | −0.05 R | −0.0140 | 0.4216 | −0.3344 |
+
+**The penalty grows with the book.** A +0.05 R addition is breakeven at
+three legs and costs 0.064 at five. Adding more of something weaker is
+worse than adding less of it, which is the opposite of how diversification
+is usually sold.
 
 ---
 
@@ -209,7 +251,7 @@ market intraday momentum, and the release reaction.
 |---|---|---|---|
 | **1** | Validate the ORB on the held universe | **TESTABLE NOW** | 0.2658 (P802) |
 | 2 | Measured round-trip cost on MNQ | MISSING | 0.6922 → 0.7990 across stop widths |
-| **3** | **A return series for any second deployable strategy** | **MISSING, AND NOT BUYABLE** | up to **+0.14** — and unreachable |
+| **3** | **A second strategy as good as the ORB** | **MISSING, AND NOT BUYABLE** | +0.14 if equally good; **−0.06** if merely half as good |
 | 4 | A stop and sizing rule for market intraday momentum | MISSING FROM THE LITERATURE | it is the only named backup with a paper |
 | 5 | Peer-reviewed replication of the ORB | MISSING | changes no action |
 
@@ -247,9 +289,15 @@ The decision stands.
 
 ## Standing of the claims
 
-**MEASURED.** Five uncorrelated strategies on one risk budget lift payout
-probability from 0.7560 to 0.8985; ten lift it to 0.9204; at ρ = 1 the gain
-is +0.011, inside the ±0.0071 two-sigma band. 20,000 paths per cell.
+**MEASURED.** Five *equally good* uncorrelated strategies on one risk
+budget lift payout probability from 0.7560 to 0.8985; ten lift it to
+0.9204; at ρ = 1 the gain falls to +0.011, level with the ±0.0100 two-sigma
+band. 20,000 paths per cell.
+
+**MEASURED, AND IT IS THE FINDING.** Dilution never pays. The only book
+that beats the solo strategy is the one whose additions are as good as it
+is; a +0.05 R addition to a +0.13 R book costs 0.064 at five legs, and the
+penalty grows with the book.
 
 **VALIDATED.** The portfolio simulator reproduces
 `aurum_core.capital.simulate_challenge` exactly at N = 1: 0.39075 against

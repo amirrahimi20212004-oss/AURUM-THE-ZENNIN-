@@ -649,17 +649,39 @@ def main() -> int:
         if breakeven
         else None
     )
-    if worst_ok is not None:
-        print(f"  DILUTION STILL PAYS DOWN TO {worst_ok:+.2f} R on the added")
-        print("  strategies -- the variance reduction outruns the drift they")
-        print("  give away, which is the same asymmetry P802 measured on")
-        print("  payoff shape, arriving from the other direction.")
+    if worst_ok is not None and worst_ok < ORB_EXPECTANCY - 1e-9:
+        print(f"  Dilution still pays down to {worst_ok:+.2f} R on the added")
+        print("  strategies: the variance reduction outruns the drift they")
+        print("  give away.")
+    elif worst_ok is not None:
+        print("  THE ONLY BOOK THAT BEATS THE SOLO STRATEGY IS THE ONE WHOSE")
+        print(f"  ADDITIONS ARE AS GOOD AS IT IS ({worst_ok:+.2f} R). Every")
+        print("  dilution loses, and it loses MORE the bigger the book:")
+        print("  at three legs a +0.05 R addition is breakeven, at five legs")
+        print("  the same addition costs 0.064.")
+        print()
+        print("  THAT REVERSES PHASE 5's HEADLINE AND IS THE MILESTONE'S")
+        print("  ACTUAL FINDING. Diversification does not buy robustness")
+        print("  here -- it buys variance reduction, and variance reduction")
+        print("  is worth less than the drift it dilutes. A portfolio helps")
+        print("  only if every member is as good as the best member, and")
+        print("  P802's census found exactly ONE strategy with a computable")
+        print("  expectancy at all, so every candidate addition is weaker by")
+        print("  an unknown amount against a measured penalty for guessing.")
     else:
         print("  NO DILUTED BOOK BEATS THE SOLO STRATEGY RESOLVABLY.")
     result["dilution"] = {
         "cells": dilution,
         "solo": round(solo, 4),
         "lowest_paying_addition_r": worst_ok,
+        "dilution_ever_pays": (
+            worst_ok is not None and worst_ok < ORB_EXPECTANCY - 1e-9
+        ),
+        "verdict": (
+            "a portfolio helps only if every member is as good as the best "
+            "member; every dilution loses, and loses more the bigger the "
+            "book"
+        ),
     }
 
     path = OUT / "portfolio.json"

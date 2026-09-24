@@ -256,6 +256,51 @@ def main() -> int:
     print("  pair that is genuinely independent of the ORB has at least one")
     print("  member that fails the venue or frequency screen.")
     print()
+    dilution = portfolio["dilution"]
+    print("=" * 96)
+    print("AND THE HEADLINE DOES NOT SURVIVE DILUTION, WHICH IS THE REAL")
+    print("FINDING")
+    print("=" * 96)
+    print("  The sweep above gave every leg the ORB's own +0.13 R. That is")
+    print("  not the realistic case: you add strategies BECAUSE the good one")
+    print("  is already in, so the additions are weaker by construction.")
+    print()
+    print(f"{'N':>4}{'others R':>11}{'book R':>10}{'P(any)':>10}{'vs solo':>10}")
+    print("-" * 96)
+    for cell in dilution["cells"]:
+        print(
+            f"{int(str(cell['count'])):>4}"
+            f"{float(str(cell['others_expectancy_r'])):>11.2f}"
+            f"{float(str(cell['book_expectancy_r'])):>10.4f}"
+            f"{float(str(cell['p_payout_budget'])):>10.4f}"
+            f"{float(str(cell['vs_solo'])):>+10.4f}"
+        )
+    # Derived here rather than read, so this file works against a
+    # portfolio.json written before the field existed.
+    orb_expectancy = float(str(grid["shape"]["expectancy_r"]))
+    paying = [
+        c
+        for c in dilution["cells"]
+        if float(str(c["vs_solo"])) > float(str(grid["two_sigma_band"]))
+    ]
+    lowest = (
+        min(float(str(c["others_expectancy_r"])) for c in paying) if paying else None
+    )
+    ever_pays = lowest is not None and lowest < orb_expectancy - 1e-9
+    print()
+    print(f"  Dilution ever pays: {ever_pays}")
+    print("  THE ONLY BOOK THAT BEATS THE SOLO STRATEGY IS THE ONE WHOSE")
+    print("  ADDITIONS ARE AS GOOD AS IT IS. Every dilution loses, and it")
+    print("  loses MORE the bigger the book: a +0.05 R addition is breakeven")
+    print("  at three legs and costs 0.064 at five.")
+    print()
+    print("  So diversification here does not buy robustness. It buys")
+    print("  variance reduction, and variance reduction is worth less than")
+    print("  the drift it dilutes. P802's census found exactly ONE strategy")
+    print("  with a computable expectancy at all -- so every candidate")
+    print("  addition is weaker by an UNKNOWN amount, against a measured")
+    print("  penalty for guessing wrong.")
+    print()
     print("  THAT IS NOT A COINCIDENCE AND IT IS THE FINDING. A strategy is")
     print("  independent of the ORB because it trades a different instrument")
     print("  at a different horizon -- and trading a different instrument at")
@@ -269,9 +314,14 @@ def main() -> int:
         "resolvable": grid["resolvable"],
         "deployable_strategies": funnel["deployable"],
         "distinct_edges_in_brief": correlation["distinct_edges"],
+        "dilution": portfolio["dilution"],
+        "dilution_ever_pays": ever_pays,
+        "lowest_paying_addition_r": lowest,
         "verdict": (
-            "diversification is worth a measurable amount and Aurum has "
-            "nothing uncorrelated and deployable to spend it on"
+            "diversification is worth a measurable amount ONLY when every "
+            "member is as good as the best member; every dilution loses and "
+            "loses more the bigger the book. Aurum also has nothing "
+            "uncorrelated and deployable to spend it on"
         ),
     }
 
@@ -377,12 +427,15 @@ def main() -> int:
             "because the census has one deployable strategy"
         ),
         "portfolio_verdict": (
-            "A portfolio WOULD help -- up to +0.14 on payout probability at "
-            "zero correlation, measured. Aurum cannot build one. The "
-            "strategies uncorrelated with the ORB are uncorrelated BECAUSE "
-            "they trade other instruments at other horizons, which is "
-            "exactly what makes them unavailable at a futures prop firm on "
-            "a 90-day clock"
+            "No, on two independent measurements. (1) A portfolio helps by "
+            "up to +0.14 ONLY if every member is as good as the best one; "
+            "a +0.05 R addition to a +0.13 R book costs 0.064 at five legs, "
+            "and P802 found exactly one strategy with a computable "
+            "expectancy, so every addition is weaker by an unknown amount. "
+            "(2) Even if dilution were free, the strategies uncorrelated "
+            "with the ORB are uncorrelated BECAUSE they trade other "
+            "instruments at other horizons, which is what makes them "
+            "unavailable at a futures prop firm on a 90-day clock"
         ),
         "does_this_change_p802": (
             "No. P802 decided to VALIDATE the ORB before deploying it, and "
