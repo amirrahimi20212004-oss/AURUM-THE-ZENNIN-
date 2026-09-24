@@ -1,0 +1,618 @@
+{
+ "candidate_funnel": {
+  "total": 13,
+  "executable": 8,
+  "venued": 5,
+  "frequent": 1,
+  "deployable": 1,
+  "deployable_names": [
+   "5-minute ORB on QQQ"
+  ],
+  "below_bar_venue_eligible": [
+   "Time-series momentum, 12-month",
+   "Currency carry, G10",
+   "Betting against beta"
+  ],
+  "pooled_trades_per_90d": 8.9,
+  "floor_per_90d": 13,
+  "pooled_clears_floor": false
+ },
+ "phase3_coverage": {
+  "claims": [
+   {
+    "strategy": "5-minute ORB",
+    "environment": "EXPANSION_DAY",
+    "direction": "FAVOURS",
+    "grade": "INFERRED",
+    "source": "the rule is a breakout of the opening range, so it fires by construction on days that expand; no paper measures the conditional separately"
+   },
+   {
+    "strategy": "5-minute ORB",
+    "environment": "RANGE_DAY",
+    "direction": "HURTS",
+    "grade": "INFERRED",
+    "source": "a day that closes inside its opening range stops the trade out or exits it flat; the mechanism implies it and no paper measures it"
+   },
+   {
+    "strategy": "5-minute ORB",
+    "environment": "HIGH_VOL",
+    "direction": "FAVOURS",
+    "grade": "DOCUMENTED",
+    "source": "Zarattini, Barbon & Aziz (2024) measure -0.02 R per trade below 100% relative volume and +0.38 R above 3,000% -- a relative-volume conditional, which is a high-activity proxy"
+   },
+   {
+    "strategy": "Market intraday momentum",
+    "environment": "HIGH_VOL",
+    "direction": "FAVOURS",
+    "grade": "DOCUMENTED",
+    "source": "Gao, Han, Li & Zhou (2018): stronger on more volatile days"
+   },
+   {
+    "strategy": "Market intraday momentum",
+    "environment": "EXPANSION_DAY",
+    "direction": "FAVOURS",
+    "grade": "DOCUMENTED",
+    "source": "same paper: stronger on higher volume days"
+   },
+   {
+    "strategy": "Time-series momentum",
+    "environment": "TRENDING",
+    "direction": "FAVOURS",
+    "grade": "INFERRED",
+    "source": "the strategy IS the conditional; no separate paper measures trend-regime conditioning of trend following"
+   },
+   {
+    "strategy": "Time-series momentum",
+    "environment": "RISK_OFF",
+    "direction": "FAVOURS",
+    "grade": "DOCUMENTED",
+    "source": "Hurst, Ooi & Pedersen (2017): positive in 8 of the 10 largest 60/40 drawdowns of the century"
+   },
+   {
+    "strategy": "Cross-sectional momentum",
+    "environment": "RISK_OFF",
+    "direction": "HURTS",
+    "grade": "DOCUMENTED",
+    "source": "Daniel & Moskowitz (2016) JFE 122:221-247: 14 of the 15 worst returns came when the 2-year market return was negative and the contemporaneous return positive"
+   },
+   {
+    "strategy": "Cross-sectional momentum",
+    "environment": "HIGH_VOL",
+    "direction": "HURTS",
+    "grade": "DOCUMENTED",
+    "source": "same paper: crashes occur when market volatility is high"
+   },
+   {
+    "strategy": "Currency carry",
+    "environment": "RISK_OFF",
+    "direction": "HURTS",
+    "grade": "DOCUMENTED",
+    "source": "Brunnermeier, Nagel & Pedersen (2009): unwinds are triggered by funding constraints"
+   },
+   {
+    "strategy": "Mean reversion / short-term reversal",
+    "environment": "MEAN_REVERTING",
+    "direction": "FAVOURS",
+    "grade": "INFERRED",
+    "source": "again the strategy is the conditional"
+   },
+   {
+    "strategy": "Mean reversion / short-term reversal",
+    "environment": "LOW_VOL",
+    "direction": "FAVOURS",
+    "grade": "DOCUMENTED",
+    "source": "New York Fed Staff Report 513 attributes much of the effect to compensation for providing liquidity, which is scarcest when volatility spikes -- so the payoff is best when it does not"
+   },
+   {
+    "strategy": "Volatility expansion (release reaction)",
+    "environment": "HIGH_VOL",
+    "direction": "FAVOURS",
+    "grade": "DOCUMENTED",
+    "source": "Aurum M109 phase2_regimes: HIGH alive and LOW dead on all four instruments; P801's sign test puts that at p=0.1250 against a family bar of 0.0167, so SUGGESTIVE and not certified"
+   },
+   {
+    "strategy": "Volatility compression breakout",
+    "environment": "COMPRESSION_DAY",
+    "direction": "FAVOURS",
+    "grade": "FOLKLORE",
+    "source": "universally asserted in practitioner material; no peer-reviewed measurement located for this milestone"
+   },
+   {
+    "strategy": "Opening drive continuation",
+    "environment": "GAP_DAY",
+    "direction": "FAVOURS",
+    "grade": "FOLKLORE",
+    "source": "no primary source located; it is the ORB with a different name and no paper behind it"
+   }
+  ],
+  "grades": {
+   "INFERRED": 4,
+   "DOCUMENTED": 9,
+   "FOLKLORE": 2
+  },
+  "documented_density": 0.1,
+  "covered": [
+   "TRENDING",
+   "MEAN_REVERTING",
+   "HIGH_VOL",
+   "LOW_VOL",
+   "RISK_OFF",
+   "GAP_DAY",
+   "EXPANSION_DAY",
+   "COMPRESSION_DAY"
+  ],
+  "uncovered": [
+   "RISK_ON",
+   "RANGE_DAY"
+  ],
+  "overlapping": [
+   "HIGH_VOL"
+  ]
+ },
+ "phase4_correlation": {
+  "method": "INFERRED from shared instrument class, signal family and horizon; the session component is the one axis with a measurement behind it (Lou, Polk & Skouras 2019)",
+  "grade": "INFERRED - never measured, and unmeasurable from held data",
+  "structure": [
+   {
+    "strategy": "5-minute ORB",
+    "instrument_class": "equity index",
+    "signal_family": "breakout",
+    "horizon": "intraday",
+    "session_component": "intraday",
+    "deployable": true
+   },
+   {
+    "strategy": "Opening drive continuation",
+    "instrument_class": "equity index",
+    "signal_family": "breakout",
+    "horizon": "intraday",
+    "session_component": "intraday",
+    "deployable": false
+   },
+   {
+    "strategy": "Volatility compression breakout",
+    "instrument_class": "equity index",
+    "signal_family": "breakout",
+    "horizon": "intraday",
+    "session_component": "intraday",
+    "deployable": false
+   },
+   {
+    "strategy": "Market intraday momentum",
+    "instrument_class": "equity index",
+    "signal_family": "momentum",
+    "horizon": "intraday",
+    "session_component": "intraday",
+    "deployable": false
+   },
+   {
+    "strategy": "Session momentum",
+    "instrument_class": "equity index",
+    "signal_family": "momentum",
+    "horizon": "intraday",
+    "session_component": "intraday",
+    "deployable": false
+   },
+   {
+    "strategy": "Volatility expansion (release reaction)",
+    "instrument_class": "FX and metals",
+    "signal_family": "event volatility",
+    "horizon": "minutes",
+    "session_component": "intraday",
+    "deployable": false
+   },
+   {
+    "strategy": "Time-series momentum",
+    "instrument_class": "cross-asset futures",
+    "signal_family": "momentum",
+    "horizon": "months",
+    "session_component": "both",
+    "deployable": false
+   },
+   {
+    "strategy": "Trend following",
+    "instrument_class": "cross-asset futures",
+    "signal_family": "momentum",
+    "horizon": "months",
+    "session_component": "both",
+    "deployable": false
+   },
+   {
+    "strategy": "Cross-sectional momentum",
+    "instrument_class": "single-name equities",
+    "signal_family": "momentum",
+    "horizon": "months",
+    "session_component": "overnight",
+    "deployable": false
+   },
+   {
+    "strategy": "Relative strength",
+    "instrument_class": "single-name equities",
+    "signal_family": "momentum",
+    "horizon": "months",
+    "session_component": "overnight",
+    "deployable": false
+   },
+   {
+    "strategy": "Mean reversion / short-term reversal",
+    "instrument_class": "single-name equities",
+    "signal_family": "reversal",
+    "horizon": "weeks",
+    "session_component": "overnight",
+    "deployable": false
+   }
+  ],
+  "pairs": [
+   {
+    "a": "5-minute ORB",
+    "b": "Opening drive continuation",
+    "inferred_rho": 1.0,
+    "shared": "instrument, signal family, horizon"
+   },
+   {
+    "a": "5-minute ORB",
+    "b": "Volatility compression breakout",
+    "inferred_rho": 1.0,
+    "shared": "instrument, signal family, horizon"
+   },
+   {
+    "a": "5-minute ORB",
+    "b": "Market intraday momentum",
+    "inferred_rho": 0.55,
+    "shared": "instrument, horizon"
+   },
+   {
+    "a": "5-minute ORB",
+    "b": "Session momentum",
+    "inferred_rho": 0.55,
+    "shared": "instrument, horizon"
+   },
+   {
+    "a": "5-minute ORB",
+    "b": "Volatility expansion (release reaction)",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "5-minute ORB",
+    "b": "Time-series momentum",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "5-minute ORB",
+    "b": "Trend following",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "5-minute ORB",
+    "b": "Cross-sectional momentum",
+    "inferred_rho": 0.0,
+    "shared": "OPPOSITE session components (-)"
+   },
+   {
+    "a": "5-minute ORB",
+    "b": "Relative strength",
+    "inferred_rho": 0.0,
+    "shared": "OPPOSITE session components (-)"
+   },
+   {
+    "a": "5-minute ORB",
+    "b": "Mean reversion / short-term reversal",
+    "inferred_rho": 0.0,
+    "shared": "OPPOSITE session components (-)"
+   },
+   {
+    "a": "Opening drive continuation",
+    "b": "Volatility compression breakout",
+    "inferred_rho": 1.0,
+    "shared": "instrument, signal family, horizon"
+   },
+   {
+    "a": "Opening drive continuation",
+    "b": "Session momentum",
+    "inferred_rho": 0.55,
+    "shared": "instrument, horizon"
+   },
+   {
+    "a": "Opening drive continuation",
+    "b": "Volatility expansion (release reaction)",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "Opening drive continuation",
+    "b": "Time-series momentum",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "Opening drive continuation",
+    "b": "Trend following",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "Opening drive continuation",
+    "b": "Relative strength",
+    "inferred_rho": 0.0,
+    "shared": "OPPOSITE session components (-)"
+   },
+   {
+    "a": "Volatility compression breakout",
+    "b": "Volatility expansion (release reaction)",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "Market intraday momentum",
+    "b": "Opening drive continuation",
+    "inferred_rho": 0.55,
+    "shared": "instrument, horizon"
+   },
+   {
+    "a": "Market intraday momentum",
+    "b": "Volatility compression breakout",
+    "inferred_rho": 0.55,
+    "shared": "instrument, horizon"
+   },
+   {
+    "a": "Market intraday momentum",
+    "b": "Session momentum",
+    "inferred_rho": 1.0,
+    "shared": "instrument, signal family, horizon"
+   },
+   {
+    "a": "Market intraday momentum",
+    "b": "Volatility expansion (release reaction)",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "Market intraday momentum",
+    "b": "Time-series momentum",
+    "inferred_rho": 0.45,
+    "shared": "signal family"
+   },
+   {
+    "a": "Market intraday momentum",
+    "b": "Trend following",
+    "inferred_rho": 0.45,
+    "shared": "signal family"
+   },
+   {
+    "a": "Market intraday momentum",
+    "b": "Relative strength",
+    "inferred_rho": 0.15,
+    "shared": "signal family, OPPOSITE session components (-)"
+   },
+   {
+    "a": "Market intraday momentum",
+    "b": "Mean reversion / short-term reversal",
+    "inferred_rho": 0.0,
+    "shared": "OPPOSITE session components (-)"
+   },
+   {
+    "a": "Session momentum",
+    "b": "Volatility compression breakout",
+    "inferred_rho": 0.55,
+    "shared": "instrument, horizon"
+   },
+   {
+    "a": "Session momentum",
+    "b": "Volatility expansion (release reaction)",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "Session momentum",
+    "b": "Time-series momentum",
+    "inferred_rho": 0.45,
+    "shared": "signal family"
+   },
+   {
+    "a": "Session momentum",
+    "b": "Trend following",
+    "inferred_rho": 0.45,
+    "shared": "signal family"
+   },
+   {
+    "a": "Time-series momentum",
+    "b": "Volatility compression breakout",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "Time-series momentum",
+    "b": "Volatility expansion (release reaction)",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "Time-series momentum",
+    "b": "Trend following",
+    "inferred_rho": 1.0,
+    "shared": "instrument, signal family, horizon"
+   },
+   {
+    "a": "Trend following",
+    "b": "Volatility compression breakout",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "Trend following",
+    "b": "Volatility expansion (release reaction)",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "Cross-sectional momentum",
+    "b": "Opening drive continuation",
+    "inferred_rho": 0.0,
+    "shared": "OPPOSITE session components (-)"
+   },
+   {
+    "a": "Cross-sectional momentum",
+    "b": "Volatility compression breakout",
+    "inferred_rho": 0.0,
+    "shared": "OPPOSITE session components (-)"
+   },
+   {
+    "a": "Cross-sectional momentum",
+    "b": "Market intraday momentum",
+    "inferred_rho": 0.15,
+    "shared": "signal family, OPPOSITE session components (-)"
+   },
+   {
+    "a": "Cross-sectional momentum",
+    "b": "Session momentum",
+    "inferred_rho": 0.15,
+    "shared": "signal family, OPPOSITE session components (-)"
+   },
+   {
+    "a": "Cross-sectional momentum",
+    "b": "Volatility expansion (release reaction)",
+    "inferred_rho": 0.0,
+    "shared": "OPPOSITE session components (-)"
+   },
+   {
+    "a": "Cross-sectional momentum",
+    "b": "Time-series momentum",
+    "inferred_rho": 0.7,
+    "shared": "signal family, horizon"
+   },
+   {
+    "a": "Cross-sectional momentum",
+    "b": "Trend following",
+    "inferred_rho": 0.7,
+    "shared": "signal family, horizon"
+   },
+   {
+    "a": "Cross-sectional momentum",
+    "b": "Relative strength",
+    "inferred_rho": 1.0,
+    "shared": "instrument, signal family, horizon"
+   },
+   {
+    "a": "Cross-sectional momentum",
+    "b": "Mean reversion / short-term reversal",
+    "inferred_rho": 0.3,
+    "shared": "instrument"
+   },
+   {
+    "a": "Relative strength",
+    "b": "Volatility compression breakout",
+    "inferred_rho": 0.0,
+    "shared": "OPPOSITE session components (-)"
+   },
+   {
+    "a": "Relative strength",
+    "b": "Session momentum",
+    "inferred_rho": 0.15,
+    "shared": "signal family, OPPOSITE session components (-)"
+   },
+   {
+    "a": "Relative strength",
+    "b": "Volatility expansion (release reaction)",
+    "inferred_rho": 0.0,
+    "shared": "OPPOSITE session components (-)"
+   },
+   {
+    "a": "Relative strength",
+    "b": "Time-series momentum",
+    "inferred_rho": 0.7,
+    "shared": "signal family, horizon"
+   },
+   {
+    "a": "Relative strength",
+    "b": "Trend following",
+    "inferred_rho": 0.7,
+    "shared": "signal family, horizon"
+   },
+   {
+    "a": "Mean reversion / short-term reversal",
+    "b": "Opening drive continuation",
+    "inferred_rho": 0.0,
+    "shared": "OPPOSITE session components (-)"
+   },
+   {
+    "a": "Mean reversion / short-term reversal",
+    "b": "Volatility compression breakout",
+    "inferred_rho": 0.0,
+    "shared": "OPPOSITE session components (-)"
+   },
+   {
+    "a": "Mean reversion / short-term reversal",
+    "b": "Session momentum",
+    "inferred_rho": 0.0,
+    "shared": "OPPOSITE session components (-)"
+   },
+   {
+    "a": "Mean reversion / short-term reversal",
+    "b": "Volatility expansion (release reaction)",
+    "inferred_rho": 0.0,
+    "shared": "OPPOSITE session components (-)"
+   },
+   {
+    "a": "Mean reversion / short-term reversal",
+    "b": "Time-series momentum",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "Mean reversion / short-term reversal",
+    "b": "Trend following",
+    "inferred_rho": 0.0,
+    "shared": "nothing shared"
+   },
+   {
+    "a": "Mean reversion / short-term reversal",
+    "b": "Relative strength",
+    "inferred_rho": 0.3,
+    "shared": "instrument"
+   }
+  ],
+  "same_edge_pairs": [
+   {
+    "a": "5-minute ORB",
+    "b": "Opening drive continuation",
+    "inferred_rho": 1.0,
+    "shared": "instrument, signal family, horizon"
+   },
+   {
+    "a": "5-minute ORB",
+    "b": "Volatility compression breakout",
+    "inferred_rho": 1.0,
+    "shared": "instrument, signal family, horizon"
+   },
+   {
+    "a": "Opening drive continuation",
+    "b": "Volatility compression breakout",
+    "inferred_rho": 1.0,
+    "shared": "instrument, signal family, horizon"
+   },
+   {
+    "a": "Market intraday momentum",
+    "b": "Session momentum",
+    "inferred_rho": 1.0,
+    "shared": "instrument, signal family, horizon"
+   },
+   {
+    "a": "Time-series momentum",
+    "b": "Trend following",
+    "inferred_rho": 1.0,
+    "shared": "instrument, signal family, horizon"
+   },
+   {
+    "a": "Cross-sectional momentum",
+    "b": "Relative strength",
+    "inferred_rho": 1.0,
+    "shared": "instrument, signal family, horizon"
+   }
+  ],
+  "named_strategies": 11,
+  "distinct_edges": 5
+ }
+}
