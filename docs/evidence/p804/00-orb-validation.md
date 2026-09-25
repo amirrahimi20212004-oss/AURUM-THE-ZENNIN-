@@ -11,6 +11,8 @@ that would pay nineteen per cent of the time with no edge at all.
 
 **Decision: A — deploy the ORB unchanged.**
 
+Published report: [Forty-Five Trades](https://claude.ai/artifact/METEgcMU6Jnuptvc2hDfqa)
+
 Everything below was measured on **2,391,926 real five-minute candles**
 fetched from the London Strategic Edge vault, covering 2008-2026 across
 six instruments plus the Nasdaq-100 index. No synthetic data. No fitted
@@ -185,7 +187,7 @@ p = 0.0077, 95% CI [+0.0168, +0.1601]**.
 | 90-day windows containing none of the top 1% | **54.2%** |
 | 90-day windows ending negative | **40.6%** |
 
-**Forty-six trades out of 4,574 are the edge.** This also explains why the
+**Forty-five trades out of 4,574 are the edge.** This also explains why the
 index tape and the ETF tape disagree: over 920 common days they have
 near-identical exit mixes and the same direction 90.7% of the time, yet
 differ by 0.10 R — because NAS100 hit the 10R target 27 times and QQQ 19.
@@ -292,7 +294,7 @@ ratchets against a bigger bet.
 A $79.99 fee buys a 24.5% chance of a payout inside ninety days. Nineteen
 of those points are barrier geometry that a zero-edge trader gets for the
 same fee. Five and a half points are the edge, and the edge is
-forty-six trades in nineteen years. Three quarters of attempts end in a
+forty-five trades in nineteen years. Three quarters of attempts end in a
 blown account before any money comes out.
 
 That is the honest size of what nineteen years of real data supports.
