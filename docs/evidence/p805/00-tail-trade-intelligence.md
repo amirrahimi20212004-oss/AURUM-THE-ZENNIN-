@@ -15,6 +15,8 @@ is flat.
 This is descriptive work. It creates no filter, changes no entry and no
 exit, and runs no tournament.
 
+Published report: [The Narrow Open](https://claude.ai/artifact/6D3SJBF79pXhWaYJVngFWX)
+
 ---
 
 ## 0. What the tail actually is
