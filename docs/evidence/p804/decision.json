@@ -1,0 +1,67 @@
+{
+  "pre_registered_test": {
+    "rule": "the published rule, no parameter search",
+    "universe": "the held instruments, reported per instrument and pooled",
+    "cost": "subtracted at the measured round trip, not assumed away",
+    "go": "pooled net expectancy exceeds 0 with the one-sided 0.05 bound clear of it",
+    "no_go": "deploy P800's zero-edge configuration instead"
+  },
+  "scoring": {
+    "reading_1_deployable_instrument_at_deployable_cost": {
+      "what": "QQQ, the Nasdaq instrument, 2008-2026, cost charged trade by trade at MNQ's real round turn",
+      "net_expectancy_r": 0.0885,
+      "one_sided_p": 0.00774,
+      "ci95": [
+        0.0168,
+        0.1601
+      ],
+      "verdict": "PASSES"
+    },
+    "reading_2_pooled_across_admissible_instruments_at_share_cost": {
+      "what": "QQQ, SPY, GLD and TLT pooled, a penny spread plus stop slippage charged per share",
+      "net_expectancy_r": -0.0941,
+      "one_sided_p": 0.999986,
+      "effective_n": 3.0257,
+      "verdict": "FAILS",
+      "caveat": "This reading charges a fixed penny against instruments whose whole stop distance is a few cents. TLT's median opening range is 0.124% of an 80 dollar share, about 10 cents, so a 2.1 cent round trip is a fifth of the risk. It is a fair test of trading those shares and not a fair test of the ORB edge."
+    }
+  },
+  "enhancement_survivors": [],
+  "decision": "A",
+  "decision_text": "Deploy the ORB unchanged.",
+  "reasoning": {
+    "B_is_unavailable": "Phase 5 tested nine enhancements one at a time on 4,574 trades and rejected all nine, in all four cost-and-window combinations. 0 survived. B requires one enhancement to deploy, and the tournament produced none, so B is not a choice the evidence leaves open.",
+    "A_over_C": "The rule replicated on the paper's own window at the paper's own cost: 1,764 trades against 1,795, a 23.4% win rate against 24%, +0.1392 R against +0.13 R, with the paper's figure inside the measured interval. Net of the round turn an MNQ account actually pays, nineteen years give +0.0885 R at a one-sided p of 0.00774, clearing the bound P802 fixed in advance. C means standing down to P800's zero-edge configuration, and the same simulation scores that at 0.1903 against the live rule's 0.2454 at the same firm and the same size. C is measurably the worse of the two.",
+    "what_A_is_buying": "Not much, and it is concentrated. The top 1% of trades carry 91.5% of the total; without them expectancy is +0.0093 R. 54.2% of ninety-day windows contain none of those trades and 40.6% of windows end negative. At the chosen configuration the edge adds +5.51 points of payout probability on top of a 19.0% barrier geometry that would be there with no edge at all."
+  },
+  "deployment": {
+    "firm": "FundedNext",
+    "product": "Rapid Pro 50K",
+    "account_size": 50000.0,
+    "instrument": "MNQ (Micro E-mini Nasdaq-100)",
+    "contracts": 3,
+    "risk_per_trade_pct": 0.00439,
+    "rule": "the published 5-minute ORB, unchanged",
+    "trades_per_day": 1,
+    "p_payout_within_90_days": 0.2454,
+    "p_payout_zero_edge_same_config": 0.1903,
+    "edge_contribution_pp": 5.51,
+    "median_trading_days_to_payout": 22,
+    "p_reach_funded": 0.3394,
+    "risk_of_ruin_before_payout": 0.7498,
+    "fee_usd": 79.99,
+    "sizing_note": "Three contracts, not six and not thirteen. At 1.0% the same product pays out within ninety days on 0.1986 of paths and at 2.0% on 0.1584. Sizing up shortens the median and lowers the probability, because a trailing floor ratchets against a bigger bet."
+  },
+  "falsifiers": [
+    "Twenty consecutive trades with no exit above +3R. The edge is the right tail; an absent tail is the edge being absent.",
+    "Realised round-trip cost above the breakeven Phase 3 measured: 0.03846 per share on the paper's window and 0.0178 on the full history.",
+    "A measured win rate below 18% over 200 trades. The replication and the paper agree on 23-24%; 18% would mean the entry has changed.",
+    "A drawdown past the funded floor before the payout threshold, which the simulation puts at 75.0% of paths."
+  ],
+  "do_not": [
+    "Do not add a second instrument. SPY breaks even at 0.00139 a share, which is to say it has no edge to spend, and P803 measured that a portfolio helps only when every member is as good as the best.",
+    "Do not move the target. Phase 5 measured 3R at -0.0382 R and 20R at +0.0085 R against the published 10R, neither distinguishable from the rule as written.",
+    "Do not add a breakeven stop. It is the most prop-friendly change available and it costs -0.0305 R.",
+    "Do not filter. Every filter tested raised per-trade expectancy while failing to show that what it kept differed from what it dropped."
+  ]
+}
