@@ -27,7 +27,7 @@ CACHE = Path(
 )
 OUT = REPO / "docs" / "evidence" / "p804"
 
-SYMBOLS = ["QQQ", "TQQQ", "SPY", "GLD", "TLT", "HYG"]
+SYMBOLS = ["QQQ", "SPY", "GLD", "TLT"]  # the admissible tapes, per Phase 2
 YEARS = range(2008, 2027)
 COSTS = {"paper": 0.001, "spread": 0.011, "realistic": 0.021}
 
