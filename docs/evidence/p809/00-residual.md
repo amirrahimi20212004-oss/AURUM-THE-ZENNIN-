@@ -38,6 +38,8 @@ is required, and none is detectable at this sample size.
 Attribution only. No entry, exit or parameter is changed, no filter is
 added, nothing is optimised, and no deployment advice is given.
 
+Published report: [Nothing Left To Explain](https://claude.ai/artifact/Hnpwn1QehqPEyvvro7U53X)
+
 ---
 
 ## 1. Exact Expectancy Reconciliation
