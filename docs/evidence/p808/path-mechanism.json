@@ -1,0 +1,869 @@
+{
+  "seed": 20260928,
+  "sessions": 4000,
+  "window": [
+    "2008-01-03",
+    "2026-09-24"
+  ],
+  "orientation": "every path is expressed in the signal's direction - the direction the opening range closed - so a positive number means price went the way the opening move pointed",
+  "driftless_check": {
+    "theory_p_stop": 0.9091,
+    "rows": [
+      {
+        "stop_over_sigma": 0.25,
+        "p_stop": 0.9115,
+        "mean_r": -0.0271,
+        "error_in_p_stop": 0.0025
+      },
+      {
+        "stop_over_sigma": 0.5,
+        "p_stop": 0.9077,
+        "mean_r": 0.0147,
+        "error_in_p_stop": -0.0013
+      },
+      {
+        "stop_over_sigma": 1.0,
+        "p_stop": 0.9113,
+        "mean_r": -0.0243,
+        "error_in_p_stop": 0.0022
+      },
+      {
+        "stop_over_sigma": 2.0,
+        "p_stop": 0.9072,
+        "mean_r": 0.0208,
+        "error_in_p_stop": -0.0019
+      },
+      {
+        "stop_over_sigma": 4.0,
+        "p_stop": 0.9086,
+        "mean_r": 0.0049,
+        "error_in_p_stop": -0.0004
+      }
+    ],
+    "worst_absolute_error": 0.0025,
+    "passes": true
+  },
+  "persistence": {
+    "question": "unconditional mean return from the entry, in the signal's direction, across every session - no conditioning on survival, so no selection is possible",
+    "units": "basis points",
+    "profile": [
+      {
+        "n": 4000,
+        "mean": 0.2518,
+        "ci95": [
+          -0.4106,
+          0.8752
+        ],
+        "t": 0.759,
+        "p": 0.4475828001918217,
+        "bar": 1,
+        "time": "09:40",
+        "p_bh": 0.447583,
+        "p_bonferroni": 1.0,
+        "survives": false
+      },
+      {
+        "n": 4000,
+        "mean": 0.5274,
+        "ci95": [
+          -0.3331,
+          1.4102
+        ],
+        "t": 1.154,
+        "p": 0.24832762367892808,
+        "bar": 2,
+        "time": "09:45",
+        "p_bh": 0.263848,
+        "p_bonferroni": 1.0,
+        "survives": false
+      },
+      {
+        "n": 4000,
+        "mean": 0.6954,
+        "ci95": [
+          -0.325,
+          1.6945
+        ],
+        "t": 1.314,
+        "p": 0.18887569246391772,
+        "bar": 3,
+        "time": "09:50",
+        "p_bh": 0.214059,
+        "p_bonferroni": 1.0,
+        "survives": false
+      },
+      {
+        "n": 4000,
+        "mean": 1.8817,
+        "ci95": [
+          0.4657,
+          3.2671
+        ],
+        "t": 2.579,
+        "p": 0.009899368281015909,
+        "bar": 6,
+        "time": "10:05",
+        "p_bh": 0.012945,
+        "p_bonferroni": 0.168289,
+        "survives": false
+      },
+      {
+        "n": 4000,
+        "mean": 2.0568,
+        "ci95": [
+          0.4276,
+          3.6996
+        ],
+        "t": 2.458,
+        "p": 0.01397232928548492,
+        "bar": 9,
+        "time": "10:20",
+        "p_bh": 0.016966,
+        "p_bonferroni": 0.23753,
+        "survives": false
+      },
+      {
+        "n": 4000,
+        "mean": 2.9299,
+        "ci95": [
+          1.1243,
+          4.6757
+        ],
+        "t": 3.251,
+        "p": 0.0011510992637789037,
+        "bar": 12,
+        "time": "10:35",
+        "p_bh": 0.001957,
+        "p_bonferroni": 0.019569,
+        "survives": true
+      },
+      {
+        "n": 4000,
+        "mean": 3.4485,
+        "ci95": [
+          1.4388,
+          5.5352
+        ],
+        "t": 3.307,
+        "p": 0.000943723615850438,
+        "bar": 18,
+        "time": "11:05",
+        "p_bh": 0.001957,
+        "p_bonferroni": 0.016043,
+        "survives": true
+      },
+      {
+        "n": 4000,
+        "mean": 3.6601,
+        "ci95": [
+          1.4012,
+          5.9107
+        ],
+        "t": 3.28,
+        "p": 0.0010376435700095153,
+        "bar": 24,
+        "time": "11:35",
+        "p_bh": 0.001957,
+        "p_bonferroni": 0.01764,
+        "survives": true
+      },
+      {
+        "n": 4000,
+        "mean": 3.6074,
+        "ci95": [
+          1.3178,
+          6.0504
+        ],
+        "t": 2.988,
+        "p": 0.0028059702665959385,
+        "bar": 30,
+        "time": "12:05",
+        "p_bh": 0.003975,
+        "p_bonferroni": 0.047701,
+        "survives": true
+      },
+      {
+        "n": 4000,
+        "mean": 4.2357,
+        "ci95": [
+          1.729,
+          6.7158
+        ],
+        "t": 3.352,
+        "p": 0.0008017080350155078,
+        "bar": 36,
+        "time": "12:35",
+        "p_bh": 0.001947,
+        "p_bonferroni": 0.013629,
+        "survives": true
+      },
+      {
+        "n": 4000,
+        "mean": 5.0216,
+        "ci95": [
+          2.4357,
+          7.6292
+        ],
+        "t": 3.798,
+        "p": 0.00014569369180614155,
+        "bar": 42,
+        "time": "13:05",
+        "p_bh": 0.000911,
+        "p_bonferroni": 0.002477,
+        "survives": true
+      },
+      {
+        "n": 4000,
+        "mean": 5.1084,
+        "ci95": [
+          2.4545,
+          7.8094
+        ],
+        "t": 3.701,
+        "p": 0.00021435933347287975,
+        "bar": 48,
+        "time": "13:35",
+        "p_bh": 0.000911,
+        "p_bonferroni": 0.003644,
+        "survives": true
+      },
+      {
+        "n": 4000,
+        "mean": 5.4043,
+        "ci95": [
+          2.5915,
+          8.3229
+        ],
+        "t": 3.738,
+        "p": 0.0001854933695069379,
+        "bar": 54,
+        "time": "14:05",
+        "p_bh": 0.000911,
+        "p_bonferroni": 0.003153,
+        "survives": true
+      },
+      {
+        "n": 4000,
+        "mean": 5.9045,
+        "ci95": [
+          2.9545,
+          8.7479
+        ],
+        "t": 3.946,
+        "p": 7.953943807262686e-05,
+        "bar": 60,
+        "time": "14:35",
+        "p_bh": 0.000911,
+        "p_bonferroni": 0.001352,
+        "survives": true
+      },
+      {
+        "n": 4000,
+        "mean": 5.6366,
+        "ci95": [
+          2.5619,
+          8.5909
+        ],
+        "t": 3.609,
+        "p": 0.00030700411355182375,
+        "bar": 66,
+        "time": "15:05",
+        "p_bh": 0.001044,
+        "p_bonferroni": 0.005219,
+        "survives": true
+      },
+      {
+        "n": 4000,
+        "mean": 5.5525,
+        "ci95": [
+          2.1977,
+          8.7606
+        ],
+        "t": 3.381,
+        "p": 0.0007229672681921901,
+        "bar": 72,
+        "time": "15:35",
+        "p_bh": 0.001947,
+        "p_bonferroni": 0.01229,
+        "survives": true
+      },
+      {
+        "n": 4000,
+        "mean": 5.2959,
+        "ci95": [
+          1.8104,
+          8.7757
+        ],
+        "t": 2.992,
+        "p": 0.0027735471013411,
+        "bar": 77,
+        "time": "close",
+        "p_bh": 0.003975,
+        "p_bonferroni": 0.04715,
+        "survives": true
+      }
+    ],
+    "market_baseline": {
+      "n": 4000,
+      "mean": 2.1885,
+      "ci95": [
+        -1.2747,
+        5.6937
+      ],
+      "t": 1.235,
+      "p": 0.2167487070129614
+    },
+    "signal_direction_at_close": {
+      "n": 4000,
+      "mean": 5.2959,
+      "ci95": [
+        1.7683,
+        8.7725
+      ],
+      "t": 2.992,
+      "p": 0.0027735471013411
+    },
+    "signal_long_sessions_raw_return": {
+      "n": 1973,
+      "mean": 7.5868,
+      "ci95": [
+        2.4464,
+        12.373
+      ],
+      "t": 3.086,
+      "p": 0.0020320506331297375
+    },
+    "signal_short_sessions_return_negated": {
+      "n": 2027,
+      "mean": 3.0659,
+      "ci95": [
+        -1.9521,
+        8.0701
+      ],
+      "t": 1.205,
+      "p": 0.2281353446761279
+    },
+    "decomposition": "A long-signal session and a short-signal session sit either side of the market's own drift by the same amount. Subtracting the baseline from the long side and adding it to the short side gives one momentum figure, which is what makes this momentum rather than market exposure.",
+    "momentum_around_the_baseline_bps": 5.3983,
+    "momentum_from_the_short_side_bps": 5.2545
+  },
+  "falsification": {
+    "market_beta": {
+      "what": "if the effect were market exposure it would appear only on long-signal sessions",
+      "long_side_bps": 7.5868,
+      "short_side_bps": 3.0659,
+      "market_baseline_bps": 2.1885,
+      "verdict": "both sides sit symmetrically around the baseline, so it is not beta"
+    },
+    "entry_print_bounce": {
+      "what": "if it were bid-ask bounce at the entry print it would vanish when measured from a later bar",
+      "from_the_0945_close_bps": 4.7685,
+      "t": 2.77
+    },
+    "outliers": {
+      "median_bps": 5.3171,
+      "trimmed_5pct_mean_bps": 5.0084
+    },
+    "eras": {
+      "years_positive": 13,
+      "years": 19,
+      "leave_one_year_out_bps": [
+        3.7904,
+        5.8092
+      ]
+    },
+    "sign_flip_permutation": {
+      "permutations": 20000,
+      "p": 0.001399930003499825
+    },
+    "sample_window": {
+      "what": "P807 required a 252-session warm-up because it used prior-session state. Nothing here does, so the full record is the right sample - but the restricted one is reported because the effect is weaker on it, and a reader is entitled to know that the answer moves with the window.",
+      "full_sessions": 4000,
+      "full_close_bps": 5.2959,
+      "full_close_t": 2.992,
+      "warmed_up_sessions": 3800,
+      "warmed_up_close_bps": 3.6828,
+      "warmed_up_close_t": 2.193,
+      "dropped": "the warm-up removes the first 252 sessions, which are 2008-2009, the most volatile stretch in the record"
+    },
+    "selection": "none possible: the profile is measured on every session, whether or not any trade was still open"
+  },
+  "survival": {
+    "wide": {
+      "curve": [
+        {
+          "bar": 1,
+          "horizon": "5 min",
+          "still_open": 0.784,
+          "resolved_by_then": 0.216,
+          "hazard_since_last": 0.216
+        },
+        {
+          "bar": 2,
+          "horizon": "10 min",
+          "still_open": 0.6587,
+          "resolved_by_then": 0.3413,
+          "hazard_since_last": 0.1598
+        },
+        {
+          "bar": 3,
+          "horizon": "15 min",
+          "still_open": 0.582,
+          "resolved_by_then": 0.418,
+          "hazard_since_last": 0.1165
+        },
+        {
+          "bar": 6,
+          "horizon": "30 min",
+          "still_open": 0.4647,
+          "resolved_by_then": 0.5353,
+          "hazard_since_last": 0.2015
+        },
+        {
+          "bar": 12,
+          "horizon": "60 min",
+          "still_open": 0.3735,
+          "resolved_by_then": 0.6265,
+          "hazard_since_last": 0.1963
+        },
+        {
+          "bar": 18,
+          "horizon": "90 min",
+          "still_open": 0.333,
+          "resolved_by_then": 0.667,
+          "hazard_since_last": 0.1084
+        },
+        {
+          "bar": 24,
+          "horizon": "120 min",
+          "still_open": 0.3073,
+          "resolved_by_then": 0.6927,
+          "hazard_since_last": 0.0773
+        },
+        {
+          "bar": 77,
+          "horizon": "close",
+          "still_open": 0.0,
+          "resolved_by_then": 1.0,
+          "hazard_since_last": 1.0
+        }
+      ],
+      "reaches_the_close": 0.2067
+    },
+    "narrow": {
+      "curve": [
+        {
+          "bar": 1,
+          "horizon": "5 min",
+          "still_open": 0.2765,
+          "resolved_by_then": 0.7235,
+          "hazard_since_last": 0.7235
+        },
+        {
+          "bar": 2,
+          "horizon": "10 min",
+          "still_open": 0.203,
+          "resolved_by_then": 0.797,
+          "hazard_since_last": 0.2658
+        },
+        {
+          "bar": 3,
+          "horizon": "15 min",
+          "still_open": 0.1655,
+          "resolved_by_then": 0.8345,
+          "hazard_since_last": 0.1847
+        },
+        {
+          "bar": 6,
+          "horizon": "30 min",
+          "still_open": 0.1087,
+          "resolved_by_then": 0.8912,
+          "hazard_since_last": 0.3429
+        },
+        {
+          "bar": 12,
+          "horizon": "60 min",
+          "still_open": 0.0695,
+          "resolved_by_then": 0.9305,
+          "hazard_since_last": 0.3609
+        },
+        {
+          "bar": 18,
+          "horizon": "90 min",
+          "still_open": 0.0535,
+          "resolved_by_then": 0.9465,
+          "hazard_since_last": 0.2302
+        },
+        {
+          "bar": 24,
+          "horizon": "120 min",
+          "still_open": 0.044,
+          "resolved_by_then": 0.956,
+          "hazard_since_last": 0.1776
+        },
+        {
+          "bar": 77,
+          "horizon": "close",
+          "still_open": 0.0,
+          "resolved_by_then": 1.0,
+          "hazard_since_last": 1.0
+        }
+      ],
+      "reaches_the_close": 0.0175
+    },
+    "divergence": [
+      {
+        "horizon": "5 min",
+        "wide_still_open": 0.784,
+        "narrow_still_open": 0.2765,
+        "ratio": 2.835,
+        "gap": 0.5075
+      },
+      {
+        "horizon": "10 min",
+        "wide_still_open": 0.6587,
+        "narrow_still_open": 0.203,
+        "ratio": 3.245,
+        "gap": 0.4557
+      },
+      {
+        "horizon": "15 min",
+        "wide_still_open": 0.582,
+        "narrow_still_open": 0.1655,
+        "ratio": 3.517,
+        "gap": 0.4165
+      },
+      {
+        "horizon": "30 min",
+        "wide_still_open": 0.4647,
+        "narrow_still_open": 0.1087,
+        "ratio": 4.275,
+        "gap": 0.356
+      },
+      {
+        "horizon": "60 min",
+        "wide_still_open": 0.3735,
+        "narrow_still_open": 0.0695,
+        "ratio": 5.374,
+        "gap": 0.304
+      },
+      {
+        "horizon": "90 min",
+        "wide_still_open": 0.333,
+        "narrow_still_open": 0.0535,
+        "ratio": 6.224,
+        "gap": 0.2795
+      },
+      {
+        "horizon": "120 min",
+        "wide_still_open": 0.3073,
+        "narrow_still_open": 0.044,
+        "ratio": 6.984,
+        "gap": 0.2633
+      },
+      {
+        "horizon": "close",
+        "wide_still_open": 0.0,
+        "narrow_still_open": 0.0,
+        "ratio": null,
+        "gap": 0.0
+      }
+    ]
+  },
+  "excursions": {
+    "wide": {
+      "mfe_r": {
+        "mean": 2.0449,
+        "median": 1.0862,
+        "p10": 0.1226,
+        "p90": 5.5374
+      },
+      "mae_r": {
+        "mean": -1.248,
+        "median": -1.1909,
+        "p10": -2.0,
+        "p90": -0.337
+      },
+      "time_to_mfe": {
+        "mean": 13.778,
+        "median": 2,
+        "p10": 1,
+        "p90": 58
+      },
+      "time_to_mae": {
+        "mean": 9.126,
+        "median": 3,
+        "p10": 1,
+        "p90": 26
+      },
+      "bars_held": {
+        "mean": 24.044,
+        "median": 6.0,
+        "p10": 1.0,
+        "p90": 77.0
+      }
+    },
+    "narrow": {
+      "mfe_r": {
+        "mean": 3.9886,
+        "median": 2.0,
+        "p10": 0.1667,
+        "p90": 10.3333
+      },
+      "mae_r": {
+        "mean": -3.8828,
+        "median": -2.1667,
+        "p10": -7.9667,
+        "p90": -1.0
+      },
+      "time_to_mfe": {
+        "mean": 3.1215,
+        "median": 1,
+        "p10": 1,
+        "p90": 4
+      },
+      "time_to_mae": {
+        "mean": 2.5745,
+        "median": 1,
+        "p10": 1,
+        "p90": 4
+      },
+      "bars_held": {
+        "mean": 4.6455,
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 8.0
+      }
+    }
+  },
+  "conditional_martingale": {
+    "test": "E[return from t to the close | the wide side was still open at t]. Survival to t is known at t, so this is a legitimate conditional expectation and a martingale would make it zero at every horizon.",
+    "units": "basis points",
+    "rows": [
+      {
+        "survived_to": "5 min",
+        "sessions": 3136,
+        "n": 3136,
+        "mean": 6.1214,
+        "ci95": [
+          2.1881,
+          9.8999
+        ],
+        "t": 3.134,
+        "p": 0.0017253358269889094
+      },
+      {
+        "survived_to": "10 min",
+        "sessions": 2635,
+        "n": 2635,
+        "mean": 6.0983,
+        "ci95": [
+          1.9336,
+          10.2791
+        ],
+        "t": 2.881,
+        "p": 0.003965711973009301
+      },
+      {
+        "survived_to": "15 min",
+        "sessions": 2328,
+        "n": 2328,
+        "mean": 6.7231,
+        "ci95": [
+          2.3796,
+          10.9617
+        ],
+        "t": 3.06,
+        "p": 0.002216559679959618
+      },
+      {
+        "survived_to": "30 min",
+        "sessions": 1859,
+        "n": 1859,
+        "mean": 6.5386,
+        "ci95": [
+          1.816,
+          11.1217
+        ],
+        "t": 2.748,
+        "p": 0.005997222643186612
+      },
+      {
+        "survived_to": "60 min",
+        "sessions": 1494,
+        "n": 1494,
+        "mean": 6.6774,
+        "ci95": [
+          1.8842,
+          11.4744
+        ],
+        "t": 2.74,
+        "p": 0.006151924837398672
+      },
+      {
+        "survived_to": "90 min",
+        "sessions": 1332,
+        "n": 1332,
+        "mean": 4.0662,
+        "ci95": [
+          -0.4888,
+          8.7322
+        ],
+        "t": 1.704,
+        "p": 0.08830206209304065
+      },
+      {
+        "survived_to": "120 min",
+        "sessions": 1229,
+        "n": 1229,
+        "mean": 2.0873,
+        "ci95": [
+          -2.6307,
+          6.4541
+        ],
+        "t": 0.891,
+        "p": 0.3731782237722201
+      }
+    ]
+  },
+  "path_families": {
+    "clustered_on": [
+      "efficiency",
+      "reversals",
+      "persistence",
+      "consistency",
+      "log distance"
+    ],
+    "never_on": "no trade outcome and no expectancy enters the clustering",
+    "method": "seeded k-means on standardised metrics, k=4",
+    "families": {
+      "family_1": {
+        "sessions": 1277,
+        "share": 0.3192,
+        "profile": {
+          "efficiency": 0.0748,
+          "reversals": 33.646,
+          "persistence": 0.062,
+          "consistency": 0.4814,
+          "log distance": -3.0227
+        },
+        "wide_expectancy_r": -0.4265,
+        "narrow_expectancy_r": -0.1681,
+        "gap_r": -0.2584,
+        "wide_reaches_close": 0.1746,
+        "close_return_bps": -0.77
+      },
+      "family_2": {
+        "sessions": 565,
+        "share": 0.1412,
+        "profile": {
+          "efficiency": 0.236,
+          "reversals": 35.2637,
+          "persistence": -0.0242,
+          "consistency": 0.4054,
+          "log distance": -2.9447
+        },
+        "wide_expectancy_r": -0.2882,
+        "narrow_expectancy_r": 0.6927,
+        "gap_r": -0.9809,
+        "wide_reaches_close": 0.0673,
+        "close_return_bps": -128.71
+      },
+      "family_3": {
+        "sessions": 702,
+        "share": 0.1755,
+        "profile": {
+          "efficiency": 0.2227,
+          "reversals": 36.3077,
+          "persistence": -0.0104,
+          "consistency": 0.5628,
+          "log distance": -2.8591
+        },
+        "wide_expectancy_r": 2.1077,
+        "narrow_expectancy_r": -0.3893,
+        "gap_r": 2.4969,
+        "wide_reaches_close": 0.406,
+        "close_return_bps": 132.081
+      },
+      "family_4": {
+        "sessions": 1456,
+        "share": 0.364,
+        "profile": {
+          "efficiency": 0.0821,
+          "reversals": 40.2713,
+          "persistence": -0.1177,
+          "consistency": 0.4904,
+          "log distance": -2.8912
+        },
+        "wide_expectancy_r": -0.316,
+        "narrow_expectancy_r": -0.366,
+        "gap_r": 0.05,
+        "wide_reaches_close": 0.193,
+        "close_return_bps": 1.489
+      }
+    },
+    "honest_reading": "Two of the four families are quiet sessions that earn nothing either way. The other two are large-travel sessions split by whether the travel went with the signal or against it, and they carry the whole effect. That split is close to tautological - a big move with the opening direction is what a profitable session *is* - so this taxonomy locates the effect without explaining it. Distance travelled entered the clustering and distance travelled is most of what separates the families."
+  },
+  "reachability": {
+    "question": "does the wide side survive because it is rarely threatened, or because it repeatedly recovers?",
+    "sides": {
+      "wide": {
+        "share_of_bars_within_half_an_R_of_the_stop": 0.5075,
+        "mean_recoveries_from_that_zone": 0.32,
+        "share_of_trades_ever_threatened": 0.8728,
+        "median_worst_adverse_r": -1.1909
+      },
+      "narrow": {
+        "share_of_bars_within_half_an_R_of_the_stop": 0.8223,
+        "mean_recoveries_from_that_zone": 0.1077,
+        "share_of_trades_ever_threatened": 0.954,
+        "median_worst_adverse_r": -2.1667
+      }
+    }
+  },
+  "structural_test": {
+    "what": "the same validated walk, carrying the one measured drift and nothing else, on every session's own geometry",
+    "drift_fed_in_bps": 5.2959,
+    "simulated": {
+      "wide": {
+        "sessions": 4000,
+        "paths_each": 300,
+        "mean_r": 0.0643403475777186,
+        "p_stop": 0.7621158333333329,
+        "p_target": 0.022187499999999753,
+        "p_close": 0.21569666666666648
+      },
+      "narrow": {
+        "sessions": 4000,
+        "paths_each": 300,
+        "mean_r": -0.05860531833252145,
+        "p_stop": 0.9036683333333339,
+        "p_target": 0.07615749999999945,
+        "p_close": 0.020174166666666587
+      }
+    },
+    "measured": {
+      "wide_r": 0.078,
+      "narrow_r": -0.1573,
+      "gap_r": 0.2353
+    },
+    "simulated_gap_r": 0.1229,
+    "share_of_the_gap_reproduced": 0.5224
+  },
+  "decomposition": {
+    "wide": {
+      "stop": -0.77,
+      "target": 0.2325,
+      "close": 0.615496,
+      "total": 0.077996,
+      "identity_check": -0.0
+    },
+    "narrow": {
+      "stop": -0.9145,
+      "target": 0.68,
+      "close": 0.07715,
+      "total": -0.15735,
+      "identity_check": 0.0
+    }
+  }
+}
