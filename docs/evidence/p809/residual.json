@@ -1,0 +1,959 @@
+{
+  "sessions": 4000,
+  "window": [
+    "2008-01-03",
+    "2026-09-24"
+  ],
+  "observed_gap": 0.235345,
+  "observed_gap_se": 0.062746,
+  "observed_gap_ci95": [
+    0.112362,
+    0.358328
+  ],
+  "frame": "P808 reported that a drift-driven simulation reproduced 52.2% of the wide-versus-narrow gap. Everything below asks what the other 47.8% is, and the answer is assembled from the observed side and the simulated side separately.",
+  "resolution": {
+    "what": "A five-minute candle records four prices and no order, so when both barriers sit inside one candle the backtest has to guess. At one minute most of those candles resolve; at one second, on the window where the vendor serves it, all of them do.",
+    "ambiguous_narrow_trades_5m": 199,
+    "ambiguous_narrow_trades_1m": 60,
+    "ambiguous_wide_trades_5m": 0,
+    "resolved_between_5m_and_1m": 139,
+    "of_those_target_came_first": 10,
+    "flip_rate": 0.071942,
+    "flip_rate_wilson95": [
+      0.039544,
+      0.127366
+    ],
+    "gap_at_5m": 0.235345,
+    "gap_at_1m": 0.207845,
+    "measured_correction": -0.0275,
+    "extrapolated_gap": 0.195975,
+    "extrapolated_ci95": [
+      0.18683,
+      0.20132
+    ],
+    "hard_bounds": [
+      0.042845,
+      0.207845
+    ],
+    "per_year": {
+      "2008": {
+        "ambiguous_5m": 14,
+        "resolved_to_target_at_1m": 0,
+        "still_ambiguous_1m": 5
+      },
+      "2009": {
+        "ambiguous_5m": 5,
+        "resolved_to_target_at_1m": 0,
+        "still_ambiguous_1m": 0
+      },
+      "2010": {
+        "ambiguous_5m": 0,
+        "resolved_to_target_at_1m": 0,
+        "still_ambiguous_1m": 0
+      },
+      "2011": {
+        "ambiguous_5m": 1,
+        "resolved_to_target_at_1m": 0,
+        "still_ambiguous_1m": 0
+      },
+      "2012": {
+        "ambiguous_5m": 1,
+        "resolved_to_target_at_1m": 0,
+        "still_ambiguous_1m": 0
+      },
+      "2013": {
+        "ambiguous_5m": 0,
+        "resolved_to_target_at_1m": 0,
+        "still_ambiguous_1m": 0
+      },
+      "2014": {
+        "ambiguous_5m": 5,
+        "resolved_to_target_at_1m": 0,
+        "still_ambiguous_1m": 0
+      },
+      "2015": {
+        "ambiguous_5m": 9,
+        "resolved_to_target_at_1m": 0,
+        "still_ambiguous_1m": 1
+      },
+      "2016": {
+        "ambiguous_5m": 7,
+        "resolved_to_target_at_1m": 2,
+        "still_ambiguous_1m": 0
+      },
+      "2017": {
+        "ambiguous_5m": 6,
+        "resolved_to_target_at_1m": 0,
+        "still_ambiguous_1m": 0
+      },
+      "2018": {
+        "ambiguous_5m": 9,
+        "resolved_to_target_at_1m": 2,
+        "still_ambiguous_1m": 1
+      },
+      "2019": {
+        "ambiguous_5m": 7,
+        "resolved_to_target_at_1m": 0,
+        "still_ambiguous_1m": 3
+      },
+      "2020": {
+        "ambiguous_5m": 11,
+        "resolved_to_target_at_1m": 0,
+        "still_ambiguous_1m": 3
+      },
+      "2021": {
+        "ambiguous_5m": 13,
+        "resolved_to_target_at_1m": 0,
+        "still_ambiguous_1m": 4
+      },
+      "2022": {
+        "ambiguous_5m": 30,
+        "resolved_to_target_at_1m": 1,
+        "still_ambiguous_1m": 13
+      },
+      "2023": {
+        "ambiguous_5m": 16,
+        "resolved_to_target_at_1m": 0,
+        "still_ambiguous_1m": 4
+      },
+      "2024": {
+        "ambiguous_5m": 31,
+        "resolved_to_target_at_1m": 3,
+        "still_ambiguous_1m": 10
+      },
+      "2025": {
+        "ambiguous_5m": 16,
+        "resolved_to_target_at_1m": 2,
+        "still_ambiguous_1m": 6
+      },
+      "2026": {
+        "ambiguous_5m": 18,
+        "resolved_to_target_at_1m": 0,
+        "still_ambiguous_1m": 10
+      }
+    }
+  },
+  "resolution_one_minute_detail": {
+    "sessions_covered": 4000,
+    "timeframe": "1m",
+    "wide": {
+      "coarse_stop_first": 0.077996,
+      "coarse_target_first": 0.077996,
+      "fine_stop_first": 0.077996,
+      "fine_target_first": 0.077996,
+      "coarse_p_stop": 0.77,
+      "coarse_p_target": 0.02325,
+      "coarse_p_close": 0.20675,
+      "fine_p_stop": 0.77,
+      "fine_p_target": 0.02325,
+      "fine_p_close": 0.20675,
+      "coarse_ambiguous_share": 0.0,
+      "fine_ambiguous_share": 0.0,
+      "coarse_convention_width": 0.0,
+      "fine_convention_width": 0.0,
+      "exit_changed_by_resolution": 0.0
+    },
+    "narrow": {
+      "coarse_stop_first": -0.15735,
+      "coarse_target_first": 0.3899,
+      "fine_stop_first": -0.12985,
+      "fine_target_first": 0.03515,
+      "coarse_p_stop": 0.9145,
+      "coarse_p_target": 0.068,
+      "coarse_p_close": 0.0175,
+      "fine_p_stop": 0.912,
+      "fine_p_target": 0.0705,
+      "fine_p_close": 0.0175,
+      "coarse_ambiguous_share": 0.04975,
+      "fine_ambiguous_share": 0.015,
+      "coarse_convention_width": 0.54725,
+      "fine_convention_width": 0.165,
+      "exit_changed_by_resolution": 0.0025
+    },
+    "gap_coarse": 0.235346,
+    "gap_fine": 0.207846,
+    "gap_moved_by_resolution": -0.0275
+  },
+  "resolution_one_second_detail": {
+    "start": "2026-04-27",
+    "sessions": 91,
+    "wide": {
+      "five_minute_stop_first": 0.122518,
+      "five_minute_target_first": 0.122518,
+      "one_minute_stop_first": 0.122518,
+      "one_minute_target_first": 0.122518,
+      "one_second_stop_first": 0.12422,
+      "one_second_target_first": 0.12422,
+      "convention_width_5m": 0.0,
+      "convention_width_1m": 0.0,
+      "convention_width_1s": 0.0,
+      "ambiguous_trades": {
+        "m5": 0,
+        "m1": 0,
+        "s1": 0
+      }
+    },
+    "narrow": {
+      "five_minute_stop_first": 0.123804,
+      "five_minute_target_first": 1.816111,
+      "one_minute_stop_first": 0.123804,
+      "one_minute_target_first": 1.090837,
+      "one_second_stop_first": 0.381868,
+      "one_second_target_first": 0.381868,
+      "convention_width_5m": 1.692308,
+      "convention_width_1m": 0.967033,
+      "convention_width_1s": 0.0,
+      "ambiguous_trades": {
+        "m5": 14,
+        "m1": 8,
+        "s1": 0
+      }
+    },
+    "gap_five_minute": -0.001286,
+    "gap_one_minute": -0.001286,
+    "gap_one_second": -0.257648
+  },
+  "simulator_validation": {
+    "monte_carlo": {
+      "baseline_gaps": [
+        0.1285,
+        0.1238,
+        0.1186,
+        0.121
+      ],
+      "mean": 0.122975,
+      "sd": 0.004252,
+      "se": 0.002126
+    },
+    "volatility_profile": [
+      1.7559,
+      1.6209,
+      1.5733,
+      1.5016,
+      1.3332,
+      1.6048,
+      1.3804,
+      1.3422,
+      1.2838,
+      1.223,
+      1.192,
+      1.2223,
+      1.168,
+      1.1595,
+      1.106,
+      1.1091,
+      1.0503,
+      1.107,
+      1.0441,
+      1.0059,
+      0.9901,
+      0.9527,
+      0.9439,
+      0.9706,
+      0.9188,
+      0.9094,
+      0.8681,
+      0.8773,
+      0.8714,
+      0.907,
+      0.8264,
+      0.7891,
+      0.8313,
+      0.823,
+      0.781,
+      0.8132,
+      0.7671,
+      0.7719,
+      0.7699,
+      0.7727,
+      0.7456,
+      0.8452,
+      0.7992,
+      0.7768,
+      0.7876,
+      0.7776,
+      0.7969,
+      0.81,
+      0.7801,
+      0.7876,
+      0.7804,
+      0.7624,
+      0.7598,
+      0.9858,
+      0.8635,
+      0.8533,
+      0.8455,
+      0.8264,
+      0.8231,
+      0.8634,
+      0.8493,
+      0.8345,
+      0.8451,
+      0.8132,
+      0.8505,
+      0.9497,
+      0.8917,
+      0.8786,
+      0.85,
+      0.8566,
+      0.8396,
+      0.9697,
+      0.9008,
+      0.9392,
+      0.9763,
+      1.2266,
+      1.2255
+    ],
+    "rows": [
+      {
+        "name": "baseline seed 0",
+        "note": "baseline",
+        "gap": 0.1285,
+        "narrow_r": -0.0562,
+        "wide_r": 0.0723,
+        "narrow_p_target": 0.0763,
+        "theorem_error": 0.0046,
+        "theorem_passes": true
+      },
+      {
+        "name": "baseline seed 1",
+        "note": "baseline",
+        "gap": 0.1238,
+        "narrow_r": -0.0554,
+        "wide_r": 0.0684,
+        "narrow_p_target": 0.0763,
+        "theorem_error": 0.0071,
+        "theorem_passes": true
+      },
+      {
+        "name": "baseline seed 2",
+        "note": "baseline",
+        "gap": 0.1186,
+        "narrow_r": -0.052,
+        "wide_r": 0.0666,
+        "narrow_p_target": 0.0768,
+        "theorem_error": 0.0059,
+        "theorem_passes": true
+      },
+      {
+        "name": "baseline seed 3",
+        "note": "baseline",
+        "gap": 0.121,
+        "narrow_r": -0.0554,
+        "wide_r": 0.0656,
+        "narrow_p_target": 0.0764,
+        "theorem_error": 0.0051,
+        "theorem_passes": true
+      },
+      {
+        "name": "target wins ties",
+        "note": "the opposite intrabar convention inside the simulator",
+        "gap": -0.1293,
+        "narrow_r": 0.2015,
+        "wide_r": 0.0722,
+        "narrow_p_target": 0.0997,
+        "theorem_error": 0.0054,
+        "theorem_passes": true
+      },
+      {
+        "name": "empirical increments",
+        "note": "real standardised five-minute returns instead of Gaussian",
+        "gap": 0.1505,
+        "narrow_r": -0.0895,
+        "wide_r": 0.061,
+        "narrow_p_target": 0.0731,
+        "theorem_error": 0.0092,
+        "theorem_passes": true
+      },
+      {
+        "name": "measured vol shape",
+        "note": "the measured intraday volatility profile, total variance held fixed",
+        "gap": 0.1246,
+        "narrow_r": -0.0703,
+        "wide_r": 0.0543,
+        "narrow_p_target": 0.0749,
+        "theorem_error": 0.0046,
+        "theorem_passes": true
+      },
+      {
+        "name": "empirical + vol shape",
+        "note": "both distributional corrections together",
+        "gap": 0.1652,
+        "narrow_r": -0.1216,
+        "wide_r": 0.0436,
+        "narrow_p_target": 0.0705,
+        "theorem_error": 0.0092,
+        "theorem_passes": true
+      },
+      {
+        "name": "donor closes",
+        "note": "whole real paths, closes only, another session's",
+        "gap": -1.0601,
+        "narrow_r": 0.4024,
+        "wide_r": -0.6577,
+        "narrow_p_target": 0.1257,
+        "theorem_error": 0.0986,
+        "theorem_passes": false
+      },
+      {
+        "name": "donor closes and extremes",
+        "note": "whole real paths with their real intrabar extremes",
+        "gap": -0.4739,
+        "narrow_r": -0.237,
+        "wide_r": -0.7109,
+        "narrow_p_target": 0.0681,
+        "theorem_error": 0.0909,
+        "theorem_passes": false
+      },
+      {
+        "name": "own path, own geometry",
+        "note": "the machinery's own check, before the orientation fix",
+        "gap": -0.0915,
+        "narrow_r": 0.2165,
+        "wide_r": 0.125,
+        "narrow_p_target": 0.0983,
+        "theorem_error": 0.0909,
+        "theorem_passes": false
+      },
+      {
+        "name": "drift off, clock on",
+        "note": "counterfactual world",
+        "gap": 0.0183,
+        "narrow_r": -0.0203,
+        "wide_r": -0.002,
+        "narrow_p_target": 0.0792,
+        "theorem_error": 0.0046,
+        "theorem_passes": true
+      },
+      {
+        "name": "drift on, clock off",
+        "note": "counterfactual world",
+        "gap": 0.2548,
+        "narrow_r": -0.0585,
+        "wide_r": 0.1963,
+        "narrow_p_target": 0.0856,
+        "theorem_error": 0.0046,
+        "theorem_passes": true
+      },
+      {
+        "name": "drift off, clock off",
+        "note": "baseline",
+        "gap": 0.032,
+        "narrow_r": -0.0251,
+        "wide_r": 0.0069,
+        "narrow_p_target": 0.0886,
+        "theorem_error": 0.0046,
+        "theorem_passes": true
+      },
+      {
+        "name": "real shape, drift off",
+        "note": "baseline",
+        "gap": -0.5575,
+        "narrow_r": -0.2107,
+        "wide_r": -0.7682,
+        "narrow_p_target": 0.0703,
+        "theorem_error": 0.0909,
+        "theorem_passes": false
+      },
+      {
+        "name": "substep monitoring",
+        "note": "sixty sub-steps a bar instead of the bridge - validation only",
+        "theorem_error": 0.0178,
+        "theorem_passes": true,
+        "population_run": false
+      },
+      {
+        "name": "drift off, clock off",
+        "note": "counterfactual world - the theorem says exactly zero",
+        "gap": 0.021275,
+        "narrow_r": -0.02262,
+        "wide_r": -0.001345,
+        "narrow_p_target": 0.08885,
+        "theorem_error": 0.0046,
+        "theorem_passes": true,
+        "paths_each": 80,
+        "seconds": 26.3
+      }
+    ]
+  },
+  "measured_buckets": {
+    "wide": {
+      "stop": -0.77,
+      "target": 0.2325,
+      "close": 0.615495575296933,
+      "total": 0.07799557529693292,
+      "identity": -8.326672684688674e-17,
+      "p_stop": 0.77,
+      "p_target": 0.02325,
+      "p_close": 0.20675
+    },
+    "narrow": {
+      "stop": -0.9145,
+      "target": 0.68,
+      "close": 0.07715043419129473,
+      "total": -0.1573495658087053,
+      "identity": -2.7755575615628914e-17,
+      "p_stop": 0.9145,
+      "p_target": 0.068,
+      "p_close": 0.0175
+    },
+    "gap": {
+      "stop": 0.1445,
+      "target": -0.4475,
+      "close": 0.538345,
+      "total": 0.235345
+    }
+  },
+  "misspecification": {
+    "drift_shape": [
+      0.047543,
+      0.052041,
+      0.031717,
+      0.119676,
+      0.053684,
+      0.050655,
+      0.017611,
+      0.037797,
+      -0.022351,
+      0.060575,
+      0.01578,
+      0.088513,
+      0.025326,
+      0.013936,
+      -0.010289,
+      0.003444,
+      0.051567,
+      0.013952,
+      0.017695,
+      0.004541,
+      0.032076,
+      0.025912,
+      -0.053951,
+      0.013682,
+      0.02725,
+      -0.052946,
+      0.029584,
+      -0.007272,
+      -0.023232,
+      0.016658,
+      -0.009817,
+      0.031308,
+      -0.009028,
+      0.04806,
+      0.028448,
+      0.029669,
+      0.040629,
+      0.015872,
+      -0.011621,
+      0.028413,
+      0.035587,
+      0.039509,
+      -0.069945,
+      0.011517,
+      0.041275,
+      0.053075,
+      -0.032287,
+      0.012772,
+      0.045632,
+      -0.005334,
+      -0.022242,
+      0.036159,
+      0.046489,
+      -0.044838,
+      0.007413,
+      -0.008299,
+      0.053497,
+      0.049511,
+      -0.01044,
+      0.002766,
+      0.02426,
+      -0.039432,
+      0.016751,
+      0.03515,
+      -0.042195,
+      -0.045118,
+      -0.064686,
+      -0.017156,
+      0.006415,
+      0.019212,
+      0.003911,
+      0.036422,
+      -0.055006,
+      -0.043392,
+      -0.002786,
+      0.047743,
+      0.004983
+    ],
+    "drift_share_first_hour": 0.5532,
+    "range_buckets": [
+      {
+        "bucket": "q1",
+        "sessions": 800,
+        "mean_width_pct": 0.1441,
+        "drift_bps": 1.7204
+      },
+      {
+        "bucket": "q2",
+        "sessions": 800,
+        "mean_width_pct": 0.2101,
+        "drift_bps": 6.9249
+      },
+      {
+        "bucket": "q3",
+        "sessions": 800,
+        "mean_width_pct": 0.2738,
+        "drift_bps": 2.5921
+      },
+      {
+        "bucket": "q4",
+        "sessions": 800,
+        "mean_width_pct": 0.3639,
+        "drift_bps": 5.7176
+      },
+      {
+        "bucket": "q5",
+        "sessions": 800,
+        "mean_width_pct": 0.6252,
+        "drift_bps": 9.5243
+      }
+    ],
+    "range_edges_pct": [
+      0.1784,
+      0.2408,
+      0.3132,
+      0.4285
+    ],
+    "rows": [
+      {
+        "name": "measured drift ramp",
+        "note": "the drift arrives when the tape says it arrives",
+        "theorem_error": 0.0046,
+        "theorem_passes": true,
+        "wide_r": 0.105347,
+        "narrow_r": -0.10106,
+        "gap": 0.206407,
+        "gap_stop": 0.156536,
+        "gap_target": -0.493092,
+        "gap_close": 0.542962,
+        "narrow_p_stop": 0.907849,
+        "narrow_p_target": 0.07251,
+        "narrow_p_close": 0.019641,
+        "wide_p_target": 0.023201,
+        "wide_p_close": 0.225486,
+        "seconds": 44.6
+      },
+      {
+        "name": "ramp + vol shape",
+        "note": "both measured shapes",
+        "theorem_error": 0.0046,
+        "theorem_passes": true,
+        "wide_r": 0.080793,
+        "narrow_r": -0.097175,
+        "gap": 0.177968,
+        "gap_stop": 0.149756,
+        "gap_target": -0.500808,
+        "gap_close": 0.529021,
+        "narrow_p_stop": 0.907228,
+        "narrow_p_target": 0.072626,
+        "narrow_p_close": 0.020146,
+        "wide_p_target": 0.022545,
+        "wide_p_close": 0.219982,
+        "seconds": 37.8
+      },
+      {
+        "name": "ramp + vol + empirical",
+        "note": "both shapes and real increment tails",
+        "theorem_error": 0.0092,
+        "theorem_passes": true,
+        "wide_r": 0.068432,
+        "narrow_r": -0.151368,
+        "gap": 0.219801,
+        "gap_stop": 0.155353,
+        "gap_target": -0.461108,
+        "gap_close": 0.525556,
+        "narrow_p_stop": 0.912198,
+        "narrow_p_target": 0.067807,
+        "narrow_p_close": 0.019994,
+        "wide_p_target": 0.021697,
+        "wide_p_close": 0.221458,
+        "seconds": 42.2
+      },
+      {
+        "name": "ramp + donor extremes",
+        "note": "real paths, real intrabar extremes, drift re-centred on the ramp",
+        "theorem_error": 0.0909,
+        "theorem_passes": false,
+        "wide_r": -0.710927,
+        "narrow_r": -0.237007,
+        "gap": -0.473921,
+        "gap_stop": 0.112652,
+        "gap_target": -0.623483,
+        "gap_close": 0.036911,
+        "narrow_p_stop": 0.918691,
+        "narrow_p_target": 0.068056,
+        "narrow_p_close": 0.013253,
+        "wide_p_target": 0.005708,
+        "wide_p_close": 0.188253,
+        "seconds": 6.2
+      },
+      {
+        "name": "ramp + per-quintile drift",
+        "note": "each opening-range width quintile carries its own measured drift",
+        "theorem_error": 0.0046,
+        "theorem_passes": true,
+        "wide_r": 0.095203,
+        "narrow_r": -0.095147,
+        "gap": 0.19035,
+        "gap_stop": 0.154614,
+        "gap_target": -0.503817,
+        "gap_close": 0.539553,
+        "narrow_p_stop": 0.907225,
+        "narrow_p_target": 0.072997,
+        "narrow_p_close": 0.019777,
+        "wide_p_target": 0.022616,
+        "wide_p_close": 0.224773,
+        "seconds": 43.5
+      }
+    ]
+  },
+  "paired_residual": [
+    {
+      "configuration": "P808 flat drift",
+      "sessions": 4000,
+      "observed_gap": 0.235345,
+      "simulated_gap": 0.12123,
+      "residual": 0.114115,
+      "residual_se": 0.062656,
+      "residual_t": 1.821,
+      "residual_p": 0.06856,
+      "residual_ci95": [
+        -0.009423,
+        0.236689
+      ],
+      "share_explained": 0.5151,
+      "unpaired_se": 0.062746
+    },
+    {
+      "configuration": "measured drift ramp",
+      "sessions": 4000,
+      "observed_gap": 0.235345,
+      "simulated_gap": 0.208524,
+      "residual": 0.026822,
+      "residual_se": 0.062731,
+      "residual_t": 0.428,
+      "residual_p": 0.66897,
+      "residual_ci95": [
+        -0.096605,
+        0.149177
+      ],
+      "share_explained": 0.886,
+      "unpaired_se": 0.062746
+    },
+    {
+      "configuration": "ramp + vol shape",
+      "sessions": 4000,
+      "observed_gap": 0.235345,
+      "simulated_gap": 0.181684,
+      "residual": 0.053661,
+      "residual_se": 0.062638,
+      "residual_t": 0.857,
+      "residual_p": 0.39161,
+      "residual_ci95": [
+        -0.068204,
+        0.175128
+      ],
+      "share_explained": 0.772,
+      "unpaired_se": 0.062746
+    }
+  ],
+  "adversarial": {
+    "flat_drift": {
+      "whole_sample": {
+        "n": 4000,
+        "mean": 0.114115,
+        "se": 0.062656,
+        "t": 1.821,
+        "p": 0.06856,
+        "ci95": [
+          -0.009423,
+          0.236689
+        ]
+      },
+      "per_year": {
+        "2008": 0.834644,
+        "2009": -0.470292,
+        "2010": 0.294877,
+        "2011": 0.186014,
+        "2012": 0.042983,
+        "2013": 0.441143,
+        "2014": 0.202024,
+        "2015": -0.181064,
+        "2016": 0.101311,
+        "2017": -0.102643,
+        "2018": 0.295387,
+        "2019": 0.465429,
+        "2020": 0.034609,
+        "2021": 0.116649,
+        "2022": 0.463168,
+        "2023": -0.314326,
+        "2024": -0.010365,
+        "2025": -0.136468,
+        "2026": -0.100376
+      },
+      "years_positive": 12,
+      "years": 19,
+      "leave_one_year_out": {
+        "min": 0.076392,
+        "max": 0.14342,
+        "values": {
+          "2008": 0.076392,
+          "2009": 0.14342,
+          "2010": 0.104951,
+          "2011": 0.110688,
+          "2012": 0.117938,
+          "2013": 0.098077,
+          "2014": 0.109391,
+          "2015": 0.130471,
+          "2016": 0.114828,
+          "2017": 0.125463,
+          "2018": 0.103717,
+          "2019": 0.092682,
+          "2020": 0.11901,
+          "2021": 0.113957,
+          "2022": 0.092131,
+          "2023": 0.139531,
+          "2024": 0.121955,
+          "2025": 0.129826,
+          "2026": 0.123753
+        }
+      },
+      "trimmed_1pct": {
+        "n": 3920,
+        "mean": 0.118747,
+        "se": 0.058449,
+        "t": 2.032,
+        "p": 0.04219,
+        "ci95": [
+          0.005377,
+          0.232057
+        ]
+      },
+      "first_half": {
+        "n": 1781,
+        "mean": 0.158822,
+        "se": 0.094794,
+        "t": 1.675,
+        "p": 0.09385,
+        "ci95": [
+          -0.03333,
+          0.340995
+        ]
+      },
+      "second_half": {
+        "n": 2219,
+        "mean": 0.078232,
+        "se": 0.083485,
+        "t": 0.937,
+        "p": 0.34872,
+        "ci95": [
+          -0.085354,
+          0.236141
+        ]
+      }
+    },
+    "measured_ramp": {
+      "whole_sample": {
+        "n": 4000,
+        "mean": 0.026822,
+        "se": 0.062731,
+        "t": 0.428,
+        "p": 0.66897,
+        "ci95": [
+          -0.096605,
+          0.149177
+        ]
+      },
+      "per_year": {
+        "2008": 0.810143,
+        "2009": -0.538864,
+        "2010": 0.228825,
+        "2011": 0.117823,
+        "2012": -0.035791,
+        "2013": 0.295078,
+        "2014": 0.067421,
+        "2015": -0.308587,
+        "2016": 0.004123,
+        "2017": -0.290366,
+        "2018": 0.199372,
+        "2019": 0.385731,
+        "2020": -0.02958,
+        "2021": 0.016855,
+        "2022": 0.432458,
+        "2023": -0.397064,
+        "2024": -0.123078,
+        "2025": -0.191597,
+        "2026": -0.144046
+      },
+      "years_positive": 10,
+      "years": 19,
+      "leave_one_year_out": {
+        "min": -0.014189,
+        "max": 0.055187,
+        "values": {
+          "2008": -0.014189,
+          "2009": 0.055187,
+          "2010": 0.016581,
+          "2011": 0.022484,
+          "2012": 0.030186,
+          "2013": 0.013665,
+          "2014": 0.02464,
+          "2015": 0.045406,
+          "2016": 0.028086,
+          "2017": 0.043428,
+          "2018": 0.016924,
+          "2019": 0.004925,
+          "2020": 0.030294,
+          "2021": 0.027444,
+          "2022": 0.001274,
+          "2023": 0.051967,
+          "2024": 0.036262,
+          "2025": 0.040516,
+          "2026": 0.034499
+        }
+      },
+      "trimmed_1pct": {
+        "n": 3920,
+        "mean": 0.031324,
+        "se": 0.058452,
+        "t": 0.536,
+        "p": 0.59204,
+        "ci95": [
+          -0.082479,
+          0.14464
+        ]
+      },
+      "first_half": {
+        "n": 1781,
+        "mean": 0.068277,
+        "se": 0.095014,
+        "t": 0.719,
+        "p": 0.47239,
+        "ci95": [
+          -0.123202,
+          0.249815
+        ]
+      },
+      "second_half": {
+        "n": 2219,
+        "mean": -0.006451,
+        "se": 0.083508,
+        "t": -0.077,
+        "p": 0.93842,
+        "ci95": [
+          -0.172373,
+          0.150247
+        ]
+      }
+    }
+  }
+}
