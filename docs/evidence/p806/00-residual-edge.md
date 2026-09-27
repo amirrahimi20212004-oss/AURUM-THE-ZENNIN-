@@ -17,6 +17,8 @@ three tests built to isolate it.
 This explains. It changes no entry, no exit and no parameter, adds no
 filter, and runs no tournament.
 
+Published report: [The Wider Stop](https://claude.ai/artifact/MoWnrQhGzi14WpgPCZcWwf)
+
 ---
 
 ## 0. A correction to the brief's premise, and to P805's reach
