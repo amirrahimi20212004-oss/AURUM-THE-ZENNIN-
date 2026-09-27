@@ -1,0 +1,838 @@
+{
+  "seed": 20260927,
+  "sessions": 3800,
+  "window": [
+    "2009-01-06",
+    "2026-09-24"
+  ],
+  "benchmark_validation": {
+    "theory_p_stop": 0.9091,
+    "theory_mean_r": 0.0,
+    "accuracy_floor": 0.25,
+    "rows": [
+      {
+        "stop_over_sigma": 0.1,
+        "in_scope": false,
+        "p_stop": 0.9329,
+        "p_target": 0.0671,
+        "p_unresolved": 0.0,
+        "mean_r": -0.2619,
+        "error_in_p_stop": 0.0238
+      },
+      {
+        "stop_over_sigma": 0.25,
+        "in_scope": true,
+        "p_stop": 0.909,
+        "p_target": 0.0911,
+        "p_unresolved": 0.0,
+        "mean_r": 0.0015,
+        "error_in_p_stop": -0.0001
+      },
+      {
+        "stop_over_sigma": 0.5,
+        "in_scope": true,
+        "p_stop": 0.9112,
+        "p_target": 0.0888,
+        "p_unresolved": 0.0,
+        "mean_r": -0.0232,
+        "error_in_p_stop": 0.0021
+      },
+      {
+        "stop_over_sigma": 1.0,
+        "in_scope": true,
+        "p_stop": 0.9075,
+        "p_target": 0.0925,
+        "p_unresolved": 0.0,
+        "mean_r": 0.0175,
+        "error_in_p_stop": -0.0016
+      },
+      {
+        "stop_over_sigma": 2.0,
+        "in_scope": true,
+        "p_stop": 0.9095,
+        "p_target": 0.0905,
+        "p_unresolved": 0.0,
+        "mean_r": -0.005,
+        "error_in_p_stop": 0.0005
+      },
+      {
+        "stop_over_sigma": 4.0,
+        "in_scope": true,
+        "p_stop": 0.9083,
+        "p_target": 0.0916,
+        "p_unresolved": 0.0,
+        "mean_r": 0.0081,
+        "error_in_p_stop": -0.0007
+      }
+    ],
+    "worst_absolute_error_in_scope": 0.0021,
+    "worst_absolute_error_below_the_floor": 0.0238,
+    "passes": true
+  },
+  "variables": {
+    "opening_range_pct": {
+      "known": "OPEN",
+      "what": "opening range width over the entry price"
+    },
+    "loc": {
+      "known": "OPEN",
+      "what": "entry's position inside the opening range, 0 to 1"
+    },
+    "stop_asymmetry": {
+      "known": "OPEN",
+      "what": "|loc - 0.5| x 2, zero when the stops are equal"
+    },
+    "wide_stop_pct": {
+      "known": "OPEN",
+      "what": "the wider side's stop, over the entry price"
+    },
+    "narrow_stop_pct": {
+      "known": "OPEN",
+      "what": "the narrower side's stop, over the entry price"
+    },
+    "gap_pct": {
+      "known": "OPEN",
+      "what": "today's open against the prior close"
+    },
+    "overnight_return": {
+      "known": "OPEN",
+      "what": "the same gap, the brief's name for it"
+    },
+    "overnight_vol_20": {
+      "known": "PRIOR",
+      "what": "20-session standard deviation of overnight gaps"
+    },
+    "prior_day_return": {
+      "known": "PRIOR",
+      "what": "prior session open to close"
+    },
+    "prior_day_trend": {
+      "known": "PRIOR",
+      "what": "prior close against the 20-session mean"
+    },
+    "prior_day_imbalance": {
+      "known": "PRIOR",
+      "what": "prior close's position in the prior range, -1 to 1"
+    },
+    "prior_range_expansion": {
+      "known": "PRIOR",
+      "what": "prior range over the 20-session median range"
+    },
+    "prior_directional_efficiency": {
+      "known": "PRIOR",
+      "what": "prior net move over prior total bar travel"
+    },
+    "atr14_pct": {
+      "known": "PRIOR",
+      "what": "14-session ATR over price"
+    },
+    "realized_vol_20": {
+      "known": "PRIOR",
+      "what": "20-session close-to-close volatility, annualised"
+    },
+    "trend_persistence": {
+      "known": "PRIOR",
+      "what": "consecutive sessions the 20-session mean has risen"
+    },
+    "autocorr_60": {
+      "known": "PRIOR",
+      "what": "lag-1 autocorrelation of daily returns, 60 sessions"
+    },
+    "volume_open_vs_median": {
+      "known": "OPEN",
+      "what": "opening bar volume over its 20-session median"
+    },
+    "volume_imbalance": {
+      "known": "OPEN",
+      "what": "opening bar volume signed by the bar's own direction"
+    },
+    "range_location_weekly": {
+      "known": "PRIOR",
+      "what": "prior close's position in the trailing 5-session range"
+    },
+    "range_location_monthly": {
+      "known": "PRIOR",
+      "what": "prior close's position in the trailing 21-session range"
+    },
+    "session_vol": {
+      "known": "SESSION",
+      "what": "standard deviation of this session's bar-to-bar moves"
+    },
+    "session_range_pct": {
+      "known": "SESSION",
+      "what": "this session's high-low range over the entry"
+    }
+  },
+  "selection": {
+    "identity": "The opening range is [L, H] and the entry is the open of the second bar. A long risks entry-to-L, a short risks H-to-entry, and the two sum to H-L exactly. So the side with the wider stop is long precisely when the entry sits in the upper half of the opening range. Stop-side selection is that one number and nothing else.",
+    "wide_side_is_long": 1949,
+    "loc_above_half": 1949,
+    "loc_predicts_the_wide_side_exactly": true,
+    "rule_took_the_wider_stop": 3215,
+    "rule_agreement_rate": 0.8461,
+    "what_the_disagreements_are": "The rule keys on the first bar's close against its own open; the wider stop keys on where the *second* bar opens inside the range. They part company when price moves back across the range's midpoint between the two.",
+    "can_prior_state_predict_loc": {
+      "variables": 12,
+      "observations": 3800,
+      "permutations": 5000,
+      "largest_abs_rho": 0.0563,
+      "p_family": 0.003999200159968006,
+      "per_variable": {
+        "atr14_pct": {
+          "rho": -0.0073,
+          "p_raw": 0.65147,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.68206,
+          "survives": false
+        },
+        "autocorr_60": {
+          "rho": 0.0064,
+          "p_raw": 0.68206,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.68206,
+          "survives": false
+        },
+        "overnight_vol_20": {
+          "rho": -0.0198,
+          "p_raw": 0.22096,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.53029,
+          "survives": false
+        },
+        "prior_day_imbalance": {
+          "rho": 0.0389,
+          "p_raw": 0.0126,
+          "p_bonferroni": 0.15117,
+          "p_bh": 0.07558,
+          "survives": false
+        },
+        "prior_day_return": {
+          "rho": 0.0563,
+          "p_raw": 0.0004,
+          "p_bonferroni": 0.0048,
+          "p_bh": 0.0048,
+          "survives": true
+        },
+        "prior_day_trend": {
+          "rho": -0.0257,
+          "p_raw": 0.10678,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.42711,
+          "survives": false
+        },
+        "prior_directional_efficiency": {
+          "rho": 0.0111,
+          "p_raw": 0.4931,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.59172,
+          "survives": false
+        },
+        "prior_range_expansion": {
+          "rho": 0.012,
+          "p_raw": 0.45331,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.59172,
+          "survives": false
+        },
+        "range_location_monthly": {
+          "rho": -0.0231,
+          "p_raw": 0.14417,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.43251,
+          "survives": false
+        },
+        "range_location_weekly": {
+          "rho": 0.0148,
+          "p_raw": 0.35253,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.59172,
+          "survives": false
+        },
+        "realized_vol_20": {
+          "rho": -0.0139,
+          "p_raw": 0.39592,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.59172,
+          "survives": false
+        },
+        "trend_persistence": {
+          "rho": -0.0163,
+          "p_raw": 0.29974,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.59172,
+          "survives": false
+        }
+      }
+    }
+  },
+  "two_sides": {
+    "wide": {
+      "expectancy_r": 0.053,
+      "p_stop": 0.7718,
+      "p_target": 0.0213,
+      "p_close": 0.2068,
+      "mean_r_given_close": 2.9571,
+      "contribution_stop": -0.7718,
+      "contribution_target": 0.2132,
+      "contribution_close": 0.6117,
+      "p_stop_given_resolved": 0.9731,
+      "barrier_game_only_r": -0.5587
+    },
+    "narrow": {
+      "expectancy_r": -0.1445,
+      "p_stop": 0.9134,
+      "p_target": 0.0689,
+      "p_close": 0.0176,
+      "mean_r_given_close": 4.5056,
+      "contribution_stop": -0.9134,
+      "contribution_target": 0.6895,
+      "contribution_close": 0.0794,
+      "p_stop_given_resolved": 0.9298,
+      "barrier_game_only_r": -0.2239
+    },
+    "driftless_theory_p_stop": 0.9091,
+    "driftless_theory_expectancy_r": 0.0,
+    "within_session_gap_r": 0.1975,
+    "within_session_gap_ci95": [
+      0.071,
+      0.326
+    ],
+    "reading": "Conditional on resolving at a barrier the wide side hits its stop more often than a driftless walk would, and more often than the narrow side does. It is the worse of the two at the barrier game. It wins by playing that game less: the session ends first far more often, and a session that ends with the trade still open pays."
+  },
+  "gap_robustness": {
+    "mean_gap_r": 0.1975,
+    "median_gap_r": 0.0,
+    "median_note": "zero, because in most sessions both sides stop out and the difference is exactly nothing",
+    "sign_flip_permutation_p": 0.0012499375031248437,
+    "permutations": 20000,
+    "gap_excluding_every_session_with_a_target_hit": 0.7891,
+    "sessions_without_a_target_hit": 3457,
+    "trimmed_5pct_mean_gap": 0.3288,
+    "leave_one_year_out_range": [
+      0.1707,
+      0.2324
+    ],
+    "years_with_a_positive_gap": 15,
+    "years": 18,
+    "reading": "removing the 10R events makes the gap four times larger, so the target hits work against the wider side rather than for it. The headline figure understates the effect."
+  },
+  "driftless_curve": {
+    "what": "a driftless walk with the session's own volatility, the same stop, the same ten-times target and the same 77-bar clock",
+    "points": [
+      {
+        "stop_over_sigma": 0.25,
+        "p_stop": 0.9042,
+        "p_target": 0.0958,
+        "p_close": 0.0,
+        "mean_r": 0.0532
+      },
+      {
+        "stop_over_sigma": 0.2812,
+        "p_stop": 0.9057,
+        "p_target": 0.0943,
+        "p_close": 0.0,
+        "mean_r": 0.0373
+      },
+      {
+        "stop_over_sigma": 0.3164,
+        "p_stop": 0.9094,
+        "p_target": 0.0906,
+        "p_close": 0.0,
+        "mean_r": -0.004
+      },
+      {
+        "stop_over_sigma": 0.3559,
+        "p_stop": 0.9077,
+        "p_target": 0.0922,
+        "p_close": 0.0,
+        "mean_r": 0.0147
+      },
+      {
+        "stop_over_sigma": 0.4003,
+        "p_stop": 0.9123,
+        "p_target": 0.0877,
+        "p_close": 0.0,
+        "mean_r": -0.0348
+      },
+      {
+        "stop_over_sigma": 0.4503,
+        "p_stop": 0.9091,
+        "p_target": 0.0909,
+        "p_close": 0.0,
+        "mean_r": -0.0001
+      },
+      {
+        "stop_over_sigma": 0.5066,
+        "p_stop": 0.907,
+        "p_target": 0.093,
+        "p_close": 0.0,
+        "mean_r": 0.023
+      },
+      {
+        "stop_over_sigma": 0.5699,
+        "p_stop": 0.9077,
+        "p_target": 0.0922,
+        "p_close": 0.0,
+        "mean_r": 0.0147
+      },
+      {
+        "stop_over_sigma": 0.641,
+        "p_stop": 0.911,
+        "p_target": 0.0888,
+        "p_close": 0.0001,
+        "mean_r": -0.0218
+      },
+      {
+        "stop_over_sigma": 0.7211,
+        "p_stop": 0.9079,
+        "p_target": 0.0915,
+        "p_close": 0.0006,
+        "mean_r": 0.0092
+      },
+      {
+        "stop_over_sigma": 0.8112,
+        "p_stop": 0.9025,
+        "p_target": 0.0941,
+        "p_close": 0.0033,
+        "mean_r": 0.0539
+      },
+      {
+        "stop_over_sigma": 0.9125,
+        "p_stop": 0.9055,
+        "p_target": 0.0866,
+        "p_close": 0.0079,
+        "mean_r": -0.0026
+      },
+      {
+        "stop_over_sigma": 1.0265,
+        "p_stop": 0.8978,
+        "p_target": 0.0833,
+        "p_close": 0.0189,
+        "mean_r": 0.0209
+      },
+      {
+        "stop_over_sigma": 1.1547,
+        "p_stop": 0.8902,
+        "p_target": 0.0771,
+        "p_close": 0.0327,
+        "mean_r": 0.0223
+      },
+      {
+        "stop_over_sigma": 1.299,
+        "p_stop": 0.8818,
+        "p_target": 0.0639,
+        "p_close": 0.0543,
+        "mean_r": 0.0014
+      },
+      {
+        "stop_over_sigma": 1.4612,
+        "p_stop": 0.865,
+        "p_target": 0.0505,
+        "p_close": 0.0844,
+        "mean_r": 0.013
+      },
+      {
+        "stop_over_sigma": 1.6438,
+        "p_stop": 0.852,
+        "p_target": 0.0367,
+        "p_close": 0.1112,
+        "mean_r": -0.0055
+      },
+      {
+        "stop_over_sigma": 1.8491,
+        "p_stop": 0.8358,
+        "p_target": 0.0242,
+        "p_close": 0.1399,
+        "mean_r": -0.0183
+      },
+      {
+        "stop_over_sigma": 2.0801,
+        "p_stop": 0.8103,
+        "p_target": 0.0118,
+        "p_close": 0.178,
+        "mean_r": 0.0074
+      },
+      {
+        "stop_over_sigma": 2.3399,
+        "p_stop": 0.7863,
+        "p_target": 0.0066,
+        "p_close": 0.207,
+        "mean_r": 0.0104
+      },
+      {
+        "stop_over_sigma": 2.6322,
+        "p_stop": 0.7623,
+        "p_target": 0.0028,
+        "p_close": 0.2349,
+        "mean_r": 0.021
+      },
+      {
+        "stop_over_sigma": 2.961,
+        "p_stop": 0.7379,
+        "p_target": 0.0007,
+        "p_close": 0.2615,
+        "mean_r": -0.0012
+      },
+      {
+        "stop_over_sigma": 3.3309,
+        "p_stop": 0.7042,
+        "p_target": 0.0001,
+        "p_close": 0.2958,
+        "mean_r": -0.0017
+      },
+      {
+        "stop_over_sigma": 3.7469,
+        "p_stop": 0.6706,
+        "p_target": 0.0001,
+        "p_close": 0.3293,
+        "mean_r": 0.0028
+      },
+      {
+        "stop_over_sigma": 4.215,
+        "p_stop": 0.6371,
+        "p_target": 0.0,
+        "p_close": 0.3629,
+        "mean_r": -0.0125
+      },
+      {
+        "stop_over_sigma": 4.7415,
+        "p_stop": 0.5883,
+        "p_target": 0.0,
+        "p_close": 0.4117,
+        "mean_r": -0.0034
+      },
+      {
+        "stop_over_sigma": 5.3337,
+        "p_stop": 0.5462,
+        "p_target": 0.0,
+        "p_close": 0.4538,
+        "mean_r": -0.0116
+      },
+      {
+        "stop_over_sigma": 6.0,
+        "p_stop": 0.4925,
+        "p_target": 0.0,
+        "p_close": 0.5074,
+        "mean_r": -0.005
+      }
+    ],
+    "median_ratio_wide": 2.341,
+    "median_ratio_narrow": 0.681,
+    "theory_expectancy_wide": 0.0033,
+    "theory_expectancy_narrow": 0.0162,
+    "theory_gap": -0.0129,
+    "measured_gap": 0.1975,
+    "analytic_result": "Zero, and this is a theorem rather than an estimate. The three exits are a bounded stopping time, so by optional stopping a driftless price has E[R] = 0 at every stop width, with the clock or without it. Stop width cannot matter to a martingale.",
+    "simulated_curve_mean_r": 0.00654,
+    "simulated_curve_sd_across_points": 0.02028,
+    "share_of_the_gap_the_geometry_explains": 0.0,
+    "trades_below_the_simulator_accuracy_floor": {
+      "floor": 0.25,
+      "wide": 0.0,
+      "narrow": 0.1429
+    }
+  },
+  "survival": {
+    "wide": {
+      "median_bars_held": 6.0,
+      "mean_bars_held": 24.08,
+      "share_surviving_to_the_close": 0.2068,
+      "median_bars_when_stopped": 3.0
+    },
+    "narrow": {
+      "median_bars_held": 1.0,
+      "mean_bars_held": 4.62,
+      "share_surviving_to_the_close": 0.0176,
+      "median_bars_when_stopped": 1.0
+    }
+  },
+  "drift_and_time": {
+    "question": "does the session drift in the direction the opening range moved, and how long does a trade have to live to collect it?",
+    "excess_stop_rate_over_martingale_wide": 0.064,
+    "excess_stop_rate_over_martingale_narrow": 0.0207,
+    "microstructure_reading": "If the narrow stop were being hit by noise a martingale would not produce, its excess stop rate would be the larger of the two. It is the smaller. The narrow side is closer to martingale at the barrier game than the wide side is, so spurious noise-stopping is not what separates them.",
+    "session_drift_in_the_opening_direction_pct": 0.0001,
+    "session_drift_ci95": [
+      -0.000232,
+      0.000422
+    ],
+    "session_drift_in_wide_stop_units_r": 0.0272,
+    "session_drift_in_wide_stop_units_ci95": [
+      -0.1266,
+      0.1807
+    ],
+    "mean_r_by_holding_time": [
+      {
+        "bars_held": "1",
+        "trades": 3575,
+        "mean_r": -0.9015,
+        "share_stopped": 0.991
+      },
+      {
+        "bars_held": "2-3",
+        "trades": 1175,
+        "mean_r": -0.4289,
+        "share_stopped": 0.9481
+      },
+      {
+        "bars_held": "4-8",
+        "trades": 898,
+        "mean_r": -0.2283,
+        "share_stopped": 0.9298
+      },
+      {
+        "bars_held": "9-20",
+        "trades": 538,
+        "mean_r": 0.4721,
+        "share_stopped": 0.8662
+      },
+      {
+        "bars_held": "21-50",
+        "trades": 354,
+        "mean_r": 1.2994,
+        "share_stopped": 0.791
+      },
+      {
+        "bars_held": "51-77",
+        "trades": 1060,
+        "mean_r": 2.7077,
+        "share_stopped": 0.1566
+      }
+    ],
+    "holding_time_caveat": "This table is a survivorship identity, not evidence of a mechanism. Surviving N bars without touching a stop one R away means, arithmetically, that the trade is not down one R. It is reported because the brief asks for the lifecycle, and it must not be read as showing that time in the market creates return."
+  },
+  "dose_response": {
+    "what": "the gap between the two sides, as the stops become more unequal. If the effect is the geometry, it should grow with the asymmetry; if it is a market state, it should not.",
+    "buckets": [
+      {
+        "bucket": "Q1",
+        "stop_asymmetry_range": [
+          0.0,
+          0.2308
+        ],
+        "sessions": 760,
+        "wide_r": -0.0686,
+        "narrow_r": 0.2157,
+        "gap_r": -0.2844,
+        "gap_ci95": [
+          -0.5917,
+          0.0432
+        ],
+        "wide_p_close": 0.1079
+      },
+      {
+        "bucket": "Q2",
+        "stop_asymmetry_range": [
+          0.2308,
+          0.4468
+        ],
+        "sessions": 760,
+        "wide_r": 0.03,
+        "narrow_r": -0.1624,
+        "gap_r": 0.1924,
+        "gap_ci95": [
+          -0.0932,
+          0.4866
+        ],
+        "wide_p_close": 0.1421
+      },
+      {
+        "bucket": "Q3",
+        "stop_asymmetry_range": [
+          0.4471,
+          0.6316
+        ],
+        "sessions": 760,
+        "wide_r": 0.0251,
+        "narrow_r": -0.0495,
+        "gap_r": 0.0746,
+        "gap_ci95": [
+          -0.2123,
+          0.3612
+        ],
+        "wide_p_close": 0.2013
+      },
+      {
+        "bucket": "Q4",
+        "stop_asymmetry_range": [
+          0.6322,
+          0.79
+        ],
+        "sessions": 760,
+        "wide_r": 0.0462,
+        "narrow_r": -0.2329,
+        "gap_r": 0.2791,
+        "gap_ci95": [
+          0.0013,
+          0.5403
+        ],
+        "wide_p_close": 0.2461
+      },
+      {
+        "bucket": "Q5",
+        "stop_asymmetry_range": [
+          0.7913,
+          0.992
+        ],
+        "sessions": 760,
+        "wide_r": 0.2322,
+        "narrow_r": -0.4934,
+        "gap_r": 0.7256,
+        "gap_ci95": [
+          0.4917,
+          0.9587
+        ],
+        "wide_p_close": 0.3368
+      }
+    ],
+    "monotone_in_gap": false
+  },
+  "effect_modification": {
+    "design": "The two sides are taken on the same session, so every session-level state - volatility, trend, regime, order flow, the auction's shape - is identical for both and cannot confound the difference between them. A state variable can only modify how large the difference is. This tests for that.",
+    "family": {
+      "variables": 17,
+      "observations": 3800,
+      "permutations": 5000,
+      "largest_abs_rho": 0.0553,
+      "p_family": 0.011597680463907219,
+      "per_variable": {
+        "atr14_pct": {
+          "rho": -0.0224,
+          "p_raw": 0.18356,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.39007,
+          "survives": false
+        },
+        "autocorr_60": {
+          "rho": -0.0212,
+          "p_raw": 0.18156,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.39007,
+          "survives": false
+        },
+        "gap_pct": {
+          "rho": 0.0267,
+          "p_raw": 0.10778,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.30537,
+          "survives": false
+        },
+        "opening_range_pct": {
+          "rho": 0.0553,
+          "p_raw": 0.0014,
+          "p_bonferroni": 0.0238,
+          "p_bh": 0.0238,
+          "survives": true
+        },
+        "overnight_return": {
+          "rho": 0.0267,
+          "p_raw": 0.10778,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.30537,
+          "survives": false
+        },
+        "overnight_vol_20": {
+          "rho": -0.0152,
+          "p_raw": 0.36193,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.47329,
+          "survives": false
+        },
+        "prior_day_imbalance": {
+          "rho": 0.0154,
+          "p_raw": 0.33573,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.47329,
+          "survives": false
+        },
+        "prior_day_return": {
+          "rho": 0.0308,
+          "p_raw": 0.05679,
+          "p_bonferroni": 0.96541,
+          "p_bh": 0.30537,
+          "survives": false
+        },
+        "prior_day_trend": {
+          "rho": 0.0118,
+          "p_raw": 0.47271,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.574,
+          "survives": false
+        },
+        "prior_directional_efficiency": {
+          "rho": -0.0007,
+          "p_raw": 0.96461,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.96461,
+          "survives": false
+        },
+        "prior_range_expansion": {
+          "rho": -0.0195,
+          "p_raw": 0.22975,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.43171,
+          "survives": false
+        },
+        "range_location_monthly": {
+          "rho": 0.019,
+          "p_raw": 0.25395,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.43171,
+          "survives": false
+        },
+        "range_location_weekly": {
+          "rho": 0.0295,
+          "p_raw": 0.06879,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.30537,
+          "survives": false
+        },
+        "realized_vol_20": {
+          "rho": -0.0163,
+          "p_raw": 0.31554,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.47329,
+          "survives": false
+        },
+        "trend_persistence": {
+          "rho": 0.0041,
+          "p_raw": 0.79504,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.84473,
+          "survives": false
+        },
+        "volume_imbalance": {
+          "rho": 0.0076,
+          "p_raw": 0.63927,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.72451,
+          "survives": false
+        },
+        "volume_open_vs_median": {
+          "rho": 0.0288,
+          "p_raw": 0.07918,
+          "p_bonferroni": 1.0,
+          "p_bh": 0.30537,
+          "survives": false
+        }
+      }
+    },
+    "survivors": [
+      {
+        "variable": "opening_range_pct",
+        "rho": 0.0553,
+        "p_bonferroni": 0.0238
+      }
+    ]
+  },
+  "latent_state": {
+    "question": "does stop asymmetry persist, and does it say anything about the session it appears in beyond the trade's own geometry?",
+    "lag1_autocorrelation_of_asymmetry": 0.0529,
+    "lag1_autocorrelation_of_loc": -0.0087,
+    "null_band_95": [
+      -0.0325,
+      0.0303
+    ],
+    "persists": true
+  }
+}
