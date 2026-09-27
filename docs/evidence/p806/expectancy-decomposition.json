@@ -1,0 +1,1703 @@
+{
+  "seed": 20260925,
+  "instrument": "QQQ",
+  "window": [
+    "2008-01-02",
+    "2026-09-24"
+  ],
+  "validated_sessions": 4574,
+  "expectancy_by_exit": {
+    "trades": 4574,
+    "expectancy_r": 0.1076,
+    "total_r": 492.0,
+    "by_exit": {
+      "stop": {
+        "trades": 3503,
+        "share": 0.76585,
+        "mean_r": -1.0,
+        "mean_r_ci95": [
+          -1.0,
+          -1.0
+        ],
+        "total_r": -3503.0,
+        "contribution_to_expectancy": -0.7659,
+        "share_of_positive_contribution": null
+      },
+      "target": {
+        "trades": 120,
+        "share": 0.02624,
+        "mean_r": 10.0,
+        "mean_r_ci95": [
+          10.0,
+          10.0
+        ],
+        "total_r": 1200.0,
+        "contribution_to_expectancy": 0.2624,
+        "share_of_positive_contribution": 0.3004
+      },
+      "close": {
+        "trades": 951,
+        "share": 0.20791,
+        "mean_r": 2.939,
+        "mean_r_ci95": [
+          2.8047,
+          3.0788
+        ],
+        "total_r": 2795.0,
+        "contribution_to_expectancy": 0.6111,
+        "share_of_positive_contribution": 0.6996
+      }
+    },
+    "identity_check": 0.0
+  },
+  "win_rate_and_payoff": {
+    "win_rate": 0.22584,
+    "mean_win_r": 3.8815,
+    "mean_loss_r": -0.9934,
+    "payoff_ratio": 3.9073,
+    "breakeven_win_rate": 0.20378,
+    "win_rate_excess": 0.02207,
+    "payoff_span_r": 4.8749,
+    "expectancy_reconstructed": 0.107565,
+    "expectancy_measured": 0.107565
+  },
+  "cost": {
+    "anchor": "P804's measured mean MNQ round trip, in R at the sample's median stop",
+    "mean_cost_r": 0.02459,
+    "median_cost_r": 0.0191,
+    "p90_cost_r": 0.04518,
+    "gross_expectancy_r": 0.1076,
+    "net_expectancy_r": 0.083,
+    "net_ci95": [
+      0.0134,
+      0.1561
+    ],
+    "share_of_gross_taken_by_cost": 0.2286
+  },
+  "geometry_versus_direction": {
+    "paired_sessions": 4000,
+    "signal_expectancy_r": 0.1175,
+    "signal_ci95": [
+      0.0407,
+      0.1963
+    ],
+    "anti_expectancy_r": -0.1968,
+    "geometry_component_r": -0.0397,
+    "geometry_ci95": [
+      -0.0945,
+      0.0136
+    ],
+    "direction_component_r": 0.1571,
+    "direction_ci95": [
+      0.0969,
+      0.2184
+    ],
+    "geometry_share": -0.3378,
+    "direction_share": 1.3378,
+    "sign_flip_permutations": 20000,
+    "p_direction_one_sided": 4.999750012499375e-05,
+    "identity_check": 0.0,
+    "signal_exit_mix": {
+      "stop": 3089,
+      "close": 793,
+      "target": 118
+    },
+    "anti_exit_mix": {
+      "stop": 3649,
+      "target": 247,
+      "close": 104
+    },
+    "arm_asymmetry": {
+      "what": "the two arms do not share a stop. The entry sits where the opening range closed, so the signal direction's stop reaches across the range and the opposite direction's stop is the near side. The opposite arm therefore trades a tighter stop and a nearer target, which is why it hits the target more often and still loses.",
+      "mean_stop_pct_signal": 0.002365,
+      "mean_stop_pct_anti": 0.000869,
+      "median_stop_pct_signal": 0.00196,
+      "median_stop_pct_anti": 0.000621
+    },
+    "sessions_skipped": {
+      "anti_zero_range": 290,
+      "anti_stop_inside_one_tick": 284,
+      "flat_opening_range": 85,
+      "stop_inside_one_tick": 7,
+      "zero_range": 1
+    }
+  },
+  "split_by_opening_range_quintile": {
+    "Q1": {
+      "sessions": 800,
+      "signal_r": 0.217,
+      "geometry_r": 0.0267,
+      "direction_r": 0.1902,
+      "direction_ci95": [
+        0.038,
+        0.3446
+      ],
+      "excludes_zero": true
+    },
+    "Q2": {
+      "sessions": 800,
+      "signal_r": 0.1335,
+      "geometry_r": -0.0842,
+      "direction_r": 0.2177,
+      "direction_ci95": [
+        0.0827,
+        0.3527
+      ],
+      "excludes_zero": true
+    },
+    "Q3": {
+      "sessions": 800,
+      "signal_r": 0.0984,
+      "geometry_r": 0.029,
+      "direction_r": 0.0694,
+      "direction_ci95": [
+        -0.0725,
+        0.207
+      ],
+      "excludes_zero": false
+    },
+    "Q4": {
+      "sessions": 800,
+      "signal_r": 0.1498,
+      "geometry_r": -0.0499,
+      "direction_r": 0.1997,
+      "direction_ci95": [
+        0.0667,
+        0.3302
+      ],
+      "excludes_zero": true
+    },
+    "Q5": {
+      "sessions": 800,
+      "signal_r": -0.0114,
+      "geometry_r": -0.12,
+      "direction_r": 0.1087,
+      "direction_ci95": [
+        -0.0185,
+        0.2363
+      ],
+      "excludes_zero": false
+    }
+  },
+  "split_by_stop_distance_quintile": {
+    "Q1": {
+      "sessions": 800,
+      "signal_r": 0.2625,
+      "geometry_r": 0.0882,
+      "direction_r": 0.1743,
+      "direction_ci95": [
+        0.0175,
+        0.3305
+      ],
+      "excludes_zero": true
+    },
+    "Q2": {
+      "sessions": 800,
+      "signal_r": -0.0052,
+      "geometry_r": -0.0566,
+      "direction_r": 0.0513,
+      "direction_ci95": [
+        -0.0899,
+        0.1923
+      ],
+      "excludes_zero": false
+    },
+    "Q3": {
+      "sessions": 800,
+      "signal_r": 0.1192,
+      "geometry_r": -0.0574,
+      "direction_r": 0.1767,
+      "direction_ci95": [
+        0.0383,
+        0.3133
+      ],
+      "excludes_zero": true
+    },
+    "Q4": {
+      "sessions": 800,
+      "signal_r": 0.0894,
+      "geometry_r": -0.0301,
+      "direction_r": 0.1196,
+      "direction_ci95": [
+        -0.013,
+        0.2495
+      ],
+      "excludes_zero": false
+    },
+    "Q5": {
+      "sessions": 800,
+      "signal_r": 0.1213,
+      "geometry_r": -0.1424,
+      "direction_r": 0.2638,
+      "direction_ci95": [
+        0.145,
+        0.379
+      ],
+      "excludes_zero": true
+    }
+  },
+  "baseline_ladder": {
+    "sessions": 4000,
+    "rule_picks_the_wider_stop": 0.8452,
+    "ladder": [
+      {
+        "strategy": "always the narrow stop",
+        "expectancy_r": -0.1682,
+        "ci95": [
+          -0.2549,
+          -0.0787
+        ]
+      },
+      {
+        "strategy": "always short",
+        "expectancy_r": -0.0855,
+        "ci95": [
+          -0.1672,
+          -0.002
+        ]
+      },
+      {
+        "strategy": "coin flip - geometry, no choice",
+        "expectancy_r": -0.0397,
+        "ci95": [
+          -0.0925,
+          0.0136
+        ]
+      },
+      {
+        "strategy": "always long",
+        "expectancy_r": 0.0062,
+        "ci95": [
+          -0.0752,
+          0.089
+        ]
+      },
+      {
+        "strategy": "always the wider stop",
+        "expectancy_r": 0.078,
+        "ci95": [
+          0.003,
+          0.1532
+        ]
+      },
+      {
+        "strategy": "the published rule",
+        "expectancy_r": 0.1175,
+        "ci95": [
+          0.0382,
+          0.1982
+        ]
+      }
+    ],
+    "attribution": {
+      "geometry_alone_coin_flip_r": -0.0397,
+      "stop_width_selection_r": 0.1177,
+      "stop_width_ci95": [
+        0.0572,
+        0.1786
+      ],
+      "directional_signal_r": 0.0395,
+      "directional_signal_ci95": [
+        -0.0147,
+        0.0941
+      ],
+      "total_r": 0.1175,
+      "identity_check": 0.0,
+      "share_of_lift_from_stop_width": 0.7489,
+      "share_of_lift_from_direction": 0.2511
+    },
+    "directional_residual_where_the_rules_disagree": {
+      "sessions": 619,
+      "share_of_all_sessions": 0.1547,
+      "mean_difference_r": 0.255,
+      "ci95": [
+        -0.1023,
+        0.6165
+      ],
+      "excludes_zero": false
+    }
+  },
+  "symmetric_geometry_control": {
+    "sessions": 800,
+    "selection": "the 20% of sessions whose two arms have the most nearly equal stop distances",
+    "worst_stop_ratio_kept": 0.6257,
+    "mean_stop_pct_signal": 0.001492,
+    "mean_stop_pct_anti": 0.001411,
+    "signal_r": 0.172,
+    "geometry_r": 0.081,
+    "direction_r": 0.091,
+    "direction_ci95": [
+      -0.064,
+      0.2497
+    ],
+    "direction_excludes_zero": false
+  },
+  "split_by_direction": {
+    "long": {
+      "sessions": 1973,
+      "signal_r": 0.1354,
+      "geometry_r": -0.0703,
+      "direction_r": 0.2057,
+      "direction_ci95": [
+        0.1202,
+        0.2893
+      ],
+      "excludes_zero": true
+    },
+    "short": {
+      "sessions": 2027,
+      "signal_r": 0.1,
+      "geometry_r": -0.0099,
+      "direction_r": 0.1098,
+      "direction_ci95": [
+        0.0184,
+        0.1973
+      ],
+      "excludes_zero": true
+    }
+  },
+  "execution_assumption_cost": {
+    "what": "the paper fills a stop at the stop price even when price gapped through it; this prices that assumption by filling at the bar's open instead whenever the bar opened beyond the stop",
+    "trades": 4574,
+    "expectancy_as_published": 0.1076,
+    "expectancy_with_gapped_fills": 0.1076,
+    "cost_of_the_assumption_r": 0.0,
+    "trades_affected": 0,
+    "share_affected": 0.0
+  },
+  "population_decomposition": {
+    "direction": {
+      "long": {
+        "trades": 2178,
+        "share": 0.5032,
+        "mean_r": 0.1347,
+        "mean_r_ci95": [
+          0.0347,
+          0.2368
+        ],
+        "contribution_to_expectancy": 0.0678,
+        "excludes_zero": true
+      },
+      "short": {
+        "trades": 2150,
+        "share": 0.4968,
+        "mean_r": 0.0629,
+        "mean_r_ci95": [
+          -0.0418,
+          0.1702
+        ],
+        "contribution_to_expectancy": 0.0313,
+        "excludes_zero": false
+      }
+    },
+    "trend": {
+      "bear": {
+        "trades": 493,
+        "share": 0.1139,
+        "mean_r": 0.1497,
+        "mean_r_ci95": [
+          -0.0752,
+          0.3786
+        ],
+        "contribution_to_expectancy": 0.0171,
+        "excludes_zero": false
+      },
+      "bull": {
+        "trades": 3264,
+        "share": 0.7542,
+        "mean_r": 0.1144,
+        "mean_r_ci95": [
+          0.0307,
+          0.198
+        ],
+        "contribution_to_expectancy": 0.0863,
+        "excludes_zero": true
+      },
+      "sideways": {
+        "trades": 571,
+        "share": 0.1319,
+        "mean_r": -0.0326,
+        "mean_r_ci95": [
+          -0.2193,
+          0.1718
+        ],
+        "contribution_to_expectancy": -0.0043,
+        "excludes_zero": false
+      }
+    },
+    "volatility": {
+      "high": {
+        "trades": 883,
+        "share": 0.204,
+        "mean_r": 0.0661,
+        "mean_r_ci95": [
+          -0.089,
+          0.2315
+        ],
+        "contribution_to_expectancy": 0.0135,
+        "excludes_zero": false
+      },
+      "low": {
+        "trades": 1144,
+        "share": 0.2643,
+        "mean_r": 0.1593,
+        "mean_r_ci95": [
+          0.0145,
+          0.3098
+        ],
+        "contribution_to_expectancy": 0.0421,
+        "excludes_zero": true
+      },
+      "middle": {
+        "trades": 2301,
+        "share": 0.5317,
+        "mean_r": 0.0818,
+        "mean_r_ci95": [
+          -0.0165,
+          0.1831
+        ],
+        "contribution_to_expectancy": 0.0435,
+        "excludes_zero": false
+      }
+    },
+    "opening_range": {
+      "compressed": {
+        "trades": 960,
+        "share": 0.2218,
+        "mean_r": 0.1522,
+        "mean_r_ci95": [
+          -0.0287,
+          0.3344
+        ],
+        "contribution_to_expectancy": 0.0338,
+        "excludes_zero": false
+      },
+      "expanded": {
+        "trades": 1328,
+        "share": 0.3068,
+        "mean_r": 0.0307,
+        "mean_r_ci95": [
+          -0.0789,
+          0.1417
+        ],
+        "contribution_to_expectancy": 0.0094,
+        "excludes_zero": false
+      },
+      "normal": {
+        "trades": 2040,
+        "share": 0.4713,
+        "mean_r": 0.1185,
+        "mean_r_ci95": [
+          0.0108,
+          0.2307
+        ],
+        "contribution_to_expectancy": 0.0559,
+        "excludes_zero": true
+      }
+    }
+  },
+  "residual_information_on_outcome": {
+    "permutations": 4000,
+    "features": 39,
+    "strata": 5,
+    "observations": 4328,
+    "family_observed_max_abs_rho": 0.1027,
+    "p_family": 0.00024993751562109475,
+    "per_feature": {
+      "atr14_pct": {
+        "rho_within_strata": -0.0898,
+        "p_raw": 0.00025,
+        "p_bonferroni": 0.00975,
+        "p_bh": 0.00244,
+        "survives": true
+      },
+      "atr_pctile_250": {
+        "rho_within_strata": -0.0431,
+        "p_raw": 0.00325,
+        "p_bonferroni": 0.12672,
+        "p_bh": 0.01408,
+        "survives": false
+      },
+      "autocorr_60": {
+        "rho_within_strata": -0.0155,
+        "p_raw": 0.30042,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.3925,
+        "survives": false
+      },
+      "bb_width_pctile": {
+        "rho_within_strata": -0.0495,
+        "p_raw": 0.001,
+        "p_bonferroni": 0.03899,
+        "p_bh": 0.00557,
+        "survives": false
+      },
+      "direction_is_long": {
+        "rho_within_strata": 0.0312,
+        "p_raw": 0.03699,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.07593,
+        "survives": false
+      },
+      "dist_from_252d_high": {
+        "rho_within_strata": 0.0756,
+        "p_raw": 0.00025,
+        "p_bonferroni": 0.00975,
+        "p_bh": 0.00244,
+        "survives": true
+      },
+      "efficiency_ratio_20": {
+        "rho_within_strata": -0.0096,
+        "p_raw": 0.52787,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.62384,
+        "survives": false
+      },
+      "gap_abs_pct": {
+        "rho_within_strata": 0.0277,
+        "p_raw": 0.06373,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.11298,
+        "survives": false
+      },
+      "gap_pct": {
+        "rho_within_strata": 0.0518,
+        "p_raw": 0.001,
+        "p_bonferroni": 0.03899,
+        "p_bh": 0.00557,
+        "survives": true
+      },
+      "narrowest_of_7": {
+        "rho_within_strata": -0.0161,
+        "p_raw": 0.28093,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.3925,
+        "survives": false
+      },
+      "or_pctile_250": {
+        "rho_within_strata": 0.0109,
+        "p_raw": 0.48163,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.58699,
+        "survives": false
+      },
+      "or_volume_vs_median20": {
+        "rho_within_strata": 0.0191,
+        "p_raw": 0.2072,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.32323,
+        "survives": false
+      },
+      "or_vs_median20": {
+        "rho_within_strata": 0.0339,
+        "p_raw": 0.02749,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.06307,
+        "survives": false
+      },
+      "or_vs_median250": {
+        "rho_within_strata": 0.007,
+        "p_raw": 0.65709,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.71184,
+        "survives": false
+      },
+      "prior_2day_return": {
+        "rho_within_strata": 0.0163,
+        "p_raw": 0.29068,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.3925,
+        "survives": false
+      },
+      "prior_day_close_position": {
+        "rho_within_strata": 0.0306,
+        "p_raw": 0.04649,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.09065,
+        "survives": false
+      },
+      "prior_day_range_pct": {
+        "rho_within_strata": -0.1027,
+        "p_raw": 0.00025,
+        "p_bonferroni": 0.00975,
+        "p_bh": 0.00244,
+        "survives": true
+      },
+      "prior_day_return": {
+        "rho_within_strata": 0.0229,
+        "p_raw": 0.13372,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.22674,
+        "survives": false
+      },
+      "regime_behaviour_mean_reverting": {
+        "rho_within_strata": -0.0045,
+        "p_raw": 0.76856,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.78878,
+        "survives": false
+      },
+      "regime_behaviour_trending": {
+        "rho_within_strata": 0.0045,
+        "p_raw": 0.76856,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.78878,
+        "survives": false
+      },
+      "regime_compression_compressed": {
+        "rho_within_strata": -0.0159,
+        "p_raw": 0.30192,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.3925,
+        "survives": false
+      },
+      "regime_compression_expanded": {
+        "rho_within_strata": -0.0113,
+        "p_raw": 0.45689,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.57479,
+        "survives": false
+      },
+      "regime_compression_normal": {
+        "rho_within_strata": 0.0159,
+        "p_raw": 0.29168,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.3925,
+        "survives": false
+      },
+      "regime_crisis_calm": {
+        "rho_within_strata": 0.0416,
+        "p_raw": 0.00625,
+        "p_bonferroni": 0.24369,
+        "p_bh": 0.02031,
+        "survives": false
+      },
+      "regime_crisis_crisis": {
+        "rho_within_strata": -0.0416,
+        "p_raw": 0.00625,
+        "p_bonferroni": 0.24369,
+        "p_bh": 0.02031,
+        "survives": false
+      },
+      "regime_trend_bear": {
+        "rho_within_strata": -0.0281,
+        "p_raw": 0.05624,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.10444,
+        "survives": false
+      },
+      "regime_trend_bull": {
+        "rho_within_strata": 0.0548,
+        "p_raw": 0.00075,
+        "p_bonferroni": 0.02924,
+        "p_bh": 0.00557,
+        "survives": true
+      },
+      "regime_trend_sideways": {
+        "rho_within_strata": -0.0388,
+        "p_raw": 0.012,
+        "p_bonferroni": 0.46788,
+        "p_bh": 0.03119,
+        "survives": false
+      },
+      "regime_volatility_high": {
+        "rho_within_strata": -0.0435,
+        "p_raw": 0.004,
+        "p_bonferroni": 0.15596,
+        "p_bh": 0.0156,
+        "survives": false
+      },
+      "regime_volatility_low": {
+        "rho_within_strata": 0.0348,
+        "p_raw": 0.02124,
+        "p_bonferroni": 0.82854,
+        "p_bh": 0.05178,
+        "survives": false
+      },
+      "regime_volatility_middle": {
+        "rho_within_strata": 0.0024,
+        "p_raw": 0.86953,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.86953,
+        "survives": false
+      },
+      "rvol20": {
+        "rho_within_strata": -0.0794,
+        "p_raw": 0.00025,
+        "p_bonferroni": 0.00975,
+        "p_bh": 0.00244,
+        "survives": true
+      },
+      "rvol5_over_rvol20": {
+        "rho_within_strata": -0.0067,
+        "p_raw": 0.65284,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.71184,
+        "survives": false
+      },
+      "rvol_pctile_250": {
+        "rho_within_strata": -0.0434,
+        "p_raw": 0.00725,
+        "p_bonferroni": 0.28268,
+        "p_bh": 0.02174,
+        "survives": false
+      },
+      "slope_20": {
+        "rho_within_strata": 0.0076,
+        "p_raw": 0.60985,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.69953,
+        "survives": false
+      },
+      "trend_200": {
+        "rho_within_strata": 0.0454,
+        "p_raw": 0.002,
+        "p_bonferroni": 0.07798,
+        "p_bh": 0.00975,
+        "survives": false
+      },
+      "trend_50": {
+        "rho_within_strata": 0.022,
+        "p_raw": 0.14721,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.23922,
+        "survives": false
+      },
+      "trend_duration": {
+        "rho_within_strata": 0.04,
+        "p_raw": 0.01125,
+        "p_bonferroni": 0.43864,
+        "p_bh": 0.03119,
+        "survives": false
+      },
+      "week_to_date_return": {
+        "rho_within_strata": 0.0331,
+        "p_raw": 0.03174,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.06877,
+        "survives": false
+      }
+    }
+  },
+  "residual_information_on_direction_component": {
+    "permutations": 4000,
+    "features": 39,
+    "strata": 5,
+    "observations": 3800,
+    "family_observed_max_abs_rho": 0.1061,
+    "p_family": 0.00024993751562109475,
+    "per_feature": {
+      "atr14_pct": {
+        "rho_within_strata": -0.0886,
+        "p_raw": 0.00025,
+        "p_bonferroni": 0.00975,
+        "p_bh": 0.00195,
+        "survives": true
+      },
+      "atr_pctile_250": {
+        "rho_within_strata": -0.0407,
+        "p_raw": 0.01425,
+        "p_bonferroni": 0.55561,
+        "p_bh": 0.03969,
+        "survives": false
+      },
+      "autocorr_60": {
+        "rho_within_strata": -0.0297,
+        "p_raw": 0.06848,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.12184,
+        "survives": false
+      },
+      "bb_width_pctile": {
+        "rho_within_strata": -0.051,
+        "p_raw": 0.00175,
+        "p_bonferroni": 0.06823,
+        "p_bh": 0.00853,
+        "survives": false
+      },
+      "direction_is_long": {
+        "rho_within_strata": 0.036,
+        "p_raw": 0.02849,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.06945,
+        "survives": false
+      },
+      "dist_from_252d_high": {
+        "rho_within_strata": 0.0965,
+        "p_raw": 0.00025,
+        "p_bonferroni": 0.00975,
+        "p_bh": 0.00195,
+        "survives": true
+      },
+      "efficiency_ratio_20": {
+        "rho_within_strata": -0.0098,
+        "p_raw": 0.53012,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.68915,
+        "survives": false
+      },
+      "gap_abs_pct": {
+        "rho_within_strata": 0.0189,
+        "p_raw": 0.23519,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.3669,
+        "survives": false
+      },
+      "gap_pct": {
+        "rho_within_strata": 0.0533,
+        "p_raw": 0.00175,
+        "p_bonferroni": 0.06823,
+        "p_bh": 0.00853,
+        "survives": false
+      },
+      "narrowest_of_7": {
+        "rho_within_strata": -0.0012,
+        "p_raw": 0.94426,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.9995,
+        "survives": false
+      },
+      "or_pctile_250": {
+        "rho_within_strata": -0.0119,
+        "p_raw": 0.46538,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.64636,
+        "survives": false
+      },
+      "or_volume_vs_median20": {
+        "rho_within_strata": -0.0079,
+        "p_raw": 0.61285,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.771,
+        "survives": false
+      },
+      "or_vs_median20": {
+        "rho_within_strata": 0.0071,
+        "p_raw": 0.65859,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.80265,
+        "survives": false
+      },
+      "or_vs_median250": {
+        "rho_within_strata": -0.0153,
+        "p_raw": 0.34791,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.50254,
+        "survives": false
+      },
+      "prior_2day_return": {
+        "rho_within_strata": 0.0293,
+        "p_raw": 0.06873,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.12184,
+        "survives": false
+      },
+      "prior_day_close_position": {
+        "rho_within_strata": 0.0334,
+        "p_raw": 0.03924,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.09002,
+        "survives": false
+      },
+      "prior_day_range_pct": {
+        "rho_within_strata": -0.1061,
+        "p_raw": 0.00025,
+        "p_bonferroni": 0.00975,
+        "p_bh": 0.00195,
+        "survives": true
+      },
+      "prior_day_return": {
+        "rho_within_strata": 0.0288,
+        "p_raw": 0.06848,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.12184,
+        "survives": false
+      },
+      "regime_behaviour_mean_reverting": {
+        "rho_within_strata": -0.0,
+        "p_raw": 0.99875,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.9995,
+        "survives": false
+      },
+      "regime_behaviour_trending": {
+        "rho_within_strata": 0.0,
+        "p_raw": 0.99875,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.9995,
+        "survives": false
+      },
+      "regime_compression_compressed": {
+        "rho_within_strata": 0.0,
+        "p_raw": 0.9995,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.9995,
+        "survives": false
+      },
+      "regime_compression_expanded": {
+        "rho_within_strata": -0.0047,
+        "p_raw": 0.77381,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.8876,
+        "survives": false
+      },
+      "regime_compression_normal": {
+        "rho_within_strata": -0.0063,
+        "p_raw": 0.70107,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.82854,
+        "survives": false
+      },
+      "regime_crisis_calm": {
+        "rho_within_strata": 0.0497,
+        "p_raw": 0.0025,
+        "p_bonferroni": 0.09748,
+        "p_bh": 0.00975,
+        "survives": false
+      },
+      "regime_crisis_crisis": {
+        "rho_within_strata": -0.0497,
+        "p_raw": 0.0025,
+        "p_bonferroni": 0.09748,
+        "p_bh": 0.00975,
+        "survives": false
+      },
+      "regime_trend_bear": {
+        "rho_within_strata": -0.0247,
+        "p_raw": 0.12372,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.20104,
+        "survives": false
+      },
+      "regime_trend_bull": {
+        "rho_within_strata": 0.0613,
+        "p_raw": 0.00025,
+        "p_bonferroni": 0.00975,
+        "p_bh": 0.00195,
+        "survives": true
+      },
+      "regime_trend_sideways": {
+        "rho_within_strata": -0.047,
+        "p_raw": 0.0035,
+        "p_bonferroni": 0.13647,
+        "p_bh": 0.01218,
+        "survives": false
+      },
+      "regime_volatility_high": {
+        "rho_within_strata": -0.0315,
+        "p_raw": 0.04999,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.10261,
+        "survives": false
+      },
+      "regime_volatility_low": {
+        "rho_within_strata": 0.0288,
+        "p_raw": 0.07923,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.13435,
+        "survives": false
+      },
+      "regime_volatility_middle": {
+        "rho_within_strata": -0.0024,
+        "p_raw": 0.88128,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.982,
+        "survives": false
+      },
+      "rvol20": {
+        "rho_within_strata": -0.0779,
+        "p_raw": 0.00025,
+        "p_bonferroni": 0.00975,
+        "p_bh": 0.00195,
+        "survives": true
+      },
+      "rvol5_over_rvol20": {
+        "rho_within_strata": -0.0113,
+        "p_raw": 0.48063,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.64636,
+        "survives": false
+      },
+      "rvol_pctile_250": {
+        "rho_within_strata": -0.037,
+        "p_raw": 0.02349,
+        "p_bonferroni": 0.91627,
+        "p_bh": 0.06108,
+        "survives": false
+      },
+      "slope_20": {
+        "rho_within_strata": 0.0168,
+        "p_raw": 0.29818,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.44726,
+        "survives": false
+      },
+      "trend_200": {
+        "rho_within_strata": 0.0594,
+        "p_raw": 0.0005,
+        "p_bonferroni": 0.0195,
+        "p_bh": 0.00325,
+        "survives": true
+      },
+      "trend_50": {
+        "rho_within_strata": 0.0319,
+        "p_raw": 0.04899,
+        "p_bonferroni": 1.0,
+        "p_bh": 0.10261,
+        "survives": false
+      },
+      "trend_duration": {
+        "rho_within_strata": 0.0413,
+        "p_raw": 0.01375,
+        "p_bonferroni": 0.53612,
+        "p_bh": 0.03969,
+        "survives": false
+      },
+      "week_to_date_return": {
+        "rho_within_strata": 0.0458,
+        "p_raw": 0.00375,
+        "p_bonferroni": 0.14621,
+        "p_bh": 0.01218,
+        "survives": false
+      }
+    }
+  },
+  "surviving_features_in_r": {
+    "outcome": {
+      "atr14_pct": {
+        "kind": "stratified_quintiles",
+        "buckets": [
+          {
+            "bucket": "Q1",
+            "trades": 865,
+            "mean_r": 0.1074,
+            "mean_r_ci95": [
+              -0.0303,
+              0.2531
+            ]
+          },
+          {
+            "bucket": "Q2",
+            "trades": 865,
+            "mean_r": 0.1935,
+            "mean_r_ci95": [
+              0.0387,
+              0.3594
+            ]
+          },
+          {
+            "bucket": "Q3",
+            "trades": 865,
+            "mean_r": 0.0617,
+            "mean_r_ci95": [
+              -0.0857,
+              0.2282
+            ]
+          },
+          {
+            "bucket": "Q4",
+            "trades": 865,
+            "mean_r": 0.0739,
+            "mean_r_ci95": [
+              -0.0896,
+              0.2449
+            ]
+          },
+          {
+            "bucket": "Q5",
+            "trades": 868,
+            "mean_r": 0.0589,
+            "mean_r_ci95": [
+              -0.1168,
+              0.2398
+            ]
+          }
+        ],
+        "spread_q1_to_q5_r": 0.0485,
+        "monotone": false,
+        "rho": -0.0898
+      },
+      "dist_from_252d_high": {
+        "kind": "stratified_quintiles",
+        "buckets": [
+          {
+            "bucket": "Q1",
+            "trades": 865,
+            "mean_r": 0.0199,
+            "mean_r_ci95": [
+              -0.1478,
+              0.1973
+            ]
+          },
+          {
+            "bucket": "Q2",
+            "trades": 865,
+            "mean_r": 0.0563,
+            "mean_r_ci95": [
+              -0.1083,
+              0.237
+            ]
+          },
+          {
+            "bucket": "Q3",
+            "trades": 865,
+            "mean_r": 0.2519,
+            "mean_r_ci95": [
+              0.0763,
+              0.4309
+            ]
+          },
+          {
+            "bucket": "Q4",
+            "trades": 865,
+            "mean_r": 0.1463,
+            "mean_r_ci95": [
+              -0.003,
+              0.3087
+            ]
+          },
+          {
+            "bucket": "Q5",
+            "trades": 868,
+            "mean_r": 0.0213,
+            "mean_r_ci95": [
+              -0.1129,
+              0.1568
+            ]
+          }
+        ],
+        "spread_q1_to_q5_r": -0.0014,
+        "monotone": false,
+        "rho": 0.0756
+      },
+      "gap_pct": {
+        "kind": "stratified_quintiles",
+        "buckets": [
+          {
+            "bucket": "Q1",
+            "trades": 865,
+            "mean_r": 0.0877,
+            "mean_r_ci95": [
+              -0.0834,
+              0.2618
+            ]
+          },
+          {
+            "bucket": "Q2",
+            "trades": 865,
+            "mean_r": -0.1371,
+            "mean_r_ci95": [
+              -0.2731,
+              0.0004
+            ]
+          },
+          {
+            "bucket": "Q3",
+            "trades": 865,
+            "mean_r": 0.0223,
+            "mean_r_ci95": [
+              -0.1252,
+              0.1758
+            ]
+          },
+          {
+            "bucket": "Q4",
+            "trades": 865,
+            "mean_r": 0.2698,
+            "mean_r_ci95": [
+              0.0965,
+              0.4471
+            ]
+          },
+          {
+            "bucket": "Q5",
+            "trades": 868,
+            "mean_r": 0.252,
+            "mean_r_ci95": [
+              0.0778,
+              0.4289
+            ]
+          }
+        ],
+        "spread_q1_to_q5_r": -0.1643,
+        "monotone": false,
+        "rho": 0.0518
+      },
+      "prior_day_range_pct": {
+        "kind": "stratified_quintiles",
+        "buckets": [
+          {
+            "bucket": "Q1",
+            "trades": 865,
+            "mean_r": 0.1435,
+            "mean_r_ci95": [
+              -0.005,
+              0.2933
+            ]
+          },
+          {
+            "bucket": "Q2",
+            "trades": 865,
+            "mean_r": 0.1088,
+            "mean_r_ci95": [
+              -0.0365,
+              0.2604
+            ]
+          },
+          {
+            "bucket": "Q3",
+            "trades": 865,
+            "mean_r": 0.1418,
+            "mean_r_ci95": [
+              -0.0131,
+              0.3102
+            ]
+          },
+          {
+            "bucket": "Q4",
+            "trades": 865,
+            "mean_r": 0.1711,
+            "mean_r_ci95": [
+              -0.0043,
+              0.3572
+            ]
+          },
+          {
+            "bucket": "Q5",
+            "trades": 868,
+            "mean_r": -0.0694,
+            "mean_r_ci95": [
+              -0.2388,
+              0.1072
+            ]
+          }
+        ],
+        "spread_q1_to_q5_r": 0.2129,
+        "monotone": false,
+        "rho": -0.1027
+      },
+      "regime_trend_bull": {
+        "kind": "binary",
+        "buckets": [
+          {
+            "bucket": "=0",
+            "trades": 1064,
+            "mean_r": 0.0519,
+            "mean_r_ci95": [
+              -0.0932,
+              0.2057
+            ]
+          },
+          {
+            "bucket": "=1",
+            "trades": 3264,
+            "mean_r": 0.1144,
+            "mean_r_ci95": [
+              0.0338,
+              0.1991
+            ]
+          }
+        ],
+        "spread_low_to_high_r": -0.0625,
+        "rho": 0.0548
+      },
+      "rvol20": {
+        "kind": "stratified_quintiles",
+        "buckets": [
+          {
+            "bucket": "Q1",
+            "trades": 865,
+            "mean_r": 0.1595,
+            "mean_r_ci95": [
+              0.0117,
+              0.3115
+            ]
+          },
+          {
+            "bucket": "Q2",
+            "trades": 865,
+            "mean_r": 0.1333,
+            "mean_r_ci95": [
+              -0.021,
+              0.2896
+            ]
+          },
+          {
+            "bucket": "Q3",
+            "trades": 865,
+            "mean_r": 0.1059,
+            "mean_r_ci95": [
+              -0.0583,
+              0.2791
+            ]
+          },
+          {
+            "bucket": "Q4",
+            "trades": 865,
+            "mean_r": 0.0502,
+            "mean_r_ci95": [
+              -0.1134,
+              0.2142
+            ]
+          },
+          {
+            "bucket": "Q5",
+            "trades": 868,
+            "mean_r": 0.0465,
+            "mean_r_ci95": [
+              -0.1168,
+              0.2402
+            ]
+          }
+        ],
+        "spread_q1_to_q5_r": 0.113,
+        "monotone": true,
+        "rho": -0.0794
+      }
+    },
+    "direction_component": {
+      "atr14_pct": {
+        "kind": "stratified_quintiles",
+        "buckets": [
+          {
+            "bucket": "Q1",
+            "trades": 757,
+            "mean_r": 0.1464,
+            "mean_r_ci95": [
+              0.0145,
+              0.2865
+            ]
+          },
+          {
+            "bucket": "Q2",
+            "trades": 760,
+            "mean_r": 0.231,
+            "mean_r_ci95": [
+              0.0958,
+              0.3662
+            ]
+          },
+          {
+            "bucket": "Q3",
+            "trades": 761,
+            "mean_r": 0.2321,
+            "mean_r_ci95": [
+              0.1047,
+              0.3596
+            ]
+          },
+          {
+            "bucket": "Q4",
+            "trades": 760,
+            "mean_r": 0.0815,
+            "mean_r_ci95": [
+              -0.0645,
+              0.2255
+            ]
+          },
+          {
+            "bucket": "Q5",
+            "trades": 762,
+            "mean_r": 0.0479,
+            "mean_r_ci95": [
+              -0.0977,
+              0.1963
+            ]
+          }
+        ],
+        "spread_q1_to_q5_r": 0.0985,
+        "monotone": false,
+        "rho": -0.0886
+      },
+      "dist_from_252d_high": {
+        "kind": "stratified_quintiles",
+        "buckets": [
+          {
+            "bucket": "Q1",
+            "trades": 757,
+            "mean_r": 0.0434,
+            "mean_r_ci95": [
+              -0.0999,
+              0.1896
+            ]
+          },
+          {
+            "bucket": "Q2",
+            "trades": 760,
+            "mean_r": 0.0026,
+            "mean_r_ci95": [
+              -0.1537,
+              0.1515
+            ]
+          },
+          {
+            "bucket": "Q3",
+            "trades": 761,
+            "mean_r": 0.3012,
+            "mean_r_ci95": [
+              0.1672,
+              0.4315
+            ]
+          },
+          {
+            "bucket": "Q4",
+            "trades": 760,
+            "mean_r": 0.2221,
+            "mean_r_ci95": [
+              0.088,
+              0.3578
+            ]
+          },
+          {
+            "bucket": "Q5",
+            "trades": 762,
+            "mean_r": 0.1688,
+            "mean_r_ci95": [
+              0.0398,
+              0.304
+            ]
+          }
+        ],
+        "spread_q1_to_q5_r": -0.1254,
+        "monotone": false,
+        "rho": 0.0965
+      },
+      "prior_day_range_pct": {
+        "kind": "stratified_quintiles",
+        "buckets": [
+          {
+            "bucket": "Q1",
+            "trades": 757,
+            "mean_r": 0.2889,
+            "mean_r_ci95": [
+              0.1612,
+              0.4078
+            ]
+          },
+          {
+            "bucket": "Q2",
+            "trades": 760,
+            "mean_r": 0.1926,
+            "mean_r_ci95": [
+              0.0509,
+              0.3329
+            ]
+          },
+          {
+            "bucket": "Q3",
+            "trades": 761,
+            "mean_r": 0.0465,
+            "mean_r_ci95": [
+              -0.0971,
+              0.1891
+            ]
+          },
+          {
+            "bucket": "Q4",
+            "trades": 760,
+            "mean_r": 0.2031,
+            "mean_r_ci95": [
+              0.0548,
+              0.3487
+            ]
+          },
+          {
+            "bucket": "Q5",
+            "trades": 762,
+            "mean_r": 0.0087,
+            "mean_r_ci95": [
+              -0.135,
+              0.1522
+            ]
+          }
+        ],
+        "spread_q1_to_q5_r": 0.2802,
+        "monotone": false,
+        "rho": -0.1061
+      },
+      "regime_trend_bull": {
+        "kind": "binary",
+        "buckets": [
+          {
+            "bucket": "=0",
+            "trades": 940,
+            "mean_r": 0.0943,
+            "mean_r_ci95": [
+              -0.0343,
+              0.2207
+            ]
+          },
+          {
+            "bucket": "=1",
+            "trades": 2860,
+            "mean_r": 0.1653,
+            "mean_r_ci95": [
+              0.0953,
+              0.2348
+            ]
+          }
+        ],
+        "spread_low_to_high_r": -0.071,
+        "rho": 0.0613
+      },
+      "rvol20": {
+        "kind": "stratified_quintiles",
+        "buckets": [
+          {
+            "bucket": "Q1",
+            "trades": 757,
+            "mean_r": 0.2144,
+            "mean_r_ci95": [
+              0.0757,
+              0.3561
+            ]
+          },
+          {
+            "bucket": "Q2",
+            "trades": 760,
+            "mean_r": 0.1712,
+            "mean_r_ci95": [
+              0.034,
+              0.3094
+            ]
+          },
+          {
+            "bucket": "Q3",
+            "trades": 761,
+            "mean_r": 0.1539,
+            "mean_r_ci95": [
+              0.008,
+              0.2999
+            ]
+          },
+          {
+            "bucket": "Q4",
+            "trades": 760,
+            "mean_r": 0.0956,
+            "mean_r_ci95": [
+              -0.0484,
+              0.2293
+            ]
+          },
+          {
+            "bucket": "Q5",
+            "trades": 762,
+            "mean_r": 0.104,
+            "mean_r_ci95": [
+              -0.044,
+              0.2503
+            ]
+          }
+        ],
+        "spread_q1_to_q5_r": 0.1104,
+        "monotone": false,
+        "rho": -0.0779
+      },
+      "trend_200": {
+        "kind": "stratified_quintiles",
+        "buckets": [
+          {
+            "bucket": "Q1",
+            "trades": 757,
+            "mean_r": 0.032,
+            "mean_r_ci95": [
+              -0.1216,
+              0.1867
+            ]
+          },
+          {
+            "bucket": "Q2",
+            "trades": 760,
+            "mean_r": 0.0382,
+            "mean_r_ci95": [
+              -0.1072,
+              0.1802
+            ]
+          },
+          {
+            "bucket": "Q3",
+            "trades": 761,
+            "mean_r": 0.2636,
+            "mean_r_ci95": [
+              0.1356,
+              0.3924
+            ]
+          },
+          {
+            "bucket": "Q4",
+            "trades": 760,
+            "mean_r": 0.2768,
+            "mean_r_ci95": [
+              0.133,
+              0.4163
+            ]
+          },
+          {
+            "bucket": "Q5",
+            "trades": 762,
+            "mean_r": 0.1277,
+            "mean_r_ci95": [
+              -0.0059,
+              0.2619
+            ]
+          }
+        ],
+        "spread_q1_to_q5_r": -0.0957,
+        "monotone": false,
+        "rho": 0.0594
+      }
+    }
+  },
+  "hypotheses": {
+    "H1_pure_target_geometry": {
+      "share_of_expectancy": -0.3379,
+      "value_r": -0.0397,
+      "ci95": [
+        -0.0945,
+        0.0136
+      ],
+      "basis": "the coin-flip null on identical sessions, ranges, stops and targets"
+    },
+    "H2_directional_market_information": {
+      "share_of_expectancy": 1.337,
+      "value_r": 0.1571,
+      "ci95": [
+        0.0969,
+        0.2184
+      ],
+      "p_one_sided": 4.999750012499375e-05,
+      "basis": "half the gap between the rule and its exact opposite, measured on the same sessions"
+    },
+    "H3_volatility_information": {
+      "surviving_features_on_outcome": [
+        "atr14_pct",
+        "rvol20"
+      ],
+      "surviving_features_on_direction": [
+        "atr14_pct",
+        "rvol20"
+      ],
+      "largest_spread_r": 0.113,
+      "basis": "within-stratum rank correlation, family-wise permutation, then converted to R by bucketing inside the same strata"
+    },
+    "H4_trend_information": {
+      "surviving_features_on_outcome": [
+        "regime_trend_bull"
+      ],
+      "surviving_features_on_direction": [
+        "trend_200",
+        "regime_trend_bull"
+      ],
+      "largest_spread_r": 0.0625,
+      "basis": "within-stratum rank correlation, family-wise permutation, then converted to R by bucketing inside the same strata"
+    },
+    "H5_execution_mechanics": {
+      "cost_share_of_gross": 0.2286,
+      "favourable_stop_fill_worth_r": 0.0,
+      "basis": "cost charged per trade against its own stop, plus the price of the paper's own stop-fill assumption. The fill assumption prices at zero because five-minute regular-hours bars are continuous: not one of 3,503 stopped trades had its exit bar open beyond the stop. That bounds gap risk between bars, not slippage inside one, which five-minute data cannot see and which the cost term carries instead."
+    },
+    "H6_mixed": {
+      "basis": "H1 and H2 partition the gross expectancy exactly; H5 reduces it; H3 and H4 add nothing that survives validation"
+    }
+  }
+}
