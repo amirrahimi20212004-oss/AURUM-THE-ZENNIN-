@@ -1030,6 +1030,9 @@ considerably more than the strategy it came from.
 **Machine-readable:** `atlas.json` in this directory carries every table
 above, including the rows that did not fit here.
 
+**Published report:** <https://claude.ai/artifact/JAhkxJ1upCZsCSZkFw9kTK> —
+the headline results on one axis, the breakeven cost in cents per share.
+
 **Code:** `apps/core/scripts/research/p814/` — `paths.py` (path engine
 and verification), `exits.py` (49 structures), `survive.py`,
 `selection.py` (multiplicity), `friction.py` (measured costs),
