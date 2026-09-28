@@ -42,6 +42,8 @@ Durability assessment only. The strategy is frozen: no filter, no
 parameter, no entry or exit is changed, nothing is optimised, and no
 recommendation is made.
 
+Published report: [Narrower Than The Spread](https://claude.ai/artifact/C3gcumYvrVCdfqKy7tXb9q)
+
 ---
 
 ## 1. What is being assessed
