@@ -106,10 +106,10 @@ def _stats(trades, bps):
             "breakeven_bps": round(g / b, 3) if b > 0 else None}
 
 
-def gap_split(trades, *, cost_bps=3.0, feature="gap_abs_pct"):
+def gap_split(trades, *, cost_bps=3.0, feature="gap_abs_pct", min_n=MIN_TRADES):
     """The median split P812 validated, applied unchanged to one cell."""
     usable = [t for t in trades if _finite(t.get(feature))]
-    if len(usable) < MIN_TRADES:
+    if len(usable) < min_n:
         return {"measured": False, "n": len(usable)}
     usable.sort(key=lambda t: t[feature])
     cut = len(usable) // 2
@@ -133,14 +133,20 @@ def gap_split(trades, *, cost_bps=3.0, feature="gap_abs_pct"):
     }
 
 
-def by_year(trades, *, cost_bps=3.0, feature="gap_abs_pct"):
-    """The same split, year by year, for the influence tests."""
+def by_year(trades, *, cost_bps=3.0, feature="gap_abs_pct", min_n=120):
+    """The same split, year by year, for the influence tests.
+
+    A calendar year holds about two hundred and fifty sessions, which is
+    below the three hundred a whole cell must clear, so the per-year
+    minimum is lower by design. An earlier version reused the cell
+    minimum and silently returned nothing for every instrument.
+    """
     years: dict[int, list] = defaultdict(list)
     for t in trades:
         years[t["year"]].append(t)
     out = {}
     for y, g in sorted(years.items()):
-        s = gap_split(g, cost_bps=cost_bps, feature=feature)
+        s = gap_split(g, cost_bps=cost_bps, feature=feature, min_n=min_n)
         if s.get("measured"):
             out[str(y)] = s["difference"]
     return out
