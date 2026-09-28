@@ -118,7 +118,7 @@ def chandelier(p, atr_r: float, k: float) -> tuple[float, str, int]:
     `atr_r` is the instrument's ATR expressed in this trade's own risk
     units, so the rule scales with volatility rather than with the stop.
     """
-    return trailing_r(p, max(0.1, k * atr_r))
+    return trailing_r(p, max(0.05, k * atr_r))
 
 
 def partial(p, first: float, share: float, *, runner: float | None = None
@@ -201,7 +201,17 @@ def catalogue(atr_r_of=None) -> dict:
     out["scale 1/2 at 2R, 1/2 at 5R"] = lambda p: scale_out(
         p, ((2.0, 0.5), (5.0, 0.5)))
     if atr_r_of is not None:
-        for k in (2.0, 3.0, 4.0):
+        # The conventional chandelier multiples are 2x to 4x ATR, and on
+        # this strategy they are inoperative: the ORB stop has a median
+        # width of fourteen cents while the daily ATR is measured in
+        # dollars, so a trail two ATRs below the high-water mark sits
+        # further away than the whole day's range and never binds. The
+        # rule then silently degenerates to "no target", which is a
+        # different structure wearing a chandelier's name. The tight
+        # multiples are therefore included so the family says something,
+        # and the conventional ones are kept so the degeneracy is on the
+        # record rather than hidden by omission.
+        for k in (0.25, 0.5, 1.0, 2.0, 3.0, 4.0):
             out[f"chandelier {k:g}xATR"] = (
                 lambda p, k=k: chandelier(p, atr_r_of(p), k))
     return out
