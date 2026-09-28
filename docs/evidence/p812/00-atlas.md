@@ -65,7 +65,7 @@ no filter is recommended for deployment, and every number below is
 reported gross **and** net of friction because the net column is the one
 that decides.
 
-Published report: (see §15)
+Published report: [The Half That Pays](https://claude.ai/artifact/MTMwotinkca5freWvw8CLh)
 
 ---
 ## 1. What is being studied, and what is not
