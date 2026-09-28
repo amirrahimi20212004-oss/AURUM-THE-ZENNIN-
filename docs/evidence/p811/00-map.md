@@ -68,6 +68,8 @@ tier A. Benjamini–Hochberg at 5% FDR yields **11 discoveries**. SOXL
 Mapping only. The strategy is frozen: no filter, no parameter, no entry
 or exit is changed, nothing is optimised, and no recommendation is made.
 
+Published report: [Where The Edge Lives](https://claude.ai/artifact/7i8kuqwbRLj7p7UDZRtcGm)
+
 ---
 ## 1. What is being mapped
 
