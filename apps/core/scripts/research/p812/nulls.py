@@ -197,16 +197,26 @@ def run(rows, names, *, draws=DRAWS, seed=SEED, k=10, scope="instrument",
     rows_out = []
     for f in harness.names:
         t, s = observed[f]
+        # A statistic that does not exist cannot have a p-value. A
+        # two-level flag has no ordering, so its Spearman is undefined -
+        # and an earlier version of this function gave exactly those
+        # features the best p-value in the study, because the counter
+        # that records "the null beat the observation" can never fire
+        # against a NaN. Sixteen of seventeen apparent discoveries were
+        # that bug. Undefined now reports None and is excluded from every
+        # correction downstream.
+        has_t, has_s = math.isfinite(t), math.isfinite(s)
         rows_out.append({
             "feature": f,
-            "t": round(t, 3) if math.isfinite(t) else None,
-            "spearman": round(s, 4) if math.isfinite(s) else None,
-            "p_permutation_t": round((beat_t[f] + 1) / (draws + 1), 5),
-            "p_permutation_spearman": round((beat_s[f] + 1) / (draws + 1), 5),
-            "clears_permutation_max_t": bool(
-                math.isfinite(t) and abs(t) >= null_max_t[q]),
+            "t": round(t, 3) if has_t else None,
+            "spearman": round(s, 4) if has_s else None,
+            "p_permutation_t": (
+                round((beat_t[f] + 1) / (draws + 1), 5) if has_t else None),
+            "p_permutation_spearman": (
+                round((beat_s[f] + 1) / (draws + 1), 5) if has_s else None),
+            "clears_permutation_max_t": bool(has_t and abs(t) >= null_max_t[q]),
             "clears_permutation_max_spearman": bool(
-                math.isfinite(s) and abs(s) >= null_max_s[q]),
+                has_s and abs(s) >= null_max_s[q]),
         })
     return {
         "features_tested": len(harness.names),
@@ -234,8 +244,14 @@ def _normal_q(p: float) -> float:
 
 
 def benjamini_hochberg(results, key="p_permutation_t", alpha=0.05) -> dict:
-    ordered = sorted(results, key=lambda r: r[key])
+    """Benjamini-Hochberg over the tests that actually produced a p-value."""
+    ordered = sorted((r for r in results if r.get(key) is not None),
+                     key=lambda r: r[key])
     n = len(ordered)
+    if not n:
+        return {"alpha": alpha, "tested": 0, "discoveries": 0,
+                "expected_false_discoveries": 0.0,
+                "expected_false_if_all_null": 0.0, "features": []}
     cut = 0
     for i, r in enumerate(ordered, 1):
         if r[key] <= alpha * i / n:
