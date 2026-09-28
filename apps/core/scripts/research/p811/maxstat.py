@@ -24,6 +24,7 @@ rather than over its trades.
 
 from __future__ import annotations
 
+import math
 import random
 
 SEED = 811_2026
@@ -53,12 +54,23 @@ def run(cells: list[dict], *, draws: int = DRAWS, seed: int = SEED) -> dict:
         sums = [0.0] * len(months)
         for m, (s, _n) in c["monthly"].items():
             sums[index[m]] = s
-        se = (c["ci95"][1] - c["ci95"][0]) / 3.92
-        packed.append((sums, c["trades"], se if se > 0 else 1e-9, c))
+        # The studentizing scale is the exact standard deviation of the
+        # permuted mean under this null. A sign flip of block m negates
+        # its subtotal, so the permuted total has variance sum(S^2) and
+        # the permuted mean has standard deviation sqrt(sum(S^2))/N.
+        # Dividing instead by a bootstrap standard error over trades
+        # would mix two different resolutions - a trade-level scale
+        # against a seventy-block null - and inflate every permuted t,
+        # making the test conservative for reasons that have nothing to
+        # do with the data.
+        scale = math.sqrt(sum(v * v for v in sums)) / c["trades"]
+        packed.append((sums, c["trades"], scale if scale > 0 else 1e-9, c))
 
     observed_mean = max(c["expectancy"] for c in live)
-    observed_t = max(c["expectancy"] / p[2] for c, p in
+    observed_t = max(c["expectancy"] / q[2] for c, q in
                      zip(live, packed, strict=False))
+    for _s, _n, sc, c in packed:
+        c["block_t"] = round(c["expectancy"] / sc, 4)
 
     rng = random.Random(seed)
     beats_mean = beats_t = 0
@@ -108,10 +120,12 @@ def run(cells: list[dict], *, draws: int = DRAWS, seed: int = SEED) -> dict:
         "null_best_t_p95": round(null_max_t[int(0.95 * draws)], 4),
         "p_family_wise_expectancy": round((beats_mean + 1) / (draws + 1), 5),
         "p_family_wise_t": round((beats_t + 1) / (draws + 1), 5),
+        "statistic": (
+            "mean divided by the exact standard deviation of the permuted "
+            "mean, sqrt(sum of squared monthly subtotals) / trades"
+        ),
         "cells_surviving_family_wise": sum(
-            1 for c in live
-            if c["expectancy"] / ((c["ci95"][1] - c["ci95"][0]) / 3.92 or 1e-9)
-            >= null_max_t[int(0.95 * draws)]
+            1 for c in live if c["block_t"] >= null_max_t[int(0.95 * draws)]
         ),
         "cells_with_permutation_p_under_05": sum(
             1 for c in live if c.get("permutation_p", 1.0) < 0.05),
