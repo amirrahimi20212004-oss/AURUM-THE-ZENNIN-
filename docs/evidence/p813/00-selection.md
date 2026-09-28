@@ -62,7 +62,7 @@ is strong in both.
 No indicator was searched for, no parameter tuned, no rule modified, and
 nothing was chosen using validation or holdout data.
 
-Published report: (see §13)
+Published report: [Two Cents Either Way](https://claude.ai/artifact/LU7sdP979VNBQ4ttTFgUo4)
 
 ---
 
@@ -384,7 +384,7 @@ saw.
 | non-leveraged × gap × stop | 22.9% | 2.53 | 2.06 | $100.56 | +0.0397 | −0.0017 |
 | leveraged only | 12.9% | 11.56 | 1.51 | $19.82 | +0.0543 | −0.0634 |
 | stop top2 alone | 48.2% | 1.12 | 0.80 | $77.40 | −0.0083 | −0.0532 |
-| gap top2 alone | 43.2% | 1.45 | — | — | — | — |
+| gap top2 alone | 43.2% | 1.45 | 1.02 | $78.68 | +0.0013 | −0.0801 |
 
 **The two columns disagree and the disagreement is the finding.** In
 basis points, `leveraged × gap` beats `gap × stop` by a factor of five.
