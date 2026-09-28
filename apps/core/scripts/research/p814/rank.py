@@ -112,30 +112,35 @@ def instrument_panel(paths, values: list[float]) -> list[dict]:
 
 
 def tail_dependence(paths, values: list[float], *, q: float = TAIL_Q) -> dict:
-    """Do the left tails arrive on the same days?
+    """Do the bad days arrive together?
 
     A drawdown limit does not care about average correlation; it cares
-    whether the bad days coincide. Under independence the conditional
-    probability of a bottom-decile day given another instrument has one
-    would be the decile itself. Anything above that is the amount by
-    which a fifteen-instrument book is less diversified than it looks.
+    whether the losses coincide. The obvious measure - the conditional
+    probability of a bottom-decile day - does not work on this
+    distribution, because three quarters of all outcomes are exactly
+    minus one R. Any decile cut lands inside that atom and selects
+    everything in it, so the "bottom decile" comes out at sixty-seven
+    per cent of days and the statistic measures nothing.
+
+    The atom is therefore used as the event, which is also the honest
+    one: the question a drawdown limit asks is whether the instruments
+    stop out on the same mornings. The continuous tail is reported
+    alongside it, restricted to the trades that did not stop, so the
+    two halves of the loss distribution are both described.
     """
     by_day: dict[str, dict[str, float]] = defaultdict(dict)
+    stop_day: dict[str, dict[str, bool]] = defaultdict(dict)
     for p, v in zip(paths, values, strict=True):
         by_day[p.day][p.symbol] = v
+        stop_day[p.day][p.symbol] = p.published_exit == "stop"
     syms = sorted({p.symbol for p in paths})
-    series: dict[str, list[tuple[str, float]]] = defaultdict(list)
-    for day, row in by_day.items():
-        for s, v in row.items():
-            series[s].append((day, v))
-    cut: dict[str, float] = {}
-    for s, rows in series.items():
-        vals = sorted(v for _d, v in rows)
-        cut[s] = vals[max(0, int(q * len(vals)) - 1)]
-    bad: dict[str, set[str]] = {
-        s: {d for d, v in rows if v <= cut[s]} for s, rows in series.items()}
-    days_of: dict[str, set[str]] = {
-        s: {d for d, _v in rows} for s, rows in series.items()}
+    days_of: dict[str, set[str]] = defaultdict(set)
+    stopped: dict[str, set[str]] = defaultdict(set)
+    for day, row in stop_day.items():
+        for sym, was in row.items():
+            days_of[sym].add(day)
+            if was:
+                stopped[sym].add(day)
 
     pairs = []
     for i, a in enumerate(syms):
@@ -143,19 +148,47 @@ def tail_dependence(paths, values: list[float], *, q: float = TAIL_Q) -> dict:
             shared = days_of[a] & days_of[b]
             if len(shared) < 500:
                 continue
-            ba, bb = bad[a] & shared, bad[b] & shared
-            if not bb:
+            sa, sb = stopped[a] & shared, stopped[b] & shared
+            if not sb or not sa:
                 continue
-            lam = len(ba & bb) / len(bb)
+            lam = len(sa & sb) / len(sb)
+            base = len(sa) / len(shared)
+            # the lift is bounded above by 1/base, because the
+            # conditional probability cannot exceed one. With three
+            # quarters of all trades stopping out, that ceiling is
+            # about 1.4, so a lift of 1.05 is a tenth of the way to the
+            # maximum rather than nearly independent, and the ceiling is
+            # reported alongside it so the number cannot be misread.
             pairs.append({"a": a, "b": b,
-                          "p_a_bad_given_b_bad": round(lam, 4),
-                          "baseline": round(len(ba) / len(shared), 4),
-                          "lift": round(lam / (len(ba) / len(shared)), 3)
-                          if ba else None})
-    pairs.sort(key=lambda r: -(r["lift"] or 0))
-    lifts = [r["lift"] for r in pairs if r["lift"]]
+                          "p_a_stops_given_b_stops": round(lam, 4),
+                          "p_a_stops": round(base, 4),
+                          "lift": round(lam / base, 3),
+                          "lift_ceiling": round(1.0 / base, 3),
+                          "share_of_the_way_to_the_ceiling": round(
+                              (lam - base) / (1.0 - base), 3)})
+    pairs.sort(key=lambda r: -r["lift"])
+    lifts = [r["lift"] for r in pairs]
+    reach = [r["share_of_the_way_to_the_ceiling"] for r in pairs]
 
-    # how many instruments lose on the same day
+    # the continuous tail, among trades that survived the stop
+    soft: list[float] = []
+    for i, a in enumerate(syms):
+        for b in syms[i + 1:]:
+            va = {d: by_day[d][a] for d in days_of[a]
+                  if a in by_day[d] and not stop_day[d].get(a)}
+            vb = {d: by_day[d][b] for d in days_of[b]
+                  if b in by_day[d] and not stop_day[d].get(b)}
+            shared = sorted(set(va) & set(vb))
+            if len(shared) < 300:
+                continue
+            ca = sorted(va[d] for d in shared)[max(0, int(q * len(shared)) - 1)]
+            cb = sorted(vb[d] for d in shared)[max(0, int(q * len(shared)) - 1)]
+            bad_a = {d for d in shared if va[d] <= ca}
+            bad_b = {d for d in shared if vb[d] <= cb}
+            if bad_b and bad_a:
+                soft.append((len(bad_a & bad_b) / len(bad_b))
+                            / (len(bad_a) / len(shared)))
+
     counts = []
     for _day, row in by_day.items():
         if len(row) >= 10:
@@ -163,41 +196,76 @@ def tail_dependence(paths, values: list[float], *, q: float = TAIL_Q) -> dict:
     counts.sort()
     return {
         "pairs_measured": len(pairs),
-        "mean_lower_tail_lift": round(sum(lifts) / len(lifts), 3) if lifts else None,
-        "median_lower_tail_lift": round(lifts[len(lifts) // 2], 3) if lifts else None,
+        "event": "both instruments stopped out on the same morning",
+        "mean_stop_coincidence_lift": round(sum(lifts) / len(lifts), 3)
+        if lifts else None,
+        "median_stop_coincidence_lift": round(lifts[len(lifts) // 2], 3)
+        if lifts else None,
+        "mean_lift_ceiling": round(
+            sum(r["lift_ceiling"] for r in pairs) / len(pairs), 3) if pairs else None,
+        "mean_share_of_the_way_to_the_ceiling": round(
+            sum(reach) / len(reach), 3) if reach else None,
         "max_lift_pair": pairs[0] if pairs else None,
         "min_lift_pair": pairs[-1] if pairs else None,
+        "soft_tail_pairs": len(soft),
+        "mean_soft_tail_lift": round(sum(soft) / len(soft), 3) if soft else None,
         "share_of_book_losing_quantiles": {
             "p10": round(counts[len(counts) // 10], 3),
             "p50": round(counts[len(counts) // 2], 3),
             "p90": round(counts[9 * len(counts) // 10], 3),
-            "share_of_days_all_lose": round(
+            "share_of_days_every_instrument_loses": round(
                 sum(1 for c in counts if c == 1.0) / len(counts), 4),
         } if counts else None,
         "reading": (
-            "a lift of one means the tails are independent; the measured "
-            "lift is the factor by which one instrument's worst days "
-            "raise the odds of another's"
+            "a lift of one means the stop-outs are independent across "
+            "instruments; the measured lift is the factor by which one "
+            "instrument stopping raises the odds that another did too"
         ),
     }
 
 
-def quality_score(row: dict) -> float:
-    """A deliberately simple composite, so nothing is hidden in weights.
+def quality_score(rows: list[dict]) -> list[dict]:
+    """A composite, built from ranks rather than raw values.
 
-    The geometric mean of four standardised components, each of which
-    P810 through P813 showed matters: how positive, how certain, how
-    cost-tolerant, and how deep the worst hole. A geometric mean is used
-    because a zero on any component should sink the score rather than
-    be averaged away.
+    An earlier version took the geometric mean of shifted raw
+    components and was wrong: max drawdown runs past minus two hundred
+    R on this universe, so any fixed offset large enough to keep the
+    worst instrument positive makes the component almost constant for
+    every other one, and any offset small enough to discriminate sends
+    the worst instrument negative and collapses the whole product.
+    Percentile ranks within the universe have neither problem, cost
+    nothing in interpretability, and make the four components
+    commensurable, which raw units never were.
+
+    The score is descriptive by construction. Whether it predicts is a
+    separate question, answered by `score_persistence`, and the answer
+    there governs whether this table may be used for anything.
     """
-    parts = [
-        max(1e-6, row["expectancy"] + 0.5),
-        max(1e-6, (row["t"] or 0) + 3.0),
-        max(1e-6, (row["breakeven_cents"] or 0) + 1.0),
-        max(1e-6, 60.0 + (row["max_drawdown_r"] or -60)),
-    ]
-    return round(math.exp(sum(math.log(x) for x in parts) / len(parts)), 4)
+    if not rows:
+        return rows
+    comps = {
+        "expectancy": [r["expectancy"] for r in rows],
+        "t": [r["t"] or 0.0 for r in rows],
+        "breakeven_cents": [r["breakeven_cents"] or 0.0 for r in rows],
+        # max drawdown is negative, so ranking it ascending already puts
+        # the shallowest hole at the top
+        "shallow_drawdown": [r["max_drawdown_r"] or 0.0 for r in rows],
+    }
+    n = len(rows)
+    ranks: dict[str, list[float]] = {}
+    for name, v in comps.items():
+        order = sorted(range(n), key=lambda i: v[i])
+        rr = [0.0] * n
+        for pos, i in enumerate(order):
+            rr[i] = (pos + 0.5) / n
+        ranks[name] = rr
+    for i, r in enumerate(rows):
+        parts = [ranks[k][i] for k in comps]
+        r["quality_score"] = round(
+            math.exp(sum(math.log(max(1e-6, x)) for x in parts) / len(parts)), 4)
+        r["score_components"] = {k: round(ranks[k][i], 3) for k in comps}
+    rows.sort(key=lambda r: -r["quality_score"])
+    return rows
 
 
 def _spearman(a: list[float], b: list[float]) -> float | None:
