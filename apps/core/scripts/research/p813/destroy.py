@@ -28,11 +28,10 @@ clears. Anything less is reported as what it is.
 from __future__ import annotations
 
 import math
-import random
 from collections import defaultdict
 
 SEED = 813_0007
-DRAWS = 5000
+DRAWS = 5000  # retained for the signature; the null is enumerated
 MONTH_TRADES = 21
 
 
@@ -167,7 +166,15 @@ def walk_forward(rows, chooser, *, min_years=4, **kw):
 
 
 def permutation(rows, keep, *, draws=DRAWS, seed=SEED, **kw):
-    """Circular block shift within instrument; the link dies, the rest lives."""
+    """Circular block shift within instrument; the link dies, the rest lives.
+
+    The set of possible shifts is small - a whole number of months, and
+    the panel is under two hundred months long - so rather than sample
+    from it the null is **enumerated exactly**. Every admissible shift is
+    evaluated once, which is both faster than sampling and free of
+    sampling error, and the p-value becomes the exact share of shifts
+    that beat the observation rather than an estimate of it.
+    """
     sel_ids = {id(r) for r in rows if keep(r)}
     groups: dict[str, list] = defaultdict(list)
     for r in rows:
@@ -183,32 +190,40 @@ def permutation(rows, keep, *, draws=DRAWS, seed=SEED, **kw):
     obs_sel = sum(base[i] for i in sel_ids) / n_sel
     obs_rej = (sum(base.values()) - sum(base[i] for i in sel_ids)) / (n_all - n_sel)
     observed = obs_sel - obs_rej
-    rng = random.Random(seed)
-    months = max(3, n_all // (MONTH_TRADES * 15))
-    beats = 0
-    nulls = []
     total = sum(base.values())
-    for _ in range(draws):
-        shift = rng.randrange(1, months)
-        moved = {}
-        for g in groups.values():
-            m = len(g)
+    months = max(3, n_all // (MONTH_TRADES * 15))
+    # Per instrument: the net values in date order, and which of them the
+    # filter selects. A rotation by k sends position i's outcome to
+    # position i-k, so the selected sum under shift k is one pass.
+    packed = []
+    for g in groups.values():
+        packed.append(([base[id(r)] for r in g],
+                       [id(r) in sel_ids for r in g]))
+    nulls = []
+    for shift in range(1, months):
+        s = 0.0
+        for vals, sel in packed:
+            m = len(vals)
             k = (shift * MONTH_TRADES) % m if m > 1 else 0
-            for i, r in enumerate(g):
-                moved[id(r)] = base[id(g[(i + k) % m])]
-        s = sum(moved[i] for i in sel_ids)
-        d = s / n_sel - (total - s) / (n_all - n_sel)
-        nulls.append(d)
-        beats += d >= observed
+            for i, want in enumerate(sel):
+                if want:
+                    s += vals[(i + k) % m]
+        nulls.append(s / n_sel - (total - s) / (n_all - n_sel))
+    if not nulls:
+        return {"test": "permutation", "ran": False}
+    beats = sum(1 for d in nulls if d >= observed)
     nulls.sort()
+    n = len(nulls)
     return {
         "test": "permutation",
-        "ran": True, "draws": draws,
+        "ran": True,
+        "null": "exact enumeration of every whole-month circular shift",
+        "shifts_enumerated": n,
         "observed_difference": round(observed, 5),
-        "null_median": round(nulls[draws // 2], 5),
-        "null_p95": round(nulls[int(0.95 * draws)], 5),
-        "p": round((beats + 1) / (draws + 1), 5),
-        "clears": bool(observed >= nulls[int(0.95 * draws)]),
+        "null_median": round(nulls[n // 2], 5),
+        "null_p95": round(nulls[min(n - 1, int(0.95 * n))], 5),
+        "p": round((beats + 1) / (n + 1), 5),
+        "clears": bool(observed >= nulls[min(n - 1, int(0.95 * n))]),
     }
 
 

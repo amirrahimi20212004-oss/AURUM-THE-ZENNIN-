@@ -17,7 +17,7 @@ gap size and stop width lifts expectancy by **+0.2044 R** over the
 trades it rejects (t = **+9.68**, n = 13,747). It survives leaving out
 any year, any instrument, any regime and any volatility state; both time
 halves and both instrument halves agree; the circular block-shift
-permutation gives **p = 0.0002**; and re-derived from the past each year
+permutation gives **p = 0.0054**; and re-derived from the past each year
 and applied to the next, it is positive in **14 of 14 walk-forward
 years**.
 
@@ -39,7 +39,7 @@ cost.** That is why they compose.
 answer.** Ranked in basis points the leveraged ETFs dominate — 15.17 bps
 out of sample against 3.05 for the gap-and-stop filter. Ranked in cents
 per share, which is what an equity account actually pays, the order
-reverses: **2.05 cents against 2.22**. SOXL trades near $21, so a penny
+reverses: **2.05 cents against 2.21**. SOXL trades near $21, so a penny
 of spread costs 4.7 bps there and 0.25 bps on SPY. The leveraged-ETF
 advantage was a reward for being cheap, not for being good.
 
@@ -379,7 +379,7 @@ saw.
 | filter | selectivity | breakeven (bps) | **breakeven (cents)** | median price | net @1¢ | net @2.1¢ |
 |---|---|---|---|---|---|---|
 | none — all trades | 100% | 0.64 | 0.43 | $73.02 | −0.0522 | −0.1536 |
-| **gap top2 × stop top2** | 25.6% | 3.05 | **2.22** | $83.78 | **+0.0469** | **+0.0044** |
+| **gap top2 × stop top2** | 25.6% | 3.05 | **2.21** | $83.78 | **+0.0469** | **+0.0044** |
 | leveraged × gap top2 | 5.3% | **15.17** | 2.05 | $18.94 | +0.1008 | −0.0047 |
 | non-leveraged × gap × stop | 22.9% | 2.53 | 2.06 | $100.56 | +0.0397 | −0.0017 |
 | leveraged only | 12.9% | 11.56 | 1.51 | $19.82 | +0.0543 | −0.0634 |
@@ -393,8 +393,8 @@ their basis-point score by being the cheapest shares in the universe —
 a penny is 4.7 bps on SOXL and 0.25 bps on SPY — and an equity account
 pays the penny, not the basis point.
 
-**The maximum validated friction tolerance achieved is 2.22 cents per
-share**, by `gap top2 × stop top2`, against P804's realistic assumption
+**The maximum validated friction tolerance achieved is 2.215 cents
+per share**, by `gap top2 × stop top2`, against P804's realistic assumption
 of 2.1 cents. It clears by five percent of a penny.
 
 ## 7. Phase 9 — would an account survive?
@@ -516,12 +516,12 @@ bites *and* the selected set is actually profitable.
 | leave one volatility state out | **pass** |  |
 | split half by time | **pass** |  |
 | split half by instrument | **pass** |  |
-| block-shift permutation | **pass** | observed +0.2044 vs null 95th pct +0.0451, p = 0.0002 |
+| block-shift permutation | **pass** | observed +0.2044 vs null 95th pct +0.0443, p = 0.0054 — the floor of what 184 shifts can resolve |
 | rolling walk-forward | **pass** | 14/14 years positive, pooled lift +0.1592 |
 
 **Eight of nine pass. The ninth is the one that matters.** The filter is
 a real, strong, replicable *discriminator* — a permutation p of
-0.0002, fourteen of fourteen walk-forward years, no year or
+0.0054, fourteen of fourteen walk-forward years, no year or
 instrument or regime or volatility state carrying it. What it
 discriminates between is a large loss and a small one.
 
@@ -556,6 +556,15 @@ honest number in this report.
 tests, by time and by instrument. Combined with §6's demonstration that
 its basis-point advantage is a units artifact, the leveraged-ETF route
 should be treated as unsupported rather than promising.
+
+**A note on the permutation's resolution.** The null is *enumerated*
+rather than sampled: the panel spans 184 whole months, so there are
+exactly 184 admissible circular shifts and every one of them is
+evaluated. An earlier version drew 5,000 samples from that set and
+reported p = 0.0002, which claimed a precision the null cannot carry —
+with 184 distinct values the smallest resolvable p-value is 1/185 =
+0.0054, and the observation sits at that floor. The enumerated figure is
+both exact and honest about its own granularity.
 
 ### Family-wise correction
 
@@ -613,7 +622,7 @@ tests and is rejected.
 
 **7. Which filters improve friction tolerance?** All of them improve it;
 only one improves it enough to matter. Out of sample, in cents per
-share: `gap × stop` 0.43 → **2.22**, `leveraged × gap` 0.43 → 2.05,
+share: `gap × stop` 0.43 → **2.21**, `leveraged × gap` 0.43 → 2.05,
 `leveraged only` 0.43 → 1.51, `stop top2 alone` 0.43 → 0.80. In basis
 points the ranking is different and wrong, for the reason in §6.
 
@@ -627,8 +636,8 @@ over a 130-session evaluation against a 6–10% target, so a pass is
 overwhelmingly a favourable sequence.
 
 **9. What is the maximum validated friction tolerance achieved?**
-**2.22 cents per share round trip**, out of sample, by `gap top2 × stop
-top2`. In basis points, 3.05. The unfiltered population is 0.43 cents.
+**2.215 cents per share round trip**, out of sample, by `gap top2 ×
+stop top2`. In basis points, 3.05. The unfiltered population is 0.43 cents.
 So filtering buys a factor of **5.2× in per-share terms**, against
 P804's realistic cost of 2.1 cents.
 
