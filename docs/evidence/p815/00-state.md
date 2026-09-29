@@ -676,7 +676,7 @@ failure points at, and nothing in the present data can answer it.
 
 ## Appendix
 
-**Published report:** <!-- artifact link inserted on publish -->
+**Published report:** <https://claude.ai/artifact/GuCqF5L9xhd8Vw7ZtU4tYh>
 
 **Machine-readable:** `atlas.json` — every table above, all 369
 interaction cells, all ten deliverables.
