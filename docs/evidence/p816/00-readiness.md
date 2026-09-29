@@ -518,7 +518,7 @@ has never looked better; the account has never been reachable.
 
 ## Appendix
 
-**Published report:** <!-- artifact link inserted on publish -->
+**Published report:** <https://claude.ai/artifact/HVhJcKMMgz5xKC3wA4FPHB>
 
 **Machine-readable:** `atlas.json` — every scenario, grid, ladder and
 ranking above.

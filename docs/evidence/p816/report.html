@@ -1,0 +1,437 @@
+<title>Nobody Checked the Instruments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+/* Layout: a single column, led by the checklist — this is a readiness
+   audit, so the recurring motif is pass/fail, not a chart. */
+:root{
+  --ground:#F6F7F9;
+  --panel:#FFFFFF;
+  --rule:#DDE1E7;
+  --ink:#141820;
+  --ink-soft:#525A67;
+  --ink-faint:#88909C;
+  --accent:#1F4E79;
+  --accent-soft:#DDE8F2;
+  --pass:#1E6B47;
+  --pass-soft:#DCEDE3;
+  --fail:#A32D24;
+  --fail-soft:#F6DEDB;
+  --warn:#9A6B08;
+  --warn-soft:#F7EBD0;
+  --shadow:0 1px 2px rgba(20,24,32,.05), 0 10px 28px rgba(20,24,32,.05);
+  --sans:"Sora",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --ui:"IBM Plex Sans",-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1318; --panel:#171C23; --rule:#2A313A;
+    --ink:#E8ECF2; --ink-soft:#A3ACB9; --ink-faint:#6E7783;
+    --accent:#6FAEE0; --accent-soft:#132433;
+    --pass:#6BC194; --pass-soft:#12271C;
+    --fail:#E08B82; --fail-soft:#2E1614;
+    --warn:#DBAE4C; --warn-soft:#2B2110;
+    --shadow:0 1px 2px rgba(0,0,0,.45), 0 10px 28px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1318; --panel:#171C23; --rule:#2A313A;
+  --ink:#E8ECF2; --ink-soft:#A3ACB9; --ink-faint:#6E7783;
+  --accent:#6FAEE0; --accent-soft:#132433;
+  --pass:#6BC194; --pass-soft:#12271C;
+  --fail:#E08B82; --fail-soft:#2E1614;
+  --warn:#DBAE4C; --warn-soft:#2B2110;
+  --shadow:0 1px 2px rgba(0,0,0,.45), 0 10px 28px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);
+  font-size:16.5px;line-height:1.62;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px;padding-block:0 100px}
+p{margin:0 0 1.05em}
+a{color:var(--accent)}
+h1,h2,h3{text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--ui);font-size:11px;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--ink-faint)}
+
+header{border-bottom:1px solid var(--rule);padding-block:54px 32px;margin-bottom:34px}
+h1{font-size:clamp(2.1rem,6.2vw,3.5rem);font-weight:700;line-height:1.03;
+  letter-spacing:-.03em;margin:14px 0 0}
+.dek{font-size:clamp(1.05rem,2.5vw,1.25rem);color:var(--ink-soft);
+  margin:16px 0 0;max-width:58ch;font-weight:300}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px;
+  font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink-soft);font-weight:500}
+
+.alarm{background:var(--fail-soft);border:1px solid var(--fail);
+  border-radius:4px;padding:22px 24px;margin:0 0 40px;box-shadow:var(--shadow)}
+.alarm .eyebrow{color:var(--fail);margin-bottom:8px;display:block}
+.alarm h2{font-size:clamp(1.15rem,3.2vw,1.5rem);font-weight:600;
+  letter-spacing:-.015em;margin-bottom:10px}
+.alarm p{margin-bottom:0;color:var(--ink-soft);font-size:15.5px}
+.alarm p + p{margin-top:.8em}
+
+section{margin-block:52px}
+h2.sec{font-size:clamp(1.3rem,3.4vw,1.72rem);font-weight:600;letter-spacing:-.018em;
+  padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:10px;
+  display:flex;align-items:baseline;gap:12px}
+h2.sec .n{font-family:var(--mono);font-size:13px;color:var(--accent);
+  font-weight:500;flex:none}
+h3.sub{font-family:var(--ui);font-size:14px;font-weight:600;margin:30px 0 10px}
+.lede{color:var(--ink-soft);font-size:17.5px}
+
+.scroll{overflow-x:auto;margin:18px 0;border:1px solid var(--rule);
+  border-radius:4px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+caption{caption-side:top;text-align:left;font-family:var(--ui);font-size:12px;
+  color:var(--ink-faint);padding:12px 14px 0}
+th,td{padding:7px 12px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--ui);font-size:10.5px;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-faint);position:sticky;top:0;background:var(--panel)}
+tbody td{font-family:var(--mono);font-variant-numeric:tabular-nums}
+tbody td:first-child{font-family:var(--ui);font-size:12.5px;color:var(--ink-soft)}
+tbody tr:last-child td{border-bottom:none}
+tr.hi td{background:var(--accent-soft)}
+tr.hi td:first-child{font-weight:600;color:var(--ink)}
+td.pos{color:var(--pass)} td.neg{color:var(--fail)}
+
+/* checklist */
+.check{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;margin:22px 0}
+.crow{background:var(--panel);display:grid;
+  grid-template-columns:auto 1fr auto auto;gap:8px 14px;padding:11px 15px;align-items:center}
+.crow .i{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);width:1.4em}
+.crow .t{font-size:15px;line-height:1.35}
+.crow .m{font-family:var(--mono);font-size:12px;color:var(--ink-soft);text-align:right}
+.flag{font-family:var(--ui);font-size:10.5px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;padding:3px 9px;border-radius:2px;white-space:nowrap}
+.flag.p{background:var(--pass-soft);color:var(--pass)}
+.flag.f{background:var(--fail-soft);color:var(--fail)}
+@media (max-width:620px){
+  .crow{grid-template-columns:auto 1fr auto}
+  .crow .m{grid-column:2/-1;text-align:left;font-size:11.5px}
+}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;
+  overflow:hidden;margin:22px 0}
+.stat{background:var(--panel);padding:15px 16px}
+.stat .k{font-family:var(--ui);font-size:10.5px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px}
+.stat .v{font-family:var(--mono);font-size:25px;font-weight:500;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .n{font-family:var(--ui);font-size:11.5px;color:var(--ink-faint);margin-top:5px;line-height:1.35}
+.stat .v.pos{color:var(--pass)} .stat .v.neg{color:var(--fail)}
+.stat .v.acc{color:var(--accent)} .stat .v.warn{color:var(--warn)}
+
+.callout{border-left:3px solid var(--accent);background:var(--panel);
+  padding:16px 20px;margin:24px 0;border-radius:0 4px 4px 0;box-shadow:var(--shadow)}
+.callout p:last-child{margin-bottom:0}
+.callout.warn{border-left-color:var(--warn)}
+.callout.bad{border-left-color:var(--fail)}
+.callout.good{border-left-color:var(--pass)}
+.callout .eyebrow{margin-bottom:7px;display:block}
+
+ol.rec{counter-reset:f;list-style:none;padding:0;margin:20px 0}
+ol.rec li{counter-increment:f;position:relative;padding:13px 0 13px 44px;
+  border-bottom:1px solid var(--rule);font-size:16px;line-height:1.5}
+ol.rec li:last-child{border-bottom:none}
+ol.rec li::before{content:counter(f);position:absolute;left:0;top:15px;
+  font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:600}
+
+footer{border-top:1px solid var(--rule);margin-top:58px;padding-top:22px;
+  font-family:var(--ui);font-size:12.5px;color:var(--ink-faint);line-height:1.65}
+footer code{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Project Aurum · Milestone P816 · Deployment readiness</span>
+  <h1>Nobody checked the instruments</h1>
+  <p class="dek">The audit's first finding invalidated twelve milestones of
+  funded-account analysis. Fixing it produced the best configuration the programme
+  has ever had.</p>
+  <div class="meta">
+    <span><b>7</b> firms audited</span>
+    <span><b>0</b> that trade the research universe</span>
+    <span><b>29,260</b> trades re-measured</span>
+    <span><b>7 / 12</b> go criteria pass</span>
+  </div>
+</header>
+
+<div class="alarm">
+  <span class="eyebrow">Fatal blocker, found and resolved</span>
+  <h2>Six of seven prop firms are CME futures. One is FX/CFD. None trade US equity ETFs.</h2>
+  <p>P804 through P815 studied QQQ, SPY, IWM, SOXL, GLD, TLT and nine others. Not one
+  of those fifteen instruments can be held in any of the seven accounts whose pass
+  rates, drawdown survival and payout probabilities those milestones spent five
+  studies computing.</p>
+  <p>Every milestone was internally correct. The join between the research universe
+  and <code style="font-family:var(--mono);font-size:.9em">firms.json</code> was never
+  checked — which is precisely the class of error that only a deployment audit
+  catches, and precisely why this one was run.</p>
+</div>
+
+<section>
+  <h2 class="sec"><span class="n">01</span> So the edge was re-measured where it can be traded</h2>
+  <p class="lede">Sixteen futures, index CFDs, FX pairs, metals and energy contracts.
+  2016–2026. 29,260 trades. P815's rule, feature layer and causal boundary reused
+  unchanged, so this is a test of the market and not of a reimplementation.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Gross expectancy</div><div class="v pos">+0.0485</div>
+      <div class="n">t = +7.24, against +0.0279 on the ETFs</div></div>
+    <div class="stat"><div class="k">Weekday effect</div><div class="v pos">+0.0764</div>
+      <div class="n">t = +5.58 — 47% larger than on equities, and still growing</div></div>
+    <div class="stat"><div class="k">Untouched prev close</div><div class="v pos">+0.0565</div>
+      <div class="n">t = +3.89 — within 1% of its equity figure</div></div>
+    <div class="stat"><div class="k">Prior day inside</div><div class="v neg">+0.0044</div>
+      <div class="n">t = +0.20 — refuted outright</div></div>
+  </div>
+
+  <p>This is the first genuinely independent replication the programme has produced:
+  a different asset class, a different era, different microstructure, and findings
+  that were fixed in advance. Two of five replicate strongly, one moderately, two fail.</p>
+
+  <div class="callout good">
+    <span class="eyebrow">The most satisfying detail</span>
+    <p>The top instrument in the equity universe was <strong>IWM</strong>, the small-cap
+    index. The top instrument here is <strong>US2000/USD</strong> at 5.91 bps of
+    breakeven — the same exposure in a different wrapper, ranked first independently,
+    on a different tape, in a different decade.</p>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <caption>Breakeven in basis points — the unit a future, a CFD and a currency share.</caption>
+      <thead><tr><th>instrument</th><th>class</th><th>n</th><th>gross R</th><th>t</th><th>breakeven bps</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>US2000/USD</td><td>index CFD</td><td>2,352</td><td>+0.1034</td><td>+4.62</td><td class="pos">5.91</td></tr>
+        <tr><td>NATGAS/USD</td><td>energy</td><td>1,295</td><td>+0.0516</td><td>+1.46</td><td>5.31</td></tr>
+        <tr><td>NAS100/USD</td><td>index CFD</td><td>2,400</td><td>+0.0803</td><td>+3.56</td><td>3.80</td></tr>
+        <tr class="hi"><td>NQ.F</td><td>CME future</td><td>2,295</td><td>+0.0675</td><td>+2.97</td><td class="pos">3.33</td></tr>
+        <tr><td>XAU/USD</td><td>metal</td><td>2,387</td><td>+0.0669</td><td>+2.88</td><td>1.84</td></tr>
+        <tr><td>SPX500/USD</td><td>index CFD</td><td>2,432</td><td>+0.0489</td><td>+2.03</td><td>1.46</td></tr>
+        <tr><td>ES.F</td><td>CME future</td><td>2,367</td><td>+0.0397</td><td>+1.63</td><td>1.19</td></tr>
+        <tr><td>USD/JPY</td><td>FX</td><td>2,579</td><td>+0.0171</td><td>+0.73</td><td class="neg">0.19</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Against a round-turn cost near 0.75 bps on a CME future, NQ.F's 3.33 bps is a
+  <strong>4.4× margin</strong>. The best equity ETF managed 1.3×.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">02</span> P815's headline finding was an artefact</h2>
+  <p class="lede">"Increasing expectancy decreases payout probability" was called the
+  most important finding in the entire programme. It is a property of a position-sizing
+  convention, not of the strategy.</p>
+
+  <p>P815 took one trade per day at full risk. Under that rule a filter deletes whole
+  trading days, and with them the attempts an evaluation needs. Under a <strong>fixed
+  daily risk budget split across the day's signals</strong> — what a risk-managed account
+  actually does — a filtered day still trades, at higher quality.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>Payout probability, equity ETFs, daily risk budget. Rows are universe size; columns are how much the state filter keeps.</caption>
+      <thead><tr><th>instruments</th><th>no filter</th><th>~60%</th><th>~45%</th><th>~25%</th><th>~15%</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>0.134</td><td>0.118</td><td>0.095</td><td class="pos">0.190</td><td>0.062</td></tr>
+        <tr class="hi"><td>3</td><td>0.057</td><td>0.117</td><td>0.146</td><td>0.230</td><td class="pos">0.313</td></tr>
+        <tr><td>5</td><td>0.017</td><td>0.051</td><td>0.082</td><td>0.139</td><td>0.199</td></tr>
+        <tr><td>10</td><td>0.009</td><td>0.029</td><td>0.023</td><td>0.076</td><td>0.159</td></tr>
+        <tr><td>15</td><td class="neg">0.001</td><td>0.019</td><td>0.012</td><td>0.043</td><td>0.061</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Selectivity helps at every universe size.</strong> What genuinely destroys
+  payout probability is something else entirely: averaging fifteen correlated equity ETFs
+  together. An evaluation is a <em>target-reaching</em> problem, and without variance the
+  account never arrives — it expires. Payout falls a hundredfold from one instrument to
+  fifteen.</p>
+
+  <div class="callout">
+    <span class="eyebrow">And on uncorrelated instruments, expansion helps</span>
+    <p>Thirteen cross-asset instruments with both filters give the highest payout
+    probability measured anywhere in this programme — <strong>0.424</strong> — and
+    <strong>7.96 trades per day</strong>. The frequency that makes validation possible and
+    the payout probability that makes deployment worthwhile arrive together, which they
+    never did on equities.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">03</span> Which levers actually move payout</h2>
+  <div class="scroll">
+    <table>
+      <caption>P(payout) = P(pass) × P(reach the withdrawal gate). Every figure over 428 start dates.</caption>
+      <thead><tr><th>lever</th><th>range tested</th><th>effect</th><th>verdict</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>risk size</td><td>0.25% → 2.0%</td><td class="pos">0.023 → 0.151</td><td>strongest by far; optimum near 1.5%</td></tr>
+        <tr><td>cross-asset universe</td><td>1 → 13</td><td class="pos">0.354 → 0.424</td><td>helps when uncorrelated</td></tr>
+        <tr><td>equity ETF universe</td><td>1 → 15</td><td class="neg">0.134 → 0.001</td><td>destroys it</td></tr>
+        <tr><td>state filter</td><td>none → both</td><td class="pos">0.188 → 0.424</td><td>helps everywhere</td></tr>
+        <tr><td>trades per day</td><td>1 / 2 / all</td><td>0.105 / 0.069 / 0.098</td><td>non-monotone, weak</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Risk size dominates everything.</strong> Moving from 0.25% to 1.5%
+  multiplies payout probability by 6.5, while every state finding in P815 put together
+  moves it by about 2×. A deployment that agonises over filters and then defaults to a
+  timid risk fraction has optimised the wrong variable.</p>
+
+  <h3 class="sub">The firms separate at the second stage, not the first</h3>
+  <div class="scroll">
+    <table>
+      <caption>Apex, MyFundedFutures and Tradeify pass as often as FundedNext and convert little more than half as often — their trailing drawdown follows the account up and removes it before the withdrawal threshold.</caption>
+      <thead><tr><th>firm</th><th>P(pass)</th><th>P(gate | pass)</th><th>P(payout)</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>FundedNext</td><td>0.184</td><td class="pos">0.812</td><td class="pos">0.150</td></tr>
+        <tr><td>Topstep</td><td>0.152</td><td>0.712</td><td>0.108</td></tr>
+        <tr><td>FTMO</td><td>0.101</td><td>0.795</td><td>0.081</td></tr>
+        <tr><td>Apex / MyFundedFutures / Tradeify</td><td>0.184</td><td class="neg">0.438</td><td>0.081</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A single-stage model — which every prior milestone used — cannot see this, and ranks
+  all four the same.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">04</span> Execution: latency, not slippage</h2>
+  <p class="lede">Each scenario re-walks the tape, because a friction changes which trades
+  happen and not only what they pay.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>The deployable configuration under friction.</caption>
+      <thead><tr><th>scenario</th><th>gross R</th><th>net</th><th>payout @1%</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>research assumptions</td><td>+0.1253</td><td>+0.0768</td><td>0.326</td></tr>
+        <tr class="hi"><td>one bar late</td><td class="neg">+0.0845</td><td>+0.0334</td><td class="neg">0.202</td></tr>
+        <tr><td>entry slip 1¢</td><td>+0.1030</td><td>+0.0566</td><td>0.279</td></tr>
+        <tr><td>entry slip 2¢</td><td>+0.0845</td><td>+0.0400</td><td>0.237</td></tr>
+        <tr><td>honest gapped stops</td><td>+0.1253</td><td>+0.0768</td><td>0.326</td></tr>
+        <tr><td>outage, 15% of sessions</td><td>+0.1286</td><td>+0.0802</td><td>0.315</td></tr>
+        <tr class="hi"><td>realistic combined</td><td>+0.1165</td><td class="pos">+0.0711</td><td class="pos">0.333</td></tr>
+        <tr><td>pessimistic combined</td><td>+0.0070</td><td class="neg">−0.0336</td><td>0.150</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>A one-bar delay costs <strong>33%</strong> of the gross edge; a cent of slippage costs
+  18%. That is a direct engineering requirement: fills must be event-driven, not polled.
+  Outages and gapped stops are immaterial — losing 15% of all sessions moves payout by
+  0.001.</p>
+
+  <div class="callout good">
+    <span class="eyebrow">The strongest single argument for the universe change</span>
+    <p>The deployable configuration stays profitable with the cost assumption wrong by a
+    factor of <strong>three</strong> (+0.004 R, payout 0.227). No equity configuration in
+    five milestones survived it being wrong by a factor of 1.5. On the ETFs, one cent of
+    entry slippage cost more than the entire baseline expectancy.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">05</span> Go / no-go</h2>
+  <div class="check">
+    <div class="crow"><span class="i">1</span><span class="t">Universe is tradeable at the target firm</span><span class="m">13 cross-asset</span><span class="flag p">pass</span></div>
+    <div class="crow"><span class="i">2</span><span class="t">Gross expectancy positive out of sample</span><span class="m">t = +9.48</span><span class="flag p">pass</span></div>
+    <div class="crow"><span class="i">3</span><span class="t">Replicates on instruments not used to find it</span><span class="m">t = +5.58</span><span class="flag p">pass</span></div>
+    <div class="crow"><span class="i">4</span><span class="t">Breakeven exceeds assumed cost by 2×</span><span class="m">3.6×</span><span class="flag p">pass</span></div>
+    <div class="crow"><span class="i">5</span><span class="t">Survives the cost assumption being wrong</span><span class="m">positive at 3×</span><span class="flag p">pass</span></div>
+    <div class="crow"><span class="i">6</span><span class="t">Survives realistic execution friction</span><span class="m">+0.0711</span><span class="flag p">pass</span></div>
+    <div class="crow"><span class="i">7</span><span class="t">Payout probability beats doing nothing</span><span class="m">0.424</span><span class="flag p">pass</span></div>
+    <div class="crow"><span class="i">8</span><span class="t">An order can be placed at the target firm</span><span class="m">no CME adapter</span><span class="flag f">fail</span></div>
+    <div class="crow"><span class="i">9</span><span class="t">Entry cost measured rather than assumed</span><span class="m">never measured</span><span class="flag f">fail</span></div>
+    <div class="crow"><span class="i">10</span><span class="t">Firm rules fully modelled</span><span class="m">caps unverified</span><span class="flag f">fail</span></div>
+    <div class="crow"><span class="i">11</span><span class="t">A live fill has been observed</span><span class="m">never</span><span class="flag f">fail</span></div>
+    <div class="crow"><span class="i">12</span><span class="t">Refutation experiment completed</span><span class="m">not started</span><span class="flag f">fail</span></div>
+  </div>
+
+  <div class="callout warn">
+    <span class="eyebrow">Verdict</span>
+    <p><strong>CONDITIONAL GO.</strong> Seven of twelve pass, and all five failures are
+    engineering and measurement rather than evidence. The binding constraint has moved
+    from what is known to what is built.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">06</span> The three probabilities</h2>
+  <div class="stats">
+    <div class="stat"><div class="k">Survives live trading</div><div class="v acc">0.40</div>
+      <div class="n">0.90 real × 0.75 not inflated × 0.80 execution × 0.75 no unmodelled killer</div></div>
+    <div class="stat"><div class="k">Survives funded deployment</div><div class="v warn">0.28</div>
+      <div class="n">×0.70 for firm rules, adherence, and a three-year ranking half-life</div></div>
+    <div class="stat"><div class="k">A payout within 90 days</div><div class="v neg">0.05</div>
+      <div class="n">0.22 if live from day one, × 0.20 that it is</div></div>
+  </div>
+
+  <div class="callout bad">
+    <span class="eyebrow">Why the last number is so low</span>
+    <p>Almost entirely because of <strong>software that does not exist</strong>, not
+    evidence that does not hold. There is no CME execution adapter; building one is a
+    three-to-six week job; and the honest experiment runs on demo first. The evidence has
+    never looked better. The account has never been reachable.</p>
+  </div>
+
+  <p style="color:var(--ink-soft);font-size:15px">Note that the 0.22 includes a
+  <em>0.60 × 0.12</em> term — the chance a strategy with no edge at all still crosses the
+  barrier on variance alone. That is not small and should never be modelled as zero.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">07</span> The recommendation for P817</h2>
+  <p class="lede">An engineering milestone. No further alpha research.</p>
+  <ol class="rec">
+    <li><strong>Build a CME execution adapter</strong> — Tradovate or Rithmic, behind the
+    <code style="font-family:var(--mono);font-size:.9em">VenueAdapter</code> Protocol that
+    already exists, tested against the fault-injecting double that already exists. The one
+    real adapter in the repository is OANDA v20, which serves the FX/CFD path and not the
+    six futures firms.</li>
+    <li><strong>Make fills event-driven, not polled.</strong> A one-bar delay is priced at
+    a third of the edge — the largest measured friction in the study.</li>
+    <li><strong>Log requested level against achieved price on every entry.</strong> This is
+    the one quantity that can still move the decision and no historical bar can supply it.</li>
+    <li><strong>Run 400 trades over 51 trading days on demo.</strong> Thirteen cross-asset
+    instruments, no Monday or Wednesday, opening range not touching yesterday's close, 1%
+    daily risk split across signals. <strong>Kill if cumulative R ≤ 0</strong> — a 4.7%
+    false-kill rate if the thesis is true.</li>
+    <li><strong>Read the firms' actual terms.</strong> Consistency caps, news restrictions
+    and scaling plans are recorded as <code style="font-family:var(--mono);font-size:.9em">null</code>
+    in the firm data, which means unverified, not absent.</li>
+  </ol>
+  <p>Items 1 and 4 overlap almost completely — the demo experiment needs the same order
+  path a live account does. <strong>About three months to a credible decision</strong>,
+  against 6.7 months for full 80%-power confirmation, which should not be waited for.</p>
+
+  <p style="margin-top:1.4em"><strong>Recommended venue:</strong> FundedNext Flex 50K, CME
+  futures, 1% risk. Highest 90-day payout probability (0.383), second-lowest fee ($80), and
+  the best gate-conversion rate measured. FTMO has the highest payout probability of any
+  firm at 0.588 and ranks fifth on ninety days, because a two-step evaluation cannot be
+  completed and withdrawn from inside a quarter. Firm choice is a choice about time.</p>
+</section>
+
+<footer>
+  <p><strong>P816</strong> — Deployment readiness and capital acquisition intelligence.
+  Eight phases: blocker audit, evidence gaps, live validation design, payout optimisation,
+  universe expansion, execution realism, firm ranking, go/no-go. The transfer test covers
+  16 instruments over 2016–2026, 29,260 trades, using P815's rule and feature layer
+  unchanged.</p>
+  <p>Evidence: <code>docs/evidence/p816/00-readiness.md</code> and <code>atlas.json</code>.
+  Code: <code>apps/core/scripts/research/p816/</code> — the expansion list and what the
+  vendor actually serves, plus seven execution frictions each re-walking the tape.</p>
+</footer>
+
+</div>
