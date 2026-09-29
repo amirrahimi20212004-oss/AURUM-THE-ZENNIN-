@@ -527,7 +527,7 @@ remaining is worth less than one observed fill.
 
 ## Appendix
 
-**Published report:** <!-- artifact link inserted on publish -->
+**Published report:** <https://claude.ai/artifact/68raF4NDYNLcwhUrt2PUMt>
 
 **Machine-readable:** `atlas.json` — the full inventory, all 140
 transfer cells, all 130 interaction cells, every basket and every

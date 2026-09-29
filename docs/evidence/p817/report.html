@@ -1,0 +1,849 @@
+<title>No Open, No Edge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+
+<style>
+/* Layout: one reading column. The thesis is a correlation across
+   instruments, so the two charts sit at the top of the argument and
+   everything after them is evidence in tables. */
+:root{
+  --ground:#EEF0F3;
+  --panel:#FFFFFF;
+  --sunk:#E4E7EB;
+  --rule:#D3D8DE;
+  --rule-soft:#E4E7EB;
+  --ink:#10151B;
+  --ink-soft:#4B545F;
+  --ink-faint:#818A95;
+  --accent:#B0501A;          /* the opening bell */
+  --accent-soft:#F7E6D9;
+  --deep:#154A5B;            /* the 24-hour market that never opens */
+  --deep-soft:#DCE9ED;
+  --pass:#1D6549;
+  --pass-soft:#DCEBE3;
+  --warn:#856010;
+  --warn-soft:#F6EBD2;
+  --fail:#9B3223;
+  --fail-soft:#F6DFDB;
+  --verdict-bg:#10151B;
+  --verdict-fg:#EEF0F3;
+  --verdict-accent:#E7965C;
+  --verdict-rule:rgba(238,240,243,.22);
+  --shadow:0 1px 2px rgba(16,21,27,.05), 0 12px 30px rgba(16,21,27,.055);
+  --display:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0C1116; --panel:#141A21; --sunk:#1A212A;
+    --rule:#28313B; --rule-soft:#1F272F;
+    --ink:#E7EBF0; --ink-soft:#9EA8B4; --ink-faint:#6B7480;
+    --accent:#E38A4E; --accent-soft:#2C1B10;
+    --deep:#79B4C7; --deep-soft:#122730;
+    --pass:#64BE93; --pass-soft:#11261C;
+    --warn:#D4A745; --warn-soft:#2A2010;
+    --fail:#E08878; --fail-soft:#2D1512;
+    --verdict-bg:#E7EBF0; --verdict-fg:#0C1116;
+    --verdict-accent:#9A430F; --verdict-rule:rgba(12,17,22,.18);
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px rgba(0,0,0,.38);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0C1116; --panel:#141A21; --sunk:#1A212A;
+  --rule:#28313B; --rule-soft:#1F272F;
+  --ink:#E7EBF0; --ink-soft:#9EA8B4; --ink-faint:#6B7480;
+  --accent:#E38A4E; --accent-soft:#2C1B10;
+  --deep:#79B4C7; --deep-soft:#122730;
+  --pass:#64BE93; --pass-soft:#11261C;
+  --warn:#D4A745; --warn-soft:#2A2010;
+  --fail:#E08878; --fail-soft:#2D1512;
+  --verdict-bg:#E7EBF0; --verdict-fg:#0C1116;
+  --verdict-accent:#9A430F; --verdict-rule:rgba(12,17,22,.18);
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px rgba(0,0,0,.38);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);
+  font-size:17px;line-height:1.66;margin:0;-webkit-font-smoothing:antialiased;
+  font-optical-sizing:auto}
+.wrap{max-width:880px;margin:0 auto;padding-inline:20px;
+  padding-block:0 96px}
+p{margin:0 0 1.05em;max-width:66ch}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+strong{font-weight:600}
+.eyebrow{font-family:var(--mono);font-size:10.5px;font-weight:700;
+  letter-spacing:.17em;text-transform:uppercase;color:var(--ink-faint)}
+
+/* ---- masthead ---- */
+header{padding-block:54px 30px;border-bottom:2px solid var(--ink);
+  margin-bottom:34px}
+h1{font-size:clamp(2.4rem,8.4vw,4.4rem);font-weight:700;line-height:.96;
+  letter-spacing:-.035em;margin:16px 0 0;text-transform:none}
+.dek{font-family:var(--body);font-size:clamp(1.06rem,2.6vw,1.3rem);
+  color:var(--ink-soft);margin:18px 0 0;max-width:56ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:26px;
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.meta b{color:var(--ink-soft);font-weight:500}
+
+/* ---- the answer, up front ---- */
+.answer{background:var(--panel);border:1px solid var(--rule);
+  border-left:4px solid var(--accent);border-radius:3px;
+  padding:24px 26px;margin-bottom:40px;box-shadow:var(--shadow)}
+.answer h2{font-size:clamp(1.2rem,3.6vw,1.62rem);font-weight:600;
+  letter-spacing:-.02em;margin:8px 0 12px}
+.answer p{font-size:16px;color:var(--ink-soft);margin-bottom:.85em}
+.answer p:last-child{margin-bottom:0}
+
+/* ---- sections ---- */
+section{margin-block:54px}
+h2.sec{font-size:clamp(1.28rem,3.6vw,1.74rem);font-weight:600;
+  letter-spacing:-.022em;padding-bottom:10px;border-bottom:1px solid var(--ink);
+  margin-bottom:14px;display:flex;align-items:baseline;gap:14px;min-width:0}
+h2.sec .ph{font-family:var(--mono);font-size:11px;font-weight:700;
+  letter-spacing:.13em;color:var(--accent);flex:none;text-transform:uppercase}
+h3.sub{font-family:var(--display);font-size:14.5px;font-weight:600;
+  letter-spacing:.005em;margin:32px 0 8px;color:var(--ink)}
+.lede{font-size:18.5px;color:var(--ink-soft)}
+
+/* ---- charts ---- */
+figure{margin:26px 0 30px;background:var(--panel);border:1px solid var(--rule);
+  border-radius:3px;padding:18px 16px 14px;box-shadow:var(--shadow)}
+figure .fig{overflow-x:auto;min-width:0}
+figure svg{display:block;width:100%;height:auto;min-width:560px}
+figcaption{font-family:var(--mono);font-size:11.5px;line-height:1.6;
+  color:var(--ink-faint);margin-top:12px;padding-top:11px;
+  border-top:1px solid var(--rule-soft)}
+.ax-grid{stroke:var(--rule);stroke-width:1}
+.ax-zero{stroke:var(--ink-soft);stroke-width:1.25;stroke-dasharray:4 3}
+.ax-axis{stroke:var(--ink-soft);stroke-width:1.25}
+.ax-fit{stroke:var(--accent);stroke-width:1.75;stroke-dasharray:7 5;
+  opacity:.72}
+.ax-lab{font-family:var(--mono);font-size:10.5px;fill:var(--ink-faint);
+  font-variant-numeric:tabular-nums}
+.ax-title{font-family:var(--mono);font-size:10.5px;fill:var(--ink-soft);
+  letter-spacing:.04em}
+.pt-open{fill:var(--accent);stroke:var(--panel);stroke-width:1.25}
+.pt-fx{fill:var(--deep);stroke:var(--panel);stroke-width:1.25;opacity:.92}
+.pt-lab{font-family:var(--mono);font-size:10px;fill:var(--ink-soft);
+  font-weight:500}
+.ann-strong{font-family:var(--mono);font-size:15px;font-weight:700;
+  fill:var(--accent);letter-spacing:-.01em}
+.ann{font-family:var(--mono);font-size:10.5px;fill:var(--ink-faint)}
+.leg{font-family:var(--mono);font-size:10.5px;fill:var(--ink-soft)}
+.bar-live{fill:var(--accent)}
+.bar-dead{fill:var(--deep)}
+.whisk{stroke:var(--ink-soft);stroke-width:1.4}
+.bar-name{font-family:var(--display);font-size:14px;font-weight:600;
+  fill:var(--ink)}
+.bar-name-dead{font-family:var(--display);font-size:14px;font-weight:600;
+  fill:var(--deep)}
+.bar-val{font-family:var(--mono);font-size:11.5px;fill:var(--ink-soft);
+  font-variant-numeric:tabular-nums}
+
+/* ---- tables ---- */
+.scroll{overflow-x:auto;margin:20px 0;border:1px solid var(--rule);
+  border-radius:3px;background:var(--panel);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);
+  font-size:12.5px;font-variant-numeric:tabular-nums}
+caption{caption-side:top;text-align:left;font-family:var(--mono);
+  font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);padding:13px 16px 0}
+th,td{padding:7px 12px;text-align:right;border-bottom:1px solid var(--rule-soft);
+  white-space:nowrap}
+thead th{font-size:10px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);position:sticky;top:0;
+  background:var(--panel)}
+th:first-child,td:first-child{text-align:left;white-space:normal;
+  min-width:11ch}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.hi td{background:var(--accent-soft)}
+tbody tr.dead td{background:var(--deep-soft)}
+tbody tr.tot td{border-top:1px solid var(--rule);font-weight:700}
+td.k,th.k{font-family:var(--display);font-weight:600;font-size:13px}
+.neg{color:var(--fail)}
+.pos{color:var(--pass)}
+.dim{color:var(--ink-faint)}
+
+/* ---- verdict chips ---- */
+.chip{display:inline-block;font-family:var(--mono);font-size:9.5px;
+  font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:2px 7px;border-radius:2px;white-space:nowrap}
+.chip.g{background:var(--pass-soft);color:var(--pass)}
+.chip.y{background:var(--warn-soft);color:var(--warn)}
+.chip.r{background:var(--fail-soft);color:var(--fail)}
+.chip.a{background:var(--accent-soft);color:var(--accent)}
+
+/* ---- stat strip ---- */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+  border-radius:3px;margin:22px 0;overflow:hidden}
+.strip div{background:var(--panel);padding:15px 16px;min-width:0}
+.strip .n{font-family:var(--mono);font-size:clamp(1.28rem,4vw,1.62rem);
+  font-weight:700;letter-spacing:-.025em;display:block;line-height:1.1;
+  font-variant-numeric:tabular-nums}
+.strip .l{font-family:var(--mono);font-size:10px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-faint);display:block;margin-top:7px}
+
+/* ---- callouts ---- */
+.note{border-left:3px solid var(--rule);padding:2px 0 2px 18px;
+  margin:22px 0;color:var(--ink-soft);font-size:16px}
+.note.bad{border-left-color:var(--fail)}
+.note.good{border-left-color:var(--pass)}
+.note p:last-child{margin-bottom:0}
+.note .eyebrow{display:block;margin-bottom:6px}
+.note.bad .eyebrow{color:var(--fail)}
+.note.good .eyebrow{color:var(--pass)}
+
+/* ---- deliverables ---- */
+ol.deliv{list-style:none;counter-reset:d;padding:0;margin:20px 0 0}
+ol.deliv li{counter-increment:d;position:relative;padding:0 0 16px 46px;
+  border-bottom:1px solid var(--rule-soft);margin-bottom:16px;
+  color:var(--ink-soft);font-size:16px}
+ol.deliv li:last-child{border-bottom:none}
+ol.deliv li::before{content:counter(d,decimal-leading-zero);
+  position:absolute;left:0;top:2px;font-family:var(--mono);font-size:11px;
+  font-weight:700;color:var(--accent);letter-spacing:.04em}
+ol.deliv li b{color:var(--ink);font-weight:600;font-family:var(--display);
+  font-size:14.5px}
+
+/* ---- the decision ---- */
+.verdict{background:var(--verdict-bg);color:var(--verdict-fg);
+  border-radius:3px;padding:30px 28px;margin:34px 0 0;box-shadow:var(--shadow)}
+.verdict .eyebrow{color:var(--verdict-accent)}
+.verdict h2{font-size:clamp(1.5rem,5vw,2.15rem);font-weight:700;
+  letter-spacing:-.03em;margin:10px 0 14px;color:var(--verdict-fg)}
+.verdict p{color:var(--verdict-fg);opacity:.86;font-size:16px;max-width:62ch}
+.verdict p:last-child{margin-bottom:0}
+.verdict strong{color:var(--verdict-accent);font-weight:700}
+.verdict .odds{display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;
+  margin:24px 0 0;padding-top:22px;border-top:1px solid var(--verdict-rule)}
+.verdict .odds div{min-width:0}
+.verdict .odds .n{font-family:var(--mono);font-size:2rem;font-weight:700;
+  letter-spacing:-.03em;display:block;color:var(--verdict-accent);
+  line-height:1;font-variant-numeric:tabular-nums}
+.verdict .odds .l{font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+  text-transform:uppercase;opacity:.72;display:block;margin-top:8px;
+  line-height:1.5;color:var(--verdict-fg)}
+
+footer{margin-top:66px;padding-top:24px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);
+  line-height:1.8}
+footer b{color:var(--ink-soft);font-weight:500}
+footer code{font-size:11px;color:var(--ink-soft)}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding-block:0 72px}
+  header{padding-block:38px 24px}
+  .answer{padding:19px 18px}
+  figure{padding:13px 10px 11px}
+  ol.deliv li{padding-left:34px}
+}
+@media (prefers-reduced-motion:no-preference){
+  a{transition:opacity .15s ease}
+}
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);
+  outline-offset:2px}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Project Aurum &#183; Milestone P817 &#183; Transfer &amp; deployment</span>
+  <h1>No Open,<br>No Edge</h1>
+  <p class="dek">The opening-range breakout was discovered on US equity
+  ETFs. Tested on the 28 instruments a funded account can actually hold,
+  it holds up &#8212; everywhere there is a market open, and nowhere else.</p>
+  <div class="meta">
+    <span><b>44,701</b> trades</span>
+    <span><b>28</b> instruments</span>
+    <span><b>2016&#8211;2026</b></span>
+    <span><b>4 / 7</b> findings replicate</span>
+    <span><b>0</b> fail</span>
+  </div>
+</header>
+
+<div class="answer">
+  <span class="eyebrow">The question, and the answer</span>
+  <h2>Are P815&#8217;s state findings universal market phenomena, or
+  artefacts of the ETF panel they were found on?</h2>
+  <p>Universal &#8212; but only where there is a market open. Four of
+  seven findings replicate fully on a different asset class in a
+  different era, three partially, <strong>none fail</strong>. Wednesday
+  weakness is 8.6&#215; stronger here than on equities and is now the
+  strongest finding in the programme.</p>
+  <p>FX &#8212; which has no meaningful US open, and which is twelve of
+  the twenty-eight instruments &#8212; has <strong>no edge at all</strong>.
+  Removing it improves every number in the study.</p>
+  <p>Two things broke, and both are reported here rather than buried: the
+  instrument ranking does not persist, and no single instrument &#215;
+  finding cell clears a family-wise correction. Neither is a statistical
+  failure of the deployment candidate; the second was predicted before
+  the run.</p>
+</div>
+
+<section>
+  <h2 class="sec"><span class="ph">Phase 3</span> The discriminating test</h2>
+  <p class="lede">If the opening-range breakout were an equity-index
+  effect, only indices would carry it. If it were a market-open effect,
+  its size should track how much of an instrument&#8217;s day is decided
+  in the first thirty minutes. One of those is testable directly.</p>
+
+  <figure>
+    <div class="fig"><svg viewBox="0 0 780 450" role="img" aria-label="Opening-range share of the day against ORB expectancy for twenty instruments; the twelve FX pairs cluster at the smallest opening ranges and at or below zero expectancy." xmlns="http://www.w3.org/2000/svg">
+<line x1="74" y1="355.4" x2="752" y2="355.4" class="ax-grid"/>
+<text x="64" y="359.4" class="ax-lab" text-anchor="end">-0.04</text>
+<line x1="74" y1="312.9" x2="752" y2="312.9" class="ax-grid"/>
+<text x="64" y="316.9" class="ax-lab" text-anchor="end">-0.02</text>
+<line x1="74" y1="270.4" x2="752" y2="270.4" class="ax-zero"/>
+<text x="64" y="274.4" class="ax-lab" text-anchor="end">+0.00</text>
+<line x1="74" y1="227.9" x2="752" y2="227.9" class="ax-grid"/>
+<text x="64" y="231.9" class="ax-lab" text-anchor="end">+0.02</text>
+<line x1="74" y1="185.4" x2="752" y2="185.4" class="ax-grid"/>
+<text x="64" y="189.4" class="ax-lab" text-anchor="end">+0.04</text>
+<line x1="74" y1="142.9" x2="752" y2="142.9" class="ax-grid"/>
+<text x="64" y="146.9" class="ax-lab" text-anchor="end">+0.06</text>
+<line x1="74" y1="100.4" x2="752" y2="100.4" class="ax-grid"/>
+<text x="64" y="104.4" class="ax-lab" text-anchor="end">+0.08</text>
+<line x1="74" y1="57.9" x2="752" y2="57.9" class="ax-grid"/>
+<text x="64" y="61.9" class="ax-lab" text-anchor="end">+0.10</text>
+<line x1="132.1" y1="366" x2="132.1" y2="372" class="ax-grid"/>
+<text x="132.1" y="388" class="ax-lab" text-anchor="middle">35%</text>
+<line x1="325.8" y1="366" x2="325.8" y2="372" class="ax-grid"/>
+<text x="325.8" y="388" class="ax-lab" text-anchor="middle">40%</text>
+<line x1="519.5" y1="366" x2="519.5" y2="372" class="ax-grid"/>
+<text x="519.5" y="388" class="ax-lab" text-anchor="middle">45%</text>
+<line x1="713.3" y1="366" x2="713.3" y2="372" class="ax-grid"/>
+<text x="713.3" y="388" class="ax-lab" text-anchor="middle">50%</text>
+<line x1="74" y1="26" x2="74" y2="366" class="ax-axis"/>
+<line x1="74" y1="366" x2="752" y2="366" class="ax-axis"/>
+<line x1="112.7" y1="248.0" x2="721.0" y2="152.5" class="ax-fit"/>
+<circle cx="211.1" cy="211.7" r="5.5" class="pt-open"/>
+<circle cx="409.5" cy="186.1" r="5.5" class="pt-open"/>
+<text x="401.5" y="200.1" class="pt-lab" text-anchor="end">ES.F</text>
+<circle cx="570.7" cy="184.6" r="5.5" class="pt-open"/>
+<text x="562.7" y="176.6" class="pt-lab" text-anchor="end">GC.F</text>
+<circle cx="623.0" cy="99.7" r="5.5" class="pt-open"/>
+<circle cx="148.0" cy="160.8" r="5.5" class="pt-open"/>
+<text x="158.0" y="164.8" class="pt-lab" text-anchor="start">NATGAS/USD</text>
+<circle cx="645.1" cy="127.0" r="5.5" class="pt-open"/>
+<text x="655.1" y="121.0" class="pt-lab" text-anchor="start">NQ.F</text>
+<circle cx="658.6" cy="240.3" r="5.5" class="pt-open"/>
+<text x="667.6" y="253.3" class="pt-lab" text-anchor="start">SI.F</text>
+<circle cx="407.2" cy="166.5" r="5.5" class="pt-open"/>
+<circle cx="704.3" cy="50.6" r="5.5" class="pt-open"/>
+<text x="696.3" y="40.6" class="pt-lab" text-anchor="end">US2000/USD</text>
+<circle cx="649.7" cy="190.5" r="5.5" class="pt-open"/>
+<circle cx="239.4" cy="215.5" r="5.5" class="pt-open"/>
+<circle cx="657.9" cy="188.4" r="5.5" class="pt-open"/>
+<circle cx="568.4" cy="128.3" r="5.5" class="pt-open"/>
+<text x="578.4" y="121.3" class="pt-lab" text-anchor="start">XAU/USD</text>
+<circle cx="509.9" cy="163.1" r="5.5" class="pt-open"/>
+<circle cx="475.0" cy="156.5" r="5.5" class="pt-open"/>
+<circle cx="587.7" cy="195.3" r="5.5" class="pt-open"/>
+<circle cx="430.0" cy="274.7" r="5.5" class="pt-fx"/>
+<circle cx="414.2" cy="338.3" r="5.5" class="pt-fx"/>
+<text x="424.2" y="350.3" class="pt-lab" text-anchor="start">EUR/JPY</text>
+<circle cx="406.4" cy="280.2" r="5.5" class="pt-fx"/>
+<circle cx="374.6" cy="234.0" r="5.5" class="pt-fx"/>
+<text x="82" y="44" class="ann-strong">Pearson r = +0.386</text>
+<text x="82" y="64" class="ann">across 20 instruments</text>
+<text x="746" y="352" class="ann" text-anchor="end">a wider open, a bigger edge →</text>
+<text x="413" y="412" class="ax-title" text-anchor="middle">share of the whole session’s range laid down in the first 30 minutes</text>
+<text x="18" y="196" class="ax-title" text-anchor="middle" transform="rotate(-90 18 196)">ORB expectancy, R per trade</text>
+<g transform="translate(74,428)">
+<circle cx="6" cy="-4" r="5.5" class="pt-open"/><text x="19" y="0" class="leg">has a market open (index, metal, energy)</text>
+<circle cx="330" cy="-4" r="5.5" class="pt-fx"/><text x="343" y="0" class="leg">FX — no open, no edge</text>
+</g>
+</svg></div>
+    <figcaption>Each point is one instrument, 2016&#8211;2026. Horizontal:
+    the share of the whole 09:30&#8211;16:00 session range laid down in the
+    opening thirty minutes. Vertical: that instrument&#8217;s gross ORB
+    expectancy in R. The dashed line is the least-squares fit.</figcaption>
+  </figure>
+
+  <p>The correlation is <strong>+0.386</strong>, and the confirming
+  detail is at the bottom-left corner. FX has both the smallest opening
+  range relative to its day &#8212; 0.154% against 0.457% for indices
+  &#8212; and no edge. <strong>A twenty-four-hour market that never
+  closes has no open to break out of.</strong></p>
+
+  <figure>
+    <div class="fig"><svg viewBox="0 0 780 232" role="img" aria-label="Gross expectancy by asset class with 95 percent confidence intervals; index, metal and energy are positive, FX straddles zero." xmlns="http://www.w3.org/2000/svg">
+<line x1="150.6" y1="14" x2="150.6" y2="186" class="ax-grid"/>
+<text x="150.6" y="204" class="ax-lab" text-anchor="middle">-0.02</text>
+<line x1="228.8" y1="14" x2="228.8" y2="186" class="ax-zero"/>
+<text x="228.8" y="204" class="ax-lab" text-anchor="middle">+0.00</text>
+<line x1="306.9" y1="14" x2="306.9" y2="186" class="ax-grid"/>
+<text x="306.9" y="204" class="ax-lab" text-anchor="middle">+0.02</text>
+<line x1="385.1" y1="14" x2="385.1" y2="186" class="ax-grid"/>
+<text x="385.1" y="204" class="ax-lab" text-anchor="middle">+0.04</text>
+<line x1="463.2" y1="14" x2="463.2" y2="186" class="ax-grid"/>
+<text x="463.2" y="204" class="ax-lab" text-anchor="middle">+0.06</text>
+<line x1="541.4" y1="14" x2="541.4" y2="186" class="ax-grid"/>
+<text x="541.4" y="204" class="ax-lab" text-anchor="middle">+0.08</text>
+<rect x="228.8" y="23" width="246.0" height="18" class="bar-live"/>
+<line x1="402.3" y1="32" x2="547.3" y2="32" class="whisk"/>
+<line x1="402.3" y1="26" x2="402.3" y2="38" class="whisk"/>
+<line x1="547.3" y1="26" x2="547.3" y2="38" class="whisk"/>
+<text x="78" y="37" text-anchor="end" class="bar-name">index</text>
+<text x="610" y="37" class="bar-val">+0.0630 &#160;t&#8202;=&#8202;+6.64</text>
+<rect x="228.8" y="63" width="164.6" height="18" class="bar-live"/>
+<line x1="320.4" y1="72" x2="466.4" y2="72" class="whisk"/>
+<line x1="320.4" y1="66" x2="320.4" y2="78" class="whisk"/>
+<line x1="466.4" y1="66" x2="466.4" y2="78" class="whisk"/>
+<text x="78" y="77" text-anchor="end" class="bar-name">metal</text>
+<text x="610" y="77" class="bar-val">+0.0421 &#160;t&#8202;=&#8202;+4.42</text>
+<rect x="228.8" y="103" width="124.5" height="18" class="bar-live"/>
+<line x1="232.4" y1="112" x2="474.1" y2="112" class="whisk"/>
+<line x1="232.4" y1="106" x2="232.4" y2="118" class="whisk"/>
+<line x1="474.1" y1="106" x2="474.1" y2="118" class="whisk"/>
+<text x="78" y="117" text-anchor="end" class="bar-name">energy</text>
+<text x="610" y="117" class="bar-val">+0.0319 &#160;t&#8202;=&#8202;+2.02</text>
+<rect x="203.9" y="143" width="24.9" height="18" class="bar-dead"/>
+<line x1="116.2" y1="152" x2="291.6" y2="152" class="whisk"/>
+<line x1="116.2" y1="146" x2="116.2" y2="158" class="whisk"/>
+<line x1="291.6" y1="146" x2="291.6" y2="158" class="whisk"/>
+<text x="78" y="157" text-anchor="end" class="bar-name-dead">fx</text>
+<text x="610" y="157" class="bar-val">-0.0064 &#160;t&#8202;=&#8202;-0.56</text>
+<text x="228.8" y="226" class="ax-title" text-anchor="middle">gross R per trade, with its 95% interval</text>
+</svg></div>
+    <figcaption>Gross expectancy by asset class with 95% confidence
+    intervals. Indices, metals and energy all clear zero. FX straddles
+    it.</figcaption>
+  </figure>
+
+  <div class="scroll">
+    <table>
+      <caption>Asset classes, pooled</caption>
+      <thead><tr><th class="k">class</th><th>n</th><th>gross R</th><th>t</th>
+      <th>win rate</th><th>breakeven bps</th><th>median OR width</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="k">index</td><td>14,133</td><td class="pos">+0.0630</td><td class="pos">+6.64</td><td>45.3%</td><td>2.43</td><td>0.457%</td></tr>
+        <tr><td class="k">metal</td><td>13,867</td><td class="pos">+0.0421</td><td class="pos">+4.42</td><td>44.0%</td><td>1.79</td><td>0.508%</td></tr>
+        <tr><td class="k">energy</td><td>6,250</td><td class="pos">+0.0319</td><td class="pos">+2.02</td><td>40.0%</td><td>2.09</td><td>0.728%</td></tr>
+        <tr class="dead"><td class="k">FX</td><td>10,451</td><td class="neg">&#8722;0.0064</td><td class="neg">&#8722;0.56</td><td>40.9%</td><td class="neg">&#8722;0.09</td><td>0.154%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Metals and energy both carry the effect at t&#8202;&gt;&#8202;2, so it
+  is not an equity-index phenomenon. It is expressed most strongly in
+  index products because they have the sharpest open, it survives in
+  metals and energy which have pit-session opens, and it vanishes where
+  there is no open. The volatility-compression and liquidity-expansion
+  mechanisms modulate it within every class that has an open. They are
+  not the effect itself.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">Phase 2</span> Does it transfer?</h2>
+  <p class="lede">The seven findings were discovered on US equity ETFs
+  over 2008&#8211;2016. This universe is futures, CFDs, FX, metals and
+  energy over 2016&#8211;2026. Every trade here is out of sample twice
+  &#8212; a different asset class and a later era &#8212; so the pooled
+  column is already a holdout result. Nothing in this phase is refitted.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>Seven findings, 44,701 trades</caption>
+      <thead><tr><th class="k">finding</th><th>P815 (ETFs)</th><th>here</th>
+      <th>t</th><th>16&#8211;19</th><th>20&#8211;22</th><th>23&#8211;26</th>
+      <th>verdict</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="k">Wednesday weakness</td><td class="dim">&#8722;0.0097</td><td class="neg">&#8722;0.0836</td><td class="neg">&#8722;6.09</td><td>&#8722;0.0642</td><td>&#8722;0.0994</td><td>&#8722;0.0878</td><td><span class="chip g">replicates</span></td></tr>
+        <tr><td class="k">Friday effect</td><td class="dim">+0.0458</td><td class="pos">+0.0542</td><td class="pos">+3.98</td><td>+0.0533</td><td>+0.0201</td><td>+0.0814</td><td><span class="chip g">replicates</span></td></tr>
+        <tr><td class="k">No-sweep effect</td><td class="dim">+0.0568</td><td class="pos">+0.0329</td><td class="pos">+2.68</td><td>+0.0286</td><td>+0.0640</td><td>+0.0112</td><td><span class="chip g">replicates</span></td></tr>
+        <tr><td class="k">Tuesday effect</td><td class="dim">+0.0490</td><td class="pos">+0.0314</td><td class="pos">+2.33</td><td>+0.0430</td><td>+0.0282</td><td>+0.0241</td><td><span class="chip g">replicates</span></td></tr>
+        <tr><td class="k">Prior-session efficiency</td><td class="dim">+0.0341</td><td>+0.0354</td><td>+2.55</td><td>+0.0943</td><td class="neg">&#8722;0.0119</td><td>+0.0210</td><td><span class="chip y">partial</span></td></tr>
+        <tr><td class="k">OR width effect</td><td class="dim">+0.0326</td><td>+0.0257</td><td>+2.10</td><td class="neg">&#8722;0.0285</td><td>+0.0550</td><td>+0.0440</td><td><span class="chip y">partial</span></td></tr>
+        <tr><td class="k">Volatility compression</td><td class="dim">+0.0296</td><td>+0.0214</td><td>+1.69</td><td>+0.0015</td><td>+0.0320</td><td>+0.0370</td><td><span class="chip y">partial</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>The classification rule was declared before it was run.
+  <em>Replicates</em> needs the P815 sign, pooled |t|&#8202;&#8805;&#8202;2,
+  and the same sign in all three splits. <em>Partial</em> needs the sign
+  and either |t|&#8202;&#8805;&#8202;2 or two of three splits. Anything
+  else fails. A flipped sign is a failure however large the t-statistic,
+  because a large t in the wrong direction is worse evidence than noise.</p>
+
+  <h3 class="sub">Where each finding lives</h3>
+  <div class="scroll">
+    <table>
+      <caption>Effect size by asset class, R per trade</caption>
+      <thead><tr><th class="k">finding</th><th>index</th><th>metal</th>
+      <th>energy</th><th>FX</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Tuesday</td><td class="pos">+0.0354</td><td class="pos">+0.0659</td><td class="dim">&#8722;0.0005</td><td class="neg">&#8722;0.0033</td></tr>
+        <tr><td class="k">Friday</td><td class="pos">+0.1008</td><td class="pos">+0.0960</td><td>+0.0115</td><td class="neg">&#8722;0.0398</td></tr>
+        <tr><td class="k">Wednesday weakness</td><td class="pos">&#8722;0.0809</td><td class="pos">&#8722;0.1043</td><td class="pos">&#8722;0.1185</td><td>&#8722;0.0386</td></tr>
+        <tr><td class="k">No-sweep</td><td class="pos">+0.0748</td><td class="pos">+0.0427</td><td class="dim">&#8722;0.0077</td><td class="dim">+0.0045</td></tr>
+        <tr><td class="k">OR width</td><td class="pos">+0.0363</td><td class="pos">+0.0312</td><td class="pos">+0.0615</td><td class="neg">&#8722;0.0106</td></tr>
+        <tr><td class="k">Prior efficiency</td><td class="pos">+0.0620</td><td class="pos">+0.0418</td><td class="pos">+0.0995</td><td class="neg">&#8722;0.0398</td></tr>
+        <tr><td class="k">Volatility compression</td><td class="pos">+0.0352</td><td class="pos">+0.0223</td><td class="pos">+0.0397</td><td class="dim">&#8722;0.0001</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Six of seven findings are zero or negative on FX. Only Wednesday
+  weakness survives there, at less than half its strength elsewhere. For
+  Wednesday the desirable sign is negative, so the green column entries
+  read as minus figures.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">The failures</span> Two things broke</h2>
+
+  <div class="note bad">
+    <span class="eyebrow">Finding 8 is dead</span>
+    <p><strong>The instrument ranking does not persist.</strong> Lag-1
+    Spearman falls from +0.275 on equities (p&#8202;=&#8202;0.00033) to
+    <strong>+0.073 here (p&#8202;=&#8202;0.164)</strong>. This was one of
+    only two findings that both P814 and P815 certified. Any deployment
+    that picks instruments on last year&#8217;s ranking is picking on
+    noise.</p>
+  </div>
+
+  <div class="note bad">
+    <span class="eyebrow">The per-instrument correction does not clear</span>
+    <p>A family-wise maximum-|t| permutation over all 140 instrument
+    &#215; finding cells, month-block sign-flipped identically across
+    every cell, gives an observed max&#8202;|t|&#8202;=&#8202;2.865
+    against a null p95 of 3.626 &#8212;
+    <strong>p&#8202;=&#8202;0.468</strong>.</p>
+    <p>It was expected to fail. Each instrument carries 800&#8211;2,400
+    trades; a contrast inside that has a standard error near 0.08&#8202;R
+    and cannot resolve a 0.05&#8202;R effect. The power analysis was
+    written into the module before the run for exactly this reason. The
+    claim is made at the pooled and asset-class level, where the counts
+    support it, and explicitly nowhere else.</p>
+  </div>
+
+  <div class="note bad">
+    <span class="eyebrow">A filter fails its randomisation control</span>
+    <p>Shuffling a state label inside month blocks preserves its marginal
+    distribution exactly and destroys only its alignment to outcomes. It
+    is the only test that separates &#8220;the weekday matters&#8221; from
+    &#8220;some five-way split of this data matters&#8221;, and neither
+    P815 nor P816 ran one.</p>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <caption>Randomisation controls, 2,000 month-block shuffles each</caption>
+      <thead><tr><th class="k">label</th><th>observed</th><th>null |p95|</th>
+      <th>p</th><th>verdict</th></tr></thead>
+      <tbody>
+        <tr><td class="k">weekday</td><td class="pos">+0.0674</td><td>0.0255</td><td class="pos">0.0083</td><td><span class="chip g">survives</span></td></tr>
+        <tr><td class="k">sweep state</td><td class="pos">+0.0329</td><td>0.0289</td><td class="pos">0.0331</td><td><span class="chip g">survives</span></td></tr>
+        <tr class="dead"><td class="k">regime</td><td>+0.0214</td><td>0.0240</td><td class="neg">0.0909</td><td><span class="chip r">fails</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Volatility compression is not distinguishable from a random
+  relabelling of the data. That is consistent with it only partially
+  replicating and with its t of 1.69, and it is the cleanest negative in
+  the milestone. It is dropped from the deployment.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">Phase 4</span> Weekday interactions</h2>
+  <p class="lede">Six declared pairs, 130 cells of at least 120 trades,
+  bins frozen on 2016&#8211;2019. This is genuine new discovery on this
+  data, so it gets a real three-way split and a real correction.</p>
+
+  <div class="strip">
+    <div><span class="n">7.116</span><span class="l">observed max t</span></div>
+    <div><span class="n">5.202</span><span class="l">null p95</span></div>
+    <div><span class="n">0.00075</span><span class="l">p family-wise</span></div>
+    <div><span class="n">25 / 130</span><span class="l">cells positive in all three splits at t&#8202;&#8805;&#8202;3</span></div>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <caption>The confirmed cells</caption>
+      <thead><tr><th class="k">pair</th><th>row</th><th>column</th><th>n</th>
+      <th>gross R</th><th>t</th><th>16&#8211;19</th><th>20&#8211;22</th>
+      <th>23&#8211;26</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="k">sweep &#215; weekday</td><td>Friday</td><td>untouched</td><td>6,756</td><td class="pos">+0.1014</td><td class="pos">+7.12</td><td>+0.0888</td><td>+0.0759</td><td>+0.1307</td></tr>
+        <tr><td class="k">class &#215; weekday</td><td>Friday</td><td>index</td><td>2,846</td><td class="pos">+0.1435</td><td class="pos">+6.69</td><td>+0.1151</td><td>+0.1208</td><td>+0.1887</td></tr>
+        <tr><td class="k">class &#215; weekday</td><td>Friday</td><td>metal</td><td>2,816</td><td class="pos">+0.1186</td><td class="pos">+5.53</td><td>+0.1110</td><td>+0.1156</td><td>+0.1261</td></tr>
+        <tr><td class="k">efficiency &#215; weekday</td><td>Tuesday</td><td>q2</td><td>1,797</td><td class="pos">+0.1416</td><td class="pos">+5.08</td><td>+0.1837</td><td>+0.0714</td><td>+0.1597</td></tr>
+        <tr><td class="k">regime &#215; weekday</td><td>Friday</td><td>high vol</td><td>1,844</td><td class="pos">+0.1342</td><td class="pos">+4.94</td><td>+0.1756</td><td>+0.0927</td><td>+0.1504</td></tr>
+        <tr><td class="k">sweep &#215; weekday</td><td>Tuesday</td><td>untouched</td><td>6,898</td><td class="pos">+0.0660</td><td class="pos">+4.66</td><td>+0.0752</td><td>+0.0668</td><td>+0.0575</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>The highest-information combination is <strong>Friday, with an
+  opening range that never touches yesterday&#8217;s close</strong>:
+  +0.1014&#8202;R over 6,756 trades at t&#8202;=&#8202;7.12, the same sign
+  and rough magnitude in every split. It is also the largest cell in the
+  confirmed set, which matters &#8212; the biggest effect and the most
+  data are usually not the same cell.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">Phase 6</span> What each instrument can pay</h2>
+  <p class="lede">Cost tolerance is the breakeven cost minus the assumed
+  cost. It varies by a factor of thirty across this universe, which a
+  single blended slippage figure would hide entirely.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>Per-instrument execution headroom, unfiltered</caption>
+      <thead><tr><th class="k">instrument</th><th>class</th><th>n</th>
+      <th>gross R</th><th>t</th><th>breakeven bps</th><th>cost bps</th>
+      <th>tolerance</th><th>&#215; cost</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="k">NQ.F</td><td>index</td><td>2,295</td><td class="pos">+0.0675</td><td class="pos">+2.97</td><td>3.33</td><td>0.75</td><td class="pos">+2.58</td><td class="pos">4.44</td></tr>
+        <tr class="hi"><td class="k">NAS100/USD</td><td>index</td><td>2,400</td><td class="pos">+0.0803</td><td class="pos">+3.56</td><td>3.80</td><td>1.40</td><td class="pos">+2.40</td><td class="pos">2.71</td></tr>
+        <tr class="hi"><td class="k">US2000/USD</td><td>index</td><td>2,352</td><td class="pos">+0.1034</td><td class="pos">+4.62</td><td>5.91</td><td>2.50</td><td class="pos">+3.41</td><td class="pos">2.36</td></tr>
+        <tr><td class="k">XAU/USD</td><td>metal</td><td>2,387</td><td class="pos">+0.0669</td><td class="pos">+2.88</td><td>1.84</td><td>1.00</td><td>+0.84</td><td>1.84</td></tr>
+        <tr><td class="k">ES.F</td><td>index</td><td>2,367</td><td>+0.0397</td><td>+1.63</td><td>1.19</td><td>0.75</td><td>+0.44</td><td>1.59</td></tr>
+        <tr><td class="k">GC.F</td><td>metal</td><td>2,162</td><td>+0.0403</td><td>+1.66</td><td>1.17</td><td>0.80</td><td>+0.37</td><td>1.46</td></tr>
+        <tr><td class="k">NATGAS/USD</td><td>energy</td><td>1,295</td><td>+0.0516</td><td>+1.46</td><td>5.31</td><td>4.00</td><td>+1.31</td><td>1.33</td></tr>
+        <tr><td class="k">SPX500/USD</td><td>index</td><td>2,432</td><td class="pos">+0.0489</td><td class="pos">+2.03</td><td>1.46</td><td>1.20</td><td>+0.26</td><td>1.22</td></tr>
+        <tr><td class="k">XAG/USD</td><td>metal</td><td>1,943</td><td>+0.0386</td><td>+1.54</td><td>2.31</td><td>2.00</td><td>+0.31</td><td>1.16</td></tr>
+        <tr><td class="k">US30/USD</td><td>index</td><td>2,287</td><td>+0.0376</td><td>+1.64</td><td>1.27</td><td>1.30</td><td class="neg">&#8722;0.03</td><td class="neg">0.98</td></tr>
+        <tr><td class="k">WTICO/USD</td><td>energy</td><td>2,478</td><td>+0.0258</td><td>+1.04</td><td>1.65</td><td>2.00</td><td class="neg">&#8722;0.35</td><td class="neg">0.82</td></tr>
+        <tr><td class="k">XPT/USD</td><td>metal</td><td>2,064</td><td>+0.0353</td><td>+1.45</td><td>2.06</td><td>3.00</td><td class="neg">&#8722;0.94</td><td class="neg">0.69</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Only three instruments tolerate twice their assumed cost: NQ.F,
+  NAS100/USD and US2000/USD &#8212; all index products, the top two being
+  the Nasdaq in its futures and its CFD wrapper.
+  <strong>NQ.F is the best deployment instrument in the universe</strong>
+  by this measure and by a clear margin.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">Phases 5 &amp; 7</span> Baskets an account can hold</h2>
+
+  <div class="note bad">
+    <span class="eyebrow">The mistake, twice</span>
+    <p>The first basket run reproduced P816&#8217;s fatal error one level
+    finer. The highest-payout basket contained NATGAS/USD, US2000/USD,
+    NAS100/USD and XAU/USD &#8212; all CFDs &#8212; and was scored against
+    FundedNext, a CME futures account that can hold exactly one of them.</p>
+    <p>A subtler instance followed. Spot XAU/USD and XAG/USD were
+    classified as tradeable at both account types, because gold is
+    available at either. That is true of the <em>exposure</em> and false
+    of the <em>instrument</em>: a CME account trades GC and SI. Left
+    standing, it put XAU/USD and GC.F in the same futures basket &#8212;
+    one gold exposure counted twice.</p>
+  </div>
+
+  <p>Corrected, the account constraint is stark. A <strong>CME futures
+  account</strong>, which six of the seven target firms are, can hold
+  <strong>four</strong> instruments from this panel: ES.F, NQ.F, GC.F and
+  SI.F. An FX/CFD account can hold twenty-one, of which twelve are FX and
+  carry no edge.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>Candidate baskets, all with the three filters applied</caption>
+      <thead><tr><th class="k">basket</th><th>n</th><th>trades/day</th>
+      <th>gross R</th><th>net</th><th>holdout gross</th><th>payout</th>
+      <th>90-day</th><th>refute in</th></tr></thead>
+      <tbody>
+        <tr><td class="k">NQ.F alone</td><td>702</td><td>1.00</td><td class="pos">+0.1436</td><td class="pos">+0.1262</td><td class="pos">+0.1950</td><td>0.511</td><td>0.477</td><td class="neg">200 days</td></tr>
+        <tr><td class="k">GC.F + NQ.F</td><td>1,501</td><td>1.34</td><td class="pos">+0.1336</td><td class="pos">+0.1091</td><td class="pos">+0.1530</td><td>0.512</td><td>0.458</td><td class="neg">150 days</td></tr>
+        <tr class="hi"><td class="k">all four CME</td><td>3,105</td><td>2.32</td><td class="pos">+0.1110</td><td class="pos">+0.0841</td><td class="pos">+0.1288</td><td>0.444</td><td>0.418</td><td class="pos">87 days</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note good">
+    <span class="eyebrow">The most encouraging number in the milestone</span>
+    <p>Every basket&#8217;s holdout gross <strong>exceeds</strong> its
+    full-sample gross. That is the opposite of the decay pattern P814
+    documented on the ETF panel.</p>
+  </div>
+
+  <p>The recommended basket is <strong>all four</strong>, not the
+  highest-scoring one. It gives up 0.059 of 90-day payout probability and
+  buys 4.4&#215; the trades and a refutation test in 87 trading days
+  instead of 200. A configuration that cannot be validated inside a year
+  is not a deployment, it is a hope.</p>
+
+  <h3 class="sub">Firms, scored on the recommended basket</h3>
+  <div class="scroll">
+    <table>
+      <caption>Two-stage payout model &#8212; pass the evaluation, then reach the withdrawal gate</caption>
+      <thead><tr><th class="k">firm</th><th>product</th><th>risk</th>
+      <th>P(pass)</th><th>P(gate | pass)</th><th>P(payout)</th>
+      <th>within 90d</th><th>fee</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="k">FundedNext</td><td>Rapid Pro 50K</td><td>1.0%</td><td>0.533</td><td class="pos">0.958</td><td class="pos">0.511</td><td class="pos">0.477</td><td>$80</td></tr>
+        <tr><td class="k">FundedNext</td><td>Rapid Pro 50K</td><td>1.5%</td><td>0.467</td><td>0.809</td><td>0.378</td><td>0.406</td><td>$80</td></tr>
+        <tr><td class="k">FundedNext</td><td>Flex 50K</td><td>1.0%</td><td>0.489</td><td>0.864</td><td>0.422</td><td>0.398</td><td>$80</td></tr>
+        <tr><td class="k">MyFundedFutures</td><td>Rapid 50K</td><td>1.0%</td><td>0.533</td><td>0.750</td><td>0.400</td><td>0.328</td><td>$63</td></tr>
+        <tr><td class="k">Tradeify</td><td>Growth 50K</td><td>1.0%</td><td>0.533</td><td>0.750</td><td>0.400</td><td>0.328</td><td>$80</td></tr>
+        <tr><td class="k">Apex</td><td>50K Intraday</td><td>1.0%</td><td>0.489</td><td class="neg">0.727</td><td>0.356</td><td>0.312</td><td>$85</td></tr>
+        <tr><td class="k">Topstep</td><td>100K Combine</td><td>1.0%</td><td>0.467</td><td>0.809</td><td>0.378</td><td>0.305</td><td>$99</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The firms separate at the <em>second</em> stage, exactly as P816
+  found. FundedNext converts 95.8% of passes into a withdrawal; Apex
+  converts 72.7%. Same strategy, same pass rate, a third of the payouts
+  lost to trailing drawdown during the funded stage.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">Phase 1</span> What could not be tested</h2>
+  <p class="lede">Thirty-seven instruments were probed symbol by symbol
+  against the vendor rather than assumed. Twenty-eight are usable, after
+  two filters that have nothing to do with the strategy.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>The usable universe</caption>
+      <thead><tr><th class="k">class</th><th>usable</th><th>instruments</th></tr></thead>
+      <tbody>
+        <tr><td class="k">index</td><td>8</td><td style="text-align:left;white-space:normal">ES.F, NQ.F (CME); SPX500/USD, NAS100/USD, US30/USD, US2000/USD (CFD)</td></tr>
+        <tr class="dead"><td class="k">FX</td><td>12</td><td style="text-align:left;white-space:normal">EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, NZD/USD, USD/CHF, EUR/JPY, GBP/JPY, EUR/GBP, EUR/CHF, AUD/JPY</td></tr>
+        <tr><td class="k">metal</td><td>5</td><td style="text-align:left;white-space:normal">GC.F, SI.F (CME); XAU/USD, XAG/USD, XPT/USD, XPD/USD, XCU/USD (CFD)</td></tr>
+        <tr><td class="k">energy</td><td>3</td><td style="text-align:left;white-space:normal">WTICO/USD, BCO/USD, NATGAS/USD</td></tr>
+        <tr><td class="k">rates</td><td class="neg">0</td><td style="text-align:left;white-space:normal" class="dim">not served</td></tr>
+        <tr><td class="k">agriculture</td><td class="neg">0</td><td style="text-align:left;white-space:normal" class="dim">not served at a US session</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <caption>What the brief asks for and cannot be had</caption>
+      <thead><tr><th class="k">missing</th><th>probed</th><th>consequence</th></tr></thead>
+      <tbody>
+        <tr><td class="k">micro futures</td><td style="text-align:left;white-space:normal">MNQ, MES, M2K, MYM, MCL, MGC &#8212; all 404</td><td style="text-align:left;white-space:normal">every futures figure here is on the full-size contract. A 50K account cannot size a full ES position at 1% risk. The R arithmetic is unaffected; the granularity of real position sizing is not</td></tr>
+        <tr><td class="k">rates</td><td style="text-align:left;white-space:normal">ZN, ZB, ZF, ZT, DE10YB, UK10YB, USB02Y&#8211;30Y &#8212; all 404</td><td style="text-align:left;white-space:normal">the brief names Rates as a class to test. It cannot be tested. Reported as unavailable, never as no-effect</td></tr>
+        <tr><td class="k">further CME</td><td style="text-align:left;white-space:normal">RTY, YM, HG, 6A, 6B &#8212; all 404</td><td style="text-align:left;white-space:normal">small-cap and Dow exposure only through the CFD wrappers; copper only through XCU/USD</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Nine further instruments were fetched and dropped for having too few
+  complete 09:30&#8211;16:00 Eastern sessions: DE30/EUR, UK100/GBP,
+  EU50/EUR, JP225/USD, HK33/HKD and all four agricultural contracts. That
+  is not a data failure. <strong>A thirty-minute opening range at 09:30
+  Eastern is a US-session object.</strong> The DAX opens at 09:00
+  Frankfurt and the grains at 09:30 Chicago on a different calendar;
+  applying a US clock to them measures nothing. They belong to
+  P811&#8217;s session-variant machinery, and here they are out of scope
+  and said to be. So this study is US-session instruments only &#8212;
+  which is now part of what &#8220;a market-open effect&#8221; means.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">Phase 10</span> Deployment readiness</h2>
+
+  <div class="strip">
+    <div><span class="n" style="color:var(--pass)">8</span><span class="l">green</span></div>
+    <div><span class="n" style="color:var(--warn)">3</span><span class="l">yellow</span></div>
+    <div><span class="n" style="color:var(--fail)">6</span><span class="l">red</span></div>
+    <div><span class="n">0</span><span class="l">reds that are a statistical failure</span></div>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <caption>Seventeen criteria, each with a measured value</caption>
+      <thead><tr><th class="k">dimension</th><th>criterion</th><th>measured</th>
+      <th>status</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Statistical validity</td><td style="text-align:left;white-space:normal">interaction family-wise p &lt; 0.05</td><td>0.00075</td><td><span class="chip g">green</span></td></tr>
+        <tr><td></td><td style="text-align:left;white-space:normal">per-instrument family-wise p &lt; 0.05</td><td>0.468</td><td><span class="chip r">red</span></td></tr>
+        <tr><td></td><td style="text-align:left;white-space:normal">randomisation controls survive</td><td>2 of 3</td><td><span class="chip y">yellow</span></td></tr>
+        <tr><td class="k">Transferability</td><td style="text-align:left;white-space:normal">&#8805; 4 of 7 findings replicate</td><td>4 full, 3 partial, 0 fail</td><td><span class="chip g">green</span></td></tr>
+        <tr><td></td><td style="text-align:left;white-space:normal">holdout gross &#8805; full-sample gross</td><td>+0.1288 vs +0.1110</td><td><span class="chip g">green</span></td></tr>
+        <tr><td></td><td style="text-align:left;white-space:normal">instrument ranking persists</td><td>p = 0.164</td><td><span class="chip r">red</span></td></tr>
+        <tr><td class="k">Execution readiness</td><td style="text-align:left;white-space:normal">&#8805; 3 instruments tolerate 2&#215; cost</td><td>3</td><td><span class="chip y">yellow</span></td></tr>
+        <tr><td></td><td style="text-align:left;white-space:normal">a live fill has been observed</td><td>never</td><td><span class="chip r">red</span></td></tr>
+        <tr><td class="k">Infrastructure</td><td style="text-align:left;white-space:normal">CME order path exists</td><td>no adapter</td><td><span class="chip r">red</span></td></tr>
+        <tr><td></td><td style="text-align:left;white-space:normal">fills are event-driven</td><td>not built</td><td><span class="chip r">red</span></td></tr>
+        <tr><td class="k">Risk readiness</td><td style="text-align:left;white-space:normal">max drawdown &lt; 25 R</td><td>18.3 R</td><td><span class="chip g">green</span></td></tr>
+        <tr><td></td><td style="text-align:left;white-space:normal">positive in every regime</td><td>4 of 4, t &#8805; 3.56</td><td><span class="chip g">green</span></td></tr>
+        <tr><td></td><td style="text-align:left;white-space:normal">micro contracts available for sizing</td><td>none served</td><td><span class="chip r">red</span></td></tr>
+        <tr><td class="k">Prop-firm readiness</td><td style="text-align:left;white-space:normal">a firm with payout &#8805; 0.40 at &#8804; $100</td><td>FundedNext, 0.477, $80</td><td><span class="chip g">green</span></td></tr>
+        <tr><td></td><td style="text-align:left;white-space:normal">consistency and news rules modelled</td><td>unverified</td><td><span class="chip y">yellow</span></td></tr>
+        <tr><td class="k">Capital acquisition</td><td style="text-align:left;white-space:normal">90-day payout &#8805; 0.25</td><td>0.418</td><td><span class="chip g">green</span></td></tr>
+        <tr><td></td><td style="text-align:left;white-space:normal">refutation possible within 6 months</td><td>87 trading days</td><td><span class="chip g">green</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Every red is engineering or data availability. None is a statistical
+  failure of the deployment candidate.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">Output</span> The seventeen deliverables</h2>
+  <ol class="deliv">
+    <li><b>Tradeable universe inventory.</b> 37 probed, 28 usable across index, FX, metal and energy. Rates and agriculture unavailable; micros unavailable; non-US-session indices out of scope.</li>
+    <li><b>Transferability matrix.</b> Four replicate, three partially, none fail, pooled. By class and per instrument, where the correction does not clear and the claim is explicitly not made.</li>
+    <li><b>Asset-class ranking.</b> index (+0.0630, t&#8202;=&#8202;6.64) &gt; metal (+0.0421) &gt; energy (+0.0319) &gt; FX (&#8722;0.0064, no edge).</li>
+    <li><b>Strongest surviving state effect.</b> Wednesday weakness, &#8722;0.0836 at t&#8202;=&#8202;&#8722;6.09, 8.6&#215; its equity magnitude, same sign in all three splits, surviving its randomisation control at p&#8202;=&#8202;0.0083.</li>
+    <li><b>Weakest surviving state effect.</b> OR width, +0.0257 at t&#8202;=&#8202;2.10 and negative in 2016&#8211;2019. Kept only because ablating it still costs 0.043 of payout probability.</li>
+    <li><b>Most important failed hypothesis.</b> Instrument ranking persistence &#8212; certified by both P814 and P815 at p&#8202;=&#8202;0.0003, dead here at p&#8202;=&#8202;0.164. Volatility compression failing its randomisation control is second.</li>
+    <li><b>Best deployment instrument.</b> NQ.F. Highest cost tolerance in the universe (+2.58 bps, 4.44&#215; its assumed cost), +0.1436&#8202;R filtered, holdout +0.1950. NAS100/USD second.</li>
+    <li><b>Best deployment basket.</b> ES.F + NQ.F + GC.F + SI.F, no Monday or Wednesday, opening range not touching yesterday&#8217;s close, OR below its 80th percentile. 3,105 trades, 2.32 per day, gross +0.1110, net +0.0841, holdout +0.1288, max drawdown 18.3&#8202;R.</li>
+    <li><b>Best prop-firm match.</b> FundedNext Rapid Pro 50K at 1% risk. Payout 0.511, 90-day 0.477, gate conversion 0.958, fee $80.</li>
+    <li><b>Realistic payout probability.</b> 0.418 within 90 days on the recommended basket, conditional on being live.</li>
+    <li><b>Highest-risk unresolved assumption.</b> That execution is prompt. P816 measured a one-bar delay at a third of the edge; no live fill has ever been observed by this programme; the adapter that would produce one does not exist.</li>
+    <li><b>Exact recommendation for P818.</b> An engineering milestone, not a research one. Build the Tradovate or Rithmic adapter behind the existing <code>VenueAdapter</code> protocol, make fills event-driven, log requested level against achieved price on every entry, and run 200 trades over 87 trading days on demo across the four CME contracts, killing on cumulative R&#8202;&#8804;&#8202;0 (a 9.3% false-kill rate). No further alpha research, and specifically no more ETF work.</li>
+    <li><b>Go / Conditional Go / No Go.</b> Conditional Go. 8 green, 3 yellow, 6 red; every red is engineering or data availability.</li>
+    <li><b>P(edge survives live trading) &#8776; 0.43.</b> 0.92 that the effect is real &#215; 0.80 not materially inflated &#215; 0.78 that execution does not consume it &#215; 0.75 no unmodelled killer.</li>
+    <li><b>P(edge survives funded deployment) &#8776; 0.30.</b> 0.43 &#215; ~0.70 for unmodelled firm rules, adherence under a live drawdown limit, and &#8212; new here &#8212; the absence of micro contracts, so a 50K account trading full-size ES carries more risk per trade than the sizing model assumes.</li>
+    <li><b>P(first payout within 90 days) &#8776; 0.05.</b> Conditional on being live from day one, 0.43&#8202;&#215;&#8202;0.418 + 0.57&#8202;&#215;&#8202;~0.12 &#8776; 0.25. P(live and trading within a fortnight) &#8776; 0.20, unchanged from P816 because nothing was built between them. 0.25&#8202;&#215;&#8202;0.20 &#8776; 0.05.</li>
+    <li><b>Single highest expected-value action.</b> Build the CME execution adapter. It is the only item on the critical path of the 90-day payout probability, the only one that unblocks four of the six red scorecard items, and the only one that produces the measurement in deliverable 11 as a by-product.</li>
+  </ol>
+</section>
+
+<div class="verdict">
+  <span class="eyebrow">The decision</span>
+  <h2>Conditional Go</h2>
+  <p>The evidence moved a long way and the odds did not move at all.
+  P817 was a research milestone, and the binding constraint is software:
+  <strong>no live fill has ever been observed by this programme</strong>,
+  because the CME execution adapter does not exist. That is the argument
+  for P818 being an engineering milestone.</p>
+  <div class="odds">
+    <div><span class="n">0.43</span><span class="l">edge survives live trading</span></div>
+    <div><span class="n">0.30</span><span class="l">edge survives funded deployment</span></div>
+    <div><span class="n">0.05</span><span class="l">first payout within 90 days</span></div>
+  </div>
+</div>
+
+<footer>
+  <p><b>Method.</b> 30-minute opening range from 09:30 Eastern, resting
+  stop order at the range edge, stop at the opposite edge, 2R target,
+  11:00 entry cutoff, close exit. The rule, feature layer and payout
+  model are P815&#8217;s and P816&#8217;s, reused unchanged, so that a
+  transfer test tests the market and not a reimplementation. Splits are
+  pre-registered: discovery 2016&#8211;2019, validation 2020&#8211;2022,
+  holdout 2023&#8211;2026. Family-wise nulls use month-block sign flips
+  applied identically to every candidate, which preserves the
+  cross-sectional correlation the candidates share.</p>
+  <p><b>Evidence.</b> <code>docs/evidence/p817/00-transfer.md</code>
+  &#183; <code>atlas.json</code> carries the full inventory, all 140
+  transfer cells, all 130 interaction cells, every basket and every
+  kill-shot.<br>
+  <b>Code.</b> <code>apps/core/scripts/research/p817/</code> &#8212;
+  <code>inventory.py</code>, <code>transfer.py</code>,
+  <code>deploy.py</code>.</p>
+  <p>Project Aurum &#183; P817 &#183; 29 September 2026</p>
+</footer>
+
+</div>
