@@ -250,6 +250,7 @@ def build(panel_sessions: dict, trades) -> dict[tuple[str, str], dict]:
         if symbol not in want:
             continue
         prof: dict[str, dict] = {}
+        rows_daily = sweep.daily(days)
         tr_width, tr_gap, tr_rv = Trailing(), Trailing(), Trailing()
         for i, s in enumerate(days):
             p = archetype.profile(s.bars)
@@ -263,7 +264,7 @@ def build(panel_sessions: dict, trades) -> dict[tuple[str, str], dict]:
                 row.update(prior_session(history, prof))
                 row.update(regime(history, tr_rv))
                 row["open_type"] = p["open_type"]
-                row.update(sweep.features(s.bars, sweep.levels(history)))
+                row.update(sweep.features(s.bars, sweep.levels(rows_daily[:i])))
                 out[(symbol, s.day)] = row
             # push AFTER use, so a session never sees its own value
             o = s.bars[0].open
