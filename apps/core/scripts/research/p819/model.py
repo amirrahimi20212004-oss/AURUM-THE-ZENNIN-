@@ -192,7 +192,7 @@ def solve(xtx, xty, k: int, lam: float):
 
 
 def rolling_ic(rows, names, target, *, train: int = 400, step: int = 100,
-               lam: float = 10.0, key=lambda r: r["_day"]):
+               lam: float = 10.0, key=lambda r: r["_day"], keep: bool = False):
     """Out-of-sample information coefficient on an expanding origin.
 
     Rows are sorted by date and cut into blocks. Each block is predicted
@@ -234,7 +234,7 @@ def rolling_ic(rows, names, target, *, train: int = 400, step: int = 100,
                     row[q] += xp * xi[q]
                 xty[p] += xp * yi
 
-    preds, actual, blocks = [], [], 0
+    preds, actual, scored, blocks = [], [], [], 0
     for s in range(train, n - 1, step):
         absorb(filled, s)
         filled = s
@@ -249,13 +249,21 @@ def rolling_ic(rows, names, target, *, train: int = 400, step: int = 100,
         for i in range(s, min(s + step, n)):
             preds.append(predict(X[i], beta))
             actual.append(y[i])
+            scored.append(rs[i])
         blocks += 1
     if len(preds) < 60:
         return {"ran": False, "n": len(preds)}
     ic = spearman(preds, actual)
-    return {"ran": True, "n": len(preds), "blocks": blocks,
-            "ic": round(ic, 5) if ic is not None else None,
-            "train": train, "step": step, "lam": lam}
+    out = {"ran": True, "n": len(preds), "blocks": blocks,
+           "ic": round(ic, 5) if ic is not None else None,
+           "train": train, "step": step, "lam": lam}
+    if keep:
+        # The out-of-sample predictions themselves, in scoring order,
+        # with the rows they belong to. An information coefficient says
+        # whether the ordering is right; only the predictions say what
+        # the ordering is worth, and only the rows say on which days.
+        out["preds"], out["actual"], out["scored"] = preds, actual, scored
+    return out
 
 
 def ic_with_controls(rows, names, target, *, draws: int = 60, seed: int = 819,

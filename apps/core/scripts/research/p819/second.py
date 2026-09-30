@@ -145,10 +145,18 @@ def features(secs, cols, or_seconds: int = OR_SECONDS) -> dict | None:
 
     # --- how the range was built ----------------------------------------
     # Expansion rate: the fraction of the range's final width in place
-    # after each quarter of its duration.
+    # after each quarter of its duration. The quarters are cut by the
+    # clock, not by bar index: the vendor stores only seconds that
+    # printed, so an index quarter is a quarter of the *prints*, and
+    # prints are far denser just after the bell. Cutting by index would
+    # make every instrument look like it expanded late.
     q = []
     for frac in (0.25, 0.5, 0.75):
-        e2 = start + int(m * frac)
+        e2 = start
+        while e2 < end and secs[e2] < t0 + or_seconds * frac:
+            e2 += 1
+        if e2 <= start:
+            e2 = start + 1
         hh = max(h[i] for i in range(start, e2))
         ll = min(low[i] for i in range(start, e2))
         q.append((hh - ll) / rng)
@@ -198,8 +206,11 @@ def features(secs, cols, or_seconds: int = OR_SECONDS) -> dict | None:
 
     return {
         "or_high": or_hi, "or_low": or_lo, "or_open": op, "or_close": cl,
-        "or_width": rng, "or_volume": total_v, "seconds": m,
-        "seconds_with_volume": nz / m if m else None,
+        "or_width": rng, "or_volume": total_v, "bars": m,
+        # Trading density: the share of the window's wall-clock seconds
+        # that carried at least one print. `nz / m` would be ~1 by
+        # construction, because the vendor omits silent seconds entirely.
+        "sec_trade_density": nz / or_seconds,
         # concentration and clustering
         "sec_vol_top1pct": top1,
         "sec_vol_top10pct": top10,
@@ -229,4 +240,5 @@ NAMES = ("sec_vol_top1pct", "sec_vol_top10pct", "sec_vol_burstiness",
          "sec_expansion_q3", "sec_rotation", "sec_drive",
          "sec_close_location", "sec_value_width", "sec_poc_location",
          "sec_thin_share", "sec_vwap_position", "sec_vwap_share_above",
+         "sec_trade_density",
          "proxy_tick_signed_ratio", "proxy_absorption_share")
