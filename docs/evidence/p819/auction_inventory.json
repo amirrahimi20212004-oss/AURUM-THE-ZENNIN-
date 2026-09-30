@@ -1,0 +1,365 @@
+{
+ "milestone": "P819",
+ "phase": "1 - auction inventory",
+ "purpose": "catalogue every auction variable the brief names and record, before any analysis, whether this data source can measure it",
+ "api_surface": {
+  "served": {
+   "/candles": "OHLCV at 1s, 5s, 15s, 30s, 1m, 3m, 5m, 15m, 30m, 1h, 4h, 1d, 1w, 1mo",
+   "/options/flow": "per-print options flow with full greeks, underlying price, premium, volume; supports a server-side min_premium filter",
+   "/options/chain": "option chain snapshots with greeks",
+   "/catalog": "22,966 instruments with first and last tick",
+   "/reference": "an index of reference datasets and their row counts",
+   "/meta": "datasets, timeframes and access rights"
+  },
+  "absent": {
+   "/quotes, /nbbo": "no quote data, so no spread and no trade classification",
+   "/trades, /ticks, /tape": "no per-trade prints with direction",
+   "/book, /depth, /level2, /orderbook": "no book at any depth",
+   "/auction, /imbalance, /opening_auction": "no exchange opening-auction imbalance"
+  },
+  "listed_but_no_reachable_data_endpoint": {
+   "cot": "34,427 rows, 2015-01-06 to 2026-09-22, listed by /reference; no path found that returns the rows",
+   "economic_calendar": "140,896 rows, 2015-01-01 to 2026-12-29; same"
+  }
+ },
+ "coverage": {
+  "candles_5m": {
+   "first": "2016-01",
+   "last": "2026-09",
+   "sessions_per_instrument": "~2,700"
+  },
+  "candles_1s_futures": {
+   "first": "2025-09-19",
+   "last": "2026-09-29",
+   "sessions_per_instrument": "~250"
+  },
+  "candles_1s_etf": {
+   "first": "2026-04-27",
+   "last": "2026-09-29",
+   "sessions_per_instrument": "~105"
+  },
+  "options_flow": {
+   "first": "2026-06-26",
+   "last": "2026-09-29",
+   "sessions": "~65"
+  },
+  "options_flow_1m": {
+   "first": "2026-01-02",
+   "last": "2026-09-29",
+   "note": "listed by /reference; no reachable endpoint, so the per-print feed is used instead"
+  }
+ },
+ "verdict_meanings": {
+  "MEASURED": "the variable's definition is satisfied by data in hand",
+  "PROXY": "something related is computable; the entry says what the proxy measures and how it differs. A proxy is never reported under the name of the thing it proxies",
+  "UNAVAILABLE": "the required data does not exist here; no number is produced"
+ },
+ "counts": {
+  "MEASURED": 31,
+  "PROXY": 2,
+  "UNAVAILABLE": 10
+ },
+ "variables": [
+  {
+   "name": "Overnight return",
+   "phase": "pre_open",
+   "verdict": "MEASURED",
+   "requires": "overnight bars",
+   "note": "close of the last overnight bar against the prior session close"
+  },
+  {
+   "name": "Overnight inventory",
+   "phase": "pre_open",
+   "verdict": "MEASURED",
+   "requires": "overnight bars",
+   "note": "where the regular open sits inside the overnight range"
+  },
+  {
+   "name": "Overnight imbalance",
+   "phase": "pre_open",
+   "verdict": "PROXY",
+   "requires": "signed overnight volume",
+   "note": "PROXY: overnight volume signed by each bar's own direction. The named variable is an order imbalance; this is a candle-direction sum and cannot distinguish an aggressive buyer from a passive one"
+  },
+  {
+   "name": "Overnight trend persistence",
+   "phase": "pre_open",
+   "verdict": "MEASURED",
+   "requires": "overnight bars",
+   "note": "lag-1 autocorrelation of overnight bar returns"
+  },
+  {
+   "name": "Gap magnitude",
+   "phase": "pre_open",
+   "verdict": "MEASURED",
+   "requires": "prior close, session open",
+   "note": ""
+  },
+  {
+   "name": "Gap efficiency",
+   "phase": "pre_open",
+   "verdict": "MEASURED",
+   "requires": "overnight bars",
+   "note": "net gap over the overnight path length"
+  },
+  {
+   "name": "Gap fill tendency",
+   "phase": "pre_open",
+   "verdict": "MEASURED",
+   "requires": "prior sessions",
+   "note": "empirical prior from same-signed gaps of similar size, backward-looking only"
+  },
+  {
+   "name": "Prior-day profile shape",
+   "phase": "pre_open",
+   "verdict": "MEASURED",
+   "requires": "prior session 1m bars",
+   "note": "volume-at-price profile; a volume profile, not a TPO profile, because the vendor gives volume and not time-at-price ticks"
+  },
+  {
+   "name": "Prior-day value migration",
+   "phase": "pre_open",
+   "verdict": "MEASURED",
+   "requires": "two prior sessions",
+   "note": "shift in the volume-weighted value area between sessions"
+  },
+  {
+   "name": "Prior-day auction efficiency",
+   "phase": "pre_open",
+   "verdict": "MEASURED",
+   "requires": "prior session bars",
+   "note": "net travel over gross travel"
+  },
+  {
+   "name": "Prior-day directional efficiency",
+   "phase": "pre_open",
+   "verdict": "MEASURED",
+   "requires": "prior session bars",
+   "note": "signed version of the same"
+  },
+  {
+   "name": "Overnight volatility",
+   "phase": "pre_open",
+   "verdict": "MEASURED",
+   "requires": "overnight bars",
+   "note": ""
+  },
+  {
+   "name": "Overnight volume",
+   "phase": "pre_open",
+   "verdict": "MEASURED",
+   "requires": "overnight bars",
+   "note": ""
+  },
+  {
+   "name": "Overnight range location",
+   "phase": "pre_open",
+   "verdict": "MEASURED",
+   "requires": "overnight bars",
+   "note": ""
+  },
+  {
+   "name": "Opening auction volume",
+   "phase": "open",
+   "verdict": "UNAVAILABLE",
+   "requires": "exchange opening cross feed",
+   "note": "the opening auction is a single cross print on the primary exchange. The vendor's first bar is consolidated trading after the cross, which is a different quantity. Not proxied"
+  },
+  {
+   "name": "Opening auction imbalance",
+   "phase": "open",
+   "verdict": "UNAVAILABLE",
+   "requires": "exchange imbalance feed",
+   "note": "published pre-open by the primary exchange; absent here"
+  },
+  {
+   "name": "Opening drive",
+   "phase": "open",
+   "verdict": "MEASURED",
+   "requires": "1s bars",
+   "note": "sustained directional travel from the open with little retracement"
+  },
+  {
+   "name": "Opening test-drive",
+   "phase": "open",
+   "verdict": "MEASURED",
+   "requires": "1s bars",
+   "note": "a probe against the open's direction that fails, then the drive"
+  },
+  {
+   "name": "Opening rejection",
+   "phase": "open",
+   "verdict": "MEASURED",
+   "requires": "1s bars",
+   "note": "excursion that returns through its origin inside the range"
+  },
+  {
+   "name": "Opening rotation",
+   "phase": "open",
+   "verdict": "MEASURED",
+   "requires": "1s bars",
+   "note": "count of direction changes, normalised by the bar count"
+  },
+  {
+   "name": "Opening trend",
+   "phase": "open",
+   "verdict": "MEASURED",
+   "requires": "1s bars",
+   "note": ""
+  },
+  {
+   "name": "Opening gap-and-go",
+   "phase": "open",
+   "verdict": "MEASURED",
+   "requires": "gap plus 1s bars",
+   "note": "gap continued rather than retraced inside the range"
+  },
+  {
+   "name": "Opening gap-and-fade",
+   "phase": "open",
+   "verdict": "MEASURED",
+   "requires": "gap plus 1s bars",
+   "note": ""
+  },
+  {
+   "name": "Opening range expansion rate",
+   "phase": "open",
+   "verdict": "MEASURED",
+   "requires": "1s bars",
+   "note": "how fast the range reached its final width"
+  },
+  {
+   "name": "Opening delta behaviour",
+   "phase": "open",
+   "verdict": "UNAVAILABLE",
+   "requires": "signed trades",
+   "note": "delta is the running sum of buyer-initiated minus seller-initiated volume. Without quotes no print can be classified. A tick-rule proxy is computed in Phase 2 and is reported as a tick-rule proxy, never as delta"
+  },
+  {
+   "name": "First pullback behaviour",
+   "phase": "post_open",
+   "verdict": "MEASURED",
+   "requires": "1s bars",
+   "note": "depth and duration of the first counter-move after the range"
+  },
+  {
+   "name": "First retest behaviour",
+   "phase": "post_open",
+   "verdict": "MEASURED",
+   "requires": "1s bars",
+   "note": ""
+  },
+  {
+   "name": "First VWAP interaction",
+   "phase": "post_open",
+   "verdict": "MEASURED",
+   "requires": "1s bars",
+   "note": "session VWAP from the open, which one-second bars support properly and five-minute bars do not"
+  },
+  {
+   "name": "First liquidity sweep",
+   "phase": "post_open",
+   "verdict": "MEASURED",
+   "requires": "1s bars plus prior levels",
+   "note": ""
+  },
+  {
+   "name": "First value-area interaction",
+   "phase": "post_open",
+   "verdict": "MEASURED",
+   "requires": "prior-session profile plus 1s bars",
+   "note": ""
+  },
+  {
+   "name": "Order-flow imbalance",
+   "phase": "microstructure",
+   "verdict": "UNAVAILABLE",
+   "requires": "signed trades or quotes",
+   "note": "undefined without trade classification"
+  },
+  {
+   "name": "Aggressive/passive ratio",
+   "phase": "microstructure",
+   "verdict": "UNAVAILABLE",
+   "requires": "quotes",
+   "note": "requires knowing whether a print crossed the spread"
+  },
+  {
+   "name": "Delta acceleration",
+   "phase": "microstructure",
+   "verdict": "UNAVAILABLE",
+   "requires": "signed trades",
+   "note": "second derivative of a quantity that cannot be computed"
+  },
+  {
+   "name": "Delta exhaustion",
+   "phase": "microstructure",
+   "verdict": "UNAVAILABLE",
+   "requires": "signed trades",
+   "note": ""
+  },
+  {
+   "name": "Volume concentration",
+   "phase": "microstructure",
+   "verdict": "MEASURED",
+   "requires": "1s bars",
+   "note": "share of the range's volume in its busiest seconds"
+  },
+  {
+   "name": "Volume clustering",
+   "phase": "microstructure",
+   "verdict": "MEASURED",
+   "requires": "1s bars",
+   "note": "autocorrelation and burstiness of one-second volume"
+  },
+  {
+   "name": "Absorption",
+   "phase": "microstructure",
+   "verdict": "PROXY",
+   "requires": "book or signed trades",
+   "note": "PROXY: high volume with small net price change over a one-second window. Real absorption is size resting at a level being consumed without the level breaking, which needs the book. The proxy cannot distinguish absorption from two-sided churn"
+  },
+  {
+   "name": "Iceberg behaviour",
+   "phase": "microstructure",
+   "verdict": "UNAVAILABLE",
+   "requires": "order book",
+   "note": "a hidden-size order is invisible in candles by construction"
+  },
+  {
+   "name": "Queue depletion",
+   "phase": "microstructure",
+   "verdict": "UNAVAILABLE",
+   "requires": "order book",
+   "note": ""
+  },
+  {
+   "name": "Bid-ask imbalance",
+   "phase": "microstructure",
+   "verdict": "UNAVAILABLE",
+   "requires": "quotes",
+   "note": ""
+  },
+  {
+   "name": "VWAP interaction",
+   "phase": "microstructure",
+   "verdict": "MEASURED",
+   "requires": "1s bars",
+   "note": ""
+  },
+  {
+   "name": "Price acceptance",
+   "phase": "microstructure",
+   "verdict": "MEASURED",
+   "requires": "1s bars",
+   "note": "volume-at-price dwell inside the range"
+  },
+  {
+   "name": "Price rejection",
+   "phase": "microstructure",
+   "verdict": "MEASURED",
+   "requires": "1s bars",
+   "note": "price levels visited with little volume and not revisited"
+  }
+ ]
+}
