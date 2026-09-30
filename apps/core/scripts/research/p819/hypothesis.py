@@ -21,8 +21,15 @@ import random
 
 from model import rolling_ic, spearman
 
+# A permutation p-value cannot fall below 1/(draws+1). At eight draws
+# the smallest attainable p is 0.111, so a test at that setting can
+# never clear a 0.05 threshold however real the effect -- which is how
+# the first run of Phase 3 reported a genuine gain in magnitude
+# information as refuted. Forty draws is the floor here.
+MIN_DRAWS = 40
 
-def incremental_ic(rows, base, extra, target, *, draws: int = 8,
+
+def incremental_ic(rows, base, extra, target, *, draws: int = MIN_DRAWS,
                    seed: int = 819, **kw) -> dict:
     """Does `extra` add out-of-sample information over `base` alone?
 
@@ -39,7 +46,7 @@ def incremental_ic(rows, base, extra, target, *, draws: int = 8,
     gain = b["ic"] - a["ic"]
     rng = random.Random(seed)
     null = []
-    for _ in range(draws):
+    for _ in range(max(draws, MIN_DRAWS)):
         idx = list(range(len(rows)))
         rng.shuffle(idx)
         sh = [{**rows[i], **{n: rows[j].get(n) for n in extra}}
@@ -59,7 +66,8 @@ def incremental_ic(rows, base, extra, target, *, draws: int = 8,
     return out
 
 
-def signed_relation(rows, x, y, *, expect: str) -> dict:
+def signed_relation(rows, x, y, *, expect: str,
+                    min_n: int = 100) -> dict:
     """A rank correlation with its predicted sign declared in advance.
 
     `expect` is "positive" or "negative" and is fixed by the hypothesis
@@ -68,7 +76,7 @@ def signed_relation(rows, x, y, *, expect: str) -> dict:
     """
     pairs = [(r[x], r[y]) for r in rows
              if r.get(x) is not None and r.get(y) is not None]
-    if len(pairs) < 200:
+    if len(pairs) < min_n:
         return {"ran": False, "n": len(pairs)}
     rho = spearman([p[0] for p in pairs], [p[1] for p in pairs])
     if rho is None:

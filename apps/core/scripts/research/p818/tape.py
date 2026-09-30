@@ -201,17 +201,34 @@ def load(symbol: str, *, step: int = 5, years=YEARS,
     for day, mins, o, h, lo, c, v in rows:
         d = days.get(day)
         if d is None:
-            d = days[day] = {"rth": [], "on": []}
+            d = days[day] = {"rth": [], "pre": [], "post": []}
             order.append(day)
-        # The overnight bucket is everything before the open on this
-        # Eastern date; the previous evening's bars carry the *next*
-        # date already, which is what makes an Eastern date the right key.
-        (d["rth"] if RTH_OPEN_MIN <= mins < RTH_CLOSE_MIN
-         else d["on"]).append((mins, o, h, lo, c, v))
+        # Three buckets, not two, and the reason is a leak this code
+        # carried until P819 found it. Bucketing by Eastern date puts
+        # *everything* outside 09:30-16:00 on that date into one
+        # "overnight" pile -- which includes the bars from 16:00 to
+        # midnight, i.e. the hours AFTER the session being described.
+        # An overnight high or low computed that way can be set by a
+        # print that happened after the close, so a feature named
+        # "distance from the open to the overnight low" knew which way
+        # the session had already gone. On NQ.F for 2018-06-07 the
+        # overnight low was 7142.25, made after 16:00, against a session
+        # close of 7154.50.
+        #
+        # The overnight preceding a session is the previous date's
+        # post-close bars followed by this date's pre-open bars, and
+        # that is what `load` now assembles.
+        if RTH_OPEN_MIN <= mins < RTH_CLOSE_MIN:
+            d["rth"].append((mins, o, h, lo, c, v))
+        elif mins < RTH_OPEN_MIN:
+            d["pre"].append((mins, o, h, lo, c, v))
+        else:
+            d["post"].append((mins, o, h, lo, c, v))
 
     out: list[Session] = []
     rejected = 0
     prev_close = None
+    prev_day: str | None = None
     for day in order:
         d = days[day]
         rth = sorted(d["rth"])
@@ -228,13 +245,20 @@ def load(symbol: str, *, step: int = 5, years=YEARS,
         if lo_ <= 0 or hi_ / lo_ > MAX_SESSION_RATIO:
             rejected += 1
             continue
-        on = sorted(d["on"])
+        # The overnight that PRECEDES this session: yesterday's
+        # post-close bars, then this morning's pre-open bars. Minutes
+        # from the previous date are shifted back by a day so the
+        # window reads in order and a wrap-around test still works.
+        prev = days.get(prev_day, {}).get("post", []) if prev_day else []
+        on = ([(m - 1440, *rest) for m, *rest in sorted(prev)]
+              + sorted(d["pre"]))
         cols = tuple(array("d", [r[i] for r in rth]) for i in (1, 2, 3, 4, 5))
         oncols = tuple(array("d", [r[i] for r in on]) for i in (1, 2, 3, 4, 5))
         out.append(Session(symbol, day, cols, array("i", [r[0] for r in rth]),
                            oncols, array("i", [r[0] for r in on]),
                            prev_close))
         prev_close = cols[3][-1]
+        prev_day = day
     REJECTED[symbol] = rejected
     return out if len(out) >= min_sessions else []
 
@@ -257,7 +281,7 @@ def cached(symbol: str, *, step: int = 5, **kw) -> list[Session]:
     """
     SESSIONS.mkdir(parents=True, exist_ok=True)
     slug = symbol.replace("/", "").replace(".", "")
-    p = SESSIONS / f"{slug}-{step}m-v3.pkl"
+    p = SESSIONS / f"{slug}-{step}m-v4.pkl"
     if p.exists():
         with open(p, "rb") as fh:
             return pickle.load(fh)
