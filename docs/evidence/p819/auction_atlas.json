@@ -3506,5 +3506,14 @@
     "why": "the full causal feature set predicts direction at an IC of +0.0061 and fails both of its controls; there is no directional signal to degrade"
    }
   ]
+ },
+ "report": "https://claude.ai/artifact/Mn1FMyv6DNDMxJGSLdNf9S",
+ "verdict": {
+  "letter": "C",
+  "statement": "The auction contains information, but the information is not economically tradeable.",
+  "why_not_A": "the best object is a filter on the existing rule, net +0.0209 R at t = 1.94, clearing t = 2 in 2 of 21 leave-one-out refits",
+  "why_not_B": "ORB captures approximately none of the information, not nearly all: gross +0.00056 R at t = 0.12 across 60,609 trades, against a magnitude IC of +0.1252",
+  "why_not_D": "the gross selection survives all 21 leave-one-out refits with t never below +4.25, the first finding in the programme that no leave-one-out breaks",
+  "binding_constraint": "friction, not signal. Net reaches zero at 1.45x the assumed cost, and the assumed cost is the one quantity here never measured from fills."
  }
 }

@@ -1,5 +1,7 @@
 # P819 — Auction intelligence, and a leak that reaches back into P818
 
+**Published report:** https://claude.ai/artifact/Mn1FMyv6DNDMxJGSLdNf9S
+
 **The question.** Is the opening-range breakout merely the surface of a
 deeper auction process that has not been measured?
 
