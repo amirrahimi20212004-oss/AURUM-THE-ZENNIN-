@@ -1,0 +1,931 @@
+<title>The Auction at the Open</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+/* Layout: one reading column. The argument is a single measurement
+   repeated eight times at eight different clock positions, so the
+   decay chart leads and everything else is corroboration or defect. */
+:root{
+  --ground:#F2F1EE;
+  --panel:#FFFFFF;
+  --sunk:#E7E5E0;
+  --rule:#D8D5CE;
+  --rule-soft:#E7E5E0;
+  --ink:#14130F;
+  --ink-soft:#524F47;
+  --ink-faint:#8A867C;
+  --accent:#1E5F52;        /* the open */
+  --accent-soft:#DCEAE6;
+  --dead:#8C3A2B;          /* everything after it */
+  --dead-soft:#F4E2DD;
+  --pass:#1E5F52;
+  --pass-soft:#DCEAE6;
+  --warn:#8A6208;
+  --warn-soft:#F6EBD2;
+  --fail:#8C3A2B;
+  --fail-soft:#F4E2DD;
+  --verdict-bg:#14130F;
+  --verdict-fg:#F2F1EE;
+  --verdict-accent:#6FC0AC;
+  --verdict-rule:rgba(242,241,238,.22);
+  --shadow:0 1px 2px rgba(20,19,15,.05), 0 12px 30px rgba(20,19,15,.06);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#100F0D; --panel:#181714; --sunk:#1F1E1A;
+    --rule:#2E2C27; --rule-soft:#232219;
+    --ink:#EDEBE5; --ink-soft:#A8A498; --ink-faint:#74705F;
+    --accent:#63BFA8; --accent-soft:#12291F;
+    --dead:#DE8C78; --dead-soft:#2C1713;
+    --pass:#63BFA8; --pass-soft:#12291F;
+    --warn:#D6A945; --warn-soft:#2A2110;
+    --fail:#DE8C78; --fail-soft:#2C1713;
+    --verdict-bg:#EDEBE5; --verdict-fg:#100F0D;
+    --verdict-accent:#17594B; --verdict-rule:rgba(16,15,13,.18);
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#100F0D; --panel:#181714; --sunk:#1F1E1A;
+  --rule:#2E2C27; --rule-soft:#232219;
+  --ink:#EDEBE5; --ink-soft:#A8A498; --ink-faint:#74705F;
+  --accent:#63BFA8; --accent-soft:#12291F;
+  --dead:#DE8C78; --dead-soft:#2C1713;
+  --pass:#63BFA8; --pass-soft:#12291F;
+  --warn:#D6A945; --warn-soft:#2A2110;
+  --fail:#DE8C78; --fail-soft:#2C1713;
+  --verdict-bg:#EDEBE5; --verdict-fg:#100F0D;
+  --verdict-accent:#17594B; --verdict-rule:rgba(16,15,13,.18);
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);
+  font-size:16.5px;line-height:1.65;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding-inline:20px;padding-block:0 96px}
+p{margin:0 0 1.05em;max-width:66ch}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;
+  font-optical-sizing:auto}
+strong{font-weight:600}
+em{font-style:italic}
+.eyebrow{font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.17em;text-transform:uppercase;color:var(--ink-faint)}
+
+header{padding-block:56px 30px;border-bottom:1px solid var(--ink);
+  margin-bottom:34px}
+h1{font-size:clamp(2.3rem,7.4vw,4rem);font-weight:600;line-height:1.0;
+  letter-spacing:-.025em;margin:16px 0 0}
+.dek{font-size:clamp(1.05rem,2.6vw,1.28rem);color:var(--ink-soft);
+  margin:20px 0 0;max-width:58ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:26px;
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums}
+.meta b{color:var(--ink-soft);font-weight:500}
+
+.answer{background:var(--panel);border:1px solid var(--rule);
+  border-left:4px solid var(--accent);border-radius:3px;
+  padding:24px 26px;margin-bottom:40px;box-shadow:var(--shadow)}
+.answer h2{font-size:clamp(1.18rem,3.4vw,1.55rem);font-weight:600;
+  letter-spacing:-.015em;margin:8px 0 12px}
+.answer p{font-size:16px;color:var(--ink-soft);margin-bottom:.85em}
+.answer p:last-child{margin-bottom:0}
+
+section{margin-block:54px}
+h2.sec{font-size:clamp(1.3rem,3.6vw,1.8rem);font-weight:600;
+  letter-spacing:-.018em;padding-bottom:10px;border-bottom:1px solid var(--ink);
+  margin-bottom:14px;display:flex;align-items:baseline;gap:14px;min-width:0}
+h2.sec .ph{font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.13em;color:var(--accent);flex:none;text-transform:uppercase}
+h3.sub{font-family:var(--body);font-size:14.5px;font-weight:600;
+  letter-spacing:.005em;margin:32px 0 8px;color:var(--ink)}
+.lede{font-size:18px;color:var(--ink-soft)}
+
+figure{margin:26px 0 30px;background:var(--panel);border:1px solid var(--rule);
+  border-radius:3px;padding:18px 16px 14px;box-shadow:var(--shadow)}
+figure .fig{overflow-x:auto;min-width:0}
+figure svg{display:block;width:100%;height:auto;min-width:560px}
+figcaption{font-family:var(--mono);font-size:11.5px;line-height:1.6;
+  color:var(--ink-faint);margin-top:12px;padding-top:11px;
+  border-top:1px solid var(--rule-soft)}
+.ax-grid{stroke:var(--rule);stroke-width:1}
+.ax-zero{stroke:var(--ink-soft);stroke-width:1.25;stroke-dasharray:4 3}
+.ax-axis{stroke:var(--ink-soft);stroke-width:1.25}
+.ax-lab{font-family:var(--mono);font-size:10.5px;fill:var(--ink-faint);
+  font-variant-numeric:tabular-nums}
+.ax-title{font-family:var(--mono);font-size:10.5px;fill:var(--ink-soft);
+  letter-spacing:.04em}
+.decay-line{fill:none;stroke:var(--dead);stroke-width:2.25;
+  stroke-linejoin:round}
+.pt-live{fill:var(--accent);stroke:var(--panel);stroke-width:1.5}
+.pt-dead{fill:var(--dead);stroke:var(--panel);stroke-width:1.5}
+.pt-val{font-family:var(--mono);font-size:10px;fill:var(--ink-soft);
+  font-variant-numeric:tabular-nums}
+.ann-strong{font-family:var(--mono);font-size:11.5px;font-weight:600;
+  fill:var(--accent);letter-spacing:.02em}
+.ann{font-family:var(--mono);font-size:10.5px;fill:var(--ink-faint)}
+.mbar{fill:var(--dead);opacity:.55}
+.mbar-best{fill:var(--dead)}
+.mlab{font-family:var(--mono);font-size:9.5px;fill:var(--ink-faint)}
+.mnote{font-family:var(--mono);font-size:9.5px;fill:var(--accent)}
+.pan-title{font-family:var(--body);font-size:11.5px;font-weight:600;
+  fill:var(--ink-soft)}
+
+.scroll{overflow-x:auto;margin:20px 0;border:1px solid var(--rule);
+  border-radius:3px;background:var(--panel);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);
+  font-size:12.5px;font-variant-numeric:tabular-nums}
+caption{caption-side:top;text-align:left;font-family:var(--mono);
+  font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-faint);padding:13px 16px 0}
+th,td{padding:7px 12px;text-align:right;border-bottom:1px solid var(--rule-soft);
+  white-space:nowrap}
+thead th{font-size:10px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);position:sticky;top:0;
+  background:var(--panel)}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:11ch}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.hi td{background:var(--accent-soft)}
+tbody tr.dead td{background:var(--dead-soft)}
+td.k,th.k{font-family:var(--body);font-weight:600;font-size:13px}
+.neg{color:var(--fail)}
+.pos{color:var(--pass)}
+.dim{color:var(--ink-faint)}
+
+.chip{display:inline-block;font-family:var(--mono);font-size:9.5px;
+  font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:2px 7px;border-radius:2px;white-space:nowrap}
+.chip.g{background:var(--pass-soft);color:var(--pass)}
+.chip.y{background:var(--warn-soft);color:var(--warn)}
+.chip.r{background:var(--fail-soft);color:var(--fail)}
+
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+  border-radius:3px;margin:22px 0;overflow:hidden}
+.strip div{background:var(--panel);padding:15px 16px;min-width:0}
+.strip .n{font-family:var(--mono);font-size:clamp(1.25rem,4vw,1.6rem);
+  font-weight:600;letter-spacing:-.025em;display:block;line-height:1.1;
+  font-variant-numeric:tabular-nums}
+.strip .l{font-family:var(--mono);font-size:10px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-faint);display:block;margin-top:7px;
+  line-height:1.5}
+
+.note{border-left:3px solid var(--rule);padding:2px 0 2px 18px;margin:22px 0;
+  color:var(--ink-soft);font-size:15.5px}
+.note.bad{border-left-color:var(--fail)}
+.note.good{border-left-color:var(--pass)}
+.note p:last-child{margin-bottom:0}
+.note .eyebrow{display:block;margin-bottom:6px}
+.note.bad .eyebrow{color:var(--fail)}
+.note.good .eyebrow{color:var(--pass)}
+
+ol.deliv{list-style:none;counter-reset:d;padding:0;margin:20px 0 0}
+ol.deliv li{counter-increment:d;position:relative;padding:0 0 16px 46px;
+  border-bottom:1px solid var(--rule-soft);margin-bottom:16px;
+  color:var(--ink-soft);font-size:15.5px}
+ol.deliv li:last-child{border-bottom:none}
+ol.deliv li::before{content:counter(d,decimal-leading-zero);position:absolute;
+  left:0;top:2px;font-family:var(--mono);font-size:11px;font-weight:600;
+  color:var(--accent);letter-spacing:.04em}
+ol.deliv li b{color:var(--ink);font-weight:600;font-family:var(--body);
+  font-size:14.5px}
+
+.verdict{background:var(--verdict-bg);color:var(--verdict-fg);border-radius:3px;
+  padding:30px 28px;margin:34px 0 0;box-shadow:var(--shadow)}
+.verdict .eyebrow{color:var(--verdict-accent)}
+.verdict h2{font-size:clamp(1.45rem,4.8vw,2.1rem);font-weight:600;
+  letter-spacing:-.025em;margin:10px 0 14px;color:var(--verdict-fg)}
+.verdict p{color:var(--verdict-fg);opacity:.86;font-size:15.5px;max-width:62ch}
+.verdict p:last-child{margin-bottom:0}
+.verdict strong{color:var(--verdict-accent);font-weight:600}
+.verdict .odds{display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;
+  margin:24px 0 0;padding-top:22px;border-top:1px solid var(--verdict-rule)}
+.verdict .odds .n{font-family:var(--mono);font-size:1.9rem;font-weight:600;
+  letter-spacing:-.03em;display:block;color:var(--verdict-accent);line-height:1;
+  font-variant-numeric:tabular-nums}
+.verdict .odds .l{font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+  text-transform:uppercase;opacity:.72;display:block;margin-top:8px;
+  line-height:1.5;color:var(--verdict-fg)}
+
+footer{margin-top:66px;padding-top:24px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);line-height:1.8}
+footer b{color:var(--ink-soft);font-weight:500}
+footer code{font-size:11px;color:var(--ink-soft)}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding-block:0 72px}
+  header{padding-block:38px 24px}
+  .answer{padding:19px 18px}
+  figure{padding:13px 10px 11px}
+  ol.deliv li{padding-left:34px}
+}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Project Aurum &#183; Milestone P818 &#183; Mechanism &amp; adaptation</span>
+  <h1>The Auction<br>at the Open</h1>
+  <p class="dek">Nineteen phases asking not which opening-range
+  parameters are best, but what the effect actually is. The answer is
+  one measurement repeated eight times, and four defects that had been
+  producing published results.</p>
+  <div class="meta">
+    <span><b>67,814</b> trades</span>
+    <span><b>28</b> instruments</span>
+    <span><b>2008&#8211;2026</b> for the invariance test</span>
+    <span><b>6,510</b> parameter cells</span>
+    <span><b>77</b> causal variables</span>
+  </div>
+</header>
+
+<div class="answer">
+  <span class="eyebrow">What was found</span>
+  <h2>The mechanism is the opening auction. The strategy built on it
+  does not survive being traded.</h2>
+  <p>Take the identical rule and start its thirty-minute range later
+  in the session. <strong>The 09:30 anchor is the only one of eight
+  with a positive expectancy</strong>, and the series falls away from
+  it monotonically for two and a half hours. Same instruments, same
+  sessions, same arithmetic &#8212; one thing changed.</p>
+  <p>It is a <strong>liquidity</strong> phenomenon, not a microstructure
+  one: liquidity interaction carries fourteen times the out-of-sample
+  explanatory spread that eleven microstructure variables do.</p>
+  <p>And it does not pay. On twenty-eight instruments with no filters
+  the pooled result is <strong>+0.0061 R at t = 1.37</strong>. Every
+  value of every parameter axis is net-negative after costs. The best
+  of 6,510 cells reaches t = 2.61, against a null whose <em>median</em>
+  maximum over a family a hundred times smaller is 2.75.</p>
+</div>
+
+<section>
+  <h2 class="sec"><span class="ph">Phase 19</span> The displaced anchor</h2>
+  <p class="lede">If the edge came from the geometry of a thirty-minute
+  range, moving that range later in the day would change nothing. It
+  changes everything.</p>
+
+  <figure>
+    <div class="fig"><svg viewBox="0 0 780 430" role="img" aria-label="Gross expectancy of the identical opening-range rule when its range is anchored progressively later in the session; only the anchor at the open is positive, and the series falls monotonically away from it." xmlns="http://www.w3.org/2000/svg">
+<line x1="78" y1="28.0" x2="752" y2="28.0" class="ax-grid"/>
+<text x="68" y="32.0" class="ax-lab" text-anchor="end">+0.02</text>
+<line x1="78" y1="90.4" x2="752" y2="90.4" class="ax-zero"/>
+<text x="68" y="94.4" class="ax-lab" text-anchor="end">+0.00</text>
+<line x1="78" y1="152.8" x2="752" y2="152.8" class="ax-grid"/>
+<text x="68" y="156.8" class="ax-lab" text-anchor="end">-0.02</text>
+<line x1="78" y1="215.2" x2="752" y2="215.2" class="ax-grid"/>
+<text x="68" y="219.2" class="ax-lab" text-anchor="end">-0.04</text>
+<line x1="78" y1="277.6" x2="752" y2="277.6" class="ax-grid"/>
+<text x="68" y="281.6" class="ax-lab" text-anchor="end">-0.06</text>
+<line x1="78" y1="340.0" x2="752" y2="340.0" class="ax-grid"/>
+<text x="68" y="344.0" class="ax-lab" text-anchor="end">-0.08</text>
+<line x1="101.1" y1="340" x2="101.1" y2="346" class="ax-grid"/>
+<text x="101.1" y="362" class="ax-lab" text-anchor="middle">the open</text>
+<line x1="170.3" y1="340" x2="170.3" y2="346" class="ax-grid"/>
+<text x="170.3" y="362" class="ax-lab" text-anchor="middle">+30m</text>
+<line x1="239.6" y1="340" x2="239.6" y2="346" class="ax-grid"/>
+<text x="239.6" y="362" class="ax-lab" text-anchor="middle">+1h</text>
+<line x1="308.8" y1="340" x2="308.8" y2="346" class="ax-grid"/>
+<text x="308.8" y="362" class="ax-lab" text-anchor="middle">+1½h</text>
+<line x1="378.1" y1="340" x2="378.1" y2="346" class="ax-grid"/>
+<text x="378.1" y="362" class="ax-lab" text-anchor="middle">+2h</text>
+<line x1="447.3" y1="340" x2="447.3" y2="346" class="ax-grid"/>
+<text x="447.3" y="362" class="ax-lab" text-anchor="middle">+2½h</text>
+<line x1="585.8" y1="340" x2="585.8" y2="346" class="ax-grid"/>
+<text x="585.8" y="362" class="ax-lab" text-anchor="middle">+3½h</text>
+<line x1="724.3" y1="340" x2="724.3" y2="346" class="ax-grid"/>
+<text x="724.3" y="362" class="ax-lab" text-anchor="middle">+4½h</text>
+<line x1="78" y1="28" x2="78" y2="340" class="ax-axis"/>
+<polyline points="101.1,71.4 170.3,101.7 239.6,144.4 308.8,181.8 378.1,273.0 447.3,293.4 585.8,250.0 724.3,290.3" class="decay-line"/>
+<circle cx="101.1" cy="71.4" r="6" class="pt-live"/>
+<text x="101.1" y="57.4" class="pt-val" text-anchor="middle">+0.0061</text>
+<circle cx="170.3" cy="101.7" r="6" class="pt-dead"/>
+<text x="170.3" y="123.7" class="pt-val" text-anchor="middle">-0.0036</text>
+<circle cx="239.6" cy="144.4" r="6" class="pt-dead"/>
+<text x="239.6" y="166.4" class="pt-val" text-anchor="middle">-0.0173</text>
+<circle cx="308.8" cy="181.8" r="6" class="pt-dead"/>
+<text x="308.8" y="203.8" class="pt-val" text-anchor="middle">-0.0293</text>
+<circle cx="378.1" cy="273.0" r="6" class="pt-dead"/>
+<text x="378.1" y="295.0" class="pt-val" text-anchor="middle">-0.0585</text>
+<circle cx="447.3" cy="293.4" r="6" class="pt-dead"/>
+<text x="447.3" y="315.4" class="pt-val" text-anchor="middle">-0.0651</text>
+<circle cx="585.8" cy="250.0" r="6" class="pt-dead"/>
+<text x="585.8" y="272.0" class="pt-val" text-anchor="middle">-0.0511</text>
+<circle cx="724.3" cy="290.3" r="6" class="pt-dead"/>
+<text x="724.3" y="312.3" class="pt-val" text-anchor="middle">-0.0641</text>
+<text x="101" y="44" class="ann-strong" text-anchor="start">the only anchor that is not negative</text>
+<text x="415" y="388" class="ax-title" text-anchor="middle">where the 30-minute range starts, relative to the 09:30 open</text>
+<text x="20" y="184" class="ax-title" text-anchor="middle" transform="rotate(-90 20 184)">gross R per trade</text>
+<text x="752" y="416" class="ann" text-anchor="end">28 instruments, ~67,000 trades per anchor, 2016–2026</text>
+</svg></div>
+    <figcaption>The same rule &#8212; thirty-minute range, 2R target,
+    structural stop, immediate entry, one-hour entry window, close exit
+    &#8212; with only the range&#8217;s start time moved. 28 instruments,
+    about 67,000 trades at each anchor, 2016&#8211;2026.</figcaption>
+  </figure>
+
+  <p>A thirty-minute range built at 12:30 is the same geometric object
+  as one built at 09:30: same construction, same stop, same target. It
+  loses money. <strong>Whatever makes the opening range tradeable is a
+  property of the auction that happens at the open</strong>, not of the
+  shape of a thirty-minute range.</p>
+
+  <div class="note bad">
+    <span class="eyebrow">But the pooled curve is an average over eras that disagree</span>
+    <p>Run the same displacement era by era on eighteen years of US
+    equity ETFs and <strong>monotone decay holds in 0 of 5 eras</strong>.
+    In 2008&#8211;2011 the range built at 10:00 outperformed the one
+    built at 09:30. What <em>is</em> stable is the far end: the
+    afternoon anchor is materially worse than the open in four of five
+    equity eras and all three of the tradeable panel&#8217;s.</p>
+    <p>So the honest invariant is <strong>&#8220;the morning works and
+    the afternoon does not&#8221;</strong>, not &#8220;expectancy decays
+    smoothly with distance from the open&#8221;.</p>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <caption>Eighteen years, five eras, three panels</caption>
+      <thead><tr><th class="k">panel</th><th>era</th><th>open</th>
+      <th>+30m</th><th>+1&#189;h</th><th>+3&#189;h</th>
+      <th>open&#8217;s share of day</th></tr></thead>
+      <tbody>
+        <tr><td class="k">equity ETFs</td><td>2008&#8211;2011</td><td class="pos">+0.0282</td><td>+0.0410</td><td>+0.0401</td><td class="neg">&#8722;0.0416</td><td>0.456</td></tr>
+        <tr><td class="k">equity ETFs</td><td>2012&#8211;2015</td><td class="pos">+0.0216</td><td>+0.0278</td><td>+0.0376</td><td class="neg">&#8722;0.0139</td><td>0.487</td></tr>
+        <tr><td class="k">equity ETFs</td><td>2016&#8211;2019</td><td class="pos">+0.0343</td><td>+0.0172</td><td>+0.0136</td><td class="neg">&#8722;0.0067</td><td>0.488</td></tr>
+        <tr><td class="k">equity ETFs</td><td>2020&#8211;2022</td><td class="pos">+0.0312</td><td>+0.0440</td><td>+0.0070</td><td>+0.0316</td><td>0.510</td></tr>
+        <tr><td class="k">equity ETFs</td><td>2023&#8211;2026</td><td class="pos">+0.0335</td><td>+0.0209</td><td class="neg">&#8722;0.0112</td><td class="neg">&#8722;0.0097</td><td>0.518</td></tr>
+        <tr><td class="k">tradeable, non-FX</td><td>2016&#8211;2019</td><td class="pos">+0.0392</td><td>+0.0632</td><td>+0.0368</td><td class="neg">&#8722;0.0032</td><td>0.424</td></tr>
+        <tr><td class="k">tradeable, non-FX</td><td>2020&#8211;2022</td><td class="pos">+0.0543</td><td>+0.0426</td><td>+0.0264</td><td>+0.0325</td><td>0.460</td></tr>
+        <tr><td class="k">tradeable, non-FX</td><td>2023&#8211;2026</td><td class="pos">+0.0483</td><td>+0.0457</td><td>+0.0139</td><td>+0.0169</td><td>0.454</td></tr>
+        <tr class="dead"><td class="k">FX control</td><td>2016&#8211;2019</td><td class="neg">&#8722;0.0240</td><td class="neg">&#8722;0.0347</td><td class="neg">&#8722;0.0275</td><td class="neg">&#8722;0.0515</td><td>0.386</td></tr>
+        <tr class="dead"><td class="k">FX control</td><td>2020&#8211;2022</td><td class="neg">&#8722;0.0339</td><td class="neg">&#8722;0.0710</td><td class="neg">&#8722;0.1301</td><td class="neg">&#8722;0.1520</td><td>0.441</td></tr>
+        <tr class="dead"><td class="k">FX control</td><td>2023&#8211;2026</td><td class="neg">&#8722;0.0593</td><td class="neg">&#8722;0.0946</td><td class="neg">&#8722;0.1284</td><td class="neg">&#8722;0.1854</td><td>0.439</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>One more thing this table says. The open&#8217;s share of the
+  day&#8217;s range rose steadily across the eighteen years &#8212;
+  0.456, 0.487, 0.488, 0.510, 0.518 &#8212; while the edge at the open
+  moved within a band of 0.013 and did not trend. <strong>The structural
+  fact drifted and the edge did not</strong>, which cuts against the
+  simplest version of the mechanism and is why the invariant claim above
+  is the narrow one.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">The repairs</span> Four defects, three inherited</h2>
+  <p class="lede">Each was large enough to have produced a result, and
+  three of them already had.</p>
+
+  <div class="note bad">
+    <span class="eyebrow">One &#183; a one-cent stop floor applied to exchange rates</span>
+    <p>P815 floored the stop distance at one cent &#8212; sensible for a
+    fifty-dollar ETF, meaningless for a rate quoted to five decimals.
+    P816 imported it; P817 ran it over twelve FX pairs.</p>
+  </div>
+
+  <div class="scroll">
+    <table>
+      <caption>What P817&#8217;s &#8220;twelve FX instruments&#8221; actually were</caption>
+      <thead><tr><th class="k">pair</th><th>trades in P817</th>
+      <th>trades here</th><th>gross R here</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="k">EUR/USD</td><td class="neg">0</td><td>2,687</td><td class="neg">&#8722;0.0127</td></tr>
+        <tr class="hi"><td class="k">AUD/USD</td><td class="neg">0</td><td>2,692</td><td class="neg">&#8722;0.0384</td></tr>
+        <tr class="hi"><td class="k">EUR/GBP</td><td class="neg">0</td><td>2,708</td><td class="neg">&#8722;0.1026</td></tr>
+        <tr><td class="k">GBP/USD</td><td class="neg">1</td><td>2,690</td><td class="neg">&#8722;0.0240</td></tr>
+        <tr><td class="k">USD/CAD</td><td class="neg">1</td><td>2,689</td><td class="pos">+0.0415</td></tr>
+        <tr><td class="k">NZD/USD</td><td class="neg">1</td><td>2,663</td><td class="neg">&#8722;0.0875</td></tr>
+        <tr><td class="k">USD/CHF</td><td class="neg">9</td><td>2,698</td><td class="neg">&#8722;0.0828</td></tr>
+        <tr><td class="k">EUR/CHF</td><td class="neg">8</td><td>2,696</td><td class="neg">&#8722;0.1500</td></tr>
+        <tr><td class="k">the four JPY crosses</td><td>10,431</td><td>10,599</td><td class="dim">&#8722;0.0287 to +0.0151</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>The four pairs P817 could see are the four closest to zero. With
+  the floor set from each instrument&#8217;s own measured tick, FX is
+  not edgeless &#8212; it is <strong>reliably losing, at
+  &#8722;0.0391 R and t = &#8722;6.04 over 32,234 trades</strong>, and
+  getting worse era by era. A market with no opening auction is the
+  control this programme needed and did not have.</p>
+
+  <div class="note bad">
+    <span class="eyebrow">Two &#183; a bar boundary read backwards</span>
+    <p>A retest long fills when price comes back down to the range high.
+    The engine let that bar&#8217;s own high &#8212; the excursion above
+    the level that happened <em>before</em> the pullback &#8212; count as
+    post-entry profit. With a tight target that look-ahead always pays.
+    Retest cells took the top eleven places of the first atlas with a
+    t-statistic of <strong>65.8</strong>.</p>
+  </div>
+
+  <div class="note bad">
+    <span class="eyebrow">Three &#183; two price scales spliced into one session</span>
+    <p>DE30/EUR carries an open of 826.55 and a high of 23,471.70 on the
+    same day. A guard on the session high/low ratio finds <strong>~50%
+    of the sessions of DE30/EUR, UK100/GBP and EU50/EUR corrupt and
+    zero sessions anywhere else in the panel</strong>. Before the guard,
+    DE30/EUR produced the highest reference expectancy in the study,
+    +0.1288 R, ahead of NQ.</p>
+  </div>
+
+  <div class="note bad">
+    <span class="eyebrow">Four &#183; half the feature scan was measuring instrument identity</span>
+    <p>Average true range spans a factor of three million across this
+    panel. Sorting trades by it sorts them by instrument, and since
+    index futures earn and FX loses, &#8220;high ATR pays&#8221; arrives
+    with a large t while saying nothing about volatility. Ranking each
+    ordered variable within its own instrument halves some t-statistics
+    and raises others.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">Phase 2</span> The parameter atlas, and what it does not establish</h2>
+
+  <figure>
+    <div class="fig"><svg viewBox="0 0 780 300" role="img" aria-label="Net expectancy by value of each parameter axis; every value is negative after costs." xmlns="http://www.w3.org/2000/svg">
+<text x="81" y="30" class="pan-title" text-anchor="middle">opening range (min)</text>
+<line x1="20" y1="-6.2" x2="142" y2="-6.2" class="ax-zero"/>
+<rect x="22.0" y="217.4" width="13.4" height="223.6" transform="translate(0,-223.6)" class="mbar"/>
+<text x="28.7" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 28.7 252)">5</text>
+<rect x="39.4" y="146.2" width="13.4" height="152.4" transform="translate(0,-152.4)" class="mbar"/>
+<text x="46.1" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 46.1 252)">10</text>
+<rect x="56.9" y="178.6" width="13.4" height="184.7" transform="translate(0,-184.7)" class="mbar"/>
+<text x="63.6" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 63.6 252)">15</text>
+<rect x="74.3" y="110.2" width="13.4" height="116.4" transform="translate(0,-116.4)" class="mbar"/>
+<text x="81.0" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 81.0 252)">20</text>
+<rect x="91.7" y="74.1" width="13.4" height="80.3" transform="translate(0,-80.3)" class="mbar"/>
+<text x="98.4" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 98.4 252)">30</text>
+<rect x="109.1" y="59.7" width="13.4" height="65.8" transform="translate(0,-65.8)" class="mbar"/>
+<text x="115.9" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 115.9 252)">45</text>
+<rect x="126.6" y="52.2" width="13.4" height="58.3" transform="translate(0,-58.3)" class="mbar-best"/>
+<text x="133.3" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 133.3 252)">60</text>
+<text x="20" y="288" class="mnote">best 60</text>
+<text x="229" y="30" class="pan-title" text-anchor="middle">entry cutoff</text>
+<line x1="168" y1="-6.2" x2="290" y2="-6.2" class="ax-zero"/>
+<rect x="170.0" y="182.4" width="20.4" height="188.6" transform="translate(0,-188.6)" class="mbar"/>
+<text x="180.2" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 180.2 252)">600</text>
+<rect x="194.4" y="143.0" width="20.4" height="149.2" transform="translate(0,-149.2)" class="mbar"/>
+<text x="204.6" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 204.6 252)">630</text>
+<rect x="218.8" y="129.8" width="20.4" height="136.0" transform="translate(0,-136.0)" class="mbar"/>
+<text x="229.0" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 229.0 252)">660</text>
+<rect x="243.2" y="124.7" width="20.4" height="130.9" transform="translate(0,-130.9)" class="mbar"/>
+<text x="253.4" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 253.4 252)">690</text>
+<rect x="267.6" y="122.9" width="20.4" height="129.1" transform="translate(0,-129.1)" class="mbar-best"/>
+<text x="277.8" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 277.8 252)">720</text>
+<text x="168" y="288" class="mnote">best 720</text>
+<text x="377" y="30" class="pan-title" text-anchor="middle">target (R)</text>
+<line x1="316" y1="-6.2" x2="438" y2="-6.2" class="ax-zero"/>
+<rect x="318.0" y="151.0" width="13.4" height="157.1" transform="translate(0,-157.1)" class="mbar"/>
+<text x="324.7" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 324.7 252)">0.5</text>
+<rect x="335.4" y="136.9" width="13.4" height="143.0" transform="translate(0,-143.0)" class="mbar"/>
+<text x="342.1" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 342.1 252)">1.0</text>
+<rect x="352.9" y="135.3" width="13.4" height="141.5" transform="translate(0,-141.5)" class="mbar"/>
+<text x="359.6" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 359.6 252)">1.25</text>
+<rect x="370.3" y="132.7" width="13.4" height="138.9" transform="translate(0,-138.9)" class="mbar"/>
+<text x="377.0" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 377.0 252)">1.5</text>
+<rect x="387.7" y="129.4" width="13.4" height="135.6" transform="translate(0,-135.6)" class="mbar"/>
+<text x="394.4" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 394.4 252)">2.0</text>
+<rect x="405.1" y="127.6" width="13.4" height="133.7" transform="translate(0,-133.7)" class="mbar"/>
+<text x="411.9" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 411.9 252)">3.0</text>
+<rect x="422.6" y="126.0" width="13.4" height="132.1" transform="translate(0,-132.1)" class="mbar-best"/>
+<text x="429.3" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 429.3 252)">4.0</text>
+<text x="316" y="288" class="mnote">best 4.0</text>
+<text x="525" y="30" class="pan-title" text-anchor="middle">stop model</text>
+<line x1="464" y1="-6.2" x2="586" y2="-6.2" class="ax-zero"/>
+<rect x="466.0" y="193.8" width="20.4" height="200.0" transform="translate(0,-200.0)" class="mbar"/>
+<text x="476.2" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 476.2 252)">vol</text>
+<rect x="490.4" y="134.7" width="20.4" height="140.9" transform="translate(0,-140.9)" class="mbar"/>
+<text x="500.6" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 500.6 252)">atr</text>
+<rect x="514.8" y="116.8" width="20.4" height="123.0" transform="translate(0,-123.0)" class="mbar"/>
+<text x="525.0" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 525.0 252)">hybrid</text>
+<rect x="539.2" y="114.0" width="20.4" height="120.2" transform="translate(0,-120.2)" class="mbar"/>
+<text x="549.4" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 549.4 252)">or</text>
+<rect x="563.6" y="111.3" width="20.4" height="117.4" transform="translate(0,-117.4)" class="mbar-best"/>
+<text x="573.8" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 573.8 252)">adaptive</text>
+<text x="464" y="288" class="mnote">best adaptive</text>
+<text x="673" y="30" class="pan-title" text-anchor="middle">entry logic</text>
+<line x1="612" y1="-6.2" x2="734" y2="-6.2" class="ax-zero"/>
+<rect x="614.0" y="169.1" width="16.3" height="175.3" transform="translate(0,-175.3)" class="mbar"/>
+<text x="622.2" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 622.2 252)">immediate</text>
+<rect x="634.3" y="139.2" width="16.3" height="145.4" transform="translate(0,-145.4)" class="mbar"/>
+<text x="642.5" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 642.5 252)">micro</text>
+<rect x="654.7" y="134.1" width="16.3" height="140.2" transform="translate(0,-140.2)" class="mbar"/>
+<text x="662.8" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 662.8 252)">acceptance</text>
+<rect x="675.0" y="122.0" width="16.3" height="128.2" transform="translate(0,-128.2)" class="mbar"/>
+<text x="683.2" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 683.2 252)">multiclose</text>
+<rect x="695.3" y="102.8" width="16.3" height="108.9" transform="translate(0,-108.9)" class="mbar"/>
+<text x="703.5" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 703.5 252)">retest</text>
+<rect x="715.7" y="75.8" width="16.3" height="81.9" transform="translate(0,-81.9)" class="mbar-best"/>
+<text x="723.8" y="252" class="mlab" text-anchor="middle" transform="rotate(-42 723.8 252)">volume</text>
+<text x="612" y="288" class="mnote">best volume</text>
+<text x="390" y="294" class="ax-title" text-anchor="middle">net R per trade after each instrument’s own cost — every value of every axis is below zero</text>
+</svg></div>
+    <figcaption>Every value of every axis, averaged over the cells
+    containing it, net of each instrument&#8217;s own cost. The
+    direction is consistent: fewer, later, more-confirmed, longer-held
+    trades. The level is not: nothing is above zero.</figcaption>
+  </figure>
+
+  <div class="strip">
+    <div><span class="n">6,510</span><span class="l">cells with 500+ trades</span></div>
+    <div><span class="n">1,135</span><span class="l">rank of P815&#8217;s frozen rule</span></div>
+    <div><span class="n" style="color:var(--fail)">&#8722;0.0470</span><span class="l">that rule&#8217;s net R</span></div>
+    <div><span class="n">2.61</span><span class="l">best cell&#8217;s t, from 6,510 tries</span></div>
+  </div>
+
+  <h3 class="sub">The best cell does not survive its own family</h3>
+  <p>The month-block sign-flip null was run over the 61-candidate set
+  the walk-forward chooses from &#8212; a family a hundred times smaller
+  than the grid, so a generous test.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>Family-wise maximum, 6,000 draws</caption>
+      <thead><tr><th class="k">quantity</th><th>value</th></tr></thead>
+      <tbody>
+        <tr><td class="k">observed maximum |t| in the family</td><td>4.477</td></tr>
+        <tr><td class="k">null median maximum</td><td>2.748</td></tr>
+        <tr><td class="k">null 95th percentile maximum</td><td>4.509</td></tr>
+        <tr class="dead"><td class="k">p family-wise</td><td class="neg">0.0535 &#8212; does not clear</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>The atlas&#8217;s own best cell, at t = 2.61, sits <em>below the
+  null&#8217;s median maximum of 2.75</em>. Under a null where no
+  configuration has any edge, the best of sixty correlated candidates
+  routinely reaches 2.7.</p>
+
+  <p><strong>The atlas establishes a direction, not a cell.</strong>
+  That direction is corroborated three ways: by the marginals above, by
+  the quarterly modal winners, and by the one-minute extension.</p>
+
+  <h3 class="sub">Phase 3 &#8212; only one entry logic is worth anything</h3>
+  <div class="scroll">
+    <table>
+      <caption>Six entry logics under cost</caption>
+      <thead><tr><th class="k">entry logic</th><th>gross R</th><th>net R</th>
+      <th>cells net-positive</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="k">volume-confirmed</td><td class="pos">+0.0143</td><td>&#8722;0.0530</td><td class="pos">4.9%</td></tr>
+        <tr><td class="k">retest</td><td>+0.0128</td><td>&#8722;0.0705</td><td class="neg">0.0%</td></tr>
+        <tr><td class="k">multi-close</td><td class="dim">&#8722;0.0002</td><td>&#8722;0.0829</td><td class="neg">0.0%</td></tr>
+        <tr><td class="k">acceptance</td><td class="neg">&#8722;0.0094</td><td>&#8722;0.0907</td><td class="neg">0.0%</td></tr>
+        <tr><td class="k">micro-confirmed</td><td class="neg">&#8722;0.0131</td><td>&#8722;0.0940</td><td class="neg">0.0%</td></tr>
+        <tr class="dead"><td class="k">immediate &#8212; the published rule&#8217;s own</td><td class="neg">&#8722;0.0338</td><td class="neg">&#8722;0.1134</td><td class="neg">0.0%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Taking the first touch of the level is the <strong>worst of the
+  six</strong>. Requiring the breakout bar to carry 1.5&#215; the
+  opening range&#8217;s mean volume is the best, and the only logic with
+  any net-positive cells. Confirmation costs entry price and buys
+  selectivity; here the selectivity is worth more.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">Phase 10</span> What the edge is made of</h2>
+  <p class="lede">Conditional means fitted on discovery and validation,
+  summed into one score per trade, judged only on the holdout.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>Out-of-sample attribution by family</caption>
+      <thead><tr><th class="k">family</th><th>variables</th><th>top quintile</th>
+      <th>bottom quintile</th><th>spread</th><th>correlation</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="k">liquidity</td><td>30</td><td class="pos">+0.1611</td><td class="neg">&#8722;0.2632</td><td class="pos">+0.4243</td><td class="pos">+0.1440</td></tr>
+        <tr class="hi"><td class="k">overnight</td><td>10</td><td class="pos">+0.0742</td><td class="neg">&#8722;0.1986</td><td class="pos">+0.2728</td><td>+0.0958</td></tr>
+        <tr><td class="k">volatility</td><td>10</td><td>+0.0306</td><td class="neg">&#8722;0.0406</td><td>+0.0712</td><td>+0.0287</td></tr>
+        <tr><td class="k">calendar</td><td>16</td><td class="dim">&#8722;0.0090</td><td class="neg">&#8722;0.0492</td><td>+0.0402</td><td>+0.0106</td></tr>
+        <tr class="dead"><td class="k">microstructure</td><td>11</td><td class="dim">&#8722;0.0005</td><td class="neg">&#8722;0.0307</td><td class="neg">+0.0302</td><td>+0.0128</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>The brief asks whether opening-range profitability is fundamentally
+  a microstructure phenomenon. <strong>It is not</strong> &#8212; the
+  eleven microstructure variables rank last of five. It asks whether it
+  is fundamentally a liquidity event. <strong>By this measurement,
+  yes</strong>, at fourteen times the microstructure spread.</p>
+
+  <p>And the top two families are the same family seen twice.
+  Liquidity&#8217;s contribution is dominated by distances to the
+  overnight high and low; the overnight family measures the same
+  session from the other side. What both measure is <strong>how far
+  price travelled before the open, relative to where the open
+  happened</strong>.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">Refutation</span> A large t-statistic is not evidence</h2>
+  <p class="lede">Seventy-seven variables scanned; thirty-nine
+  nominally significant against 3.9 expected. Then each of the top
+  twelve was shuffled inside month blocks, preserving its marginal
+  distribution and destroying only its alignment to outcomes.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>Nine of twelve fail</caption>
+      <thead><tr><th class="k">variable</th><th>t</th>
+      <th>randomisation p</th><th>verdict</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="k">distance, open to overnight high</td><td class="pos">+18.81</td><td>0.0013</td><td><span class="chip g">survives</span></td></tr>
+        <tr class="hi"><td class="k">distance, open to overnight low</td><td class="pos">&#8722;15.12</td><td>0.0013</td><td><span class="chip g">survives</span></td></tr>
+        <tr class="hi"><td class="k">pools left untouched by the range</td><td class="pos">+10.14</td><td>0.0013</td><td><span class="chip g">survives</span></td></tr>
+        <tr><td class="k">Asia and London aligned</td><td>+14.98</td><td>0.0824</td><td><span class="chip r">fails</span></td></tr>
+        <tr class="dead"><td class="k">overnight low, P815 taxonomy</td><td>+13.66</td><td class="neg">0.7940</td><td><span class="chip r">fails</span></td></tr>
+        <tr><td class="k">overnight low, five-way state</td><td>+13.24</td><td>0.6529</td><td><span class="chip r">fails</span></td></tr>
+        <tr><td class="k">overnight high, P815 taxonomy</td><td>+11.63</td><td>0.8090</td><td><span class="chip r">fails</span></td></tr>
+        <tr><td class="k">overnight high, five-way state</td><td>+11.14</td><td>0.5805</td><td><span class="chip r">fails</span></td></tr>
+        <tr class="dead"><td class="k">FOMC statement day</td><td>+7.20</td><td class="neg">0.3645</td><td><span class="chip r">fails</span></td></tr>
+        <tr><td class="k">pools swept</td><td>+5.67</td><td>0.5306</td><td><span class="chip r">fails</span></td></tr>
+        <tr><td class="k">liquidity consumption</td><td>+5.67</td><td>0.5306</td><td><span class="chip r">fails</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>A variable with <strong>t = 13.66 and p below 10&#8315;&#185;&#8309;
+  has a randomisation p-value of 0.79</strong>. The reason is
+  mechanical: the contrast for a categorical variable is best-level
+  against the rest, a maximum over levels, and a maximum over five
+  correlated levels on sixty-eight thousand serially-dependent trades
+  is large under the null. A Welch t-test does not know that.</p>
+
+  <p>The FOMC effect is the most seductive casualty: +0.1944 R on
+  statement days, t = +7.20, exactly the kind of result a desk would
+  act on. Its randomisation p-value is 0.3645.</p>
+
+  <h3 class="sub">Placebos</h3>
+  <div class="scroll">
+    <table>
+      <caption>NQ.F, reference cell</caption>
+      <thead><tr><th class="k">tape</th><th>n</th><th>gross R</th><th>t</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="k">real</td><td>2,357</td><td class="pos">+0.0646</td><td class="pos">+2.88</td></tr>
+        <tr><td class="k">time-reversed</td><td>2,361</td><td class="dim">+0.0071</td><td class="dim">+0.25</td></tr>
+        <tr class="dead"><td class="k">bars scrambled within the day</td><td>2,316</td><td class="neg">&#8722;0.9199</td><td class="neg">&#8722;152.21</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Reversing time removes the edge without removing anything else:
+  same bars, same distributions, no arrow.</p>
+
+  <h3 class="sub">Leave one out</h3>
+  <p>No single instrument or year carries the result &#8212; and the
+  result is not significant with or without any of them. Dropping
+  US2000/USD takes the pooled mean from +0.0061 (t = 1.37) to +0.0024
+  (t = 0.53); dropping 2022 takes it to +0.0026 (t = 0.56).</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">Phase 9</span> Several breakouts, no regimes</h2>
+  <p class="lede">Twelve causal variables spanning all five families,
+  fitted on 11,704 stratified sessions, assigned to all 67,438. Four
+  algorithms, three different answers, one coherent picture.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>Gaussian mixture archetypes</caption>
+      <thead><tr><th class="k">cluster</th><th>n</th><th>gross R</th><th>t</th>
+      <th>net R</th><th>disc / val / hold</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="k">5</td><td>8,379</td><td class="pos">+0.0705</td><td class="pos">+5.33</td><td class="pos">+0.0263</td><td>+0.037 / +0.129 / +0.047</td></tr>
+        <tr class="hi"><td class="k">6</td><td>3,132</td><td class="pos">+0.0541</td><td class="pos">+2.63</td><td class="pos">+0.0212</td><td>+0.110 / +0.060 / +0.019</td></tr>
+        <tr><td class="k">3</td><td>5,997</td><td class="pos">+0.0294</td><td class="pos">+2.33</td><td>+0.0059</td><td>+0.058 / +0.014 / +0.010</td></tr>
+        <tr><td class="k">2</td><td>9,900</td><td>+0.0248</td><td>+2.12</td><td class="neg">&#8722;0.0182</td><td>&#8722;0.004 / +0.047 / +0.051</td></tr>
+        <tr><td class="k">4</td><td>1,815</td><td>+0.0245</td><td class="dim">+0.87</td><td class="neg">&#8722;0.0106</td><td>+0.131 / +0.099 / &#8722;0.094</td></tr>
+        <tr><td class="k">1</td><td>7,524</td><td class="dim">&#8722;0.0011</td><td class="dim">&#8722;0.08</td><td class="neg">&#8722;0.0441</td><td>+0.017 / &#8722;0.030 / +0.006</td></tr>
+        <tr class="dead"><td class="k">0</td><td>30,691</td><td class="neg">&#8722;0.0273</td><td class="neg">&#8722;4.11</td><td class="neg">&#8722;0.0978</td><td>&#8722;0.022 / &#8722;0.041 / &#8722;0.024</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note good">
+    <span class="eyebrow">The partition is real</span>
+    <p>Randomisation control: observed +0.0648 against a null 95th
+    percentile of 0.0466, <strong>p = 0.0117 &#8212; survives</strong>.
+    The brief&#8217;s premise holds: ORB is not one strategy. And the
+    largest single archetype, holding 45% of all trades, is the one
+    that loses at &#8722;0.0978 R net.</p>
+  </div>
+
+  <div class="note bad">
+    <span class="eyebrow">But they are not regimes, and not clusters</span>
+    <p>The hidden Markov model is the only algorithm here that knows
+    the sessions came in an order, and its two-state self-transition
+    probabilities are <strong>0.448 and 0.546</strong> &#8212; which is
+    what a model fitted to data with no persistence produces. A
+    session&#8217;s archetype is a property of that session, not of a
+    state that lasts.</p>
+    <p>The density clusterer finds <strong>one cluster over 2,500
+    sessions and calls 96% of them noise</strong>. There are no
+    density-separated modes; the mixture&#8217;s components are cuts
+    through a continuum, not a taxonomy of session types.</p>
+  </div>
+
+  <p>Together: the feature space is continuous, position in it predicts
+  the outcome, and position does not persist. That is why the word
+  <em>regime</em> does not apply, and why the detectors in the next
+  section have nothing to detect.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">Phases 14&#8211;18</span> The self-adapting framework, and why it does not help</h2>
+
+  <h3 class="sub">The optimum does not stay put</h3>
+  <div class="scroll">
+    <table>
+      <caption>Best value of each axis, recomputed in each of 43 quarters</caption>
+      <thead><tr><th class="k">axis</th><th>distinct winners</th><th>carry-over</th>
+      <th>excess over chance</th><th>modal winner</th><th>its share</th></tr></thead>
+      <tbody>
+        <tr><td class="k">opening range</td><td>6</td><td>0.24</td><td>+0.07</td><td>45m</td><td>37%</td></tr>
+        <tr><td class="k">entry cutoff</td><td>4</td><td>0.33</td><td>+0.08</td><td>10:30</td><td>42%</td></tr>
+        <tr><td class="k">target</td><td>6</td><td>0.29</td><td>+0.12</td><td>1.5R</td><td>35%</td></tr>
+        <tr class="dead"><td class="k">stop model</td><td>5</td><td>0.21</td><td class="neg">+0.01</td><td>volatility</td><td>35%</td></tr>
+        <tr class="dead"><td class="k">entry logic</td><td>4</td><td>0.26</td><td class="neg">+0.01</td><td>volume-confirmed</td><td>44%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>On the stop model and the entry logic, knowing last quarter&#8217;s
+  winner beats guessing by one percentage point.</p>
+
+  <h3 class="sub">Nothing detects anything, and the reason is power</h3>
+  <p>All four detectors &#8212; CUSUM, Page-Hinkley, ADWIN, Bayesian
+  change point &#8212; were validated on synthetic series with a known
+  mean shift, where each fires once near the true change and zero times
+  on matched noise. Each was then calibrated on shuffled copies of the
+  real series to a false-alarm budget of one per thousand. On 129
+  monthly observations, <strong>all four fire zero times</strong>.</p>
+  <p>At that budget the expected false-alarm count is 0.129, so zero is
+  consistent with both &#8220;no change occurred&#8221; and &#8220;this
+  series is far too short to detect one&#8221;. The honest answer is
+  that the question cannot be settled with 129 points, and the fix is
+  more data, not a better detector.</p>
+
+  <h3 class="sub">Adaptation loses to leaving it alone</h3>
+  <div class="scroll">
+    <table>
+      <caption>Walk-forward, train 36 / validate 6 / deploy 1, 87 deployments</caption>
+      <thead><tr><th class="k">arm</th><th>trades</th><th>mean R</th>
+      <th>months positive</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="k">static &#8212; chosen once, then frozen</td><td>5,257</td><td class="pos">+0.0649</td><td>50/87</td></tr>
+        <tr><td class="k">adaptive &#8212; re-selected monthly</td><td>2,600</td><td class="pos">+0.0521</td><td>51/87</td></tr>
+        <tr><td class="k">reference (P815&#8217;s rule)</td><td>46,936</td><td>+0.0083</td><td>50/87</td></tr>
+        <tr><td class="k">random variant each month</td><td>13,916</td><td class="neg">&#8722;0.0075</td><td>37/84</td></tr>
+        <tr><td class="k">oracle</td><td>7,618</td><td class="pos">+0.2243</td><td>86/86</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Measured skill ranges from <strong>0.23 to 0.83 depending only on
+  the retraining schedule</strong> (24/6/1 through 60/12/6). A result
+  that quadruples with the cadence is a result about the cadence.</p>
+
+  <div class="note bad">
+    <span class="eyebrow">And the caveat that governs all of it</span>
+    <p>The 61 candidates the walk-forward chooses among are the
+    atlas&#8217;s highest-scoring cells, and the atlas was built on the
+    whole sample. Selection <em>within</em> the set is honest &#8212; no
+    deployment month is visible to the choice that produced it &#8212;
+    but the set itself is contaminated. That is why every arm here beats
+    the +0.0061 R the unfiltered panel actually produced. <strong>These
+    are upper bounds; the gaps between arms are more trustworthy than
+    their levels.</strong></p>
+  </div>
+
+  <h3 class="sub">The meta-model wins by trading less</h3>
+  <div class="scroll">
+    <table>
+      <caption>Phase 18, holdout only, every arm scored on every session</caption>
+      <thead><tr><th class="k">arm</th><th>per-session net R</th><th>t</th>
+      <th>trade rate</th><th>net when traded</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="k">meta-model</td><td class="pos">+0.0076</td><td>+1.87</td><td>47%</td><td class="pos">+0.0162</td></tr>
+        <tr><td class="k">best single variant in training</td><td class="dim">&#8722;0.0029</td><td>&#8722;1.66</td><td>9%</td><td class="neg">&#8722;0.0322</td></tr>
+        <tr><td class="k">random variant</td><td class="neg">&#8722;0.0267</td><td>&#8722;5.00</td><td>69%</td><td class="neg">&#8722;0.0389</td></tr>
+        <tr class="dead"><td class="k">always variant A</td><td class="neg">&#8722;0.0518</td><td>&#8722;7.14</td><td>100%</td><td class="neg">&#8722;0.0518</td></tr>
+        <tr><td class="k">oracle</td><td class="pos">+0.7093</td><td>+143.71</td><td>100%</td><td class="pos">+0.4296</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Skill fraction <strong>0.047</strong>. The meta-model beats
+  always-A by trading 47% of sessions instead of 100% &#8212; and the
+  arm that does no conditioning at all, inheriting only one
+  variant&#8217;s selectivity, trades 9% and gets nearly the same
+  per-session result by the same route. Its state labels fail their
+  randomisation control at <strong>p = 0.2967</strong>.</p>
+  <p>An adaptive meta-model does not beat a static rule by choosing
+  better. It beats it by choosing to trade less.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="ph">Phases 12&#8211;13</span> Deployment, and the sample-size illusion</h2>
+
+  <div class="scroll">
+    <table>
+      <caption>Cost headroom on the champion configuration</caption>
+      <thead><tr><th class="k">instrument</th><th>gross R</th><th>dies at</th>
+      <th>its cost</th><th>headroom</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td class="k">XPD/USD</td><td class="pos">+0.1633</td><td>16 bps</td><td>5.0</td><td class="pos">+11.00</td></tr>
+        <tr><td class="k">XCU/USD</td><td class="pos">+0.1624</td><td>12 bps</td><td>3.0</td><td class="pos">+9.00</td></tr>
+        <tr><td class="k">NATGAS/USD</td><td class="pos">+0.0833</td><td>12 bps</td><td>4.0</td><td class="pos">+8.00</td></tr>
+        <tr><td class="k">ES.F</td><td class="pos">+0.1159</td><td>6 bps</td><td>0.75</td><td class="pos">+5.25</td></tr>
+        <tr><td class="k">GC.F</td><td class="pos">+0.1094</td><td>6 bps</td><td>0.8</td><td class="pos">+5.20</td></tr>
+        <tr><td class="k">SPX500/USD</td><td class="pos">+0.1665</td><td>6 bps</td><td>1.2</td><td class="pos">+4.80</td></tr>
+        <tr><td class="k">SI.F</td><td>+0.0555</td><td>4 bps</td><td>1.5</td><td>+2.50</td></tr>
+        <tr><td class="k">WTICO/USD</td><td>+0.0330</td><td>3 bps</td><td>2.0</td><td>+1.00</td></tr>
+        <tr class="dead"><td class="k">NQ.F</td><td>+0.0167</td><td class="neg">1 bps</td><td>0.75</td><td class="neg">+0.25</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Nine of twenty-eight have any headroom. NQ.F &#8212; the instrument
+  P817 named the best in the universe &#8212; has a quarter of a basis
+  point of it here, because the champion cell&#8217;s 45-minute range
+  and volume filter leave it ninety-odd trades.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>Baskets, with the number of windows behind each payout figure</caption>
+      <thead><tr><th class="k">rule &amp; basket</th><th>trades</th><th>trading days</th>
+      <th>90-day windows</th><th>payout &#8804;90d</th><th>holdout net</th></tr></thead>
+      <tbody>
+        <tr class="dead"><td class="k">champion &#183; SPX500 + XCU + XPD</td><td class="neg">431</td><td>386</td><td class="neg">64</td><td>0.508</td><td class="neg">none</td></tr>
+        <tr class="dead"><td class="k">champion &#183; XCU + XPD</td><td class="neg">381</td><td>353</td><td class="neg">58</td><td>0.448</td><td class="neg">none</td></tr>
+        <tr><td class="k">champion &#183; NATGAS + XCU + XPD</td><td>595</td><td>537</td><td>94</td><td>0.410</td><td>+0.0885</td></tr>
+        <tr class="hi"><td class="k">reference &#183; NQ.F</td><td class="pos">2,357</td><td>2,357</td><td class="pos">458</td><td>0.298</td><td>+0.0691</td></tr>
+        <tr><td class="k">reference &#183; ES.F + NQ.F</td><td>4,790</td><td>2,512</td><td>489</td><td>0.255</td><td>+0.0354</td></tr>
+        <tr><td class="k">reference &#183; GC.F + NQ.F</td><td>4,581</td><td>2,548</td><td>497</td><td>0.247</td><td>+0.0352</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>The champion rule&#8217;s baskets look far better and are not
+  deployable evidence. A payout of 0.508 estimated from 64 heavily
+  overlapping ninety-day windows drawn from 386 trading days rests on
+  perhaps four independent observations, and two of the top four have
+  no holdout period at all. <strong>The best-supported number in this
+  study is NQ.F on the reference rule: 0.298, from 458 windows.</strong></p>
+</section>
+
+<div class="verdict">
+  <span class="eyebrow">Recommendation for P819</span>
+  <h2>Stop researching. Measure one fill.</h2>
+  <p>Not because the effect is disproven &#8212; the displaced-anchor
+  result is the strongest mechanism evidence this programme has
+  produced. Because further backtesting cannot resolve what is left.
+  <strong>NQ.F on the champion configuration dies at one basis point of
+  cost.</strong> The difference between a strategy that works and one
+  that does not is now smaller than the uncertainty in the execution
+  assumption, and no amount of measurement on historical bars will
+  shrink it.</p>
+  <p>At +0.0061 R and one trade a day, a live year is 250 trades and a
+  standard error of 0.06 R &#8212; <strong>a year of trading could not
+  distinguish this edge from zero.</strong> That is itself the verdict.</p>
+  <div class="odds">
+    <div><span class="n">0.25&#8211;0.30</span><span class="l">P(edge survives live) &#8212; down from P817&#8217;s 0.43</span></div>
+    <div><span class="n">0.20</span><span class="l">P(live within a fortnight) &#8212; unchanged, nothing was built</span></div>
+    <div><span class="n">&#8776;0.03</span><span class="l">P(first payout within 90 days)</span></div>
+  </div>
+</div>
+
+<footer>
+  <p><b>Method.</b> The generalised rule reproduces P815's frozen
+  configuration with zero disagreements across 14,222 shared trades.
+  Splits are pre-registered: discovery 2016&#8211;2019, validation
+  2020&#8211;2022, holdout 2023&#8211;2026. Quantile boundaries are
+  frozen on discovery and never refitted. Family-wise nulls use
+  month-block sign flips applied identically to every candidate.
+  Randomisation controls shuffle a label inside month blocks, keeping
+  its marginal exactly. The leakage gate corrupts one session's
+  afternoon at a time: nothing moves backward in time and no feature
+  sees its own afternoon.</p>
+  <p><b>Evidence.</b> <code>docs/evidence/p818/00-mechanism.md</code>
+  &#183; <code>atlas.json</code> carries all fourteen atlases.<br>
+  <b>Code.</b> <code>apps/core/scripts/research/p818/</code> &#8212;
+  seventeen modules. No numpy or scipy on this machine, so the Gaussian
+  mixture, the density clusterer, the hidden Markov model, ADWIN,
+  CUSUM, Page-Hinkley and Bayesian change-point detection are
+  hand-written, each validated against synthetic data with a known
+  answer first.</p>
+  <p>Project Aurum &#183; P818 &#183; 30 September 2026</p>
+</footer>
+
+</div>
