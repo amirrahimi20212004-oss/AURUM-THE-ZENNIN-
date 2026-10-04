@@ -1,0 +1,439 @@
+<title>The Price of Knowing How Far</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+/* One reading column. P820 is a single arithmetic statement -- the
+   information is convertible and the conversion costs more than it
+   yields -- so the friction waterfall leads and the rest supports. */
+:root{
+  --ground:#F3F1ED; --panel:#FFFFFF; --sunk:#E8E5DF; --rule:#D8D4CC;
+  --rule-soft:#E8E5DF;
+  --ink:#141310; --ink-soft:#534E45; --ink-faint:#8A8477;
+  --sig:#1C5A4A;        /* signal */
+  --sig-soft:#D9EAE4;
+  --fric:#9A4A24;       /* friction */
+  --fric-soft:#F6E4DA;
+  --dead:#8C3A2B; --dead-soft:#F5E2DD;
+  --warn:#8A6208; --warn-soft:#F6EBD2;
+  --verdict-bg:#141310; --verdict-fg:#F3F1ED; --verdict-accent:#63BFA2;
+  --verdict-rule:rgba(243,241,237,.22);
+  --shadow:0 1px 2px rgba(20,19,16,.05), 0 12px 30px rgba(20,19,16,.06);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#100F0D; --panel:#181714; --sunk:#201F1B;
+    --rule:#2F2D28; --rule-soft:#242219;
+    --ink:#EDEBE5; --ink-soft:#A8A498; --ink-faint:#757160;
+    --sig:#5FBFA2; --sig-soft:#12291F;
+    --fric:#D98A5E; --fric-soft:#2C1A11;
+    --dead:#DE8C78; --dead-soft:#2D1713;
+    --warn:#D6A945; --warn-soft:#2A2110;
+    --verdict-bg:#EDEBE5; --verdict-fg:#100F0D; --verdict-accent:#17594B;
+    --verdict-rule:rgba(16,15,13,.18);
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#100F0D; --panel:#181714; --sunk:#201F1B;
+  --rule:#2F2D28; --rule-soft:#242219;
+  --ink:#EDEBE5; --ink-soft:#A8A498; --ink-faint:#757160;
+  --sig:#5FBFA2; --sig-soft:#12291F;
+  --fric:#D98A5E; --fric-soft:#2C1A11;
+  --dead:#DE8C78; --dead-soft:#2D1713;
+  --warn:#D6A945; --warn-soft:#2A2110;
+  --verdict-bg:#EDEBE5; --verdict-fg:#100F0D; --verdict-accent:#17594B;
+  --verdict-rule:rgba(16,15,13,.18);
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--body); font-size:17px; line-height:1.62;
+  font-feature-settings:"kern" 1,"liga" 1;}
+.wrap{max-width:760px; margin:0 auto; padding:0 16px 96px}
+header{padding:72px 0 40px; border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono); font-size:11.5px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-faint); margin:0 0 18px}
+h1{font-family:var(--display); font-weight:600; font-size:clamp(36px,7.5vw,58px);
+  line-height:1.04; letter-spacing:-.022em; margin:0 0 20px}
+.standfirst{font-size:20px; line-height:1.55; color:var(--ink-soft); margin:0; max-width:60ch}
+h2{font-family:var(--display); font-weight:600; font-size:28px;
+  letter-spacing:-.014em; line-height:1.2; margin:64px 0 8px}
+h3{font-size:17px; font-weight:600; margin:36px 0 6px; letter-spacing:-.005em}
+p{margin:0 0 17px; max-width:66ch}
+strong{font-weight:600}
+.num{font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:500}
+figure{margin:32px 0}
+figcaption{font-size:14.5px; color:var(--ink-soft); margin-top:12px; max-width:62ch}
+.pair{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:34px 0}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+.stat{border-radius:14px; padding:22px 20px; border:1px solid var(--rule)}
+.stat.sig{background:var(--sig-soft); border-color:color-mix(in srgb,var(--sig) 26%,transparent)}
+.stat.fric{background:var(--fric-soft); border-color:color-mix(in srgb,var(--fric) 26%,transparent)}
+.stat .lab{font-family:var(--mono); font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-soft)}
+.stat .big{font-family:var(--mono); font-size:36px; font-weight:600; letter-spacing:-.02em; line-height:1.1; margin:8px 0 4px; font-variant-numeric:tabular-nums}
+.stat.sig .big{color:var(--sig)} .stat.fric .big{color:var(--fric)}
+.stat .sub{font-size:14px; color:var(--ink-soft); line-height:1.45}
+table{width:100%; border-collapse:collapse; font-size:14.5px; margin:22px 0;
+  font-variant-numeric:tabular-nums}
+caption{text-align:left; font-size:14px; color:var(--ink-soft); padding-bottom:10px}
+th{text-align:left; font-family:var(--mono); font-size:10.5px; font-weight:500;
+  letter-spacing:.11em; text-transform:uppercase; color:var(--ink-faint);
+  border-bottom:1px solid var(--rule); padding:0 10px 8px 0; vertical-align:bottom}
+td{padding:8px 10px 8px 0; border-bottom:1px solid var(--rule-soft)}
+td.n,th.n{text-align:right; font-family:var(--mono); font-size:13.5px}
+tr:last-child td{border-bottom:none}
+.tag{display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:500;
+  letter-spacing:.07em; text-transform:uppercase; padding:2px 7px; border-radius:5px}
+.tag.ok{background:var(--sig-soft); color:var(--sig)}
+.tag.no{background:var(--dead-soft); color:var(--dead)}
+.tag.mid{background:var(--warn-soft); color:var(--warn)}
+.note{border-left:2px solid var(--rule); padding:2px 0 2px 18px; margin:26px 0;
+  color:var(--ink-soft); font-size:15.5px}
+.note strong{color:var(--ink)}
+.verdict{background:var(--verdict-bg); color:var(--verdict-fg); border-radius:18px;
+  padding:40px 34px; margin:56px 0 12px}
+.verdict .kicker{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--verdict-accent); margin:0 0 14px}
+.verdict h2{margin:0 0 14px; color:var(--verdict-fg); font-size:31px}
+.verdict p{color:color-mix(in srgb,var(--verdict-fg) 84%,transparent); max-width:62ch}
+.verdict strong{color:var(--verdict-fg)}
+.vgrid{display:grid; gap:10px; margin-top:26px}
+.vrow{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:baseline;
+  padding-top:12px; border-top:1px solid var(--verdict-rule)}
+.vrow .l{font-family:var(--mono); font-size:12px; letter-spacing:.1em; color:var(--verdict-accent); white-space:nowrap}
+.vrow .b{font-size:15px; color:color-mix(in srgb,var(--verdict-fg) 82%,transparent)}
+svg{display:block; width:100%; height:auto; overflow:visible}
+.sv-lab{font-family:var(--mono); font-size:10px; fill:var(--ink-faint); letter-spacing:.06em}
+.sv-val{font-family:var(--mono); font-size:11px; fill:var(--ink); font-weight:500}
+.sv-ax{stroke:var(--rule); stroke-width:1}
+.sv-grid{stroke:var(--rule-soft); stroke-width:1}
+footer{margin-top:72px; padding-top:26px; border-top:1px solid var(--rule); font-size:14px; color:var(--ink-faint)}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">Project Aurum · P820 · Expansion intelligence</p>
+  <h1>The price of knowing how far</h1>
+  <p class="standfirst">P819 said the auction's information was real and
+  not tradeable, and that the binding constraint was a cost it had never
+  measured. P820 measures the cost, finds it roughly half what was
+  assumed, builds the structure that converts the information — and
+  finds that the structure which converts it best is the one that pays
+  the most friction.</p>
+</header>
+
+<h2>The arithmetic the whole milestone reduces to</h2>
+
+<div class="pair">
+  <div class="stat sig">
+    <div class="lab">What the auction knows</div>
+    <div class="big">11.40%</div>
+    <div class="sub">of the entropy of session <strong>volatility
+    expansion</strong>, removed out of sample. Range extension 7.18%,
+    excursion 6.08%, magnitude 1.90%.</div>
+  </div>
+  <div class="stat fric">
+    <div class="lab">What it knows about direction</div>
+    <div class="big">0.02%</div>
+    <div class="sub">Entropy reduced. Out-of-sample R² of
+    <strong>+0.0000</strong> on 48,609 sessions. A factor of 624 below
+    volatility expansion.</div>
+  </div>
+</div>
+
+<p>That is the sixth independent measurement in two milestones reaching
+the same place. What is new in P820 is everything that follows from
+taking it seriously.</p>
+
+<h2>Three channels, and one of them is orthogonal to direction</h2>
+<p>Six aspects of a session outcome, each with its own model on the same
+rolling origin. The redundancy matrix says they are not six things.</p>
+
+<table>
+<caption>Excess mutual information: each row a model, each column what it is scored against</caption>
+<tr><th>Trained on</th><th class="n">direction</th><th class="n">magnitude</th><th class="n">excursion</th><th class="n">vol. exp.</th><th class="n">liquidity</th><th class="n">range ext.</th></tr>
+<tr><td>direction</td><td class="n">0.0004</td><td class="n">0.0003</td><td class="n">0.0008</td><td class="n">0.0033</td><td class="n">0.0026</td><td class="n">0.0012</td></tr>
+<tr><td>magnitude</td><td class="n">0.0343</td><td class="n">0.0396</td><td class="n">0.1231</td><td class="n">0.0526</td><td class="n">0.0337</td><td class="n">0.1436</td></tr>
+<tr><td>excursion</td><td class="n">0.0350</td><td class="n">0.0401</td><td class="n">0.1264</td><td class="n">0.0608</td><td class="n">0.0327</td><td class="n">0.1472</td></tr>
+<tr><td><strong>volatility expansion</strong></td><td class="n">0.0069</td><td class="n">0.0089</td><td class="n">0.0246</td><td class="n"><strong>0.2370</strong></td><td class="n">0.0089</td><td class="n">0.0302</td></tr>
+<tr><td><strong>liquidity consumption</strong></td><td class="n">0.0058</td><td class="n">0.0070</td><td class="n">0.0164</td><td class="n">0.0092</td><td class="n"><strong>0.1016</strong></td><td class="n">0.0182</td></tr>
+<tr><td>range extension</td><td class="n">0.0352</td><td class="n">0.0404</td><td class="n">0.1276</td><td class="n">0.0627</td><td class="n">0.0328</td><td class="n">0.1494</td></tr>
+</table>
+
+<p>Magnitude, excursion and range extension are <strong>one
+channel</strong> — a model trained on any of them scores on the other
+two about as well as on itself. Volatility expansion is a second, and
+liquidity consumption a third: each own-model reaches four to ten times
+what the magnitude model manages on it.</p>
+
+<div class="note"><strong>And the surviving information is orthogonal
+to direction, not a weakened form of it.</strong> Hand the realised sign
+of the move to the magnitude model for free and its mutual information
+goes from <span class="num">0.03963</span> to
+<span class="num">0.03971</span> — a retention of
+<strong>100.2%</strong>. Knowing which way the session went tells you
+nothing about whether the magnitude forecast was any good.</div>
+
+<h2>A payoff that pays for movement</h2>
+<p>A rule linear in the <em>signed</em> move cannot use magnitude
+information, which is why P819 measured the reference rule doing worse
+in exactly the sessions its own model said would travel furthest. On a
+futures account there are no options, so a symmetric payoff has to be
+built from stop orders — rest both edges, take whichever fills, and if
+it stops out take the other, because price has by construction crossed
+back. A synthetic straddle.</p>
+
+<figure>
+<svg viewBox="0 0 720 190" role="img" aria-label="Correlation with predicted magnitude: reverse structures positive, first structures negative">
+  <line class="sv-ax" x1="330" y1="14" x2="330" y2="156"/>
+  <text class="sv-lab" x="330" y="174" text-anchor="middle">0</text>
+  <text class="sv-lab" x="180" y="174" text-anchor="middle">← uses it backwards</text>
+  <text class="sv-lab" x="500" y="174" text-anchor="middle">uses the information →</text>
+  <g>
+    <rect x="330" y="20" width="180" height="16" rx="3" fill="var(--sig)"/>
+    <text class="sv-val" x="520" y="33">+0.0643 · reverse / 1.5w / 1R / close</text>
+    <rect x="330" y="44" width="149" height="16" rx="3" fill="var(--sig)"/>
+    <text class="sv-val" x="489" y="57">+0.0533 · reverse / 1w / 1R / close</text>
+    <rect x="330" y="68" width="125" height="16" rx="3" fill="var(--sig)"/>
+    <text class="sv-val" x="465" y="81">+0.0447 · reverse / 1w / 1R / 11:00</text>
+    <rect x="113" y="92" width="217" height="16" rx="3" fill="var(--dead)"/>
+    <text class="sv-val" x="103" y="105" text-anchor="end">−0.0774</text>
+    <text class="sv-val" x="340" y="105">first / 1w / 2R / close</text>
+    <rect x="55" y="116" width="275" height="16" rx="3" fill="var(--dead)"/>
+    <text class="sv-val" x="45" y="129" text-anchor="end">−0.1444</text>
+    <text class="sv-val" x="340" y="129">first / 0.5w / 2R / 11:00</text>
+    <rect x="25" y="140" width="305" height="16" rx="3" fill="var(--dead)"/>
+    <text class="sv-val" x="15" y="153" text-anchor="end">−0.1696</text>
+    <text class="sv-val" x="340" y="153">first / 0.5w / 3R / 11:00</text>
+  </g>
+</svg>
+<figcaption>Rank correlation of each structure's per-session outcome
+with an out-of-sample magnitude forecast, 71,802 sessions. The sign
+inverts for stop-and-reverse at a <strong>1R target</strong>. At 2R or
+3R the structure needs a sustained move one way and the directional
+dependence returns.</figcaption>
+</figure>
+
+<h2>Friction, measured</h2>
+<p>No quotes are served, so the effective spread comes from Roll's
+estimator: under a bid-ask bounce consecutive price changes carry a
+serial covariance of exactly −s²/4, so s = 2√(−cov), and everything in
+that comes from trade prints. Windows whose covariance is positive are
+reported unmeasurable rather than clamped — clamping biases the estimate
+downward precisely when the market is moving.</p>
+
+<table>
+<caption>Round-trip cost in R: spread crossed twice plus one stop gap, bracketed because the fill price inside a one-second bar is not observable</caption>
+<tr><th>Stop width</th><th class="n">Optimistic</th><th class="n">Pessimistic</th><th class="n">vs P819's assumption</th></tr>
+<tr><td>0.5 × range</td><td class="n">0.2118</td><td class="n">0.3918</td><td class="n"><span class="tag no">4.6× to 8.5×</span></td></tr>
+<tr><td>1.0 × range</td><td class="n">0.0358</td><td class="n">0.0626</td><td class="n"><span class="tag mid">0.78× to 1.36×</span></td></tr>
+<tr><td><strong>1.5 × range</strong></td><td class="n"><strong>0.0194</strong></td><td class="n"><strong>0.0327</strong></td><td class="n"><span class="tag ok">0.42× to 0.71×</span></td></tr>
+</table>
+
+<p>P819 said: <em>if realised cost comes in below assumed, verdict C
+moves toward A on evidence rather than hope.</em> At a wide stop it
+does. At a tight stop it goes the other way by a factor of eight — the
+programme's long habit of tight stops was not a neutral choice but the
+most expensive one available.</p>
+
+<h2>And then the two findings cancel</h2>
+<figure>
+<svg viewBox="0 0 720 210" role="img" aria-label="Each candidate structure: gross, cost and net">
+  <line class="sv-ax" x1="150" y1="178" x2="700" y2="178"/>
+  <text class="sv-lab" x="150" y="196">0</text>
+  <text class="sv-lab" x="700" y="196" text-anchor="end">R per session, top quartile by the causal filter</text>
+  <g>
+    <text class="sv-lab" x="142" y="28" text-anchor="end">first / 1R</text>
+    <rect x="150" y="16" width="451" height="14" rx="2" fill="var(--sig)"/>
+    <rect x="150" y="32" width="342" height="14" rx="2" fill="var(--fric)"/>
+    <text class="sv-val" x="611" y="27">gross +0.04512</text>
+    <text class="sv-val" x="502" y="43">cost 0.03421 → net +0.01092</text>
+  </g>
+  <g>
+    <text class="sv-lab" x="142" y="72" text-anchor="end">first / 2R</text>
+    <rect x="150" y="60" width="432" height="14" rx="2" fill="var(--sig)"/>
+    <rect x="150" y="76" width="333" height="14" rx="2" fill="var(--fric)"/>
+    <text class="sv-val" x="592" y="71">+0.04320</text>
+    <text class="sv-val" x="493" y="87">0.03330 → +0.00990</text>
+  </g>
+  <g>
+    <text class="sv-lab" x="142" y="116" text-anchor="end">continue / 1R</text>
+    <rect x="150" y="104" width="433" height="14" rx="2" fill="var(--sig)"/>
+    <rect x="150" y="120" width="375" height="14" rx="2" fill="var(--fric)"/>
+    <text class="sv-val" x="593" y="115">+0.04329</text>
+    <text class="sv-val" x="535" y="131">0.03754 → +0.00576</text>
+  </g>
+  <g>
+    <text class="sv-lab" x="142" y="160" text-anchor="end">reverse / 1R</text>
+    <rect x="150" y="148" width="429" height="14" rx="2" fill="var(--sig)"/>
+    <rect x="150" y="164" width="469" height="14" rx="2" fill="var(--fric)"/>
+    <text class="sv-val" x="589" y="159">+0.04294</text>
+    <text class="sv-val" x="629" y="175" fill="var(--dead)">0.04688 → −0.00394</text>
+  </g>
+</svg>
+<figcaption>Green is gross, orange is measured friction. <strong>The
+structure that converts the information best is the only one whose cost
+bar is longer than its gross bar.</strong> `reverse` earns its
+correlation with predicted magnitude by taking more legs, and each leg
+pays the spread again.</figcaption>
+</figure>
+
+<div class="note"><strong>That is P820's central result.</strong> The
+information is convertible — the sign does invert. The conversion
+mechanism is a turn, and a turn costs a spread. On measured friction the
+synthetic straddle nets <span class="num">−0.0039 R</span> while the
+plain one-leg rule at the same wide stop nets
+<span class="num">+0.0109 R</span> at t = 1.43. Signal-to-friction
+<strong>1.32</strong> against <strong>0.92</strong>.</div>
+
+<h2>The parameter surface cannot be learned. Its marginals can.</h2>
+<table>
+<caption>216 cells scored quarter by quarter across 43 quarters, reward = signal-to-friction</caption>
+<tr><th>Learner</th><th class="n">Mean S/F</th><th class="n">Regret</th><th class="n">Switch rate</th></tr>
+<tr><td><strong>static best (hindsight)</strong></td><td class="n"><strong>+0.356</strong></td><td class="n">—</td><td class="n">0%</td></tr>
+<tr><td>sliding-window argmax</td><td class="n">+0.075</td><td class="n">1.505</td><td class="n">88.1%</td></tr>
+<tr><td><strong>Thompson sampling</strong></td><td class="n"><strong>−0.105</strong></td><td class="n">1.686</td><td class="n">95.2%</td></tr>
+</table>
+
+<p>A cell that wins one quarter wins the next <strong>2.4%</strong> of
+the time, against 0.46% from chance across 216 cells. Thompson sampling
+is negative and switches in 95% of quarters, which is what a correct
+explorer does when the posterior has nothing to concentrate on.</p>
+
+<p>Average over everything else and the axes are stable, and one of them
+dominates:</p>
+
+<table>
+<caption>Each axis, marginally, in signal-to-friction</caption>
+<tr><th>Axis</th><th>Levels</th></tr>
+<tr><td><strong>stop width</strong></td><td class="num">0.75w <strong>−0.574</strong> · 1.0w +0.031 · 1.5w +0.084 · 2.0w <strong>+0.092</strong></td></tr>
+<tr><td>opening range</td><td class="num">15min −0.167 · <strong>30min +0.025</strong> · 60min −0.133</td></tr>
+<tr><td>cutoff</td><td class="num">11:00 −0.201 · 12:30 −0.043 · <strong>close −0.032</strong></td></tr>
+<tr><td>target</td><td class="num">1R −0.098 · 2R −0.093 · 3R −0.085</td></tr>
+</table>
+
+<p>Stop width moves signal-to-friction by 0.67 across its range — an
+order of magnitude more than any other axis — and flattens between 1.5
+and 2.0. <strong>Thirty minutes is the best opening range of the
+three</strong>, which is the one parameter the programme assumed from
+the start.</p>
+
+<h2>Microstructure, overturned</h2>
+<p>P818 ranked microstructure last of five families, at five-minute
+resolution, before a leak correction that moved the other families and
+left it untouched. On one-second data, against a within-instrument
+shuffle control at 200 draws:</p>
+
+<table>
+<caption>Six of ten survive; ρ against range extension, 1,186 sessions</caption>
+<tr><th>Feature</th><th>Grade</th><th class="n">magnitude</th><th class="n">range extension</th><th>Survives</th></tr>
+<tr><td><strong>liquidity vacuum</strong></td><td>MEASURABLE</td><td class="n">+0.251</td><td class="n"><strong>+0.427</strong></td><td><span class="tag ok">yes</span></td></tr>
+<tr><td><strong>sweep size</strong></td><td>MEASURABLE</td><td class="n">+0.224</td><td class="n"><strong>+0.374</strong></td><td><span class="tag ok">yes</span></td></tr>
+<tr><td>sweep count</td><td>derived</td><td class="n">−0.187</td><td class="n">−0.297</td><td><span class="tag ok">yes</span></td></tr>
+<tr><td>absorption</td><td>PROXY</td><td class="n">−0.119</td><td class="n">−0.183</td><td><span class="tag ok">yes</span></td></tr>
+<tr><td>sweep depth</td><td>MEASURABLE</td><td class="n">+0.080</td><td class="n">+0.107</td><td><span class="tag ok">yes</span></td></tr>
+<tr><td>sweep velocity</td><td>MEASURABLE</td><td class="n">+0.016</td><td class="n">+0.020</td><td><span class="tag no">no</span></td></tr>
+<tr><td>trapped traders</td><td>MEASURABLE</td><td class="n">+0.029</td><td class="n">+0.063</td><td><span class="tag no">no</span></td></tr>
+<tr><td>volume imbalance</td><td>PROXY</td><td class="n">+0.018</td><td class="n">−0.002</td><td><span class="tag no">no</span></td></tr>
+</table>
+
+<p>Three of the brief's twelve — delta imbalance, bid/ask pressure,
+iceberg activity — are defined over the order book or signed trades.
+No book is served. They are not approximated and reported under the
+brief's names.</p>
+
+<div class="note"><strong>One row of that table is a defect of
+mine.</strong> The first version defined sweep velocity as the largest
+single-second extension and sweep depth as the largest extension — with
+one bar per second those are the same number. Both columns came out
+identical to four decimals and both "survived". Velocity is now
+extension per second of preceding quiet, and it fails all three controls
+at p &gt; 0.95. A survivor was an alias for another survivor.</div>
+
+<h2>The withdrawal gate decides the firm, not the evaluation</h2>
+<table>
+<caption>Candidate through each firm's own geometry and own gate, 1,650 trading days</caption>
+<tr><th>Firm</th><th>Grade</th><th class="n">Gate</th><th class="n">Risk</th><th class="n">P(pass)</th><th class="n">P(payout)</th><th class="n">P(ruin)</th></tr>
+<tr><td><strong>FTMO</strong></td><td>PRIMARY_FULL</td><td class="n">1.00%</td><td class="n">0.25%</td><td class="n">0.311</td><td class="n"><strong>0.279</strong></td><td class="n"><strong>0.193</strong></td></tr>
+<tr><td><strong>FTMO</strong></td><td>PRIMARY_FULL</td><td class="n">1.00%</td><td class="n">0.50%</td><td class="n">0.501</td><td class="n"><strong>0.429</strong></td><td class="n">0.542</td></tr>
+<tr><td>FundedNext</td><td>PRIMARY_FULL</td><td class="n">0.50%</td><td class="n">0.25%</td><td class="n">0.300</td><td class="n">0.248</td><td class="n">0.752</td></tr>
+<tr><td>Topstep</td><td>PRIMARY_FULL</td><td class="n">0.75%</td><td class="n">0.25%</td><td class="n">0.204</td><td class="n">0.149</td><td class="n">0.851</td></tr>
+<tr><td><strong>Apex</strong></td><td>SNIPPET_ONLY</td><td class="n"><strong>4.20%</strong></td><td class="n">0.25%</td><td class="n">0.300</td><td class="n"><strong>0.123</strong></td><td class="n">0.877</td></tr>
+<tr><td><strong>MyFundedFutures</strong></td><td>PRIMARY_FULL</td><td class="n"><strong>4.20%</strong></td><td class="n">0.25%</td><td class="n">0.300</td><td class="n"><strong>0.123</strong></td><td class="n">0.877</td></tr>
+</table>
+
+<p>Apex, MyFundedFutures, FundedNext and Tradeify share an identical
+evaluation and pass at an identical <span class="num">0.300</span>.
+Their payout probabilities differ by a factor of two — 0.123 against
+0.248 — entirely because two require 4.2% of the account before a first
+withdrawal and two require 0.5%. <strong>Any firm comparison that stops
+at the pass rate is comparing the wrong number.</strong></p>
+
+<p>And ruin is high everywhere. The best cell still loses the account
+19% of the time; every other cell is between 54% and 91%.</p>
+
+<div class="verdict">
+  <p class="kicker">Against the brief's own seven criteria</p>
+  <h2>The information is convertible. The conversion costs more than it yields.</h2>
+  <p>Friction turned out to be <strong>half</strong> what P819 assumed,
+  a structure was found that <strong>does</strong> rise with predicted
+  magnitude, and the selection filter triples gross R at t&nbsp;=&nbsp;5.90.
+  All three are real. The candidate still nets
+  <strong>+0.0109&nbsp;R at t&nbsp;=&nbsp;1.43</strong>, and breaks even at
+  <strong>0.50 basis points</strong> of spread against a measured median
+  of 0.331.</p>
+  <div class="vgrid">
+    <div class="vrow"><div class="l">1 · OOS POSITIVE</div><div class="b"><strong>Pass.</strong> +0.0109 R on 11,444 selected sessions.</div></div>
+    <div class="vrow"><div class="l">2 · CONTROLS</div><div class="b"><strong>Fail.</strong> Gross clears every attack at t ≥ 4.30 across 21 refits; net clears t = 2 in 2 of 21.</div></div>
+    <div class="vrow"><div class="l">3 · SIGNAL &gt; FRICTION</div><div class="b"><strong>Pass, marginally.</strong> Signal-to-friction 1.32.</div></div>
+    <div class="vrow"><div class="l">4 · TRANSFERS</div><div class="b"><strong>Partial.</strong> Gross t 5.0–6.6 holding out any of the ten deepest; net t 0.80–2.37.</div></div>
+    <div class="vrow"><div class="l">5 · PAYOUT</div><div class="b"><strong>Pass.</strong> 0.279 at FTMO, 0.25% risk.</div></div>
+    <div class="vrow"><div class="l">6 · STABLE</div><div class="b"><strong>Fail.</strong> Net positive in 11 of 11 years, significant in 1.</div></div>
+    <div class="vrow"><div class="l">7 · PATH TO PAYOUT</div><div class="b"><strong>Partial.</strong> 84 trading days, and a 19% chance of losing the account first.</div></div>
+  </div>
+  <p style="margin-top:26px"><strong>Three of seven. The brief requires
+  all seven, so this is research, not a deployment.</strong></p>
+</div>
+
+<h2>The answer to the question the brief ends on</h2>
+<p><em>If direction contains no information but magnitude does, what is
+the optimal way to convert that information into funded-account
+payouts?</em></p>
+
+<p><strong>Not a structure. A stop width.</strong> Across 216 parameter
+cells and 43 quarters the stop-width axis moves signal-to-friction by
+0.67 and every other axis by less than 0.17, because round-trip cost in
+R is entry ÷ stop width ÷ 10⁴ — so the stop is simultaneously the risk
+parameter and the cost parameter, and it is the only lever in the grid
+that moves both.</p>
+
+<p>The synthetic straddle is the structure that converts the
+information, and it is not the structure that converts it into money.
+Those turn out to be different questions with different answers.</p>
+
+<table>
+<caption>The highest-value next measurement, by a wide margin</caption>
+<tr><th>Unknown</th><th>Why it dominates</th></tr>
+<tr><td><strong>The spread on the FX pairs</strong></td><td>The candidate breaks even at 0.50 bp. The measured median on the six instruments with one-second data is 0.331 bp. <strong>None of the ten deepest instruments in the panel has any one-second data</strong>, and they are all FX. One fetch answers it.</td></tr>
+<tr><td>Stop widths beyond 2.0 ranges</td><td>The marginal is still rising at the edge of the grid. One sweep brackets it.</td></tr>
+<tr><td>Realised fills at minimum size</td><td>The only measurement no backtest produces. P819 asked for it; it is still the thing that would settle the verdict.</td></tr>
+</table>
+
+<footer>
+  <p>P820 · Project Aurum. Full evidence in
+  <span class="num">docs/evidence/p820/00-expansion.md</span>;
+  machine-readable in <span class="num">p820_atlas.json</span>.</p>
+  <p>71,802 sessions across 37 instruments, 2016–2026, plus a one-second
+  archive of 1,186 sessions across six instruments. Every result is out
+  of sample on a rolling origin.</p>
+</footer>
+</div>
