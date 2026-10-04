@@ -1,0 +1,443 @@
+<title>The Conversion Arithmetic</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: a single-column research ledger; figures set in mono so every
+   column of R values lines up, prose set in serif, one brass accent. */
+:root{
+  --paper:#F6F7F7; --ink:#16191C; --muted:#5C6469; --rule:#DCDFE0;
+  --card:#FFFFFF; --brass:#9A6F14; --pass:#2C6E54; --fail:#A83F29;
+  --grid:#E6E9EA;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"Source Serif 4",Georgia,serif;
+  --data:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#121517; --ink:#E8EAEA; --muted:#949CA1; --rule:#2A2F33;
+  --card:#191D20; --brass:#D6A741; --pass:#5FB38D; --fail:#E0745A;
+  --grid:#242A2E; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#121517; --ink:#E8EAEA; --muted:#949CA1; --rule:#2A2F33;
+  --card:#191D20; --brass:#D6A741; --pass:#5FB38D; --fail:#E0745A;
+  --grid:#242A2E; color-scheme:dark;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:17px;line-height:1.62;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-block:56px 80px;
+  padding-left:20px;padding-right:20px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;
+  line-height:1.12;margin:0}
+h1{font-size:clamp(2.5rem,7vw,4rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);margin-top:4px}
+h3{font-size:1.15rem;font-family:var(--body);font-weight:600;
+  letter-spacing:-.01em}
+p{margin:0;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:.7rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--brass);font-weight:500}
+.lede{font-size:1.2rem;color:var(--muted);max-width:60ch}
+section{display:flex;flex-direction:column;gap:18px;
+  padding-block:40px;border-top:1px solid var(--rule)}
+header{display:flex;flex-direction:column;gap:16px;padding-bottom:36px}
+.stack{display:flex;flex-direction:column;gap:12px}
+/* the thesis block: three numbers that add to zero */
+.sum{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:26px 22px;font-family:var(--data);font-size:.95rem;
+  display:flex;flex-direction:column;gap:9px;
+  font-variant-numeric:tabular-nums}
+.sum .row{display:flex;justify-content:space-between;gap:18px;
+  align-items:baseline}
+.sum .row span:first-child{color:var(--muted)}
+.sum .row.total{border-top:1px solid var(--rule);padding-top:11px;
+  margin-top:3px;font-weight:600;font-size:1.05rem}
+.sum .pos{color:var(--pass)}.sum .neg{color:var(--fail)}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;
+  background:var(--card)}
+table{border-collapse:collapse;width:100%;font-family:var(--data);
+  font-size:.8rem;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:14px 16px 0;font-family:var(--body);
+  font-size:.92rem;color:var(--muted)}
+th,td{padding:8px 14px;text-align:right;white-space:nowrap;
+  border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:500;color:var(--muted);font-size:.7rem;
+  letter-spacing:.07em;text-transform:uppercase;
+  border-bottom:1px solid var(--rule)}
+tbody tr:last-child td{border-bottom:none}
+tr.mark td{background:color-mix(in srgb,var(--brass) 9%,transparent);
+  font-weight:600}
+.pos{color:var(--pass)}.neg{color:var(--fail)}
+.note{font-size:.95rem;color:var(--muted);max-width:64ch}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{font-size:.9rem;color:var(--muted);max-width:64ch}
+svg{display:block;width:100%;height:auto;max-width:100%}
+ol,ul{margin:0;padding-left:1.3em;max-width:64ch}
+li{margin-bottom:9px}
+.crit{list-style:none;padding:0;display:flex;flex-direction:column;gap:0}
+.crit li{display:flex;gap:14px;align-items:baseline;margin:0;
+  padding:11px 0;border-bottom:1px solid var(--grid)}
+.crit li:last-child{border-bottom:none}
+.tag{font-family:var(--data);font-size:.66rem;letter-spacing:.09em;
+  font-weight:600;padding:3px 7px;border-radius:2px;flex-shrink:0;
+  min-width:46px;text-align:center}
+.tag.p{color:var(--pass);border:1px solid var(--pass)}
+.tag.f{color:var(--fail);border:1px solid var(--fail);
+  background:color-mix(in srgb,var(--fail) 10%,transparent)}
+.crit .what{flex:1;min-width:0}
+.crit .val{font-family:var(--data);font-size:.8rem;color:var(--muted);
+  font-variant-numeric:tabular-nums}
+.verdict{font-family:var(--display);font-size:clamp(1.5rem,4.4vw,2rem);
+  line-height:1.25;max-width:22ch}
+.kicker{font-family:var(--data);font-size:.74rem;color:var(--muted);
+  letter-spacing:.04em}
+footer{border-top:1px solid var(--rule);padding-top:26px;margin-top:44px;
+  font-size:.85rem;color:var(--muted);display:flex;
+  flex-direction:column;gap:7px}
+footer code{font-family:var(--data);font-size:.8rem}
+@media (max-width:460px){body{font-size:16px}.wrap{padding-block:36px 56px}
+  th,td{padding:7px 10px}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Aurum · P822 · Probability Conversion Engine</div>
+  <h1>The conversion arithmetic</h1>
+  <p class="lede">P821 built a calibrated forecast and declined every one of
+  60,608 sessions. P822 asks what stands between a forecast and a payout.
+  One number answers it, and it is not an information number.</p>
+</header>
+
+<section>
+  <div class="eyebrow">The finding</div>
+  <h2>Information worth 2.13 points of R meets a bill for 2.53</h2>
+  <p>On instruments the model never saw, in periods it never saw, selecting
+  the top quartile of sessions lifts the result by a real and measurable
+  amount. It is not enough to cover the cost of acting on it.</p>
+  <div class="sum">
+    <div class="row"><span>selection lift, instruments and periods never seen</span><span class="pos">+0.02132 R</span></div>
+    <div class="row"><span>effective spread, crossed twice</span><span class="neg">&minus;0.01513 R</span></div>
+    <div class="row"><span>what a stop order pays past its level</span><span class="neg">&minus;0.01013 R</span></div>
+    <div class="row total"><span>what is left</span><span>+0.00090 R &nbsp;<span style="font-weight:400;color:var(--muted)">(t +0.09)</span></span></div>
+  </div>
+  <p class="note">The information is real: a within-instrument permutation of
+  the model&rsquo;s ranking, 200 draws, puts it at p&nbsp;=&nbsp;0.0050. It
+  transfers. It sorts good sessions from bad. It sorts them to exactly zero.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q0 · The identity</div>
+  <h2>A decomposition that closes to the last digit</h2>
+  <p>Built as a telescoping chain of nested populations, so it closes by
+  construction, with the residual computed and printed rather than absorbed.
+  Every level is mean R per trade.</p>
+  <div class="tw"><table>
+    <caption>Gross +0.05460 &minus; spread 0.01836 &minus; stop gap 0.01013 = +0.02611 implied, against +0.02611 observed. Residual +0.00000.</caption>
+    <thead><tr><th>link</th><th>n</th><th>gross R</th><th>t</th><th>step</th><th>net R</th><th>net t</th></tr></thead>
+    <tbody>
+      <tr><td>coin flip, pooled trades</td><td>71,776</td><td class="neg">&minus;0.00709</td><td>&minus;2.41</td><td></td><td class="neg">&minus;0.04008</td><td>&minus;13.62</td></tr>
+      <tr><td>the side that broke</td><td>48,608</td><td class="pos">+0.01265</td><td>+3.47</td><td>+0.01974</td><td class="neg">&minus;0.01936</td><td>&minus;5.31</td></tr>
+      <tr class="mark"><td>model&rsquo;s top quartile</td><td>11,452</td><td class="pos">+0.04561</td><td>+5.98</td><td>+0.03296</td><td class="pos">+0.01683</td><td>+2.21</td></tr>
+      <tr><td>best state within it</td><td>1,392</td><td class="pos">+0.05460</td><td>+2.47</td><td>+0.00899</td><td class="pos">+0.02611</td><td>+1.18</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="eyebrow">The error this chain made first</div>
+  <h2>A null with a t of 47 is not a null</h2>
+  <p>The coin-flip baseline forced both sides of every session, then averaged
+  the two within each session and averaged those session numbers equally. It
+  read <strong>+0.12982&nbsp;R at t&nbsp;+47.48</strong>. A session offers a
+  second side only if price came back to the other edge, so the number of
+  sides is an outcome, not a property of the session.</p>
+  <div class="tw"><table>
+    <thead><tr><th>population</th><th>mean R</th><th>t</th><th>n</th></tr></thead>
+    <tbody>
+      <tr><td>sessions offering one side</td><td class="pos">+0.49361</td><td>+188.82</td><td>38,155</td></tr>
+      <tr><td>sessions offering two</td><td class="neg">&minus;0.29039</td><td>&minus;141.97</td><td>33,208</td></tr>
+      <tr><td>&mdash; the edge touched first</td><td class="neg">&minus;0.55265</td><td>&minus;145.45</td><td>33,208</td></tr>
+      <tr><td>&mdash; the edge touched second</td><td class="neg">&minus;0.02814</td><td>&minus;6.82</td><td>33,208</td></tr>
+      <tr class="mark"><td>a flip committed before the session</td><td>&minus;0.00344</td><td>&minus;1.00</td><td>52,201</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Equal-per-session weighting pays the null for trending days.
+  Pooled per trade the same rule reads &minus;0.00709. The last row is what a
+  null looks like.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q1 · Where the missing points are</div>
+  <h2>The required edge is exactly half the cost</h2>
+  <p>For a symmetric &plusmn;1R barrier, expected net is 2p&nbsp;&minus;&nbsp;1&nbsp;&minus;&nbsp;c,
+  so breakeven sits at p&nbsp;=&nbsp;(1&nbsp;+&nbsp;c)&nbsp;/&nbsp;2. None of the
+  required premium is anything but friction.</p>
+  <div class="tw"><table>
+    <thead><tr><th>link</th><th>n</th><th>win %</th><th>needs %</th><th>gap</th></tr></thead>
+    <tbody>
+      <tr><td>coin flip, pooled trades</td><td>71,776</td><td>49.15</td><td>51.65</td><td class="neg">+2.50</td></tr>
+      <tr><td>the side that broke</td><td>48,608</td><td>50.30</td><td>51.60</td><td class="neg">+1.30</td></tr>
+      <tr class="mark"><td>model&rsquo;s top quartile</td><td>11,452</td><td>52.17</td><td>51.44</td><td class="pos">&minus;0.74</td></tr>
+      <tr><td>best state within it</td><td>1,392</td><td>52.23</td><td>51.42</td><td class="pos">&minus;0.80</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">P821&rsquo;s 1.4-point gap is the second row. The model closes
+  it and crosses, with 0.74 points to spare. Of the cost, 69.1% is spread.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q8, Q12 · Friction</div>
+  <h2>Breakeven at 1.48&times; the measured spread</h2>
+  <figure>
+  <svg viewBox="0 0 720 300" role="img" aria-label="Net R per trade against spread multiple, crossing zero at 1.48 times the measured spread.">
+    <g stroke="var(--grid)" stroke-width="1">
+      <line x1="70" y1="54.4" x2="690" y2="54.4"/>
+      <line x1="70" y1="152.2" x2="690" y2="152.2"/>
+      <line x1="70" y1="201.1" x2="690" y2="201.1"/>
+    </g>
+    <line x1="70" y1="103.3" x2="690" y2="103.3" stroke="var(--muted)" stroke-width="1.25"/>
+    <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)" text-anchor="end">
+      <text x="62" y="58">+0.02</text><text x="62" y="107">0</text>
+      <text x="62" y="156">&#8722;0.02</text><text x="62" y="205">&#8722;0.04</text>
+    </g>
+    <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)" text-anchor="middle">
+      <text x="70" y="270">0</text><text x="194" y="270">1</text>
+      <text x="318" y="270">2</text><text x="442" y="270">3</text>
+      <text x="566" y="270">4</text><text x="690" y="270">5</text>
+      <text x="380" y="290" font-size="11.5">spread, as a multiple of the measured effective spread</text>
+    </g>
+    <g stroke="var(--grid)" stroke-width="1">
+      <line x1="70" y1="250" x2="690" y2="250"/>
+    </g>
+    <line x1="253.5" y1="30" x2="253.5" y2="250" stroke="var(--brass)" stroke-width="1.25" stroke-dasharray="4 4"/>
+    <text x="261" y="44" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--brass)" font-weight="600">breakeven 1.48&#215;</text>
+    <polyline points="70,48.5 132,67 194,85.5 256,104 318,122.4 442,159.4 690,233.4"
+      fill="none" stroke="var(--brass)" stroke-width="2.25"/>
+    <g fill="var(--brass)">
+      <circle cx="70" cy="48.5" r="3.5"/><circle cx="132" cy="67" r="3.5"/>
+      <circle cx="194" cy="85.5" r="3.5"/><circle cx="256" cy="104" r="3.5"/>
+      <circle cx="318" cy="122.4" r="3.5"/><circle cx="442" cy="159.4" r="3.5"/>
+      <circle cx="690" cy="233.4" r="3.5"/>
+    </g>
+    <circle cx="194" cy="85.5" r="6.5" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+    <text x="203" y="81" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--ink)" font-weight="600">measured: +0.00731</text>
+    <text x="14" y="26" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--muted)">net R per trade</text>
+  </svg>
+  <figcaption>Net falls linearly in the spread because cost enters the net
+  linearly, so breakeven can be solved rather than searched. In sample the
+  edge survives a spread 48% worse than measured. Out of sample the headroom
+  is 5.9% of one spread.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">Q2 · Geometry</div>
+  <h2>None of 144 stop and target cells is net positive</h2>
+  <p>Nine stop widths, eight targets, two bases. Zero net positive, zero
+  clearing t&nbsp;=&nbsp;2. The shape matches the analytical prediction
+  exactly: for a &plusmn;kR barrier, net &asymp; (2p&nbsp;&minus;&nbsp;1)&nbsp;&minus;&nbsp;c/k,
+  so cost falls as 1/stop and the widest stops come closest &mdash; but a
+  wider stop cannot manufacture p&nbsp;&gt;&nbsp;0.5.</p>
+  <div class="tw"><table>
+    <thead><tr><th>basis</th><th>stop</th><th>gross</th><th>cost</th><th>net</th><th>t</th></tr></thead>
+    <tbody>
+      <tr><td>range</td><td>0.25</td><td class="neg">&minus;0.55160</td><td>0.18678</td><td class="neg">&minus;0.73838</td><td>&minus;229.68</td></tr>
+      <tr><td>range</td><td>0.50</td><td class="neg">&minus;0.16876</td><td>0.09339</td><td class="neg">&minus;0.26215</td><td>&minus;71.13</td></tr>
+      <tr><td>range</td><td>0.75</td><td class="neg">&minus;0.02969</td><td>0.06226</td><td class="neg">&minus;0.09195</td><td>&minus;25.48</td></tr>
+      <tr class="mark"><td>ATR</td><td>4.00</td><td class="pos">+0.00127</td><td>0.00318</td><td class="neg">&minus;0.00191</td><td>&minus;4.22</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">At the tight end the structure is catastrophically negative
+  <em>gross</em> &mdash; stopped out by the range&rsquo;s own noise, not merely
+  expensive. At the wide end it becomes 100% flat-at-close exits: the best cell
+  in the grid is one that has stopped being a breakout trade at all.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q4 · Waiting</div>
+  <h2>The retest destroys 0.060 R per trade</h2>
+  <div class="tw"><table>
+    <thead><tr><th>rule</th><th>net R</th><th>t</th><th>vs. entering now</th></tr></thead>
+    <tbody>
+      <tr><td>enter on the break</td><td>&minus;0.02439</td><td>&minus;8.17</td><td></td></tr>
+      <tr><td>wait 3 bars</td><td>&minus;0.02171</td><td>&minus;7.45</td><td class="pos">+0.00268</td></tr>
+      <tr><td>wait 12 bars</td><td>&minus;0.02464</td><td>&minus;9.24</td><td class="neg">&minus;0.00025</td></tr>
+      <tr class="mark"><td>wait for a retest of the edge</td><td>&minus;0.08457</td><td>&minus;29.62</td><td class="neg">&minus;0.06018</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The best delay is worth +0.0027 R against a 0.034 R bill.
+  The retest figure flatters the rule: the 5% of sessions that never retest are
+  counted at zero, which is better than the rule&rsquo;s own mean.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q3, Q5 · The boundary and the pot</div>
+  <h2>The whole monetisable pot is 101 R</h2>
+  <div class="tw"><table>
+    <caption>Nine years, 27 instruments. Net per trade rises monotonically as selection tightens; total R peaks at the top quartile. No band clears t = 2.</caption>
+    <thead><tr><th>keep top</th><th>n</th><th>net R</th><th>t</th><th>total R</th></tr></thead>
+    <tbody>
+      <tr><td>2%</td><td>1,020</td><td class="pos">+0.03943</td><td>+1.61</td><td>+40.2</td></tr>
+      <tr><td>5%</td><td>2,715</td><td class="pos">+0.02943</td><td>+1.94</td><td>+79.9</td></tr>
+      <tr><td>10%</td><td>5,447</td><td class="pos">+0.01415</td><td>+1.32</td><td>+77.1</td></tr>
+      <tr class="mark"><td>25%</td><td>13,849</td><td class="pos">+0.00731</td><td>+1.08</td><td>+101.2</td></tr>
+      <tr><td>50%</td><td>27,984</td><td class="neg">&minus;0.00377</td><td>&minus;0.82</td><td>&minus;105.4</td></tr>
+      <tr><td>100%</td><td>55,362</td><td class="neg">&minus;0.01836</td><td>&minus;5.48</td><td>&minus;1016.5</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw"><table>
+    <caption>Value of information, measured in net R rather than in IC, by fitting each family alone. Liquidity supplies 48 of the 91 columns and the least value of any family.</caption>
+    <thead><tr><th>family</th><th>cols</th><th>IC</th><th>net</th><th>value</th></tr></thead>
+    <tbody>
+      <tr class="mark"><td>calendar</td><td>16</td><td>+0.0379</td><td class="pos">+0.00400</td><td>+0.02515</td></tr>
+      <tr><td>overnight</td><td>10</td><td>+0.0419</td><td class="neg">&minus;0.00244</td><td>+0.01872</td></tr>
+      <tr><td>microstructure</td><td>7</td><td>+0.0259</td><td class="neg">&minus;0.01170</td><td>+0.00945</td></tr>
+      <tr><td>volatility</td><td>10</td><td>+0.0528</td><td class="neg">&minus;0.01225</td><td>+0.00890</td></tr>
+      <tr><td>liquidity</td><td>48</td><td>+0.0366</td><td class="neg">&minus;0.01602</td><td>+0.00513</td></tr>
+      <tr><td>everything</td><td>91</td><td>+0.0562</td><td class="pos">+0.00731</td><td>+0.02846</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="eyebrow">Q6 · What it rests on</div>
+  <h2>No single instrument carries the result</h2>
+  <div class="tw"><table>
+    <thead><tr><th>asset class</th><th>n</th><th>gross</th><th>net</th><th>t</th><th>band without it</th></tr></thead>
+    <tbody>
+      <tr><td>index</td><td>4,282</td><td>+0.03932</td><td class="pos">+0.01885</td><td>+1.59</td><td>+0.00214</td></tr>
+      <tr><td>energy</td><td>1,703</td><td>+0.02856</td><td class="pos">+0.01249</td><td>+0.59</td><td>+0.00658</td></tr>
+      <tr><td>metal</td><td>4,117</td><td>+0.02188</td><td class="pos">+0.00307</td><td>+0.26</td><td>+0.00910</td></tr>
+      <tr><td>FX</td><td>3,747</td><td>+0.03840</td><td class="neg">&minus;0.00359</td><td>&minus;0.27</td><td>+0.01135</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Dropping any one of 27 instruments leaves the band between
+  +0.00456 (without NAS100/USD) and +0.00858 (without GC.F), against +0.00731
+  for the full set &mdash; a cleaner robustness result than anything earlier in
+  this programme produced. Seven of nine years are positive; 2020 is the worst
+  at &minus;0.02390; there is no monotone decay.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q9&ndash;Q11 · Sizing</div>
+  <h2>Four of the seven sizers are one function</h2>
+  <p>At a &plusmn;1R payoff kelly(p)&nbsp;=&nbsp;2p&nbsp;&minus;&nbsp;1, so Kelly
+  scaled <em>is</em> the edge-proportional rule, and half- and quarter-Kelly
+  differ from it only by a scalar that mean-normalisation removes. The cap
+  binds on 0.40% of trades, and that is the only thing separating the four
+  Kelly-family rows. Fractional Kelly and risk-per-trade are one lever, not
+  two.</p>
+  <div class="tw"><table>
+    <caption>All at FTMO, 1% risk, every sizer normalised to the same mean size.</caption>
+    <thead><tr><th>sizer</th><th>mean R</th><th>t</th><th>P(pass)</th><th>P(payout)</th><th>P(ruin)</th></tr></thead>
+    <tbody>
+      <tr><td>flat</td><td>+0.00731</td><td>+1.08</td><td>36.2%</td><td>26.67%</td><td>73.3%</td></tr>
+      <tr><td>volatility</td><td>+0.00700</td><td>+0.98</td><td>35.1%</td><td>25.55%</td><td>74.5%</td></tr>
+      <tr class="mark"><td>edge-proportional / Kelly</td><td>+0.01256</td><td>+1.61</td><td>39.5%</td><td>29.33%</td><td>70.7%</td></tr>
+      <tr><td>drawdown-aware</td><td>+0.00530</td><td>+0.60</td><td>36.5%</td><td>27.70%</td><td>72.3%</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="eyebrow">Q13 · The payout tree</div>
+  <h2>A 36% chance of a withdrawal against a 62% chance of ruin</h2>
+  <div class="tw"><table>
+    <caption>Best risk level per firm, flat sizing, 4,000 paths, 7.51 trades per day. Evidence grade is P800&rsquo;s, on the firm&rsquo;s published terms.</caption>
+    <thead><tr><th>firm</th><th>risk</th><th>P(pass)</th><th>P(pay&thinsp;|&thinsp;pass)</th><th>P(payout)</th><th>P(ruin)</th><th>days</th><th>grade</th></tr></thead>
+    <tbody>
+      <tr class="mark"><td>FTMO</td><td>0.50%</td><td>43.0%</td><td>84.4%</td><td>36.33%</td><td class="neg">61.8%</td><td>34</td><td>PRIMARY_FULL</td></tr>
+      <tr><td>FundedNext</td><td>0.25%</td><td>27.2%</td><td>81.4%</td><td>22.15%</td><td class="neg">77.8%</td><td>31</td><td>PRIMARY_FULL</td></tr>
+      <tr><td>Tradeify</td><td>0.25%</td><td>27.2%</td><td>81.4%</td><td>22.15%</td><td class="neg">77.8%</td><td>31</td><td>UNVERIFIED</td></tr>
+      <tr><td>Topstep</td><td>1.25%</td><td>25.4%</td><td>52.3%</td><td>13.28%</td><td class="neg">86.7%</td><td>4</td><td>PRIMARY_FULL</td></tr>
+      <tr><td>Apex</td><td>0.25%</td><td>27.2%</td><td>41.8%</td><td>11.38%</td><td class="neg">88.6%</td><td>49</td><td>SNIPPET_ONLY</td></tr>
+      <tr><td>MyFundedFutures</td><td>0.25%</td><td>27.2%</td><td>41.8%</td><td>11.38%</td><td class="neg">88.6%</td><td>49</td><td>PRIMARY_FULL</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="eyebrow">Q14 · The double holdout</div>
+  <h2>Fit on one set of instruments, applied to another, in a later period</h2>
+  <p>The hardest test this programme has run. Neither the symbol nor the period
+  appears in training.</p>
+  <div class="tw"><table>
+    <thead><tr><th>fold</th><th>train</th><th>test</th><th>selected</th><th>net R</th><th>t</th><th>all test</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>31,742</td><td>7,826</td><td>1,957</td><td class="pos">+0.01540</td><td>+0.88</td><td>&minus;0.01007</td></tr>
+      <tr><td>1</td><td>32,953</td><td>7,283</td><td>1,821</td><td class="neg">&minus;0.01409</td><td>&minus;0.75</td><td>&minus;0.02346</td></tr>
+      <tr><td>2</td><td>33,471</td><td>7,170</td><td>1,793</td><td class="pos">+0.00029</td><td>+0.02</td><td>&minus;0.02863</td></tr>
+      <tr class="mark"><td>pooled</td><td></td><td>22,279</td><td>5,571</td><td class="pos">+0.00090</td><td>+0.09</td><td>&minus;0.02042</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Selection lift on data never seen: <strong>+0.02132</strong>.
+  The engine genuinely sorts good sessions from bad. It sorts them to zero.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q15 · Multiplicity</div>
+  <h2>210 configurations paid for this</h2>
+  <p>144 stop and target cells, 36 firm&nbsp;&times;&nbsp;risk cells, 7
+  selection bands, 7 waiting rules, 7 sizers, 6 feature families, 3 state
+  terciles.</p>
+  <div class="tw"><table>
+    <thead><tr><th>test</th><th>p</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>permutation of the ranking, within instrument</td><td>0.0050</td><td class="pos">survives</td></tr>
+      <tr><td>Bonferroni over the 7 bands it was chosen from</td><td>0.0350</td><td class="pos">survives</td></tr>
+      <tr><td>Bonferroni over all 210 configurations</td><td>1.0000</td><td class="neg">does not</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The selection <em>mechanism</em> is real and survives the
+  multiplicity of the choice actually made. The <em>level</em> it produces does
+  not survive the multiplicity of the whole search &mdash; which is also what
+  the double holdout says directly, and by a more honest route.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q16 · The answer</div>
+  <h2>Can the information discovered be converted into a payout?</h2>
+  <p class="verdict">No &mdash; and the reason is arithmetic, not
+  informational.</p>
+  <ul class="crit">
+    <li><span class="tag p">PASS</span><span class="what">out of sample positive</span><span class="val">+0.00090</span></li>
+    <li><span class="tag f">FAIL</span><span class="what">out of sample significant</span><span class="val">t +0.09</span></li>
+    <li><span class="tag p">PASS</span><span class="what">ranking beats its permutation null</span><span class="val">p 0.0050</span></li>
+    <li><span class="tag p">PASS</span><span class="what">survives the multiplicity it was chosen under</span><span class="val">0.0350</span></li>
+    <li><span class="tag p">PASS</span><span class="what">transfers to unseen instruments and periods</span><span class="val">+0.02132</span></li>
+    <li><span class="tag f">FAIL</span><span class="what">signal exceeds friction with room to spare</span><span class="val">5.9% of a spread</span></li>
+    <li><span class="tag f">FAIL</span><span class="what">payout path without a majority chance of ruin</span><span class="val">P(ruin) 61.8%</span></li>
+  </ul>
+  <p class="kicker">4 of 7 &middot; not deployable</p>
+</section>
+
+<section>
+  <div class="eyebrow">What would change it</div>
+  <h2>Three quantities, in order of how far they would move it</h2>
+  <ol>
+    <li><strong>The spread.</strong> Breakeven is 1.48&times; measured in sample
+    and about 1.06&times; out of sample. Halving the effective spread &mdash;
+    direct market access, resting orders instead of crossing, or an instrument
+    set chosen for cost rather than for edge &mdash; puts the band at roughly
+    +0.0085&nbsp;R per trade, which is a real number.</li>
+    <li><strong>The stop gap</strong>, 0.01013&nbsp;R, 40% of the bill and a
+    pure function of stop <em>width</em> through the burden identity: R lost per
+    basis point = entry&nbsp;/&nbsp;stop&nbsp;width&nbsp;/&nbsp;1e4. The widest
+    stops come closest to breakeven by this mechanism and no other.</li>
+    <li><strong>The forecast</strong>, which would have to roughly double its
+    lift to matter as much as either of the above. Nine years and 71,362
+    sessions of this programme have not doubled it.</li>
+  </ol>
+  <p class="note">The next unit of research effort spent on prediction is worth
+  less than the first basis point taken off the fill.</p>
+</section>
+
+<footer>
+  <div>Panel: 71,802 sessions, 28 instruments, 2018&ndash;2026, five-minute
+  bars. Friction measured in P820 from one-second tape by Roll&rsquo;s
+  estimator. Stop 1.5&times; the opening range, 1R target, 30-minute range,
+  resolved to the session close.</div>
+  <div>Evidence: <code>docs/evidence/p822/00-conversion.md</code> &middot;
+  fifteen atlases in <code>p822_atlas.json</code> &middot; the live engine in
+  <code>apps/core/scripts/research/p822/pce.py</code>.</div>
+  <div>No numpy, scipy, pandas or sklearn.</div>
+</footer>
+</div>
