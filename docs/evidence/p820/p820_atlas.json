@@ -5156,5 +5156,6 @@
    },
    "highest_value_next_measurement": "the spread on the FX pairs that dominate the panel. The candidate breaks even at 0.50 bp; the measured median on the six instruments that have one-second data is 0.331 bp; none of the ten deepest instruments has any. That one unknown is worth more than every remaining modelling question."
   }
- }
+ },
+ "report": "https://claude.ai/artifact/JiUAf89EmWQc8t3fiSfE9C"
 }

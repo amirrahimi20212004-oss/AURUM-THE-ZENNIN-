@@ -1,5 +1,7 @@
 # P820 — Expansion intelligence, friction reality, and the search for monetisable information
 
+**Published report:** https://claude.ai/artifact/JiUAf89EmWQc8t3fiSfE9C
+
 **The question.** P819 ended on verdict C: the auction contains
 information and the information is not economically tradeable. It said
 the binding constraint was friction, and that friction was the one
