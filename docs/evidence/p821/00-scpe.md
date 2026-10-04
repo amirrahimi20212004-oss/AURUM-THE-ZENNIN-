@@ -1,5 +1,7 @@
 # P821 — A state-conditioned probability engine, and what it can honestly say
 
+**Published report:** https://claude.ai/artifact/JNhkyV6geHVohBzN8oNDpB
+
 **The change of objective.** P819 and P820 established that direction
 is unknowable, magnitude is partly knowable, and friction decides the
 economics. P821 stops looking for a setup and asks instead: under what
