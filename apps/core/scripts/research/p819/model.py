@@ -36,7 +36,8 @@ import random
 from math import sqrt
 
 
-def encode(rows, names, *, max_levels: int = 6):
+def encode(rows, names, *, max_levels: int = 6,
+           keep: tuple = ("_", "y_", "t_")):
     """Split the feature list into numeric columns and one-hot indicators.
 
     A categorical cannot be handed to a regression as an integer code
@@ -46,6 +47,13 @@ def encode(rows, names, *, max_levels: int = 6):
     error this milestone is trying not to make. So they are one-hot
     encoded, and the encoding is fitted on the rows given rather than on
     any later block.
+
+    `keep` names the prefixes of the non-feature columns carried through
+    to the encoded rows -- identifiers and targets. It is a parameter
+    rather than a literal because a caller that adds a target under a
+    new prefix gets it silently dropped otherwise, and then every model
+    on it reports "did not run" with no indication of why. P820 lost a
+    run to exactly that.
     """
     numeric, cats = [], []
     for n in names:
@@ -68,7 +76,7 @@ def encode(rows, names, *, max_levels: int = 6):
             for lv in levels:
                 d[f"{n}={lv}"] = (1.0 if str(v) == lv else 0.0) \
                     if v is not None else None
-        d.update({k: r[k] for k in r if k.startswith(("_", "y_"))})
+        d.update({k: r[k] for k in r if k.startswith(keep)})
         out.append(d)
     return out, cols
 
