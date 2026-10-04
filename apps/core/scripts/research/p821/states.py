@@ -33,15 +33,22 @@ from itertools import pairwise
 from math import sqrt
 
 
-def discretise(rows, name, *, levels: int = 3, key="_symbol"):
+def discretise(rows, name, *, levels: int = 3, key="_symbol",
+               fit_rows=None):
     """Quantile levels computed inside each instrument.
 
     Raw thresholds across the panel would encode instrument identity:
     P818 measured ATR spanning a factor of three million here, so a
     global "high volatility" bucket is a list of index futures.
+
+    `fit_rows` takes the cut points from a different population than
+    the one being labelled. P822 needs that: picking a level on the
+    same rows you then report it on is the winner's curse, so the cuts
+    and the pick come from an earlier block and only the labelling
+    happens out of sample. Default None keeps the original behaviour.
     """
     by: dict = {}
-    for r in rows:
+    for r in (rows if fit_rows is None else fit_rows):
         v = r.get(name)
         if v is not None:
             by.setdefault(r[key], []).append(v)
