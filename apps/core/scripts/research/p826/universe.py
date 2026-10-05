@@ -110,7 +110,61 @@ FOMC = {"on_day": -0.15426, "on_day_t": -5.86, "on_day_n": 1213,
         "other_days": 0.01684, "other_t": 3.93, "other_n": 34367,
         "regime_cells": 30, "cells_positive": 25,
         "cells_significantly_negative": 1,
-        "raw_p": 2.3e-09, "bonferroni_30": 7e-08}
+        "raw_p": 2.31e-09, "bonferroni_30": 6.94e-08,
+        "day_shuffle_placebo_p": 0.0025,
+        "day_shuffle_null_p95": 0.00209, "real_gain": 0.00533}
+
+# The candidate, measured on the double holdout: fitted on one set of
+# instruments in the early period, applied to DIFFERENT instruments in
+# the late one.
+MEASURED = {
+    "all 28": {"inst": 28, "n": 22279, "mean": -0.00536, "t": -1.02,
+               "p_payout": 0.3433, "null": 0.3962, "lift": -0.0530,
+               "ruin": 0.640},
+    "no FX": {"inst": 16, "n": 12258, "mean": 0.01341, "t": 1.92,
+              "p_payout": 0.4998, "null": 0.3640, "lift": 0.1358,
+              "ruin": 0.357},
+    "no FOMC": {"inst": 28, "n": 21610, "mean": -0.00204, "t": -0.38,
+                "p_payout": 0.3688, "null": 0.3902, "lift": -0.0215,
+                "ruin": 0.612},
+    "no FX, no FOMC": {"inst": 16, "n": 11885, "mean": 0.01804,
+                       "t": 2.56, "p_payout": 0.5543, "null": 0.3405,
+                       "lift": 0.2138, "ruin": 0.307,
+                       "p_pass": 0.612, "p_withdraw_given_pass": 0.906,
+                       "null_ruin": 0.488, "risk": 0.0025,
+                       "median_days_to_pass": 46,
+                       "median_days_to_payout": 55},
+}
+
+STABILITY = {
+    "leave_one_instrument_range": (0.01475, 0.02021),
+    "drops_turning_negative": 0, "instruments": 16,
+    "worst_drop": {"instrument": "NAS100/USD", "mean": 0.01475,
+                   "t": 2.02},
+    "leave_one_year": {"2023": (0.01848, 2.42), "2024": (0.01404, 1.67),
+                       "2025": (0.01779, 2.11), "2026": (0.02138, 2.65)},
+}
+
+# Ranking instruments by how well they did does not transfer. Third
+# milestone running: P824's cheapest-21 spiked and died, P825's
+# top-10% failed its placebo, and here the whole set-size curve is
+# reported rather than a chosen point.
+RANKED_CURVE = {4: 0.27, 6: -0.95, 8: -1.11, 10: -0.40, 12: -0.51,
+                14: 0.43, 16: 0.96, 18: 1.09, 20: 0.60, 22: 1.35,
+                24: -0.07, 26: -0.54, 28: -1.02}
+
+PLACEBOS = {
+    "universe": {"real": 0.01804, "draws": 24, "null_mean": -0.00107,
+                 "null_p95": 0.01053, "p": 0.0400,
+                 "caveat": "0.0400 is the RESOLUTION FLOOR at 24 "
+                           "draws, (0+1)/(24+1): no draw beat the "
+                           "real value, so the p cannot go lower "
+                           "without more draws. The margin is the "
+                           "better statistic -- +0.01804 against a "
+                           "95th percentile of +0.01053"},
+    "fomc_days": {"real_gain": 0.00533, "null_p95": 0.00209,
+                  "p": 0.0025},
+}
 
 
 def deployable() -> dict:
@@ -131,6 +185,16 @@ def deployable() -> dict:
             "by a 14:00 announcement: -0.15426 R at t -5.86 on 1,213 "
             "trades, the only significantly negative cell of thirty, "
             "surviving Bonferroni over all of them at 7e-08",
+        "measured":
+            "the double holdout gives +0.01804 R at t +2.56 on 11,885 "
+            "trades, P(payout) 55.43% against a 34.05% zero-edge null, "
+            "P(ruin) 30.7% against 48.8%. This is the first result in "
+            "the programme to clear t = 2 out of sample",
+        "stability":
+            "0 of 16 leave-one-instrument-out drops turn it negative "
+            "(+0.01475 to +0.02021) and every leave-one-year-out stays "
+            "positive (+0.01404 to +0.02138), three of four clearing "
+            "t = 2",
         "what_was_NOT_used":
             "no instrument was selected for performance. Both cuts "
             "are structural -- an asset class and a calendar -- so "
