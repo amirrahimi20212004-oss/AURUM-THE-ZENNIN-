@@ -1,0 +1,379 @@
+<title>The Execution Floor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;500;700&family=Spectral:ital,wght@0,300;0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: a feasibility verdict. Grotesque display, serif argument,
+   mono figures, on bone; one indigo accent reserved for the limit. */
+:root{
+  --paper:#F5F4F1; --ink:#15161A; --muted:#5B5D66; --rule:#DCDAD4;
+  --card:#FFFFFF; --accent:#3B3F8F; --pass:#246B4D; --fail:#9E3B2E;
+  --grid:#E6E4DE; --wash:#ECECF4;
+  --display:"Archivo",system-ui,sans-serif;
+  --body:"Spectral",Georgia,serif;
+  --data:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#131317; --ink:#E9E8E4; --muted:#92939C; --rule:#2A2A31;
+  --card:#1A1A20; --accent:#8C92E8; --pass:#58B189; --fail:#DE7764;
+  --grid:#232329; --wash:#1D1D28; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#131317; --ink:#E9E8E4; --muted:#92939C; --rule:#2A2A31;
+  --card:#1A1A20; --accent:#8C92E8; --pass:#58B189; --fail:#DE7764;
+  --grid:#232329; --wash:#1D1D28; color-scheme:dark;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:17px;line-height:1.64;margin:0}
+.wrap{max-width:880px;margin:0 auto;padding-block:56px 80px;
+  padding-left:20px;padding-right:20px}
+h1,h2{font-family:var(--display);font-weight:800;text-wrap:balance;
+  line-height:1.05;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(2.6rem,8vw,4.6rem)}
+h2{font-size:clamp(1.5rem,4vw,2.05rem);font-weight:600}
+p{margin:0;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:.69rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+.lede{font-size:1.18rem;color:var(--muted);max-width:60ch}
+header{display:flex;flex-direction:column;gap:16px;padding-bottom:32px}
+section{display:flex;flex-direction:column;gap:18px;padding-block:38px;
+  border-top:1px solid var(--rule)}
+.verdictbox{background:var(--card);border:1px solid var(--rule);
+  border-top:4px solid var(--accent);padding:26px 24px;
+  display:flex;flex-direction:column;gap:14px}
+.vlabel{font-family:var(--display);font-weight:800;
+  font-size:clamp(1.3rem,3.6vw,1.8rem);letter-spacing:-.02em}
+.eq{font-family:var(--data);font-size:.92rem;display:flex;
+  flex-direction:column;gap:8px;font-variant-numeric:tabular-nums}
+.eq .row{display:flex;justify-content:space-between;gap:16px;
+  align-items:baseline}
+.eq .row span:first-child{color:var(--muted)}
+.eq .row.total{border-top:1px solid var(--rule);padding-top:10px;
+  margin-top:2px;font-weight:700}
+.tw{overflow-x:auto;border:1px solid var(--rule);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-family:var(--data);
+  font-size:.78rem;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:14px 16px 2px;font-family:var(--body);
+  font-size:.92rem;color:var(--muted)}
+th,td{padding:8px 12px;text-align:right;white-space:nowrap;
+  border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:700;color:var(--muted);font-size:.67rem;
+  letter-spacing:.08em;text-transform:uppercase;
+  border-bottom:1px solid var(--rule)}
+tbody tr:last-child td{border-bottom:none}
+tr.mark td{background:var(--wash);font-weight:700}
+.pos{color:var(--pass)}.neg{color:var(--fail)}
+.note{font-size:.95rem;color:var(--muted);max-width:64ch}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{font-size:.9rem;color:var(--muted);max-width:64ch}
+svg{display:block;width:100%;height:auto;max-width:100%}
+ol,ul{margin:0;padding-left:1.3em;max-width:64ch}
+li{margin-bottom:9px}
+.kill{border-left:4px solid var(--fail);padding:14px 18px;
+  background:var(--card);max-width:66ch}
+.kill strong{font-family:var(--display);font-weight:800;
+  text-transform:uppercase;letter-spacing:.03em;font-size:.9rem}
+.keep{border-left:4px solid var(--pass);padding:14px 18px;
+  background:var(--card);max-width:66ch}
+.keep strong{font-family:var(--display);font-weight:800;
+  text-transform:uppercase;letter-spacing:.03em;font-size:.9rem}
+footer{border-top:1px solid var(--rule);padding-top:26px;margin-top:42px;
+  font-size:.85rem;color:var(--muted);display:flex;
+  flex-direction:column;gap:7px}
+footer code{font-family:var(--data);font-size:.78rem}
+@media (max-width:460px){body{font-size:16px}th,td{padding:7px 9px}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Aurum · P824 · Execution Feasibility Programme</div>
+  <h1>The execution floor</h1>
+  <p class="lede">P823 left a gap of +0.00695 R and suggested execution
+  engineering could close it. This asks whether the remaining cost is
+  physically removable. Fifty-nine per cent of it is.</p>
+</header>
+
+<section>
+  <div class="eyebrow">The decision</div>
+  <div class="verdictbox">
+    <div class="vlabel">C &mdash; Cost gap partially removable</div>
+    <div class="eq">
+      <div class="row"><span>double holdout today</span><span>+0.01423 R &nbsp;(t +1.34)</span></div>
+      <div class="row"><span>double holdout at the physical floor</span><span>+0.01831 R &nbsp;(t +1.73)</span></div>
+      <div class="row"><span>what significance requires</span><span>+0.02120 R</span></div>
+      <div class="row total"><span>shortfall at the floor</span><span class="neg">&minus;0.00289 R</span></div>
+    </div>
+    <p class="note" style="margin-top:4px">Driving execution to perfection
+    closes 59% of the gap and stops. The floor is not a budget that can be
+    squeezed harder.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Q12 · The ladder</div>
+  <h2>The curve flattens before it reaches the line</h2>
+  <figure>
+  <svg viewBox="0 0 720 300" role="img" aria-label="Double-holdout t-statistic against execution quality. It rises from 1.34 at today's execution to 1.73 at the physical floor, stopping short of the 2.0 threshold.">
+    <g stroke="var(--grid)" stroke-width="1">
+      <line x1="80" y1="206.25" x2="690" y2="206.25"/>
+      <line x1="80" y1="162.5" x2="690" y2="162.5"/>
+      <line x1="80" y1="118.75" x2="690" y2="118.75"/>
+    </g>
+    <rect x="80" y="75" width="610" height="23.6" fill="var(--fail)" opacity="0.13"/>
+    <line x1="80" y1="250" x2="690" y2="250" stroke="var(--muted)" stroke-width="1.2"/>
+    <line x1="80" y1="75" x2="690" y2="75" stroke="var(--fail)" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <text x="690" y="69" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--fail)" font-weight="700" text-anchor="end">t = 2 required</text>
+    <g font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)" text-anchor="end">
+      <text x="72" y="254">0</text><text x="72" y="210">0.5</text>
+      <text x="72" y="167">1.0</text><text x="72" y="123">1.5</text>
+      <text x="72" y="79">2.0</text>
+    </g>
+    <polyline points="80,132.75 230,124.9 380,115.25 530,105.6 680,98.6"
+      fill="none" stroke="var(--accent)" stroke-width="2.6"/>
+    <g fill="var(--accent)">
+      <circle cx="80" cy="132.75" r="4.5"/><circle cx="230" cy="124.9" r="4.5"/>
+      <circle cx="380" cy="115.25" r="4.5"/><circle cx="530" cy="105.6" r="4.5"/>
+      <circle cx="680" cy="98.6" r="5.5"/>
+    </g>
+    <text x="668" y="92" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--accent)" font-weight="700" text-anchor="end">1.73</text>
+    <text x="92" y="127" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--accent)" font-weight="700">1.34</text>
+    <text x="385" y="90" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--fail)" font-weight="700" text-anchor="middle">shortfall 0.00289 R</text>
+    <g font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)" text-anchor="middle">
+      <text x="80" y="272">0%</text><text x="230" y="272">25%</text>
+      <text x="380" y="272">50%</text><text x="530" y="272">75%</text>
+      <text x="680" y="272">100%</text>
+      <text x="385" y="292" font-size="11.5">execution quality &mdash; 0% is today, 100% is the physical floor</text>
+    </g>
+    <text x="14" y="26" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--muted)">double-holdout t</text>
+  </svg>
+  </figure>
+  <div class="tw"><table>
+    <thead><tr><th>execution quality</th><th>cost R</th><th>holdout</th><th>t</th><th>P(pass)</th><th>P(payout)</th><th>P(ruin)</th></tr></thead>
+    <tbody>
+      <tr><td>0% &mdash; today</td><td>0.01579</td><td>+0.01423</td><td>+1.34</td><td>52.0%</td><td>45.70%</td><td>52.4%</td></tr>
+      <tr><td>25%</td><td>0.01433</td><td>+0.01511</td><td>+1.43</td><td>52.8%</td><td>45.85%</td><td>52.3%</td></tr>
+      <tr><td>50%</td><td>0.01287</td><td>+0.01627</td><td>+1.54</td><td>53.5%</td><td>46.62%</td><td>51.6%</td></tr>
+      <tr><td>75%</td><td>0.01142</td><td>+0.01747</td><td>+1.65</td><td>54.2%</td><td>47.23%</td><td>50.6%</td></tr>
+      <tr class="mark"><td>100% &mdash; the floor</td><td>0.00996</td><td>+0.01831</td><td>+1.73</td><td>54.6%</td><td>47.80%</td><td>50.2%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Perfect execution buys two points of payout probability and
+  leaves the risk of ruin at a coin flip.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q3 · Why the floor is a floor</div>
+  <h2>Resting costs 4.1&times; what it saves</h2>
+  <p>P823 reported passive entry &ldquo;undetermined&rdquo; because the
+  stop-market outcome fell inside its queue bracket. That framing missed the
+  cost that decides it. A resting order at a breakout level does not get a
+  better price on the same trade. It gets a <em>different and worse set of
+  trades</em>: it fills when the break hesitates and misses when it runs.</p>
+  <figure>
+  <svg viewBox="0 0 720 132" role="img" aria-label="Price improvement from resting is plus 0.00343 R; the adverse selection it buys is minus 0.01397 R, more than four times larger.">
+    <line x1="150" y1="14" x2="150" y2="118" stroke="var(--muted)" stroke-width="1"/>
+    <rect x="150" y="24" width="96" height="30" fill="var(--pass)"/>
+    <rect x="150" y="72" width="392" height="30" fill="var(--fail)"/>
+    <text x="142" y="45" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--ink)" text-anchor="end">price improvement</text>
+    <text x="142" y="93" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--ink)" text-anchor="end">adverse selection</text>
+    <text x="256" y="45" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="var(--pass)">+0.00343 R</text>
+    <text x="552" y="93" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="var(--fail)">&#8722;0.01397 R</text>
+  </svg>
+  </figure>
+  <p>The 8.6% of breaks a resting order misses would have returned
+  <strong>+0.13375 R</strong> taken aggressively. The misses are the runs.</p>
+  <div class="tw"><table>
+    <caption>Post-fill drift from the fill price, in R. Negative means picked off.</caption>
+    <thead><tr><th>horizon</th><th>1s</th><th>5s</th><th>10s</th><th>30s</th><th>60s</th></tr></thead>
+    <tbody>
+      <tr><td>drift</td><td class="neg">&minus;0.00777</td><td class="neg">&minus;0.00976</td><td class="neg">&minus;0.01053</td><td class="neg">&minus;0.01313</td><td class="neg">&minus;0.01624</td></tr>
+      <tr><td>t</td><td>&minus;8.23</td><td>&minus;7.95</td><td>&minus;6.77</td><td>&minus;6.12</td><td>&minus;5.32</td></tr>
+    </tbody>
+  </table></div>
+  <div class="keep">
+    <strong>Survives</strong>
+    <p style="margin-top:8px">This needs no order book: the selection effect
+    is the <em>same aggressive rule</em> measured over all breaks and then
+    over the subset a resting order would have caught. It holds across a year
+    split (&minus;0.01718 in 2025, &minus;0.01134 in 2026), across every
+    leave-one-instrument-out (&minus;0.01742 to &minus;0.00761, never
+    positive), and beats a placebo at <strong>p = 0.0030</strong>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Q7 · The cost nobody charged</div>
+  <h2>Commission is 132% of the spread on ES</h2>
+  <p>No milestone from P813 to P823 charged commission. At 1% risk on a
+  50,000 account the position is two or three micro contracts, and the round
+  turn on those is not a rounding error.</p>
+  <div class="tw"><table>
+    <thead><tr><th>instrument</th><th>contracts</th><th>$ round turn</th><th>R</th><th>vs spread</th></tr></thead>
+    <tbody>
+      <tr class="mark"><td>ES</td><td>2.61</td><td>3.27</td><td>0.00654</td><td>132%</td></tr>
+      <tr><td>GC</td><td>1.42</td><td>1.77</td><td>0.00355</td><td>72%</td></tr>
+      <tr><td>NQ</td><td>0.99</td><td>1.24</td><td>0.00248</td><td>50%</td></tr>
+      <tr><td>SI</td><td>0.47</td><td>0.58</td><td>0.00117</td><td>24%</td></tr>
+      <tr><td>SPY / QQQ</td><td>&mdash;</td><td>0.00</td><td>0.00000</td><td>0%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw"><table>
+    <caption>It is the one cost no execution engineering touches: a tighter venue, a better fill and a wider stop all leave a fixed fee per contract untouched.</caption>
+    <thead><tr><th>venue floor</th><th>R per trade</th></tr></thead>
+    <tbody>
+      <tr><td>retail CFD / ETF &mdash; no commission</td><td>0.00470</td></tr>
+      <tr><td>institutional futures</td><td>0.00566</td></tr>
+      <tr><td>retail micro futures</td><td>0.00813</td></tr>
+      <tr class="mark"><td>prop firm futures</td><td>0.01293</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">A prop-firm futures account &mdash; the entire point of this
+  programme &mdash; cannot execute below 0.01293 R, against a current panel
+  cost of 0.01579 R.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q6 · Refuted by its own neighbourhood</div>
+  <h2>Twenty-one instruments is a spike, not a plateau</h2>
+  <p>Choosing the cheapest 21 instruments on early-period cost &mdash;
+  legitimate, since cost is knowable before the trade &mdash; reaches t +2.02
+  at today's execution. Then the whole curve was run.</p>
+  <figure>
+  <svg viewBox="0 0 720 230" role="img" aria-label="Double-holdout t by instrument-set size. Only the set of 21 clears t equals 2; its neighbours at 22 and 20 reach only 1.22 and 1.11.">
+    <line x1="80" y1="44.5" x2="690" y2="44.5" stroke="var(--fail)" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <text x="690" y="38" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--fail)" font-weight="700" text-anchor="end">t = 2</text>
+    <g fill="var(--muted)" opacity="0.55">
+      <rect x="80" y="92.6" width="44" height="97.4"/>
+      <rect x="140" y="150" width="44" height="40"/>
+      <rect x="200" y="71.5" width="44" height="118.5"/>
+      <rect x="260" y="101.3" width="44" height="88.7"/>
+      <rect x="380" y="109.3" width="44" height="80.7"/>
+      <rect x="440" y="96.9" width="44" height="93.1"/>
+      <rect x="500" y="57" width="44" height="133"/>
+      <rect x="560" y="147.1" width="44" height="42.9"/>
+      <rect x="620" y="62" width="44" height="128"/>
+    </g>
+    <rect x="320" y="43.1" width="44" height="146.9" fill="var(--accent)"/>
+    <line x1="80" y1="190" x2="690" y2="190" stroke="var(--muted)" stroke-width="1.2"/>
+    <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--muted)" text-anchor="middle">
+      <text x="102" y="206">28</text><text x="162" y="206">26</text>
+      <text x="222" y="206">24</text><text x="282" y="206">22</text>
+      <text x="342" y="206" fill="var(--accent)" font-weight="700">21</text>
+      <text x="402" y="206">20</text><text x="462" y="206">18</text>
+      <text x="522" y="206">16</text><text x="582" y="206">14</text>
+      <text x="642" y="206">12</text>
+      <text x="372" y="224">instruments in the universe, cheapest first</text>
+    </g>
+    <g font-family="JetBrains Mono, monospace" font-size="10" fill="var(--muted)" text-anchor="middle">
+      <text x="102" y="86">1.34</text><text x="162" y="144">0.55</text>
+      <text x="222" y="65">1.63</text><text x="282" y="95">1.22</text>
+      <text x="402" y="103">1.11</text><text x="462" y="91">1.28</text>
+      <text x="522" y="51">1.83</text><text x="582" y="141">0.59</text>
+      <text x="642" y="56">1.76</text>
+    </g>
+    <text x="342" y="37" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--accent)" font-weight="700" text-anchor="middle">2.02</text>
+  </svg>
+  </figure>
+  <div class="kill">
+    <strong>Refuted</strong>
+    <p style="margin-top:8px">One instrument either way halves the statistic:
+    22 gives t +1.22, 20 gives t +1.11. Only 1 of 10 sizes clears, and
+    Bonferroni over 10 puts it at <strong>p = 0.43</strong>. Instrument
+    selection does not rescue this.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Q4, Q5, Q8 · The tuning does not survive</div>
+  <h2>Eighty-four configurations, and the best one lost money</h2>
+  <p>Seven stop mechanisms, six entry delays, seven stop locations. Each
+  group's winner looked promising in sample &mdash; a trailing stop at
+  &minus;0.00421 R against &minus;0.01453 for a stop-market, a 30-second delay
+  at +0.00121, a 3.0 ATR stop at +0.00233.</p>
+  <div class="tw"><table>
+    <caption>Chosen on the early period, scored on the late one.</caption>
+    <thead><tr><th>rank</th><th>early</th><th>late</th><th>t</th></tr></thead>
+    <tbody>
+      <tr class="mark"><td>best</td><td class="pos">+0.04341</td><td class="neg">&minus;0.02911</td><td>&minus;1.26</td></tr>
+      <tr><td>2nd</td><td class="pos">+0.04030</td><td class="neg">&minus;0.02011</td><td>&minus;1.13</td></tr>
+      <tr><td>3rd</td><td class="pos">+0.03898</td><td class="neg">&minus;0.03059</td><td>&minus;1.33</td></tr>
+      <tr><td>4th</td><td class="pos">+0.03756</td><td class="neg">&minus;0.01546</td><td>&minus;0.67</td></tr>
+      <tr><td>5th</td><td class="pos">+0.03739</td><td class="neg">&minus;0.01579</td><td>&minus;0.68</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Mean shrinkage &minus;0.06174 R. Every one is a winner's
+  curse.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q1, Q2 · The ledger</div>
+  <h2>Thirteen components, four of them invisible</h2>
+  <div class="tw"><table>
+    <thead><tr><th>component</th><th>grade</th><th>R per trade</th></tr></thead>
+    <tbody>
+      <tr><td>adverse selection</td><td>MEASURABLE</td><td>+0.01397</td></tr>
+      <tr><td>opportunity cost</td><td>MEASURABLE</td><td>+0.01151</td></tr>
+      <tr><td>spread</td><td>MEASURABLE</td><td>+0.00495</td></tr>
+      <tr><td>entry slippage</td><td>MEASURABLE</td><td>+0.00407</td></tr>
+      <tr><td>stop slippage</td><td>MEASURABLE</td><td>+0.00122</td></tr>
+      <tr><td>exit slippage</td><td>MEASURABLE</td><td>+0.00015</td></tr>
+      <tr><td>market impact</td><td>BOUNDED</td><td>carried at 0</td></tr>
+      <tr><td>queue · requote · partial fill · cancellation</td><td>UNAVAILABLE</td><td>&mdash;</td></tr>
+    </tbody>
+  </table></div>
+  <p>The aggressive and passive paths are <em>alternatives</em>; charging both
+  double counts. A trade either crosses the spread or rests and is selected
+  against. Aggressive costs 0.01024 R, passive 0.02205 R.</p>
+  <div class="kill">
+    <strong>Carried at zero as an assumption</strong>
+    <p style="margin-top:8px">Market impact. The position is 0.5&ndash;2.6
+    futures contracts or ~140 SPY shares &mdash; retail size &mdash; but that
+    is 8.7% of one second's median volume on ES and 47% on gold. Volume is not
+    depth, and this programme cannot see depth. It is the one unmeasured term
+    that could still be material.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">The verdict</div>
+  <h2>Why C, and what would move it</h2>
+  <p><strong>Why not B.</strong> The floor is one half-spread in and one
+  half-spread out, and the only way past it &mdash; resting instead of
+  crossing &mdash; costs 4.1&times; what it saves.</p>
+  <p><strong>Why not A.</strong> 59% is not nothing, the selection engine
+  survives every attack at p = 0.0050, and 0.00289 R is smaller than two of
+  the terms P823 corrected. This is a near miss, not a dead end.</p>
+  <h2 style="margin-top:14px;font-size:1.2rem">What would decide it</h2>
+  <ol>
+    <li><strong>Commission</strong>, never charged by any milestone, is
+    0.00823 R at prop-firm rates &mdash; larger than the entire remaining
+    shortfall. Pricing it properly may flip this to A on a futures prop
+    account.</li>
+    <li><strong>The 22 unmeasured instruments</strong> carry the median spread
+    of the six that were measured. Retail CFD spreads are wider, so the cost
+    model is optimistic for 79% of the universe.</li>
+    <li><strong>More out-of-sample evidence.</strong> At the floor's effect
+    size, t = 2 needs about 1.34&times; the holdout trades available. That is
+    time, not research.</li>
+    <li><strong>Order-book data</strong> &mdash; the one measurement that
+    would settle whether any passive execution is viable.</li>
+  </ol>
+  <h2 style="margin-top:14px;font-size:1.2rem">What is not worth doing</h2>
+  <ul>
+    <li>More parameter search on stops, delays and locations.</li>
+    <li>Passive or maker execution. Measured, and it costs 4.1&times; what it
+    saves.</li>
+    <li>More prediction research. The information side has survived every test
+    since P822 and is not the binding constraint.</li>
+  </ul>
+</section>
+
+<footer>
+  <div>Lab: one-second OHLCV, six instruments, 1,194 instrument-days, 11.7M
+  bars. Panel: 71,362 trades, 28 instruments. Thirteen cost components: eight
+  measurable, one bounded, four unavailable.</div>
+  <div>Evidence: <code>docs/evidence/p824/00-feasibility.md</code> &middot;
+  eight atlases in <code>p824_atlas.json</code> &middot; the decision in
+  <code>apps/core/scripts/research/p824/feasibility.py</code>.</div>
+  <div>No numpy, scipy, pandas or sklearn.</div>
+</footer>
+</div>
