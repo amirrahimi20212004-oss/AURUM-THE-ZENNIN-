@@ -1,0 +1,303 @@
+<title>Concentration Is Distributional</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;800&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,600;1,7..72,400&family=Roboto+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: a refutation. Slab display, reading serif, mono figures,
+   on warm stone; one moss accent, and red reserved for what failed. */
+:root{
+  --paper:#F4F3EE; --ink:#1A1A17; --muted:#5F6054; --rule:#DBD9D0;
+  --card:#FFFFFF; --accent:#4F6130; --pass:#2D6A45; --fail:#A33224;
+  --grid:#E5E3DA; --wash:#EBEEE2;
+  --display:"Bitter",Georgia,serif;
+  --body:"Literata",Georgia,serif;
+  --data:"Roboto Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#151612; --ink:#E9E8E1; --muted:#95978A; --rule:#2B2D26;
+  --card:#1C1E18; --accent:#9BB566; --pass:#5FB383; --fail:#E07A68;
+  --grid:#252720; --wash:#1E2219; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#151612; --ink:#E9E8E1; --muted:#95978A; --rule:#2B2D26;
+  --card:#1C1E18; --accent:#9BB566; --pass:#5FB383; --fail:#E07A68;
+  --grid:#252720; --wash:#1E2219; color-scheme:dark;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:17px;line-height:1.66;margin:0}
+.wrap{max-width:880px;margin:0 auto;padding-block:56px 80px;
+  padding-left:20px;padding-right:20px}
+h1,h2{font-family:var(--display);font-weight:800;text-wrap:balance;
+  line-height:1.08;margin:0;letter-spacing:-.018em}
+h1{font-size:clamp(2.4rem,7vw,4rem)}
+h2{font-size:clamp(1.45rem,3.8vw,2rem);font-weight:600}
+p{margin:0;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:.69rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--accent);font-weight:700}
+.lede{font-size:1.18rem;color:var(--muted);max-width:60ch}
+header{display:flex;flex-direction:column;gap:16px;padding-bottom:32px}
+section{display:flex;flex-direction:column;gap:18px;padding-block:38px;
+  border-top:1px solid var(--rule)}
+.tw{overflow-x:auto;border:1px solid var(--rule);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-family:var(--data);
+  font-size:.78rem;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:14px 16px 2px;font-family:var(--body);
+  font-size:.92rem;color:var(--muted)}
+th,td{padding:8px 12px;text-align:right;white-space:nowrap;
+  border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:700;color:var(--muted);font-size:.67rem;
+  letter-spacing:.08em;text-transform:uppercase;
+  border-bottom:1px solid var(--rule)}
+tbody tr:last-child td{border-bottom:none}
+tr.mark td{background:var(--wash);font-weight:700}
+.pos{color:var(--pass)}.neg{color:var(--fail)}
+.note{font-size:.95rem;color:var(--muted);max-width:64ch}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{font-size:.9rem;color:var(--muted);max-width:64ch}
+svg{display:block;width:100%;height:auto;max-width:100%}
+ol,ul{margin:0;padding-left:1.3em;max-width:64ch}
+li{margin-bottom:9px}
+.kill,.keep{padding:14px 18px;background:var(--card);max-width:66ch}
+.kill{border-left:4px solid var(--fail)}
+.keep{border-left:4px solid var(--pass)}
+.kill strong,.keep strong{font-family:var(--display);font-weight:800;
+  text-transform:uppercase;letter-spacing:.03em;font-size:.9rem}
+.kill strong{color:var(--fail)}.keep strong{color:var(--pass)}
+.verdict{font-family:var(--display);font-weight:800;
+  font-size:clamp(1.45rem,4.2vw,2rem);line-height:1.2;max-width:26ch}
+footer{border-top:1px solid var(--rule);padding-top:26px;margin-top:42px;
+  font-size:.85rem;color:var(--muted);display:flex;
+  flex-direction:column;gap:7px}
+footer code{font-family:var(--data);font-size:.78rem}
+@media (max-width:460px){body{font-size:16px}th,td{padding:7px 9px}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Aurum · P825 · Edge Concentration</div>
+  <h1>Concentration is distributional</h1>
+  <p class="lede">If Aurum trades only its strongest opportunities, does the
+  existing edge become sufficient? No &mdash; because the concentration the
+  question assumes belongs to the return distribution, not to the
+  strategy.</p>
+</header>
+
+<section>
+  <div class="eyebrow">The tautology</div>
+  <h2>The most impressive number here is worthless</h2>
+  <p>Ranked by what they actually returned, the top 10% of trades average
+  <strong>+0.991 R</strong> and the bottom 10% <strong>&minus;1.029 R</strong>.
+  A spread of 2.02 R. The ranking is only knowable afterwards, and any
+  heavy-tailed record produces it.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>ex post</th><th>ex ante</th></tr></thead>
+    <tbody>
+      <tr><td>top 10% mean</td><td>+0.99098</td><td>+0.02630 &nbsp;(t +2.42)</td></tr>
+      <tr><td>bottom 10% mean</td><td>&minus;1.02829</td><td>&minus;0.06569 &nbsp;(t &minus;5.94)</td></tr>
+      <tr class="mark"><td>spread</td><td>+2.01927</td><td>+0.09199</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The tradeable spread is <strong>22&times; smaller</strong>.
+  Note the asymmetry: the model identifies bad trades far better than good
+  ones.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q2 · The control</div>
+  <h2>Two curves you cannot tell apart</h2>
+  <figure>
+  <svg viewBox="0 0 720 300" role="img" aria-label="Cumulative profit against share of trades, for the strategy and for a random-direction null. The two curves are almost identical.">
+    <g stroke="var(--grid)" stroke-width="1">
+      <line x1="70" y1="145" x2="690" y2="145"/>
+      <line x1="70" y1="92.5" x2="690" y2="92.5"/>
+      <line x1="70" y1="40" x2="690" y2="40"/>
+    </g>
+    <line x1="70" y1="250" x2="690" y2="250" stroke="var(--muted)" stroke-width="1.2"/>
+    <polyline points="70,250 254,145 347,92.5 421,61 582,40"
+      fill="none" stroke="var(--accent)" stroke-width="3"/>
+    <polyline points="70,250 246,145 335,92.5 409,61 573,40"
+      fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-dasharray="7 4"/>
+    <g fill="var(--accent)">
+      <circle cx="254" cy="145" r="4"/><circle cx="347" cy="92.5" r="4"/>
+      <circle cx="421" cy="61" r="4"/><circle cx="582" cy="40" r="5"/>
+    </g>
+    <g font-family="Roboto Mono, monospace" font-size="11" fill="var(--muted)" text-anchor="end">
+      <text x="62" y="254">0</text><text x="62" y="149">50%</text>
+      <text x="62" y="97">75%</text><text x="62" y="44">100%</text>
+    </g>
+    <g font-family="Roboto Mono, monospace" font-size="11" fill="var(--muted)" text-anchor="middle">
+      <text x="70" y="272">0</text><text x="242" y="272">10%</text>
+      <text x="415" y="272">20%</text><text x="587" y="272">30%</text>
+      <text x="380" y="292">share of trades, best first</text>
+    </g>
+    <text x="596" y="36" font-family="Roboto Mono, monospace" font-size="11.5" fill="var(--accent)" font-weight="700">strategy 49.6%</text>
+    <text x="596" y="54" font-family="Roboto Mono, monospace" font-size="11.5" fill="var(--muted)">null 48.7%</text>
+    <text x="14" y="26" font-family="Roboto Mono, monospace" font-size="11.5" fill="var(--muted)">cumulative profit, share of peak</text>
+  </svg>
+  </figure>
+  <div class="tw"><table>
+    <caption>The null is the same geometry on the same instruments with the direction chosen at random.</caption>
+    <thead><tr><th>share of trades reaching</th><th>strategy</th><th>random side</th></tr></thead>
+    <tbody>
+      <tr><td>50% of the curve's peak</td><td>17.8%</td><td>17.0%</td></tr>
+      <tr><td>75%</td><td>26.8%</td><td>25.6%</td></tr>
+      <tr><td>90%</td><td>34.0%</td><td>32.8%</td></tr>
+      <tr><td>100%</td><td>49.6%</td><td>48.7%</td></tr>
+      <tr class="mark"><td>gini over gains</td><td>0.2589</td><td>0.2761</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The strategy is fractionally <em>less</em> concentrated than
+  no information at all.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q5, Q10 · The decisive test</div>
+  <h2>No band clears significance</h2>
+  <div class="tw"><table>
+    <caption>Fitted on one set of instruments in an early period, applied to different instruments in a later one.</caption>
+    <thead><tr><th>keep</th><th>n</th><th>mean R</th><th>t</th><th>total R</th><th>P(payout)</th><th>P(ruin)</th></tr></thead>
+    <tbody>
+      <tr><td>1%</td><td>222</td><td>+0.04004</td><td>+0.76</td><td>+8.9</td><td>52.23%</td><td>15.3%</td></tr>
+      <tr><td>5%</td><td>1,113</td><td>+0.02175</td><td>+0.93</td><td>+24.2</td><td>48.60%</td><td>31.5%</td></tr>
+      <tr class="mark"><td>10%</td><td>2,227</td><td>+0.03102</td><td>+1.85</td><td>+69.1</td><td>54.17%</td><td>42.3%</td></tr>
+      <tr><td>20%</td><td>4,455</td><td>+0.01507</td><td>+1.27</td><td>+67.1</td><td>49.17%</td><td>41.8%</td></tr>
+      <tr><td>30%</td><td>6,683</td><td>+0.00957</td><td>+0.99</td><td>+64.0</td><td>37.37%</td><td>61.4%</td></tr>
+      <tr><td>100%</td><td>22,279</td><td class="neg">&minus;0.00536</td><td>&minus;1.02</td><td>&minus;119.3</td><td>34.67%</td><td>63.6%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="kill">
+    <strong>Refuted three ways</strong>
+    <p style="margin-top:8px"><strong>Placebo.</strong> Shuffling the ranking
+    <em>within instrument</em> gives a 95th percentile of
+    <strong>+0.03770</strong> against the real +0.03102. <strong>p =
+    0.1247.</strong> Selecting any small slice of a heavy-tailed distribution
+    produces a high mean by chance, and the real selection does not beat
+    it.</p>
+    <p style="margin-top:8px"><strong>Multiplicity.</strong> Seven bands
+    tried; raw p 0.0320, Bonferroni <strong>0.2237</strong>.</p>
+    <p style="margin-top:8px"><strong>Stability.</strong> Leave-one-year-out
+    moves the band between +0.01682 and +0.04149.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">A correction to the whole programme</div>
+  <h2>Every payout figure since P816 was quoted without a null</h2>
+  <p>A funded-account challenge is close to symmetric &mdash; 10% profit
+  against 10% maximum drawdown &mdash; and a driftless series with the same
+  variance clears it often. Measured by shifting the daily returns to exactly
+  zero mean:</p>
+  <div class="tw"><table>
+    <thead><tr><th>policy</th><th>P(payout)</th><th>zero-edge null</th><th>lift</th></tr></thead>
+    <tbody>
+      <tr><td>keep all</td><td>34.67%</td><td>39.97%</td><td class="neg">&minus;5.30%</td></tr>
+      <tr><td>keep top 30%</td><td>37.37%</td><td>31.87%</td><td class="pos">+5.50%</td></tr>
+      <tr><td>keep top 10%</td><td>54.17%</td><td>38.33%</td><td class="pos">+15.83%</td></tr>
+      <tr><td>keep top 1%</td><td>52.23%</td><td>25.13%</td><td class="pos">+27.10%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><strong>The null is 25&ndash;40%.</strong> P822's 36.33% and
+  P824's 45.70% were mostly barrier geometry. Read as a lift, trading
+  everything is negative. A second correction: P(payout) was always computed
+  by resampling observed days, which treats the measured edge as certain;
+  integrating over its sampling distribution instead moves it 0.3&ndash;3.6
+  points.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q4 · Where it actually comes from</div>
+  <h2>FX is 47% of the panel and loses 815 R</h2>
+  <figure>
+  <svg viewBox="0 0 720 150" role="img" aria-label="Total net R by asset class. FX loses 815 R; index gains 253, metal 131, energy 17.">
+    <line x1="420" y1="18" x2="420" y2="142" stroke="var(--muted)" stroke-width="1"/>
+    <rect x="90" y="28" width="330" height="20" fill="var(--fail)"/>
+    <rect x="420" y="58" width="102.3" height="20" fill="var(--accent)"/>
+    <rect x="420" y="88" width="53.1" height="20" fill="var(--accent)" opacity="0.75"/>
+    <rect x="420" y="118" width="6.7" height="20" fill="var(--accent)" opacity="0.5"/>
+    <g font-family="Roboto Mono, monospace" font-size="12" fill="var(--ink)">
+      <text x="95" y="43" fill="#FFFFFF" font-weight="700">FX &nbsp;&minus;815.0 R &nbsp;(t &minus;5.51, 33,287 trades)</text>
+      <text x="528" y="73" font-weight="700">index +252.6 &nbsp;(t +2.64)</text>
+      <text x="479" y="103">metal +131.1 &nbsp;(t +1.37)</text>
+      <text x="433" y="133">energy +16.6 &nbsp;(t +0.23)</text>
+    </g>
+  </svg>
+  </figure>
+</section>
+
+<section>
+  <div class="eyebrow">What survived</div>
+  <h2>The edge is in the universe, not in the trades</h2>
+  <p>One pre-specified hypothesis, decided before the holdout was touched:
+  drop FX. No trade-level selection at all.</p>
+  <div class="tw"><table>
+    <thead><tr><th>universe</th><th>n held out</th><th>mean R</th><th>t</th></tr></thead>
+    <tbody>
+      <tr><td>all 28</td><td>22,279</td><td class="neg">&minus;0.00536</td><td>&minus;1.02</td></tr>
+      <tr class="mark"><td>no FX</td><td>12,258</td><td class="pos">+0.01341</td><td>+1.92</td></tr>
+    </tbody>
+  </table></div>
+  <div class="keep">
+    <strong>Survives</strong>
+    <p style="margin-top:8px"><strong>Placebo.</strong> Is &ldquo;not FX&rdquo;
+    special, or would any half do? Thirty random 16-instrument universes, each
+    re-run through the full double holdout, average <strong>&minus;0.00475</strong>
+    with a 95th percentile of <strong>+0.00757</strong> against the real
+    +0.01341. <strong>p = 0.0323.</strong></p>
+    <p style="margin-top:8px"><strong>Stability.</strong> 0 of 16
+    leave-one-instrument-out drops turn it negative; every leave-one-year-out
+    stays positive.</p>
+  </div>
+  <div class="tw"><table>
+    <caption>And on the objective the brief names, at 0.25% risk.</caption>
+    <thead><tr><th></th><th>P(pass)</th><th>P(payout)</th><th>P(ruin)</th></tr></thead>
+    <tbody>
+      <tr><td>no FX</td><td>56.1%</td><td class="pos">49.98%</td><td class="pos">35.7%</td></tr>
+      <tr><td>zero-edge null</td><td>&mdash;</td><td>36.40%</td><td>48.9%</td></tr>
+      <tr class="mark"><td>lift</td><td></td><td>+13.58%</td><td>&minus;13.2%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">It still does not clear t = 2, and halving the universe
+  halves the trade count, which a challenge expiry cares about. But it is the
+  only thing here that improved anything and then survived being attacked
+  &mdash; and it costs nothing to adopt, being a list of instruments not to
+  trade.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q3 · States</div>
+  <h2>Nothing</h2>
+  <p>Fifteen state definitions, each with its best level chosen on the early
+  period and reported on the late one: <strong>6 of 15</strong> still
+  positive, <strong>0 of 15</strong> reaching t = 2. <code
+  style="font-family:var(--data);font-size:.85em">on_alignment</code>, picked
+  as the best level in sample, came back at <strong>t &minus;2.97</strong>.</p>
+</section>
+
+<section>
+  <div class="eyebrow">The answer</div>
+  <p class="verdict">Concentration does not close the gap. Universe selection
+  moves further than trade selection ever did.</p>
+  <ul>
+    <li><strong>The concentration is not real</strong> in the sense the
+    question assumes: the curve matches a random-direction null at every
+    level.</li>
+    <li><strong>The tradeable spread is 22&times; smaller</strong> than the
+    ex-post one, and the band that exploits it fails its placebo at p =
+    0.1247.</li>
+    <li><strong>The states carry nothing</strong>: 0 of 15 reach
+    significance out of sample.</li>
+    <li><strong>What moves the number is which instruments are in the
+    universe</strong> &mdash; a single asset-class cut beats every
+    trade-level filter tried, and survives tests the filters failed.</li>
+  </ul>
+</section>
+
+<footer>
+  <div>Panel: 71,362 trades, 28 instruments, 2016&ndash;2026, on P824's
+  corrected cost model. Double holdout: unseen instruments in unseen periods,
+  22,279 trades.</div>
+  <div>Evidence: <code>docs/evidence/p825/00-concentration.md</code> &middot;
+  eight atlases in <code>p825_atlas.json</code> &middot; the engine in
+  <code>apps/core/scripts/research/p825/engine.py</code>.</div>
+  <div>No numpy, scipy, pandas or sklearn.</div>
+</footer>
+</div>
