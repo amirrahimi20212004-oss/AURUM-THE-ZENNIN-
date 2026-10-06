@@ -1,0 +1,461 @@
+<title>Nothing Outside the Instrument</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a laboratory notebook. One long column of argument, with
+   measurement blocks set apart in mono. Ink on slate-tinted paper,
+   an instrument-amber accent for the incumbent, a cold blue for the
+   challengers that lost. */
+:root{
+  --paper:#F4F3F0; --ink:#17181A; --muted:#5B5F66; --rule:#D8D7D2;
+  --card:#FCFBF9; --accent:#9A5B16; --cold:#2F5D7C; --null:#8A8780;
+  --dead:#9B3327; --live:#2C6B4F; --wash:#EDEBE6; --grid:#E3E1DC;
+  --display:"Fraunces",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#121314; --ink:#E8E7E3; --muted:#9B9EA4; --rule:#2B2D30;
+  --card:#1A1B1D; --accent:#E0A253; --cold:#7FB2D4; --null:#7A7872;
+  --dead:#E0786A; --live:#63B490; --wash:#1E2022; --grid:#26282A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#121314; --ink:#E8E7E3; --muted:#9B9EA4; --rule:#2B2D30;
+  --card:#1A1B1D; --accent:#E0A253; --cold:#7FB2D4; --null:#7A7872;
+  --dead:#E0786A; --live:#63B490; --wash:#1E2022; --grid:#26282A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16.5px;line-height:1.62;margin:0;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:810px;margin:0 auto;padding-block:clamp(40px,7vw,78px);
+  padding-left:20px;padding-right:20px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6.4vw,58px);
+  line-height:1.03;letter-spacing:-.022em;margin:.1em 0 .34em;
+  text-wrap:balance;font-variation-settings:"opsz" 110}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(21px,3.1vw,27px);
+  line-height:1.2;letter-spacing:-.012em;margin:3.1em 0 .5em;
+  text-wrap:balance}
+h3{font-family:var(--body);font-weight:600;font-size:16px;
+  letter-spacing:.01em;margin:2.1em 0 .4em}
+p{margin:0 0 1.05em;max-width:66ch}
+a{color:var(--accent)}
+.eyebrow{font-family:var(--data);font-size:11.5px;font-weight:600;
+  letter-spacing:.17em;text-transform:uppercase;color:var(--muted);
+  margin:0 0 .2em}
+.standfirst{font-family:var(--display);font-size:clamp(18px,2.5vw,21.5px);
+  font-weight:300;line-height:1.46;color:var(--muted);max-width:60ch;
+  margin:0 0 2.4em}
+.standfirst em{font-style:italic;color:var(--ink)}
+.rule{height:1px;background:var(--rule);border:0;margin:2.6em 0}
+
+/* The verdict slab */
+.verdict{background:var(--card);border:1px solid var(--rule);
+  border-left:4px solid var(--accent);border-radius:3px;
+  padding:clamp(20px,3.5vw,30px);margin:0 0 2.2em}
+.verdict .q{font-family:var(--data);font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .7em}
+.verdict .a{font-family:var(--display);font-weight:500;
+  font-size:clamp(20px,3.3vw,27px);line-height:1.3;margin:0;
+  letter-spacing:-.011em;text-wrap:balance}
+.verdict .a strong{color:var(--accent);font-weight:700}
+.verdict .sub{font-size:14.5px;color:var(--muted);margin:1em 0 0;
+  max-width:none}
+
+/* Measurement blocks */
+.meas{background:var(--wash);border:1px solid var(--rule);border-radius:3px;
+  padding:clamp(14px,2.4vw,20px);margin:1.5em 0}
+.meas .cap{font-family:var(--data);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .75em}
+table{width:100%;border-collapse:collapse;font-size:14.5px;
+  font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+.scroll table{min-width:460px}
+th{font-family:var(--data);font-size:11px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:0 10px 7px 0;border-bottom:1px solid var(--rule);
+  vertical-align:bottom}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--grid)}
+th.n,td.n{text-align:right;font-family:var(--data)}
+tr:last-child td{border-bottom:0}
+tr.hi td{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.dead{color:var(--dead);font-weight:600}
+.live{color:var(--live);font-weight:600}
+.dim{color:var(--null)}
+code,.mono{font-family:var(--data);font-size:.9em}
+.eq{font-family:var(--data);font-size:14px;background:var(--wash);
+  border:1px solid var(--rule);border-radius:3px;padding:14px 16px;
+  margin:1.3em 0;overflow-x:auto;white-space:pre;color:var(--ink)}
+
+/* The ladder: a bar chart of t-statistics against the null ceiling */
+.ladder{display:grid;grid-template-columns:minmax(96px,auto) 1fr auto;
+  gap:6px 12px;align-items:center;font-size:13.5px;margin:1.3em 0}
+.ladder .lbl{font-family:var(--data);font-size:12px;color:var(--muted);
+  text-align:right;white-space:nowrap}
+.ladder .track{position:relative;height:17px;background:var(--grid);
+  border-radius:2px;min-width:0}
+.ladder .bar{position:absolute;inset:0 auto 0 0;border-radius:2px}
+.ladder .bar.c{background:var(--cold)}
+.ladder .bar.a{background:var(--accent)}
+.ladder .bar.d{background:var(--null)}
+.ladder .ceil{position:absolute;top:-4px;bottom:-4px;width:2px;
+  background:var(--dead)}
+.ladder .val{font-family:var(--data);font-size:12.5px;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{font-size:12.5px;color:var(--muted);margin:.4em 0 0}
+.legend .sw{display:inline-block;width:10px;height:10px;border-radius:2px;
+  vertical-align:baseline;margin-right:4px}
+
+blockquote{margin:1.8em 0;padding:0 0 0 18px;border-left:3px solid var(--accent);
+  font-family:var(--display);font-size:clamp(17px,2.4vw,20px);
+  font-weight:400;line-height:1.45;color:var(--ink)}
+blockquote p{margin:0;max-width:56ch}
+ol,ul{max-width:66ch;padding-left:1.25em}
+li{margin:0 0 .5em}
+footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--muted)}
+footer p{max-width:none}
+@media (max-width:460px){
+  .ladder{grid-template-columns:1fr;gap:2px 0}
+  .ladder .lbl{text-align:left}
+  .ladder .val{margin-bottom:8px}
+}
+</style>
+
+<div class="wrap">
+
+<p class="eyebrow">Project Aurum · P827 · Information Source Discovery</p>
+<h1>Nothing Outside the Instrument</h1>
+<p class="standfirst">Thirty-four reference markets, thirteen economically
+distinct sources, 317 strictly causal features, four targets, two kinds of
+placebo. <em>The opening range wins, and nothing else is close.</em></p>
+
+<div class="verdict">
+  <p class="q">The question</p>
+  <p class="a">What information source contains more predictive power than
+  the opening range?</p>
+  <p class="sub">The brief's premise was that the bottleneck had moved from
+  conversion to information quality — that somewhere in treasuries, credit,
+  the dollar, the European session or sector rotation there was a signal the
+  programme had never looked for.</p>
+</div>
+
+<div class="verdict">
+  <p class="q">The answer</p>
+  <p class="a"><strong>None of them.</strong> On the target that pays, the
+  entire family produces zero features clearing a Bonferroni bar — on every
+  one of the thirteen sources.</p>
+  <p class="sub">And the one apparently enormous result, execution cost at
+  |t| = 24.13 with 114 hits, was the opening range measured upside down.</p>
+</div>
+
+<h2>The rule that made it causal</h2>
+
+<p>The ORB decision lands at <strong>10:00 Eastern</strong>, when the opening
+range closes. So for any <em>other</em> instrument, two things are legitimately
+known at that instant: every previous session, and everything today up to
+10:00 — including that instrument's own 09:30–10:00 window, and, for anything
+trading around the clock, the whole overnight.</p>
+
+<p>The second has never been used by this programme. Not "what did treasuries
+do yesterday" but "what are treasuries doing right now, while my opening range
+forms". Round-the-clock references were assigned to sessions on the 17:00→17:00
+Eastern convention, which puts the DAX, the EuroStoxx and the FTSE genuinely
+upstream of the US open rather than alongside it.</p>
+
+<div class="meas">
+  <p class="cap">The layer</p>
+  <table>
+    <tr><td>References loaded</td><td class="n">34 across 13 sources</td></tr>
+    <tr><td>Sessions</td><td class="n">2,821 · 2016-01-04 → 2026-09-29</td></tr>
+    <tr><td>Features built</td><td class="n">337 (317 measured)</td></tr>
+    <tr><td>Trades scored</td><td class="n">36,862 on 16 instruments</td></tr>
+    <tr><td>Right edge</td><td class="n">half-open at 10:00 ET</td></tr>
+  </table>
+</div>
+
+<h2>One fact governs every number below</h2>
+
+<p>An intermarket feature takes <strong>one value per session</strong> and is
+then attached to every instrument traded that session. On a sixteen-instrument
+universe that is sixteen copies of the same number. Treat them as sixteen
+observations and the standard error shrinks by four, the t-statistic
+quadruples, and a feature with no content clears any threshold you like.</p>
+
+<p>Every statistic here resamples <em>sessions</em>, not trades. Because the
+feature is constant within a session, the cluster-robust variance collapses to
+three numbers per session — which is also what made the placebos affordable:
+a permutation costs <span class="mono">O(sessions)</span>, not
+<span class="mono">O(trades)</span>.</p>
+
+<h2>What the cost result actually was</h2>
+
+<p>The first scan found execution cost spectacularly predictable: 114 of 375
+features clearing Bonferroni, the best at <span class="mono">|t| = 24.13</span>,
+where a pure-noise family of the same size reaches 4.54. It would have been the
+headline of the milestone.</p>
+
+<p>It was the denominator.</p>
+
+<div class="eq">cost in R  =  spread in price  /  stop width
+
+and the stop width IS the opening range — the thing that
+has just finished forming when the decision is taken.</div>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Check</th><th class="n">Value</th></tr></thead>
+<tbody>
+<tr class="hi"><td>rank corr( cost in R , stop width ), per instrument</td><td class="n dead">−1.0000</td></tr>
+<tr><td>instruments where it is <em>exactly</em> −1.0000</td><td class="n">16 of 16</td></tr>
+<tr><td>within-instrument variance of log spread in bp</td><td class="n dead">0.0000</td></tr>
+<tr><td>within-instrument variance of log stop width in bp</td><td class="n">0.2680</td></tr>
+<tr class="hi"><td>share of log-cost variance from the divisor</td><td class="n dead">100%</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The panel's spread turns out to be <span class="mono">2.0 ×</span> a
+per-instrument constant in basis points — measured by P820 for <em>six</em>
+instruments and set to their median <span class="mono">0.3312 bp</span> for the
+other <em>twenty-two</em>. So palladium, natural gas and EUR/USD all carry the
+same assumed <span class="mono">0.6624 bp</span>. Project the observable stop
+width out and 114 hits become <strong>4</strong>, at a maximum |t| of 4.54 —
+which <em>equals the placebo ceiling to two decimals</em>.</p>
+
+<p>This is the programme's recurring failure — a quantity standing on both
+sides of a comparison — found for the tenth time since P819, and the first time
+in the <strong>targets</strong> rather than in the features. P826 lost a whole
+mechanism to the same error one milestone ago.</p>
+
+<h2>Content, after every confound is removed at once</h2>
+
+<p>Three confounds, all removed rather than argued about: the <strong>divisor</strong>
+(targets measured in basis points as well as in R), <strong>composition</strong>
+(targets rank-demeaned within instrument), and <strong>replication</strong>
+(inference clustered on the session).</p>
+
+<div class="ladder">
+  <span class="lbl">net outcome, R</span>
+  <span class="track"><span class="bar d" style="width:18.3%"></span><span class="ceil" style="left:18.7%"></span></span>
+  <span class="val dead">3.64 · 0 hits</span>
+
+  <span class="lbl">net outcome, bp</span>
+  <span class="track"><span class="bar d" style="width:14.8%"></span><span class="ceil" style="left:18.7%"></span></span>
+  <span class="val dead">2.95 · 0 hits</span>
+
+  <span class="lbl">direction, R</span>
+  <span class="track"><span class="bar d" style="width:14.4%"></span><span class="ceil" style="left:18.7%"></span></span>
+  <span class="val dead">2.86 · 0 hits</span>
+
+  <span class="lbl">direction, bp</span>
+  <span class="track"><span class="bar d" style="width:15.4%"></span><span class="ceil" style="left:18.7%"></span></span>
+  <span class="val dead">3.06 · 0 hits</span>
+
+  <span class="lbl">magnitude, R</span>
+  <span class="track"><span class="bar c" style="width:20.9%"></span><span class="ceil" style="left:18.7%"></span></span>
+  <span class="val">4.16 · 2 hits</span>
+
+  <span class="lbl">magnitude, bp</span>
+  <span class="track"><span class="bar c" style="width:30.3%"></span><span class="ceil" style="left:18.7%"></span></span>
+  <span class="val live">6.03 · 36 hits</span>
+
+  <span class="lbl">the opening range</span>
+  <span class="track"><span class="bar a" style="width:100%"></span><span class="ceil" style="left:18.7%"></span></span>
+  <span class="val live">19.94 · 80 hits</span>
+</div>
+<p class="legend">Bars are the best |t| in the 299-feature family, on a scale to
+20. The red line is the Bonferroni bar at |t| = 3.76.
+<span class="sw" style="background:var(--accent)"></span>the incumbent ·
+<span class="sw" style="background:var(--cold)"></span>cross-market, cleared ·
+<span class="sw" style="background:var(--null)"></span>cross-market, failed</p>
+
+<h2>Two placebos, because the second one changes the answer</h2>
+
+<p>Shuffling each feature independently destroys the family's internal
+correlation and inflates the largest statistic a null family can reach. That is
+the right control for claiming something <em>is</em> there and the wrong one for
+claiming nothing is — an inflated ceiling hides a real effect instead of
+exposing it. So the family was re-run under a permutation of the
+<strong>session labels</strong>, applied once to every feature, keeping three
+hundred mostly-redundant "how big was this morning" features as correlated as
+they really are.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>Target</th><th class="n">real max |t|</th><th>feature</th><th class="n">null 95th</th><th class="n">FWER p</th></tr></thead>
+<tbody>
+<tr><td>net outcome</td><td class="n">3.64</td><td><code>NZDUSD_rng_ow</code></td><td class="n">3.72</td><td class="n dead">0.0675</td></tr>
+<tr><td>direction</td><td class="n">2.86</td><td><code>SMH_rng_prev</code></td><td class="n">3.66</td><td class="n dead">0.5650</td></tr>
+<tr><td>magnitude, bp</td><td class="n">6.04</td><td><code>GLD_rng_ow</code></td><td class="n">3.68</td><td class="n live">0.0000</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>400 replications. And the net-outcome result <strong>turns on a secondary
+choice</strong>: centring the target within instrument over the whole panel
+gives p = 0.0675; centring over the test period alone — which lets the test set
+choose its own zero — gives p = 0.0275, on the other side of the line. The
+full-panel version is the defensible one, but a result that flips on the
+centring window is not a result, and both are published.</p>
+
+<h2>The only comparison that decides the milestone</h2>
+
+<p>One real thing survived: cross-market morning range forecasts how big
+today's move will be in basis points. That is genuine, and it is not new —
+volatility co-movement has been known for forty years. The question is whether
+it says anything the opening range has not already said.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>On the day's absolute move, in bp</th><th class="n">|t|</th><th class="n">features clearing</th></tr></thead>
+<tbody>
+<tr class="hi"><td>the instrument's <strong>own opening range</strong></td><td class="n live">7.71</td><td class="n dim">—</td></tr>
+<tr><td>best cross-market, raw (<code>GLD_rng_ow</code>)</td><td class="n">6.07</td><td class="n">37 / 299</td></tr>
+<tr><td>best cross-market, <strong>own OR projected out</strong></td><td class="n">4.27</td><td class="n dead">2 / 299</td></tr>
+<tr><td class="dim">reverse check: own OR after <code>GLD_rng_ow</code> removed</td><td class="n dim">4.22</td><td class="n dim">—</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Thirty-seven becomes two, and the two survivors sit on the noise boundary.
+The reverse check rules out an ordering artefact: the opening range still
+reaches 4.22 after the best cross-market feature is removed from the target,
+while cross-market drops to 4.27 after the opening range is.</p>
+
+<p>On the target that pays — net outcome in R, within instrument — the own
+opening range reaches 3.91, the best cross-market feature 3.86 raw, and
+<strong>3.17 with zero hits</strong> once the opening range is accounted for.</p>
+
+<h2>Can three hundred weak features combine?</h2>
+
+<p>A family of weak signals can in principle combine into a strong one, so the
+whole pipeline was run: ridge on the fit period's top-K features, K swept over
+eight values, three keep-shares, scored out of sample.</p>
+
+<div class="meas">
+  <p class="cap">The combination sweep</p>
+  <table>
+    <tr><td>unfiltered universe, held-out period</td><td class="n">+0.01236 R at t +0.97</td></tr>
+    <tr class="hi"><td>best combination (K = 1, keep 25%)</td><td class="n">+0.05428 R at t +2.14</td></tr>
+    <tr><td>same pipeline on shuffled sessions, 40 reps</td><td class="n">median +1.77 · 95th <strong>+2.65</strong></td></tr>
+    <tr><td><strong>family-wise p over the whole pipeline</strong></td><td class="n dead">0.225</td></tr>
+  </table>
+</div>
+
+<p>The winning K was <strong>1</strong> — a single feature at the most
+aggressive keep-share, after twenty-four grid points of search. That is what a
+search finding noise looks like, and the pipeline placebo agrees.</p>
+
+<h2>The payout number, and the control nobody had run</h2>
+
+<p>The winning filter lifts the held-out payout probability from 55.0% to
+<strong>89.6%</strong>, with ruin falling from 30.9% to 7.0%. Taken alone that
+is the best number in the programme.</p>
+
+<p>It needs two controls and survives neither. Its selection t of +2.14 sits
+inside a placebo band whose 95th percentile is +2.65. And — the point that
+matters more — <strong>selecting a quarter of sessions changes the barrier
+problem itself.</strong> Fewer trading days means fewer chances to breach a
+drawdown limit before reaching a profit target.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th></th><th class="n">payout</th><th class="n">lift over its own zero-edge null</th></tr></thead>
+<tbody>
+<tr><td>unfiltered deployable universe</td><td class="n">55.0%</td><td class="n">+21.1%</td></tr>
+<tr class="hi"><td><strong>best real cross-market filter</strong></td><td class="n">89.6%</td><td class="n">+52.4%</td></tr>
+<tr><td>noise filters: median</td><td class="n">80.2%</td><td class="n">+44.8%</td></tr>
+<tr><td>noise filters: 95th percentile</td><td class="n">95.4%</td><td class="n">+62.6%</td></tr>
+<tr><td>noise filters: <strong>maximum</strong></td><td class="n dead">96.1%</td><td class="n dead">+63.0%</td></tr>
+<tr><td></td><td class="n dead">p = 0.280</td><td class="n dead">p = 0.360</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>A filter that knows nothing, built by the same search on shuffled sessions,
+beats the real one more than a quarter of the time. The <em>first</em> noise
+draw reached 91.64% at +55.16% lift.</p>
+
+<blockquote><p>P825 established that a driftless series clears a symmetric prop
+challenge 25–40% of the time. P827 adds the other half, and it is the larger
+one: any session filter that keeps a quarter of days inflates the measured
+payout to 80% whether or not it knows anything. A zero-edge null controls for
+the series. Only a pipeline placebo controls for the selection.</p></blockquote>
+
+<h2>The grand ranking</h2>
+
+<p>Flat, because the quantity being ranked is noise. The incumbent is first on
+a single feature; the challengers have 299 between them.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th class="n">#</th><th>Source</th><th class="n">features</th><th class="n">max |t| on net outcome</th><th class="n">hits</th></tr></thead>
+<tbody>
+<tr class="hi"><td class="n">1</td><td><strong>the instrument's own opening range</strong></td><td class="n">1</td><td class="n live">3.91</td><td class="n dim">—</td></tr>
+<tr><td class="n">2</td><td>dollar</td><td class="n">73</td><td class="n">3.64</td><td class="n dead">0</td></tr>
+<tr><td class="n">3</td><td>equity index</td><td class="n">24</td><td class="n">3.19</td><td class="n dead">0</td></tr>
+<tr><td class="n">4</td><td>treasuries</td><td class="n">8</td><td class="n">3.13</td><td class="n dead">0</td></tr>
+<tr><td class="n">5</td><td>sector rotation</td><td class="n">24</td><td class="n">3.11</td><td class="n dead">0</td></tr>
+<tr><td class="n">6</td><td>size / breadth</td><td class="n">8</td><td class="n">3.07</td><td class="n dead">0</td></tr>
+<tr><td class="n">7</td><td>emerging markets</td><td class="n">8</td><td class="n">2.96</td><td class="n dead">0</td></tr>
+<tr><td class="n">8</td><td>metals</td><td class="n">24</td><td class="n">2.81</td><td class="n dead">0</td></tr>
+<tr><td class="n">9</td><td>foreign session</td><td class="n">30</td><td class="n">2.77</td><td class="n dead">0</td></tr>
+<tr><td class="n">10</td><td>energy</td><td class="n">30</td><td class="n">2.50</td><td class="n dead">0</td></tr>
+<tr><td class="n">11</td><td>leveraged risk</td><td class="n">16</td><td class="n">2.10</td><td class="n dead">0</td></tr>
+<tr><td class="n">12</td><td>softs</td><td class="n">33</td><td class="n">2.00</td><td class="n dead">0</td></tr>
+<tr><td class="n">13</td><td>risk-on / risk-off</td><td class="n">21</td><td class="n">0.90</td><td class="n dead">0</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>What is not here, and could refute this</h2>
+
+<p>Six of the thirty-six sources the brief named are not served by this vendor,
+and the absences were probed rather than assumed — a 404 rather than a 401
+means the endpoint answered and the key authenticated.</p>
+
+<ol>
+<li><strong>A real time-varying spread.</strong> The panel's spread is a
+per-instrument constant, so cost could not be studied here even in principle.
+The one-second tape supports six instruments; a session-by-session spread on
+those six would make the question answerable for the first time.</li>
+<li><strong>VIX, the yield curve, market internals.</strong> All absent, and
+all three are what a practitioner reaches for first. The largest untested
+hypothesis in the milestone.</li>
+<li><strong>An option book.</strong> Gamma and dealer positioning are the only
+candidates with a mechanism that would act <em>on</em> the opening range rather
+than alongside it.</li>
+<li><strong>Intraday resolution.</strong> Every reference is collapsed to one
+number per session, so a feature that mattered only in the last five minutes
+before 10:00 would be averaged away.</li>
+</ol>
+
+<hr class="rule">
+
+<blockquote><p>The single most valuable source of predictive information
+available to Aurum is the instrument's own opening range. It is also the only
+one.</p></blockquote>
+
+<p>Thirty-four reference instruments across thirteen economically distinct
+sources add nothing to direction (p = 0.57), nothing reliable to net outcome
+(p = 0.068), and two features out of 299 to the size of the day's move once the
+opening range is accounted for — which is where a pure-noise family of the same
+size already sits.</p>
+
+<p>The bottleneck was never information quality. P824 found the cost floor,
+P825 found that concentration is geometry, P826 found the one universe that
+clears t = 2, and P827 finds that the market outside the instrument has nothing
+to add.</p>
+
+<footer>
+<p>Evidence: <code>docs/evidence/p827/00-information.md</code> ·
+Eight atlases: <code>docs/evidence/p827/p827_atlas.json</code> ·
+Code: <code>apps/core/scripts/research/p827/</code></p>
+<p>Held-out period 2023-07-12 → 2026-09-29. All inference clustered on the
+session. Costs follow P824's corrected model: one half-spread in, one half-spread
+out, plus measured entry and stop slippage.</p>
+</footer>
+
+</div>
