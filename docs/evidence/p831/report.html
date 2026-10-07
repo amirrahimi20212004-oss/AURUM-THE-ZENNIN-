@@ -1,0 +1,247 @@
+<title>The Gap a Stop Order Crosses</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: an audit opinion. Newsreader for the findings, mono for every
+   measurement. Warm paper, a single ink-blue for the verdict, green for
+   what survives, red for what does not, amber for the one number the
+   whole question reduces to. */
+:root{
+  --paper:#F6F5F2; --ink:#16181B; --muted:#5C6268; --rule:#DBD9D3;
+  --card:#FFFFFF; --wash:#EDEBE5; --grid:#E4E2DB;
+  --yes:#1C6B4A; --no:#A3271F; --key:#8A5A0B; --accent:#24446E;
+  --display:"Newsreader",Georgia,serif;
+  --body:"Inter",system-ui,sans-serif;
+  --data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16.5px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:830px;margin:0 auto;padding-block:clamp(40px,7vw,76px);
+  padding-left:20px;padding-right:20px}
+h1{font-family:var(--display);font-weight:700;
+  font-size:clamp(36px,7vw,66px);
+  line-height:1.0;letter-spacing:-.022em;margin:.08em 0 .3em;
+  text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;
+  font-size:clamp(23px,3.6vw,32px);line-height:1.15;margin:2.9em 0 .45em;
+  letter-spacing:-.011em;text-wrap:balance}
+h3{font-family:var(--body);font-weight:700;font-size:15px;margin:2em 0 .4em}
+p{margin:0 0 1.05em;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+.standfirst{font-family:var(--display);font-size:clamp(19px,2.7vw,24px);
+  font-weight:300;line-height:1.42;color:var(--muted);max-width:57ch;
+  margin:0 0 2.3em}
+.standfirst em{font-style:italic;color:var(--ink)}
+hr.rule{height:1px;background:var(--rule);border:0;margin:2.8em 0}
+
+.verdict{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:clamp(18px,3.2vw,28px);margin:0 0 1.4em;
+  border-left:4px solid var(--accent)}
+.verdict .q{font-family:var(--data);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .55em}
+.verdict .a{font-family:var(--display);font-weight:500;
+  font-size:clamp(21px,3.3vw,29px);line-height:1.2;margin:0;
+  letter-spacing:-.01em;text-wrap:balance}
+.verdict .a b{color:var(--accent);font-weight:700}
+.verdict .sub{font-size:14.5px;color:var(--muted);margin:.85em 0 0;max-width:none}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;
+  font-variant-numeric:tabular-nums}
+.scroll table{min-width:450px}
+th{font-family:var(--data);font-size:10.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:0 10px 7px 0;border-bottom:1px solid var(--rule);
+  vertical-align:bottom}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--grid)}
+th.n,td.n{text-align:right;font-family:var(--data)}
+tr:last-child td{border-bottom:0}
+tr.key td{background:color-mix(in srgb,var(--key) 13%,transparent)}
+tr.ok td{background:color-mix(in srgb,var(--yes) 10%,transparent)}
+tr.bad td{background:color-mix(in srgb,var(--no) 9%,transparent)}
+.yes{color:var(--yes);font-weight:600}
+.no{color:var(--no);font-weight:600}
+.key{color:var(--key);font-weight:600}
+.dim{color:var(--muted)}
+code,.mono{font-family:var(--data);font-size:.88em}
+
+figure{margin:1.7em 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:.5em}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.ax{stroke:var(--grid);stroke-width:1}
+.zero{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.axlab{font-family:var(--data);font-size:9.5px;fill:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:13px;margin:1.6em 0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:17px;min-width:0}
+.card .tag{font-family:var(--data);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 .45em}
+.card .big{font-family:var(--data);font-size:28px;font-weight:600;
+  line-height:1.05;margin:0}
+.card .lbl{font-size:12.5px;color:var(--muted);margin:.2em 0 0}
+.card p{font-size:13.5px;color:var(--muted);margin:.7em 0 0;max-width:none}
+
+blockquote{margin:1.9em 0;padding:0 0 0 18px;border-left:3px solid var(--accent);
+  font-family:var(--display);font-size:clamp(19px,2.7vw,23px);line-height:1.38}
+blockquote p{margin:0;max-width:54ch}
+blockquote p + p{margin-top:.7em}
+ol,ul{max-width:66ch;padding-left:1.3em}
+li{margin:0 0 .55em}
+footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--muted)}
+footer p{max-width:none}
+</style>
+<div class="wrap">
+<p class="eyebrow">Project Aurum · P831 · Economic Reality Audit</p>
+<h1>The Gap a Stop Order Crosses</h1>
+<p class="standfirst">The previous audit named the one unmeasured number that would settle whether the edge is real, and said a data fetch would do it. <em>The fetch was done. It settled that number, and uncovered the one underneath it.</em></p>
+<div class="verdict">
+  <p class="q">If deployed in reality, does any economically meaningful edge remain?</p>
+  <p class="a"><b>No.</b> The gross edge is real. It is smaller than the friction it has to pay.</p>
+  <p class="sub">Gross <strong>+0.02298 R</strong> per trade at t +3.19. Under the most likely friction the deployable panel reads <strong>-0.00885 R</strong> (t -1.23) and all 31 instruments together <strong>-0.01576 R</strong> (t -2.90) — significantly negative. <strong>Verdict D.</strong></p>
+</div>
+<div class="verdict">
+  <p class="q">And the binding constraint was not the spread</p>
+  <p class="a">Entry slippage measures <b>0.8652 basis points</b> against the <b>0.1734</b> the programme has been charging — 5.0× — on 2,074 crossings at 99.7% coverage.</p>
+  <p class="sub">Measuring the spread, the quantity the previous audit named, cost 0.00323 R. Measuring the entry slippage, which no milestone had thought to question, cost a further 0.01017 R and took the edge to zero.</p>
+</div>
+<h2>What the inversion found first</h2>
+<p>Before any spread was measured, each trade's stop width was rebuilt from the five-minute tape rather than recovered from the stored cost figure. That matters more than it sounds: backing the width out of the stored cost requires dividing by the very spread under test, which would put the assumption on both sides of its own sensitivity analysis. This programme has hit that failure mode in six earlier milestones.</p>
+<p>The rebuilt engine reproduces the incumbent's outcomes on <strong>99.83% of 71,362 trades</strong>, which makes the inversion exact. And the spread the panel had actually been charging turns out to be the same number for every instrument:</p>
+<div class="cards">
+  <div class="card"><p class="tag">Assumed, not measured</p><p class="big">28 of 28</p><p class="lbl">instruments at 0.33120 bp</p><p>Every milestone since P827 recorded this as "measured for six, assumed for twenty-two". The four whose spreads were measured directly carry the assumed figure too.</p></div>
+  <div class="card"><p class="tag">The clearest case</p><p class="big">1.1962</p><p class="lbl">SI.F's measured spread, in bp</p><p>It is charged 0.3312 — a third of what it costs. The error ran in the direction that flatters the result.</p></div>
+  <div class="card"><p class="tag">Now measured</p><p class="big">31 of 31</p><p class="lbl">on the one-second tape</p><p>The vendor serves one-second candles for every instrument in the deployable universe. The fetch took ninety minutes.</p></div>
+</div>
+<h2>The edge, one friction term at a time</h2>
+<p>The rule's own tolerance depends on no cost assumption at all, because it is gross R divided by summed burden: the deployable panel survives <strong>1.4985 basis points</strong> of total friction, weighted the way its t-statistic is weighted. The incumbent charged 0.5566. Here is where each measurement takes it.</p>
+<div class="scroll"><table>
+<tr><th>Friction model</th><th class='n'>Net R</th><th class='n'>t</th><th>What changed</th></tr>
+<tr><td>gross, no friction at all</td><td class='n'>+0.02298</td><td class='n'>+3.19</td><td class='dim'></td></tr>
+<tr><td>assumed 0.3312 bp — the incumbent</td><td class='n'>+0.01445</td><td class='n'>+2.01</td><td class='dim'>where the programme stood</td></tr>
+<tr class="key"><td>measured spreads, all 31</td><td class='n'>+0.01121</td><td class='n'>+1.56</td><td class='dim'>the quantity P830 named</td></tr>
+<tr><td>+ CME commission</td><td class='n'>+0.01077</td><td class='n'>+1.50</td><td class='dim'>charged nowhere before</td></tr>
+<tr class="key"><td>+ measured entry slippage</td><td class='n'>+0.00060</td><td class='n'>+0.08</td><td class='dim'>the edge reaches zero</td></tr>
+<tr class="bad"><td>+ selection-corrected stop slippage</td><td class='n'>-0.00840</td><td class='n'>-1.17</td><td class='dim'>significantly negative territory</td></tr>
+<tr class="bad"><td>+ raw visible stop slippage</td><td class='n'>-0.02232</td><td class='n'>-3.10</td><td class='dim'>an upper bound, selected toward fast markets</td></tr>
+</table></div>
+<p>The same sequence on the fifteen ETFs — an independent replication the incumbent was never fitted to — runs +0.00554 → +0.00201 → -0.00780 → <span class='no'>-0.01611 R</span> (t -2.96).</p>
+<h2>Why the slippage figure moved so far</h2>
+<p>The charge of 0.1734 bp came from a <em>latency</em> model: delay the entry by one second and recompute the outcome. That is a real quantity, and it is not the one a live order faces. A stop-entry order triggers at a level and fills at market, so what it pays is the distance from the trigger level to where price actually is — and that is directly observable on a one-second tape.</p>
+<div class="cards">
+  <div class="card"><p class="tag">Entry, signed</p><p class="big">+0.865</p><p class="lbl">bp · 2,074 crossings</p><p>Median +0.270 bp, 99th percentile 10.3 bp. The cost lives in a tail — and an expectation is what a cost model charges.</p></div>
+  <div class="card"><p class="tag">Coverage</p><p class="big">99.7%</p><p class="lbl">of trades in the window</p><p>The entry level is crossed inside the one-second window for almost every trade in it, so there is no selection to correct. This figure is the load-bearing one and it is solid.</p></div>
+  <div class="card"><p class="tag">Stop, corrected</p><p class="big">+0.639</p><p class="lbl">bp · against 0.0520 charged</p><p>The raw visible mean is 1.547 bp, but only 128 of 513 stop-outs fall inside the window — and they are the early, violent ones.</p></div>
+</div>
+<p>That last correction is worth spelling out, because the raw number would have overstated the case. Slippage collapses as the session ages:</p>
+<div class="scroll"><table>
+<tr><th>Stop hit</th><th class='n'>n</th><th class='n'>Mean</th></tr>
+<tr><td>30–58 min after the bell</td><td class='n'>45</td><td class='n'>+3.491 bp</td></tr>
+<tr><td>58–68 min after the bell</td><td class='n'>45</td><td class='n'>+0.839 bp</td></tr>
+<tr><td>69–90 min after the bell</td><td class='n'>46</td><td class='n'>+0.337 bp</td></tr>
+</table></div>
+<p>The fetched window ends at 11:00 while the rule can hold until 15:55, so the 385 invisible stop-outs are all later than any visible one. Weighting them at the latest visible third turns a raw 1.547 bp into 0.639 bp. It is still 12× the charge. It is not 30×.</p>
+<h2>Were spreads wider over the back history?</h2>
+<p>The one-second archive reaches September 2025 at best and the trades start in 2016, so a measured spread applied to a 2016 trade is an extrapolation across a decade. It can be bounded without the data. Roll's estimator on five-minute closes is badly biased upward, but the bias belongs to the estimator and the sampling interval, not to the year — so the <em>ratio</em> between two years is informative even though neither level is usable.</p>
+<div class="scroll"><table>
+<tr><th>Year</th><th class='n'>16</th><th class='n'>17</th><th class='n'>18</th><th class='n'>19</th><th class='n'>20</th><th class='n'>21</th><th class='n'>22</th><th class='n'>23</th><th class='n'>24</th><th class='n'>25</th><th class='n'>26</th></tr>
+<tr><td>Roll &divide; volatility</td><td class='n'>1.051</td><td class='n'>1.070</td><td class='n'>0.998</td><td class='n'>1.070</td><td class='n'>1.091</td><td class='n'>1.150</td><td class='n'>0.988</td><td class='n'>1.058</td><td class='n'>1.109</td><td class='n'>1.000</td><td class='n'>1.095</td></tr>
+</table></div>
+<p>The raw ratio swings from 0.736 to 1.620 and the realised-volatility ratio swings almost identically, 0.688 to 1.680. Dividing one by the other leaves <strong>0.988 to 1.150 across eleven years</strong>. The decade's variation in spread is volatility, not a secular trend — so the measured spreads are not an understatement for the back history, and this particular worry can be closed.</p>
+<p>It also explains something that had been lucky rather than right. Spread scales close to proportionally with volatility, and the stop is 1.5× the opening range, which <em>is</em> the session's volatility. The two largely cancel, so the cost in R is nearly volatility-invariant — which is why a constant-R cost model held up better than it deserved to.</p>
+<h2>Where the surviving edge lives</h2>
+<p>At its own measured spread, thirteen of sixteen panel instruments still clear their own breakeven. The three that do not are the three with the widest spreads, and the cheapest instruments are the index CFDs.</p>
+<div class="scroll"><table>
+<tr><th>Instrument</th><th class='n'>Gross R</th><th class='n'>Spread</th><th class='n'>Its breakeven</th><th class='n'>Net R</th></tr>
+<tr><td>US2000/USD</td><td class='n'>+0.04332</td><td class='n'>0.299</td><td class='n'>3.820</td><td class='n'>+0.03738</td></tr>
+<tr><td>NQ.F</td><td class='n'>+0.03470</td><td class='n'>0.334</td><td class='n'>2.581</td><td class='n'>+0.02718</td></tr>
+<tr><td>NAS100/USD</td><td class='n'>+0.03311</td><td class='n'>0.297</td><td class='n'>2.396</td><td class='n'>+0.02589</td></tr>
+<tr><td>XAU/USD</td><td class='n'>+0.03508</td><td class='n'>0.269</td><td class='n'>1.496</td><td class='n'>+0.02348</td></tr>
+<tr><td>SPX500/USD</td><td class='n'>+0.03033</td><td class='n'>0.232</td><td class='n'>1.388</td><td class='n'>+0.02034</td></tr>
+<tr><td>XPT/USD</td><td class='n'>+0.02692</td><td class='n'>0.578</td><td class='n'>2.385</td><td class='n'>+0.01785</td></tr>
+<tr><td>XAG/USD</td><td class='n'>+0.02520</td><td class='n'>0.522</td><td class='n'>2.328</td><td class='n'>+0.01711</td></tr>
+<tr><td>US30/USD</td><td class='n'>+0.02200</td><td class='n'>0.199</td><td class='n'>1.146</td><td class='n'>+0.01385</td></tr>
+<tr><td>XCU/USD</td><td class='n'>+0.02259</td><td class='n'>0.470</td><td class='n'>1.464</td><td class='n'>+0.01186</td></tr>
+<tr><td>ES.F</td><td class='n'>+0.02181</td><td class='n'>0.330</td><td class='n'>0.993</td><td class='n'>+0.00962</td></tr>
+<tr><td>BCO/USD</td><td class='n'>+0.01984</td><td class='n'>0.714</td><td class='n'>1.736</td><td class='n'>+0.00911</td></tr>
+<tr><td>GC.F</td><td class='n'>+0.02211</td><td class='n'>0.494</td><td class='n'>0.981</td><td class='n'>+0.00589</td></tr>
+<tr><td>WTICO/USD</td><td class='n'>+0.01057</td><td class='n'>0.779</td><td class='n'>1.048</td><td class='n'>+0.00044</td></tr>
+<tr class='bad'><td>XPD/USD</td><td class='n'>+0.02778</td><td class='n'>2.598</td><td class='n'>2.722</td><td class='n'>-0.00103</td></tr>
+<tr class='bad'><td>NATGAS/USD</td><td class='n'>+0.02186</td><td class='n'>3.534</td><td class='n'>3.291</td><td class='n'>-0.00312</td></tr>
+<tr class='bad'><td>SI.F</td><td class='n'>+0.00759</td><td class='n'>1.318</td><td class='n'>0.643</td><td class='n'>-0.01063</td></tr>
+</table></div>
+<p>One honest caveat: NATGAS/USD is the only instrument whose spread rests on fewer than forty sessions — six, because it prints too sparsely for the window filter. Dropping it moves the panel from +0.01121 to +0.01164 R at measured spreads, so nothing here depends on it.</p>
+<h2>The one result that favours the strategy</h2>
+<p>It should be said plainly, because it is the opposite of what a decaying edge looks like. The edge is <em>larger</em> in the recent half of the sample than the early half, on both panels, and the most recent era is the strongest of the three.</p>
+<div class="scroll"><table>
+<tr><th>Era</th><th class='n'>Panel net R</th><th class='n'>t</th><th class='n'>ETF net R</th><th class='n'>t</th></tr>
+<tr><td>2016-2018</td><td class='n'>+0.00036</td><td class='n'>+0.03</td><td class='n'>+0.00042</td><td class='n'>+0.04</td></tr>
+<tr><td>2019-2021</td><td class='n'>+0.01397</td><td class='n'>+1.08</td><td class='n'>-0.00564</td><td class='n'>-0.62</td></tr>
+<tr><td>2022-2024</td><td class='n'>+0.01628</td><td class='n'>+1.48</td><td class='n'>+0.01038</td><td class='n'>+1.24</td></tr>
+</table></div>
+<p>Whatever is wrong with this strategy, it is not that an edge existed and has since been arbitraged away. That is worth separating from the friction question, because the two get conflated and only one of them is true here.</p>
+<h2>Can it buy a funded account?</h2>
+<p>A funded-account challenge is a barrier problem, and P825 measured the null that governs it: <strong>a driftless series clears a symmetric 10%/10% challenge 25% to 40% of the time.</strong> So a pass rate on its own is almost entirely barrier geometry. Only the lift over a zero-drift series of identical variance carries information.</p>
+<div class="scroll"><table>
+<tr><th>Risk</th><th class='n'>Assumed</th><th class='n'>Lift</th><th class='n'>Measured spreads</th><th class='n'>Lift</th><th class='n'>Most likely</th><th class='n'>Lift</th></tr>
+<tr><td>0.5%</td><td class='n'>0.005</td><td class='n yes'>+0.005</td><td class='n'>0.004</td><td class='n yes'>+0.004</td><td class='n'>0.000</td><td class='n no'>-0.001</td></tr>
+<tr><td>1.0%</td><td class='n'>0.233</td><td class='n yes'>+0.145</td><td class='n'>0.191</td><td class='n yes'>+0.103</td><td class='n'>0.045</td><td class='n no'>-0.041</td></tr>
+<tr><td>2.0%</td><td class='n'>0.547</td><td class='n yes'>+0.203</td><td class='n'>0.506</td><td class='n yes'>+0.162</td><td class='n'>0.246</td><td class='n no'>-0.101</td></tr>
+<tr><td>4.0%</td><td class='n'>0.521</td><td class='n yes'>+0.119</td><td class='n'>0.496</td><td class='n yes'>+0.095</td><td class='n'>0.334</td><td class='n no'>-0.064</td></tr>
+<tr><td>8.0%</td><td class='n'>0.419</td><td class='n yes'>+0.069</td><td class='n'>0.404</td><td class='n yes'>+0.053</td><td class='n'>0.331</td><td class='n no'>-0.027</td></tr>
+<tr><td>16.0%</td><td class='n'>0.372</td><td class='n yes'>+0.047</td><td class='n'>0.367</td><td class='n yes'>+0.041</td><td class='n'>0.321</td><td class='n no'>-0.009</td></tr>
+</table></div>
+<p>At the friction the programme has been assuming, the panel cleared a challenge with a +0.203 lift. At measured spreads, +0.162. At the most likely friction the lift is <span class='no'>negative at every risk level</span> — the strategy clears the barrier <em>less</em> often than a driftless series of the same variance, because it is paying friction a driftless series does not.</p>
+<h2>Best, worst, most likely</h2>
+<p>None of the three is a confidence interval. Each is a position on every unsettled quantity at once, which is what a deployment decision actually faces.</p>
+<div class="cards">
+  <div class="card"><p class="tag">Best case</p><p class="big yes">+0.01630</p><p class="lbl">R per trade · t +2.26</p><p>measured spreads, P823's entry slippage, stop slippage at the lower bootstrap bound (-0.00656 R, a credit), no commission, full sample</p></div>
+  <div class="card"><p class="tag">Most likely</p><p class="big no">-0.00885</p><p class="lbl">R per trade · t -1.23</p><p>measured spreads, measured entry slippage (0.865 bp, 99.7% coverage), selection-corrected stop slippage (0.639 bp), CME commission charged, full sample</p></div>
+  <div class="card"><p class="tag">Worst case</p><p class="big no">-0.02430</p><p class="lbl">R per trade · t -2.03</p><p>measured spreads, measured entry slippage (0.865 bp) and measured stop slippage (1.547 bp, the raw visible mean, selected toward fast markets), CME commission charged, last four years only</p></div>
+</div>
+<p>The best case is positive and it requires stop slippage to be a <em>credit</em> — which is not absurd, since 56.6% of stops were found to fill better than their level. That is precisely why the next measurement matters.</p>
+<h2>Can the position even be taken?</h2>
+<p>Expectancy is quoted per unit of risk, and a real account buys whole contracts. Below some account size the correct position is smaller than the smallest one that can be bought. That is arithmetic, not an estimate.</p>
+<div class="cards">
+  <div class="card"><p class="tag">At a $100k account</p><p class="big">10 of 16</p><p class="lbl">instruments sizeable</p><p>At 2% of the account across the day's portfolio, where the challenge frontier peaks.</p></div>
+  <div class="card"><p class="tag">Full-size NQ futures</p><p class="big">$4.08M</p><p class="lbl">minimum account</p><p>The stop is 255 points of a $20 contract. Micro contracts cut the requirement about tenfold and bring two of the four futures within reach.</p></div>
+  <div class="card"><p class="tag">At $400k</p><p class="big">12 of 16</p><p class="lbl">instruments sizeable</p><p>Four never become sizeable at full contract size at any account a funded programme offers.</p></div>
+</div>
+<h2>If the edge is false, what explains it?</h2>
+<div class="scroll"><table>
+<tr><th>#</th><th>Explanation</th><th class='n'>Magnitude</th><th>Status</th></tr>
+<tr><td class='n'>1</td><td><strong>statistical noise</strong></td><td class='n'>0.02822 R</td><td class='dim'>LIVE and now the binding constraint</td></tr>
+<tr><td class='n'>2</td><td><strong>stop-slippage magnitude</strong></td><td class='n'>0.02293 R</td><td class='dim'>PARTLY RESOLVED, and the largest band an action could still close</td></tr>
+<tr><td class='n'>3</td><td><strong>era instability</strong></td><td class='n'>0.01592 R</td><td class='dim'>LIVE, but it runs the WRONG WAY to explain a false edge</td></tr>
+<tr><td class='n'>4</td><td><strong>spread understatement</strong></td><td class='n'>0.01561 R</td><td class='dim'>RESOLVED -- and it moved the edge -0.00323 R</td></tr>
+<tr><td class='n'>5</td><td><strong>entry slippage understatement</strong></td><td class='n'>0.01061 R</td><td class='dim'>RESOLVED -- and it is what removed the edge</td></tr>
+<tr><td class='n'>6</td><td><strong>universe selection</strong></td><td class='n'>0.00280 R</td><td class='dim'>CLOSED by P825 and P826</td></tr>
+<tr><td class='n'>7</td><td><strong>omitted commission</strong></td><td class='n'>0.00045 R</td><td class='dim'>REAL but confined</td></tr>
+<tr><td class='n'>8</td><td><strong>optimistic fill convention</strong></td><td class='n'>0.00044 R</td><td class='dim'>CLOSED</td></tr>
+</table></div>
+<h2>The single uncertainty worth resolving next</h2>
+<blockquote><p>Fetch the one-second tape from 11:00 to 16:00 for the same instruments. It would make every stop visible and end the extrapolation.</p></blockquote>
+<p>It is not the widest band — statistical noise is, at 0.02822 R against 0.02293 R. It is the widest band that any available action can close. Settling the statistical question needs about a century of sessions; settling this one needs about four times the data of this milestone's fetch, or one third of it if restricted to the eight instruments that carry the most trades.</p>
+<p>And it is the band that decides the question. The best case, which turns on stop slippage being a credit, is positive. The most likely case, which turns on it being a small cost, is significantly negative. Those are not nearby conclusions.</p>
+<hr class="rule">
+<footer>
+<p><strong>Verdict D.</strong> The strategy does not survive realistic execution. On the most likely friction the deployable panel reads -0.00885 R per trade (t -1.23) and the 31-instrument combination -0.01576 R (t -2.90), which is significantly NEGATIVE. No economically meaningful edge remains.</p>
+<p>Confidence: moderate-to-high on the direction, moderate on the magnitude.</p>
+<p>Project Aurum · P831 · Economic Reality Audit · 31 instruments, 100,136 trades, 4,651 sessions · every figure generated from <code>p831_atlas.json</code></p>
+</footer>
+</div>

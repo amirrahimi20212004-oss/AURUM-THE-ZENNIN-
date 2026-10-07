@@ -70,6 +70,13 @@ from __future__ import annotations
 INVENTORY = {
     "effective_spread": {
         "grade": "MEASURED",
+        "thin": "NATGAS/USD is the only instrument whose estimate "
+                "rests on fewer than forty sessions -- six, because "
+                "it prints too sparsely for the window filter. "
+                "Dropping it moves the panel from +0.01121 to "
+                "+0.01164 R at measured spreads and from -0.00840 to "
+                "-0.00831 R at the most likely friction, so no "
+                "conclusion here depends on it",
         "method": "Roll's estimator on one-second closes, "
                   "non-overlapping five-minute windows, median across "
                   "windows then across sessions",
@@ -100,20 +107,43 @@ INVENTORY = {
                "size, which the tape does not carry",
     },
     "entry_slippage": {
-        "grade": "PARTIALLY MEASURED",
-        "value_bp": 0.1734,
-        "method": "P823, one second of latency, 1,150 trades",
-        "coverage": "6 instruments of 31, extrapolated to the rest",
-        "bootstrap_r": (0.00233, 0.00569),
-        "limit": "the six are the liquid ones, chosen because "
-                 "one-second data existed for them, which is the same "
-                 "as choosing them for tightness",
+        "grade": "MEASURED",
+        "value_bp": 0.8652,
+        "was": "0.1734 bp, from P823's one-second LATENCY model on "
+               "1,150 trades across six instruments",
+        "method": "the signed distance from the trigger level to the "
+                  "crossing second's close -- what a stop-triggered "
+                  "market order actually faces, rather than what one "
+                  "second of delay costs",
+        "coverage": "2,074 crossings, 16 instruments, 99.7% of the "
+                    "trades inside the one-second window",
+        "finding": "5.0x the charge, and entirely outside P823's "
+                   "bootstrap of [0.0993, 0.2424] bp. The median is "
+                   "+0.2702 bp and the mean is +0.8652, because the "
+                   "cost lives in a tail whose 99th percentile is "
+                   "10.3 bp. 25.3% of crossings are favourable",
+        "limit": "measured on the recent archive only, so this is "
+                 "the slippage of 2026. Unlike the spread there is no "
+                 "five-minute proxy whose bias cancels, so no "
+                 "statement is made about 2016",
     },
     "stop_slippage": {
         "grade": "PARTIALLY MEASURED",
-        "value_bp": 0.0520,
-        "method": "P823, measured at the 1.5x stop, 143 exits",
-        "coverage": "6 instruments of 31",
+        "value_bp": 0.6388,
+        "was": "0.0520 bp, from P823's 143 exits",
+        "raw_visible_bp": 1.5467,
+        "method": "the same signed gap, at the level the trade's own "
+                  "risk implies, then corrected for selection",
+        "coverage": "136 visible crossings, but only 128 of 513 "
+                    "stop-outs fall inside the one-second window",
+        "selection": "the window ends at 11:00 and the rule can hold "
+                     "to 15:55, so only early stops are visible -- "
+                     "and an early stop is a stop in a fast market. "
+                     "Slippage collapses with the clock: +3.491 bp in "
+                     "the earliest visible third, +0.839 in the "
+                     "middle, +0.337 in the latest. The invisible "
+                     "majority are weighted at the latest third, "
+                     "giving 0.6388 bp against a raw visible 1.5467",
         "bootstrap_r": (-0.00656, 0.00948),
         "limit": "THE INTERVAL CROSSES ZERO. 4.9% of stops fill at "
                  "their level, 38.5% worse, 56.6% better, and the "
