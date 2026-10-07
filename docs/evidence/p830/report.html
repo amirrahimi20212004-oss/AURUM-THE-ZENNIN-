@@ -1,0 +1,425 @@
+<title>Three Quarters of a Basis Point</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: an audit opinion. Newsreader for the findings, mono for every
+   measurement. Warm paper, a single ink-blue for the verdict, green for
+   what survives, red for what does not, amber for the one number the
+   whole question reduces to. */
+:root{
+  --paper:#F6F5F2; --ink:#16181B; --muted:#5C6268; --rule:#DBD9D3;
+  --card:#FFFFFF; --wash:#EDEBE5; --grid:#E4E2DB;
+  --yes:#1C6B4A; --no:#A3271F; --key:#8A5A0B; --accent:#24446E;
+  --display:"Newsreader",Georgia,serif;
+  --body:"Inter",system-ui,sans-serif;
+  --data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16.5px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:830px;margin:0 auto;padding-block:clamp(40px,7vw,76px);
+  padding-left:20px;padding-right:20px}
+h1{font-family:var(--display);font-weight:700;
+  font-size:clamp(36px,7vw,66px);
+  line-height:1.0;letter-spacing:-.022em;margin:.08em 0 .3em;
+  text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;
+  font-size:clamp(23px,3.6vw,32px);line-height:1.15;margin:2.9em 0 .45em;
+  letter-spacing:-.011em;text-wrap:balance}
+h3{font-family:var(--body);font-weight:700;font-size:15px;margin:2em 0 .4em}
+p{margin:0 0 1.05em;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+.standfirst{font-family:var(--display);font-size:clamp(19px,2.7vw,24px);
+  font-weight:300;line-height:1.42;color:var(--muted);max-width:57ch;
+  margin:0 0 2.3em}
+.standfirst em{font-style:italic;color:var(--ink)}
+hr.rule{height:1px;background:var(--rule);border:0;margin:2.8em 0}
+
+.verdict{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:clamp(18px,3.2vw,28px);margin:0 0 1.4em;
+  border-left:4px solid var(--accent)}
+.verdict .q{font-family:var(--data);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .55em}
+.verdict .a{font-family:var(--display);font-weight:500;
+  font-size:clamp(21px,3.3vw,29px);line-height:1.2;margin:0;
+  letter-spacing:-.01em;text-wrap:balance}
+.verdict .a b{color:var(--accent);font-weight:700}
+.verdict .sub{font-size:14.5px;color:var(--muted);margin:.85em 0 0;max-width:none}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;
+  font-variant-numeric:tabular-nums}
+.scroll table{min-width:450px}
+th{font-family:var(--data);font-size:10.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:0 10px 7px 0;border-bottom:1px solid var(--rule);
+  vertical-align:bottom}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--grid)}
+th.n,td.n{text-align:right;font-family:var(--data)}
+tr:last-child td{border-bottom:0}
+tr.key td{background:color-mix(in srgb,var(--key) 13%,transparent)}
+tr.ok td{background:color-mix(in srgb,var(--yes) 10%,transparent)}
+tr.bad td{background:color-mix(in srgb,var(--no) 9%,transparent)}
+.yes{color:var(--yes);font-weight:600}
+.no{color:var(--no);font-weight:600}
+.key{color:var(--key);font-weight:600}
+.dim{color:var(--muted)}
+code,.mono{font-family:var(--data);font-size:.88em}
+
+figure{margin:1.7em 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:.5em}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.ax{stroke:var(--grid);stroke-width:1}
+.zero{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.axlab{font-family:var(--data);font-size:9.5px;fill:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:13px;margin:1.6em 0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:17px;min-width:0}
+.card .tag{font-family:var(--data);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 .45em}
+.card .big{font-family:var(--data);font-size:28px;font-weight:600;
+  line-height:1.05;margin:0}
+.card .lbl{font-size:12.5px;color:var(--muted);margin:.2em 0 0}
+.card p{font-size:13.5px;color:var(--muted);margin:.7em 0 0;max-width:none}
+
+blockquote{margin:1.9em 0;padding:0 0 0 18px;border-left:3px solid var(--accent);
+  font-family:var(--display);font-size:clamp(19px,2.7vw,23px);line-height:1.38}
+blockquote p{margin:0;max-width:54ch}
+blockquote p + p{margin-top:.7em}
+ol,ul{max-width:66ch;padding-left:1.3em}
+li{margin:0 0 .55em}
+footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--muted)}
+footer p{max-width:none}
+</style>
+
+<div class="wrap">
+
+<p class="eyebrow">Project Aurum · P830 · Edge Reality Audit</p>
+<h1>Three Quarters of a Basis Point</h1>
+<p class="standfirst">The question is no longer how to improve the edge. It is
+whether the edge exists. <em>After a replication on fifteen instruments nothing
+was ever fitted to, the answer turns on one unmeasured number.</em></p>
+
+<div class="verdict">
+  <p class="q">Is the remaining +0.0135 R likely to be real?</p>
+  <p class="a"><b>Not at that size.</b> Something positive probably is, at about
+  half of it.</p>
+  <p class="sub">Pooled estimate <strong>+0.00780 R ± 0.00492</strong>.
+  P(edge > 0) runs <strong>87% to 98%</strong>. P(edge > 0.0135) runs
+  <strong>0.3% to 14.9%</strong>. P(edge > 0.0200, worth deploying) is at most
+  <strong>0.6%</strong>.</p>
+</div>
+
+<div class="verdict">
+  <p class="q">And the binding constraint is not what anyone expected</p>
+  <p class="a">The edge dies at <b>0.406 extra basis points</b> of spread — and
+  the band of plausible spreads is <b>1.2× the size of the edge</b>.</p>
+  <p class="sub">Settling this statistically needs a century of sessions.
+  Settling the spread needs a data fetch.</p>
+</div>
+
+<h2>The replication</h2>
+
+<p>P826 recorded explicitly that the 28-instrument CFD and futures panel
+"carries no ETFs". Fifteen equity ETFs are cached from 2008 — eight years before
+the panel's history begins. Nothing about the incumbent was chosen with any
+knowledge of them. The rule was run frozen.</p>
+
+<div class="cards">
+  <div class="card">
+    <p class="tag">Independent replication</p>
+    <p class="big">+0.00576 R</p>
+    <p class="lbl">t +1.06 · 63,274 trades · 4,584 sessions</p>
+    <p>The t is <em>identical</em> to the panel's +1.06 and the effect is 43% of
+    the size — the ETF sample has 1.7× the sessions.</p>
+  </div>
+  <div class="card">
+    <p class="tag">Design effect</p>
+    <p class="big">3.47</p>
+    <p class="lbl">effective n 18,224 of 63,274</p>
+    <p>Sixteen instruments share a session and move together. A trade-level
+    standard error would be wrong by 1.86×.</p>
+  </div>
+  <div class="card">
+    <p class="tag">Minimum detectable effect</p>
+    <p class="big key">+0.01763 R</p>
+    <p class="lbl">at 80% power</p>
+    <p><em>Larger than the claim being audited.</em></p>
+  </div>
+</div>
+
+<h3>How independent is it, honestly</h3>
+
+<p>Calling this fully independent would overstate it. Four of the fifteen track
+markets the panel already trades through another vehicle: SPY↔ES.F, QQQ↔NQ.F,
+GLD↔GC.F, SLV↔SI.F.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>cut</th><th class="n">net R</th><th class="n">t</th><th class="n">sessions</th></tr></thead>
+<tbody>
+<tr><td>all 15 ETFs</td><td class="n">+0.00576</td><td class="n">+1.06</td><td class="n">4,584</td></tr>
+<tr class="bad"><td><strong>pre-2016 only</strong> <span class="dim">era untouched</span></td><td class="n no">−0.00121</td><td class="n no">−0.14</td><td class="n">1,997</td></tr>
+<tr class="ok"><td><strong>no panel analogue</strong> <span class="dim">11 instruments</span></td><td class="n yes">+0.01221</td><td class="n yes">+2.21</td><td class="n">4,584</td></tr>
+<tr><td>no analogue AND pre-2016 <span class="dim">cleanest</span></td><td class="n">+0.00932</td><td class="n">+1.02</td><td class="n">1,997</td></tr>
+<tr class="bad"><td>has a panel analogue <span class="dim">4</span></td><td class="n no">−0.00851</td><td class="n">−1.17</td><td class="n">4,584</td></tr>
+<tr><td>2016 onward <span class="dim">overlaps the panel era</span></td><td class="n">+0.01114</td><td class="n">+1.64</td><td class="n">2,587</td></tr>
+</tbody>
+</table>
+</div>
+
+<blockquote><p>The era no milestone has ever examined gives −0.00121 R at t −0.14.
+The era examined thirty times gives +0.01114 R at t +1.64.</p>
+<p>A regime difference and a rule shaped by the data it was found in leave the
+same fingerprint. This audit cannot separate them.</p></blockquote>
+
+<h2>How much more data would settle it</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>target effect</th><th class="n">80%</th><th class="n">90%</th><th class="n">95%</th><th class="n">years</th></tr></thead>
+<tbody>
+<tr><td>+0.0135 <span class="dim">the panel's</span></td><td class="n">4,607</td><td class="n">6,382</td><td class="n">8,065</td><td class="n">18</td></tr>
+<tr class="key"><td>+0.00576 <span class="dim">the replication's</span></td><td class="n">25,309</td><td class="n">35,058</td><td class="n">44,303</td><td class="n key">100</td></tr>
+<tr class="key"><td>+0.00445 <span class="dim">re-costed</span></td><td class="n">42,404</td><td class="n">58,737</td><td class="n">74,226</td><td class="n key">168</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Sessions, not trades — a session is the unit the standard error is computed on.
+<strong>The statistical route is closed.</strong></p>
+
+<h2>Stability: positive almost everywhere, significant nowhere</h2>
+
+<figure>
+<svg viewBox="0 0 700 220" role="img" aria-label="Edge by era with 95 percent confidence intervals. All five intervals cross zero; point estimates run plus 0.004, minus 0.007, plus 0.007, plus 0.015, plus 0.013.">
+  <line class="ax" x1="104" y1="18" x2="104" y2="176"/>
+  <line class="zero" x1="340" y1="18" x2="340" y2="176"/>
+  <line class="ax" x1="104" y1="176" x2="678" y2="176"/>
+  <text class="axlab" x="340" y="194" text-anchor="middle">0</text>
+  <text class="axlab" x="170" y="194" text-anchor="middle">−0.02</text>
+  <text class="axlab" x="510" y="194" text-anchor="middle">+0.02</text>
+  <text class="axlab" x="660" y="194" text-anchor="middle">+0.04</text>
+  <g>
+    <text class="axlab" x="98" y="34" text-anchor="end">2008-2011</text>
+    <line class="ax" x1="80" y1="30" x2="601" y2="30" stroke="var(--muted)"/>
+    <circle cx="376" cy="30" r="4" fill="var(--key)"/>
+    <text class="axlab" x="86" y="58" text-anchor="end">2012-2015</text>
+    <line class="ax" x1="90" y1="54" x2="476" y2="54" stroke="var(--muted)"/>
+    <circle cx="283" cy="54" r="4" fill="var(--no)"/>
+    <text class="axlab" x="98" y="82" text-anchor="end">2016-2019</text>
+    <line class="ax" x1="104" y1="78" x2="586" y2="78" stroke="var(--muted)"/>
+    <circle cx="395" cy="78" r="4" fill="var(--key)"/>
+    <text class="axlab" x="98" y="106" text-anchor="end">2020-2022</text>
+    <line class="ax" x1="245" y1="102" x2="651" y2="102" stroke="var(--muted)"/>
+    <circle cx="468" cy="102" r="4" fill="var(--yes)"/>
+    <text class="axlab" x="98" y="130" text-anchor="end">2023-2026</text>
+    <line class="ax" x1="272" y1="126" x2="628" y2="126" stroke="var(--muted)"/>
+    <circle cx="450" cy="126" r="4" fill="var(--yes)"/>
+    <text class="axlab" x="98" y="158" text-anchor="end">pooled</text>
+    <line x1="382" y1="154" x2="466" y2="154" stroke="var(--accent)" stroke-width="3"/>
+    <circle cx="424" cy="154" r="4.5" fill="var(--accent)"/>
+  </g>
+</svg>
+<figcaption>Edge by era, with 95% confidence intervals, and the pooled estimate.
+Four of five eras positive; <strong>none reaches t = 1.96</strong>. Every interval
+crosses zero.</figcaption>
+</figure>
+
+<p>By instrument: <strong>10 of 15 positive</strong>, four reach t > +1.96, one
+reaches t < −1.96. Leave-one-out spans +0.00396 (drop GDX) to +0.00862 (drop SPY)
+— a factor of 2.2 from removing one instrument of fifteen.</p>
+
+<h3>The awkward detail that forced the next phase</h3>
+
+<p>SPY and QQQ are the <em>only two</em> ETFs whose spread P820 actually measured
+on the one-second tape. <strong>Both are negative</strong> — SPY at −0.02825
+(t −2.33), QQQ at −0.00388. The largest positive edges — SOXL +0.04989, GDX
++0.02762, SMH +0.02671 — all belong to instruments carrying an <em>assumed</em>
+0.3312 bp.</p>
+
+<h2>The friction boundary</h2>
+
+<p>Roll's estimator on five-minute closes returned 2.30 to 23.65 bp, at which
+every instrument dies and the pooled edge falls to −0.05487 R at t −10.06. That
+number cannot be used: Roll recovers the spread from quote bounce, which five
+minutes of real price movement swamps. P820 measured six instruments on the
+<strong>one-second</strong> tape, and all six have five-minute tape here — so the
+bias is measurable.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>instrument</th><th class="n">5-min Roll</th><th class="n">1-sec truth</th><th class="n">factor</th></tr></thead>
+<tbody>
+<tr><td>SPY</td><td class="n">3.789</td><td class="n">0.1787</td><td class="n">21.2×</td></tr>
+<tr><td>QQQ</td><td class="n">4.766</td><td class="n">0.3312</td><td class="n">14.4×</td></tr>
+<tr><td>ES.F</td><td class="n">3.443</td><td class="n">0.3210</td><td class="n">10.7×</td></tr>
+<tr><td>NQ.F</td><td class="n">4.639</td><td class="n">0.2718</td><td class="n">17.1×</td></tr>
+<tr><td>GC.F</td><td class="n">3.240</td><td class="n">0.4691</td><td class="n">6.9×</td></tr>
+<tr><td>SI.F</td><td class="n">6.334</td><td class="n">1.1962</td><td class="n">5.3×</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Geometric mean <strong>11.3×</strong>. Calibrated spreads land at 0.204 to
+2.100 bp, and <strong>9 of 15</strong> instruments then sit above their own
+breakeven.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>spread source</th><th class="n">net R</th><th class="n">t</th></tr></thead>
+<tbody>
+<tr><td>assumed 0.3312 bp <span class="dim">the incumbent</span></td><td class="n">+0.00576</td><td class="n">+1.06</td></tr>
+<tr class="key"><td><strong>calibrated per instrument</strong></td><td class="n key">+0.00445</td><td class="n">+0.82</td></tr>
+<tr class="bad"><td><strong>a flat 1.0 bp everywhere</strong></td><td class="n no">−0.00394</td><td class="n no">−0.72</td></tr>
+<tr class="bad"><td>a flat 2.0 bp everywhere</td><td class="n no">−0.01811</td><td class="n no">−3.33</td></tr>
+<tr class="bad"><td>raw 5-minute Roll <span class="dim">biased high</span></td><td class="n no">−0.05487</td><td class="n no">−10.06</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="scroll">
+<table>
+<thead><tr><th>extra bp charged</th><th class="n">0.00</th><th class="n">0.25</th><th class="n">0.50</th><th class="n">1.00</th><th class="n">2.00</th></tr></thead>
+<tbody>
+<tr><td>net R</td><td class="n">+0.00576</td><td class="n">+0.00222</td><td class="n no">−0.00133</td><td class="n no">−0.00842</td><td class="n no">−0.02259</td></tr>
+</tbody>
+</table>
+</div>
+
+<blockquote><p>Exact breakeven: <strong>0.406 extra basis points</strong>. A
+quarter of a basis point halves the edge. Half a basis point kills it.</p>
+<p>The friction uncertainty band is 0.00970 R — <strong>1.2× the size of the
+edge</strong>. Thirteen of fifteen ETFs and twenty-two of twenty-eight panel
+instruments have never had their spread measured.</p></blockquote>
+
+<h2>The posterior</h2>
+
+<p>The prior is an argument, not a hidden assumption. A programme with thirty
+failed searches behind it should not carry one centred on the edge it hopes for.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>P(edge > threshold)</th><th class="n">sceptical</th><th class="n">neutral</th><th class="n">optimistic</th></tr></thead>
+<tbody>
+<tr class="ok"><td><strong>zero — does it exist</strong></td><td class="n yes">87.0%</td><td class="n yes">93.8%</td><td class="n yes">97.8%</td></tr>
+<tr><td>the replication's estimate, +0.00576</td><td class="n">30.4%</td><td class="n">63.0%</td><td class="n">76.2%</td></tr>
+<tr class="bad"><td><strong>the claim under audit, +0.0135</strong></td><td class="n no">0.3%</td><td class="n no">9.9%</td><td class="n no">14.9%</td></tr>
+<tr class="key"><td>survives a flat 1.0 bp spread</td><td class="n">5.1%</td><td class="n">31.2%</td><td class="n">42.9%</td></tr>
+<tr class="bad"><td><strong>worth deploying, +0.0200</strong></td><td class="n no">0.0%</td><td class="n no">0.4%</td><td class="n no">0.6%</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Randomisation agrees: sign flip p = 0.1432; day bootstrap CI
+[−0.00527, +0.01681] with P(>0) = 85.0%. Randomise the direction and only the cost
+drag remains, at −0.00962 R and t −3.27 — the measure of what the rule has to
+overcome.</p>
+
+<h2>If real, does it matter?</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>risk per trade</th><th class="n">annual return</th><th class="n">on 50k</th><th class="n">payout lift</th><th class="n">ruin</th></tr></thead>
+<tbody>
+<tr><td>0.25%</td><td class="n">+6.78%</td><td class="n">+3,389</td><td class="n">+7.50%</td><td class="n">39.8%</td></tr>
+<tr><td>0.50%</td><td class="n">+13.56%</td><td class="n">+6,779</td><td class="n">+4.07%</td><td class="n">61.4%</td></tr>
+<tr><td>1.00%</td><td class="n">+27.11%</td><td class="n">+13,557</td><td class="n">+1.63%</td><td class="n">76.4%</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The CFD panel's payout lift at the same risk was <strong>+23.00%</strong>. On
+the replication it is <strong>+7.50%</strong> — roughly a third, because the edge
+is 43% of the size.</p>
+
+<h2>If false, what explains it?</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th class="n">#</th><th>failure mode</th><th class="n">could explain</th></tr></thead>
+<tbody>
+<tr class="key"><td class="n">1</td><td><strong>Spread understatement</strong> — dies at 0.406 extra bp; 13/15 ETFs and 22/28 panel instruments carry an assumed 0.3312 bp</td><td class="n key">+0.00970 R</td></tr>
+<tr class="key"><td class="n">2</td><td><strong>Era effect, or 30 milestones of exposure</strong> — pre-2016 −0.00121 R, 2016+ +0.01114 R</td><td class="n key">+0.01234 R</td></tr>
+<tr class="key"><td class="n">3</td><td><strong>Instrument composition</strong> — the 4 duplicating panel markets give −0.00851 R, the 11 others +0.01221 R</td><td class="n key">+0.02072 R</td></tr>
+<tr><td class="n">4</td><td>Rule selection in P815/P818 — the 30m range, 1.5× stop and 1R target came from a 9,450-cell grid</td><td class="n dim">unquantifiable</td></tr>
+<tr><td class="n">5</td><td>Intrabar resolution — 5-minute bars cannot order the stop and the target</td><td class="n dim">unquantifiable</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>Modes 1, 2 and 3 can each individually account for the whole of the
+pooled +0.00780 R.</strong> That is the single most important sentence in this
+audit.</p>
+
+<h2>The verdict</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>option</th><th class="n">confidence</th></tr></thead>
+<tbody>
+<tr><td>A — evidence supports a real edge</td><td class="n">10%</td></tr>
+<tr class="ok"><td><strong>B — possible edge, insufficient data</strong></td><td class="n yes">70%</td></tr>
+<tr><td>C — evidence currently favours no edge</td><td class="n">18%</td></tr>
+<tr><td>D — cannot determine</td><td class="n">2%</td></tr>
+</tbody>
+</table>
+</div>
+
+<ul>
+<li><strong>Not A.</strong> An edge of the audited size has a posterior probability
+of 0.3–14.9%. The replication returns 43% of it. The minimum detectable effect at
+80% power is <em>larger</em> than it.</li>
+<li><strong>Not C.</strong> P(edge > 0) is 87–98% under every prior. The
+replication is positive, 10 of 15 instruments and 4 of 5 eras are positive, the
+bootstrap puts P(>0) at 85%.</li>
+<li><strong>Not D.</strong> A great deal can be determined: the sign is probably
+positive, the magnitude probably half the claim, the binding uncertainty is
+friction not sampling, and the data needed is quantified at a century of
+sessions.</li>
+</ul>
+
+<h2>The one experiment that would settle it</h2>
+
+<blockquote><p>Measure the effective spread on the one-second tape for the
+instruments actually traded — not six of them.</p></blockquote>
+
+<p>Settling the edge <em>statistically</em> needs a century of sessions. Settling
+the <em>spread</em> needs a data fetch and a rerun of P823's estimator. If the
+average effective spread is above about <strong>0.74 bp</strong> the edge is gone
+and the programme has its answer. If it is below, the edge stands at roughly half
+the audited size — and P828 already priced what half is worth: a payout lift of
++7.50%, not +23%.</p>
+
+<hr class="rule">
+
+<blockquote><p>The +0.0135 R is probably not real at that size. Something positive
+probably is, at about half of it.</p>
+<p>And the thing standing between "probably" and "certainly" is not more data about
+the market. It is one measurement of what it costs to trade.</p></blockquote>
+
+<footer>
+<p>Evidence: <code>docs/evidence/p830/00-reality.md</code> ·
+Six atlases: <code>docs/evidence/p830/p830_atlas.json</code> ·
+Code: <code>apps/core/scripts/research/p830/</code></p>
+<p>Replication: 63,274 trades on 15 ETFs over 4,584 sessions, 2008–2026, rule
+frozen. Pooled with the 36,840-trade CFD panel under a 30% correlation allowance.
+All inference clustered on the session; the measured design effect is 3.47.</p>
+</footer>
+
+</div>
