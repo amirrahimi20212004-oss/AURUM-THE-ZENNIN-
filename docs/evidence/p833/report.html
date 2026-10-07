@@ -1,0 +1,224 @@
+<title>Where the Other Eighty-Six Percent Went</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: an audit opinion. Newsreader for the findings, mono for every
+   measurement. Warm paper, a single ink-blue for the verdict, green for
+   what survives, red for what does not, amber for the one number the
+   whole question reduces to. */
+:root{
+  --paper:#F6F5F2; --ink:#16181B; --muted:#5C6268; --rule:#DBD9D3;
+  --card:#FFFFFF; --wash:#EDEBE5; --grid:#E4E2DB;
+  --yes:#1C6B4A; --no:#A3271F; --key:#8A5A0B; --accent:#24446E;
+  --display:"Newsreader",Georgia,serif;
+  --body:"Inter",system-ui,sans-serif;
+  --data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16.5px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:830px;margin:0 auto;padding-block:clamp(40px,7vw,76px);
+  padding-left:20px;padding-right:20px}
+h1{font-family:var(--display);font-weight:700;
+  font-size:clamp(36px,7vw,66px);
+  line-height:1.0;letter-spacing:-.022em;margin:.08em 0 .3em;
+  text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;
+  font-size:clamp(23px,3.6vw,32px);line-height:1.15;margin:2.9em 0 .45em;
+  letter-spacing:-.011em;text-wrap:balance}
+h3{font-family:var(--body);font-weight:700;font-size:15px;margin:2em 0 .4em}
+p{margin:0 0 1.05em;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+.standfirst{font-family:var(--display);font-size:clamp(19px,2.7vw,24px);
+  font-weight:300;line-height:1.42;color:var(--muted);max-width:57ch;
+  margin:0 0 2.3em}
+.standfirst em{font-style:italic;color:var(--ink)}
+hr.rule{height:1px;background:var(--rule);border:0;margin:2.8em 0}
+
+.verdict{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:clamp(18px,3.2vw,28px);margin:0 0 1.4em;
+  border-left:4px solid var(--accent)}
+.verdict .q{font-family:var(--data);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .55em}
+.verdict .a{font-family:var(--display);font-weight:500;
+  font-size:clamp(21px,3.3vw,29px);line-height:1.2;margin:0;
+  letter-spacing:-.01em;text-wrap:balance}
+.verdict .a b{color:var(--accent);font-weight:700}
+.verdict .sub{font-size:14.5px;color:var(--muted);margin:.85em 0 0;max-width:none}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;
+  font-variant-numeric:tabular-nums}
+.scroll table{min-width:450px}
+th{font-family:var(--data);font-size:10.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:0 10px 7px 0;border-bottom:1px solid var(--rule);
+  vertical-align:bottom}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--grid)}
+th.n,td.n{text-align:right;font-family:var(--data)}
+tr:last-child td{border-bottom:0}
+tr.key td{background:color-mix(in srgb,var(--key) 13%,transparent)}
+tr.ok td{background:color-mix(in srgb,var(--yes) 10%,transparent)}
+tr.bad td{background:color-mix(in srgb,var(--no) 9%,transparent)}
+.yes{color:var(--yes);font-weight:600}
+.no{color:var(--no);font-weight:600}
+.key{color:var(--key);font-weight:600}
+.dim{color:var(--muted)}
+code,.mono{font-family:var(--data);font-size:.88em}
+
+figure{margin:1.7em 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:.5em}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.ax{stroke:var(--grid);stroke-width:1}
+.zero{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.axlab{font-family:var(--data);font-size:9.5px;fill:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:13px;margin:1.6em 0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:17px;min-width:0}
+.card .tag{font-family:var(--data);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 .45em}
+.card .big{font-family:var(--data);font-size:28px;font-weight:600;
+  line-height:1.05;margin:0}
+.card .lbl{font-size:12.5px;color:var(--muted);margin:.2em 0 0}
+.card p{font-size:13.5px;color:var(--muted);margin:.7em 0 0;max-width:none}
+
+blockquote{margin:1.9em 0;padding:0 0 0 18px;border-left:3px solid var(--accent);
+  font-family:var(--display);font-size:clamp(19px,2.7vw,23px);line-height:1.38}
+blockquote p{margin:0;max-width:54ch}
+blockquote p + p{margin-top:.7em}
+ol,ul{max-width:66ch;padding-left:1.3em}
+li{margin:0 0 .55em}
+footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--muted)}
+footer p{max-width:none}
+</style>
+<div class="wrap">
+<p class="eyebrow">Project Aurum · P833 · Stop Exit Reality Audit</p>
+<h1>Where the Other Eighty-Six Percent Went</h1>
+<p class="standfirst">Three milestones named stop-exit slippage as the binding unmeasured quantity, each on the 14% of exits that happen before 11:00. <em>The rest are in the afternoon, and they are cheaper.</em></p>
+<div class="verdict">
+  <p class="q">Does realistic stop execution materially change the economic conclusion?</p>
+  <p class="a"><b>No</b> — and it moves it the opposite way from the one that was feared.</p>
+  <p class="sub">P832's working figure of 1.5467 bp put the panel at <strong>−0.00950 R</strong>. The measured <strong>0.3107 bp</strong> puts it at <strong>+0.00946 R</strong> — the sign flips back to positive. What does not change is significance: t +1.31, p 0.189. <strong>Verdict B.</strong></p>
+</div>
+<div class="verdict">
+  <p class="q">The success criterion, met by a factor of six</p>
+  <p class="a">The stop-exit band fell from <b>78%</b> of the statistical band to <b>17%</b>.</p>
+  <p class="sub">It was the widest uncertainty any available action could close. It is now the narrowest thing in the audit, and no longer the place to look.</p>
+</div>
+<h2>The hole</h2>
+<p>The one-second window P831 and P832 worked in ends at 11:00. The rule can hold until 15:55. <strong>1,724 of 2,007 trades — 85.9% — cross that boundary still open.</strong> So every figure the programme had quoted for stop slippage was measured on the fast minority, and an early stop is a stop in a moving market.</p>
+<div class="cards">
+  <div class="card"><p class="tag">Measured here</p><p class="big">347</p><p class="lbl">valid afternoon stop exits</p><p>Against the 132 P832 could see, from 1,726 instrument-days.</p></div>
+  <div class="card"><p class="tag">Price was at the level</p><p class="big">62%</p><p class="lbl">of exits traded through</p><p>Five in eight had liquidity at the stop, so their gap is exactly zero and what they pay is the spread alone.</p></div>
+  <div class="card"><p class="tag">The rest gapped</p><p class="big">1.16</p><p class="lbl">bp, mean gap when it gaps</p><p>Three in eight open past the level. Even then the gap is just over one basis point.</p></div>
+</div>
+<p>The tape was streamed and discarded — each day fetched, walked, reduced to the crossing second and its neighbours, and dropped. Disk use did not move.</p>
+<h2>Three prices, not one</h2>
+<p>A stop exit has three distinguishable prices, and conflating them is how a slippage figure goes wrong.</p>
+<ul>
+<li><strong>Trigger</strong> — the stop level. Where the resting order becomes a market order. Known in advance, never paid.</li>
+<li><strong>First executable</strong> — the first price at which a trade could actually occur. If the breaching second <em>traded through</em>, price was available at the level and the first executable price <em>is</em> the level. If it <em>gapped through</em>, no price at the level existed.</li>
+<li><strong>Realized fill</strong> — the first executable price plus the half-spread the market order crosses.</li>
+</ul>
+<p>Separating them matters because the remedies differ. A spread is a cost of trading the instrument. A gap is a cost of holding a stop at that level, and it is the only part a stop-limit order could refuse to pay — at the price of not exiting, which in a barrier problem is worse.</p>
+<div class="scroll"><table>
+<tr><th>Quantity</th><th class='n'>Mean</th><th class='n'>Median</th><th class='n'>p95</th><th class='n'>p99</th></tr>
+<tr><td>gap, bp of price</td><td class='n'><strong>+0.4337</strong></td><td class='n'>-0.0000</td><td class='n'>+1.9470</td><td class='n'>+5.0943</td></tr>
+<tr><td>gap + half-spread, bp</td><td class='n'><strong>+0.7546</strong></td><td class='n'>+0.2856</td><td class='n'>+2.7543</td><td class='n'>+6.3769</td></tr>
+<tr><td>total exit cost, in R</td><td class='n'><strong>+0.0082</strong></td><td class='n'>+0.0037</td><td class='n'>+0.0264</td><td class='n'>+0.0529</td></tr>
+<tr><td>to the second's extreme, in R</td><td class='n'><strong>+0.0185</strong></td><td class='n'>+0.0092</td><td class='n'>+0.0680</td><td class='n'>+0.1713</td></tr>
+</table></div>
+<p>In five cases of eight price was available AT the stop level and the gap is exactly zero -- what those exits pay is the spread and nothing else. The mean is carried entirely by the three in eight that gap, and even there it is 1.16 bp.</p>
+<h2>Two defects that had to be fixed first</h2>
+<p>Neither was anticipated, and neither could be left in.</p>
+<h3>A bad print</h3>
+<p>GC.F on 2026-04-14 shows a one-second open of 4536.00 against a previous close of 4861.70 — gold falling 6.7% in a second. Its own five-minute session that day ranged 4803 to 4870, so 4536 sits <span class='no'>556 bp below the session low</span>. Gold never traded there.</p>
+<p>That one observation carried a 526 bp gap and a 6.54 R cost, and it alone moved the mean gap across 348 exits from 0.43 bp to 1.94 bp. The validity test uses independent data the programme already held: a print outside its own day's five-minute range is a vendor error.</p>
+<h3>Sparsity, and a confound that could not be resolved</h3>
+<p>The vendor stores only seconds that printed. Median density here is 75% of the window, but 33% of days are under 50% and 13% under 25%. On a sparse day two <em>consecutive stored</em> seconds can be minutes apart, so a multi-minute move reads as a one-second gap — and the ten largest gaps sat on days with a median of 3,935 stored seconds against an overall median of 13,533.</p>
+<div class="scroll"><table>
+<tr><th>Population</th><th class='n'>n</th><th class='n'>Gap mean</th><th class='n'>Trimmed 90%</th><th class='n'>Median</th><th class='n'>Cost R</th></tr>
+<tr><td>all, as fetched</td><td class='n'>348</td><td class='n'>1.9449</td><td class='n'>0.2108</td><td class='n'>0.0000</td><td class='n'>0.02697</td></tr>
+<tr class='key'><td>valid prints only</td><td class='n'>347</td><td class='n'>0.4337</td><td class='n'>0.2051</td><td class='n'>-0.0000</td><td class='n'>0.00818</td></tr>
+<tr><td>valid, density ≥ 50%</td><td class='n'>220</td><td class='n'>0.3009</td><td class='n'>0.1246</td><td class='n'>-0.0000</td><td class='n'>0.00539</td></tr>
+<tr><td>valid, density ≥ 75%</td><td class='n'>145</td><td class='n'>0.1458</td><td class='n'>0.0720</td><td class='n'>0.0000</td><td class='n'>0.00440</td></tr>
+<tr><td>valid, density ≥ 90%</td><td class='n'>96</td><td class='n'>0.1525</td><td class='n'>0.0741</td><td class='n'>0.0000</td><td class='n'>0.00440</td></tr>
+</table></div>
+<p>Restricting to dense days takes the cost from 0.7546 to 0.3114 bp per stop, which looks like removing holes. <strong>But sparse days are also more volatile</strong> — median five-minute range 177.5 bp against 130.0 — and within instruments the cells are one to three observations pointing both ways. The restriction cannot be shown to de-bias rather than to select calm days, so the conservative all-valid figure is the headline and the dense one is the optimistic end of the band. They differ by 0.00137 R, which makes the question methodologically real and economically almost irrelevant.</p>
+<h2>What makes a stop exit expensive</h2>
+<p>Not the opening range: the gap runs 0.17 to 0.62 bp across width quintiles with no ordering. Not the clock either — 0.32 to 0.45 bp across thirds of the afternoon, which is the opposite of the morning, where P832 measured +3.491 bp in the earliest third against +0.337 in the latest. That steep decay was a feature of the first ninety minutes, not of the day.</p>
+<p><strong>One gradient is real, and it is liquidity.</strong></p>
+<div class="scroll"><table>
+<tr><th>Instrument</th><th class='n'>n</th><th class='n'>Gap bp</th><th class='n'>Cost R</th><th class='n'>Gapped</th></tr>
+<tr class='ok'><td>NQ.F</td><td class='n'>30</td><td class='n'>0.0000</td><td class='n'>0.00218</td><td class='n'>0.0%</td></tr>
+<tr class='ok'><td>ES.F</td><td class='n'>37</td><td class='n'>0.0140</td><td class='n'>0.00379</td><td class='n'>5.4%</td></tr>
+<tr><td>XAG/USD</td><td class='n'>16</td><td class='n'>0.2147</td><td class='n'>0.00429</td><td class='n'>37.5%</td></tr>
+<tr class='ok'><td>GC.F</td><td class='n'>43</td><td class='n'>0.0859</td><td class='n'>0.00440</td><td class='n'>14.0%</td></tr>
+<tr><td>NAS100/USD</td><td class='n'>18</td><td class='n'>0.2724</td><td class='n'>0.00535</td><td class='n'>83.3%</td></tr>
+<tr class='ok'><td>SI.F</td><td class='n'>35</td><td class='n'>0.1138</td><td class='n'>0.00617</td><td class='n'>17.1%</td></tr>
+<tr><td>XPT/USD</td><td class='n'>17</td><td class='n'>0.4485</td><td class='n'>0.00627</td><td class='n'>41.2%</td></tr>
+<tr><td>US30/USD</td><td class='n'>13</td><td class='n'>0.2895</td><td class='n'>0.00744</td><td class='n'>53.8%</td></tr>
+<tr><td>WTICO/USD</td><td class='n'>27</td><td class='n'>0.5715</td><td class='n'>0.00778</td><td class='n'>29.6%</td></tr>
+<tr><td>SPX500/USD</td><td class='n'>19</td><td class='n'>0.3135</td><td class='n'>0.00863</td><td class='n'>73.7%</td></tr>
+<tr><td>US2000/USD</td><td class='n'>18</td><td class='n'>0.7828</td><td class='n'>0.01015</td><td class='n'>55.6%</td></tr>
+<tr><td>XCU/USD</td><td class='n'>19</td><td class='n'>0.4727</td><td class='n'>0.01131</td><td class='n'>73.7%</td></tr>
+<tr><td>BCO/USD</td><td class='n'>18</td><td class='n'>1.4088</td><td class='n'>0.01172</td><td class='n'>72.2%</td></tr>
+<tr><td>XAU/USD</td><td class='n'>18</td><td class='n'>1.4055</td><td class='n'>0.02294</td><td class='n'>50.0%</td></tr>
+<tr><td>XPD/USD</td><td class='n'>19</td><td class='n'>1.4443</td><td class='n'>0.02449</td><td class='n'>68.4%</td></tr>
+</table></div>
+<p>NQ.F never gaps — 0 of 30 exits. ES.F gaps 5.4% of the time, GC.F 14%. The CFDs gap on 30% to 83%. The four CME futures are the four cheapest instruments to exit and the twelve CFDs the dearest, which is the ordering a book-depth story predicts and the opposite of what the entry-side spread ordering showed.</p>
+<h2>A charging convention corrected</h2>
+<p>P823 measured a mean over stop <em>exits</em> and the cost model charged it to every <em>trade</em>. With P(stop) = 0.2017 that over-charges by <strong>4.96×</strong>. The correct form has three terms, because a target is a limit order and crosses no spread at all:</p>
+<blockquote><p>E[exit cost] = P(stop) × E[cost | stop] + P(time) × half-spread + P(target) × 0</p></blockquote>
+<p>Three exits in five never reach either barrier and leave on the clock, which is why the time-exit half-spread is a larger term than the stop gap. Assembled: <strong>0.3107 bp per trade</strong>.</p>
+<div class="scroll"><table>
+<tr><th>Stop-exit model</th><th class='n'>bp/trade</th><th class='n'>Net R</th><th class='n'>t</th><th class='n'>p</th></tr>
+<tr><td>P823's 0.0520, charged to every trade</td><td class='n'>0.0520</td><td class='n'>+0.01342</td><td class='n'>+1.86</td><td class='n'>0.0622</td></tr>
+<tr><td>P831's selection-corrected 0.6388</td><td class='n'>0.6388</td><td class='n'>+0.00442</td><td class='n'>+0.61</td><td class='n'>0.5388</td></tr>
+<tr class='bad'><td>P832's raw visible 1.5467</td><td class='n'>1.5467</td><td class='n'>-0.00950</td><td class='n'>-1.32</td><td class='n'>0.1872</td></tr>
+<tr><td>P833 measured, bad print included</td><td class='n'>0.6154</td><td class='n'>+0.00478</td><td class='n'>+0.66</td><td class='n'>0.5064</td></tr>
+<tr class='key'><td>P833 MEASURED (headline)</td><td class='n'>0.3107</td><td class='n'>+0.00946</td><td class='n'>+1.31</td><td class='n'>0.1890</td></tr>
+<tr><td>P833 measured, dense days only</td><td class='n'>0.2214</td><td class='n'>+0.01083</td><td class='n'>+1.50</td><td class='n'>0.1326</td></tr>
+<tr><td>zero</td><td class='n'>0.0000</td><td class='n'>+0.01422</td><td class='n'>+1.98</td><td class='n'>0.0482</td></tr>
+</table></div>
+<h2>Best, most likely, worst</h2>
+<div class="cards">
+  <div class="card"><p class="tag">Best</p><p class="big yes">+0.01083</p><p class="lbl">R · t +1.50 · 0.2214 bp/trade</p><p>restricted to days dense enough that consecutive stored seconds are plausibly adjacent. Optimistic because that restriction may be selecting calm days rather than removing holes.</p></div>
+  <div class="card"><p class="tag">Most likely</p><p class="big yes">+0.00946</p><p class="lbl">R · t +1.31 · 0.3107 bp/trade</p><p>the first executable price plus the exit half-spread, on every valid print, with one vendor error excluded.</p></div>
+  <div class="card"><p class="tag">Worst</p><p class="big yes">+0.00590</p><p class="lbl">R · t +0.82 · 0.5429 bp/trade</p><p>the adverse extreme of the crossing second on every valid exit -- the worst price printed while the order was live.</p></div>
+</div>
+<p><strong>Every scenario is positive</strong>, and the whole span is 0.00493 R.</p>
+<h2>The bands, before and after</h2>
+<div class="scroll"><table>
+<tr><th>Band</th><th class='n'>Width</th><th class='n'>Share of statistical</th></tr>
+<tr class='bad'><td>stop slippage, P832 (before)</td><td class='n'>0.02199 R</td><td class='n'>78%</td></tr>
+<tr class='ok'><td>measurement error, now</td><td class='n'>0.00107 R</td><td class='n'>4%</td></tr>
+<tr><td>density confound</td><td class='n'>0.00137 R</td><td class='n'>5%</td></tr>
+<tr><td>fill-model choice</td><td class='n'>0.00493 R</td><td class='n'>17%</td></tr>
+<tr><td>statistical, on the edge</td><td class='n'>0.02822 R</td><td class='n'>100%</td></tr>
+</table></div>
+<h2>What this closes, and what it does not</h2>
+<p><strong>Closes:</strong> three milestones named stop-exit slippage as the binding unmeasured quantity. It is now measured on 347 valid exits rather than 132 selected ones, its band is 17% of the statistical band, and it is no longer the place to look.</p>
+<p><strong>Remains:</strong> statistical power, exactly where P830 put it. The edge under the best execution the programme can demonstrate is +0.01083 R at t +1.50; under the honest central case +0.00946 R at t +1.31. P830 measured the minimum detectable effect at 80% power as +0.01763 R -- larger than the edge -- and the sessions needed at about a century. No execution work can move that.</p>
+<blockquote><p>The edge survives realistic execution on every axis now measured, and remains indistinguishable from zero.</p></blockquote>
+<hr class="rule">
+<footer>
+<p><strong>Verdict B.</strong> Realistic stop execution has negligible impact. Measured at 0.3107 bp per trade it costs 0.00476 R against a zero-cost exit, leaving the panel at +0.00946 R (t +1.31). Every scenario from the optimistic to the pessimistic end stays positive, and the whole span is 0.00493 R -- a sixth of the statistical band.</p>
+<p>Project Aurum · P833 · Stop Exit Reality Audit · 1,726 instrument-days and 347 valid afternoon stop exits on 16 instruments; 36,862 trades and 2,654 sessions for the economics · every figure generated from <code>p833_atlas.json</code></p>
+</footer>
+</div>

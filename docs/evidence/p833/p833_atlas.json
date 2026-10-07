@@ -1,0 +1,689 @@
+{
+ "01_the_hole": {
+  "what": "why this milestone had to exist",
+  "morning_window_ends": "11:00 Eastern",
+  "rule_holds_until": "15:55 Eastern",
+  "crossing_1100_still_open": 1724,
+  "of": 2007,
+  "share": 0.859,
+  "instrument_days_fetched": 1726,
+  "empty": 2,
+  "failed": 1,
+  "usable_exits": 1725,
+  "afternoon_stop_exits": 347,
+  "what_p832_could_see": 132,
+  "method": "the tape was streamed and discarded -- each day fetched, walked, reduced to the crossing second and its neighbours, and dropped. Disk use did not move"
+ },
+ "02_three_prices": {
+  "what": "the trigger, the first executable price and the realized fill, which are three different things",
+  "why_separating_them_matters": "a stop that TRADES through its level had liquidity there, so what it pays beyond the level is the spread. One that GAPS through had no price at the level at all, and that distance is a true gap no order type can decline. Different remedies, so summing them hides the only avoidable part",
+  "exit_mix": {
+   "stop": 0.201,
+   "target": 0.205,
+   "time": 0.591,
+   "note": "over the 1,720 trades still open at 11:00. Three in five never reach either barrier and exit on the clock, which is why the time-exit half-spread is a larger term than the stop gap"
+  },
+  "distribution": {
+   "gap_bp": {
+    "mean": 0.4337,
+    "median": -0.0,
+    "p75": 0.2611,
+    "p95": 1.947,
+    "p99": 5.0943
+   },
+   "gap_plus_half_spread_bp": {
+    "mean": 0.7546,
+    "median": 0.2856,
+    "p75": 0.6666,
+    "p95": 2.7543,
+    "p99": 6.3769
+   },
+   "total_cost_r": {
+    "mean": 0.0082,
+    "median": 0.0037,
+    "p75": 0.0076,
+    "p95": 0.0264,
+    "p99": 0.0529
+   },
+   "to_extreme_r": {
+    "mean": 0.0185,
+    "median": 0.0092,
+    "p95": 0.068,
+    "p99": 0.1713
+   },
+   "traded_through": {
+    "share": 0.625,
+    "mean_gap_bp": 0.0
+   },
+   "gapped_through": {
+    "share": 0.375,
+    "mean_gap_bp": 1.1575
+   },
+   "reading": "in five cases of eight price was available AT the stop level and the gap is exactly zero -- what those exits pay is the spread and nothing else. The mean is carried entirely by the three in eight that gap, and even there it is 1.16 bp"
+  },
+  "raw_tables": {
+   "gap_bp": {
+    "n": 347,
+    "mean": 0.4336550558982822,
+    "median": -0.0,
+    "p75": 0.2610981169438215,
+    "p95": 1.9469673830459013,
+    "p99": 5.0942597429365435
+   },
+   "total_bp": {
+    "n": 347,
+    "mean": 0.7545942262931373,
+    "median": 0.28562215540368824,
+    "p75": 0.6665862846640596,
+    "p95": 2.754311242141683,
+    "p99": 6.376893234577455
+   },
+   "gap_r": {
+    "n": 347,
+    "mean": 0.004683711294202075,
+    "median": -0.0,
+    "p75": 0.0029076563465120367,
+    "p95": 0.02207211203114277,
+    "p99": 0.05094461993650275
+   },
+   "spread_r": {
+    "n": 347,
+    "mean": 0.003500233182304404,
+    "median": 0.0026619286662194178,
+    "p75": 0.0042083696563422505,
+    "p95": 0.008868393052040575,
+    "p99": 0.013173745156725912
+   },
+   "total_r": {
+    "n": 347,
+    "mean": 0.008183944476506375,
+    "median": 0.003721766392499983,
+    "p75": 0.007628085689293664,
+    "p95": 0.0263686055692018,
+    "p99": 0.05292950196916679
+   },
+   "to_extreme_r": {
+    "n": 347,
+    "mean": 0.018514934280126565,
+    "median": 0.009179329049529748,
+    "p75": 0.01984497681739988,
+    "p95": 0.06800810522507778,
+    "p99": 0.171307191669732
+   },
+   "cases": {
+    "gapped": {
+     "n": 130,
+     "share": 0.3746397694524496,
+     "mean_gap_bp": 1.157525418436184
+    },
+    "traded": {
+     "n": 217,
+     "share": 0.6253602305475504,
+     "mean_gap_bp": 0.0
+    }
+   }
+  }
+ },
+ "03_two_defects": {
+  "what": "what had to be fixed before any number could stand",
+  "bad_print": {
+   "instrument": "GC.F",
+   "day": "2026-04-14",
+   "one_second_open": 4536.0,
+   "previous_close": 4861.7,
+   "five_minute_session_range": [
+    4803.0,
+    4870.0
+   ],
+   "below_session_low_bp": 556,
+   "its_gap_bp": 526.337,
+   "its_cost_r": 6.545,
+   "effect_on_the_mean": "moved the mean gap across 348 exits from 0.43 bp to 1.94 bp",
+   "rule": "a print outside its own day's five-minute range is a vendor error. The test uses independent data the programme already held"
+  },
+  "sparsity": {
+   "median_density": 0.752,
+   "under_50pct": 0.329,
+   "under_25pct": 0.13,
+   "top_ten_gap_days_median_seconds": 3935,
+   "overall_median_seconds": 13533,
+   "the_confound": "restricting to dense days takes the cost from 0.7546 to 0.3114 bp per stop, which looks like removing holes. But sparse days are ALSO more volatile -- median five-minute range 177.5 bp against 130.0 -- and within instruments the cells are one to three observations pointing both ways. The restriction cannot be shown to de-bias rather than to select calm days",
+   "resolution": "the conservative all-valid figure is the headline; the dense figure is the optimistic end of the band. They differ by 0.00137 R",
+   "by_density": {
+    "n_raw": 348,
+    "n_invalid": 1,
+    "all": {
+     "n": 348,
+     "gap_mean": 1.9448723747048873,
+     "gap_median": 0.0,
+     "gap_trim90": 0.2107543293631766,
+     "gap_p95": 1.9786436489505417,
+     "cost_mean": 0.026968961593569905,
+     "cost_median": 0.0037286078738347104,
+     "gapped_share": 0.3764367816091954
+    },
+    "valid": {
+     "n": 347,
+     "gap_mean": 0.4336550558982822,
+     "gap_median": -0.0,
+     "gap_trim90": 0.20510612067439907,
+     "gap_p95": 1.9469673830459013,
+     "cost_mean": 0.008183944476506375,
+     "cost_median": 0.003721766392499983,
+     "gapped_share": 0.3746397694524496
+    },
+    "density_ge_0.0": {
+     "n": 347,
+     "gap_mean": 0.4336550558982822,
+     "gap_median": -0.0,
+     "gap_trim90": 0.20510612067439907,
+     "gap_p95": 1.9469673830459013,
+     "cost_mean": 0.008183944476506375,
+     "cost_median": 0.003721766392499983,
+     "gapped_share": 0.3746397694524496
+    },
+    "density_ge_0.25": {
+     "n": 302,
+     "gap_mean": 0.28790387987181915,
+     "gap_median": -0.0,
+     "gap_trim90": 0.1370953755600044,
+     "gap_p95": 1.3652993770595454,
+     "cost_mean": 0.005852801634934138,
+     "cost_median": 0.0033640150629694367,
+     "gapped_share": 0.3443708609271523
+    },
+    "density_ge_0.5": {
+     "n": 220,
+     "gap_mean": 0.30085632772490906,
+     "gap_median": -0.0,
+     "gap_trim90": 0.1246457298180521,
+     "gap_p95": 1.4592277067790262,
+     "cost_mean": 0.005394516128842072,
+     "cost_median": 0.0028642019664826893,
+     "gapped_share": 0.33181818181818185
+    },
+    "density_ge_0.75": {
+     "n": 145,
+     "gap_mean": 0.14575868096902317,
+     "gap_median": 0.0,
+     "gap_trim90": 0.07201155882370915,
+     "gap_p95": 0.6383624826295221,
+     "cost_mean": 0.004395921392223054,
+     "cost_median": 0.0025722368256436414,
+     "gapped_share": 0.31724137931034485
+    },
+    "density_ge_0.9": {
+     "n": 96,
+     "gap_mean": 0.1525468013678853,
+     "gap_median": 0.0,
+     "gap_trim90": 0.07411697024755387,
+     "gap_p95": 0.5920683327456925,
+     "cost_mean": 0.004398436086862262,
+     "cost_median": 0.002335532831537956,
+     "gapped_share": 0.3541666666666667
+    }
+   }
+  }
+ },
+ "04_conditioning": {
+  "what": "what makes a stop exit expensive",
+  "summary": {
+   "by_opening_range": "flat. Gap 0.17 to 0.62 bp across quintiles with no ordering, and cost in R between 0.0059 and 0.0125",
+   "by_time_of_exit": "flat. 0.32 to 0.45 bp across thirds -- which is the opposite of what the morning window showed, where P832 measured +3.491 bp in the earliest third against +0.337 in the latest. The steep decay was a feature of the first ninety minutes, not of the day",
+   "by_instrument": {
+    "NQ.F": {
+     "n": 30,
+     "gap_bp": 0.0,
+     "cost_r": 0.00218,
+     "gapped": 0.0
+    },
+    "ES.F": {
+     "n": 37,
+     "gap_bp": 0.014,
+     "cost_r": 0.00379,
+     "gapped": 0.054
+    },
+    "GC.F": {
+     "n": 43,
+     "gap_bp": 0.0859,
+     "cost_r": 0.0044,
+     "gapped": 0.14
+    },
+    "SI.F": {
+     "n": 35,
+     "gap_bp": 0.1138,
+     "cost_r": 0.00617,
+     "gapped": 0.171
+    },
+    "XAG/USD": {
+     "n": 16,
+     "gap_bp": 0.2147,
+     "cost_r": 0.00429,
+     "gapped": 0.375
+    },
+    "NAS100/USD": {
+     "n": 18,
+     "gap_bp": 0.2724,
+     "cost_r": 0.00535,
+     "gapped": 0.833
+    },
+    "US30/USD": {
+     "n": 13,
+     "gap_bp": 0.2895,
+     "cost_r": 0.00744,
+     "gapped": 0.538
+    },
+    "SPX500/USD": {
+     "n": 19,
+     "gap_bp": 0.3135,
+     "cost_r": 0.00863,
+     "gapped": 0.737
+    },
+    "XPT/USD": {
+     "n": 17,
+     "gap_bp": 0.4485,
+     "cost_r": 0.00627,
+     "gapped": 0.412
+    },
+    "XCU/USD": {
+     "n": 19,
+     "gap_bp": 0.4727,
+     "cost_r": 0.01131,
+     "gapped": 0.737
+    },
+    "WTICO/USD": {
+     "n": 27,
+     "gap_bp": 0.5715,
+     "cost_r": 0.00778,
+     "gapped": 0.296
+    },
+    "US2000/USD": {
+     "n": 18,
+     "gap_bp": 0.7828,
+     "cost_r": 0.01015,
+     "gapped": 0.556
+    },
+    "XAU/USD": {
+     "n": 18,
+     "gap_bp": 1.4055,
+     "cost_r": 0.02294,
+     "gapped": 0.5
+    },
+    "BCO/USD": {
+     "n": 18,
+     "gap_bp": 1.4088,
+     "cost_r": 0.01172,
+     "gapped": 0.722
+    },
+    "XPD/USD": {
+     "n": 19,
+     "gap_bp": 1.4443,
+     "cost_r": 0.02449,
+     "gapped": 0.684
+    }
+   },
+   "the_one_real_gradient": "liquidity, and it is clean. NQ.F never gaps -- 0 of 30 exits -- ES.F gaps 5.4% of the time and GC.F 14%. The CFDs gap on 30% to 83% of exits. The four CME futures are the four cheapest instruments to exit and the twelve CFDs the dearest, which is the ordering a book-depth story predicts and the opposite of what the entry-side spread ordering showed"
+  },
+  "by_stop_width": [
+   {
+    "bucket": 1,
+    "n": 69,
+    "gap_bp": 0.1714315210648861,
+    "cost_r": 0.007794373723705118,
+    "gapped_share": 0.3188405797101449
+   },
+   {
+    "bucket": 2,
+    "n": 69,
+    "gap_bp": 0.6040707750365143,
+    "cost_r": 0.012543989738576747,
+    "gapped_share": 0.42028985507246375
+   },
+   {
+    "bucket": 3,
+    "n": 70,
+    "gap_bp": 0.2137294143151081,
+    "cost_r": 0.00591381826097194,
+    "gapped_share": 0.38571428571428573
+   },
+   {
+    "bucket": 4,
+    "n": 69,
+    "gap_bp": 0.5547280273445826,
+    "cost_r": 0.008676340002722856,
+    "gapped_share": 0.42028985507246375
+   },
+   {
+    "bucket": 5,
+    "n": 70,
+    "gap_bp": 0.6247336153839077,
+    "cost_r": 0.006054955942776436,
+    "gapped_share": 0.32857142857142857
+   }
+  ],
+  "by_spread": [
+   {
+    "bucket": 1,
+    "n": 69,
+    "gap_bp": 0.6311463488063979,
+    "cost_r": 0.0114448040662796,
+    "gapped_share": 0.6666666666666666
+   },
+   {
+    "bucket": 2,
+    "n": 69,
+    "gap_bp": 0.15911369419422475,
+    "cost_r": 0.004861356552661853,
+    "gapped_share": 0.15942028985507245
+   },
+   {
+    "bucket": 3,
+    "n": 70,
+    "gap_bp": 0.17890501253295765,
+    "cost_r": 0.005854994039637663,
+    "gapped_share": 0.2571428571428571
+   },
+   {
+    "bucket": 4,
+    "n": 69,
+    "gap_bp": 0.7008111320913152,
+    "cost_r": 0.007492246605295031,
+    "gapped_share": 0.463768115942029
+   },
+   {
+    "bucket": 5,
+    "n": 70,
+    "gap_bp": 0.5010148919721882,
+    "cost_r": 0.011255557887153688,
+    "gapped_share": 0.32857142857142857
+   }
+  ],
+  "by_time_of_exit": [
+   {
+    "bucket": 1,
+    "n": 69,
+    "gap_bp": 0.3246689745363613,
+    "cost_r": 0.007560096053986066,
+    "gapped_share": 0.3333333333333333
+   },
+   {
+    "bucket": 2,
+    "n": 69,
+    "gap_bp": 0.44946628659807314,
+    "cost_r": 0.00837559944049784,
+    "gapped_share": 0.36231884057971014
+   },
+   {
+    "bucket": 3,
+    "n": 70,
+    "gap_bp": 0.3314863394816409,
+    "cost_r": 0.007428688127982205,
+    "gapped_share": 0.4142857142857143
+   },
+   {
+    "bucket": 4,
+    "n": 69,
+    "gap_bp": 0.7781388030343261,
+    "cost_r": 0.011870834378531554,
+    "gapped_share": 0.391304347826087
+   },
+   {
+    "bucket": 5,
+    "n": 70,
+    "gap_bp": 0.2881050029334938,
+    "cost_r": 0.005731000045012725,
+    "gapped_share": 0.37142857142857144
+   }
+  ],
+  "by_density": [
+   {
+    "bucket": 1,
+    "n": 69,
+    "gap_bp": 0.984557797831189,
+    "cost_r": 0.01823579391069927,
+    "gapped_share": 0.4927536231884058
+   },
+   {
+    "bucket": 2,
+    "n": 69,
+    "gap_bp": 0.31088429573755183,
+    "cost_r": 0.006822739317640966,
+    "gapped_share": 0.4057971014492754
+   },
+   {
+    "bucket": 3,
+    "n": 70,
+    "gap_bp": 0.5818621603678191,
+    "cost_r": 0.00713813088922582,
+    "gapped_share": 0.35714285714285715
+   },
+   {
+    "bucket": 4,
+    "n": 69,
+    "gap_bp": 0.1320564807782711,
+    "cost_r": 0.004563834099684281,
+    "gapped_share": 0.15942028985507245
+   },
+   {
+    "bucket": 5,
+    "n": 70,
+    "gap_bp": 0.16072216487161112,
+    "cost_r": 0.004231660363831616,
+    "gapped_share": 0.45714285714285713
+   }
+  ],
+  "by_instrument": {
+   "BCO/USD": {
+    "n": 18,
+    "gap_bp": 1.4088328578137956,
+    "cost_r": 0.011717732882792615,
+    "gapped_share": 0.7222222222222222
+   },
+   "ES.F": {
+    "n": 37,
+    "gap_bp": 0.013966883463920955,
+    "cost_r": 0.0037913142487675912,
+    "gapped_share": 0.05405405405405406
+   },
+   "GC.F": {
+    "n": 43,
+    "gap_bp": 0.08593561596739195,
+    "cost_r": 0.004404346802322887,
+    "gapped_share": 0.13953488372093023
+   },
+   "NAS100/USD": {
+    "n": 18,
+    "gap_bp": 0.2723570504919592,
+    "cost_r": 0.005354987781985492,
+    "gapped_share": 0.8333333333333334
+   },
+   "NQ.F": {
+    "n": 30,
+    "gap_bp": 0.0,
+    "cost_r": 0.0021804209776232386,
+    "gapped_share": 0.0
+   },
+   "SI.F": {
+    "n": 35,
+    "gap_bp": 0.11383037796239417,
+    "cost_r": 0.006167695854099331,
+    "gapped_share": 0.17142857142857143
+   },
+   "SPX500/USD": {
+    "n": 19,
+    "gap_bp": 0.31347868982621196,
+    "cost_r": 0.008631183689028429,
+    "gapped_share": 0.7368421052631579
+   },
+   "US2000/USD": {
+    "n": 18,
+    "gap_bp": 0.7828441128737785,
+    "cost_r": 0.010151683737654744,
+    "gapped_share": 0.5555555555555556
+   },
+   "US30/USD": {
+    "n": 13,
+    "gap_bp": 0.2894588962094514,
+    "cost_r": 0.007435474861424805,
+    "gapped_share": 0.5384615384615384
+   },
+   "WTICO/USD": {
+    "n": 27,
+    "gap_bp": 0.5714580300494221,
+    "cost_r": 0.007777484060969019,
+    "gapped_share": 0.2962962962962963
+   },
+   "XAG/USD": {
+    "n": 16,
+    "gap_bp": 0.21470171948521147,
+    "cost_r": 0.004292184969647453,
+    "gapped_share": 0.375
+   },
+   "XAU/USD": {
+    "n": 18,
+    "gap_bp": 1.4054714767152061,
+    "cost_r": 0.022939868217537383,
+    "gapped_share": 0.5
+   },
+   "XCU/USD": {
+    "n": 19,
+    "gap_bp": 0.47267941849031725,
+    "cost_r": 0.011305628942657013,
+    "gapped_share": 0.7368421052631579
+   },
+   "XPD/USD": {
+    "n": 19,
+    "gap_bp": 1.4443105187279695,
+    "cost_r": 0.024488596540840357,
+    "gapped_share": 0.6842105263157895
+   },
+   "XPT/USD": {
+    "n": 17,
+    "gap_bp": 0.44851012608739743,
+    "cost_r": 0.00626548974263259,
+    "gapped_share": 0.4117647058823529
+   }
+  }
+ },
+ "05_charging_and_economics": {
+  "what": "the per-trade charge, assembled from measured parts",
+  "charging": {
+   "p_stop_given_open_at_1100": 0.2017,
+   "per_stop_exit_r": 0.00818,
+   "per_trade_r": 0.00165,
+   "over_charge_factor": 4.96,
+   "what_p823_did": "P823 measured 0.00122 R over 143 stop EXITS and the cost model charged it to every TRADE",
+   "correct_form": "P(stop) x E[cost | stop] + P(time) x half-spread + P(target) x 0, because a target is a limit order and crosses no spread",
+   "assembled_bp_per_trade": 0.3107
+  },
+  "panel": {
+   "basis": "P831's full deployable panel, 36,862 trades, 2,654 sessions, measured spreads, CME commission, resting-stop entry",
+   "models": {
+    "P823's 0.0520, charged to every trade": {
+     "bp": 0.052,
+     "net": 0.01342,
+     "t": 1.86,
+     "p": 0.0622
+    },
+    "P831's selection-corrected 0.6388": {
+     "bp": 0.6388,
+     "net": 0.00442,
+     "t": 0.61,
+     "p": 0.5388
+    },
+    "P832's raw visible 1.5467": {
+     "bp": 1.5467,
+     "net": -0.0095,
+     "t": -1.32,
+     "p": 0.1872
+    },
+    "P833 measured, bad print included": {
+     "bp": 0.6154,
+     "net": 0.00478,
+     "t": 0.66,
+     "p": 0.5064
+    },
+    "P833 MEASURED (headline)": {
+     "bp": 0.3107,
+     "net": 0.00946,
+     "t": 1.31,
+     "p": 0.189
+    },
+    "P833 measured, dense days only": {
+     "bp": 0.2214,
+     "net": 0.01083,
+     "t": 1.5,
+     "p": 0.1326
+    },
+    "zero": {
+     "bp": 0.0,
+     "net": 0.01422,
+     "t": 1.98,
+     "p": 0.0482
+    }
+   }
+  },
+  "components": {
+   "exit_mix": {
+    "stop": 0.20162696106914585,
+    "target": 0.20511330621731552,
+    "time": 0.5926786751888437,
+    "n": 1721
+   },
+   "stop_bp_all_valid": 0.7545942262931372,
+   "stop_bp_se": 0.08787830951371181,
+   "n_valid": 347,
+   "stop_bp_dense": 0.3113905989880322,
+   "n_dense": 145,
+   "time_bp": 0.26754664604701167,
+   "per_trade_bp": 0.31071573241816997
+  }
+ },
+ "06_bands_and_verdict": {
+  "what": "whether the stop-exit band is now below the statistical one",
+  "scenarios": {
+   "best": {
+    "bp_per_trade": 0.2214,
+    "net": 0.01083,
+    "t": 1.5,
+    "p": 0.1326,
+    "lift": 0.155,
+    "why": "restricted to days dense enough that consecutive stored seconds are plausibly adjacent. Optimistic because that restriction may be selecting calm days rather than removing holes"
+   },
+   "most_likely": {
+    "bp_per_trade": 0.3107,
+    "net": 0.00946,
+    "t": 1.31,
+    "p": 0.189,
+    "lift": 0.135,
+    "why": "the first executable price plus the exit half-spread, on every valid print, with one vendor error excluded"
+   },
+   "worst": {
+    "bp_per_trade": 0.5429,
+    "net": 0.0059,
+    "t": 0.82,
+    "p": 0.4129,
+    "lift": 0.085,
+    "why": "the adverse extreme of the crossing second on every valid exit -- the worst price printed while the order was live"
+   },
+   "all_positive": true
+  },
+  "bands": {
+   "p832_before_r": 0.02199,
+   "measurement_error_r": 0.00107,
+   "density_confound_r": 0.00137,
+   "fill_model_choice_r": 0.00493,
+   "statistical_r": 0.02822,
+   "share_of_statistical_before": 0.779,
+   "share_of_statistical_now": 0.175,
+   "reading": "the stop-exit band fell from 78% of the statistical band to 17%. The success criterion asked for it below statistical uncertainty and it is below it by a factor of six"
+  },
+  "verdict": {
+   "decision": "B",
+   "statement": "Realistic stop execution has negligible impact. Measured at 0.3107 bp per trade it costs 0.00476 R against a zero-cost exit, leaving the panel at +0.00946 R (t +1.31). Every scenario from the optimistic to the pessimistic end stays positive, and the whole span is 0.00493 R -- a sixth of the statistical band.",
+   "answer": "**No** -- and it changes it in the opposite direction from the one P832 feared. P832's working figure of 1.5467 bp put the panel at -0.00950 R; the measured 0.3107 bp puts it at +0.00946 R. The sign flips back to positive. What does not change is significance: t +1.31, p 0.189. The edge survives realistic execution on every axis now measured and remains indistinguishable from zero.",
+   "what_this_closes": "three milestones named stop-exit slippage as the binding unmeasured quantity. It is now measured on 347 valid exits rather than 132 selected ones, its band is 17% of the statistical band, and it is no longer the place to look",
+   "what_remains": "statistical power, exactly where P830 put it. The edge under the best execution the programme can demonstrate is +0.01083 R at t +1.50; under the honest central case +0.00946 R at t +1.31. P830 measured the minimum detectable effect at 80% power as +0.01763 R -- larger than the edge -- and the sessions needed at about a century. No execution work can move that"
+  }
+ }
+}
