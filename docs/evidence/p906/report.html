@@ -1,0 +1,168 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capital Architecture Falsification</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: an audit opinion. Newsreader for the findings, mono for every
+   measurement. Warm paper, a single ink-blue for the verdict, green for
+   what survives, red for what does not, amber for the one number the
+   whole question reduces to. */
+:root{
+  --paper:#F6F5F2; --ink:#16181B; --muted:#5C6268; --rule:#DBD9D3;
+  --card:#FFFFFF; --wash:#EDEBE5; --grid:#E4E2DB;
+  --yes:#1C6B4A; --no:#A3271F; --key:#8A5A0B; --accent:#24446E;
+  --display:"Newsreader",Georgia,serif;
+  --body:"Inter",system-ui,sans-serif;
+  --data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16.5px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:830px;margin:0 auto;padding-block:clamp(40px,7vw,76px);
+  padding-left:20px;padding-right:20px}
+h1{font-family:var(--display);font-weight:700;
+  font-size:clamp(36px,7vw,66px);
+  line-height:1.0;letter-spacing:-.022em;margin:.08em 0 .3em;
+  text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;
+  font-size:clamp(23px,3.6vw,32px);line-height:1.15;margin:2.9em 0 .45em;
+  letter-spacing:-.011em;text-wrap:balance}
+h3{font-family:var(--body);font-weight:700;font-size:15px;margin:2em 0 .4em}
+p{margin:0 0 1.05em;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+.standfirst{font-family:var(--display);font-size:clamp(19px,2.7vw,24px);
+  font-weight:300;line-height:1.42;color:var(--muted);max-width:57ch;
+  margin:0 0 2.3em}
+.standfirst em{font-style:italic;color:var(--ink)}
+hr.rule{height:1px;background:var(--rule);border:0;margin:2.8em 0}
+
+.verdict{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:clamp(18px,3.2vw,28px);margin:0 0 1.4em;
+  border-left:4px solid var(--accent)}
+.verdict .q{font-family:var(--data);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .55em}
+.verdict .a{font-family:var(--display);font-weight:500;
+  font-size:clamp(21px,3.3vw,29px);line-height:1.2;margin:0;
+  letter-spacing:-.01em;text-wrap:balance}
+.verdict .a b{color:var(--accent);font-weight:700}
+.verdict .sub{font-size:14.5px;color:var(--muted);margin:.85em 0 0;max-width:none}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;
+  font-variant-numeric:tabular-nums}
+.scroll table{min-width:450px}
+th{font-family:var(--data);font-size:10.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:0 10px 7px 0;border-bottom:1px solid var(--rule);
+  vertical-align:bottom}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--grid)}
+th.n,td.n{text-align:right;font-family:var(--data)}
+tr:last-child td{border-bottom:0}
+tr.key td{background:color-mix(in srgb,var(--key) 13%,transparent)}
+tr.ok td{background:color-mix(in srgb,var(--yes) 10%,transparent)}
+tr.bad td{background:color-mix(in srgb,var(--no) 9%,transparent)}
+.yes{color:var(--yes);font-weight:600}
+.no{color:var(--no);font-weight:600}
+.key{color:var(--key);font-weight:600}
+.dim{color:var(--muted)}
+code,.mono{font-family:var(--data);font-size:.88em}
+
+figure{margin:1.7em 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:.5em}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.ax{stroke:var(--grid);stroke-width:1}
+.zero{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.axlab{font-family:var(--data);font-size:9.5px;fill:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:13px;margin:1.6em 0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:17px;min-width:0}
+.card .tag{font-family:var(--data);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 .45em}
+.card .big{font-family:var(--data);font-size:28px;font-weight:600;
+  line-height:1.05;margin:0}
+.card .lbl{font-size:12.5px;color:var(--muted);margin:.2em 0 0}
+.card p{font-size:13.5px;color:var(--muted);margin:.7em 0 0;max-width:none}
+
+blockquote{margin:1.9em 0;padding:0 0 0 18px;border-left:3px solid var(--accent);
+  font-family:var(--display);font-size:clamp(19px,2.7vw,23px);line-height:1.38}
+blockquote p{margin:0;max-width:54ch}
+blockquote p + p{margin-top:.7em}
+ol,ul{max-width:66ch;padding-left:1.3em}
+li{margin:0 0 .55em}
+footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--muted)}
+footer p{max-width:none}
+</style>
+<style>
+table{width:100%;border-collapse:collapse;font:500 12.5px/1.5 'IBM Plex Mono',monospace}
+th{text-align:left;padding:6px 9px;border-bottom:1.5px solid var(--rule);font:600 11px/1.3 'Inter',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+td{padding:5px 9px;border-bottom:1px solid var(--hair);vertical-align:top}
+.scroll{overflow-x:auto;margin:18px 0} pre{overflow-x:auto}
+</style></head>
+<body><div class="wrap">
+<p class="eyebrow">Project Aurum &middot; P906 &middot; Falsification</p>
+<h1>P906 — Capital Architecture Falsification</h1>
+<p class="standfirst">P905 claimed that account and risk architecture matter more than market edge, and that a
+zero-edge sprint programme on FundedNext Rapid would earn $2,356 a year on $1,000 of fees. This milestone
+tried to break that. <em>Most of it breaks. One part survives.</em></p>
+
+<div class="verdict"><p class="q">Probability P905 is…</p>
+<p class="a">materially correct <b>0.10</b> · partially correct <b>0.60</b> · fundamentally wrong <b>0.30</b></p>
+<p class="sub">Account choice remains a real lever, worth more than +0.02 R of edge under realistic friction. The
+zero-edge machine, the sprint sizing and the #1 account do not survive.</p></div>
+
+<h2>Five breaks</h2>
+<ol>
+<li><strong>The #1 account cannot be bought.</strong> FundedNext: “Effective 10 July 2026, Rapid and Bolt accounts will
+no longer be available for new purchases or account resets.”</li>
+<li><strong>The optimal policy is named prohibited conduct.</strong> FundedNext lists “Account Flipping: Maximum-risk activity
+to grow or blow accounts quickly” and “Account Rolling”. Topstep lists “Account Stacking”. FTMO lists
+“overleveraging, overexposure, one-sided bets, account rolling”.</li>
+<li><strong>Zero edge was frictionless.</strong> At P905’s implied 12-point MES stops, measured costs give 0.061 R per trade.
+Once conduct is priced, every futures route is ECAV-negative at that friction.</li>
+<li><strong>The sizing lever was measured against a straw man.</strong> Against an admissible policy, and once review risk is
+priced, P905 sizing loses $145 on the best account.</li>
+<li><strong>The registry flattered it.</strong> Flex funded needs five $200 days and pays 50% (ECAV −53%). FTMO prices were
+euros read as dollars. Topstep’s 50K cap is $2,000, not $5,000.</li>
+</ol>
+
+<h2>Friction kill line</h2>
+<p>Each figure is the net edge per trade at which 12-month programme ECAV reaches zero. Against a base friction of 0.06 R
+(12-point MES stop, $1.22 commission, P833 stop exits), green clears and red fails.</p>
+<div class="scroll"><table><thead><tr><th>account</th><th class="n">admissible policy</th><th class="n">P905 policy</th><th>at 0.06 R</th></tr></thead><tbody><tr class="ok"><td>FTMO 1-Step 100K</td><td class="n">-0.068</td><td class="n">-0.079</td><td>clears</td></tr><tr class="ok"><td>FTMO 2-Step 100K</td><td class="n">-0.046</td><td class="n">-0.089</td><td>clears</td></tr><tr class="bad"><td>Topstep 50K (Standard)</td><td class="n">-0.045</td><td class="n">-0.032</td><td>fails</td></tr><tr class="bad"><td>Topstep 50K (No-Activation)</td><td class="n">-0.038</td><td class="n">-0.031</td><td>fails</td></tr><tr class="bad"><td>Apex 50K EOD</td><td class="n">+0.013</td><td class="n">+0.018</td><td>fails</td></tr><tr class="ok"><td>MFFU Rapid 50K</td><td class="n">-0.007</td><td class="n">-0.067</td><td>clears</td></tr><tr class="bad"><td>FundedNext Flex 50K</td><td class="n">-0.032</td><td class="n">-0.019</td><td>fails</td></tr><tr class="bad"><td>FundedNext Direct 50K</td><td class="n">-0.029</td><td class="n">-0.046</td><td>fails</td></tr><tr class="bad"><td>FundedNext Rapid 50K (discontinued)</td><td class="n">-0.057</td><td class="n">-0.040</td><td>fails</td></tr></tbody></table></div>
+
+<h2>Stress test</h2>
+<p>40 sampled worlds per scenario. Each varies friction, gross edge, win rate, review severity, payout delay, bans,
+fees and consistency rules. “Machine” means some deployable account has positive ECAV with no gross edge.</p>
+<div class="scroll"><table><thead><tr><th>scenario</th><th class="n">machine works</th><th class="n">best ECAV, median</th><th class="n">best P(pay ≤ 90d)</th></tr></thead><tbody><tr><td>best</td><td class="n">1.00</td><td class="n">+$1,337</td><td class="n">0.64</td></tr><tr><td>base</td><td class="n">0.82</td><td class="n">+$257</td><td class="n">0.19</td></tr><tr><td>worst</td><td class="n">0.03</td><td class="n">−$292</td><td class="n">0.05</td></tr><tr><td>catastrophic</td><td class="n">0.00</td><td class="n">−$158</td><td class="n">0.01</td></tr></tbody></table></div>
+
+<h2>Levers at the base case</h2>
+<p>Base: FTMO 1-Step 100K, admissible sizing, friction 0.06 R, base review risk, ECAV +$144.</p>
+<div class="scroll"><table><thead><tr><th>lever</th><th class="n">Δ ECAV</th><th class="n">Δ P90</th><th class="n">P(net loss)</th></tr></thead><tbody><tr><td>EDGE +0.05</td><td class="n">+$1,450</td><td class="n">+0.08</td><td class="n">0.72</td></tr><tr><td>FRICTION 0.06 → 0.02 (execution)</td><td class="n">+$1,114</td><td class="n">+0.07</td><td class="n">0.75</td></tr><tr><td>ACCOUNTS x3 distinct streams (ρ 0.5)</td><td class="n">+$571</td><td class="n">+0.18</td><td class="n">0.67</td></tr><tr><td>ACCOUNTS x3 copy (ρ 1)</td><td class="n">+$516</td><td class="n">+0.02</td><td class="n">0.78</td></tr><tr><td>EDGE +0.02</td><td class="n">+$458</td><td class="n">+0.03</td><td class="n">0.82</td></tr><tr><td>EDGE +0.01</td><td class="n">+$242</td><td class="n">+0.02</td><td class="n">0.84</td></tr><tr><td>BUDGET x2</td><td class="n">+$60</td><td class="n">+0.03</td><td class="n">0.73</td></tr><tr><td>CONSISTENCY removed</td><td class="n">+$0</td><td class="n">+0.00</td><td class="n">0.87</td></tr><tr class="bad"><td>SIZING P905 policy (with conduct risk)</td><td class="n">−$145</td><td class="n">+0.08</td><td class="n">0.85</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>account (base case)</th><th class="n">programme ECAV</th></tr></thead><tbody><tr><td>FTMO 1-Step 100K</td><td class="n">+$144</td></tr><tr><td>FTMO 2-Step 100K</td><td class="n">−$204</td></tr><tr><td>Topstep 50K (Standard)</td><td class="n">−$305</td></tr><tr><td>FundedNext Flex 50K</td><td class="n">−$364</td></tr><tr><td>FundedNext Direct 50K</td><td class="n">−$424</td></tr><tr><td>Topstep 50K (No-Activation)</td><td class="n">−$429</td></tr><tr><td>MFFU Rapid 50K</td><td class="n">−$829</td></tr><tr><td>Apex 50K EOD</td><td class="n">−$846</td></tr></tbody></table></div>
+
+<h2>The $1,000 answer</h2>
+<div class="verdict"><p class="q">Deploy</p>
+<p class="a">One <b>FTMO 1-Step 100K</b>, sized at 1.4% of balance per trade, one trade a day, wide stops, with $421 kept for one rebuy</p>
+<p class="sub">ECAV +$255 ± 38. P(any payout in 12 months) 0.14. P(losing the fee)
+0.88. This is a small-positive lottery, not a machine. Spend the first ~$150 measuring friction (P908):
+cutting friction from 0.06 to 0.02 R is worth +$1,114,
+four times this account’s ECAV.</p></div>
+
+<p class="dim">Code: <code>apps/core/scripts/research/p906/</code>. Evidence: <code>docs/evidence/p906/</code>.
+Conduct probabilities are judgement anchored to quoted clauses; no firm publishes enforcement rates.</p>
+</div></body></html>
