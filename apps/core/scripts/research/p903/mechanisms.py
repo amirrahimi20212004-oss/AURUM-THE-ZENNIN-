@@ -119,6 +119,7 @@ INVENTORY = {
            "Passive mandates track the index",
            "Index funds and ETFs",
            "Constituents most; index level marginally",
+           "Buy additions and weight increases, sell deletions",
            "Into the effective-date close",
            "HIGH for volume; DECAYING for price",
            "Price effect largely arbitraged away (Greenwood & Sammon "
