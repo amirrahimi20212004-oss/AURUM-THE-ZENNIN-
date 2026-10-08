@@ -1,0 +1,363 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,
+initial-scale=1">
+<title>ORB Edge Localisation</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: an audit opinion. Newsreader for the findings, mono for every
+   measurement. Warm paper, a single ink-blue for the verdict, green for
+   what survives, red for what does not, amber for the one number the
+   whole question reduces to. */
+:root{
+  --paper:#F6F5F2; --ink:#16181B; --muted:#5C6268; --rule:#DBD9D3;
+  --card:#FFFFFF; --wash:#EDEBE5; --grid:#E4E2DB;
+  --yes:#1C6B4A; --no:#A3271F; --key:#8A5A0B; --accent:#24446E;
+  --display:"Newsreader",Georgia,serif;
+  --body:"Inter",system-ui,sans-serif;
+  --data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16.5px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:830px;margin:0 auto;padding-block:clamp(40px,7vw,76px);
+  padding-left:20px;padding-right:20px}
+h1{font-family:var(--display);font-weight:700;
+  font-size:clamp(36px,7vw,66px);
+  line-height:1.0;letter-spacing:-.022em;margin:.08em 0 .3em;
+  text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;
+  font-size:clamp(23px,3.6vw,32px);line-height:1.15;margin:2.9em 0 .45em;
+  letter-spacing:-.011em;text-wrap:balance}
+h3{font-family:var(--body);font-weight:700;font-size:15px;margin:2em 0 .4em}
+p{margin:0 0 1.05em;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+.standfirst{font-family:var(--display);font-size:clamp(19px,2.7vw,24px);
+  font-weight:300;line-height:1.42;color:var(--muted);max-width:57ch;
+  margin:0 0 2.3em}
+.standfirst em{font-style:italic;color:var(--ink)}
+hr.rule{height:1px;background:var(--rule);border:0;margin:2.8em 0}
+
+.verdict{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:clamp(18px,3.2vw,28px);margin:0 0 1.4em;
+  border-left:4px solid var(--accent)}
+.verdict .q{font-family:var(--data);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .55em}
+.verdict .a{font-family:var(--display);font-weight:500;
+  font-size:clamp(21px,3.3vw,29px);line-height:1.2;margin:0;
+  letter-spacing:-.01em;text-wrap:balance}
+.verdict .a b{color:var(--accent);font-weight:700}
+.verdict .sub{font-size:14.5px;color:var(--muted);margin:.85em 0 0;max-width:none}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;
+  font-variant-numeric:tabular-nums}
+.scroll table{min-width:450px}
+th{font-family:var(--data);font-size:10.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:0 10px 7px 0;border-bottom:1px solid var(--rule);
+  vertical-align:bottom}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--grid)}
+th.n,td.n{text-align:right;font-family:var(--data)}
+tr:last-child td{border-bottom:0}
+tr.key td{background:color-mix(in srgb,var(--key) 13%,transparent)}
+tr.ok td{background:color-mix(in srgb,var(--yes) 10%,transparent)}
+tr.bad td{background:color-mix(in srgb,var(--no) 9%,transparent)}
+.yes{color:var(--yes);font-weight:600}
+.no{color:var(--no);font-weight:600}
+.key{color:var(--key);font-weight:600}
+.dim{color:var(--muted)}
+code,.mono{font-family:var(--data);font-size:.88em}
+
+figure{margin:1.7em 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:.5em}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.ax{stroke:var(--grid);stroke-width:1}
+.zero{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.axlab{font-family:var(--data);font-size:9.5px;fill:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:13px;margin:1.6em 0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:17px;min-width:0}
+.card .tag{font-family:var(--data);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 .45em}
+.card .big{font-family:var(--data);font-size:28px;font-weight:600;
+  line-height:1.05;margin:0}
+.card .lbl{font-size:12.5px;color:var(--muted);margin:.2em 0 0}
+.card p{font-size:13.5px;color:var(--muted);margin:.7em 0 0;max-width:none}
+
+blockquote{margin:1.9em 0;padding:0 0 0 18px;border-left:3px solid var(--accent);
+  font-family:var(--display);font-size:clamp(19px,2.7vw,23px);line-height:1.38}
+blockquote p{margin:0;max-width:54ch}
+blockquote p + p{margin-top:.7em}
+ol,ul{max-width:66ch;padding-left:1.3em}
+li{margin:0 0 .55em}
+footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--muted)}
+footer p{max-width:none}
+</style>
+<style>
+table{width:100%;border-collapse:collapse;font:500 13px/1.5 'IBM Plex Mono',monospace}
+th{text-align:right;padding:6px 9px;border-bottom:1.5px solid var(--rule);
+font:600 11px/1 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;
+color:var(--muted);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:5px 9px;border-bottom:1px solid var(--hair);white-space:nowrap}
+tbody tr:hover{background:var(--tint)}
+.pos{color:#1c6b3f}.neg{color:#9c2a1e}
+.scroll{overflow-x:auto;margin:18px 0}
+.flag{font:600 10px/1 'Inter',sans-serif;letter-spacing:.05em;
+text-transform:uppercase;padding:2px 6px;border-radius:3px;background:var(--tint);
+color:var(--muted)}
+.ladder td:first-child{font-weight:600}
+</style></head><body><div class="wrap">
+
+<p class="eyebrow">Project Aurum &middot; P834 &middot; Milestone</p>
+<h1>Does ORB contain a real edge anywhere?</h1>
+<p class="standfirst">Fifty-two instruments, five opening-range
+lengths, six regime partitions, 193 cells, 574,523 trades, one
+pre-registration committed before the first cell ran. The answer is
+no &mdash; and the reason the answer was previously yes is that the
+bar which chose the trade was also the bar which scored it.</p>
+<div class="verdict">
+<p class="lbl">Verdict</p>
+<p class="big">A &mdash; no defensible edge</p>
+<p class="sub">No edge exists in ORB that this study can defend. No cell clears the family-wise null AND holds on holdout, and the pooled estimate is indistinguishable from zero at +0.00140 R, t +0.36</p>
+</div>
+
+
+<h2>The ladder, and what was wrong with it</h2>
+<p class="q">Phase 2 swept the opening range over 1, 5, 15, 30 and 60
+minutes with everything else frozen. The result was monotone, and in
+the direction this programme had hoped for since P811. The two cells
+that look like an edge are the two that occupy a <strong>single bar of
+their own tape</strong>.</p>
+<div class="scroll"><table class="ladder"><thead><tr><th>range</th><th>bars of own tape</th><th>gross R</th><th>net R, before</th><th>net R, after</th></tr></thead><tbody><tr><td>1 min</td><td>1</td><td><span class="pos">+0.07343</span></td><td><span class="pos">+0.03617</span></td><td><span class="pos">+0.00911</span></td></tr><tr><td>5 min</td><td>1</td><td><span class="pos">+0.03609</span></td><td><span class="pos">+0.02050</span></td><td><span class="neg">-0.00187</span></td></tr><tr><td>15 min</td><td>3</td><td><span class="pos">+0.00571</span></td><td><span class="neg">-0.00083</span></td><td><span class="neg">-0.00083</span></td></tr><tr><td>30 min</td><td>6</td><td><span class="pos">+0.01027</span></td><td><span class="pos">+0.00260</span></td><td><span class="pos">+0.00260</span></td></tr><tr><td>60 min</td><td>12</td><td><span class="pos">+0.00541</span></td><td><span class="pos">+0.00452</span></td><td><span class="pos">+0.00452</span></td></tr></tbody></table></div>
+<p class="q">After the two controls below, the ladder is flat. The
+entire &ldquo;shorter range is better&rdquo; pattern that P811 and P818
+both reported was an artefact of bar resolution.</p>
+
+<h2>Control one &mdash; the same range, two resolutions</h2>
+<p class="q">Twenty-one instruments have both a one-minute and a
+five-minute tape. Each range was run on both, on the sessions both
+serve, which holds the range fixed and moves only the resolution.</p>
+<div class="scroll"><table class=""><thead><tr><th>range</th><th>cells</th><th>mean(1m tape &minus; 5m tape)</th><th>t</th><th>lower on the finer tape</th></tr></thead><tbody><tr><td>5 min</td><td>21</td><td><span class="neg">-0.03424</span></td><td><span class="neg">-12.44</span></td><td>21/21</td></tr><tr><td>15 min</td><td>21</td><td><span class="neg">-0.00390</span></td><td><span class="neg">-4.29</span></td><td>16/21</td></tr><tr><td>30 min</td><td>21</td><td><span class="neg">-0.00210</span></td><td><span class="neg">-2.57</span></td><td>15/21</td></tr><tr><td>60 min</td><td>21</td><td><span class="neg">-0.00030</span></td><td><span class="neg">-0.67</span></td><td>11/21</td></tr></tbody></table></div>
+<p class="q">The penalty for seeing the session properly is a
+near-perfect function of how few bars make up the range. At one bar it
+is &minus;0.034&nbsp;R &mdash; larger than the cell&rsquo;s entire net
+expectancy. At twelve bars it is zero.</p>
+
+<h3>The mechanism, measured rather than assumed</h3>
+<p class="q">The exit convention cannot be the cause: <code>evaluate</code>
+checks the stop before the target, so a bar touching both resolves as a
+loss and a coarser bar is <em>more</em> pessimistic. It is the entry.
+On 33,699 paired sessions at a five-minute range:</p>
+<div class="scroll"><table class=""><thead><tr><th></th><th>share</th><th>five-minute tape</th><th>one-minute tape</th></tr></thead><tbody><tr><td>direction agrees</td><td>94.5%</td><td><span class="pos">+0.03526</span></td><td><span class="pos">+0.03887</span></td></tr><tr><td>direction differs</td><td>5.5%</td><td><span class="neg">-0.02133</span></td><td><strong><span class="neg">-0.69837</span></strong> (t -42.3)</td></tr></tbody></table></div>
+<p class="q">Those 5.5% of sessions carry <strong>110%</strong> of the
+total gap &mdash; more than all of it, because on the agreeing 94.5%
+the coarse tape is slightly conservative, exactly as the stop-first
+convention predicts. They are the whipsaw sessions: price leaves the
+range on one side, comes back, and leaves on the other. The honest
+trade is the first break and it loses almost certainly. The coarse tape
+does not have to take it, because a five-minute bar that breaks both
+sides does not say which came first &mdash; and P828&rsquo;s convention
+breaks the tie <strong>by the bar&rsquo;s own close</strong>, five
+minutes of information that does not exist at the moment of the
+break.</p>
+
+<h2>Control two &mdash; the one-minute range against the one-second tape</h2>
+<p class="q">The one-minute range is the same shape one tape finer, and
+it was the strongest-looking family in the study. On
+2,190 sessions across 18
+instruments the two tapes disagree about the break direction on
+<strong>6.5%</strong> of them.</p>
+<div class="scroll"><table class=""><thead><tr><th></th><th>n</th><th>one-minute direction</th><th>one-second direction</th></tr></thead><tbody><tr><td>direction agrees</td><td>2048</td><td><span class="pos">+0.06418</span></td><td>&mdash;</td></tr><tr><td>direction differs</td><td>142</td><td><span class="neg">-0.18310</span></td><td><strong><span class="neg">-0.53521</span></strong></td></tr><tr><td>whole sample</td><td>2190</td><td><span class="pos">+0.04814</span></td><td><span class="pos">+0.02531</span></td></tr></tbody></table></div>
+<p class="q">The look-ahead is
+<strong>+0.02706&nbsp;R</strong>
+day-clustered, t +2.63, interval
++0.0068 to
++0.0473 &mdash; against a cell family
+whose net expectancy was +0.036&nbsp;R. The interval straddles zero
+once deducted, so the one-minute cells are reported
+<span class="flag">corrected&nbsp;&middot;&nbsp;unverified</span> and
+not advanced as evidence.</p>
+<p class="q">Four guards each changed that answer: the Eastern
+clock&rsquo;s sign, which placed the open in the pre-market and gave a
+47.9% disagreement rate; nineteen cached days beginning after the entry
+minute; four seconds that leave the range on both sides; one break past
+the cached window.</p>
+
+
+<h2>The ranking, on discovery alone</h2>
+<p class="q">113 of the 193 cells are evidence-grade: a spread P831
+measured on the one-second tape, and a bar count the resolution control
+cleared. The other 80 are reported in full and excluded, because a cell
+resting on a borrowed spread or an uncorrected look-ahead is not
+evidence.</p>
+<div class="scroll"><table class=""><thead><tr><th>cell</th><th>n</th><th>net R</th><th>t</th><th>discovery t</th><th>validation R</th><th>holdout R</th><th>R / year</th></tr></thead><tbody><tr><td>SOXL / 60</td><td>2409</td><td><span class="pos">+0.04061</span></td><td><span class="pos">+3.81</span></td><td><span class="pos">+3.40</span></td><td><span class="pos">+0.05506</span></td><td><span class="neg">-0.00276</span></td><td><span class="pos">+5.75</span></td></tr><tr><td>SOXL / 30</td><td>2548</td><td><span class="pos">+0.03987</span></td><td><span class="pos">+3.04</span></td><td><span class="pos">+3.32</span></td><td><span class="pos">+0.01799</span></td><td><span class="pos">+0.01849</span></td><td><span class="pos">+5.98</span></td></tr><tr><td>GDX / 60</td><td>4165</td><td><span class="pos">+0.02009</span></td><td><span class="pos">+2.54</span></td><td><span class="pos">+3.01</span></td><td><span class="neg">-0.01080</span></td><td><span class="pos">+0.00525</span></td><td><span class="pos">+4.40</span></td></tr><tr><td>GDX / 30</td><td>4435</td><td><span class="pos">+0.02264</span></td><td><span class="pos">+2.28</span></td><td><span class="pos">+2.47</span></td><td><span class="neg">-0.01694</span></td><td><span class="pos">+0.02743</span></td><td><span class="pos">+5.28</span></td></tr><tr><td>XPT/USD / 15</td><td>2282</td><td><span class="pos">+0.02190</span></td><td><span class="pos">+1.17</span></td><td><span class="pos">+1.69</span></td><td><span class="pos">+0.04703</span></td><td><span class="neg">-0.04380</span></td><td><span class="pos">+4.54</span></td></tr><tr><td>XPD/USD / 15</td><td>1572</td><td><span class="pos">+0.01560</span></td><td><span class="pos">+0.69</span></td><td><span class="pos">+1.66</span></td><td><span class="pos">+0.03419</span></td><td><span class="neg">-0.04502</span></td><td><span class="pos">+2.23</span></td></tr><tr><td>US2000/USD / 30</td><td>2645</td><td><span class="pos">+0.03937</span></td><td><span class="pos">+2.80</span></td><td><span class="pos">+1.62</span></td><td><span class="pos">+0.00130</span></td><td><span class="pos">+0.09058</span></td><td><span class="pos">+9.47</span></td></tr><tr><td>SOXL / 15</td><td>2589</td><td><span class="pos">+0.03502</span></td><td><span class="pos">+2.26</span></td><td><span class="pos">+1.56</span></td><td><span class="pos">+0.05678</span></td><td><span class="pos">+0.00860</span></td><td><span class="pos">+5.33</span></td></tr><tr><td>XAU/USD / 15</td><td>2673</td><td><span class="pos">+0.03080</span></td><td><span class="pos">+1.79</span></td><td><span class="pos">+1.56</span></td><td><span class="pos">+0.04990</span></td><td><span class="neg">-0.00732</span></td><td><span class="pos">+7.48</span></td></tr><tr><td>XAU/USD / 60</td><td>2488</td><td><span class="pos">+0.02123</span></td><td><span class="pos">+1.88</span></td><td><span class="pos">+1.45</span></td><td><span class="pos">+0.01767</span></td><td><span class="pos">+0.01756</span></td><td><span class="pos">+4.80</span></td></tr><tr><td>HYG / 60</td><td>3922</td><td><span class="pos">+0.01375</span></td><td><span class="pos">+1.52</span></td><td><span class="pos">+1.36</span></td><td><span class="pos">+0.03125</span></td><td><span class="neg">-0.01148</span></td><td><span class="pos">+2.84</span></td></tr><tr><td>GLD / 15</td><td>4658</td><td><span class="pos">+0.01626</span></td><td><span class="pos">+1.25</span></td><td><span class="pos">+1.28</span></td><td><span class="pos">+0.02257</span></td><td><span class="neg">-0.00913</span></td><td><span class="pos">+3.99</span></td></tr></tbody></table></div>
+<p class="q">The pre-registration required <em>both</em> bars: clear
+the family-wise null on discovery, and stay positive on validation and
+holdout. Two cells each fail one.</p>
+<div class="scroll"><table class=""><thead><tr><th>cell</th><th>discovery t</th><th>validation</th><th>holdout</th><th>family-wise</th><th>transfer</th></tr></thead><tbody><tr><td>SOXL / 60</td><td>+3.40</td><td><span class="pos">+0.05506</span></td><td><span class="neg">-0.00276</span></td><td><strong>clears</strong> &middot; t +3.811, p 0.005</td><td><span class="neg">fails</span></td></tr><tr><td>SOXL / 30</td><td>+3.32</td><td><span class="pos">+0.01799</span></td><td><span class="pos">+0.01849</span></td><td><span class="neg">misses by 0.02 t</span></td><td><strong>passes</strong></td></tr></tbody></table></div>
+<p class="q">Whichever cell is named, the other half of the test
+rejects it.</p>
+
+
+<h2>Regimes, and the placebo built into them</h2>
+<p class="q">Six of the seven pre-registered partitions could be built.
+<code>macro_event_day</code> could not: P804 established that Aurum
+holds no event calendar, and inventing the dates would be fabrication.
+Every bucket is a <strong>trailing</strong> 250-session percentile, not
+a full-sample one.</p>
+<div class="scroll"><table class=""><thead><tr><th>partition</th><th>bucket 1</th><th>bucket 2</th><th>bucket 3</th><th>bucket 4</th><th>bucket 5</th></tr></thead><tbody><tr><td>realised volatility</td><td><span class="pos">+0.01294</span><br><span class="flag">t +1.98</span></td><td><span class="pos">+0.00274</span><br><span class="flag">t +0.43</span></td><td><span class="neg">-0.00642</span><br><span class="flag">t -0.97</span></td><td><span class="neg">-0.01207</span><br><span class="flag">t -1.70</span></td><td><span class="pos">+0.00144</span><br><span class="flag">t +0.18</span></td></tr><tr><td>ATR</td><td><span class="pos">+0.00833</span><br><span class="flag">t +1.29</span></td><td><span class="pos">+0.00184</span><br><span class="flag">t +0.28</span></td><td><span class="neg">-0.00731</span><br><span class="flag">t -1.08</span></td><td><span class="neg">-0.00258</span><br><span class="flag">t -0.34</span></td><td><span class="neg">-0.00035</span><br><span class="flag">t -0.04</span></td></tr><tr><td>opening-range width</td><td><span class="pos">+0.00102</span><br><span class="flag">t +0.17</span></td><td><span class="pos">+0.00421</span><br><span class="flag">t +0.75</span></td><td><span class="neg">-0.00420</span><br><span class="flag">t -0.75</span></td><td><span class="pos">+0.00924</span><br><span class="flag">t +1.51</span></td><td><span class="neg">-0.00675</span><br><span class="flag">t -0.89</span></td></tr><tr><td>trend strength</td><td><span class="pos">+0.01059</span><br><span class="flag">t +1.59</span></td><td><span class="neg">-0.00274</span><br><span class="flag">t -0.43</span></td><td><span class="pos">+0.00700</span><br><span class="flag">t +1.12</span></td><td><span class="neg">-0.01139</span><br><span class="flag">t -1.81</span></td><td><span class="neg">-0.00086</span><br><span class="flag">t -0.12</span></td></tr><tr><td>overnight gap</td><td><span class="neg">-0.02071</span><br><span class="flag">t -3.07</span></td><td><span class="neg">-0.00433</span><br><span class="flag">t -0.68</span></td><td><span class="pos">+0.00267</span><br><span class="flag">t +0.42</span></td><td><span class="pos">+0.00361</span><br><span class="flag">t +0.54</span></td><td><span class="pos">+0.02102</span><br><span class="flag">t +2.69</span></td></tr><tr><td>day of week</td><td><span class="pos">+0.00156</span><br><span class="flag">t +0.18</span></td><td><span class="pos">+0.01121</span><br><span class="flag">t +1.33</span></td><td><span class="neg">-0.02456</span><br><span class="flag">t -2.86</span></td><td><span class="neg">-0.00150</span><br><span class="flag">t -0.17</span></td><td><span class="pos">+0.01729</span><br><span class="flag">t +2.02</span></td></tr></tbody></table></div>
+<p class="q">The overnight gap is the only monotone partition. But
+<strong>day of week</strong>, which has no mechanism anyone would
+defend, reaches t &minus;2.86 on Wednesday and +2.02 on Friday. That is
+the calibration for every other regime cell here: a five-bucket split
+of this population produces t&rsquo;s near 3 for free. No regime cell
+clears the family-wise ceiling of +3.06 &mdash; the best is +2.24.</p>
+
+<h2>Where the expectancy sits</h2>
+<p class="q">The best 10% of sessions make <strong>+231.39&nbsp;R</strong>
+and the other 90% lose <strong>&minus;233.60&nbsp;R</strong>. At every
+cut the top and the remainder cancel to within 1%. That is not a
+concentrated edge; it is a symmetric distribution with no centre.</p>
+<div class="scroll"><table class=""><thead><tr><th>top sessions</th><th>count</th><th>their sum</th><th>the rest&rsquo;s sum</th><th>the rest&rsquo;s mean</th></tr></thead><tbody><tr><td>1%</td><td>47</td><td><span class="pos">+34.60</span></td><td><span class="neg">-36.81</span></td><td><span class="neg">-0.00792</span></td></tr><tr><td>5%</td><td>235</td><td><span class="pos">+137.21</span></td><td><span class="neg">-139.42</span></td><td><span class="neg">-0.03125</span></td></tr><tr><td>10%</td><td>470</td><td><span class="pos">+231.39</span></td><td><span class="neg">-233.60</span></td><td><span class="neg">-0.05528</span></td></tr><tr><td>20%</td><td>939</td><td><span class="pos">+364.12</span></td><td><span class="neg">-366.33</span></td><td><span class="neg">-0.09751</span></td></tr><tr><td>50%</td><td>2348</td><td><span class="pos">+499.46</span></td><td><span class="neg">-501.66</span></td><td><span class="neg">-0.21366</span></td></tr></tbody></table></div>
+<div class="scroll"><table class=""><thead><tr><th>best instruments</th><th>net R</th><th>t</th><th>worst instruments</th><th>net R</th><th>t</th></tr></thead><tbody><tr><td>SOXL</td><td><span class="pos">+0.03356</span></td><td><span class="pos">+3.17</span></td><td>SPY</td><td><span class="neg">-0.03446</span></td><td><span class="neg">-3.89</span></td></tr><tr><td>US2000/USD</td><td><span class="pos">+0.03371</span></td><td><span class="pos">+3.11</span></td><td>SLV</td><td><span class="neg">-0.01601</span></td><td><span class="neg">-1.95</span></td></tr><tr><td>XAU/USD</td><td><span class="pos">+0.02724</span></td><td><span class="pos">+2.69</span></td><td>SI.F</td><td><span class="neg">-0.01830</span></td><td><span class="neg">-1.77</span></td></tr><tr><td>XPT/USD</td><td><span class="pos">+0.02403</span></td><td><span class="pos">+2.20</span></td><td>ES.F</td><td><span class="neg">-0.01708</span></td><td><span class="neg">-1.51</span></td></tr><tr><td>GDX</td><td><span class="pos">+0.01340</span></td><td><span class="pos">+1.71</span></td><td>QQQ</td><td><span class="neg">-0.00986</span></td><td><span class="neg">-1.17</span></td></tr></tbody></table></div>
+<p class="q">SPY&rsquo;s &minus;3.89 is more extreme than
+SOXL&rsquo;s +3.17. With 31 instruments and no edge anywhere, the
+extremes are what you see &mdash; and here the worst is further from
+zero than the best.</p>
+
+<h2>The placebo, and the guard it needed first</h2>
+<p class="q">The null is the exact Rademacher sign flip by session
+date, every instrument and cell flipped together, 400 replicates,
+statistic the maximum day-clustered t over all 223 cells. Narrowing the
+family to the 113 that came out evidence-grade would lower the ceiling
+in the direction that flatters the finding, so it was not done.</p>
+<div class="card">
+<p class="lbl">The guard that had to be fixed</p>
+<p class="q">The minimum cell size was written as 10 <em>trades</em>
+and has to be 100 <em>clusters</em>. Fourteen weekend session dates
+exist in the cache &mdash; all EUR/CHF or USD/CHF, 22 trades between
+them &mdash; so a six-bucket day-of-week partition contained a cell
+with twelve clusters. Flipping twelve days moves a twelve-cluster mean
+a very long way: that one cell returned t&nbsp;+5.483 in
+<strong>23% of replicates</strong> and was setting the entire
+family-wise ceiling by itself. Under day-clustered inference the
+cluster count <em>is</em> the sample size.</p>
+</div>
+<div class="scroll"><table class=""><thead><tr><th>test</th><th>null median</th><th>null 95th</th><th>null max</th><th>real</th><th>p</th></tr></thead><tbody><tr><td>one-sided (pre-registered)</td><td>+2.18</td><td><strong>+3.22</strong></td><td>+4.46</td><td><strong>+3.811</strong> &middot; SOXL/60</td><td><strong>0.0050</strong></td></tr><tr><td>two-sided (what the mirror requires)</td><td>5.92</td><td>7.29</td><td>8.76</td><td>5.288 &middot; EUR/CHF/60</td><td>0.8055</td></tr></tbody></table></div>
+<p class="q">The two-sided null is far wider because
+<strong>friction does not flip</strong>: a cell&rsquo;s mean is
+&plusmn;R minus cost, so a flip that drives the gross return negative
+has the cost added to it and the negative tail reaches much further.
+The one-sided test is where the power is, which is why the
+pre-registration chose it.</p>
+<div class="card">
+<p class="lbl">The pipeline placebo &mdash; the result that matters most</p>
+<p class="big">23.0%</p>
+<p class="sub">Running the whole selection chain on flipped data
+&mdash; rank on discovery, carry the winner to validation, report it on
+holdout &mdash; produced a winner positive on <em>both</em> later
+splits in 92 of 400 replicates, on data with no edge in it.
+&ldquo;It transferred&rdquo; is worth about two bits.</p>
+</div>
+
+<h2>Capital acquisition</h2>
+<div class="scroll"><table class=""><thead><tr><th>cell</th><th>pass at 1% risk</th><th>zero-drift null</th><th>lift</th><th>deployable?</th></tr></thead><tbody><tr><td>SOXL / 60</td><td>0.642</td><td>0.221</td><td><span class="pos">+0.421</span></td><td><span class="neg">No</span></td></tr><tr><td>SOXL / 30</td><td>0.644</td><td>0.309</td><td><span class="pos">+0.335</span></td><td><span class="neg">No</span></td></tr><tr><td>US2000/USD / 30</td><td>0.629</td><td>0.354</td><td><span class="pos">+0.274</span></td><td><span class="pos">Yes &middot; CFD</span></td></tr></tbody></table></div>
+<p class="q"><strong>SOXL cannot be traded at any of the seven target
+firms.</strong> It is a 3&times; leveraged US equity ETF, and P816
+established that none of them trade US equity ETFs. The strongest cell
+in the study buys no capital. Every frontier has a zero-drift null
+between 0.22 and 0.44 at the risk levels that matter &mdash;
+P825&rsquo;s finding holds, so a 63% pass rate is a 28-point lift and
+not a 63-point one.</p>
+
+
+<h2>Temporal stability</h2>
+<div class="cards">
+<div class="card"><p class="lbl">The whole population</p>
+<p class="big">9 of 19</p><p class="sub">years positive, no year
+reaching |t|&nbsp;=&nbsp;2, and the most recent year the second-worst
+in the sample</p><div class="scroll"><table class=""><thead><tr><th>year</th><th>n</th><th>net R</th><th>t</th></tr></thead><tbody><tr><td>2008</td><td>8371</td><td><span class="pos">+0.03665</span></td><td><span class="pos">+1.76</span></td></tr><tr><td>2009</td><td>8908</td><td><span class="neg">-0.02092</span></td><td><span class="neg">-1.05</span></td></tr><tr><td>2010</td><td>9638</td><td><span class="pos">+0.01322</span></td><td><span class="pos">+0.68</span></td></tr><tr><td>2011</td><td>10233</td><td><span class="neg">-0.00925</span></td><td><span class="neg">-0.49</span></td></tr><tr><td>2012</td><td>10679</td><td><span class="pos">+0.00054</span></td><td><span class="pos">+0.03</span></td></tr><tr><td>2013</td><td>10595</td><td><span class="neg">-0.00585</span></td><td><span class="neg">-0.32</span></td></tr><tr><td>2014</td><td>10695</td><td><span class="neg">-0.00633</span></td><td><span class="neg">-0.37</span></td></tr><tr><td>2015</td><td>10958</td><td><span class="neg">-0.01719</span></td><td><span class="neg">-0.94</span></td></tr><tr><td>2016</td><td>21183</td><td><span class="neg">-0.00685</span></td><td><span class="neg">-0.40</span></td></tr><tr><td>2017</td><td>22453</td><td><span class="neg">-0.01862</span></td><td><span class="neg">-1.29</span></td></tr><tr><td>2018</td><td>23974</td><td><span class="neg">-0.00728</span></td><td><span class="neg">-0.45</span></td></tr><tr><td>2019</td><td>24395</td><td><span class="pos">+0.01805</span></td><td><span class="pos">+1.17</span></td></tr><tr><td>2020</td><td>25800</td><td><span class="pos">+0.00190</span></td><td><span class="pos">+0.12</span></td></tr><tr><td>2021</td><td>28833</td><td><span class="pos">+0.00771</span></td><td><span class="pos">+0.60</span></td></tr><tr><td>2022</td><td>29810</td><td><span class="pos">+0.02052</span></td><td><span class="pos">+1.18</span></td></tr><tr><td>2023</td><td>28782</td><td><span class="pos">+0.00768</span></td><td><span class="pos">+0.56</span></td></tr><tr><td>2024</td><td>29280</td><td><span class="neg">-0.00028</span></td><td><span class="neg">-0.02</span></td></tr><tr><td>2025</td><td>29628</td><td><span class="pos">+0.01183</span></td><td><span class="pos">+0.86</span></td></tr><tr><td>2026</td><td>21772</td><td><span class="neg">-0.02194</span></td><td><span class="neg">-1.34</span></td></tr></tbody></table></div></div>
+<div class="card"><p class="lbl">SOXL at a thirty-minute range</p>
+<p class="big">14 of 17</p><p class="sub">years positive &mdash; the
+best temporal record anything in this programme has produced, and
+front-loaded onto two thin years</p>
+<div class="scroll"><table class=""><thead><tr><th>year</th><th>n</th><th>net R</th><th>t</th></tr></thead><tbody><tr><td>2010</td><td>31</td><td><span class="pos">+0.06630</span></td><td><span class="pos">+0.61</span></td></tr><tr><td>2011</td><td>129</td><td><span class="pos">+0.04986</span></td><td><span class="pos">+0.80</span></td></tr><tr><td>2012</td><td>59</td><td><span class="pos">+0.28156</span></td><td><span class="pos">+3.32</span></td></tr><tr><td>2013</td><td>12</td><td><span class="pos">+0.12143</span></td><td><span class="pos">+0.77</span></td></tr><tr><td>2014</td><td>14</td><td><span class="pos">+0.11712</span></td><td><span class="pos">+0.62</span></td></tr><tr><td>2015</td><td>63</td><td><span class="neg">-0.06716</span></td><td><span class="neg">-0.68</span></td></tr><tr><td>2016</td><td>104</td><td><span class="pos">+0.07934</span></td><td><span class="pos">+1.21</span></td></tr><tr><td>2017</td><td>99</td><td><span class="pos">+0.22089</span></td><td><span class="pos">+3.74</span></td></tr><tr><td>2018</td><td>195</td><td><span class="pos">+0.06916</span></td><td><span class="pos">+1.39</span></td></tr><tr><td>2019</td><td>217</td><td><span class="pos">+0.02666</span></td><td><span class="pos">+0.66</span></td></tr><tr><td>2020</td><td>229</td><td><span class="pos">+0.01214</span></td><td><span class="pos">+0.26</span></td></tr><tr><td>2021</td><td>246</td><td><span class="pos">+0.02281</span></td><td><span class="pos">+0.56</span></td></tr><tr><td>2022</td><td>249</td><td><span class="pos">+0.04119</span></td><td><span class="pos">+0.94</span></td></tr><tr><td>2023</td><td>245</td><td><span class="neg">-0.01044</span></td><td><span class="neg">-0.24</span></td></tr><tr><td>2024</td><td>242</td><td><span class="pos">+0.05594</span></td><td><span class="pos">+1.33</span></td></tr><tr><td>2025</td><td>240</td><td><span class="pos">+0.02578</span></td><td><span class="pos">+0.63</span></td></tr><tr><td>2026</td><td>174</td><td><span class="neg">-0.04365</span></td><td><span class="neg">-0.98</span></td></tr></tbody></table></div></div>
+</div>
+<p class="q">2012 (+0.282 on 59 trades) and 2017 (+0.221 on 99) carry
+two t&rsquo;s above 3, in a tape that runs 12&ndash;195 trades a year
+before 2018 and 240+ after. The four years 2023&ndash;2026 average
++0.0069&nbsp;R.</p>
+
+<h2 class="rule">Where the strongest evidence of a real edge is</h2>
+<p class="q"><strong>SOXL, the 3&times; leveraged semiconductor ETF, at
+a thirty to sixty-minute opening range.</strong> It is the only place in
+the family where a cell clears the family-wise null, the only place with
+fourteen positive years out of seventeen, and it holds +0.040&nbsp;R net
+of measured friction on 2,400&ndash;2,550 trades. That is the honest
+answer to the question as asked.</p>
+<p class="q">It is also not an edge this programme can use, for three
+independent reasons. No firm will fund it. Each of its two cells fails
+one half of the pre-registered test, and the half SOXL/30 passes
+happens by chance 23% of the time. And its record is front-loaded onto
+two thin early years in a sparse tape.</p>
+<p class="q">There is also a reason a 3&times; leveraged ETF should look
+best that has nothing to do with an edge. It triples the
+underlying&rsquo;s moves, so its opening range is three times as wide,
+its stop is three times as wide in basis points, and by P820&rsquo;s
+burden identity it pays <strong>one third the friction per basis point
+of spread</strong>. SOXL&rsquo;s median thirty-minute stop is
+<strong>481.14&nbsp;bp, the widest of all 43 instruments</strong> &mdash;
+2.07&times; TQQQ&rsquo;s and 30&times; EUR/CHF&rsquo;s.
+<em>The cell that looks best is the cell that pays least to play.</em></p>
+
+<h2>Where ORB fails</h2>
+<p class="q">Everywhere a mechanism would predict it should work. The
+index futures the firms actually fund (ES.F t &minus;1.51, NQ.F +0.84).
+The index ETF the literature was written about (SPY t &minus;3.89, the
+most extreme cell in the evidence-grade population in either
+direction). The FX cells lose gross, before any friction: EUR/CHF at
+sixty minutes is t &minus;5.288.</p>
+
+<h2>The one measurement that would change this</h2>
+<div class="card">
+<p class="q">A dense tape for SOXL and its siblings &mdash; TQQQ, SOXS,
+SPXL, UPRO &mdash; over 2010&ndash;2018. It would either put the
+fourteen positive years on a real footing or show them to be an
+artefact of a thin tape. It is the only measurement in this study whose
+result is not already determined.</p>
+</div>
+
+<h2 class="rule">The recurring failure mode, ninth sighting</h2>
+<p class="q">A quantity on both sides of the comparison. Here it is the
+<strong>entry bar</strong>, used to choose the trade direction and to
+score the trade. It cost the entire Phase 2 ladder: +0.034&nbsp;R at a
+five-minute range on five-minute bars, +0.027&nbsp;R at a one-minute
+range on one-minute bars.</p>
+<p class="q">It survived nine milestones for an instructive reason.
+P828&rsquo;s tie-break convention was built to be <em>conservative</em>
+and is, on the exit &mdash; the stop is checked before the target, so
+an ambiguous exit bar resolves as a loss. Nobody checked the entry,
+where the same convention resolves an ambiguous bar by the bar&rsquo;s
+<em>close</em>. The audit stopped one step short of where the leak was,
+because the first step found conservatism.</p>
+<p class="sub">Project Aurum &middot; P834 &middot; evidence at
+<code>docs/evidence/p834/</code> &middot; 8 atlases, 193 cells, 400
+placebo replicates &middot; pre-registration committed at 143b24f
+before the first cell ran</p>
+</div></body></html>
