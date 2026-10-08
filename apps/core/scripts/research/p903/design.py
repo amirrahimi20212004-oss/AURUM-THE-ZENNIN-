@@ -274,3 +274,115 @@ ORDER = ("A1", "B1", "D1", "H2", "I1", "F1", "H1")
 EXECUTION_NOTE = ("A1, B1 and D1 share one target and one harness, and "
                   "are run as ONE study so that P2 of B1 and P2 of D1 "
                   "can separate their mechanisms from A1's")
+
+
+# --------------------------------------------------------- amendments
+# AMENDMENT_1, committed in P904 BEFORE any cell, null, placebo or
+# statistic was computed. What had been seen when it was written:
+# session counts, start dates, bar counts per session, and the
+# structure of P833's stored files. No return of any kind.
+AMENDMENT_1 = {
+    "seen_before_writing": (
+        "per-instrument session counts and first/last dates; that every "
+        "session has exactly 78 five-minute bars; that four known "
+        "half-days are absent from the tape; that P833's pm.pkl holds "
+        "per-trade results, not raw seconds. No return was computed"),
+    "defects": {
+        "D1_false_data_fact": (
+            "P903 stated ES.F and NQ.F 5-minute tape runs from 2008. It "
+            "runs from 2016-05-31 (ES) and 2016-06-08 (NQ); GC.F and "
+            "SI.F also start in 2016. Consequence, NOT a change: the ES "
+            "and NQ cells keep their registered place in the family but "
+            "have about 150 discovery sessions (above the 100-cluster "
+            "guard), so in practice SPY and QQQ carry the S&P and "
+            "Nasdaq exposures on discovery, and ES/NQ are judged mainly "
+            "on validation, holdout and the 1-minute resolution check. "
+            "GC and SI negative controls likewise exist only from 2016"),
+        "D2_half_days_absent": (
+            "the tape loader drops early-close sessions entirely (every "
+            "session has 78 bars; known half-days are absent). The "
+            "registered half-day detection rule cannot fire and A1's P4 "
+            "(informational) cannot be computed. P4 is withdrawn; "
+            "month-end and expiry calendars are built on the sessions "
+            "present"),
+        "D3_B1_uncomputable_cells": (
+            "B1 registered 6 cells = {S&P, Nasdaq} x {P1, P2, P3}, but "
+            "P3 (post-2022-05-11 regime change) has no discovery data "
+            "and is unsigned. Cells that cannot be computed on the split "
+            "they are judged on are removed: B1 = 4 cells (P1, P2 x two "
+            "complexes); P3 is reported on holdout as informational. "
+            "GLOBAL FAMILY 50 -> 48"),
+        "D4_D1_two_targets": (
+            "D1 registered two targets but 6 cells. The primary target "
+            "is the CLOSE WINDOW, consistent with the joint close-window "
+            "study; the full-day target is informational"),
+        "D5_drift_in_calendar_cells": (
+            "H2 (a)/(b) and I1 (b) were registered as absolute mean "
+            "returns predicted < 0 or > 0. The equity premium biases an "
+            "absolute mean upward, which helps the '> 0' cells pass the "
+            "'t >= 1 on validation' criterion with no flow at all. Every "
+            "calendar cell is therefore the EXCESS of the event-window "
+            "return over the unconditional mean of the same-length window "
+            "across all sessions of the same split -- which is exactly "
+            "what the registered date-permutation null already tests. F1 "
+            "becomes the slope (with intercept) of next-session return on "
+            "net flips, for the same reason"),
+        "D6_shared_price_in_P6": (
+            "A1's P6 (next-morning reversal) regressed r(16:00 -> 10:00 "
+            "next) on r(15:30 -> 16:00). Both use the 16:00 price, so "
+            "bid-ask bounce alone produces a negative relation. P6 now "
+            "uses r(15:30 -> 15:55) against r(16:00 -> 10:00 next): no "
+            "shared price"),
+        "D7_prediction_sample": (
+            "the sample on which discriminating predictions, negative "
+            "controls and dose-response are judged was not stated. They "
+            "are evaluated ONCE on the full sample, after the discovery "
+            "family-wise test; transfer stays on validation + holdout as "
+            "registered"),
+        "D8_close_window_spread": (
+            "the registered close-window spread was to come from P833's "
+            "11:00-16:00 one-second tape, which P833 did not retain. It "
+            "is re-fetched for 15:25-16:00 on the 40 most recent "
+            "sessions for every primary, control and transfer instrument "
+            "and measured with P831's Roll estimator, before any cell is "
+            "read. Instruments the vendor cannot serve fall back to "
+            "P831's opening-window spread, which is conservative"),
+        "D9_letf_aum": (
+            "LETF shares outstanding were not acquired. A1's P2 is "
+            "tested as the registered ordinal (Nasdaq > S&P); the AUM "
+            "form of P5 is deferred; the era form of P5 stands"),
+        "D10_H1_cannot_pass": (
+            "H1 has one discriminating prediction and criterion 3 needs "
+            "two, so H1 cannot validate by construction. Recorded, not "
+            "changed: it makes the test stricter, not looser"),
+        "D11_placebo_scope": (
+            "the pipeline placebo cannot permute the 1-minute resolution "
+            "check meaningfully and omits it, which makes the placebo's "
+            "false-validation rate an UPPER bound"),
+    },
+    "clarifications": {
+        "expiry": "monthly expiry = third Friday; if absent from the "
+                  "tape, the last session before it. B1 'before' = the 5 "
+                  "sessions ending on expiry day; 'after' = the next 5",
+        "dsigma": "sigma20(t) = sd of the 20 close-to-close log returns "
+                  "ending at close t; dsigma known at close t-1 = "
+                  "sigma20(t-1) - sigma20(t-2), standardised by the sd of "
+                  "dsigma over the previous 250 sessions (>= 60 needed)",
+        "f1_flips": "signal_k(t) = sign(C_t - MA_k(t)), k in 20/50/100/"
+                    "200; net(t-1) = sum of signal_k(t-1) over the k that "
+                    "flipped at t-1; target = ln(C_t / C_t-1)",
+        "h2_windows": "(a) close T-5 -> close T-1, T = last session of "
+                      "the month; (b) close T-1 -> close of the 3rd "
+                      "session of the next month. Etula et al.'s window "
+                      "was NOT checked against the paper; the registered "
+                      "windows are kept",
+        "friction_subsets": "B1: the subset where momentum is predicted "
+                            "stronger (down days for P2, after-expiry "
+                            "for P1); calendar mechanisms: all events",
+    },
+    "unchanged": "splits, instruments, windows, null construction, "
+                 "replicates, seed, cluster guard, pass criteria, "
+                 "pipeline-placebo rule, friction hurdle",
+}
+MECHANISMS["B1"]["cells"] = 4
+GLOBAL_FAMILY_SIZE = sum(m["cells"] for m in MECHANISMS.values())
