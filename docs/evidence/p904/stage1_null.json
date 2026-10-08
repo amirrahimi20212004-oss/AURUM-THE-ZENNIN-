@@ -1,0 +1,178 @@
+{
+ "stage": "1 - null and pipeline placebo, committed BEFORE any real cell was read",
+ "null_replicates": 1000,
+ "seed_base": 903000,
+ "thresholds_95pct_family_max": {
+  "A1": 1.9873,
+  "B1": 2.199,
+  "D1": 1.9929,
+  "H2": 2.0987,
+  "I1": 2.3337,
+  "F1": 2.2565,
+  "H1": 1.7729,
+  "GLOBAL": 2.8661
+ },
+ "pipeline_placebo": {
+  "datasets": 200,
+  "any_pass": 2,
+  "any_pass_or_weak": 6,
+  "per_mechanism": {
+   "A1": {
+    "PASS": 0,
+    "WEAK PASS": 1
+   },
+   "B1": {
+    "PASS": 0,
+    "WEAK PASS": 0
+   },
+   "D1": {
+    "PASS": 2,
+    "WEAK PASS": 2
+   },
+   "H2": {
+    "PASS": 0,
+    "WEAK PASS": 0
+   },
+   "I1": {
+    "PASS": 0,
+    "WEAK PASS": 0
+   },
+   "F1": {
+    "PASS": 0,
+    "WEAK PASS": 1
+   },
+   "H1": {
+    "PASS": 0,
+    "WEAK PASS": 0
+   }
+  },
+  "rule": "<= 5% of datasets validate any mechanism; resolution check omitted, so an upper bound"
+ },
+ "close_window_spreads_bp": {
+  "ES.F": {
+   "spread_bp": 0.2983,
+   "sessions": 40,
+   "days": [
+    "2026-08-03",
+    "2026-09-28"
+   ]
+  },
+  "NQ.F": {
+   "spread_bp": 0.1922,
+   "sessions": 40,
+   "days": [
+    "2026-08-03",
+    "2026-09-28"
+   ]
+  },
+  "SPY": {
+   "spread_bp": 0.1478,
+   "sessions": 40,
+   "days": [
+    "2026-07-30",
+    "2026-09-24"
+   ]
+  },
+  "QQQ": {
+   "spread_bp": 0.1732,
+   "sessions": 39,
+   "days": [
+    "2026-07-30",
+    "2026-09-24"
+   ]
+  },
+  "IWM": {
+   "spread_bp": 0.2255,
+   "sessions": 40,
+   "days": [
+    "2026-07-31",
+    "2026-09-25"
+   ]
+  },
+  "DIA": {
+   "spread_bp": 0.2188,
+   "sessions": 35,
+   "days": [
+    "2026-07-31",
+    "2026-09-25"
+   ]
+  },
+  "GC.F": {
+   "spread_bp": 0.4027,
+   "sessions": 36,
+   "days": [
+    "2026-08-03",
+    "2026-09-28"
+   ]
+  },
+  "SI.F": {
+   "spread_bp": 0.978,
+   "sessions": 6,
+   "days": [
+    "2026-07-31",
+    "2026-09-28"
+   ]
+  },
+  "GLD": {
+   "spread_bp": 0.2537,
+   "sessions": 38,
+   "days": [
+    "2026-07-30",
+    "2026-09-24"
+   ]
+  },
+  "SLV": {
+   "spread_bp": 0.9008,
+   "sessions": 40,
+   "days": [
+    "2026-07-31",
+    "2026-09-25"
+   ]
+  },
+  "TLT": {
+   "spread_bp": 0.6551,
+   "sessions": 40,
+   "days": [
+    "2026-07-30",
+    "2026-09-24"
+   ]
+  },
+  "US2000/USD": {
+   "spread_bp": 0.2228,
+   "sessions": 40,
+   "days": [
+    "2026-08-03",
+    "2026-09-28"
+   ]
+  },
+  "US30/USD": {
+   "spread_bp": 0.144,
+   "sessions": 40,
+   "days": [
+    "2026-08-03",
+    "2026-09-28"
+   ]
+  },
+  "SPX500/USD": {
+   "spread_bp": 0.2623,
+   "sessions": 36,
+   "days": [
+    "2026-08-03",
+    "2026-09-28"
+   ]
+  },
+  "NAS100/USD": {
+   "spread_bp": 0.1286,
+   "sessions": 40,
+   "days": [
+    "2026-08-03",
+    "2026-09-28"
+   ]
+  }
+ },
+ "commission_bp": {
+  "ES.F": 0.1102,
+  "NQ.F": 0.0739,
+  "note": "P831, $4 per full-contract round trip; ETFs and CFDs 0"
+ }
+}
