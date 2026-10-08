@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capital Acquisition Optimisation</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: an audit opinion. Newsreader for the findings, mono for every
+   measurement. Warm paper, a single ink-blue for the verdict, green for
+   what survives, red for what does not, amber for the one number the
+   whole question reduces to. */
+:root{
+  --paper:#F6F5F2; --ink:#16181B; --muted:#5C6268; --rule:#DBD9D3;
+  --card:#FFFFFF; --wash:#EDEBE5; --grid:#E4E2DB;
+  --yes:#1C6B4A; --no:#A3271F; --key:#8A5A0B; --accent:#24446E;
+  --display:"Newsreader",Georgia,serif;
+  --body:"Inter",system-ui,sans-serif;
+  --data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16.5px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:830px;margin:0 auto;padding-block:clamp(40px,7vw,76px);
+  padding-left:20px;padding-right:20px}
+h1{font-family:var(--display);font-weight:700;
+  font-size:clamp(36px,7vw,66px);
+  line-height:1.0;letter-spacing:-.022em;margin:.08em 0 .3em;
+  text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;
+  font-size:clamp(23px,3.6vw,32px);line-height:1.15;margin:2.9em 0 .45em;
+  letter-spacing:-.011em;text-wrap:balance}
+h3{font-family:var(--body);font-weight:700;font-size:15px;margin:2em 0 .4em}
+p{margin:0 0 1.05em;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+.standfirst{font-family:var(--display);font-size:clamp(19px,2.7vw,24px);
+  font-weight:300;line-height:1.42;color:var(--muted);max-width:57ch;
+  margin:0 0 2.3em}
+.standfirst em{font-style:italic;color:var(--ink)}
+hr.rule{height:1px;background:var(--rule);border:0;margin:2.8em 0}
+
+.verdict{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:clamp(18px,3.2vw,28px);margin:0 0 1.4em;
+  border-left:4px solid var(--accent)}
+.verdict .q{font-family:var(--data);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .55em}
+.verdict .a{font-family:var(--display);font-weight:500;
+  font-size:clamp(21px,3.3vw,29px);line-height:1.2;margin:0;
+  letter-spacing:-.01em;text-wrap:balance}
+.verdict .a b{color:var(--accent);font-weight:700}
+.verdict .sub{font-size:14.5px;color:var(--muted);margin:.85em 0 0;max-width:none}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;
+  font-variant-numeric:tabular-nums}
+.scroll table{min-width:450px}
+th{font-family:var(--data);font-size:10.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:0 10px 7px 0;border-bottom:1px solid var(--rule);
+  vertical-align:bottom}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--grid)}
+th.n,td.n{text-align:right;font-family:var(--data)}
+tr:last-child td{border-bottom:0}
+tr.key td{background:color-mix(in srgb,var(--key) 13%,transparent)}
+tr.ok td{background:color-mix(in srgb,var(--yes) 10%,transparent)}
+tr.bad td{background:color-mix(in srgb,var(--no) 9%,transparent)}
+.yes{color:var(--yes);font-weight:600}
+.no{color:var(--no);font-weight:600}
+.key{color:var(--key);font-weight:600}
+.dim{color:var(--muted)}
+code,.mono{font-family:var(--data);font-size:.88em}
+
+figure{margin:1.7em 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:.5em}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.ax{stroke:var(--grid);stroke-width:1}
+.zero{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.axlab{font-family:var(--data);font-size:9.5px;fill:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:13px;margin:1.6em 0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:17px;min-width:0}
+.card .tag{font-family:var(--data);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 .45em}
+.card .big{font-family:var(--data);font-size:28px;font-weight:600;
+  line-height:1.05;margin:0}
+.card .lbl{font-size:12.5px;color:var(--muted);margin:.2em 0 0}
+.card p{font-size:13.5px;color:var(--muted);margin:.7em 0 0;max-width:none}
+
+blockquote{margin:1.9em 0;padding:0 0 0 18px;border-left:3px solid var(--accent);
+  font-family:var(--display);font-size:clamp(19px,2.7vw,23px);line-height:1.38}
+blockquote p{margin:0;max-width:54ch}
+blockquote p + p{margin-top:.7em}
+ol,ul{max-width:66ch;padding-left:1.3em}
+li{margin:0 0 .55em}
+footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--muted)}
+footer p{max-width:none}
+</style>
+<style>
+table{width:100%;border-collapse:collapse;font:500 13px/1.5 'IBM Plex Mono',monospace}
+th{text-align:left;padding:6px 9px;border-bottom:1.5px solid var(--rule);font:600 11px/1.3 'Inter',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+td{padding:5px 9px;border-bottom:1px solid var(--hair);vertical-align:top}
+.scroll{overflow-x:auto;margin:18px 0} pre{overflow-x:auto}
+</style></head><body><div class="wrap">
+<p class="eyebrow">Project Aurum &middot; P900 &middot; Milestone</p>
+<h1>P900 — Capital Acquisition Optimisation</h1>
+<p class="q"><strong>Objective:</strong> maximise the probability of a first funded payout. Not return, not Sharpe, not CAGR.</p>
+<p class="q"><strong>Inputs admitted:</strong> only findings from P800–P834 that survived validation and audit. Every number below is either measured in this milestone on those inputs, or is an assumption that is named as one.</p>
+<hr class="rule">
+<h2>The answer first</h2>
+<p class="q"><strong>No ORB configuration in P800–P834 has a validated edge.</strong> P834's verdict was A: the evidence-grade population returns +0.00140 R per trade, day-clustered t +0.36. Under this brief's rules 1–4, every instrument-, timeframe-, session- and regime-level "edge" is excluded: the ones that cleared the family-wise null failed transfer, the ones that transferred missed the null, and the 1- and 5-minute ranges were look-ahead.</p>
+<p class="q"><strong>So what is optimised here is a risk process on a zero-edge trade, not a strategy.</strong> That is not a dead end. P825 established that a driftless series clears a symmetric challenge 25–40% of the time, and a prop account's loss is capped at its fee. The probability of a first payout is therefore governed by firm geometry, sizing, contract granularity, friction and the clock — all of which <em>are</em> measured.</p>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Firm</td><td>FundedNext Futures Rapid Pro 50K (P800, PRIMARY_FULL grade)</td></tr><tr><td>Instrument</td><td>MES — CME Micro E-mini S&amp;P 500</td></tr><tr><td>Rule</td><td>30-minute opening range, resting stop entry, stop 1.5×OR, target 1.0R, exit 15:55 ET</td></tr><tr><td>Risk per trade</td><td><strong>2.0% of starting balance</strong> (median 5 contracts, realised 1.79%)</td></tr><tr><td>Trades per day</td><td><strong>1</strong></td></tr><tr><td>Budget</td><td><strong>$500</strong> fees (6 attempts at $79.99)</td></tr><tr><td><strong>P(first payout in 90 days)</strong></td><td><strong>0.64</strong> if the funded consistency rule is absent; <strong>0.37</strong> at a 50% cap; <strong>0.31</strong> at a 40% cap</td></tr><tr><td>Range across edge scenarios</td><td>±0.02 around each figure</td></tr></tbody></table></div>
+<p class="q">The consistency-rule percentage on FundedNext's funded account is the largest unresolved input. It moves the answer by a factor of two and it is a published rule nobody has looked up.</p>
+<hr class="rule">
+<h2>Part 1 — Current evidence audit</h2>
+<h3>What is validated, and what is not</h3>
+<div class="scroll"><table><thead><tr><th>Question</th><th>Validated answer</th><th>Milestone</th><th>Statistic</th><th>Confidence</th><th>Weakness</th></tr></thead><tbody><tr><td>ORB configuration with strongest evidence</td><td><strong>None has an edge.</strong> 15/30/60-min ranges are <em>measurable</em>; 1- and 5-min ranges are look-ahead</td><td>P834</td><td>pooled +0.00140 R, t +0.36; ladder after controls +0.009 / −0.002 / −0.001 / +0.003 / +0.005</td><td>High that no edge is shown</td><td>A small edge (&lt;0.008 R) cannot be excluded</td></tr><tr><td>Instrument with strongest evidence</td><td><strong>None validated.</strong> SOXL cleared the null but failed transfer and is not tradeable at any target firm</td><td>P834, P816</td><td>SOXL/60 t +3.81, holdout −0.003</td><td>High</td><td>—</td></tr><tr><td>Instrument to <em>use</em></td><td><strong>MES</strong> — chosen on validated cost and granularity, not edge</td><td>P831, P834, P800</td><td>ES spread 0.330 bp (measured, 1-s tape); 99.6% of sessions sizeable at 2%</td><td>High</td><td>Micro commission is ASSUMED ($1.00 RT)</td></tr><tr><td>Timeframe</td><td><strong>30-minute range.</strong> Chosen on granularity and payoff shape, not edge</td><td>P834, this study</td><td>58.5% of trades resolve at ±1R vs 19.8% for US2000/60</td><td>High</td><td>60-min has lower friction but resolves too slowly</td></tr><tr><td>Session</td><td><strong>US cash open, 09:30 ET.</strong> The only session P834 tested after the resolution correction</td><td>P834</td><td>—</td><td>Medium</td><td>Other sessions untested post-correction</td></tr><tr><td>Volatility regime</td><td><strong>None.</strong> No regime cell cleared; day-of-week (no mechanism) reached \</td><td>t\</td><td>2.86</td><td>P834</td><td>best regime t +2.24 vs ceiling +3.06</td><td>High</td><td>Macro-event calendar unavailable (P804)</td></tr><tr><td>Execution model</td><td><strong>Resting stop-market at the range level, bracket anchored to the fill, no delay, no limit variants</strong></td><td>P832, P833</td><td>no order type beats the resting stop per attempt; waiting never helps; stop exit 0.3107 bp/trade</td><td>High</td><td>Queue position unavailable</td></tr><tr><td>Entry slippage</td><td><strong>Half-spread, already inside the spread charge.</strong> No separate charge</td><td>P832</td><td>P831 double-counted 0.2938 bp</td><td>High</td><td>—</td></tr><tr><td>Bar convention</td><td><strong>Never use a range one bar long on its own tape</strong></td><td>P834</td><td>+0.034 R look-ahead at 5m-on-5m, +0.027 R at 1m-on-1m</td><td>High</td><td>—</td></tr><tr><td>Firm rules</td><td>FundedNext Rapid Pro 50K: 6% target, 4% EOD trailing locking at start, no daily limit, $250 first payout, $79.99</td><td>P800 (retrieved 2026-09-24)</td><td>PRIMARY_FULL</td><td>Medium</td><td>Consistency % on funded <strong>not located</strong>; min days assumed 1; max position not verified; 14 days old</td></tr></tbody></table></div>
+<h3>Unresolved assumptions, ranked by how much they move the answer</h3>
+<ol><li><strong>FundedNext funded-account consistency cap.</strong> Absent → 0.64; 50% → 0.37; 40% → 0.31. <em>Factor of two. Resolvable by reading the rules page.</em></li><li><strong>The gross edge.</strong> Set to 0, ±0.0077 R (P834's population 95% interval). Moves the answer ±0.02. <em>Not resolvable quickly; this is what P800–P834 spent its time on.</em></li><li><strong>Micro commission.</strong> $1.00 round turn assumed = 0.0054 R at the median stop. Inside the edge band above.</li><li><strong>Max position size at FundedNext 50K.</strong> 2% risk needs 5–7 MES on a typical day. Unverified.</li><li><strong>Firm rules have not been re-checked since 2026-09-24.</strong></li><li><strong>Time from evaluation pass to funded account activation</strong>, modelled as zero.</li></ol>
+<hr class="rule">
+<h2>Part 2 — Challenge pass probability at the four requested risk levels</h2>
+<p class="q"><strong>Model.</strong> 2,556 ES 30-minute ORB sessions rebuilt from the tape, each with its measured R, stop width and <strong>intraday adverse excursion</strong>. Gross mean removed; scenario edge added back; friction charged per session from P831's measured spread plus P833's stop exit plus the assumed commission. Whole MES contracts at today's price (6,979). One trade a day. FundedNext Rapid Pro 50K rules. 3,000 paths per cell.</p>
+<p class="q"><strong>Why the adverse excursion matters.</strong> A first version of this simulator let only losing days breach intraday. ES 30-minute <em>winners</em> have a median adverse excursion of 0.31 R and 46% reach 0.33 R — so an account one loss from its floor is breached on nearly half its winning days too. Measuring it cut the 3%-risk payout probability from 0.762 to 0.617 and moved the optimum from "as large as possible" to 2.0–2.5%.</p>
+<h3>Per attempt (no time limit)</h3>
+<div class="scroll"><table><thead><tr><th>Risk</th><th>Sizeable sessions</th><th>Realised risk</th><th>Pass eval</th><th><strong>First payout</strong></th><th>Breach max DD (eval)</th><th>Breach (funded)</th><th>Survive*</th></tr></thead><tbody><tr><td>0.25%</td><td>26.8%</td><td>0.20%</td><td>0.138</td><td><strong>0.102</strong></td><td>0.609</td><td>0.013</td><td>0.378</td></tr><tr><td>0.50%</td><td>71.6%</td><td>0.38%</td><td>0.131</td><td><strong>0.108</strong></td><td>0.869</td><td>0.023</td><td>0.108</td></tr><tr><td>0.75%</td><td>89.0%</td><td>0.60%</td><td>0.190</td><td><strong>0.150</strong></td><td>0.810</td><td>0.040</td><td>0.150</td></tr><tr><td>1.00%</td><td>96.0%</td><td>0.82%</td><td>0.199</td><td><strong>0.159</strong></td><td>0.801</td><td>0.040</td><td>0.159</td></tr></tbody></table></div>
+<p class="q"><em>Survive = not breached in either stage. At 0.25%, 25% of attempts neither pass nor fail inside 2,000 sessions because the account can only be sized on one day in four.</em></p>
+<p class="q"><strong>Daily drawdown violation: 0.000 at every level.</strong> FundedNext Rapid Pro has no daily loss limit; at FTMO's 5% daily limit, one trade a day at ≤1% cannot reach it.</p>
+<h3>Inside 90 days (64 trading days), one account</h3>
+<div class="scroll"><table><thead><tr><th>Risk</th><th>edge −0.0077</th><th><strong>edge 0</strong></th><th>edge +0.0077</th></tr></thead><tbody><tr><td>0.25%</td><td>0.000</td><td><strong>0.000</strong></td><td>0.000</td></tr><tr><td>0.50%</td><td>0.001</td><td><strong>0.001</strong></td><td>0.001</td></tr><tr><td>0.75%</td><td>0.038</td><td><strong>0.043</strong></td><td>0.048</td></tr><tr><td>1.00%</td><td>0.106</td><td><strong>0.119</strong></td><td>0.133</td></tr></tbody></table></div>
+<p class="q"><strong>At the four requested levels, a single account almost never pays out inside 90 days.</strong> At 0.25–0.50% a 6% target is ~16–30 net wins away with a one-contract granularity; the clock runs out first.</p>
+<h3>FTMO, for comparison</h3>
+<p class="q">FTMO's 100K 2-Step (10% then 5%, 10% static, 5% daily, 10-day payout gate) on the cheapest measured CFD cells — US500 at 30 min, US2000 at 60 min — gives <strong>0.000 to 0.003</strong> inside 64 trading days at every risk up to 1%. Two phases plus a payout gate need more ORB trades than 90 days contain. FTMO is excluded on the clock, before its $540 fee is considered.</p>
+<hr class="rule">
+<h2>Part 3 — Capital acquisition optimisation</h2>
+<p class="q">Measured on the MAE model, $500 fee budget, 64 trading days, restarts allowed.</p>
+<h3>Risk per trade</h3>
+<div class="scroll"><table><thead><tr><th>Risk</th><th>cap absent</th><th>cap 50%</th><th>cap 40%</th><th>median day to payout (cap absent)</th></tr></thead><tbody><tr><td>0.75%</td><td>0.048</td><td>0.027</td><td>0.020</td><td>49</td></tr><tr><td>1.00%</td><td>0.176</td><td>0.095</td><td>0.082</td><td>42</td></tr><tr><td>1.50%</td><td>0.497</td><td>0.282</td><td>0.230</td><td>34</td></tr><tr><td><strong>2.00%</strong></td><td><strong>0.639</strong></td><td><strong>0.374</strong></td><td><strong>0.306</strong></td><td><strong>25</strong></td></tr><tr><td>2.50%</td><td>0.660</td><td>0.366</td><td>0.314</td><td>18</td></tr><tr><td>3.00%</td><td>0.617</td><td>0.314</td><td>0.265</td><td>15</td></tr></tbody></table></div>
+<p class="q"><em>(edge 0. Low/high edge scenarios move each cell by 0.01–0.03 and never change the ranking.)</em></p>
+<p class="q"><strong>Optimal risk: 2.0% of the starting balance.</strong> It is within 0.021 of the best cell in all nine cap × edge scenarios tested, and it is the outright best in all three 50%-cap scenarios. 2.5% is marginally higher with no cap or a 40% cap (by 0.009–0.021); 3% is worse everywhere because the measured adverse excursion breaches accounts one loss from the floor.</p>
+<p class="q"><em>How it increases payout probability:</em> with no edge, per-attempt probability is nearly flat in risk above 1% (0.15–0.17). What risk buys is <strong>speed</strong>: at 2% a failed attempt lasts a median 7 sessions and a successful one 12, so the full six-attempt budget fits inside 90 days; at 0.5% one attempt does not finish.</p>
+<h3>Daily stop</h3>
+<p class="q"><strong>One trade a day makes a daily stop redundant</strong>: the worst day is one full stop (≈1.8%) plus a measured stop-exit gap of 0.31 bp. FundedNext has no daily limit to protect.</p>
+<h3>Weekly and monthly stops</h3>
+<div class="scroll"><table><thead><tr><th>Rule at 2%</th><th>cap absent</th><th>cap 40%</th></tr></thead><tbody><tr><td>constant (control)</td><td>0.632</td><td>0.300</td></tr><tr><td>weekly stop at −2R</td><td>0.630</td><td>0.300</td></tr><tr><td>monthly stop at −4R</td><td>0.632</td><td>0.300</td></tr></tbody></table></div>
+<p class="q"><strong>Neither does anything.</strong> At 2% risk the 4% trailing floor ends an account after about two net losses, before any weekly or monthly limit can trigger. <strong>Do not use them</strong>; they add rules without probability.</p>
+<h3>RATCHET (P800's best rule) — does not transfer</h3>
+<div class="scroll"><table><thead><tr><th></th><th>cap absent</th><th>cap 40%</th></tr></thead><tbody><tr><td>constant</td><td>0.632</td><td>0.300</td></tr><tr><td>ratchet: halve risk past 70% of target</td><td>0.637</td><td><strong>0.237</strong></td></tr></tbody></table></div>
+<p class="q">P800 measured +0.026 for RATCHET on a 2R Bernoulli trade at 0.75%. On the measured 1R ORB trade at 2% it is +0.005 with no cap and <strong>−0.063</strong> under a 40% cap. <strong>Not adopted.</strong></p>
+<h3>Maximum drawdown utilisation</h3>
+<p class="q"><strong>Use all of it.</strong> The rule "abandon an account once a full stop would reach the floor, buy the next" was tested: 0.423 vs 0.632 (cap absent), 0.152 vs 0.300 (cap 40%). A related "size down to fit the floor" rule (measured before the adverse-excursion correction) removes all breaches and collapses probability to 0.167, reproducing P800's CUSHION finding: <strong>protecting the account is the wrong objective when accounts are cheap and the window is short.</strong></p>
+<h3>Trades per day</h3>
+<p class="q"><strong>One.</strong> For equal variance per day, k trades of size s/√k cost √k times the friction of one trade of size s, and ORB's instruments share the session (P831 measured a design effect of 3.15). A second instrument would also need MNQ or MGC, which cannot be sized below 1% at 50K ($492 and $352 per contract at the median stop).</p>
+<h3>Conditions to skip trading</h3>
+<p class="q"><strong>None validated.</strong> No regime, volatility, event or day-of-week filter survived P834. Skip only for operational reasons: no data, no connection, platform halt, or a session the firm prohibits. Do not delay for "confirmation": P832 measured that waiting never helps.</p>
+<h3>Challenge management</h3>
+<ul><li>Trade every session from the first day; the evaluation's minimum is</li></ul>
+<p class="q">  one day.</p>
+<ul><li>On breach, buy the next account the same day. Speed of restart is</li></ul>
+<p class="q">  where the probability comes from.</p>
+<ul><li>On pass, move to the funded account and trade identically.</li></ul>
+<hr class="rule">
+<h2>Part 4 — Account stacking</h2>
+<p class="q"><strong>Identical execution, 2% risk, edge 0, unlimited restarts inside 64 trading days.</strong></p>
+<div class="scroll"><table><thead><tr><th>Structure</th><th>P(≥1 payout), cap absent</th><th>cap 40%</th><th>Mean fees</th><th>P(complete failure), cap absent</th><th>Median day to 1st payout</th></tr></thead><tbody><tr><td><strong>A — 1 account</strong></td><td><strong>0.703</strong></td><td><strong>0.326</strong></td><td>$372</td><td>0.297</td><td>28</td></tr><tr><td>B — 3 accounts, same start</td><td>0.703</td><td>0.326</td><td>$1,115</td><td>0.297</td><td>28</td></tr><tr><td>C — 5 accounts, same start</td><td>0.703</td><td>0.326</td><td>$1,859</td><td>0.297</td><td>28</td></tr><tr><td>D — 10 accounts, same start</td><td>0.703</td><td>0.326</td><td>$3,718</td><td>0.297</td><td>28</td></tr><tr><td>3 accounts, starts 5 days apart</td><td>0.720</td><td>0.341</td><td>$1,077</td><td>0.280</td><td>26</td></tr><tr><td>5 accounts, starts 5 days apart</td><td>0.732</td><td>0.349</td><td>$1,720</td><td>0.268</td><td>26</td></tr><tr><td>10 accounts, starts 5 days apart</td><td>0.753</td><td>0.367</td><td>$2,959</td><td>0.247</td><td>27</td></tr></tbody></table></div>
+<p class="q"><strong>Identical execution on identical accounts is one account bought N times.</strong> Every account takes the same trade on the same day, passes on the same day and dies on the same day. P(≥1 payout) is exactly unchanged; fees and the payout <em>size</em> multiply by N.</p>
+<p class="q">Staggering starts decorrelates them slightly — each account meets the same sessions at a different distance from its barriers — and buys +0.017 (N=3) to +0.050 (N=10) for 3–8× the fees.</p>
+<p class="q"><strong>Capital acquisition speed</strong> is the one thing synchronised stacking genuinely improves: conditional on success, N accounts pay N× as much on the same day. Probability does not move.</p>
+<p class="q"><strong>Operational risks of stacking:</strong> one execution fault hits all N accounts at once; firms prohibit or limit copy-trading and identical positions across accounts (unverified at FundedNext); N× the contracts at the open.</p>
+<p class="q"><strong>Optimal structure: one account at a time, restarted immediately on failure.</strong> Stack only for size <em>after</em> a first payout has proved the firm pays and the rules were read correctly.</p>
+<hr class="rule">
+<h2>Part 5 — Deployment playbook</h2>
+<h3>Pre-market (before 09:30 ET)</h3>
+<ol><li>Confirm the account's balance, its trailing floor and the distance between them.</li><li>Confirm data feed and order routing are live; if either is not, do not trade today.</li><li><strong>Once, before the first purchase:</strong> read FundedNext's current Rapid Pro rules page and record the funded consistency %, max position, min trading days and payout rules. If any differs materially from P800's registry, <strong>re-run <code>p900/sim.py</code> before trading.</strong></li><li>No market filter. No news filter. None is validated.</li></ol>
+<h3>Entry</h3>
+<ol><li>Opening range = high and low of 09:30–10:00 ET on MES (six 5-minute bars).</li><li>At 10:00:00 place <strong>two resting stop-market orders</strong>: a buy stop at the range high and a sell stop at the range low (OCO), exactly as P834's engine trades them — triggered by the first trade at or beyond the level, filled at the level or the bar's open if it gapped through. The first to fill is the trade; cancel the other.</li><li>No entry after 15:55 ET. At most one trade per session.</li></ol>
+<h3>Risk</h3>
+<ol><li>Stop: 1.5 × range width from the fill, in the opposite direction.</li><li>Target: 1.0 × the stop distance from the fill.</li><li>Size: <strong>floor($1,000 ÷ dollar risk of one MES)</strong> contracts, where dollar risk = stop distance in points × $5. Computed on the <em>starting</em> balance, not the running one.</li><li>If that floors to zero (0.4% of sessions), do not trade.</li><li>Bracket placed at fill time, anchored to the fill price.</li></ol>
+<h3>Execution</h3>
+<ol><li>Resting stop-market entry. No limit, stop-limit or marketable-limit variants (P832: none beats the resting stop per attempt).</li><li>Expected slippage: half the spread on entry (already in the cost model); 0.31 bp on the stop exit (P833).</li><li><strong>Missed fill / platform failure:</strong> if the entry was not placed by 10:00:05, do not chase — skip the session. P832 measured that waiting never helps.</li><li>Flatten any open position at 15:55 ET.</li></ol>
+<h3>Daily governance</h3>
+<ul><li>One trade. Done for the day after it closes.</li><li><strong>Escalate (stop trading, investigate) if:</strong> a fill is more than 2</li></ul>
+<p class="q">  ticks from the stop level; a stop exit is more than 4 ticks through;   the platform shows a balance or floor different from the account's   own record; any rule warning from the firm.</p>
+<h3>Challenge governance</h3>
+<ul><li><strong>When to stop:</strong> the $500 fee budget is spent, or a firm rule is</li></ul>
+<p class="q">  found to differ from what was simulated.</p>
+<ul><li><strong>When to restart:</strong> immediately on a breach, same rules, next</li></ul>
+<p class="q">  session.</p>
+<ul><li><strong>When to scale:</strong> only after a first payout has actually arrived.</li></ul>
+<p class="q">  Then consider 2–3 staggered accounts for payout size, not   probability.</p>
+<h3>Payout governance</h3>
+<ul><li><strong>Withdraw at the first eligible moment</strong> — $250 profit and whatever</li></ul>
+<p class="q">  the consistency rule requires. The objective is the first payout, and   every day it is not claimed is a day it can be lost.</p>
+<ul><li>After the first payout: reinvest into Aurum per P200/P200X; treat</li></ul>
+<p class="q">  the funded account as a fresh evaluation of the next payout.</p>
+<hr class="rule">
+<h2>Part 6 — Brutal reality check</h2>
+<p class="q"><strong>If I had to maximise P(funded payout within 90 days) on P800–P834's validated evidence:</strong></p>
+<div class="scroll"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Instrument</strong></td><td>MES, 30-minute opening range, 09:30 ET session</td></tr><tr><td><strong>Account</strong></td><td>One FundedNext Futures Rapid Pro 50K at a time; $500 budget = up to 6 attempts</td></tr><tr><td><strong>Risk</strong></td><td>2% of starting balance; median 5 contracts; one trade a day</td></tr><tr><td><strong>Daily rules</strong></td><td>Two resting stops at 10:00, OCO, 1.5×OR stop, 1R target, flat at 15:55. Nothing else.</td></tr><tr><td><strong>First action</strong></td><td>Read the funded consistency rule before spending anything</td></tr></tbody></table></div>
+<p class="q"><strong>Expected path.</strong> Each attempt resolves fast: a failure in a median 7 sessions, a payout in a median 12. ~23% of attempts pass the evaluation; ~77% breach the 4% trailing floor. Expected fees spent: ~$320. Median day of the first payout among successful runs: day 25. <strong>P(at least one payout in 90 days) ≈ 0.64 if no consistency rule binds, ≈ 0.31–0.37 if one does.</strong> <strong>P(nothing in 90 days) ≈ 0.36–0.69.</strong></p>
+<p class="q"><strong>What the payout is.</strong> Profit from a coin flip at favourable barrier geometry, paid for with fees. It is not evidence of an edge and should not be treated as one. The expected value of the next payout after the first is governed by the same zero-edge arithmetic.</p>
+<p class="q"><strong>Biggest risk.</strong> The consistency rule. A first payout made in one or two winning days at 2% risk is exactly what a consistency rule is written to block, and its percentage has not been located. Second biggest: the firm's rules differing in any way from a registry retrieved fourteen days ago.</p>
+<hr class="rule">
+<h2>Reproduction</h2>
+<pre><code>apps/core/scripts/research/p900/sim.py      the simulator
+apps/core/scripts/research/p900/answers.py  every figure above
+docs/evidence/p900/p900_atlas.json          all raw outputs</code></pre>
+<p class="q">Inputs: <code>p834/grid.py</code> trades (ES.F 30-minute, rebuilt with measured adverse excursion), P831's spread atlas, P833's stop-exit cost, P800's firm registry.</p>
+</div></body></html>
