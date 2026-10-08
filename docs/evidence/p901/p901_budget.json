@@ -1,0 +1,50 @@
+{
+ "A|one account ($79.99)": {
+  "p_payout": 0.18465,
+  "mean_fees": 79.98999999999145
+ },
+ "A|$250": {
+  "p_payout": 0.45663,
+  "mean_fees": 198.3184071000549
+ },
+ "A|$500 (playbook)": {
+  "p_payout": 0.68157,
+  "mean_fees": 304.1819725001124
+ },
+ "A|unlimited": {
+  "p_payout": 0.7349,
+  "mean_fees": 347.52455400007295
+ },
+ "B|one account ($79.99)": {
+  "p_payout": 0.19076,
+  "mean_fees": 79.98999999999145
+ },
+ "B|$250": {
+  "p_payout": 0.46845,
+  "mean_fees": 197.05296530005637
+ },
+ "B|$500 (playbook)": {
+  "p_payout": 0.69399,
+  "mean_fees": 299.8057196001101
+ },
+ "B|unlimited": {
+  "p_payout": 0.7455,
+  "mean_fees": 340.5574250000725
+ },
+ "C|one account ($79.99)": {
+  "p_payout": 0.19745,
+  "mean_fees": 79.98999999999145
+ },
+ "C|$250": {
+  "p_payout": 0.48016,
+  "mean_fees": 195.68033690005757
+ },
+ "C|$500 (playbook)": {
+  "p_payout": 0.70593,
+  "mean_fees": 295.429466700108
+ },
+ "C|unlimited": {
+  "p_payout": 0.75564,
+  "mean_fees": 333.7574751000729
+ }
+}

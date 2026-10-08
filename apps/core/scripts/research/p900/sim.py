@@ -74,6 +74,7 @@ class Cell:
     price: float             # current price, median of last 250
     mult: float              # $ per point per contract (micro), 0 = CFD
     comm_rt: float = 1.00    # ASSUMED $ per contract round turn
+    exit_bp: float = EXIT_BP  # P833 stop-exit cost; a parameter so it can be stressed
     mae: list[float] | None = None
     # MEASURED worst adverse excursion in R before exit, per session,
     # from the five-minute tape with the entry bar's adverse extreme
@@ -87,7 +88,7 @@ class Cell:
     def session(self, i: int, g: float) -> tuple[float, float]:
         """(net R before commission, $ risk per contract) for session i."""
         sb = self.stop_bp[i]
-        net = self.r[i] - self.mean_r + g - (self.spread_bp + EXIT_BP) / sb
+        net = self.r[i] - self.mean_r + g - (self.spread_bp + self.exit_bp) / sb
         dpc = self.price * sb / 1e4 * self.mult if self.mult else 0.0
         return net, dpc
 
@@ -100,6 +101,9 @@ class Plan:
     monthly_stop_r: float | None = None
     fit_floor: bool = False
     abandon: bool = False
+    miss: float = 0.0
+    # probability that a session's trade is not taken at all (platform,
+    # connection, operator). The session still passes on the clock
     # stop trading an account -- count it failed and buy the next --
     # once a full-size stop would reach the floor. Exact under this
     # simulator: no trade is ever taken where an unrecorded winner's
@@ -140,6 +144,9 @@ def _stage(cell, venue, plan, g, rng, days_left, target, min_days,
         if plan.ratchet_at is not None and target and \
                 bal >= plan.ratchet_at * target:
             risk = plan.risk / 2
+        if plan.miss and getattr(rng, "miss", rng).random() < plan.miss:
+            rng.randrange(n)                   # the session goes by
+            continue
         if plan.fit_floor:
             risk = min(risk, 0.95 * (bal - floor))
         if plan.abandon and bal - floor <= risk:
@@ -220,6 +227,7 @@ def campaign(cell, venue, plan, g, *, window=64, budget=None, paths=4000,
     stage_count: dict[str, int] = {}
     for p in range(paths):
         rng_cal = random.Random(seed * 1_000_003 + p)
+        rng_miss = random.Random(seed * 7_000_003 + p)
         cal = [rng_cal.randrange(len(cell.r)) for _ in range(window + 400)]
         got = False
         best_day = None
@@ -231,7 +239,7 @@ def campaign(cell, venue, plan, g, *, window=64, budget=None, paths=4000,
                 if budget is not None and fees + venue.fee > budget:
                     break
                 fees += venue.fee
-                rng = _Cal(cal, day)
+                rng = _Cal(cal, day, rng_miss)
                 horizon = (10_000 if unlimited_horizon else window - day)
                 paid, used, stage, prof = attempt(cell, venue, plan, g,
                                                   rng, horizon)
@@ -264,8 +272,9 @@ def campaign(cell, venue, plan, g, *, window=64, budget=None, paths=4000,
 class _Cal:
     """A session source that reads a shared calendar from day `start`."""
 
-    def __init__(self, cal, start):
+    def __init__(self, cal, start, miss=None):
         self.cal, self.k = cal, start
+        self.miss = miss
 
     def randrange(self, _n):
         v = self.cal[self.k]
