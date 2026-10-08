@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forced-Flow Validation</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: an audit opinion. Newsreader for the findings, mono for every
+   measurement. Warm paper, a single ink-blue for the verdict, green for
+   what survives, red for what does not, amber for the one number the
+   whole question reduces to. */
+:root{
+  --paper:#F6F5F2; --ink:#16181B; --muted:#5C6268; --rule:#DBD9D3;
+  --card:#FFFFFF; --wash:#EDEBE5; --grid:#E4E2DB;
+  --yes:#1C6B4A; --no:#A3271F; --key:#8A5A0B; --accent:#24446E;
+  --display:"Newsreader",Georgia,serif;
+  --body:"Inter",system-ui,sans-serif;
+  --data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16.5px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:830px;margin:0 auto;padding-block:clamp(40px,7vw,76px);
+  padding-left:20px;padding-right:20px}
+h1{font-family:var(--display);font-weight:700;
+  font-size:clamp(36px,7vw,66px);
+  line-height:1.0;letter-spacing:-.022em;margin:.08em 0 .3em;
+  text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;
+  font-size:clamp(23px,3.6vw,32px);line-height:1.15;margin:2.9em 0 .45em;
+  letter-spacing:-.011em;text-wrap:balance}
+h3{font-family:var(--body);font-weight:700;font-size:15px;margin:2em 0 .4em}
+p{margin:0 0 1.05em;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+.standfirst{font-family:var(--display);font-size:clamp(19px,2.7vw,24px);
+  font-weight:300;line-height:1.42;color:var(--muted);max-width:57ch;
+  margin:0 0 2.3em}
+.standfirst em{font-style:italic;color:var(--ink)}
+hr.rule{height:1px;background:var(--rule);border:0;margin:2.8em 0}
+
+.verdict{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:clamp(18px,3.2vw,28px);margin:0 0 1.4em;
+  border-left:4px solid var(--accent)}
+.verdict .q{font-family:var(--data);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .55em}
+.verdict .a{font-family:var(--display);font-weight:500;
+  font-size:clamp(21px,3.3vw,29px);line-height:1.2;margin:0;
+  letter-spacing:-.01em;text-wrap:balance}
+.verdict .a b{color:var(--accent);font-weight:700}
+.verdict .sub{font-size:14.5px;color:var(--muted);margin:.85em 0 0;max-width:none}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;
+  font-variant-numeric:tabular-nums}
+.scroll table{min-width:450px}
+th{font-family:var(--data);font-size:10.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:0 10px 7px 0;border-bottom:1px solid var(--rule);
+  vertical-align:bottom}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--grid)}
+th.n,td.n{text-align:right;font-family:var(--data)}
+tr:last-child td{border-bottom:0}
+tr.key td{background:color-mix(in srgb,var(--key) 13%,transparent)}
+tr.ok td{background:color-mix(in srgb,var(--yes) 10%,transparent)}
+tr.bad td{background:color-mix(in srgb,var(--no) 9%,transparent)}
+.yes{color:var(--yes);font-weight:600}
+.no{color:var(--no);font-weight:600}
+.key{color:var(--key);font-weight:600}
+.dim{color:var(--muted)}
+code,.mono{font-family:var(--data);font-size:.88em}
+
+figure{margin:1.7em 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:.5em}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.ax{stroke:var(--grid);stroke-width:1}
+.zero{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.axlab{font-family:var(--data);font-size:9.5px;fill:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:13px;margin:1.6em 0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:17px;min-width:0}
+.card .tag{font-family:var(--data);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 .45em}
+.card .big{font-family:var(--data);font-size:28px;font-weight:600;
+  line-height:1.05;margin:0}
+.card .lbl{font-size:12.5px;color:var(--muted);margin:.2em 0 0}
+.card p{font-size:13.5px;color:var(--muted);margin:.7em 0 0;max-width:none}
+
+blockquote{margin:1.9em 0;padding:0 0 0 18px;border-left:3px solid var(--accent);
+  font-family:var(--display);font-size:clamp(19px,2.7vw,23px);line-height:1.38}
+blockquote p{margin:0;max-width:54ch}
+blockquote p + p{margin-top:.7em}
+ol,ul{max-width:66ch;padding-left:1.3em}
+li{margin:0 0 .55em}
+footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--muted)}
+footer p{max-width:none}
+</style>
+<style>
+table{width:100%;border-collapse:collapse;font:500 12.5px/1.5 'IBM Plex Mono',monospace}
+th{text-align:left;padding:6px 9px;border-bottom:1.5px solid var(--rule);font:600 11px/1.3 'Inter',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+td{padding:5px 9px;border-bottom:1px solid var(--hair);vertical-align:top}
+.scroll{overflow-x:auto;margin:18px 0} pre{overflow-x:auto}
+</style></head><body><div class="wrap">
+<p class="eyebrow">Project Aurum &middot; P904 &middot; Milestone</p>
+<h1>P904 — Forced-Flow Validation</h1>
+<p class="q"><strong>Question.</strong> Does any forced-flow mechanism survive P834-grade validation?</p>
+<p class="q"><strong>Answer. No. All seven registered mechanisms FAIL the pre-registered chain.</strong></p>
+<ul><li><strong>Leveraged-ETF rebalancing (A1), the #1 hypothesis, is contradicted by its own predictions.</strong> The close-window continuation it was meant to explain does exist in the ETF tape. But it is equally present where no leveraged-ETF flow exists (GLD, TLT), it is <em>weaker</em> in Nasdaq, it <em>decayed</em> as leveraged-ETF assets grew, and it is absent in the tradable futures.</li><li><strong>Balanced-fund month-end rebalancing (H1) is the one consistent signal in the study.</strong> It is also the one the registration could not judge, for reasons that are flaws in my own P903 design. It is recommended for a fresh, dedicated pre-registration, not for strategy design.</li></ul>
+<hr class="rule">
+<h2>How the test was run</h2>
+<div class="scroll"><table><thead><tr><th>Step</th><th>What happened</th><th>Commit</th></tr></thead><tbody><tr><td>Registration</td><td>P903 design: 7 mechanisms, 50 cells, splits, nulls, 7 pass criteria</td><td><code>c6e6cc3</code></td></tr><tr><td>AMENDMENT_1</td><td>11 defects in P903's own registration found by reading it against the data, <strong>before any statistic</strong>; family 50 → 48</td><td><code>3b59215</code></td></tr><tr><td>Friction input</td><td>close-window (15:30–16:00) one-second spreads re-fetched for all 15 instruments, P831 Roll estimator</td><td><code>8d36c6d</code></td></tr><tr><td>Engine self-test</td><td>planted effect found at t 23.5; destroyed by permutation (−0.22)</td><td><code>8d36c6d</code></td></tr><tr><td>Null</td><td>1,000 correlation-preserving date permutations of discovery targets</td><td><code>8d36c6d</code></td></tr><tr><td>Pipeline placebo</td><td><strong>2 of 200</strong> fully permuted datasets validate any mechanism = <strong>1.0%</strong> (rule ≤ 5%; upper bound)</td><td><code>8d36c6d</code></td></tr><tr><td>Real read</td><td>the registered chain, unchanged, on the real data</td><td>this commit</td></tr></tbody></table></div>
+<p class="q"><strong>AMENDMENT_1, the defects that changed the design.</strong></p>
+<ul><li><strong>B1:</strong> its post-2022 0DTE cells had no discovery data, so they were removed from the family.</li><li><strong>D1:</strong> it registered two targets for six cells; the close window is primary.</li><li><strong>Calendar cells:</strong> they were absolute means, which the equity premium pushes toward "passing"; they now test excess over the unconditional mean, which is what the null already tests.</li><li><strong>A1's reversal test:</strong> it shared a price with the close window, so bid-ask bounce alone could pass it; the windows no longer share one.</li></ul>
+<p class="q"><strong>Defects that are facts, not changes.</strong></p>
+<ul><li>P903 said the ES/NQ tape starts in 2008. It starts in 2016. The futures therefore have about 150 discovery sessions, and SPY and QQQ carry the S&amp;P and Nasdaq exposures on discovery.</li><li>Half-days are absent from the tape.</li><li>Leveraged-ETF AUM was not acquired.</li><li>H1 cannot meet criterion 3 by construction.</li></ul>
+<p class="q"><strong>Thresholds</strong> (95th percentile of the null family maximum, discovery):</p>
+<div class="scroll"><table><thead><tr><th>Family</th><th>A1</th><th>B1</th><th>D1</th><th>H2</th><th>I1</th><th>F1</th><th>H1</th><th>Global (48)</th></tr></thead><tbody><tr><td>Ceiling</td><td>+1.99</td><td>+2.20</td><td>+1.99</td><td>+2.10</td><td>+2.33</td><td>+2.26</td><td>+1.77</td><td>+2.87</td></tr></tbody></table></div>
+<p class="q"><strong>Close-window round-trip cost</strong> (spread + commission, bp):</p>
+<div class="scroll"><table><thead><tr><th>Instrument</th><th>Cost (bp)</th></tr></thead><tbody><tr><td>ES</td><td>0.409</td></tr><tr><td>NQ</td><td>0.266</td></tr><tr><td>SPY</td><td>0.148</td></tr><tr><td>QQQ</td><td>0.173</td></tr><tr><td>IWM</td><td>0.226</td></tr><tr><td>DIA</td><td>0.219</td></tr><tr><td>US500 CFD</td><td>0.262</td></tr><tr><td>NAS100 CFD</td><td>0.129</td></tr></tbody></table></div>
+<hr class="rule">
+<h2>Phase 1–2 — Does the close-window effect exist?</h2>
+<p class="q">The A1 form: E[sign(r_day) × r_close], where r_day runs 09:30–15:30 and r_close runs 15:30–16:00 (bp per day). The "strong" subset is the top two trailing quintiles of |r_day|.</p>
+<div class="scroll"><table><thead><tr><th>Instrument</th><th>n</th><th>Expectancy (bp)</th><th>t</th><th>Strong subset (bp)</th><th>Slope t</th><th>Discovery</th><th>Validation</th><th>Holdout</th></tr></thead><tbody><tr><td>ES (2016+)</td><td>2,545</td><td>+0.04</td><td>+0.07</td><td>+0.71</td><td>+0.71</td><td>−0.04</td><td>+0.57</td><td>+0.43</td></tr><tr><td>NQ (2016+)</td><td>2,541</td><td>+0.11</td><td>+0.16</td><td>+0.16</td><td>+0.97</td><td>+0.51</td><td>+0.55</td><td>+0.82</td></tr><tr><td>SPY</td><td>4,658</td><td>+1.20</td><td>+2.29</td><td>+2.87</td><td>+2.04</td><td>+1.79</td><td>+0.56</td><td>+0.97</td></tr><tr><td>QQQ</td><td>4,657</td><td>+0.86</td><td>+1.58</td><td>+2.01</td><td>+1.90</td><td>+1.21</td><td>+1.18</td><td>+1.14</td></tr><tr><td>IWM</td><td>4,659</td><td>+1.57</td><td>+2.56</td><td>+3.39</td><td>+2.31</td><td><strong>+2.99</strong></td><td>−0.81</td><td>−0.30</td></tr><tr><td>DIA</td><td>4,653</td><td>+0.79</td><td>+1.55</td><td>+2.28</td><td>+1.84</td><td>+1.53</td><td>+1.01</td><td>+0.25</td></tr></tbody></table></div>
+<ul><li><strong>Pooled primary:</strong> slope +0.022, <strong>date-clustered t +2.16</strong> (23,776 observations on 4,671 dates).</li><li><strong>Pooled transfer (4 CFDs, 2016+):</strong> t +0.97.</li><li><strong>Pooled negative controls:</strong> t <strong>+2.10</strong>.</li></ul>
+<p class="q"><strong>The effect is concentrated in an era, not in an instrument.</strong></p>
+<div class="scroll"><table><thead><tr><th>Bucket</th><th>Expectancy (bp)</th></tr></thead><tbody><tr><td>2008–09</td><td>+2.96</td></tr><tr><td>2010–16</td><td>+1.71</td></tr><tr><td>2017–20</td><td>+0.69</td></tr><tr><td>2021–26</td><td>−0.17</td></tr><tr><td>Largest-move quintile</td><td>+3.25</td></tr><tr><td>Highest-volatility quintile</td><td>+3.62</td></tr></tbody></table></div>
+<p class="q">On the common 2016+ dates:</p>
+<div class="scroll"><table><thead><tr><th>Instrument</th><th>Expectancy (bp)</th><th>t</th></tr></thead><tbody><tr><td>ES</td><td>+0.06</td><td>+0.10</td></tr><tr><td>SPY</td><td>+0.10</td><td>+0.17</td></tr><tr><td>NQ</td><td>+0.06</td><td>+0.09</td></tr><tr><td>QQQ</td><td>+0.59</td><td>+0.89</td></tr></tbody></table></div>
+<p class="q">The futures show nothing because the effect is gone in the era they cover, not because they differ from the ETFs.</p>
+<p class="q"><strong>Answers.</strong></p>
+<ol><li>Is there a statistically significant close-window effect? In the ETF tape over 2008–2026, yes (clustered t +2.16). In futures and CFDs, no.</li><li>Is it positive? Yes, where it exists.</li><li>Does it survive friction? In ETFs, yes on paper: the strong subset is +2–3 bp against 0.15–0.23 bp of cost. In ES and NQ the strong subset is +0.71 / +0.16 bp against 0.41 / 0.27 bp of cost: ES survives 1× cost but not 2×; NQ does not survive 1×.</li><li>Does it transfer? No: the CFD pooled t is +0.97.</li></ol>
+<hr class="rule">
+<h2>Phase 3 — Mechanism discrimination</h2>
+<p class="q"><strong>Group A — leveraged-ETF rebalancing: contradicted.</strong></p>
+<div class="scroll"><table><thead><tr><th>Registered prediction</th><th>Result</th><th>t</th></tr></thead><tbody><tr><td>P1: stronger with larger moves</td><td>holds</td><td>dose t +2.34, but non-monotone (decile 9 −0.26 bp, decile 10 +6.33 bp)</td></tr><tr><td>P2: stronger in Nasdaq</td><td><strong>opposite</strong>: Nasdaq weaker</td><td>−1.20</td></tr><tr><td>P3: concentrated at the close, close volume rising with the move</td><td>fails: pre-close slope +1.41, midday +0.81, close-volume share vs move <strong>−0.80</strong></td><td>—</td></tr><tr><td>P5: grows with leveraged-ETF AUM (2017+ vs 2008–09)</td><td><strong>opposite</strong>: decaying</td><td>−1.13</td></tr><tr><td>P6: next-morning reversal (price pressure)</td><td>holds</td><td>−2.27</td></tr><tr><td>Negative controls absent</td><td><strong>fail</strong>: GLD +2.86, TLT +3.01</td><td>—</td></tr></tbody></table></div>
+<p class="q"><strong>Group B — dealer gamma: no evidence.</strong></p>
+<ul><li>No cell cleared discovery.</li><li>The expiry-cycle contrast is <em>negative</em> on discovery (S&amp;P −1.59, Nasdaq −1.76).</li><li>The down-day asymmetry is t +0.77 / +0.80 on discovery and insignificant on the full sample.</li><li>Expiry-cycle position has no dose response (+0.11 bp per session, t +0.45).</li></ul>
+<p class="q"><strong>Group C — vol-control: no evidence.</strong></p>
+<ul><li>No cell cleared.</li><li>The incremental Δσ effect is absent (Phase 3 coefficient t −0.88).</li><li>Dose slope t +1.53, with a CI that includes zero.</li><li>Persistence over the next sessions: not significant.</li></ul>
+<p class="q"><strong>Variance attribution.</strong> Pooled over the primary instruments and the full sample, a model containing all three mechanisms explains <strong>R² = 0.0046</strong> of close-window variance. Drop-one ΔR²: A1 0.00040, B1 0.00020, D1 0.00083. No coefficient reaches |t| = 1. <strong>No mechanism explains a meaningful fraction of the variance.</strong> The small pooled continuation is not attributable to any of the three forced participants.</p>
+<hr class="rule">
+<h2>Phase 4 — Dose response</h2>
+<div class="scroll"><table><thead><tr><th>Forcing variable</th><th>Sample</th><th>Slope (bp per decile)</th><th>t</th><th>95% CI</th><th>Monotone?</th><th>Transfer (CFD)</th></tr></thead><tbody><tr><td>A1: |r_day|</td><td>primary</td><td>+0.444</td><td>+2.34</td><td>+0.07 .. +0.82</td><td><strong>no</strong>: driven by decile 10</td><td>+0.113, t +0.52</td></tr><tr><td>D1: |Δσ|</td><td>primary</td><td>+0.261</td><td>+1.53</td><td>−0.07 .. +0.60</td><td>no</td><td>+0.058, t +0.28</td></tr><tr><td>B1: expiry-cycle position (options activity not held)</td><td>primary</td><td>+0.112 per session</td><td>+0.45</td><td>—</td><td>no</td><td>—</td></tr><tr><td>H1: |MTD SPY−TLT| quintiles (descriptive, post-verdict)</td><td>224 months</td><td>−21 → +35 → +59 → +95 → +148 bp</td><td>—</td><td>—</td><td><strong>yes</strong></td><td>—</td></tr></tbody></table></div>
+<p class="q">A1 decile means (bp): +0.02, −0.91, +0.09, +0.08, +0.10, +0.40, +0.80, +1.26, −0.26, +6.33. A threshold effect in the largest decile is not a dose response, and it does not transfer.</p>
+<hr class="rule">
+<h2>Phase 5 — Negative controls</h2>
+<div class="scroll"><table><thead><tr><th>Mechanism</th><th>Controls (oriented t; rule: all &lt; 2)</th><th>Result</th></tr></thead><tbody><tr><td>A1</td><td>GC +0.08, SI +0.34, <strong>GLD +2.86</strong>, SLV +1.58, <strong>TLT +3.01</strong></td><td><strong>FAIL</strong></td></tr><tr><td>B1</td><td>GC −0.10 / −2.33, SI −0.86 / −2.06 (P1 / P2)</td><td>pass</td></tr><tr><td>D1</td><td>GC +1.82, SI +1.10, TLT +0.90</td><td>pass</td></tr><tr><td>H2</td><td>GC, SI: +0.34, +1.38, −0.42, +0.07</td><td>pass</td></tr><tr><td>I1</td><td>GC +1.43 / −0.43, <strong>SI +2.17</strong> (pinning test) / +0.17</td><td><strong>FAIL</strong></td></tr><tr><td>F1</td><td>date-shifted flips: max +1.53</td><td>pass</td></tr><tr><td>H1</td><td><strong>GLD−TLT +2.22</strong> — shares the TLT leg with the treatment</td><td><strong>FAIL</strong></td></tr></tbody></table></div>
+<p class="q"><strong>The A1 control failure is the decisive one.</strong> The same close-window continuation appears in gold and Treasury ETFs, where the leveraged-ETF participant is absent or negligible. Whatever produced the 2008–2016 ETF effect, it was not leveraged-ETF rebalancing.</p>
+<hr class="rule">
+<h2>Phase 6 — Placebos</h2>
+<div class="scroll"><table><thead><tr><th>Null</th><th>Family false-positive rate at the registered A1 ceiling (1.99)</th><th>Per-cell rate at one-sided 5%</th></tr></thead><tbody><tr><td>Date permutation (registered)</td><td>5.0% by construction (1,000 replicates)</td><td>—</td></tr><tr><td>Randomised trigger (500)</td><td><strong>4.8%</strong></td><td>4.9%</td></tr><tr><td>Date-level sign flip (500)</td><td><strong>8.6%</strong></td><td>4.4%</td></tr><tr><td><strong>Pipeline placebo, full chain (200)</strong></td><td><strong>1.0%</strong> any mechanism PASS; 3.0% PASS or WEAK PASS</td><td>—</td></tr></tbody></table></div>
+<p class="q">The sign-flip null is stricter than the registered null: the A1 ceiling would be slightly higher under it. Every verdict was FAIL already, so nothing changes. The pipeline false-validation rate, <strong>1.0% ≤ 5%</strong>, confirms that the chain does not manufacture validations.</p>
+<hr class="rule">
+<h2>Phase 7 — Friction audit (A1 form, bp per trade, full sample)</h2>
+<div class="scroll"><table><thead><tr><th>Instrument</th><th>Gross, all days</th><th>Gross, strong</th><th>Cost</th><th>Net, strong</th><th>Net at 2× cost</th></tr></thead><tbody><tr><td>ES</td><td>+0.04</td><td>+0.71</td><td>0.41</td><td>+0.30</td><td>−0.11</td></tr><tr><td>NQ</td><td>+0.11</td><td>+0.16</td><td>0.27</td><td>−0.11</td><td>−0.37</td></tr><tr><td>SPY</td><td>+1.20</td><td>+2.87</td><td>0.15</td><td>+2.72</td><td>+2.57</td></tr><tr><td>QQQ</td><td>+0.86</td><td>+2.01</td><td>0.17</td><td>+1.84</td><td>+1.66</td></tr><tr><td>IWM</td><td>+1.57</td><td>+3.39</td><td>0.23</td><td>+3.16</td><td>+2.94</td></tr><tr><td>DIA</td><td>+0.79</td><td>+2.28</td><td>0.22</td><td>+2.06</td><td>+1.84</td></tr><tr><td>US500 CFD</td><td>+0.21</td><td>+1.08</td><td>0.26</td><td>+0.81</td><td>+0.55</td></tr><tr><td>NAS100 CFD</td><td>+0.63</td><td>+1.03</td><td>0.13</td><td>+0.90</td><td>+0.77</td></tr></tbody></table></div>
+<p class="q">Friction does not kill the ETF numbers; the out-of-sample failure and the negative controls kill them. On the instruments a futures prop firm lets you trade, there is nothing to cost.</p>
+<hr class="rule">
+<h2>Phase 8 — Validation scorecard</h2>
+<p class="q">✔ = met, ✘ = not met, ~ = partial or not testable.</p>
+<div class="scroll"><table><thead><tr><th>Mechanism</th><th>Effect exists</th><th>Transfer</th><th>Holdout</th><th>Family-wise</th><th>Friction</th><th>Neg. controls</th><th>Placebo</th><th>Dose response</th><th>Identifiable payer</th><th><strong>Verdict</strong></th></tr></thead><tbody><tr><td>A1 leveraged-ETF rebalancing</td><td>~ ETF-only, decayed</td><td>✘</td><td>✘</td><td>✔ IWM 2.99</td><td>~ ETF ✔, futures ✘</td><td>✘</td><td>✔</td><td>✘ non-monotone</td><td>✘ contradicted</td><td><strong>FAIL</strong></td></tr><tr><td>B1 dealer gamma</td><td>✘</td><td>✘</td><td>✘</td><td>✘</td><td>—</td><td>✔</td><td>✔</td><td>✘</td><td>~ unobserved</td><td><strong>FAIL</strong></td></tr><tr><td>D1 vol-control</td><td>✘</td><td>✘</td><td>✘</td><td>✘</td><td>—</td><td>✔</td><td>✔</td><td>✘</td><td>~</td><td><strong>FAIL</strong></td></tr><tr><td>H2 month-end liquidity</td><td>✘</td><td>—</td><td>—</td><td>✘</td><td>—</td><td>✔</td><td>✔</td><td>—</td><td>✔</td><td><strong>FAIL</strong></td></tr><tr><td>I1 option expiration</td><td>✘</td><td>—</td><td>—</td><td>✘</td><td>—</td><td>✘</td><td>✔</td><td>—</td><td>✔</td><td><strong>FAIL</strong></td></tr><tr><td>F1 CTA flows</td><td>✘</td><td>✘</td><td>✘</td><td>✘</td><td>—</td><td>✔</td><td>✔</td><td>✘</td><td>~</td><td><strong>FAIL</strong></td></tr><tr><td>H1 balanced-fund rebalancing</td><td>✔ t 3.95</td><td>✔ QQQ−TLT</td><td>~ sign held (t 3.56), unreadable under guard</td><td>✔ 3.08 &gt; global 2.87</td><td>✔ +63 bp vs 0.8 bp</td><td>✘ shares TLT leg</td><td>✔</td><td>✔ monotone (post hoc)</td><td>✔</td><td><strong>FAIL (registered)</strong></td></tr></tbody></table></div>
+<p class="q"><strong>Global family.</strong> Two cells exceed the global 48-cell ceiling of 2.87 on discovery: H1 SPY−TLT (3.08) and A1 IWM (2.99). IWM reverses out of sample. H1 holds its sign but cannot be judged by the registered chain.</p>
+<h3>Why H1 fails, and why that is my registration's fault</h3>
+<p class="q">The registered 100-cluster guard applies <em>per split</em>. A monthly mechanism has 48 validation months and 69 holdout months, so the guard makes its out-of-sample cells unreadable by construction. Its control (GLD−TLT) shares the TLT leg with the treatment, so it cannot be independent. And it had only one discriminating prediction (AMENDMENT_1 D10).</p>
+<p class="q">The out-of-sample signs <em>can</em> be read diagnostically: validation t +1.90, holdout t +3.56. They are consistent, but they were read after the verdict and are not evidence under the registration. The verdict stands as FAIL.</p>
+<hr class="rule">
+<h2>Phase 9 — Capital-acquisition relevance</h2>
+<p class="q"><strong>No mechanism validated, so no effect is assessed for deployment.</strong></p>
+<p class="q">For the record, if H1 were later validated:</p>
+<ul><li>It holds <strong>5 sessions</strong> across month-end, about <strong>12 times a year</strong>.</li><li>Every registered futures prop firm forbids overnight holding, so it fits only FTMO-style CFD accounts. The equity leg alone carries t 2.55, so a US500 CFD position would express it.</li><li>At 12 events a year it is far below P800's 6-per-90-days frequency cut-off for a first payout. P902's engine model makes it, at best, a slow overlay on a funded account, not a payout engine.</li></ul>
+<p class="q"><strong>The intraday close-window family (A1/B1/D1), which did fit the futures-firm playbook, shows nothing in ES or NQ.</strong></p>
+<hr class="rule">
+<h2>Phase 10 — Final verdict</h2>
+<div class="scroll"><table><thead><tr><th></th><th>A1 leveraged-ETF (tested #1)</th><th>H1 balanced-fund rebalancing</th></tr></thead><tbody><tr><td><strong>A. Most likely true mechanism?</strong></td><td>no</td><td><strong>yes — the only consistent signal</strong></td></tr><tr><td><strong>B. P(mechanism real)</strong></td><td>0.05</td><td>0.50</td></tr><tr><td><strong>C. P(survives live trading)</strong></td><td>0.02</td><td>0.30</td></tr><tr><td><strong>D. P(becomes a payout engine)</strong></td><td>&lt; 0.01</td><td>0.03</td></tr><tr><td><strong>E. Recommendation</strong></td><td><strong>Terminate</strong></td><td><strong>Continue research</strong> — dedicated pre-registration</td></tr></tbody></table></div>
+<p class="q"><strong>Evidence behind B for H1.</strong></p>
+<ul><li><strong>For:</strong> - consistent sign in all three splits; - full-sample t +3.95 over 224 months; - monotone dose response; - a published economic mechanism (fixed-weight funds selling the asset that outperformed); - clears the global family ceiling on discovery.</li><li><strong>Against:</strong> - unvalidated under the registration; - its out-of-sample strength was read after the verdict; - its control is contaminated by the shared TLT leg; - a widely publicised flow invites front-running (Harvey, Mazzoleni &amp; Melone; to verify).</li></ul>
+<p class="q"><strong>Recommendations for every mechanism.</strong></p>
+<div class="scroll"><table><thead><tr><th>Mechanism</th><th>Recommendation</th></tr></thead><tbody><tr><td>A1 leveraged-ETF rebalancing</td><td><strong>Terminate.</strong> Contradicted on four discriminating predictions and the controls</td></tr><tr><td>B1 dealer gamma</td><td><strong>Terminate</strong> at Aurum's data level. Reopen only with options open-interest data</td></tr><tr><td>D1 vol-control</td><td><strong>Terminate</strong></td></tr><tr><td>H2 month-end liquidity</td><td><strong>Terminate</strong></td></tr><tr><td>I1 option expiration</td><td><strong>Terminate</strong></td></tr><tr><td>F1 CTA flows</td><td><strong>Terminate</strong></td></tr><tr><td>H1 balanced-fund rebalancing</td><td><strong>Continue research. Do not escalate to strategy design.</strong></td></tr></tbody></table></div>
+<p class="q"><strong>What a fair H1 test (P905) needs, pre-registered before any new read.</strong></p>
+<ol><li><strong>Fresh data never examined.</strong> SPY and TLT daily closes for 2002–2007 (TLT launched 2002), about 70 months, plus forward months from 2026-10.</li><li>A cluster rule suited to monthly events.</li><li>A control that shares no leg with the treatment.</li><li>The SPY (or ES / US500) equity leg as the primary cell.</li></ol>
+<p class="q"><strong>Bottom line.</strong> The forced-flow family does not contain a validated edge on Aurum's data. The direction ranked #1, leveraged-ETF rebalancing in the close, is not only unvalidated but contradicted. The single surviving lead is a slow, monthly, multi-day effect that does not fit the intraday futures-firm route the programme's capital plan depends on.</p>
+<hr class="rule">
+<h2>Reproduction</h2>
+<pre><code>apps/core/scripts/research/p903/design.py         registration + AMENDMENT_1
+apps/core/scripts/research/p904/closespread.py    close-window spreads (one-second tape)
+apps/core/scripts/research/p904/panel.py          session panel
+apps/core/scripts/research/p904/engine.py         48 cells, null, seven-criterion chain
+apps/core/scripts/research/p904/selftest.py       planted-effect check
+apps/core/scripts/research/p904/stage_null.py     null thresholds + pipeline placebo
+apps/core/scripts/research/p904/stage_real.py     the registered read + Phases 2-4
+apps/core/scripts/research/p904/stage_diag.py     controls, prediction t&#x27;s, friction, extra nulls
+apps/core/scripts/research/p904/stage_h1.py       H1 friction and dose (post-verdict)
+docs/evidence/p904/stage1_null.json, stage2_real.json, stage3_diagnostics.json, stage3_h1.json</code></pre>
+</div></body></html>

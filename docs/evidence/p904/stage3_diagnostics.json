@@ -1,0 +1,269 @@
+{
+ "controls": {
+  "A1": {
+   "ok": false,
+   "t": [
+    0.082,
+    0.338,
+    2.859,
+    1.583,
+    3.012
+   ]
+  },
+  "B1": {
+   "ok": true,
+   "t": [
+    -0.103,
+    -2.332,
+    -0.86,
+    -2.061
+   ]
+  },
+  "D1": {
+   "ok": true,
+   "t": [
+    1.817,
+    1.099,
+    0.899
+   ]
+  },
+  "H2": {
+   "ok": true,
+   "t": [
+    0.344,
+    1.377,
+    -0.417,
+    0.07
+   ]
+  },
+  "I1": {
+   "ok": false,
+   "t": [
+    1.432,
+    -0.431,
+    2.173,
+    0.172
+   ]
+  },
+  "F1": {
+   "ok": true,
+   "t": [
+    0.59,
+    0.341,
+    0.354,
+    0.735,
+    1.527,
+    0.983
+   ]
+  },
+  "H1": {
+   "ok": false,
+   "t": [
+    2.216
+   ]
+  }
+ },
+ "a1_prediction_t": {
+  "P2_cross_index_t(Nasdaq-minus-S&P)": -1.198,
+  "P5_era_t(2017+-minus-2008-09)": -1.134,
+  "P6_reversal_t(negative=reversal)": -2.271,
+  "P3_pre_close_slope_t": 1.414,
+  "P3_midday_slope_t": 0.807,
+  "P3_volume_share_vs_abs_move_t": -0.797
+ },
+ "friction": {
+  "ES.F": {
+   "gross_all": 0.043,
+   "gross_strong": 0.707,
+   "cost": 0.409,
+   "net_all": -0.365,
+   "net_strong": 0.299,
+   "net_strong_2x": -0.11
+  },
+  "NQ.F": {
+   "gross_all": 0.105,
+   "gross_strong": 0.159,
+   "cost": 0.266,
+   "net_all": -0.161,
+   "net_strong": -0.107,
+   "net_strong_2x": -0.373
+  },
+  "SPY": {
+   "gross_all": 1.201,
+   "gross_strong": 2.868,
+   "cost": 0.148,
+   "net_all": 1.053,
+   "net_strong": 2.721,
+   "net_strong_2x": 2.573
+  },
+  "QQQ": {
+   "gross_all": 0.856,
+   "gross_strong": 2.009,
+   "cost": 0.173,
+   "net_all": 0.683,
+   "net_strong": 1.835,
+   "net_strong_2x": 1.662
+  },
+  "IWM": {
+   "gross_all": 1.569,
+   "gross_strong": 3.39,
+   "cost": 0.226,
+   "net_all": 1.343,
+   "net_strong": 3.164,
+   "net_strong_2x": 2.939
+  },
+  "DIA": {
+   "gross_all": 0.791,
+   "gross_strong": 2.279,
+   "cost": 0.219,
+   "net_all": 0.572,
+   "net_strong": 2.06,
+   "net_strong_2x": 1.841
+  },
+  "US2000/USD": {
+   "gross_all": 0.397,
+   "gross_strong": -0.731,
+   "cost": 0.223,
+   "net_all": 0.174,
+   "net_strong": -0.954,
+   "net_strong_2x": -1.177
+  },
+  "US30/USD": {
+   "gross_all": 0.282,
+   "gross_strong": 0.895,
+   "cost": 0.144,
+   "net_all": 0.138,
+   "net_strong": 0.751,
+   "net_strong_2x": 0.607
+  },
+  "SPX500/USD": {
+   "gross_all": 0.205,
+   "gross_strong": 1.077,
+   "cost": 0.262,
+   "net_all": -0.057,
+   "net_strong": 0.814,
+   "net_strong_2x": 0.552
+  },
+  "NAS100/USD": {
+   "gross_all": 0.632,
+   "gross_strong": 1.028,
+   "cost": 0.129,
+   "net_all": 0.504,
+   "net_strong": 0.899,
+   "net_strong_2x": 0.771
+  },
+  "ES.F_2016plus": {
+   "gross_all": 0.057,
+   "t": 0.096,
+   "n": 2539
+  },
+  "SPY_2016plus": {
+   "gross_all": 0.097,
+   "t": 0.165,
+   "n": 2549
+  },
+  "NQ.F_2016plus": {
+   "gross_all": 0.058,
+   "t": 0.091,
+   "n": 2535
+  },
+  "QQQ_2016plus": {
+   "gross_all": 0.587,
+   "t": 0.888,
+   "n": 2549
+  }
+ },
+ "h1": {
+  "SPY-TLT|discovery": {
+   "slope": -0.1747,
+   "oriented_t": 3.081,
+   "months": 107
+  },
+  "SPY-TLT|validation": {
+   "slope": -0.1083,
+   "oriented_t": 1.904,
+   "months": 48
+  },
+  "SPY-TLT|holdout": {
+   "slope": -0.1896,
+   "oriented_t": 3.562,
+   "months": 69
+  },
+  "SPY-TLT|discovery+validation+holdout": {
+   "slope": -0.1599,
+   "oriented_t": 3.951,
+   "months": 224
+  },
+  "QQQ-TLT|discovery": {
+   "slope": -0.1426,
+   "oriented_t": 2.369,
+   "months": 107
+  },
+  "QQQ-TLT|validation": {
+   "slope": -0.099,
+   "oriented_t": 1.405,
+   "months": 48
+  },
+  "QQQ-TLT|holdout": {
+   "slope": -0.1658,
+   "oriented_t": 2.536,
+   "months": 69
+  },
+  "QQQ-TLT|discovery+validation+holdout": {
+   "slope": -0.1355,
+   "oriented_t": 3.146,
+   "months": 224
+  },
+  "GLD-TLT|discovery": {
+   "slope": -0.0613,
+   "oriented_t": 1.242,
+   "months": 107
+  },
+  "GLD-TLT|validation": {
+   "slope": 0.0399,
+   "oriented_t": -0.437,
+   "months": 48
+  },
+  "GLD-TLT|holdout": {
+   "slope": -0.1418,
+   "oriented_t": 2.485,
+   "months": 69
+  },
+  "GLD-TLT|discovery+validation+holdout": {
+   "slope": -0.0787,
+   "oriented_t": 2.216,
+   "months": 224
+  },
+  "leg SPY on SPY-TLT MTD": {
+   "slope": -0.118,
+   "t": -3.721,
+   "months": 224
+  },
+  "leg TLT on SPY-TLT MTD": {
+   "slope": 0.0419,
+   "t": 1.676,
+   "months": 224
+  },
+  "leg GLD on SPY-TLT MTD": {
+   "slope": -0.0371,
+   "t": -1.072,
+   "months": 224
+  }
+ },
+ "nulls": {
+  "sign_flip": {
+   "replicates": 500,
+   "family_fp_at_registered_threshold": 0.086,
+   "per_cell_fp_at_nominal_5pct": 0.0443
+  },
+  "randomised_trigger": {
+   "replicates": 500,
+   "family_fp_at_registered_threshold": 0.048,
+   "per_cell_fp_at_nominal_5pct": 0.049
+  },
+  "date_permutation": {
+   "replicates": 1000,
+   "family_fp_at_registered_threshold": 0.049
+  }
+ }
+}
