@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capital Acquisition Reality Check</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: an audit opinion. Newsreader for the findings, mono for every
+   measurement. Warm paper, a single ink-blue for the verdict, green for
+   what survives, red for what does not, amber for the one number the
+   whole question reduces to. */
+:root{
+  --paper:#F6F5F2; --ink:#16181B; --muted:#5C6268; --rule:#DBD9D3;
+  --card:#FFFFFF; --wash:#EDEBE5; --grid:#E4E2DB;
+  --yes:#1C6B4A; --no:#A3271F; --key:#8A5A0B; --accent:#24446E;
+  --display:"Newsreader",Georgia,serif;
+  --body:"Inter",system-ui,sans-serif;
+  --data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16.5px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:830px;margin:0 auto;padding-block:clamp(40px,7vw,76px);
+  padding-left:20px;padding-right:20px}
+h1{font-family:var(--display);font-weight:700;
+  font-size:clamp(36px,7vw,66px);
+  line-height:1.0;letter-spacing:-.022em;margin:.08em 0 .3em;
+  text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;
+  font-size:clamp(23px,3.6vw,32px);line-height:1.15;margin:2.9em 0 .45em;
+  letter-spacing:-.011em;text-wrap:balance}
+h3{font-family:var(--body);font-weight:700;font-size:15px;margin:2em 0 .4em}
+p{margin:0 0 1.05em;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+.standfirst{font-family:var(--display);font-size:clamp(19px,2.7vw,24px);
+  font-weight:300;line-height:1.42;color:var(--muted);max-width:57ch;
+  margin:0 0 2.3em}
+.standfirst em{font-style:italic;color:var(--ink)}
+hr.rule{height:1px;background:var(--rule);border:0;margin:2.8em 0}
+
+.verdict{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:clamp(18px,3.2vw,28px);margin:0 0 1.4em;
+  border-left:4px solid var(--accent)}
+.verdict .q{font-family:var(--data);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .55em}
+.verdict .a{font-family:var(--display);font-weight:500;
+  font-size:clamp(21px,3.3vw,29px);line-height:1.2;margin:0;
+  letter-spacing:-.01em;text-wrap:balance}
+.verdict .a b{color:var(--accent);font-weight:700}
+.verdict .sub{font-size:14.5px;color:var(--muted);margin:.85em 0 0;max-width:none}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;
+  font-variant-numeric:tabular-nums}
+.scroll table{min-width:450px}
+th{font-family:var(--data);font-size:10.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:0 10px 7px 0;border-bottom:1px solid var(--rule);
+  vertical-align:bottom}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--grid)}
+th.n,td.n{text-align:right;font-family:var(--data)}
+tr:last-child td{border-bottom:0}
+tr.key td{background:color-mix(in srgb,var(--key) 13%,transparent)}
+tr.ok td{background:color-mix(in srgb,var(--yes) 10%,transparent)}
+tr.bad td{background:color-mix(in srgb,var(--no) 9%,transparent)}
+.yes{color:var(--yes);font-weight:600}
+.no{color:var(--no);font-weight:600}
+.key{color:var(--key);font-weight:600}
+.dim{color:var(--muted)}
+code,.mono{font-family:var(--data);font-size:.88em}
+
+figure{margin:1.7em 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:.5em}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.ax{stroke:var(--grid);stroke-width:1}
+.zero{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.axlab{font-family:var(--data);font-size:9.5px;fill:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:13px;margin:1.6em 0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:17px;min-width:0}
+.card .tag{font-family:var(--data);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 .45em}
+.card .big{font-family:var(--data);font-size:28px;font-weight:600;
+  line-height:1.05;margin:0}
+.card .lbl{font-size:12.5px;color:var(--muted);margin:.2em 0 0}
+.card p{font-size:13.5px;color:var(--muted);margin:.7em 0 0;max-width:none}
+
+blockquote{margin:1.9em 0;padding:0 0 0 18px;border-left:3px solid var(--accent);
+  font-family:var(--display);font-size:clamp(19px,2.7vw,23px);line-height:1.38}
+blockquote p{margin:0;max-width:54ch}
+blockquote p + p{margin-top:.7em}
+ol,ul{max-width:66ch;padding-left:1.3em}
+li{margin:0 0 .55em}
+footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--muted)}
+footer p{max-width:none}
+</style>
+<style>
+table{width:100%;border-collapse:collapse;font:500 12.5px/1.5 'IBM Plex Mono',monospace}
+th{text-align:left;padding:6px 9px;border-bottom:1.5px solid var(--rule);font:600 11px/1.3 'Inter',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+td{padding:5px 9px;border-bottom:1px solid var(--hair);vertical-align:top}
+.scroll{overflow-x:auto;margin:18px 0} pre{overflow-x:auto}
+</style></head>
+<body><div class="wrap">
+<p class="eyebrow">Project Aurum &middot; P909 &middot; Reality check</p>
+<h1>P909 — Capital Acquisition Reality Check</h1>
+<p class="standfirst">What has actually produced prop-firm payouts, and what is the fastest, safest, cheapest path from
+£0 to research capital? <em>Mostly variance funded by other traders’ fees, and, without edge, not a trading route.</em></p>
+
+<div class="verdict"><p class="q">The critical question</p>
+<p class="a">If Aurum never finds a validated edge, the highest-probability path to capital is <b>seed money earned outside
+trading</b>, spent first on a £0 cost measurement and then on at most one positive-EV prop ticket.</p>
+<p class="sub">FPFX (300,000+ accounts): 14% pass, 7% of traders are ever paid, and the average payout is 4% of account size.
+MyForexFunds (CFTC complaint): ~$310M of fees against $137M paid. Under realistic costs, only FTMO 1-Step is positive at
+zero edge: +$134 a year, with a 15% chance of any payout.</p></div>
+
+<h2>Edge versus geometry versus execution (base cost world)</h2>
+<div class="scroll"><table><thead><tr><th>lever</th><th class="n">Δ programme ECAV per $1,000 of fees</th></tr></thead><tbody><tr><td>better account (best vs median)</td><td class="n">+$531</td></tr><tr><td>+0.01 R edge</td><td class="n">+$199</td></tr><tr><td>+0.02 R edge</td><td class="n">+$390</td></tr><tr><td>+0.05 R edge</td><td class="n">+$1,362</td></tr><tr class="key"><td>remove 0.06 R friction (execution)</td><td class="n">+$1,885</td></tr></tbody></table></div>
+
+<h2>The registry at zero edge</h2>
+<p>“Most likely to pay” and “most value” are different accounts. Topstep pays someone 71% of the time and still loses
+money on average. Instant-funded accounts dominate nothing. Single purchases lose little; rebuying is what loses money.</p>
+<div class="scroll"><table><thead><tr><th>account</th><th class="n">ECAV (base)</th><th class="n">P(pay, 12 months)</th><th class="n">P(≥ 3 payouts)</th><th class="n">single ticket EV</th><th class="n">ECAV (frictionless)</th><th class="n">P(pay, frictionless)</th></tr></thead><tbody><tr class="ok"><td>FTMO 1-Step 100K</td><td class="n">+$134</td><td class="n">0.15</td><td class="n">0.08</td><td class="n">+$134</td><td class="n">+$2,019</td><td class="n">0.32</td></tr><tr class="bad"><td>FTMO 2-Step 100K</td><td class="n">−$210</td><td class="n">0.09</td><td class="n">0.05</td><td class="n">−$210</td><td class="n">+$1,654</td><td class="n">0.21</td></tr><tr class="bad"><td>Tradeify Lightning (instant)</td><td class="n">−$297</td><td class="n">0.24</td><td class="n">0.00</td><td class="n">−$140</td><td class="n">+$604</td><td class="n">0.52</td></tr><tr class="bad"><td>Topstep 50K</td><td class="n">−$318</td><td class="n">0.71</td><td class="n">0.35</td><td class="n">−$16</td><td class="n">+$1,079</td><td class="n">0.92</td></tr><tr class="bad"><td>FundedNext Flex 50K</td><td class="n">−$397</td><td class="n">0.38</td><td class="n">0.11</td><td class="n">−$18</td><td class="n">+$636</td><td class="n">0.79</td></tr><tr class="bad"><td>FundedNext Direct (instant)</td><td class="n">−$425</td><td class="n">0.16</td><td class="n">0.02</td><td class="n">−$84</td><td class="n">+$606</td><td class="n">0.75</td></tr><tr class="bad"><td>Topstep 50K (no activation)</td><td class="n">−$438</td><td class="n">0.56</td><td class="n">0.27</td><td class="n">−$39</td><td class="n">+$991</td><td class="n">0.84</td></tr><tr class="bad"><td>MFFU Rapid 50K</td><td class="n">−$827</td><td class="n">0.08</td><td class="n">0.03</td><td class="n">−$91</td><td class="n">+$84</td><td class="n">0.41</td></tr><tr class="bad"><td>Apex 50K EOD</td><td class="n">−$833</td><td class="n">0.06</td><td class="n">0.01</td><td class="n">−$180</td><td class="n">−$286</td><td class="n">0.22</td></tr></tbody></table></div>
+
+<h2>Routes from £0, ranked</h2>
+<div class="scroll"><table><thead><tr><th>#</th><th>route</th><th class="n">P(first payout or £, 12 months)</th><th class="n">P(repeatable)</th><th>EV</th></tr></thead><tbody><tr class="key"><td>1</td><td>Earned or granted seed capital (non-trading)</td><td class="n">0.6–0.85*</td><td class="n">high</td><td>positive, non-random</td></tr><tr><td>2</td><td>Geometry: one FTMO 1-Step, admissible sizing</td><td class="n">0.15</td><td class="n">0.08</td><td>+$134 per ~$580</td></tr><tr><td>3</td><td>Discover edge (pre-registered)</td><td class="n">0.03–0.05</td><td class="n">0.02</td><td>0 of ~10 validated so far</td></tr><tr><td>4</td><td>Replicate trend (FTMO Swing)</td><td class="n">0.02–0.04</td><td class="n">0.015</td><td>gated on FTMO swaps</td></tr><tr class="bad"><td>5</td><td>Multi-account (Topstep × 3)</td><td class="n">~0.97</td><td class="n">0.35 / account</td><td>−$318 per account</td></tr><tr class="bad"><td>6</td><td>Instant-funded (FN Direct, Lightning)</td><td class="n">0.16–0.24</td><td class="n">≤ 0.02</td><td>−$297 to −$425</td></tr></tbody></table></div>
+<p class="dim">* Judgement about a non-trading activity; it depends on the person.</p>
+
+<h2>Recommended P910</h2>
+<p><strong>FTMO free-trial cost and execution ledger (£0, ~4 weeks).</strong> Read the real swaps, spreads and commissions for
+~25 symbols, and measure realised friction in R per trade for the admissible FTMO 1-Step policy on the trial.</p>
+<ul>
+<li>friction ≤ 0.03 R → fund one FTMO 1-Step ticket (and trend replication if swap markups are ≤ 0.5% a year);</li>
+<li>friction above 0.06 R → no prop purchase.</li>
+</ul>
+<p class="dim">Code: <code>apps/core/scripts/research/p909/</code>. Evidence: <code>docs/evidence/p909/</code>.</p>
+</div></body></html>
