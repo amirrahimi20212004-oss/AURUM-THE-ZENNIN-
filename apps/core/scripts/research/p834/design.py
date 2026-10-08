@@ -39,8 +39,9 @@ from __future__ import annotations
 RULE = {
     "entry": "immediate -- the first trade through the opening range "
              "edge, no confirmation, no retest",
-    "entry_window": "from the end of the opening range to 11:00 "
-                    "Eastern. A break after 11:00 is not taken",
+    "entry_window": "from the end of the opening range to 15:55 "
+                    "Eastern -- see AMENDMENT_1. The incumbent takes "
+                    "a break whenever it happens",
     "stop": "1.5 x the opening range width",
     "target": "1.0 R",
     "time_exit": "15:55 Eastern",
@@ -195,4 +196,33 @@ BAR = {
                 "A gross-only survivor is reported as unverified",
     "honest_default": "A. The burden is on the data, and thirty-odd "
                       "searches in this programme have not met it",
+}
+
+
+# --------------------------------------------------------- amendments
+# An amendment to a pre-registration is a confession, so it is
+# recorded rather than applied silently.
+AMENDMENT_1 = {
+    "what": "the entry window was pre-registered as ending at 11:00 "
+            "Eastern and is corrected to 15:55",
+    "why": "that was wrong about the incumbent's own rule. P815's "
+           "rule is named '30m/2R/11:00' and the 11:00 was read as an "
+           "entry deadline. Checked against P822's stored panel, it "
+           "is not: an 11:00 cutoff reproduces 21,145 trades and a "
+           "15:55 cutoff reproduces 21,875, both agreeing with the "
+           "panel on 99.76% of what they produce. The extra 730 "
+           "trades are in the panel, so the incumbent takes a break "
+           "whenever it happens",
+    "what_was_seen_before_amending": (
+        "trade counts and agreement rates only. No expectancy, no t, "
+        "no result from any cell. The amendment is about what the "
+        "incumbent IS, which is a fact about the rule rather than "
+        "about the data"),
+    "effect_on_the_family": "none. The entry deadline is not an axis "
+                            "and is not swept; one value is replaced "
+                            "by another",
+    "the_alternative_rejected": (
+        "running both deadlines as a fourth axis. That would double "
+        "the family to buy a parameter the brief explicitly forbids "
+        "optimising, so the incumbent's value is matched instead"),
 }
