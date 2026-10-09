@@ -1,0 +1,306 @@
+{
+ "disc_val": {
+  "counts": {
+   "clean": 3110,
+   "path_ffill": 545,
+   "exit_ffill": 9,
+   "entry_ffill": 1
+  },
+  "sum_base_R": {
+   "clean": -3.0886234845559977,
+   "path_ffill": 99.89008573423337,
+   "exit_ffill": -1.0649837253318069,
+   "entry_ffill": -3.4916323987538895
+  },
+  "mean_base_R": {
+   "clean": -0.0009931265223652726,
+   "path_ffill": 0.1832845609802447,
+   "exit_ffill": -0.11833152503686743,
+   "entry_ffill": -3.4916323987538895
+  },
+  "clean_only": {
+   "mean": -0.0009931265223652726,
+   "se": 0.025354846145195918,
+   "t": -0.03916910071857976,
+   "p": 0.5156222156112673,
+   "n": 3110,
+   "clusters": 1931
+  },
+  "clean_only_gross": {
+   "mean": 0.023805308338321493,
+   "se": 0.02531589120697408,
+   "t": 0.9403306462212775,
+   "p": 0.1735239922528684,
+   "n": 3110,
+   "clusters": 1931
+  },
+  "clean_only_conservative": {
+   "mean": -0.025969016429788216,
+   "se": 0.025375649261389237,
+   "t": -1.0233833295174768,
+   "p": 0.8469366808651122,
+   "n": 3110,
+   "clusters": 1931
+  },
+  "all": {
+   "mean": 0.0251691258187153,
+   "se": 0.023168141507595632,
+   "t": 1.086367925129586,
+   "p": 0.13865812315444281,
+   "n": 3665,
+   "clusters": 1962
+  },
+  "worst_10": [
+   {
+    "date": "2015-08-24",
+    "inst": "US500",
+    "r_base": -3.4916323987538895,
+    "reason": "stop",
+    "bars": 7,
+    "ffill_class": "entry_ffill",
+    "ffill_minutes": 6
+   },
+   {
+    "date": "2020-03-18",
+    "inst": "US500",
+    "r_base": -1.176571468320644,
+    "reason": "stop",
+    "bars": 217,
+    "ffill_class": "exit_ffill",
+    "ffill_minutes": 13
+   },
+   {
+    "date": "2019-12-03",
+    "inst": "US100",
+    "r_base": -1.1477012837446274,
+    "reason": "stop",
+    "bars": 14,
+    "ffill_class": "clean",
+    "ffill_minutes": 0
+   },
+   {
+    "date": "2019-07-17",
+    "inst": "US500",
+    "r_base": -1.0809885708327973,
+    "reason": "stop",
+    "bars": 56,
+    "ffill_class": "clean",
+    "ffill_minutes": 0
+   },
+   {
+    "date": "2018-10-03",
+    "inst": "US500",
+    "r_base": -1.0680002566982034,
+    "reason": "stop",
+    "bars": 303,
+    "ffill_class": "path_ffill",
+    "ffill_minutes": 4
+   },
+   {
+    "date": "2017-02-28",
+    "inst": "US500",
+    "r_base": -1.062392523364481,
+    "reason": "stop",
+    "bars": 172,
+    "ffill_class": "path_ffill",
+    "ffill_minutes": 9
+   },
+   {
+    "date": "2017-01-25",
+    "inst": "US500",
+    "r_base": -1.0589265822784637,
+    "reason": "stop",
+    "bars": 92,
+    "ffill_class": "clean",
+    "ffill_minutes": 0
+   },
+   {
+    "date": "2018-06-15",
+    "inst": "US500",
+    "r_base": -1.0552305181332735,
+    "reason": "stop",
+    "bars": 295,
+    "ffill_class": "path_ffill",
+    "ffill_minutes": 8
+   },
+   {
+    "date": "2021-07-12",
+    "inst": "US500",
+    "r_base": -1.0482991863020699,
+    "reason": "stop",
+    "bars": 58,
+    "ffill_class": "clean",
+    "ffill_minutes": 0
+   },
+   {
+    "date": "2017-02-01",
+    "inst": "US500",
+    "r_base": -1.047420701168587,
+    "reason": "stop",
+    "bars": 41,
+    "ffill_class": "clean",
+    "ffill_minutes": 0
+   }
+  ],
+  "below_minus_1_2R": [
+   {
+    "date": "2015-08-24",
+    "inst": "US500",
+    "r_base": -3.4916323987538895,
+    "ffill_class": "entry_ffill"
+   }
+  ]
+ },
+ "holdout": {
+  "counts": {
+   "clean": 1573,
+   "path_ffill": 58,
+   "signal_ffill": 1,
+   "exit_ffill": 1
+  },
+  "sum_base_R": {
+   "clean": 73.70773274003801,
+   "path_ffill": 11.933214452564098,
+   "signal_ffill": 1.1676222098285949,
+   "exit_ffill": -1.4458679253421083
+  },
+  "mean_base_R": {
+   "clean": 0.04685806277179785,
+   "path_ffill": 0.20574507676834652,
+   "signal_ffill": 1.1676222098285949,
+   "exit_ffill": -1.4458679253421083
+  },
+  "clean_only": {
+   "mean": 0.04685806277179785,
+   "se": 0.03478931412754073,
+   "t": 1.3469096458760874,
+   "p": 0.08900466726464429,
+   "n": 1573,
+   "clusters": 811
+  },
+  "clean_only_gross": {
+   "mean": 0.06874105898368148,
+   "se": 0.03475413276395021,
+   "t": 1.9779247392121737,
+   "p": 0.023968598802031393,
+   "n": 1573,
+   "clusters": 811
+  },
+  "clean_only_conservative": {
+   "mean": 0.017748275976410485,
+   "se": 0.03479729109304093,
+   "t": 0.5100476335630604,
+   "p": 0.30500904544990903,
+   "n": 1573,
+   "clusters": 811
+  },
+  "all": {
+   "mean": 0.05227354652607997,
+   "se": 0.03449129120400757,
+   "t": 1.5155578321755105,
+   "p": 0.06481559821752103,
+   "n": 1633,
+   "clusters": 822
+  },
+  "worst_10": [
+   {
+    "date": "2025-10-10",
+    "inst": "US100",
+    "r_base": -1.4458679253421083,
+    "reason": "stop",
+    "bars": 85,
+    "ffill_class": "exit_ffill",
+    "ffill_minutes": 1
+   },
+   {
+    "date": "2025-09-25",
+    "inst": "US500",
+    "r_base": -1.0468717976948412,
+    "reason": "stop",
+    "bars": 130,
+    "ffill_class": "clean",
+    "ffill_minutes": 0
+   },
+   {
+    "date": "2024-07-10",
+    "inst": "US500",
+    "r_base": -1.0398002715412389,
+    "reason": "stop",
+    "bars": 171,
+    "ffill_class": "path_ffill",
+    "ffill_minutes": 1
+   },
+   {
+    "date": "2023-12-14",
+    "inst": "US100",
+    "r_base": -1.0367719020011286,
+    "reason": "stop",
+    "bars": 100,
+    "ffill_class": "clean",
+    "ffill_minutes": 0
+   },
+   {
+    "date": "2026-09-14",
+    "inst": "US500",
+    "r_base": -1.0359034967033585,
+    "reason": "stop",
+    "bars": 32,
+    "ffill_class": "clean",
+    "ffill_minutes": 0
+   },
+   {
+    "date": "2026-09-11",
+    "inst": "US500",
+    "r_base": -1.035212417561869,
+    "reason": "stop",
+    "bars": 73,
+    "ffill_class": "clean",
+    "ffill_minutes": 0
+   },
+   {
+    "date": "2026-09-04",
+    "inst": "US500",
+    "r_base": -1.0350982337954222,
+    "reason": "stop",
+    "bars": 69,
+    "ffill_class": "clean",
+    "ffill_minutes": 0
+   },
+   {
+    "date": "2026-09-16",
+    "inst": "US500",
+    "r_base": -1.0349860926245813,
+    "reason": "stop",
+    "bars": 133,
+    "ffill_class": "clean",
+    "ffill_minutes": 0
+   },
+   {
+    "date": "2026-09-10",
+    "inst": "US500",
+    "r_base": -1.034755249702117,
+    "reason": "stop",
+    "bars": 123,
+    "ffill_class": "clean",
+    "ffill_minutes": 0
+   },
+   {
+    "date": "2026-09-02",
+    "inst": "US500",
+    "r_base": -1.034433499113273,
+    "reason": "stop",
+    "bars": 43,
+    "ffill_class": "clean",
+    "ffill_minutes": 0
+   }
+  ],
+  "below_minus_1_2R": [
+   {
+    "date": "2025-10-10",
+    "inst": "US100",
+    "r_base": -1.4458679253421083,
+    "ffill_class": "exit_ffill"
+   }
+  ]
+ }
+}

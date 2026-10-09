@@ -1,0 +1,150 @@
+{
+ "repaired_disc_val": {
+  "n_trades": 2973,
+  "n_dates": 1922,
+  "worst_trade_R": -1.1477012837446274,
+  "trades_below_-1.2R": 0,
+  "ES5_trade_R": -1.031228594500645,
+  "ES1_trade_R": -1.0393051210935402,
+  "worst_day_R": -2.181920192363502,
+  "ES5_day_R": -2.0490145303438383,
+  "longest_losing_streak_trades": 12,
+  "longest_losing_streak_days": 9,
+  "max_drawdown_R_daily_path": 43.376910511801384,
+  "stop_exit_share": 0.3794147325933401,
+  "stop_exit_R_min_median": [
+   -1.1477012837446274,
+   -1.0165844042437677
+  ],
+  "fx_breaches_by_risk_pct": {
+   "0.25": {
+    "daily_3pct_breach_days": 0,
+    "max_loss_10pct_breaches": 1,
+    "worst_day_pct": -0.5454800480908755
+   },
+   "0.5": {
+    "daily_3pct_breach_days": 0,
+    "max_loss_10pct_breaches": 7,
+    "worst_day_pct": -1.090960096181751
+   },
+   "1.0": {
+    "daily_3pct_breach_days": 0,
+    "max_loss_10pct_breaches": 26,
+    "worst_day_pct": -2.181920192363502
+   }
+  }
+ },
+ "repaired_holdout": {
+  "n_trades": 1554,
+  "n_dates": 805,
+  "worst_trade_R": -1.0468717976948412,
+  "trades_below_-1.2R": 0,
+  "ES5_trade_R": -1.029021468607725,
+  "ES1_trade_R": -1.0344247666060677,
+  "worst_day_R": -2.070070095223646,
+  "ES5_day_R": -2.049853353054855,
+  "longest_losing_streak_trades": 10,
+  "longest_losing_streak_days": 10,
+  "max_drawdown_R_daily_path": 25.954454675943197,
+  "stop_exit_share": 0.3590733590733591,
+  "stop_exit_R_min_median": [
+   -1.0468717976948412,
+   -1.0180715140017371
+  ],
+  "fx_breaches_by_risk_pct": {
+   "0.25": {
+    "daily_3pct_breach_days": 0,
+    "max_loss_10pct_breaches": 0,
+    "worst_day_pct": -0.5175175238059115
+   },
+   "0.5": {
+    "daily_3pct_breach_days": 0,
+    "max_loss_10pct_breaches": 3,
+    "worst_day_pct": -1.035035047611823
+   },
+   "1.0": {
+    "daily_3pct_breach_days": 0,
+    "max_loss_10pct_breaches": 14,
+    "worst_day_pct": -2.070070095223646
+   }
+  }
+ },
+ "repaired_all": {
+  "n_trades": 4527,
+  "n_dates": 2727,
+  "worst_trade_R": -1.1477012837446274,
+  "trades_below_-1.2R": 0,
+  "ES5_trade_R": -1.0304544418582873,
+  "ES1_trade_R": -1.0377640247519082,
+  "worst_day_R": -2.181920192363502,
+  "ES5_day_R": -2.049813890559898,
+  "longest_losing_streak_trades": 12,
+  "longest_losing_streak_days": 10,
+  "max_drawdown_R_daily_path": 43.376910511801384,
+  "stop_exit_share": 0.3724320742213386,
+  "stop_exit_R_min_median": [
+   -1.1477012837446274,
+   -1.0171938730392156
+  ],
+  "fx_breaches_by_risk_pct": {
+   "0.25": {
+    "daily_3pct_breach_days": 0,
+    "max_loss_10pct_breaches": 1,
+    "worst_day_pct": -0.5454800480908755
+   },
+   "0.5": {
+    "daily_3pct_breach_days": 0,
+    "max_loss_10pct_breaches": 10,
+    "worst_day_pct": -1.090960096181751
+   },
+   "1.0": {
+    "daily_3pct_breach_days": 0,
+    "max_loss_10pct_breaches": 40,
+    "worst_day_pct": -2.181920192363502
+   }
+  }
+ },
+ "p911_unrepaired_all": {
+  "n_trades": 5298,
+  "n_dates": 2784,
+  "worst_trade_R": -3.4916323987538895,
+  "trades_below_-1.2R": 2,
+  "ES5_trade_R": -1.0441261702050126,
+  "ES1_trade_R": -1.1002842998162001,
+  "worst_day_R": -3.4916323987538895,
+  "ES5_day_R": -2.070584918867695,
+  "longest_losing_streak_trades": 15,
+  "longest_losing_streak_days": 10,
+  "max_drawdown_R_daily_path": 53.507963609809465,
+  "stop_exit_share": 0.3690071725179313,
+  "stop_exit_R_min_median": [
+   -3.4916323987538895,
+   -1.0183169652177402
+  ],
+  "fx_breaches_by_risk_pct": {
+   "0.25": {
+    "daily_3pct_breach_days": 0,
+    "max_loss_10pct_breaches": 2,
+    "worst_day_pct": -0.8729080996884724
+   },
+   "0.5": {
+    "daily_3pct_breach_days": 0,
+    "max_loss_10pct_breaches": 13,
+    "worst_day_pct": -1.7458161993769448
+   },
+   "1.0": {
+    "daily_3pct_breach_days": 1,
+    "max_loss_10pct_breaches": 52,
+    "worst_day_pct": -3.4916323987538895
+   }
+  }
+ },
+ "extra_stop_slippage_sensitivity": {
+  "0bp": 0.050949135004965604,
+  "1bp": 0.04451560956379943,
+  "2bp": 0.03808208412263309,
+  "5bp": 0.01878150779913433,
+  "10bp": -0.013386119406696931,
+  "20bp": -0.07772137381835999
+ }
+}

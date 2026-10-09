@@ -1,0 +1,42 @@
+{
+ "disc_val": {
+  "n": 3665,
+  "R_per_bp_mean": 0.018217483997811895,
+  "R_per_bp_median": 0.01790914066776136,
+  "R_per_bp_p10_p90": [
+   0.008920562033581271,
+   0.02938513368893839
+  ],
+  "gross_mean_R": 0.05023529549977592,
+  "base_mean_R_check": 0.0251691258187153,
+  "breakeven_rt_bp_spread_only": 2.6125988534204225,
+  "breakeven_rt_bp_with_half_stop_slip": 2.181332976442718
+ },
+ "holdout": {
+  "n": 1633,
+  "R_per_bp_mean": 0.01844317590050841,
+  "R_per_bp_median": 0.017962552008710934,
+  "R_per_bp_p10_p90": [
+   0.011387192772653262,
+   0.0266776124794832
+  ],
+  "gross_mean_R": 0.07563931132391026,
+  "base_mean_R_check": 0.05227354652607997,
+  "breakeven_rt_bp_spread_only": 3.7903029968674673,
+  "breakeven_rt_bp_with_half_stop_slip": 3.237724445416461
+ },
+ "all": {
+  "n": 5298,
+  "R_per_bp_mean": 0.018287048904777416,
+  "R_per_bp_median": 0.017936142329499312,
+  "R_per_bp_p10_p90": [
+   0.009452974036879391,
+   0.02828110599078346
+  ],
+  "gross_mean_R": 0.05806556311789803,
+  "base_mean_R_check": 0.033523508418776944,
+  "breakeven_rt_bp_spread_only": 2.9801535534988943,
+  "breakeven_rt_bp_with_half_stop_slip": 2.481167680443832
+ },
+ "p911_linear_multiple_all_periods": 2.366
+}

@@ -1,0 +1,44 @@
+{
+ "disc_val": {
+  "n": 2973,
+  "R_per_bp_mean": 0.016656530640642,
+  "R_per_bp_median": 0.015723765749147724,
+  "R_per_bp_p10_p90": [
+   0.008641667163674677,
+   0.026703331615102247
+  ],
+  "gross_mean_R": 0.06949353590811233,
+  "base_mean_R_check": 0.04628737871391278,
+  "breakeven_rt_bp_spread_only": 4.044903014137162,
+  "breakeven_rt_bp_with_half_stop_slip": 3.291691297372381
+ },
+ "holdout": {
+  "n": 1554,
+  "R_per_bp_mean": 0.018456344058849064,
+  "R_per_bp_median": 0.017964430200556155,
+  "R_per_bp_p10_p90": [
+   0.011371183871649402,
+   0.02669109939971836
+  ],
+  "gross_mean_R": 0.08180803460832106,
+  "base_mean_R_check": 0.05986766875869829,
+  "breakeven_rt_bp_spread_only": 4.182310213409437,
+  "breakeven_rt_bp_with_half_stop_slip": 3.5039146456347225
+ },
+ "all": {
+  "n": 4527,
+  "R_per_bp_mean": 0.017274359236156396,
+  "R_per_bp_median": 0.016802071671258502,
+  "R_per_bp_p10_p90": [
+   0.009213953791433657,
+   0.026703331615102247
+  ],
+  "gross_mean_R": 0.07372077933204081,
+  "base_mean_R_check": 0.050949135004965604,
+  "breakeven_rt_bp_spread_only": 4.085552187088979,
+  "breakeven_rt_bp_with_half_stop_slip": 3.3919399613205314
+ },
+ "p911_linear_multiple_all_periods": 2.366,
+ "sessions": "repaired (filled == 0)",
+ "BE_frozen_rule_bp": 3.291691297372381
+}
