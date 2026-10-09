@@ -1,0 +1,47 @@
+{
+ "p909_hashes": {
+  "study.json": "ca7162da6e8d2f2d1df0650a1b07270f140ce1ca50e30b05727b0fe82fab618e",
+  "derived.json": "71c000253d9566cc7f9050ce8e70993f2d8ffa5a36e9a978ca8e029523a948b7"
+ },
+ "p909_bit_exact": true,
+ "rerun_matches_committed_row": true,
+ "figures": {
+  "+$134": {
+   "value": 133.92399999998847,
+   "se": 45.76284853681305,
+   "ci95": [
+    44.22881686783488,
+    223.61918313214204
+   ],
+   "meaning": "FTMO 1-Step, net edge -0.06 R (a LOSING trade stream), 1 trade/day, eval 1.43% / funded 1.0% risk, $1,000 budget = one ticket; positive only because losses are capped at the fee"
+  },
+  "15%": {
+   "value": 0.149,
+   "se": 0.006501256288851666
+  },
+  "$1,885": {
+   "value": 1884.6360000001005,
+   "se": 112.94026359606232,
+   "meaning": "ECAV at net edge 0 minus ECAV at net edge -0.06: the value of +0.06 R of NET EDGE on the same account. It is called 'friction removal' only because 0.06 R was the MES friction proxy; no FTMO friction was measured"
+  },
+  "n=3 at same edge": {
+   "value": -523.6160000000198,
+   "meaning": "three trades a day turns +$134 into -$524; P909 reported the better of n=1/3 after seeing both"
+  }
+ },
+ "risk_simulated": {
+  "k_eval": 7,
+  "k_funded": 10.0,
+  "risk_eval_pct": 1.4285714285714286,
+  "risk_funded_pct": 1.0
+ },
+ "fee_usd_registry": 578.8399999999999,
+ "rule_unknowns": [
+  "payout cycle after the first reward (engine: 10 trading days; official page states only the first request at day 14)",
+  "whether the 50% Best Day rule gates rewards on the funded FTMO Account (engine: no; sensitivity run in 06)",
+  "review/denial probability at a given risk (engine: P906 JUDGEMENT table)"
+ ],
+ "decisive_rule_unknowns": [
+  "payout cycle after the first reward (engine: 10 trading days; official page states only the first request at day 14)"
+ ]
+}
