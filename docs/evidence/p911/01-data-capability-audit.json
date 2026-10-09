@@ -1,0 +1,471 @@
+{
+ "datasets": [
+  {
+   "id": "LSE_VAULT",
+   "provider": "London Strategic Edge Vault",
+   "used_by": "P804-P834, P903-P904",
+   "granularity": "tick, 1-s, 1-min, 5-min; bid/ask on some",
+   "coverage": "ETFs 2008-2026, futures 2016-2026, index CFDs 2023+ ticks",
+   "available_in_P911": false,
+   "reason": "no API key in this container (apps/core/.env absent); tapes were cached in an earlier session's scratchpad and are gone; API returns 401"
+  },
+  {
+   "id": "HISTDATA_M1",
+   "provider": "HistData.com free ASCII M1",
+   "used_by": "P911 (primary)",
+   "granularity": "1-minute OHLC of BID quotes, volume always 0",
+   "instruments": {
+    "SPXUSD": "US500",
+    "NSXUSD": "US100",
+    "GRXEUR": "GER40"
+   },
+   "coverage": "2015-01 to 2026-09 (60 zips, 0 missing; hd_manifest.json)",
+   "available_in_P911": true,
+   "clock": "documented as EST without DST; MEASURED as New York wall time through 2018 and UTC-5 switching on EU DST dates from 2019 (clock_audit.json, clock_signatures.json)",
+   "limits": [
+    "bid only: no ask, so spread is NOT observed and costs are scenario inputs",
+    "upstream source not stated by HistData",
+    "no licence terms stated; raw files not redistributed",
+    "sparse-feed periods: US500 2017, all three Mar-Jul 2023, GER40 Oct 2020-Sep 2023 (sessions fail the 95% rule)",
+    "quote feed of a CFD-like instrument, not exchange futures; not FTMO's own quotes"
+   ]
+  },
+  {
+   "id": "DUKASCOPY_M1",
+   "provider": "Dukascopy public datafeed",
+   "used_by": "P911 (spread sample and clock cross-check only)",
+   "granularity": "1-minute OHLC BID and ASK",
+   "coverage": "cached 2015-01..2015-07 and 2016-02 only; the feed throttled this environment (HTTP 503, tunnel closes) after ~1,250 files",
+   "available_in_P911": "partial",
+   "use": "observed quoted spreads for the conservative cost scenario (discovery period) and the clock cross-correlation"
+  },
+  {
+   "id": "FTMO_SPECS",
+   "provider": "FTMO symbols JSON (P910)",
+   "use": "commission 0 on index CFDs; swaps irrelevant intraday",
+   "available_in_P911": true
+  }
+ ],
+ "coverage": {
+  "US500": {
+   "discovery": {
+    "weekdays": 1304,
+    "valid_sessions": 1000,
+    "share_valid": 0.7668711656441718,
+    "first": "2015-01-02",
+    "last": "2019-12-31",
+    "minutes_filled_mean": 3.661,
+    "zero_range_bars_share": 0.02568974358974359
+   },
+   "validation": {
+    "weekdays": 783,
+    "valid_sessions": 748,
+    "share_valid": 0.9553001277139208,
+    "first": "2020-01-02",
+    "last": "2022-12-30",
+    "minutes_filled_mean": 0.4144385026737968,
+    "zero_range_bars_share": 0.0015357191827780063
+   },
+   "holdout": {
+    "weekdays": 978,
+    "valid_sessions": 819,
+    "share_valid": 0.8374233128834356,
+    "first": "2023-01-03",
+    "last": "2026-09-30",
+    "minutes_filled_mean": 0.17826617826617827,
+    "zero_range_bars_share": 0.0005134466672928211
+   }
+  },
+  "US100": {
+   "discovery": {
+    "weekdays": 1304,
+    "valid_sessions": 1233,
+    "share_valid": 0.9455521472392638,
+    "first": "2015-01-02",
+    "last": "2019-12-31",
+    "minutes_filled_mean": 0.042984590429845905,
+    "zero_range_bars_share": 0.00016428556574541977
+   },
+   "validation": {
+    "weekdays": 783,
+    "valid_sessions": 749,
+    "share_valid": 0.9565772669220945,
+    "first": "2020-01-02",
+    "last": "2022-12-30",
+    "minutes_filled_mean": 0.06141522029372497,
+    "zero_range_bars_share": 0.00015747492383006402
+   },
+   "holdout": {
+    "weekdays": 978,
+    "valid_sessions": 815,
+    "share_valid": 0.8333333333333334,
+    "first": "2023-01-03",
+    "last": "2026-09-30",
+    "minutes_filled_mean": 0.21104294478527608,
+    "zero_range_bars_share": 0.001019348749410099
+   }
+  },
+  "GER40": {
+   "discovery": {
+    "weekdays": 1304,
+    "valid_sessions": 1253,
+    "share_valid": 0.9608895705521472,
+    "first": "2015-01-02",
+    "last": "2019-12-30",
+    "minutes_filled_mean": 0.16201117318435754,
+    "zero_range_bars_share": 0.00038339358089604556
+   },
+   "validation": {
+    "weekdays": 783,
+    "valid_sessions": 515,
+    "share_valid": 0.6577266922094508,
+    "first": "2020-01-02",
+    "last": "2022-12-20",
+    "minutes_filled_mean": 5.114563106796116,
+    "zero_range_bars_share": 0.02688749286122216
+   },
+   "holdout": {
+    "weekdays": 978,
+    "valid_sessions": 760,
+    "share_valid": 0.7770961145194274,
+    "first": "2023-01-03",
+    "last": "2026-09-30",
+    "minutes_filled_mean": 1.0526315789473684,
+    "zero_range_bars_share": 0.004868421052631579
+   }
+  }
+ },
+ "clock_cross_check_2015": {
+  "US500|America/New_York|winter_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": -0.011,
+    "0": 0.987,
+    "60": 0.006
+   }
+  },
+  "US500|America/New_York|us_eu_gap_2015": {
+   "days": 13,
+   "corr_by_lag": {
+    "-60": 0.003,
+    "0": 0.963,
+    "60": 0.046
+   }
+  },
+  "US500|America/New_York|summer_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": 0.028,
+    "0": 0.951,
+    "60": 0.001
+   }
+  },
+  "US500|EST_fixed|winter_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": -0.011,
+    "0": 0.987,
+    "60": 0.006
+   }
+  },
+  "US500|EST_fixed|us_eu_gap_2015": {
+   "days": 11,
+   "corr_by_lag": {
+    "-60": 0.966,
+    "0": 0.021,
+    "60": 0.003
+   }
+  },
+  "US500|EST_fixed|summer_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": 0.94,
+    "0": 0.023,
+    "60": 0.003
+   }
+  },
+  "US500|EST_EU (London - 5h)|winter_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": -0.011,
+    "0": 0.987,
+    "60": 0.006
+   }
+  },
+  "US500|EST_EU (London - 5h)|us_eu_gap_2015": {
+   "days": 11,
+   "corr_by_lag": {
+    "-60": 0.966,
+    "0": 0.021,
+    "60": 0.003
+   }
+  },
+  "US500|EST_EU (London - 5h)|summer_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": 0.028,
+    "0": 0.951,
+    "60": 0.001
+   }
+  },
+  "US500|MEASURED (adopted)|winter_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": -0.011,
+    "0": 0.987,
+    "60": 0.006
+   }
+  },
+  "US500|MEASURED (adopted)|us_eu_gap_2015": {
+   "days": 13,
+   "corr_by_lag": {
+    "-60": 0.003,
+    "0": 0.963,
+    "60": 0.046
+   }
+  },
+  "US500|MEASURED (adopted)|summer_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": 0.028,
+    "0": 0.951,
+    "60": 0.001
+   }
+  },
+  "US100|America/New_York|winter_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": -0.014,
+    "0": 0.981,
+    "60": 0.005
+   }
+  },
+  "US100|America/New_York|us_eu_gap_2015": {
+   "days": 14,
+   "corr_by_lag": {
+    "-60": -0.017,
+    "0": 0.961,
+    "60": 0.032
+   }
+  },
+  "US100|America/New_York|summer_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": 0.025,
+    "0": 0.953,
+    "60": 0.005
+   }
+  },
+  "US100|EST_fixed|winter_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": -0.014,
+    "0": 0.981,
+    "60": 0.005
+   }
+  },
+  "US100|EST_fixed|us_eu_gap_2015": {
+   "days": 15,
+   "corr_by_lag": {
+    "-60": 0.964,
+    "0": -0.015,
+    "60": -0.007
+   }
+  },
+  "US100|EST_fixed|summer_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": 0.938,
+    "0": 0.021,
+    "60": 0.0
+   }
+  },
+  "US100|EST_EU (London - 5h)|winter_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": -0.014,
+    "0": 0.981,
+    "60": 0.005
+   }
+  },
+  "US100|EST_EU (London - 5h)|us_eu_gap_2015": {
+   "days": 15,
+   "corr_by_lag": {
+    "-60": 0.964,
+    "0": -0.015,
+    "60": -0.007
+   }
+  },
+  "US100|EST_EU (London - 5h)|summer_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": 0.025,
+    "0": 0.953,
+    "60": 0.005
+   }
+  },
+  "US100|MEASURED (adopted)|winter_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": -0.014,
+    "0": 0.981,
+    "60": 0.005
+   }
+  },
+  "US100|MEASURED (adopted)|us_eu_gap_2015": {
+   "days": 14,
+   "corr_by_lag": {
+    "-60": -0.017,
+    "0": 0.961,
+    "60": 0.032
+   }
+  },
+  "US100|MEASURED (adopted)|summer_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": 0.025,
+    "0": 0.953,
+    "60": 0.005
+   }
+  },
+  "GER40|America/New_York|winter_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": -0.015,
+    "0": 0.992,
+    "60": -0.02
+   }
+  },
+  "GER40|America/New_York|us_eu_gap_2015": {
+   "days": 15,
+   "corr_by_lag": {
+    "-60": 0.016,
+    "0": 0.984,
+    "60": 0.006
+   }
+  },
+  "GER40|America/New_York|summer_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": 0.012,
+    "0": 0.981,
+    "60": 0.011
+   }
+  },
+  "GER40|EST_fixed|winter_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": -0.015,
+    "0": 0.992,
+    "60": -0.02
+   }
+  },
+  "GER40|EST_fixed|us_eu_gap_2015": {
+   "days": 14,
+   "corr_by_lag": {
+    "-60": 0.989,
+    "0": 0.015,
+    "60": -0.009
+   }
+  },
+  "GER40|EST_fixed|summer_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": 0.983,
+    "0": 0.009,
+    "60": 0.026
+   }
+  },
+  "GER40|EST_EU (London - 5h)|winter_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": -0.015,
+    "0": 0.992,
+    "60": -0.02
+   }
+  },
+  "GER40|EST_EU (London - 5h)|us_eu_gap_2015": {
+   "days": 14,
+   "corr_by_lag": {
+    "-60": 0.989,
+    "0": 0.015,
+    "60": -0.009
+   }
+  },
+  "GER40|EST_EU (London - 5h)|summer_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": 0.012,
+    "0": 0.981,
+    "60": 0.011
+   }
+  },
+  "GER40|MEASURED (adopted)|winter_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": -0.015,
+    "0": 0.992,
+    "60": -0.02
+   }
+  },
+  "GER40|MEASURED (adopted)|us_eu_gap_2015": {
+   "days": 15,
+   "corr_by_lag": {
+    "-60": 0.016,
+    "0": 0.984,
+    "60": 0.006
+   }
+  },
+  "GER40|MEASURED (adopted)|summer_2015": {
+   "days": 25,
+   "corr_by_lag": {
+    "-60": 0.012,
+    "0": 0.981,
+    "60": 0.011
+   }
+  }
+ },
+ "capability_matrix": {
+  "H1_OPEN_DRIFT": {
+   "needs": "1-min bars from the open, 20-session history",
+   "available": "yes (HistData)",
+   "gaps": "spread unobserved"
+  },
+  "H2_EXT_REVERT": {
+   "needs": "1-min bars to 11:00, 20-session history",
+   "available": "yes",
+   "gaps": "spread unobserved"
+  },
+  "H3_PD_REJECT": {
+   "needs": "prior session high/low, 1-min bars 10:00-13:00",
+   "available": "yes",
+   "gaps": "spread unobserved"
+  },
+  "H4_GAP_FADE": {
+   "needs": "exchange close/open gap",
+   "available": "partial",
+   "gaps": "CFD quotes trade ~23h; the 'gap' is not an exchange gap"
+  },
+  "H5_EU_US_SPILL": {
+   "needs": "GER40 and US500 aligned clocks",
+   "available": "yes after the clock fix",
+   "gaps": "-"
+  },
+  "H6_ROUND_NUMBERS": {
+   "needs": "tick/quote data for level touches",
+   "available": "weak (bid M1 only)",
+   "gaps": "-"
+  },
+  "order_book_or_participants": {
+   "needs": "depth, trade signs, participant IDs",
+   "available": "no",
+   "gaps": "no mechanism claim about institutions or stop hunting can be tested"
+  }
+ },
+ "infrastructure": {
+  "event_driven_backtester": "does not exist (Makefile 'backtest' target exits 1: 'not implemented yet')",
+  "reused": "P818 bar-walk conventions (stop-first, gap-through fills, causal ATR); tests compare against p818/engine.resolve",
+  "statistics": "no shared library; per-milestone scripts (P834 placebo, P904 family-max null); P911 adds stats.py",
+  "tests_before_P911": "none for research scripts except P910's"
+ }
+}

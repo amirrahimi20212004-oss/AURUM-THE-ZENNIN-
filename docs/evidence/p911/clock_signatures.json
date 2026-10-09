@@ -1,0 +1,218 @@
+{
+ "US500|halt|2015": {
+  "Feb": "17:14",
+  "spring_gap": "17:15",
+  "Apr": "17:14",
+  "autumn_gap": "16:59"
+ },
+ "US500|halt|2016": {
+  "Feb": "16:59",
+  "spring_gap": "16:59",
+  "Apr": "16:59",
+  "autumn_gap": "17:00"
+ },
+ "US500|halt|2017": {
+  "Feb": "17:00",
+  "spring_gap": "16:59",
+  "Apr": "16:59",
+  "autumn_gap": "16:59"
+ },
+ "US500|halt|2018": {
+  "Feb": "16:59",
+  "spring_gap": "17:00",
+  "Apr": "17:00",
+  "autumn_gap": "16:59"
+ },
+ "US500|halt|2019": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "16:14",
+  "autumn_gap": "15:14"
+ },
+ "US500|halt|2020": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "16:14",
+  "autumn_gap": "15:14"
+ },
+ "US500|halt|2021": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "16:14",
+  "autumn_gap": "15:14"
+ },
+ "US500|halt|2022": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "16:14",
+  "autumn_gap": "15:14"
+ },
+ "US500|halt|2023": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "15:59",
+  "autumn_gap": "15:14"
+ },
+ "US500|halt|2024": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "16:14",
+  "autumn_gap": "15:14"
+ },
+ "US500|halt|2025": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "16:14",
+  "autumn_gap": "15:14"
+ },
+ "US500|halt|2026": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "16:14",
+  "autumn_gap": null
+ },
+ "US100|halt|2015": {
+  "Feb": "17:15",
+  "spring_gap": "17:15",
+  "Apr": "17:15",
+  "autumn_gap": "17:00"
+ },
+ "US100|halt|2016": {
+  "Feb": "17:00",
+  "spring_gap": "17:00",
+  "Apr": "17:00",
+  "autumn_gap": "17:00"
+ },
+ "US100|halt|2017": {
+  "Feb": "17:00",
+  "spring_gap": "16:59",
+  "Apr": "16:59",
+  "autumn_gap": "16:59"
+ },
+ "US100|halt|2018": {
+  "Feb": "16:59",
+  "spring_gap": "17:00",
+  "Apr": "17:00",
+  "autumn_gap": "17:00"
+ },
+ "US100|halt|2019": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "16:14",
+  "autumn_gap": "15:14"
+ },
+ "US100|halt|2020": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "16:14",
+  "autumn_gap": "15:14"
+ },
+ "US100|halt|2021": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "16:14",
+  "autumn_gap": "15:14"
+ },
+ "US100|halt|2022": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "16:14",
+  "autumn_gap": "15:14"
+ },
+ "US100|halt|2023": {
+  "Feb": "16:14",
+  "spring_gap": "14:59",
+  "Apr": "16:14",
+  "autumn_gap": "15:14"
+ },
+ "US100|halt|2024": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "16:14",
+  "autumn_gap": "15:14"
+ },
+ "US100|halt|2025": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "16:14",
+  "autumn_gap": "15:14"
+ },
+ "US100|halt|2026": {
+  "Feb": "16:14",
+  "spring_gap": "15:14",
+  "Apr": "16:14",
+  "autumn_gap": null
+ },
+ "GER40|xetra_open_peak|2015": {
+  "Feb": "03:08",
+  "spring_gap": "04:15",
+  "Apr": "03:30",
+  "autumn_gap": "04:08"
+ },
+ "GER40|xetra_open_peak|2016": {
+  "Feb": "03:00",
+  "spring_gap": "04:00",
+  "Apr": "03:00",
+  "autumn_gap": "04:06"
+ },
+ "GER40|xetra_open_peak|2017": {
+  "Feb": "03:03",
+  "spring_gap": "04:00",
+  "Apr": "03:00",
+  "autumn_gap": "04:12"
+ },
+ "GER40|xetra_open_peak|2018": {
+  "Feb": "03:00",
+  "spring_gap": "04:17",
+  "Apr": "03:05",
+  "autumn_gap": "04:06"
+ },
+ "GER40|xetra_open_peak|2019": {
+  "Feb": "03:15",
+  "spring_gap": "03:00",
+  "Apr": "04:00",
+  "autumn_gap": "03:16"
+ },
+ "GER40|xetra_open_peak|2020": {
+  "Feb": "03:30",
+  "spring_gap": "03:00",
+  "Apr": "03:00",
+  "autumn_gap": "03:00"
+ },
+ "GER40|xetra_open_peak|2021": {
+  "Feb": "03:00",
+  "spring_gap": "03:05",
+  "Apr": "03:00",
+  "autumn_gap": "03:00"
+ },
+ "GER40|xetra_open_peak|2022": {
+  "Feb": "03:00",
+  "spring_gap": "03:02",
+  "Apr": "03:00",
+  "autumn_gap": "03:03"
+ },
+ "GER40|xetra_open_peak|2023": {
+  "Feb": "03:00",
+  "spring_gap": "03:00",
+  "Apr": "03:05",
+  "autumn_gap": "03:00"
+ },
+ "GER40|xetra_open_peak|2024": {
+  "Feb": "03:00",
+  "spring_gap": "03:00",
+  "Apr": "03:00",
+  "autumn_gap": "04:17"
+ },
+ "GER40|xetra_open_peak|2025": {
+  "Feb": "03:00",
+  "spring_gap": "03:20",
+  "Apr": "03:00",
+  "autumn_gap": "03:04"
+ },
+ "GER40|xetra_open_peak|2026": {
+  "Feb": "03:00",
+  "spring_gap": "03:00",
+  "Apr": "03:00",
+  "autumn_gap": null
+ }
+}
