@@ -1,0 +1,748 @@
+{
+ "fee_correction": {
+  "p600_claimed_usd": 0.0,
+  "p401_fee_schedule_amount": 540.0,
+  "p401_grade": "UNVERIFIED (source=None, aggregator figure)",
+  "refunded_on_pass": true,
+  "refund_source": "https://ftmo.com/en/faq/is-the-entry-fee-refunded/",
+  "refund_reverified": "2026-09-23, ftmo.com/en/faq/why-is-there-a-fee/",
+  "amount_retrievable_here": false,
+  "why": "pricelist and challenge-fee pages returned HTTP 404 through this environment; the 2-Step page renders prices client-side",
+  "withdrawn_claim": "P600: 'the capital barrier the prop-firm thesis was built around does not exist at that counterparty'"
+ },
+ "chains": [
+  {
+   "edge_r": "0.00",
+   "window_trading_days": 64,
+   "payout_target_pct": "0.01",
+   "p_phase1": 0.2823,
+   "p_phase2": 0.3647,
+   "p_funded_target": 0.7302,
+   "days_phase1": 34,
+   "days_phase2": 14,
+   "days_funded": 10,
+   "days_total": 58,
+   "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 47.22765,
+   "p_payout_gross": 0.075177602262,
+   "p_payout_net": 0.0666049194495752,
+   "payout_value": 800.0,
+   "expired_share": 0.50785
+  },
+  {
+   "edge_r": "0.00",
+   "window_trading_days": 64,
+   "payout_target_pct": "0.02",
+   "p_phase1": 0.2823,
+   "p_phase2": 0.3647,
+   "p_funded_target": 0.5274,
+   "days_phase1": 34,
+   "days_phase2": 14,
+   "days_funded": 10,
+   "days_total": 58,
+   "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 47.22765,
+   "p_payout_gross": 0.054298366794000005,
+   "p_payout_net": 0.04810659342331684,
+   "payout_value": 1600.0,
+   "expired_share": 0.50785
+  },
+  {
+   "edge_r": "0.00",
+   "window_trading_days": 64,
+   "payout_target_pct": "0.03",
+   "p_phase1": 0.2823,
+   "p_phase2": 0.3647,
+   "p_funded_target": 0.4916,
+   "days_phase1": 34,
+   "days_phase2": 14,
+   "days_funded": 10,
+   "days_total": 58,
+   "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 47.22765,
+   "p_payout_gross": 0.050612584596,
+   "p_payout_net": 0.04484110983485506,
+   "payout_value": 2400.0,
+   "expired_share": 0.50785
+  },
+  {
+   "edge_r": "0.00",
+   "window_trading_days": 64,
+   "payout_target_pct": "0.05",
+   "p_phase1": 0.2823,
+   "p_phase2": 0.3647,
+   "p_funded_target": 0.2232,
+   "days_phase1": 34,
+   "days_phase2": 14,
+   "days_funded": 10,
+   "days_total": 58,
+   "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 47.22765,
+   "p_payout_gross": 0.022979513592,
+   "p_payout_net": 0.02035910438392931,
+   "payout_value": 4000.0,
+   "expired_share": 0.7444
+  },
+  {
+   "edge_r": "0.02",
+   "window_trading_days": 64,
+   "payout_target_pct": "0.01",
+   "p_phase1": 0.34175,
+   "p_phase2": 0.41615,
+   "p_funded_target": 0.76125,
+   "days_phase1": 33,
+   "days_phase2": 14,
+   "days_funded": 10,
+   "days_total": 57,
+   "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 46.85295,
+   "p_payout_gross": 0.108264413578125,
+   "p_payout_net": 0.09591876208682201,
+   "payout_value": 800.0,
+   "expired_share": 0.4742
+  },
+  {
+   "edge_r": "0.02",
+   "window_trading_days": 64,
+   "payout_target_pct": "0.02",
+   "p_phase1": 0.34175,
+   "p_phase2": 0.41615,
+   "p_funded_target": 0.57105,
+   "days_phase1": 33,
+   "days_phase2": 14,
+   "days_funded": 10,
+   "days_total": 57,
+   "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 46.85295,
+   "p_payout_gross": 0.08121430985062499,
+   "p_payout_net": 0.07195324675163178,
+   "payout_value": 1600.0,
+   "expired_share": 0.4742
+  },
+  {
+   "edge_r": "0.02",
+   "window_trading_days": 64,
+   "payout_target_pct": "0.03",
+   "p_phase1": 0.34175,
+   "p_phase2": 0.41615,
+   "p_funded_target": 0.53225,
+   "days_phase1": 33,
+   "days_phase2": 14,
+   "days_funded": 10,
+   "days_total": 57,
+   "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 46.85295,
+   "p_payout_gross": 0.075696202465625,
+   "p_payout_net": 0.06706438242457934,
+   "payout_value": 2400.0,
+   "expired_share": 0.4742
+  },
+  {
+   "edge_r": "0.02",
+   "window_trading_days": 64,
+   "payout_target_pct": "0.05",
+   "p_phase1": 0.34175,
+   "p_phase2": 0.41615,
+   "p_funded_target": 0.26485,
+   "days_phase1": 33,
+   "days_phase2": 14,
+   "days_funded": 10,
+   "days_total": 57,
+   "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 46.85295,
+   "p_payout_gross": 0.037666771673124995,
+   "p_payout_net": 0.033371539098449664,
+   "payout_value": 4000.0,
+   "expired_share": 0.70435
+  }
+ ],
+ "fee_sensitivity": [
+  {
+   "edge_r": "0.00",
+   "payout_target_pct": "0.01",
+   "p_payout_net": 0.0666,
+   "breakeven_fee": 57.09,
+   "ev_by_fee": {
+    "155": -91.39,
+    "345": -268.74,
+    "540": -450.75,
+    "1080": -954.78
+   }
+  },
+  {
+   "edge_r": "0.00",
+   "payout_target_pct": "0.02",
+   "p_payout_net": 0.04811,
+   "breakeven_fee": 80.86,
+   "ev_by_fee": {
+    "155": -70.57,
+    "345": -251.43,
+    "540": -437.05,
+    "1080": -951.07
+   }
+  },
+  {
+   "edge_r": "0.00",
+   "payout_target_pct": "0.03",
+   "p_payout_net": 0.04484,
+   "breakeven_fee": 112.67,
+   "ev_by_fee": {
+    "155": -40.43,
+    "345": -221.91,
+    "540": -408.17,
+    "1080": -923.95
+   }
+  },
+  {
+   "edge_r": "0.00",
+   "payout_target_pct": "0.05",
+   "p_payout_net": 0.02036,
+   "breakeven_fee": 83.13,
+   "ev_by_fee": {
+    "155": -70.41,
+    "345": -256.54,
+    "540": -447.57,
+    "1080": -976.58
+   }
+  },
+  {
+   "edge_r": "0.02",
+   "payout_target_pct": "0.01",
+   "p_payout_net": 0.09592,
+   "breakeven_fee": 84.88,
+   "ev_by_fee": {
+    "155": -63.4,
+    "345": -235.17,
+    "540": -411.47,
+    "1080": -899.67
+   }
+  },
+  {
+   "edge_r": "0.02",
+   "payout_target_pct": "0.02",
+   "p_payout_net": 0.07195,
+   "breakeven_fee": 124.05,
+   "ev_by_fee": {
+    "155": -28.72,
+    "345": -205.05,
+    "540": -386.02,
+    "1080": -887.17
+   }
+  },
+  {
+   "edge_r": "0.02",
+   "payout_target_pct": "0.03",
+   "p_payout_net": 0.06706,
+   "breakeven_fee": 172.52,
+   "ev_by_fee": {
+    "155": 16.35,
+    "345": -160.91,
+    "540": -342.83,
+    "1080": -846.62
+   }
+  },
+  {
+   "edge_r": "0.02",
+   "payout_target_pct": "0.05",
+   "p_payout_net": 0.03337,
+   "breakeven_fee": 138.09,
+   "ev_by_fee": {
+    "155": -16.34,
+    "345": -200.0,
+    "540": -388.49,
+    "1080": -910.47
+   }
+  }
+ ],
+ "fee_verdict": {
+  "min_breakeven_fee": 57.09,
+  "max_breakeven_fee": 172.52,
+  "plausible_fee_ceiling": 1080.0,
+  "fee_amount_changes_a_decision": true,
+  "aggregator_fee": 540.0
+ },
+ "levers": {
+  "payout_target_range_on_p": 0.04625,
+  "documented_edge_max_gain_on_p": 0.02931,
+  "ratio": 1.58,
+  "base_case": {
+   "edge_r": "0.00",
+   "window_trading_days": 64,
+   "payout_target_pct": "0.05",
+   "p_phase1": 0.2823,
+   "p_phase2": 0.3647,
+   "p_funded_target": 0.2232,
+   "days_phase1": 34,
+   "days_phase2": 14,
+   "days_funded": 10,
+   "days_total": 58,
+   "reward_reachable": true,
+   "mean_days_to_resolve_phase1": 47.22765,
+   "p_payout_gross": 0.022979513592,
+   "p_payout_net": 0.02035910438392931,
+   "payout_value": 4000.0,
+   "expired_share": 0.7444
+  }
+ },
+ "sizing_sweep": {
+  "cells": [
+   {
+    "payout_target_pct": "0.01",
+    "risk_pct": "0.0025",
+    "trades_per_day": 1,
+    "p_payout_net": 0.0,
+    "payout_value": 0.0,
+    "expired_share": 1.0,
+    "breakeven_fee": 0.0,
+    "ev_at_aggregator_fee": -540.0,
+    "days": null,
+    "mean_days_to_resolve_phase1": 63.99,
+    "p_phase1": 0.0007,
+    "median_days_phase1": 59,
+    "median_days_phase2": null,
+    "median_days_funded": null
+   },
+   {
+    "payout_target_pct": "0.01",
+    "risk_pct": "0.0025",
+    "trades_per_day": 3,
+    "p_payout_net": 0.0,
+    "payout_value": 800.0,
+    "expired_share": 0.9728,
+    "breakeven_fee": 0.0,
+    "ev_at_aggregator_fee": -540.0,
+    "days": null,
+    "mean_days_to_resolve_phase1": 62.93,
+    "p_phase1": 0.0355,
+    "median_days_phase1": 50,
+    "median_days_phase2": 12,
+    "median_days_funded": null
+   },
+   {
+    "payout_target_pct": "0.01",
+    "risk_pct": "0.0025",
+    "trades_per_day": 6,
+    "p_payout_net": 0.0,
+    "payout_value": 800.0,
+    "expired_share": 0.8139,
+    "breakeven_fee": 0.0,
+    "ev_at_aggregator_fee": -540.0,
+    "days": null,
+    "mean_days_to_resolve_phase1": 58.11,
+    "p_phase1": 0.1278,
+    "median_days_phase1": 43,
+    "median_days_phase2": 13,
+    "median_days_funded": null
+   },
+   {
+    "payout_target_pct": "0.01",
+    "risk_pct": "0.005",
+    "trades_per_day": 1,
+    "p_payout_net": 0.0,
+    "payout_value": 800.0,
+    "expired_share": 0.9097,
+    "breakeven_fee": 0.0,
+    "ev_at_aggregator_fee": -540.0,
+    "days": null,
+    "mean_days_to_resolve_phase1": 61.68,
+    "p_phase1": 0.0674,
+    "median_days_phase1": 47,
+    "median_days_phase2": 13,
+    "median_days_funded": null
+   },
+   {
+    "payout_target_pct": "0.01",
+    "risk_pct": "0.005",
+    "trades_per_day": 3,
+    "p_payout_net": 0.0666,
+    "payout_value": 800.0,
+    "expired_share": 0.5079,
+    "breakeven_fee": 57.09,
+    "ev_at_aggregator_fee": -450.75,
+    "days": 58,
+    "mean_days_to_resolve_phase1": 47.23,
+    "p_phase1": 0.2823,
+    "median_days_phase1": 34,
+    "median_days_phase2": 14,
+    "median_days_funded": 10
+   },
+   {
+    "payout_target_pct": "0.01",
+    "risk_pct": "0.005",
+    "trades_per_day": 6,
+    "p_payout_net": 0.15866,
+    "payout_value": 800.0,
+    "expired_share": 0.1515,
+    "breakeven_fee": 150.87,
+    "ev_at_aggregator_fee": -327.39,
+    "days": 46,
+    "mean_days_to_resolve_phase1": 32.67,
+    "p_phase1": 0.4083,
+    "median_days_phase1": 24,
+    "median_days_phase2": 12,
+    "median_days_funded": 10
+   },
+   {
+    "payout_target_pct": "0.01",
+    "risk_pct": "0.01",
+    "trades_per_day": 1,
+    "p_payout_net": 0.12815,
+    "payout_value": 800.0,
+    "expired_share": 0.3196,
+    "breakeven_fee": 117.59,
+    "ev_at_aggregator_fee": -368.28,
+    "days": 50,
+    "mean_days_to_resolve_phase1": 42.63,
+    "p_phase1": 0.3515,
+    "median_days_phase1": 29,
+    "median_days_phase2": 11,
+    "median_days_funded": 10
+   },
+   {
+    "payout_target_pct": "0.01",
+    "risk_pct": "0.01",
+    "trades_per_day": 3,
+    "p_payout_net": 0.18622,
+    "payout_value": 800.0,
+    "expired_share": 0.0316,
+    "breakeven_fee": 183.07,
+    "ev_at_aggregator_fee": -290.46,
+    "days": 34,
+    "mean_days_to_resolve_phase1": 21.63,
+    "p_phase1": 0.4507,
+    "median_days_phase1": 17,
+    "median_days_phase2": 7,
+    "median_days_funded": 10
+   },
+   {
+    "payout_target_pct": "0.01",
+    "risk_pct": "0.01",
+    "trades_per_day": 6,
+    "p_payout_net": 0.04942,
+    "payout_value": 800.0,
+    "expired_share": 0.0,
+    "breakeven_fee": 41.59,
+    "ev_at_aggregator_fee": -473.78,
+    "days": 20,
+    "mean_days_to_resolve_phase1": 5.72,
+    "p_phase1": 0.2371,
+    "median_days_phase1": 6,
+    "median_days_phase2": 4,
+    "median_days_funded": 10
+   },
+   {
+    "payout_target_pct": "0.01",
+    "risk_pct": "0.02",
+    "trades_per_day": 1,
+    "p_payout_net": 0.17614,
+    "payout_value": 800.0,
+    "expired_share": 0.0048,
+    "breakeven_fee": 171.03,
+    "ev_at_aggregator_fee": -303.98,
+    "days": 26,
+    "mean_days_to_resolve_phase1": 14.11,
+    "p_phase1": 0.4627,
+    "median_days_phase1": 10,
+    "median_days_phase2": 6,
+    "median_days_funded": 10
+   },
+   {
+    "payout_target_pct": "0.01",
+    "risk_pct": "0.02",
+    "trades_per_day": 3,
+    "p_payout_net": 0.01625,
+    "payout_value": 800.0,
+    "expired_share": 0.0,
+    "breakeven_fee": 13.22,
+    "ev_at_aggregator_fee": -518.22,
+    "days": 18,
+    "mean_days_to_resolve_phase1": 2.78,
+    "p_phase1": 0.1746,
+    "median_days_phase1": 4,
+    "median_days_phase2": 4,
+    "median_days_funded": 10
+   },
+   {
+    "payout_target_pct": "0.01",
+    "risk_pct": "0.02",
+    "trades_per_day": 6,
+    "p_payout_net": 0.00366,
+    "payout_value": 800.0,
+    "expired_share": 0.0,
+    "breakeven_fee": 2.94,
+    "ev_at_aggregator_fee": -535.1,
+    "days": 18,
+    "mean_days_to_resolve_phase1": 2.1,
+    "p_phase1": 0.0943,
+    "median_days_phase1": 4,
+    "median_days_phase2": 4,
+    "median_days_funded": 10
+   }
+  ],
+  "best": {
+   "payout_target_pct": "0.01",
+   "risk_pct": "0.01",
+   "trades_per_day": 3,
+   "p_payout_net": 0.18622,
+   "payout_value": 800.0,
+   "expired_share": 0.0316,
+   "breakeven_fee": 183.07,
+   "ev_at_aggregator_fee": -290.46,
+   "days": 34,
+   "mean_days_to_resolve_phase1": 21.63,
+   "p_phase1": 0.4507,
+   "median_days_phase1": 17,
+   "median_days_phase2": 7,
+   "median_days_funded": 10
+  },
+  "worst": {
+   "payout_target_pct": "0.01",
+   "risk_pct": "0.0025",
+   "trades_per_day": 1,
+   "p_payout_net": 0.0,
+   "payout_value": 0.0,
+   "expired_share": 1.0,
+   "breakeven_fee": 0.0,
+   "ev_at_aggregator_fee": -540.0,
+   "days": null,
+   "mean_days_to_resolve_phase1": 63.99,
+   "p_phase1": 0.0007,
+   "median_days_phase1": 59,
+   "median_days_phase2": null,
+   "median_days_funded": null
+  },
+  "span_on_p_payout": 0.18622,
+  "edge_lever_for_comparison": 0.02931,
+  "warning": "cells with a large expired share are measuring the window, not the sizing"
+ },
+ "joint_optimum": {
+  "grid": [
+   {
+    "payout_target_pct": "0.01",
+    "risk_pct": "0.01",
+    "trades_per_day": 3,
+    "p_payout_net": 0.18622,
+    "payout_value": 800.0,
+    "expired_share": 0.0316,
+    "breakeven_fee": 183.07,
+    "ev_at_aggregator_fee": -290.46,
+    "days": 34,
+    "mean_days_to_resolve_phase1": 21.63,
+    "p_phase1": 0.4507,
+    "median_days_phase1": 17,
+    "median_days_phase2": 7,
+    "median_days_funded": 10
+   },
+   {
+    "payout_target_pct": "0.02",
+    "risk_pct": "0.01",
+    "trades_per_day": 3,
+    "p_payout_net": 0.18622,
+    "payout_value": 1600.0,
+    "expired_share": 0.0316,
+    "breakeven_fee": 366.14,
+    "ev_at_aggregator_fee": -141.49,
+    "days": 34,
+    "mean_days_to_resolve_phase1": 21.63,
+    "p_phase1": 0.4507,
+    "median_days_phase1": 17,
+    "median_days_phase2": 7,
+    "median_days_funded": 10
+   },
+   {
+    "payout_target_pct": "0.03",
+    "risk_pct": "0.01",
+    "trades_per_day": 3,
+    "p_payout_net": 0.18329,
+    "payout_value": 2400.0,
+    "expired_share": 0.0316,
+    "breakeven_fee": 538.61,
+    "ev_at_aggregator_fee": -1.14,
+    "days": 34,
+    "mean_days_to_resolve_phase1": 21.63,
+    "p_phase1": 0.4507,
+    "median_days_phase1": 17,
+    "median_days_phase2": 7,
+    "median_days_funded": 10
+   },
+   {
+    "payout_target_pct": "0.05",
+    "risk_pct": "0.01",
+    "trades_per_day": 3,
+    "p_payout_net": 0.1524,
+    "payout_value": 4000.0,
+    "expired_share": 0.0316,
+    "breakeven_fee": 719.2,
+    "ev_at_aggregator_fee": 151.89,
+    "days": 34,
+    "mean_days_to_resolve_phase1": 21.63,
+    "p_phase1": 0.4507,
+    "median_days_phase1": 17,
+    "median_days_phase2": 7,
+    "median_days_funded": 10
+   }
+  ],
+  "best": {
+   "payout_target_pct": "0.05",
+   "risk_pct": "0.01",
+   "trades_per_day": 3,
+   "p_payout_net": 0.1524,
+   "payout_value": 4000.0,
+   "expired_share": 0.0316,
+   "breakeven_fee": 719.2,
+   "ev_at_aggregator_fee": 151.89,
+   "days": 34,
+   "mean_days_to_resolve_phase1": 21.63,
+   "p_phase1": 0.4507,
+   "median_days_phase1": 17,
+   "median_days_phase2": 7,
+   "median_days_funded": 10
+  },
+  "zero_edge_breaks_even": true
+ },
+ "lifetime_elce": [
+  {
+   "edge_r": "0.00",
+   "risk_pct": "0.005",
+   "pass_probability": 0.24669,
+   "expected_payouts": 2.748,
+   "expected_payout_value": 5936.46,
+   "expected_fee_cost": 2189.01,
+   "elce_no_refund": 3747.46,
+   "refund_credit": 133.21,
+   "elce_with_refund": 3880.67
+  },
+  {
+   "edge_r": "0.00",
+   "risk_pct": "0.01",
+   "pass_probability": 0.28782,
+   "expected_payouts": 2.223,
+   "expected_payout_value": 4801.82,
+   "expected_fee_cost": 1876.18,
+   "elce_no_refund": 2925.64,
+   "refund_credit": 155.42,
+   "elce_with_refund": 3081.06
+  },
+  {
+   "edge_r": "0.02",
+   "risk_pct": "0.005",
+   "pass_probability": 0.33603,
+   "expected_payouts": 3.616,
+   "expected_payout_value": 7809.8,
+   "expected_fee_cost": 1607.0,
+   "elce_no_refund": 6202.79,
+   "refund_credit": 181.46,
+   "elce_with_refund": 6384.25
+  },
+  {
+   "edge_r": "0.02",
+   "risk_pct": "0.01",
+   "pass_probability": 0.34438,
+   "expected_payouts": 2.623,
+   "expected_payout_value": 5666.08,
+   "expected_fee_cost": 1568.05,
+   "elce_no_refund": 4098.03,
+   "refund_credit": 185.96,
+   "elce_with_refund": 4283.99
+  }
+ ],
+ "cost_sensitivity": {
+  "cells": [
+   {
+    "cost_r": "0.000",
+    "net_expectancy_r": -1e-28,
+    "p_phase1": 0.4507,
+    "p_payout_net": 0.1524,
+    "breakeven_fee": 719.2,
+    "ev_at_aggregator_fee": 151.89,
+    "expired_share": 0.0316
+   },
+   {
+    "cost_r": "0.010",
+    "net_expectancy_r": -0.01,
+    "p_phase1": 0.4304,
+    "p_payout_net": 0.13588,
+    "breakeven_fee": 628.97,
+    "ev_at_aggregator_fee": 76.88,
+    "expired_share": 0.0226
+   },
+   {
+    "cost_r": "0.027",
+    "net_expectancy_r": -0.027,
+    "p_phase1": 0.3897,
+    "p_payout_net": 0.10984,
+    "breakeven_fee": 493.57,
+    "ev_at_aggregator_fee": -41.33,
+    "expired_share": 0.0241
+   },
+   {
+    "cost_r": "0.050",
+    "net_expectancy_r": -0.05,
+    "p_phase1": 0.336,
+    "p_payout_net": 0.07736,
+    "breakeven_fee": 335.4,
+    "ev_at_aggregator_fee": -188.77,
+    "expired_share": 0.0202
+   },
+   {
+    "cost_r": "0.090",
+    "net_expectancy_r": -0.09,
+    "p_phase1": 0.2485,
+    "p_payout_net": 0.03757,
+    "breakeven_fee": 156.15,
+    "ev_at_aggregator_fee": -369.43,
+    "expired_share": 0.0143
+   }
+  ],
+  "mve_p350": -0.027,
+  "mve_p400_ftmo": -0.0287,
+  "identity": "cost_r = round-trip cost in price / stop distance in price",
+  "stop_implications": [
+   {
+    "round_trip_pips": 0.3,
+    "min_stop_pips_for_mve": 11.1,
+    "cost_r_at_20_pip_stop": 0.015
+   },
+   {
+    "round_trip_pips": 0.6,
+    "min_stop_pips_for_mve": 22.2,
+    "cost_r_at_20_pip_stop": 0.03
+   },
+   {
+    "round_trip_pips": 0.9,
+    "min_stop_pips_for_mve": 33.3,
+    "cost_r_at_20_pip_stop": 0.045
+   },
+   {
+    "round_trip_pips": 1.5,
+    "min_stop_pips_for_mve": 55.6,
+    "cost_r_at_20_pip_stop": 0.075
+   }
+  ],
+  "grade": "UNKNOWN - no measured cost from any venue",
+  "p600_voi": "P600 listed 'what is the true cost per trade at a real broker' as one of two uncertainties that change an action; this is that uncertainty, quantified"
+ },
+ "retries": {
+  "attempts_that_fit": 2,
+  "schedule": [
+   {
+    "attempt": 1,
+    "days_remaining_at_start": 64.0,
+    "cumulative_p_at_least_one": 0.1524,
+    "cumulative_fee_at_540": 540
+   },
+   {
+    "attempt": 2,
+    "days_remaining_at_start": 42.4,
+    "cumulative_p_at_least_one": 0.28157,
+    "cumulative_fee_at_540": 1080
+   }
+  ],
+  "p_payout_one_attempt": 0.1524,
+  "p_payout_all_attempts": 0.28157,
+  "ev_multi_attempt_at_aggregator_fee": 128.59,
+  "assumptions": [
+   "attempts independent (optimistic if the trader is the cause of failure); a failure charged the MEAN phase-one resolve time (optimistic for failures later in the chain)"
+  ]
+ }
+}

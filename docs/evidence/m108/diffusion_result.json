@@ -1,0 +1,2411 @@
+{
+ "study_window": {
+  "start": "2024-07-01",
+  "end": "2026-07-01"
+ },
+ "train_window": [
+  "2024-07-01",
+  "2025-09-18"
+ ],
+ "test_window": [
+  "2025-12-04",
+  "2026-07-01"
+ ],
+ "excluded_span": [
+  "2025-09-18",
+  "2025-12-04"
+ ],
+ "rotations": {
+  "reaction": 200,
+  "leadlag": 400
+ },
+ "timezone_calibration": {
+  "train": {
+   "modal_raw_stamp": "13:30",
+   "releases": 877,
+   "-1": {
+    "events": 136,
+    "excess_5m": "1.0755",
+    "empirical_p": "0.50000"
+   },
+   "0": {
+    "events": 136,
+    "excess_5m": "0.6453",
+    "empirical_p": "0.92857"
+   },
+   "1": {
+    "events": 136,
+    "excess_5m": "3.2494",
+    "empirical_p": "0.00595"
+   },
+   "2": {
+    "events": 136,
+    "excess_5m": "1.0042",
+    "empirical_p": "0.54167"
+   },
+   "price_implied_offset": "1",
+   "table_offset": "1",
+   "agrees_with_table": true
+  },
+  "test": {
+   "modal_raw_stamp": "12:30",
+   "releases": 362,
+   "-1": {
+    "events": 51,
+    "excess_5m": "0.6514",
+    "empirical_p": "0.75000"
+   },
+   "0": {
+    "events": 51,
+    "excess_5m": "2.0169",
+    "empirical_p": "0.00862"
+   },
+   "1": {
+    "events": 51,
+    "excess_5m": "1.1817",
+    "empirical_p": "0.00862"
+   },
+   "2": {
+    "events": 51,
+    "excess_5m": "0.9532",
+    "empirical_p": "0.53448"
+   },
+   "price_implied_offset": "0",
+   "table_offset": "0",
+   "agrees_with_table": true
+  }
+ },
+ "sources": {
+  "us_release_0830_et": 1859,
+  "us_release_1000_et": 953,
+  "us_release_1030_et": 937,
+  "us_release_1130_et": 536
+ },
+ "reactions": [
+  {
+   "source": "us_release_0830_et",
+   "instrument": "EUR/USD",
+   "events_available": 271,
+   "events_measured": 86,
+   "events_dropped": 185,
+   "placements": 66,
+   "relocation_fraction": "0.3127",
+   "empirical_p": "0.01492537313432835820895522388",
+   "in_sample_p": "0.008474576271186440677966101695",
+   "pre_event_p": "0.9726027397260273972602739726",
+   "peak_horizon_minutes": 1,
+   "peak_excess": "4.0632",
+   "peak_p": "0.01492537313432835820895522388",
+   "half_life_minutes": "3.25",
+   "absorption_minutes": "60",
+   "absorbed_instantly": false,
+   "reverted": true,
+   "signed_at_peak_bps": "-0.051",
+   "signed_at_longest_bps": "3.343",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "4.0632",
+     "mean_abs_bps": "3.805",
+     "signed_excess_bps": "-0.051",
+     "p": "0.01492537313432835820895522388"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.9722",
+     "mean_abs_bps": "4.666",
+     "signed_excess_bps": "-0.635",
+     "p": "0.01492537313432835820895522388"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.9809",
+     "mean_abs_bps": "6.287",
+     "signed_excess_bps": "-0.246",
+     "p": "0.01492537313432835820895522388"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "1.0174",
+     "mean_abs_bps": "8.072",
+     "signed_excess_bps": "-0.897",
+     "p": "0.4626865671641791044776119403"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "0.9518",
+     "mean_abs_bps": "14.247",
+     "signed_excess_bps": "-1.406",
+     "p": "0.5970149253731343283582089552"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "0.9321",
+     "mean_abs_bps": "26.258",
+     "signed_excess_bps": "-4.788",
+     "p": "0.7164179104477611940298507463"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.9792",
+     "mean_abs_bps": "55.747",
+     "signed_excess_bps": "3.343",
+     "p": "0.5522388059701492537313432836"
+    }
+   ]
+  },
+  {
+   "source": "us_release_0830_et",
+   "instrument": "USD/JPY",
+   "events_available": 271,
+   "events_measured": 86,
+   "events_dropped": 185,
+   "placements": 66,
+   "relocation_fraction": "0.3127",
+   "empirical_p": "0.01492537313432835820895522388",
+   "in_sample_p": "0.008474576271186440677966101695",
+   "pre_event_p": "0.7397260273972602739726027397",
+   "peak_horizon_minutes": 1,
+   "peak_excess": "3.6833",
+   "peak_p": "0.01492537313432835820895522388",
+   "half_life_minutes": "4.47",
+   "absorption_minutes": "240",
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "0.825",
+   "signed_at_longest_bps": "4.212",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "3.6833",
+     "mean_abs_bps": "3.926",
+     "signed_excess_bps": "0.825",
+     "p": "0.01492537313432835820895522388"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "2.2405",
+     "mean_abs_bps": "4.880",
+     "signed_excess_bps": "1.144",
+     "p": "0.01492537313432835820895522388"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.5859",
+     "mean_abs_bps": "5.508",
+     "signed_excess_bps": "0.658",
+     "p": "0.01492537313432835820895522388"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "1.3096",
+     "mean_abs_bps": "9.135",
+     "signed_excess_bps": "1.427",
+     "p": "0.04477611940298507462686567164"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "0.9933",
+     "mean_abs_bps": "14.618",
+     "signed_excess_bps": "-1.183",
+     "p": "0.4626865671641791044776119403"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "0.9294",
+     "mean_abs_bps": "26.888",
+     "signed_excess_bps": "-3.561",
+     "p": "0.6865671641791044776119402985"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.9144",
+     "mean_abs_bps": "60.123",
+     "signed_excess_bps": "4.212",
+     "p": "0.7313432835820895522388059701"
+    }
+   ]
+  },
+  {
+   "source": "us_release_0830_et",
+   "instrument": "XAU/USD",
+   "events_available": 271,
+   "events_measured": 85,
+   "events_dropped": 186,
+   "placements": 66,
+   "relocation_fraction": "0.3130",
+   "empirical_p": "0.01492537313432835820895522388",
+   "in_sample_p": "0.008547008547008547008547008547",
+   "pre_event_p": "0.7142857142857142857142857143",
+   "peak_horizon_minutes": 1,
+   "peak_excess": "2.0333",
+   "peak_p": "0.01492537313432835820895522388",
+   "half_life_minutes": "7.65",
+   "absorption_minutes": "15",
+   "absorbed_instantly": false,
+   "reverted": true,
+   "signed_at_peak_bps": "-1.222",
+   "signed_at_longest_bps": "5.664",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "2.0333",
+     "mean_abs_bps": "11.967",
+     "signed_excess_bps": "-1.222",
+     "p": "0.01492537313432835820895522388"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.6420",
+     "mean_abs_bps": "15.012",
+     "signed_excess_bps": "2.813",
+     "p": "0.01492537313432835820895522388"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.3185",
+     "mean_abs_bps": "20.903",
+     "signed_excess_bps": "3.605",
+     "p": "0.1044776119402985074626865672"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "0.9322",
+     "mean_abs_bps": "31.402",
+     "signed_excess_bps": "10.236",
+     "p": "0.5970149253731343283582089552"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.2200",
+     "mean_abs_bps": "71.547",
+     "signed_excess_bps": "-5.257",
+     "p": "0.02985074626865671641791044776"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.0323",
+     "mean_abs_bps": "130.993",
+     "signed_excess_bps": "-29.690",
+     "p": "0.4029850746268656716417910448"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.9765",
+     "mean_abs_bps": "261.844",
+     "signed_excess_bps": "5.664",
+     "p": "0.6417910447761194029850746269"
+    }
+   ]
+  },
+  {
+   "source": "us_release_0830_et",
+   "instrument": "BTC/USD",
+   "events_available": 271,
+   "events_measured": 87,
+   "events_dropped": 184,
+   "placements": 180,
+   "relocation_fraction": "0.4589",
+   "empirical_p": "0.005524861878453038674033149171",
+   "in_sample_p": "0.005102040816326530612244897959",
+   "pre_event_p": "0.07407407407407407407407407407",
+   "peak_horizon_minutes": 1,
+   "peak_excess": "2.1097",
+   "peak_p": "0.005524861878453038674033149171",
+   "half_life_minutes": "10.63",
+   "absorption_minutes": "15",
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "-0.277",
+   "signed_at_longest_bps": "-46.743",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "2.1097",
+     "mean_abs_bps": "8.743",
+     "signed_excess_bps": "-0.277",
+     "p": "0.005524861878453038674033149171"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.8857",
+     "mean_abs_bps": "17.403",
+     "signed_excess_bps": "1.724",
+     "p": "0.005524861878453038674033149171"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.4036",
+     "mean_abs_bps": "21.082",
+     "signed_excess_bps": "1.726",
+     "p": "0.08287292817679558011049723757"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "1.1640",
+     "mean_abs_bps": "39.472",
+     "signed_excess_bps": "-1.514",
+     "p": "0.1712707182320441988950276243"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.3286",
+     "mean_abs_bps": "120.539",
+     "signed_excess_bps": "-77.045",
+     "p": "0.09944751381215469613259668508"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.1049",
+     "mean_abs_bps": "181.067",
+     "signed_excess_bps": "-89.935",
+     "p": "0.2596685082872928176795580110"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.9698",
+     "mean_abs_bps": "349.636",
+     "signed_excess_bps": "-46.743",
+     "p": "0.5966850828729281767955801105"
+    }
+   ]
+  },
+  {
+   "source": "us_release_0830_et",
+   "instrument": "SPY",
+   "events_available": 271,
+   "refused": "only 19 day-shift placements relocated at least 0.25 of 20 events onto event-free tradeable days on SPY; the same clock time on other days is the only valid comparison here and there is not enough of "
+  },
+  {
+   "source": "us_release_0830_et",
+   "instrument": "QQQ",
+   "events_available": 271,
+   "refused": "only 19 day-shift placements relocated at least 0.25 of 20 events onto event-free tradeable days on QQQ; the same clock time on other days is the only valid comparison here and there is not enough of "
+  },
+  {
+   "source": "us_release_0830_et",
+   "instrument": "TLT",
+   "events_available": 271,
+   "refused": "only 13 day-shift placements relocated at least 0.25 of 22 events onto event-free tradeable days on TLT; the same clock time on other days is the only valid comparison here and there is not enough of "
+  },
+  {
+   "source": "us_release_0830_et",
+   "instrument": "HYG",
+   "events_available": 271,
+   "refused": "3 of 271 events are measurable on HYG at every horizon (MIN_EVENTS=20); 268 were dropped because the instrument was not trading when the information arrived or the series ended too soon"
+  },
+  {
+   "source": "us_release_0830_et",
+   "instrument": "GLD",
+   "events_available": 271,
+   "refused": "only 19 day-shift placements relocated at least 0.25 of 20 events onto event-free tradeable days on GLD; the same clock time on other days is the only valid comparison here and there is not enough of "
+  },
+  {
+   "source": "us_release_1000_et",
+   "instrument": "EUR/USD",
+   "events_available": 282,
+   "events_measured": 91,
+   "events_dropped": 191,
+   "placements": 32,
+   "relocation_fraction": "0.2988",
+   "empirical_p": "0.03030303030303030303030303030",
+   "in_sample_p": "0.01176470588235294117647058824",
+   "pre_event_p": "0.1935483870967741935483870968",
+   "peak_horizon_minutes": 1,
+   "peak_excess": "1.6140",
+   "peak_p": "0.03030303030303030303030303030",
+   "half_life_minutes": "3.32",
+   "absorption_minutes": "5",
+   "absorbed_instantly": true,
+   "reverted": false,
+   "signed_at_peak_bps": "-0.183",
+   "signed_at_longest_bps": "-9.387",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "1.6140",
+     "mean_abs_bps": "2.104",
+     "signed_excess_bps": "-0.183",
+     "p": "0.03030303030303030303030303030"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.2023",
+     "mean_abs_bps": "3.294",
+     "signed_excess_bps": "-0.137",
+     "p": "0.06060606060606060606060606061"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.1742",
+     "mean_abs_bps": "5.244",
+     "signed_excess_bps": "1.407",
+     "p": "0.1818181818181818181818181818"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "1.1044",
+     "mean_abs_bps": "8.922",
+     "signed_excess_bps": "-0.854",
+     "p": "0.2727272727272727272727272727"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.0883",
+     "mean_abs_bps": "13.308",
+     "signed_excess_bps": "1.484",
+     "p": "0.3333333333333333333333333333"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "0.9155",
+     "mean_abs_bps": "24.948",
+     "signed_excess_bps": "-3.928",
+     "p": "0.7575757575757575757575757576"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "1.1360",
+     "mean_abs_bps": "56.824",
+     "signed_excess_bps": "-9.387",
+     "p": "0.09090909090909090909090909091"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1000_et",
+   "instrument": "USD/JPY",
+   "events_available": 282,
+   "events_measured": 91,
+   "events_dropped": 191,
+   "placements": 32,
+   "relocation_fraction": "0.2988",
+   "empirical_p": "0.03030303030303030303030303030",
+   "in_sample_p": "0.01176470588235294117647058824",
+   "pre_event_p": "0.1612903225806451612903225806",
+   "peak_horizon_minutes": 1,
+   "peak_excess": "2.0527",
+   "peak_p": "0.03030303030303030303030303030",
+   "half_life_minutes": "2.95",
+   "absorption_minutes": "5",
+   "absorbed_instantly": true,
+   "reverted": false,
+   "signed_at_peak_bps": "0.096",
+   "signed_at_longest_bps": "5.375",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "2.0527",
+     "mean_abs_bps": "2.368",
+     "signed_excess_bps": "0.096",
+     "p": "0.03030303030303030303030303030"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.2687",
+     "mean_abs_bps": "3.413",
+     "signed_excess_bps": "0.933",
+     "p": "0.09090909090909090909090909091"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.2379",
+     "mean_abs_bps": "5.405",
+     "signed_excess_bps": "-0.763",
+     "p": "0.1818181818181818181818181818"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "1.0989",
+     "mean_abs_bps": "8.285",
+     "signed_excess_bps": "0.451",
+     "p": "0.2424242424242424242424242424"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.2734",
+     "mean_abs_bps": "14.256",
+     "signed_excess_bps": "-3.911",
+     "p": "0.03030303030303030303030303030"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "0.9725",
+     "mean_abs_bps": "28.363",
+     "signed_excess_bps": "9.366",
+     "p": "0.6060606060606060606060606061"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "1.3642",
+     "mean_abs_bps": "69.082",
+     "signed_excess_bps": "5.375",
+     "p": "0.03030303030303030303030303030"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1000_et",
+   "instrument": "XAU/USD",
+   "events_available": 282,
+   "events_measured": 91,
+   "events_dropped": 191,
+   "placements": 31,
+   "relocation_fraction": "0.2942",
+   "empirical_p": "0.09375",
+   "in_sample_p": "0.01204819277108433734939759036",
+   "pre_event_p": "0.3214285714285714285714285714",
+   "peak_horizon_minutes": 60,
+   "peak_excess": "1.2994",
+   "peak_p": "0.03125",
+   "half_life_minutes": "117.88",
+   "absorption_minutes": "240",
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "-2.409",
+   "signed_at_longest_bps": "-36.979",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "1.0438",
+     "mean_abs_bps": "7.472",
+     "signed_excess_bps": "-1.792",
+     "p": "0.375"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.1157",
+     "mean_abs_bps": "14.756",
+     "signed_excess_bps": "1.138",
+     "p": "0.3125"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.2384",
+     "mean_abs_bps": "21.259",
+     "signed_excess_bps": "2.810",
+     "p": "0.03125"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "1.2994",
+     "mean_abs_bps": "41.843",
+     "signed_excess_bps": "-2.409",
+     "p": "0.03125"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "0.9921",
+     "mean_abs_bps": "57.153",
+     "signed_excess_bps": "4.532",
+     "p": "0.625"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.1950",
+     "mean_abs_bps": "134.052",
+     "signed_excess_bps": "-21.607",
+     "p": "0.09375"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "1.1331",
+     "mean_abs_bps": "267.371",
+     "signed_excess_bps": "-36.979",
+     "p": "0.09375"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1000_et",
+   "instrument": "BTC/USD",
+   "events_available": 282,
+   "events_measured": 91,
+   "events_dropped": 191,
+   "placements": 186,
+   "relocation_fraction": "0.4359",
+   "empirical_p": "0.005347593582887700534759358289",
+   "in_sample_p": "0.005050505050505050505050505051",
+   "pre_event_p": "0.03723404255319148936170212766",
+   "peak_horizon_minutes": 60,
+   "peak_excess": "1.8230",
+   "peak_p": "0.005347593582887700534759358289",
+   "half_life_minutes": "494.00",
+   "absorption_minutes": "1440",
+   "absorbed_instantly": false,
+   "reverted": true,
+   "signed_at_peak_bps": "17.114",
+   "signed_at_longest_bps": "-23.025",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "1.7050",
+     "mean_abs_bps": "10.646",
+     "signed_excess_bps": "-1.397",
+     "p": "0.01069518716577540106951871658"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.6732",
+     "mean_abs_bps": "19.247",
+     "signed_excess_bps": "0.329",
+     "p": "0.01069518716577540106951871658"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.6214",
+     "mean_abs_bps": "34.196",
+     "signed_excess_bps": "3.326",
+     "p": "0.04278074866310160427807486631"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "1.8230",
+     "mean_abs_bps": "69.821",
+     "signed_excess_bps": "17.114",
+     "p": "0.005347593582887700534759358289"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.6848",
+     "mean_abs_bps": "118.536",
+     "signed_excess_bps": "11.561",
+     "p": "0.005347593582887700534759358289"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.0066",
+     "mean_abs_bps": "173.274",
+     "signed_excess_bps": "-36.590",
+     "p": "0.4171122994652406417112299465"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.9110",
+     "mean_abs_bps": "333.425",
+     "signed_excess_bps": "-23.025",
+     "p": "0.8181818181818181818181818182"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1000_et",
+   "instrument": "SPY",
+   "events_available": 282,
+   "refused": "only 18 day-shift placements relocated at least 0.25 of 91 events onto event-free tradeable days on SPY; the same clock time on other days is the only valid comparison here and there is not enough of "
+  },
+  {
+   "source": "us_release_1000_et",
+   "instrument": "QQQ",
+   "events_available": 282,
+   "refused": "only 18 day-shift placements relocated at least 0.25 of 91 events onto event-free tradeable days on QQQ; the same clock time on other days is the only valid comparison here and there is not enough of "
+  },
+  {
+   "source": "us_release_1000_et",
+   "instrument": "TLT",
+   "events_available": 282,
+   "refused": "only 18 day-shift placements relocated at least 0.25 of 91 events onto event-free tradeable days on TLT; the same clock time on other days is the only valid comparison here and there is not enough of "
+  },
+  {
+   "source": "us_release_1000_et",
+   "instrument": "HYG",
+   "events_available": 282,
+   "refused": "only 18 day-shift placements relocated at least 0.25 of 91 events onto event-free tradeable days on HYG; the same clock time on other days is the only valid comparison here and there is not enough of "
+  },
+  {
+   "source": "us_release_1000_et",
+   "instrument": "GLD",
+   "events_available": 282,
+   "refused": "only 18 day-shift placements relocated at least 0.25 of 91 events onto event-free tradeable days on GLD; the same clock time on other days is the only valid comparison here and there is not enough of "
+  },
+  {
+   "source": "us_release_1030_et",
+   "instrument": "EUR/USD",
+   "events_available": 230,
+   "events_measured": 67,
+   "events_dropped": 163,
+   "placements": 131,
+   "relocation_fraction": "0.3701",
+   "empirical_p": "0.2878787878787878787878787879",
+   "in_sample_p": "0.25",
+   "pre_event_p": "0.216",
+   "peak_horizon_minutes": 1,
+   "peak_excess": "1.2627",
+   "peak_p": "0.06060606060606060606060606061",
+   "half_life_minutes": null,
+   "absorption_minutes": null,
+   "absorbed_instantly": false,
+   "reverted": true,
+   "signed_at_peak_bps": "-0.234",
+   "signed_at_longest_bps": "5.250",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "1.2627",
+     "mean_abs_bps": "1.503",
+     "signed_excess_bps": "-0.234",
+     "p": "0.06060606060606060606060606061"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.0714",
+     "mean_abs_bps": "2.795",
+     "signed_excess_bps": "-0.594",
+     "p": "0.3030303030303030303030303030"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.0457",
+     "mean_abs_bps": "3.855",
+     "signed_excess_bps": "0.087",
+     "p": "0.4545454545454545454545454545"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "0.9186",
+     "mean_abs_bps": "7.555",
+     "signed_excess_bps": "1.440",
+     "p": "0.6590909090909090909090909091"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "0.8853",
+     "mean_abs_bps": "12.537",
+     "signed_excess_bps": "-0.822",
+     "p": "0.6742424242424242424242424242"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.1700",
+     "mean_abs_bps": "28.600",
+     "signed_excess_bps": "3.283",
+     "p": "0.2121212121212121212121212121"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.8555",
+     "mean_abs_bps": "51.801",
+     "signed_excess_bps": "5.250",
+     "p": "0.9015151515151515151515151515"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1030_et",
+   "instrument": "USD/JPY",
+   "events_available": 230,
+   "events_measured": 67,
+   "events_dropped": 163,
+   "placements": 131,
+   "relocation_fraction": "0.3701",
+   "empirical_p": "0.5",
+   "in_sample_p": "0.5350318471337579617834394904",
+   "pre_event_p": "0.552",
+   "peak_horizon_minutes": 1,
+   "peak_excess": "1.2609",
+   "peak_p": "0.06060606060606060606060606061",
+   "half_life_minutes": null,
+   "absorption_minutes": null,
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "0.072",
+   "signed_at_longest_bps": "6.567",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "1.2609",
+     "mean_abs_bps": "1.148",
+     "signed_excess_bps": "0.072",
+     "p": "0.06060606060606060606060606061"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.1511",
+     "mean_abs_bps": "2.657",
+     "signed_excess_bps": "0.019",
+     "p": "0.2803030303030303030303030303"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.1399",
+     "mean_abs_bps": "4.207",
+     "signed_excess_bps": "-1.396",
+     "p": "0.2954545454545454545454545455"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "0.9479",
+     "mean_abs_bps": "7.211",
+     "signed_excess_bps": "-1.819",
+     "p": "0.5681818181818181818181818182"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.0057",
+     "mean_abs_bps": "12.123",
+     "signed_excess_bps": "1.325",
+     "p": "0.3484848484848484848484848485"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.2466",
+     "mean_abs_bps": "31.237",
+     "signed_excess_bps": "0.884",
+     "p": "0.2045454545454545454545454545"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.9375",
+     "mean_abs_bps": "59.971",
+     "signed_excess_bps": "6.567",
+     "p": "0.6212121212121212121212121212"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1030_et",
+   "instrument": "XAU/USD",
+   "events_available": 230,
+   "events_measured": 67,
+   "events_dropped": 163,
+   "placements": 128,
+   "relocation_fraction": "0.3672",
+   "empirical_p": "0.6511627906976744186046511628",
+   "in_sample_p": "0.5584415584415584415584415584",
+   "pre_event_p": "0.1626016260162601626016260163",
+   "peak_horizon_minutes": 1440,
+   "peak_excess": "1.1646",
+   "peak_p": "0.3178294573643410852713178295",
+   "half_life_minutes": null,
+   "absorption_minutes": null,
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "-10.558",
+   "signed_at_longest_bps": "-16.391",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "0.9125",
+     "mean_abs_bps": "5.726",
+     "signed_excess_bps": "2.483",
+     "p": "0.6744186046511627906976744186"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.0155",
+     "mean_abs_bps": "12.729",
+     "signed_excess_bps": "-1.306",
+     "p": "0.3643410852713178294573643411"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "0.8789",
+     "mean_abs_bps": "17.926",
+     "signed_excess_bps": "-0.489",
+     "p": "0.6821705426356589147286821705"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "0.8961",
+     "mean_abs_bps": "35.971",
+     "signed_excess_bps": "3.460",
+     "p": "0.7441860465116279069767441860"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.0855",
+     "mean_abs_bps": "56.983",
+     "signed_excess_bps": "9.884",
+     "p": "0.2325581395348837209302325581"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.1646",
+     "mean_abs_bps": "128.318",
+     "signed_excess_bps": "-10.558",
+     "p": "0.3178294573643410852713178295"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.8749",
+     "mean_abs_bps": "235.607",
+     "signed_excess_bps": "-16.391",
+     "p": "0.8914728682170542635658914729"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1030_et",
+   "instrument": "BTC/USD",
+   "events_available": 230,
+   "events_measured": 67,
+   "events_dropped": 163,
+   "placements": 170,
+   "relocation_fraction": "0.5701",
+   "empirical_p": "0.2865497076023391812865497076",
+   "in_sample_p": "0.2977528089887640449438202247",
+   "pre_event_p": "0.02312138728323699421965317919",
+   "peak_horizon_minutes": 15,
+   "peak_excess": "1.3556",
+   "peak_p": "0.2046783625730994152046783626",
+   "half_life_minutes": null,
+   "absorption_minutes": null,
+   "absorbed_instantly": false,
+   "reverted": true,
+   "signed_at_peak_bps": "-7.296",
+   "signed_at_longest_bps": "-2.503",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "1.2956",
+     "mean_abs_bps": "9.308",
+     "signed_excess_bps": "-1.370",
+     "p": "0.1578947368421052631578947368"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.1609",
+     "mean_abs_bps": "17.929",
+     "signed_excess_bps": "-6.229",
+     "p": "0.2690058479532163742690058480"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.3556",
+     "mean_abs_bps": "36.948",
+     "signed_excess_bps": "-7.296",
+     "p": "0.2046783625730994152046783626"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "1.3406",
+     "mean_abs_bps": "62.226",
+     "signed_excess_bps": "-18.642",
+     "p": "0.1637426900584795321637426901"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.2802",
+     "mean_abs_bps": "96.284",
+     "signed_excess_bps": "-23.680",
+     "p": "0.1871345029239766081871345029"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.2262",
+     "mean_abs_bps": "202.778",
+     "signed_excess_bps": "-61.984",
+     "p": "0.1578947368421052631578947368"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.9573",
+     "mean_abs_bps": "339.866",
+     "signed_excess_bps": "-2.503",
+     "p": "0.5906432748538011695906432749"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1030_et",
+   "instrument": "SPY",
+   "events_available": 230,
+   "events_measured": 67,
+   "events_dropped": 163,
+   "placements": 89,
+   "relocation_fraction": "0.3532",
+   "empirical_p": "0.4777777777777777777777777778",
+   "in_sample_p": "0.4150943396226415094339622642",
+   "pre_event_p": "0.125",
+   "peak_horizon_minutes": 1440,
+   "peak_excess": "1.2394",
+   "peak_p": "0.1666666666666666666666666667",
+   "half_life_minutes": null,
+   "absorption_minutes": null,
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "4.291",
+   "signed_at_longest_bps": "98.248",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "0.9046",
+     "mean_abs_bps": "3.309",
+     "signed_excess_bps": "-0.049",
+     "p": "0.7777777777777777777777777778"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.0473",
+     "mean_abs_bps": "7.738",
+     "signed_excess_bps": "-0.661",
+     "p": "0.3222222222222222222222222222"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.0688",
+     "mean_abs_bps": "12.359",
+     "signed_excess_bps": "0.793",
+     "p": "0.3111111111111111111111111111"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "0.9621",
+     "mean_abs_bps": "21.139",
+     "signed_excess_bps": "1.221",
+     "p": "0.5333333333333333333333333333"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "0.9948",
+     "mean_abs_bps": "34.049",
+     "signed_excess_bps": "1.753",
+     "p": "0.4888888888888888888888888889"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.2394",
+     "mean_abs_bps": "66.941",
+     "signed_excess_bps": "4.291",
+     "p": "0.1666666666666666666666666667"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.5264",
+     "mean_abs_bps": "109.980",
+     "signed_excess_bps": "98.248",
+     "p": "0.6666666666666666666666666667"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1030_et",
+   "instrument": "QQQ",
+   "events_available": 230,
+   "events_measured": 67,
+   "events_dropped": 163,
+   "placements": 89,
+   "relocation_fraction": "0.3532",
+   "empirical_p": "0.5888888888888888888888888889",
+   "in_sample_p": "0.2264150943396226415094339623",
+   "pre_event_p": "0.3625",
+   "peak_horizon_minutes": 1440,
+   "peak_excess": "1.1677",
+   "peak_p": "0.3",
+   "half_life_minutes": null,
+   "absorption_minutes": null,
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "12.151",
+   "signed_at_longest_bps": "16.041",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "0.8848",
+     "mean_abs_bps": "4.878",
+     "signed_excess_bps": "0.520",
+     "p": "0.8111111111111111111111111111"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.0989",
+     "mean_abs_bps": "10.973",
+     "signed_excess_bps": "-0.263",
+     "p": "0.2111111111111111111111111111"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.1201",
+     "mean_abs_bps": "18.381",
+     "signed_excess_bps": "0.962",
+     "p": "0.2555555555555555555555555556"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "0.9939",
+     "mean_abs_bps": "31.000",
+     "signed_excess_bps": "0.823",
+     "p": "0.4222222222222222222222222222"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.0370",
+     "mean_abs_bps": "49.003",
+     "signed_excess_bps": "3.882",
+     "p": "0.4"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.1677",
+     "mean_abs_bps": "96.847",
+     "signed_excess_bps": "12.151",
+     "p": "0.3"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.8542",
+     "mean_abs_bps": "175.707",
+     "signed_excess_bps": "16.041",
+     "p": "0.6333333333333333333333333333"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1030_et",
+   "instrument": "TLT",
+   "events_available": 230,
+   "events_measured": 67,
+   "events_dropped": 163,
+   "placements": 89,
+   "relocation_fraction": "0.3532",
+   "empirical_p": "0.8",
+   "in_sample_p": "0.2075471698113207547169811321",
+   "pre_event_p": "0.8625",
+   "peak_horizon_minutes": 1440,
+   "peak_excess": "1.1720",
+   "peak_p": "0.4",
+   "half_life_minutes": null,
+   "absorption_minutes": null,
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "-7.516",
+   "signed_at_longest_bps": "-22.298",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "0.8567",
+     "mean_abs_bps": "1.909",
+     "signed_excess_bps": "-0.193",
+     "p": "0.8555555555555555555555555556"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "0.8471",
+     "mean_abs_bps": "3.661",
+     "signed_excess_bps": "-0.510",
+     "p": "0.7666666666666666666666666667"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "0.9473",
+     "mean_abs_bps": "6.475",
+     "signed_excess_bps": "0.086",
+     "p": "0.5444444444444444444444444444"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "0.9647",
+     "mean_abs_bps": "12.571",
+     "signed_excess_bps": "1.687",
+     "p": "0.4777777777777777777777777778"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.0963",
+     "mean_abs_bps": "22.627",
+     "signed_excess_bps": "-1.944",
+     "p": "0.2333333333333333333333333333"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.1720",
+     "mean_abs_bps": "41.308",
+     "signed_excess_bps": "-7.516",
+     "p": "0.4"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.8327",
+     "mean_abs_bps": "76.102",
+     "signed_excess_bps": "-22.298",
+     "p": "0.7666666666666666666666666667"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1030_et",
+   "instrument": "HYG",
+   "events_available": 230,
+   "events_measured": 67,
+   "events_dropped": 163,
+   "placements": 89,
+   "relocation_fraction": "0.3532",
+   "empirical_p": "0.8888888888888888888888888889",
+   "in_sample_p": "0.7596153846153846153846153846",
+   "pre_event_p": "0.7625",
+   "peak_horizon_minutes": 1440,
+   "peak_excess": "1.0642",
+   "peak_p": "0.4888888888888888888888888889",
+   "half_life_minutes": null,
+   "absorption_minutes": null,
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "-1.620",
+   "signed_at_longest_bps": "-1.442",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "0.7064",
+     "mean_abs_bps": "0.689",
+     "signed_excess_bps": "-0.015",
+     "p": "1"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "0.8599",
+     "mean_abs_bps": "1.728",
+     "signed_excess_bps": "-0.157",
+     "p": "0.8777777777777777777777777778"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.0154",
+     "mean_abs_bps": "3.247",
+     "signed_excess_bps": "0.470",
+     "p": "0.4222222222222222222222222222"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "0.8086",
+     "mean_abs_bps": "5.097",
+     "signed_excess_bps": "0.714",
+     "p": "0.9444444444444444444444444444"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.0068",
+     "mean_abs_bps": "9.612",
+     "signed_excess_bps": "0.783",
+     "p": "0.4777777777777777777777777778"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.0642",
+     "mean_abs_bps": "17.126",
+     "signed_excess_bps": "-1.620",
+     "p": "0.4888888888888888888888888889"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.8626",
+     "mean_abs_bps": "29.923",
+     "signed_excess_bps": "-1.442",
+     "p": "0.6888888888888888888888888889"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1030_et",
+   "instrument": "GLD",
+   "events_available": 230,
+   "events_measured": 67,
+   "events_dropped": 163,
+   "placements": 89,
+   "relocation_fraction": "0.3532",
+   "empirical_p": "0.3555555555555555555555555556",
+   "in_sample_p": "0.4433962264150943396226415094",
+   "pre_event_p": "0.275",
+   "peak_horizon_minutes": 5,
+   "peak_excess": "1.2601",
+   "peak_p": "0.03333333333333333333333333333",
+   "half_life_minutes": "8.53",
+   "absorption_minutes": "15",
+   "absorbed_instantly": false,
+   "reverted": true,
+   "signed_at_peak_bps": "-0.729",
+   "signed_at_longest_bps": "14.826",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "0.9216",
+     "mean_abs_bps": "5.823",
+     "signed_excess_bps": "2.206",
+     "p": "0.6666666666666666666666666667"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.2601",
+     "mean_abs_bps": "13.099",
+     "signed_excess_bps": "-0.729",
+     "p": "0.03333333333333333333333333333"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "0.9928",
+     "mean_abs_bps": "18.426",
+     "signed_excess_bps": "-0.833",
+     "p": "0.4777777777777777777777777778"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "0.9449",
+     "mean_abs_bps": "36.464",
+     "signed_excess_bps": "1.189",
+     "p": "0.6666666666666666666666666667"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.1593",
+     "mean_abs_bps": "57.396",
+     "signed_excess_bps": "6.018",
+     "p": "0.1111111111111111111111111111"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.1935",
+     "mean_abs_bps": "126.495",
+     "signed_excess_bps": "-1.790",
+     "p": "0.3333333333333333333333333333"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.8696",
+     "mean_abs_bps": "234.076",
+     "signed_excess_bps": "14.826",
+     "p": "0.8888888888888888888888888889"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1130_et",
+   "instrument": "EUR/USD",
+   "events_available": 322,
+   "events_measured": 98,
+   "events_dropped": 224,
+   "placements": 36,
+   "relocation_fraction": "0.3163",
+   "empirical_p": "0.05405405405405405405405405405",
+   "in_sample_p": "0.01754385964912280701754385965",
+   "pre_event_p": "0.7631578947368421052631578947",
+   "peak_horizon_minutes": 1440,
+   "peak_excess": "1.2945",
+   "peak_p": "0.02702702702702702702702702703",
+   "half_life_minutes": "3482.32",
+   "absorption_minutes": "7200",
+   "absorbed_instantly": false,
+   "reverted": true,
+   "signed_at_peak_bps": "-6.526",
+   "signed_at_longest_bps": "-1.323",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "0.9846",
+     "mean_abs_bps": "1.068",
+     "signed_excess_bps": "0.111",
+     "p": "0.5135135135135135135135135135"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "0.7970",
+     "mean_abs_bps": "2.197",
+     "signed_excess_bps": "0.186",
+     "p": "0.9459459459459459459459459459"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "0.9476",
+     "mean_abs_bps": "3.347",
+     "signed_excess_bps": "-0.045",
+     "p": "0.6216216216216216216216216216"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "0.8703",
+     "mean_abs_bps": "5.874",
+     "signed_excess_bps": "-0.905",
+     "p": "0.8648648648648648648648648649"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.0929",
+     "mean_abs_bps": "12.352",
+     "signed_excess_bps": "-1.535",
+     "p": "0.1621621621621621621621621622"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.2945",
+     "mean_abs_bps": "25.190",
+     "signed_excess_bps": "-6.526",
+     "p": "0.02702702702702702702702702703"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "1.0261",
+     "mean_abs_bps": "54.107",
+     "signed_excess_bps": "-1.323",
+     "p": "0.3783783783783783783783783784"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1130_et",
+   "instrument": "USD/JPY",
+   "events_available": 322,
+   "events_measured": 98,
+   "events_dropped": 224,
+   "placements": 36,
+   "relocation_fraction": "0.3163",
+   "empirical_p": "0.08108108108108108108108108108",
+   "in_sample_p": "0.01754385964912280701754385965",
+   "pre_event_p": "0.6315789473684210526315789474",
+   "peak_horizon_minutes": 1440,
+   "peak_excess": "1.3575",
+   "peak_p": "0.02702702702702702702702702703",
+   "half_life_minutes": "2802.04",
+   "absorption_minutes": "7200",
+   "absorbed_instantly": false,
+   "reverted": true,
+   "signed_at_peak_bps": "5.188",
+   "signed_at_longest_bps": "1.357",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "0.9390",
+     "mean_abs_bps": "0.952",
+     "signed_excess_bps": "-0.166",
+     "p": "0.8108108108108108108108108108"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "0.7296",
+     "mean_abs_bps": "1.552",
+     "signed_excess_bps": "-0.440",
+     "p": "0.9189189189189189189189189189"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "0.8963",
+     "mean_abs_bps": "3.146",
+     "signed_excess_bps": "-0.116",
+     "p": "0.8108108108108108108108108108"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "0.8433",
+     "mean_abs_bps": "5.824",
+     "signed_excess_bps": "0.769",
+     "p": "0.7837837837837837837837837838"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "0.9570",
+     "mean_abs_bps": "11.729",
+     "signed_excess_bps": "4.346",
+     "p": "0.7567567567567567567567567568"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.3575",
+     "mean_abs_bps": "29.659",
+     "signed_excess_bps": "5.188",
+     "p": "0.02702702702702702702702702703"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.9253",
+     "mean_abs_bps": "59.615",
+     "signed_excess_bps": "1.357",
+     "p": "0.7567567567567567567567567568"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1130_et",
+   "instrument": "XAU/USD",
+   "events_available": 322,
+   "events_measured": 98,
+   "events_dropped": 224,
+   "placements": 31,
+   "relocation_fraction": "0.3160",
+   "empirical_p": "0.03125",
+   "in_sample_p": "0.01923076923076923076923076923",
+   "pre_event_p": "0.4571428571428571428571428571",
+   "peak_horizon_minutes": 1440,
+   "peak_excess": "1.4919",
+   "peak_p": "0.03125",
+   "half_life_minutes": "6724.62",
+   "absorption_minutes": null,
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "-35.294",
+   "signed_at_longest_bps": "-35.994",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "1.0001",
+     "mean_abs_bps": "4.959",
+     "signed_excess_bps": "0.828",
+     "p": "0.5"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.0560",
+     "mean_abs_bps": "9.260",
+     "signed_excess_bps": "3.540",
+     "p": "0.3125"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.0742",
+     "mean_abs_bps": "15.474",
+     "signed_excess_bps": "1.703",
+     "p": "0.3125"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "0.9756",
+     "mean_abs_bps": "26.611",
+     "signed_excess_bps": "3.781",
+     "p": "0.46875"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.0572",
+     "mean_abs_bps": "45.277",
+     "signed_excess_bps": "5.209",
+     "p": "0.3125"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.4919",
+     "mean_abs_bps": "130.169",
+     "signed_excess_bps": "-35.294",
+     "p": "0.03125"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "1.2351",
+     "mean_abs_bps": "263.678",
+     "signed_excess_bps": "-35.994",
+     "p": "0.03125"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1130_et",
+   "instrument": "BTC/USD",
+   "events_available": 322,
+   "events_measured": 98,
+   "events_dropped": 224,
+   "placements": 168,
+   "relocation_fraction": "0.4452",
+   "empirical_p": "0.04142011834319526627218934911",
+   "in_sample_p": "0.01775147928994082840236686391",
+   "pre_event_p": "0.07602339181286549707602339181",
+   "peak_horizon_minutes": 1,
+   "peak_excess": "1.6335",
+   "peak_p": "0.005917159763313609467455621302",
+   "half_life_minutes": "200.43",
+   "absorption_minutes": "60",
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "-0.467",
+   "signed_at_longest_bps": "-42.662",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "1.6335",
+     "mean_abs_bps": "8.655",
+     "signed_excess_bps": "-0.467",
+     "p": "0.005917159763313609467455621302"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.5341",
+     "mean_abs_bps": "18.673",
+     "signed_excess_bps": "-4.046",
+     "p": "0.04733727810650887573964497041"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.5923",
+     "mean_abs_bps": "29.671",
+     "signed_excess_bps": "-3.460",
+     "p": "0.04142011834319526627218934911"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "1.4247",
+     "mean_abs_bps": "49.500",
+     "signed_excess_bps": "-11.162",
+     "p": "0.07100591715976331360946745562"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.3006",
+     "mean_abs_bps": "79.564",
+     "signed_excess_bps": "-11.115",
+     "p": "0.1301775147928994082840236686"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.1413",
+     "mean_abs_bps": "190.668",
+     "signed_excess_bps": "-111.318",
+     "p": "0.2366863905325443786982248521"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "0.8986",
+     "mean_abs_bps": "333.862",
+     "signed_excess_bps": "-42.662",
+     "p": "0.9112426035502958579881656805"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1130_et",
+   "instrument": "SPY",
+   "events_available": 322,
+   "events_measured": 97,
+   "events_dropped": 225,
+   "placements": 22,
+   "relocation_fraction": "0.3299",
+   "empirical_p": "0.04347826086956521739130434783",
+   "in_sample_p": "0.02777777777777777777777777778",
+   "pre_event_p": "0.4",
+   "peak_horizon_minutes": 7200,
+   "peak_excess": "1.7218",
+   "peak_p": "0.04347826086956521739130434783",
+   "half_life_minutes": null,
+   "absorption_minutes": null,
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "-68.341",
+   "signed_at_longest_bps": "-68.341",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "1.0666",
+     "mean_abs_bps": "2.932",
+     "signed_excess_bps": "-0.044",
+     "p": "0.3478260869565217391304347826"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "0.9553",
+     "mean_abs_bps": "5.561",
+     "signed_excess_bps": "-0.146",
+     "p": "0.7391304347826086956521739130"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.0390",
+     "mean_abs_bps": "10.337",
+     "signed_excess_bps": "-1.824",
+     "p": "0.4347826086956521739130434783"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "1.0664",
+     "mean_abs_bps": "16.881",
+     "signed_excess_bps": "-7.324",
+     "p": "0.2608695652173913043478260870"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "0.9976",
+     "mean_abs_bps": "30.731",
+     "signed_excess_bps": "-3.911",
+     "p": "0.6086956521739130434782608696"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.2139",
+     "mean_abs_bps": "61.750",
+     "signed_excess_bps": "-22.435",
+     "p": "0.08695652173913043478260869565"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "1.7218",
+     "mean_abs_bps": "168.302",
+     "signed_excess_bps": "-68.341",
+     "p": "0.04347826086956521739130434783"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1130_et",
+   "instrument": "QQQ",
+   "events_available": 322,
+   "events_measured": 97,
+   "events_dropped": 225,
+   "placements": 22,
+   "relocation_fraction": "0.3299",
+   "empirical_p": "0.2173913043478260869565217391",
+   "in_sample_p": "0.02777777777777777777777777778",
+   "pre_event_p": "0.36",
+   "peak_horizon_minutes": 7200,
+   "peak_excess": "1.2126",
+   "peak_p": "0.04347826086956521739130434783",
+   "half_life_minutes": null,
+   "absorption_minutes": null,
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "-41.311",
+   "signed_at_longest_bps": "-41.311",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "1.0975",
+     "mean_abs_bps": "4.157",
+     "signed_excess_bps": "-0.090",
+     "p": "0.2173913043478260869565217391"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "0.9352",
+     "mean_abs_bps": "7.395",
+     "signed_excess_bps": "-0.697",
+     "p": "0.8260869565217391304347826087"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.0711",
+     "mean_abs_bps": "13.537",
+     "signed_excess_bps": "-1.418",
+     "p": "0.3043478260869565217391304348"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "1.1877",
+     "mean_abs_bps": "22.488",
+     "signed_excess_bps": "-8.199",
+     "p": "0.1739130434782608695652173913"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "0.9544",
+     "mean_abs_bps": "38.857",
+     "signed_excess_bps": "-2.810",
+     "p": "0.7826086956521739130434782609"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.1310",
+     "mean_abs_bps": "88.374",
+     "signed_excess_bps": "-25.452",
+     "p": "0.2173913043478260869565217391"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "1.2126",
+     "mean_abs_bps": "191.765",
+     "signed_excess_bps": "-41.311",
+     "p": "0.04347826086956521739130434783"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1130_et",
+   "instrument": "TLT",
+   "events_available": 322,
+   "events_measured": 97,
+   "events_dropped": 225,
+   "placements": 22,
+   "relocation_fraction": "0.3299",
+   "empirical_p": "0.1739130434782608695652173913",
+   "in_sample_p": "0.02777777777777777777777777778",
+   "pre_event_p": "1",
+   "peak_horizon_minutes": 1440,
+   "peak_excess": "1.3374",
+   "peak_p": "0.04347826086956521739130434783",
+   "half_life_minutes": "4235.09",
+   "absorption_minutes": "7200",
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "-12.812",
+   "signed_at_longest_bps": "-12.364",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "0.8195",
+     "mean_abs_bps": "1.687",
+     "signed_excess_bps": "0.021",
+     "p": "0.9130434782608695652173913043"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.0065",
+     "mean_abs_bps": "3.653",
+     "signed_excess_bps": "0.536",
+     "p": "0.4782608695652173913043478261"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "0.9189",
+     "mean_abs_bps": "5.937",
+     "signed_excess_bps": "-1.372",
+     "p": "0.7826086956521739130434782609"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "1.1349",
+     "mean_abs_bps": "11.156",
+     "signed_excess_bps": "-2.460",
+     "p": "0.1304347826086956521739130435"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "0.9402",
+     "mean_abs_bps": "17.607",
+     "signed_excess_bps": "-6.957",
+     "p": "0.8260869565217391304347826087"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.3374",
+     "mean_abs_bps": "40.134",
+     "signed_excess_bps": "-12.812",
+     "p": "0.04347826086956521739130434783"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "1.0857",
+     "mean_abs_bps": "81.725",
+     "signed_excess_bps": "-12.364",
+     "p": "0.1304347826086956521739130435"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1130_et",
+   "instrument": "HYG",
+   "events_available": 322,
+   "events_measured": 97,
+   "events_dropped": 225,
+   "placements": 22,
+   "relocation_fraction": "0.3299",
+   "empirical_p": "0.2608695652173913043478260870",
+   "in_sample_p": "0.02777777777777777777777777778",
+   "pre_event_p": "0.56",
+   "peak_horizon_minutes": 7200,
+   "peak_excess": "1.2027",
+   "peak_p": "0.04347826086956521739130434783",
+   "half_life_minutes": null,
+   "absorption_minutes": null,
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "-2.350",
+   "signed_at_longest_bps": "-2.350",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "0.9037",
+     "mean_abs_bps": "0.837",
+     "signed_excess_bps": "0.111",
+     "p": "0.6956521739130434782608695652"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "1.1072",
+     "mean_abs_bps": "1.714",
+     "signed_excess_bps": "0.077",
+     "p": "0.2173913043478260869565217391"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "0.8063",
+     "mean_abs_bps": "2.657",
+     "signed_excess_bps": "-0.248",
+     "p": "0.9565217391304347826086956522"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "0.8627",
+     "mean_abs_bps": "4.613",
+     "signed_excess_bps": "-1.527",
+     "p": "0.9565217391304347826086956522"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "0.9278",
+     "mean_abs_bps": "9.013",
+     "signed_excess_bps": "0.375",
+     "p": "0.7826086956521739130434782609"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.1591",
+     "mean_abs_bps": "16.363",
+     "signed_excess_bps": "-3.430",
+     "p": "0.1739130434782608695652173913"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "1.2027",
+     "mean_abs_bps": "32.143",
+     "signed_excess_bps": "-2.350",
+     "p": "0.04347826086956521739130434783"
+    }
+   ]
+  },
+  {
+   "source": "us_release_1130_et",
+   "instrument": "GLD",
+   "events_available": 322,
+   "events_measured": 97,
+   "events_dropped": 225,
+   "placements": 22,
+   "relocation_fraction": "0.3299",
+   "empirical_p": "0.04347826086956521739130434783",
+   "in_sample_p": "0.02777777777777777777777777778",
+   "pre_event_p": "0.68",
+   "peak_horizon_minutes": 1440,
+   "peak_excess": "1.4011",
+   "peak_p": "0.04347826086956521739130434783",
+   "half_life_minutes": null,
+   "absorption_minutes": null,
+   "absorbed_instantly": false,
+   "reverted": false,
+   "signed_at_peak_bps": "-33.101",
+   "signed_at_longest_bps": "-48.105",
+   "points": [
+    {
+     "horizon": "1m",
+     "excess_ratio": "0.9715",
+     "mean_abs_bps": "5.107",
+     "signed_excess_bps": "0.490",
+     "p": "0.6956521739130434782608695652"
+    },
+    {
+     "horizon": "5m",
+     "excess_ratio": "0.9987",
+     "mean_abs_bps": "9.288",
+     "signed_excess_bps": "3.119",
+     "p": "0.4782608695652173913043478261"
+    },
+    {
+     "horizon": "15m",
+     "excess_ratio": "1.0255",
+     "mean_abs_bps": "15.499",
+     "signed_excess_bps": "0.540",
+     "p": "0.4347826086956521739130434783"
+    },
+    {
+     "horizon": "1h",
+     "excess_ratio": "0.9142",
+     "mean_abs_bps": "26.883",
+     "signed_excess_bps": "2.131",
+     "p": "0.6521739130434782608695652174"
+    },
+    {
+     "horizon": "4h",
+     "excess_ratio": "1.0167",
+     "mean_abs_bps": "45.886",
+     "signed_excess_bps": "4.283",
+     "p": "0.3478260869565217391304347826"
+    },
+    {
+     "horizon": "1d",
+     "excess_ratio": "1.4011",
+     "mean_abs_bps": "127.903",
+     "signed_excess_bps": "-33.101",
+     "p": "0.04347826086956521739130434783"
+    },
+    {
+     "horizon": "5d",
+     "excess_ratio": "1.2765",
+     "mean_abs_bps": "263.882",
+     "signed_excess_bps": "-48.105",
+     "p": "0.04347826086956521739130434783"
+    }
+   ]
+  }
+ ],
+ "leadlag": [
+  {
+   "left": "GLD",
+   "right": "XAU/USD",
+   "question": "positive control \u2014 a gold ETF against spot gold",
+   "shared_bars": 208870,
+   "overlap_fraction": "0.9924",
+   "leader": "GLD",
+   "follower": "XAU/USD",
+   "best_lag_minutes": 0,
+   "correlation_at_best_lag": "0.96973",
+   "correlation_at_zero": "0.96973",
+   "null_median": "0.00764",
+   "null_max": "0.01968",
+   "empirical_p": "0.002493765586034912718204488778",
+   "in_sample_p": "0.002493765586034912718204488778",
+   "in_sample_lag": 0,
+   "in_sample_leader": "GLD",
+   "held_out_of_sample": true,
+   "n_shared": 70102,
+   "stability": "1",
+   "status": "COINCIDENT",
+   "failures": [
+    "exceeds_contemporaneous",
+    "has_lag"
+   ],
+   "seconds": 153.7
+  },
+  {
+   "left": "SPY",
+   "right": "QQQ",
+   "question": "positive control \u2014 two overlapping US equity indices",
+   "shared_bars": 214130,
+   "overlap_fraction": "0.9989",
+   "leader": "SPY",
+   "follower": "QQQ",
+   "best_lag_minutes": 0,
+   "correlation_at_best_lag": "0.92117",
+   "correlation_at_zero": "0.92117",
+   "null_median": "0.00763",
+   "null_max": "0.01534",
+   "empirical_p": "0.002493765586034912718204488778",
+   "in_sample_p": "0.002493765586034912718204488778",
+   "in_sample_lag": 0,
+   "in_sample_leader": "SPY",
+   "held_out_of_sample": true,
+   "n_shared": 75202,
+   "stability": "1",
+   "status": "COINCIDENT",
+   "failures": [
+    "exceeds_contemporaneous",
+    "has_lag"
+   ],
+   "seconds": 165.3
+  },
+  {
+   "left": "TLT",
+   "right": "EUR/USD",
+   "question": "does the bond market move before FX?",
+   "shared_bars": 205229,
+   "overlap_fraction": "0.9980",
+   "leader": "TLT",
+   "follower": "EUR/USD",
+   "best_lag_minutes": 0,
+   "correlation_at_best_lag": "0.16623",
+   "correlation_at_zero": "0.16623",
+   "null_median": "0.00772",
+   "null_max": "0.04441",
+   "empirical_p": "0.002493765586034912718204488778",
+   "in_sample_p": "0.002493765586034912718204488778",
+   "in_sample_lag": 0,
+   "in_sample_leader": "TLT",
+   "held_out_of_sample": true,
+   "n_shared": 66472,
+   "stability": "1",
+   "status": "COINCIDENT",
+   "failures": [
+    "exceeds_contemporaneous",
+    "has_lag"
+   ],
+   "seconds": 155.8
+  },
+  {
+   "left": "EUR/USD",
+   "right": "XAU/USD",
+   "question": "does FX move before gold?",
+   "shared_bars": 706286,
+   "overlap_fraction": "0.9998",
+   "leader": "EUR/USD",
+   "follower": "XAU/USD",
+   "best_lag_minutes": 0,
+   "correlation_at_best_lag": "0.33850",
+   "correlation_at_zero": "0.33850",
+   "null_median": "0.00440",
+   "null_max": "0.01050",
+   "empirical_p": "0.002493765586034912718204488778",
+   "in_sample_p": "0.002493765586034912718204488778",
+   "in_sample_lag": 0,
+   "in_sample_leader": "EUR/USD",
+   "held_out_of_sample": true,
+   "n_shared": 199764,
+   "stability": "1",
+   "status": "COINCIDENT",
+   "failures": [
+    "exceeds_contemporaneous",
+    "has_lag"
+   ],
+   "seconds": 536.7
+  },
+  {
+   "left": "HYG",
+   "right": "SPY",
+   "question": "does credit move before equities?",
+   "shared_bars": 191192,
+   "overlap_fraction": "0.9997",
+   "leader": "HYG",
+   "follower": "SPY",
+   "best_lag_minutes": 0,
+   "correlation_at_best_lag": "0.52583",
+   "correlation_at_zero": "0.52583",
+   "null_median": "0.00902",
+   "null_max": "0.01885",
+   "empirical_p": "0.002493765586034912718204488778",
+   "in_sample_p": "0.002493765586034912718204488778",
+   "in_sample_lag": 0,
+   "in_sample_leader": "HYG",
+   "held_out_of_sample": true,
+   "n_shared": 55189,
+   "stability": "1",
+   "status": "COINCIDENT",
+   "failures": [
+    "exceeds_contemporaneous",
+    "has_lag"
+   ],
+   "seconds": 147.4
+  },
+  {
+   "left": "TLT",
+   "right": "SPY",
+   "question": "does the bond market move before equities?",
+   "shared_bars": 204679,
+   "overlap_fraction": "0.9954",
+   "leader": "TLT",
+   "follower": "SPY",
+   "best_lag_minutes": 0,
+   "correlation_at_best_lag": "0.12392",
+   "correlation_at_zero": "0.12392",
+   "null_median": "0.00764",
+   "null_max": "0.02966",
+   "empirical_p": "0.002493765586034912718204488778",
+   "in_sample_p": "0.002493765586034912718204488778",
+   "in_sample_lag": 0,
+   "in_sample_leader": "TLT",
+   "held_out_of_sample": true,
+   "n_shared": 65922,
+   "stability": "0.8",
+   "status": "COINCIDENT",
+   "failures": [
+    "exceeds_contemporaneous",
+    "has_lag"
+   ],
+   "seconds": 164.4
+  },
+  {
+   "left": "TLT",
+   "right": "GLD",
+   "question": "does the bond market move before gold?",
+   "shared_bars": 203445,
+   "overlap_fraction": "0.9894",
+   "leader": "TLT",
+   "follower": "GLD",
+   "best_lag_minutes": 0,
+   "correlation_at_best_lag": "0.11465",
+   "correlation_at_zero": "0.11465",
+   "null_median": "0.00776",
+   "null_max": "0.06536",
+   "empirical_p": "0.002493765586034912718204488778",
+   "in_sample_p": "0.002493765586034912718204488778",
+   "in_sample_lag": 0,
+   "in_sample_leader": "TLT",
+   "held_out_of_sample": true,
+   "n_shared": 64729,
+   "stability": "1",
+   "status": "COINCIDENT",
+   "failures": [
+    "exceeds_contemporaneous",
+    "has_lag"
+   ],
+   "seconds": 161.8
+  },
+  {
+   "left": "SPY",
+   "right": "BTC/USD",
+   "question": "do equities move before crypto?",
+   "shared_bars": 198001,
+   "overlap_fraction": "0.9236",
+   "leader": "SPY",
+   "follower": "BTC/USD",
+   "best_lag_minutes": 0,
+   "correlation_at_best_lag": "0.48532",
+   "correlation_at_zero": "0.48532",
+   "null_median": "0.00769",
+   "null_max": "0.01342",
+   "empirical_p": "0.002493765586034912718204488778",
+   "in_sample_p": "0.002493765586034912718204488778",
+   "in_sample_lag": 0,
+   "in_sample_leader": "SPY",
+   "held_out_of_sample": true,
+   "n_shared": 75421,
+   "stability": "1",
+   "status": "COINCIDENT",
+   "failures": [
+    "exceeds_contemporaneous",
+    "has_lag"
+   ],
+   "seconds": 142.1
+  },
+  {
+   "left": "EUR/USD",
+   "right": "USD/JPY",
+   "question": "do the two largest currency pairs lead each other?",
+   "shared_bars": 743660,
+   "overlap_fraction": "0.9992",
+   "leader": "EUR/USD",
+   "follower": "USD/JPY",
+   "best_lag_minutes": 0,
+   "correlation_at_best_lag": "-0.47877",
+   "correlation_at_zero": "-0.47877",
+   "null_median": "0.00453",
+   "null_max": "0.00834",
+   "empirical_p": "0.002493765586034912718204488778",
+   "in_sample_p": "0.002493765586034912718204488778",
+   "in_sample_lag": 0,
+   "in_sample_leader": "EUR/USD",
+   "held_out_of_sample": true,
+   "n_shared": 210440,
+   "stability": "1",
+   "status": "COINCIDENT",
+   "failures": [
+    "exceeds_contemporaneous",
+    "has_lag"
+   ],
+   "seconds": 560.8
+  },
+  {
+   "left": "HYG",
+   "right": "TLT",
+   "question": "does credit move before rates?",
+   "shared_bars": 191166,
+   "overlap_fraction": "0.9996",
+   "leader": "HYG",
+   "follower": "TLT",
+   "best_lag_minutes": 0,
+   "correlation_at_best_lag": "0.33558",
+   "correlation_at_zero": "0.33558",
+   "null_median": "0.00891",
+   "null_max": "0.01972",
+   "empirical_p": "0.002493765586034912718204488778",
+   "in_sample_p": "0.002493765586034912718204488778",
+   "in_sample_lag": 0,
+   "in_sample_leader": "HYG",
+   "held_out_of_sample": true,
+   "n_shared": 55163,
+   "stability": "0.8",
+   "status": "COINCIDENT",
+   "failures": [
+    "exceeds_contemporaneous",
+    "has_lag"
+   ],
+   "seconds": 146.0
+  }
+ ],
+ "leaderboard": [
+  {
+   "source": "us_release_0830_et",
+   "events": 87,
+   "best_instrument": "BTC/USD",
+   "best_p": "0.005524861878453038674033149171",
+   "reaction_speed_minutes": "1",
+   "cross_market_impact": 0,
+   "markets_tested": 4,
+   "markets_holding_in_both_regimes": 4,
+   "stability": "1",
+   "stability_definition": "fraction of tested instruments significant in BOTH the train and the test regime",
+   "status": "UNDETERMINED",
+   "notes": "no reaction separable from the rotation null; the source has no measured position in the diffusion order"
+  },
+  {
+   "source": "us_release_1000_et",
+   "events": 91,
+   "best_instrument": "BTC/USD",
+   "best_p": "0.005347593582887700534759358289",
+   "reaction_speed_minutes": "60",
+   "cross_market_impact": 0,
+   "markets_tested": 4,
+   "markets_holding_in_both_regimes": 3,
+   "stability": "0.75",
+   "stability_definition": "fraction of tested instruments significant in BOTH the train and the test regime",
+   "status": "UNDETERMINED",
+   "notes": "no reaction separable from the rotation null; the source has no measured position in the diffusion order"
+  },
+  {
+   "source": "us_release_1030_et",
+   "events": 67,
+   "best_instrument": "BTC/USD",
+   "best_p": "0.2865497076023391812865497076",
+   "reaction_speed_minutes": "15",
+   "cross_market_impact": 0,
+   "markets_tested": 9,
+   "markets_holding_in_both_regimes": 0,
+   "stability": "0",
+   "stability_definition": "fraction of tested instruments significant in BOTH the train and the test regime",
+   "status": "UNDETERMINED",
+   "notes": "no reaction separable from the rotation null; the source has no measured position in the diffusion order"
+  },
+  {
+   "source": "us_release_1130_et",
+   "events": 98,
+   "best_instrument": "XAU/USD",
+   "best_p": "0.03125",
+   "reaction_speed_minutes": "1440",
+   "cross_market_impact": 0,
+   "markets_tested": 9,
+   "markets_holding_in_both_regimes": 4,
+   "stability": "0.4444444444444444444444444444",
+   "stability_definition": "fraction of tested instruments significant in BOTH the train and the test regime",
+   "status": "UNDETERMINED",
+   "notes": "no reaction separable from the rotation null; the source has no measured position in the diffusion order"
+  }
+ ],
+ "multiplicity": {
+  "primary_sources": [
+   "us_release_0830_et"
+  ],
+  "reaction_confirmatory": {
+   "family_size": 4,
+   "cells_attempted": 9,
+   "bonferroni_alpha": "0.0125",
+   "worst_p_floor": "0.014925",
+   "bonferroni_gate_reachable": false,
+   "expected_false_positives": "0.20",
+   "survives_bonferroni": [
+    "us_release_0830_et|BTC/USD"
+   ],
+   "survives_bh": [
+    "us_release_0830_et|BTC/USD",
+    "us_release_0830_et|EUR/USD",
+    "us_release_0830_et|USD/JPY",
+    "us_release_0830_et|XAU/USD"
+   ]
+  },
+  "reaction_exploratory": {
+   "family_size": 22,
+   "cells_attempted": 27,
+   "bonferroni_alpha": "0.002272727272727272727272727273",
+   "worst_p_floor": "0.043478",
+   "bonferroni_gate_reachable": false,
+   "expected_false_positives": "1.10",
+   "survives_bonferroni": [],
+   "survives_bh": []
+  },
+  "leadlag": {
+   "family_size": 10,
+   "bonferroni_alpha": "0.005",
+   "expected_false_positives": "0.50",
+   "survives_bonferroni": [
+    "EUR/USD->USD/JPY",
+    "EUR/USD->XAU/USD",
+    "GLD->XAU/USD",
+    "HYG->SPY",
+    "HYG->TLT",
+    "SPY->BTC/USD",
+    "SPY->QQQ",
+    "TLT->EUR/USD",
+    "TLT->GLD",
+    "TLT->SPY"
+   ],
+   "survives_bh": [
+    "EUR/USD->USD/JPY",
+    "EUR/USD->XAU/USD",
+    "GLD->XAU/USD",
+    "HYG->SPY",
+    "HYG->TLT",
+    "SPY->BTC/USD",
+    "SPY->QQQ",
+    "TLT->EUR/USD",
+    "TLT->GLD",
+    "TLT->SPY"
+   ]
+  }
+ },
+ "seconds": 2387.9,
+ "multiplicity_note": "recomputed from the stored per-cell p-values after fixing a reporting defect: worst_p_floor had been taken across every cell in the run rather than within each family, which reports one family's power ceiling against another family's threshold. No measurement was re-run."
+}

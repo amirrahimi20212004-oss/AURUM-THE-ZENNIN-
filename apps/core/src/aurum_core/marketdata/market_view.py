@@ -57,21 +57,56 @@ without risking skipping a distinct one — `TIMESTAMPTZ` resolves to
 microseconds, so this is exactly one representable tick."""
 
 
-def _is_verified(*, instrument: str, timeframe: str, close_time: datetime) -> bool:
+@dataclass(frozen=True, slots=True)
+class _QualityRegion:
+    """One `data_quality_states` row, reduced to the fields the
+    verification decision actually reads."""
+
+    region_start: datetime
+    region_end: datetime
+    new_state: str
+
+
+def _load_quality_regions(
+    *, instrument: str, timeframe: str
+) -> tuple[_QualityRegion, ...]:
+    """Every L2 quality-state row for `instrument`/`timeframe`, **newest
+    `occurred_at` first** — the same ordering the per-candle lookup this
+    replaces applied via `ORDER BY occurred_at DESC LIMIT 1`, hoisted out
+    of the row loop.
+
+    Why batched: the old lookup issued one query *per served candle*, so
+    a single warm-up read (`latest_candles(count=600)`) cost ~450 queries
+    against what is, in practice, a table of a few dozen rows — measured
+    at 3.2ms each, 87% of the call's total time, which put a full
+    in-sample replay of `docs/14`'s strategy beyond 100 hours. Loading
+    the regions once per `(instrument, timeframe)` per `MarketView` and
+    resolving in memory is the identical decision, evaluated against one
+    consistent snapshot instead of N independently-timed ones (strictly
+    more determinism, P-01, never less).
+    """
     with session_scope() as session:
-        row = session.execute(
-            select(DataQualityState)
-            .where(
-                DataQualityState.instrument == instrument,
-                DataQualityState.layer == "L2",
-                DataQualityState.timeframe_or_resolution == timeframe,
-                DataQualityState.region_start < close_time,
-                DataQualityState.region_end >= close_time,
+        rows = (
+            session.execute(
+                select(DataQualityState)
+                .where(
+                    DataQualityState.instrument == instrument,
+                    DataQualityState.layer == "L2",
+                    DataQualityState.timeframe_or_resolution == timeframe,
+                )
+                .order_by(DataQualityState.occurred_at.desc())
             )
-            .order_by(DataQualityState.occurred_at.desc())
-            .limit(1)
-        ).scalar_one_or_none()
-        return row is not None and row.new_state == "verified"
+            .scalars()
+            .all()
+        )
+    return tuple(
+        _QualityRegion(
+            region_start=row.region_start,
+            region_end=row.region_end,
+            new_state=row.new_state,
+        )
+        for row in rows
+    )
 
 
 class MarketView:
@@ -85,6 +120,27 @@ class MarketView:
         require_utc(evaluation_time, field_name="evaluation_time")
         self._evaluation_time = evaluation_time
         self._served_candle_ids: list[str] = []
+        self._quality_regions: dict[tuple[str, str], tuple[_QualityRegion, ...]] = {}
+
+    def _is_verified(
+        self, *, instrument: str, timeframe: str, close_time: datetime
+    ) -> bool:
+        """`close_time`'s newest covering quality state is `verified`.
+
+        Exactly the predicate the removed per-candle query expressed
+        (`region_start < close_time <= region_end`, newest `occurred_at`
+        wins, absent row means not verified); the regions are loaded once
+        per `(instrument, timeframe)` and cached for this `MarketView`'s
+        lifetime, which is one evaluation instant (P-02)."""
+        key = (instrument, timeframe)
+        regions = self._quality_regions.get(key)
+        if regions is None:
+            regions = _load_quality_regions(instrument=instrument, timeframe=timeframe)
+            self._quality_regions[key] = regions
+        for region in regions:  # newest first
+            if region.region_start < close_time <= region.region_end:
+                return region.new_state == "verified"
+        return False
 
     @property
     def evaluation_time(self) -> datetime:
@@ -146,7 +202,7 @@ class MarketView:
             # fire given the WHERE clause above — it documents the
             # invariant rather than substituting for it.
             assert row.close_time <= self._evaluation_time
-            if not _is_verified(
+            if not self._is_verified(
                 instrument=instrument, timeframe=timeframe, close_time=row.close_time
             ):
                 continue
@@ -240,7 +296,7 @@ class MarketView:
             if not page:
                 break
             for row in page:
-                if not _is_verified(
+                if not self._is_verified(
                     instrument=instrument,
                     timeframe=timeframe,
                     close_time=row.close_time,

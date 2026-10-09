@@ -1,0 +1,408 @@
+<title>Fifty-One Point Five</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+/* One reading column. P821 reduces to a comparison between two
+   percentages, so the cascade leads and the gap closes. */
+:root{
+  --ground:#F2F2EF; --panel:#FFFFFF; --sunk:#E8E7E2; --rule:#D7D5CE;
+  --rule-soft:#E8E7E2;
+  --ink:#131311; --ink-soft:#525046; --ink-faint:#8A8678;
+  --need:#8C3A2B; --need-soft:#F5E2DD;
+  --have:#1D5B50; --have-soft:#D9EAE5;
+  --mid:#8A6208; --mid-soft:#F6EBD2;
+  --verdict-bg:#131311; --verdict-fg:#F2F2EF; --verdict-accent:#6FC0AC;
+  --verdict-rule:rgba(242,242,239,.22);
+  --shadow:0 1px 2px rgba(19,19,17,.05), 0 12px 30px rgba(19,19,17,.06);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#100F0D; --panel:#181714; --sunk:#201F1B;
+    --rule:#2F2D28; --rule-soft:#242219;
+    --ink:#EDEBE5; --ink-soft:#A8A498; --ink-faint:#757160;
+    --need:#DE8C78; --need-soft:#2D1713;
+    --have:#5FBFA6; --have-soft:#12291F;
+    --mid:#D6A945; --mid-soft:#2A2110;
+    --verdict-bg:#EDEBE5; --verdict-fg:#100F0D; --verdict-accent:#17594B;
+    --verdict-rule:rgba(16,15,13,.18);
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#100F0D; --panel:#181714; --sunk:#201F1B;
+  --rule:#2F2D28; --rule-soft:#242219;
+  --ink:#EDEBE5; --ink-soft:#A8A498; --ink-faint:#757160;
+  --need:#DE8C78; --need-soft:#2D1713;
+  --have:#5FBFA6; --have-soft:#12291F;
+  --mid:#D6A945; --mid-soft:#2A2110;
+  --verdict-bg:#EDEBE5; --verdict-fg:#100F0D; --verdict-accent:#17594B;
+  --verdict-rule:rgba(16,15,13,.18);
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--body); font-size:17px; line-height:1.62}
+.wrap{max-width:760px; margin:0 auto; padding:0 16px 96px}
+header{padding:72px 0 40px; border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono); font-size:11.5px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-faint); margin:0 0 18px}
+h1{font-family:var(--display); font-weight:600; font-size:clamp(38px,8vw,62px);
+  line-height:1.02; letter-spacing:-.024em; margin:0 0 20px}
+.standfirst{font-size:20px; line-height:1.55; color:var(--ink-soft); margin:0; max-width:60ch}
+h2{font-family:var(--display); font-weight:600; font-size:28px;
+  letter-spacing:-.014em; line-height:1.2; margin:64px 0 8px}
+h3{font-size:17px; font-weight:600; margin:36px 0 6px}
+p{margin:0 0 17px; max-width:66ch}
+strong{font-weight:600}
+.num{font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:500}
+figure{margin:32px 0}
+figcaption{font-size:14.5px; color:var(--ink-soft); margin-top:12px; max-width:62ch}
+.pair{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:34px 0}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+.stat{border-radius:14px; padding:22px 20px; border:1px solid var(--rule)}
+.stat.need{background:var(--need-soft); border-color:color-mix(in srgb,var(--need) 26%,transparent)}
+.stat.have{background:var(--have-soft); border-color:color-mix(in srgb,var(--have) 26%,transparent)}
+.stat .lab{font-family:var(--mono); font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-soft)}
+.stat .big{font-family:var(--mono); font-size:42px; font-weight:600; letter-spacing:-.02em; line-height:1.1; margin:8px 0 4px; font-variant-numeric:tabular-nums}
+.stat.need .big{color:var(--need)} .stat.have .big{color:var(--have)}
+.stat .sub{font-size:14px; color:var(--ink-soft); line-height:1.45}
+table{width:100%; border-collapse:collapse; font-size:14.5px; margin:22px 0;
+  font-variant-numeric:tabular-nums}
+caption{text-align:left; font-size:14px; color:var(--ink-soft); padding-bottom:10px}
+th{text-align:left; font-family:var(--mono); font-size:10.5px; font-weight:500;
+  letter-spacing:.11em; text-transform:uppercase; color:var(--ink-faint);
+  border-bottom:1px solid var(--rule); padding:0 10px 8px 0; vertical-align:bottom}
+td{padding:8px 10px 8px 0; border-bottom:1px solid var(--rule-soft)}
+td.n,th.n{text-align:right; font-family:var(--mono); font-size:13.5px}
+tr:last-child td{border-bottom:none}
+.tag{display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:500;
+  letter-spacing:.07em; text-transform:uppercase; padding:2px 7px; border-radius:5px}
+.tag.ok{background:var(--have-soft); color:var(--have)}
+.tag.no{background:var(--need-soft); color:var(--need)}
+.tag.mid{background:var(--mid-soft); color:var(--mid)}
+.note{border-left:2px solid var(--rule); padding:2px 0 2px 18px; margin:26px 0;
+  color:var(--ink-soft); font-size:15.5px}
+.note strong{color:var(--ink)}
+.verdict{background:var(--verdict-bg); color:var(--verdict-fg); border-radius:18px;
+  padding:40px 34px; margin:56px 0 12px}
+.verdict .kicker{font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--verdict-accent); margin:0 0 14px}
+.verdict h2{margin:0 0 14px; color:var(--verdict-fg); font-size:31px}
+.verdict p{color:color-mix(in srgb,var(--verdict-fg) 84%,transparent); max-width:62ch}
+.verdict strong{color:var(--verdict-fg)}
+.vgrid{display:grid; gap:10px; margin-top:26px}
+.vrow{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:baseline;
+  padding-top:12px; border-top:1px solid var(--verdict-rule)}
+.vrow .l{font-family:var(--mono); font-size:12px; letter-spacing:.1em; color:var(--verdict-accent); white-space:nowrap}
+.vrow .b{font-size:15px; color:color-mix(in srgb,var(--verdict-fg) 82%,transparent)}
+svg{display:block; width:100%; height:auto; overflow:visible}
+.sv-lab{font-family:var(--mono); font-size:10px; fill:var(--ink-faint); letter-spacing:.06em}
+.sv-val{font-family:var(--mono); font-size:11px; fill:var(--ink); font-weight:500}
+.sv-ax{stroke:var(--rule); stroke-width:1}
+footer{margin-top:72px; padding-top:26px; border-top:1px solid var(--rule); font-size:14px; color:var(--ink-faint)}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">Project Aurum · P821 · State-conditioned probability engine</p>
+  <h1>Fifty-one point five</h1>
+  <p class="standfirst">The engine asked for in this brief exists: a
+  calibrated probability cascade, re-issued at nine clock times, with a
+  size attached. Run across ten years and 60,608 sessions it returns
+  the same answer every time, and it can now say exactly how far short
+  the evidence falls.</p>
+</header>
+
+<h2>The whole programme, as two percentages</h2>
+
+<div class="pair">
+  <div class="stat need">
+    <div class="lab">Win rate needed to cover friction</div>
+    <div class="big">51.5%</div>
+    <div class="sub">Expected net R = 2·P(win) − 1 − cost. With measured
+    round-trip friction of about 0.030 R, that is the bar.</div>
+  </div>
+  <div class="stat have">
+    <div class="lab">Win rate actually observed</div>
+    <div class="big">50.1%</div>
+    <div class="sub">Base rate across 60,608 sessions. The calibrated
+    forecast's sharpness is <span class="num">0.063</span> — it moves,
+    and it does not reliably move 1.4 points.</div>
+  </div>
+</div>
+
+<p>Twenty-one milestones have been circling that gap. P821 is the first
+to state it as a number, and it can only do so because the forecast is
+calibrated — an uncalibrated model cannot tell you how often it clears
+a threshold.</p>
+
+<h2>One hard question becomes six easy ones</h2>
+<p>Rather than predict whether a breakout makes money, decompose it.
+Each node is estimated only on the subset that reached the previous
+one, so each has its own sample and its own calibration.</p>
+
+<figure>
+<svg viewBox="0 0 720 230" role="img" aria-label="The cascade: break 0.857, hold 0.853, 0.5R 0.630, 1R 0.540, 2R 0.283, 3R 0.318">
+  <line class="sv-ax" x1="150" y1="206" x2="700" y2="206"/>
+  <g>
+    <text class="sv-lab" x="142" y="26" text-anchor="end">BREAK</text>
+    <rect x="150" y="14" width="471" height="18" rx="3" fill="var(--have)"/>
+    <text class="sv-val" x="631" y="28">0.857 · leaves the range in 30 min</text>
+  </g>
+  <g>
+    <text class="sv-lab" x="142" y="58" text-anchor="end">HOLD</text>
+    <rect x="150" y="46" width="469" height="18" rx="3" fill="var(--have)"/>
+    <text class="sv-val" x="629" y="60">0.853 · no whipsaw</text>
+  </g>
+  <g>
+    <text class="sv-lab" x="142" y="90" text-anchor="end">0.5R</text>
+    <rect x="150" y="78" width="347" height="18" rx="3" fill="var(--mid)"/>
+    <text class="sv-val" x="507" y="92">0.630</text>
+  </g>
+  <g>
+    <text class="sv-lab" x="142" y="122" text-anchor="end">1R</text>
+    <rect x="150" y="110" width="297" height="18" rx="3" fill="var(--mid)"/>
+    <text class="sv-val" x="457" y="124">0.540</text>
+  </g>
+  <g>
+    <text class="sv-lab" x="142" y="154" text-anchor="end">2R</text>
+    <rect x="150" y="142" width="156" height="18" rx="3" fill="var(--need)"/>
+    <text class="sv-val" x="316" y="156">0.283</text>
+  </g>
+  <g>
+    <text class="sv-lab" x="142" y="186" text-anchor="end">3R</text>
+    <rect x="150" y="174" width="175" height="18" rx="3" fill="var(--need)"/>
+    <text class="sv-val" x="335" y="188">0.318 — higher than 2R</text>
+  </g>
+  <text class="sv-lab" x="150" y="224">each bar is P(node | the node above it)</text>
+</svg>
+<figcaption>The last two bars are the finding. <strong>P(3R | 2R) =
+0.318 exceeds P(2R | 1R) = 0.283</strong> — once a trade reaches two
+stops, reaching three is easier than reaching two was. It holds in all
+eleven years and all four asset classes, and it is invisible in an
+expectancy figure.</figcaption>
+</figure>
+
+<div class="note"><strong>Two node definitions were degenerate and the
+repairs are findings.</strong> "Does price leave the range at any time
+before the close" came back at <span class="num">0.9939</span> — over
+six and a half hours a thirty-minute range is almost always exited, so
+<strong>"no break" is not a state that exists</strong>. Half of all
+breaks happen in the first five-minute bar. And "survives its first
+retest" came back at <span class="num">0.9961</span>, because a stop at
+1.5 range widths is rarely reached before price revisits the edge. Both
+were only visible because a probability returned 0.99.</div>
+
+<h2>Information arrives through the auction, and never becomes enough</h2>
+<p>Sixteen variables a person actually watches, evaluated at nine clock
+times. Brier skill score against always predicting the base rate:</p>
+
+<table>
+<caption>Negative means worse than a constant</caption>
+<tr><th>Clock</th><th class="n">break</th><th class="n">hold</th><th class="n">0.5R</th><th class="n">1R</th></tr>
+<tr><td>08:00</td><td class="n">−0.0186</td><td class="n">−0.0031</td><td class="n">−0.0196</td><td class="n">−0.0171</td></tr>
+<tr><td>09:15</td><td class="n">−0.0214</td><td class="n">−0.0036</td><td class="n">−0.0189</td><td class="n">−0.0520</td></tr>
+<tr><td>09:30</td><td class="n">−0.0254</td><td class="n">−0.0043</td><td class="n">−0.0510</td><td class="n">−0.0046</td></tr>
+<tr><td>09:40</td><td class="n">−0.0087</td><td class="n">−0.0035</td><td class="n">−0.0138</td><td class="n">−0.0049</td></tr>
+<tr><td>09:45</td><td class="n">−0.0053</td><td class="n">−0.0037</td><td class="n">−0.0060</td><td class="n">−0.0031</td></tr>
+<tr><td><strong>10:00</strong></td><td class="n"><strong>−0.0042</strong></td><td class="n"><strong>+0.0002</strong></td><td class="n"><strong>−0.0061</strong></td><td class="n"><strong>−0.0006</strong></td></tr>
+</table>
+
+<p>Every cell negative but one — and the column is <strong>monotone</strong>.
+From 09:30 to 10:00, as each bar closes, skill improves at every node
+without exception. The probability genuinely evolves through the
+opening auction, and at the end of it the forecast still should not be
+traded.</p>
+
+<p>The <em>full</em> 77-feature causal set does better:
+<strong>five of six nodes beat their base rate</strong>, with expected
+calibration error between 1.0% and 4.2%. Well calibrated — and
+sharpness only 0.046 to 0.132, so the forecasts stay close to the base
+rate. Calibration without sharpness is not a result, which is why both
+are reported.</p>
+
+<h2>Most of the "states" are a ruler, not a reading</h2>
+<p>Twenty-six of thirty candidate dimensions move a cascade node past
+its permutation control, some by 0.25 on a base rate of 0.63. If that
+were information it would be the strongest result in the programme.</p>
+
+<p>It is mostly not. The cascade's R is <em>defined</em> as 1.5 opening-range
+widths, and the biggest "states" — range over ATR, range over its own
+median — are just <em>how wide is today's range</em>. Rebuilding the
+entire cascade with R set by a per-instrument constant, so the
+session's own width leaves the target:</p>
+
+<table>
+<caption>Spread at the 0.5R node, before and after removing the session's width from the target</caption>
+<tr><th>Dimension</th><th class="n">R = own width</th><th class="n">R = constant</th><th class="n">Change</th></tr>
+<tr><td>range efficiency</td><td class="n">0.254</td><td class="n">0.021</td><td class="n"><span class="tag no">−92%</span></td></tr>
+<tr><td>range expansion</td><td class="n">0.241</td><td class="n">0.017</td><td class="n"><span class="tag no">−93%</span></td></tr>
+<tr><td>participation</td><td class="n">0.111</td><td class="n">0.016</td><td class="n"><span class="tag no">−86%</span></td></tr>
+<tr><td>discovery efficiency</td><td class="n">0.140</td><td class="n">0.036</td><td class="n"><span class="tag no">−74%</span></td></tr>
+<tr><td><strong>volatility</strong></td><td class="n"><strong>0.011</strong></td><td class="n"><strong>0.223</strong></td><td class="n"><span class="tag ok">+1,930%</span></td></tr>
+</table>
+
+<div class="note"><strong>The last row inverts everything.</strong> With
+the stop scaled to today's range, volatility barely moves the cascade.
+With it fixed, volatility dominates. The range-width family of "states"
+was a <strong>volatility normaliser wearing different labels</strong> —
+and that is an endorsement of the structure, not a flaw in it. P820
+chose a 1.5-width stop because signal-to-friction peaked there; P821
+finds independently that scaling to the session's range is what makes
+the strategy volatility-neutral. The parameter was right for a reason
+nobody had measured.</div>
+
+<h3>And the states you can forecast are the ones that say nothing</h3>
+<table>
+<caption>Persistence from one session to the next, against chance</caption>
+<tr><th>Dimension</th><th class="n">Persistence</th><th class="n">If independent</th><th class="n">Excess</th><th>Survives the geometry control?</th></tr>
+<tr><td><strong>volatility</strong></td><td class="n">0.88–0.95</td><td class="n">0.31–0.36</td><td class="n"><strong>+0.56 to +0.61</strong></td><td><span class="tag no">no — it is the bet's scale</span></td></tr>
+<tr><td>range efficiency</td><td class="n">0.35–0.45</td><td class="n">0.33</td><td class="n">+0.02 to +0.12</td><td><span class="tag mid">partly</span></td></tr>
+<tr><td><strong>discovery efficiency</strong></td><td class="n">0.333–0.339</td><td class="n">0.332–0.335</td><td class="n"><strong>+0.001</strong></td><td><span class="tag ok">yes</span></td></tr>
+</table>
+
+<p><strong>The forecastable state carries no information; the
+informative state cannot be forecast.</strong> A regime model built on
+volatility would be extremely accurate and would be predicting the
+denominator of its own target.</p>
+
+<h2>Why does ORB exist? A mechanism proposed and refuted</h2>
+<p>Everything above suggests the range is a same-day volatility
+estimate and the rule's value is that it sizes to it. That is
+falsifiable: the range must beat the trailing average anyone could have
+computed yesterday.</p>
+
+<table>
+<caption>Forecasting the rest of the session, out of sample, 55,789 scored sessions</caption>
+<tr><th>Estimator available at 10:00</th><th class="n">IC</th></tr>
+<tr><td>the opening range alone</td><td class="n">+0.3244</td></tr>
+<tr><td><strong>the trailing 14-session ATR alone</strong></td><td class="n"><strong>+0.4565</strong></td></tr>
+<tr><td>both together</td><td class="n">+0.3870</td></tr>
+<tr><td>→ range <em>adds to</em> ATR</td><td class="n"><strong>−0.0695</strong></td></tr>
+</table>
+
+<p><strong>Refuted.</strong> The opening range is a <em>worse</em>
+volatility estimator than yesterday's trailing average, by thirteen
+points of IC, and adding it makes the forecast worse. The two correlate
+at ρ = +0.627, so 61% of the range's variation is not in the ATR — and
+that extra variation is noise.</p>
+
+<div class="note"><strong>Which yields the one actionable change in this
+milestone.</strong> Scale the stop to the trailing ATR rather than to
+the opening range: better forecast, known before the open rather than
+at 10:00, and not contaminated by same-day noise. That is a change to
+the sizing denominator — not a new entry rule, indicator or pattern,
+the three things this brief forbids.</div>
+
+<h2>The engine's own honesty check</h2>
+<p>Sessions sorted by the engine's expected net R, against what
+happened:</p>
+
+<figure>
+<svg viewBox="0 0 720 210" role="img" aria-label="Value curve: bottom deciles ordered and negative, top deciles flat">
+  <line class="sv-ax" x1="60" y1="120" x2="700" y2="120"/>
+  <text class="sv-lab" x="52" y="124" text-anchor="end">0</text>
+  <text class="sv-lab" x="52" y="36" text-anchor="end">+0.01</text>
+  <text class="sv-lab" x="52" y="196" text-anchor="end">−0.09</text>
+  <g fill="var(--need)">
+    <rect x="70" y="120" width="52" height="74" rx="2"/>
+    <rect x="134" y="120" width="52" height="52" rx="2"/>
+    <rect x="198" y="120" width="52" height="36" rx="2"/>
+    <rect x="262" y="120" width="52" height="18" rx="2"/>
+    <rect x="326" y="120" width="52" height="24" rx="2"/>
+    <rect x="390" y="120" width="52" height="29" rx="2"/>
+  </g>
+  <g fill="var(--have)">
+    <rect x="454" y="116" width="52" height="4" rx="2"/>
+    <rect x="518" y="117" width="52" height="3" rx="2"/>
+  </g>
+  <g fill="var(--need)">
+    <rect x="582" y="120" width="52" height="4" rx="2"/>
+    <rect x="646" y="120" width="52" height="14" rx="2"/>
+  </g>
+  <text class="sv-val" x="96"  y="206" text-anchor="middle">−.082</text>
+  <text class="sv-val" x="480" y="110" text-anchor="middle">+.005</text>
+  <text class="sv-val" x="672" y="146" text-anchor="middle">−.015</text>
+  <text class="sv-lab" x="96"  y="20" text-anchor="middle">WORST</text>
+  <text class="sv-lab" x="672" y="20" text-anchor="middle">BEST FORECAST</text>
+</svg>
+<figcaption>Realised net R by forecast decile. <strong>The bottom is
+ordered and real</strong> — decile 0 at −0.082 R, t = −6.91, rising
+monotonically through six deciles. <strong>The top is not</strong>: the
+best realised deciles are 6 and 7, and the engine's most favourable
+decile realises −0.015. The forecast is useful for avoiding and useless
+for selecting.</figcaption>
+</figure>
+
+<div class="verdict">
+  <p class="kicker">The engine's recommendation, on all 60,608 sessions</p>
+  <h2>NO TRADE</h2>
+  <p>Not a hedge and not a bug. Expected net R = 2·P(win) − 1 − cost;
+  the base win rate is <strong>0.5013</strong>, measured friction is
+  about <strong>0.030 R</strong>, so a session needs
+  <strong>P(win) &gt; 0.515</strong>. The calibrated forecast's
+  sharpness is 0.063 and it does not clear the bar.</p>
+  <div class="vgrid">
+    <div class="vrow"><div class="l">IT STATES ITS COMPETENCE</div><div class="b">Five nodes have measured skill; the sixth falls back to its base rate automatically. Nothing in twenty previous milestones could say which of its own numbers to believe.</div></div>
+    <div class="vrow"><div class="l">IT SEPARATES TWO SILENCES</div><div class="b">The bottom decile at −0.082 R (t −6.91) is knowledge. The top decile at −0.015 is an absence of knowledge. Only the cascade distinguishes them.</div></div>
+    <div class="vrow"><div class="l">IT SIZES THE GAP</div><div class="b">Not "the edge is small" — 51.5% needed against 50.1% observed, with sharpness 0.063. That is a specification for what a future finding must do.</div></div>
+  </div>
+</div>
+
+<h2>Refutation</h2>
+<table>
+<caption>Node skill against placebos, and the value curve against leave-one-out</caption>
+<tr><th>Attack</th><th class="n">Result</th><th>Verdict</th></tr>
+<tr><td>real 0.5R node skill</td><td class="n">+0.0552</td><td>—</td></tr>
+<tr><td>shuffled targets, 3 draws</td><td class="n">−0.024 to −0.007</td><td><span class="tag ok">survives</span></td></tr>
+<tr><td>shuffled features, 3 draws</td><td class="n">−0.011 to −0.007</td><td><span class="tag ok">survives</span></td></tr>
+<tr><td>eleven leave-one-year-out refits</td><td class="n">+0.053 to +0.075</td><td><span class="tag ok">survives</span></td></tr>
+<tr><td>without energy</td><td class="n">+0.0886</td><td><span class="tag ok">survives</span></td></tr>
+<tr><td>without metal</td><td class="n">+0.0785</td><td><span class="tag ok">survives</span></td></tr>
+<tr><td>without index</td><td class="n">+0.0614</td><td><span class="tag ok">survives</span></td></tr>
+<tr><td><strong>without FX</strong></td><td class="n"><strong>−0.0263</strong></td><td><span class="tag no">inverts</span></td></tr>
+</table>
+
+<p><strong>Remove FX and the ordering inverts.</strong> FX is 32,234 of
+the sessions — nearly half the panel and all ten of its deepest
+instruments. What looked like a panel-wide result is an FX result the
+other three classes do not contradict loudly enough to notice. That was
+invisible until the class was held out, and it is the most important
+limitation here.</p>
+
+<h2>Six defects, and three of them are the same one</h2>
+<table>
+<tr><th>Defect</th><th>Caught by</th></tr>
+<tr><td>two cascade nodes degenerate</td><td>P = 0.9939 and 0.9961</td></tr>
+<tr><td>the first repair made the <em>next</em> node degenerate</td><td>P = 0.9991</td></tr>
+<tr><td>realised outcome reconstructed from nodes, treating a whipsaw as an exit</td><td>−0.5 R per session that no trade would have taken</td></tr>
+<tr><td><span class="num">engine.py</span> shadowed P818's module</td><td>an ImportError on a symbol that does exist</td></tr>
+<tr><td><span class="num">pkill -f _p821final</span> matched its own parent shell</td><td>exit 144, the patch never applied</td></tr>
+<tr><td>targets normalised by the range, regressed on a predictor of the range</td><td>IC −0.158 and −0.267</td></tr>
+</table>
+
+<p>The first, second and sixth are <strong>a quantity appearing on both
+sides of a comparison</strong> — the error P819 found four times and
+P820 once. It is now the most reliable source of false findings in this
+programme, and the only defence that has ever worked is noticing that a
+number is too clean.</p>
+
+<footer>
+  <p>P821 · Project Aurum. Full evidence in
+  <span class="num">docs/evidence/p821/00-scpe.md</span>; thirteen
+  atlases in <span class="num">p821_atlas.json</span>; the engine in
+  <span class="num">apps/core/scripts/research/p821/scpe.py</span>.</p>
+  <p>71,802 sessions across 37 instruments, 2016–2026. Every probability
+  is out of sample on a rolling origin and isotonically recalibrated on
+  earlier blocks only.</p>
+</footer>
+</div>

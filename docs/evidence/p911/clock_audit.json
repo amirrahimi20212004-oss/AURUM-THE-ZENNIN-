@@ -1,0 +1,290 @@
+{
+ "US500|America/New_York|winter_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": -0.011,
+   "0": 0.987,
+   "60": 0.006
+  }
+ },
+ "US500|America/New_York|us_eu_gap_2015": {
+  "days": 13,
+  "corr_by_lag": {
+   "-60": 0.003,
+   "0": 0.963,
+   "60": 0.046
+  }
+ },
+ "US500|America/New_York|summer_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": 0.028,
+   "0": 0.951,
+   "60": 0.001
+  }
+ },
+ "US500|EST_fixed|winter_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": -0.011,
+   "0": 0.987,
+   "60": 0.006
+  }
+ },
+ "US500|EST_fixed|us_eu_gap_2015": {
+  "days": 11,
+  "corr_by_lag": {
+   "-60": 0.966,
+   "0": 0.021,
+   "60": 0.003
+  }
+ },
+ "US500|EST_fixed|summer_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": 0.94,
+   "0": 0.023,
+   "60": 0.003
+  }
+ },
+ "US500|EST_EU (London - 5h)|winter_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": -0.011,
+   "0": 0.987,
+   "60": 0.006
+  }
+ },
+ "US500|EST_EU (London - 5h)|us_eu_gap_2015": {
+  "days": 11,
+  "corr_by_lag": {
+   "-60": 0.966,
+   "0": 0.021,
+   "60": 0.003
+  }
+ },
+ "US500|EST_EU (London - 5h)|summer_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": 0.028,
+   "0": 0.951,
+   "60": 0.001
+  }
+ },
+ "US500|MEASURED (adopted)|winter_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": -0.011,
+   "0": 0.987,
+   "60": 0.006
+  }
+ },
+ "US500|MEASURED (adopted)|us_eu_gap_2015": {
+  "days": 13,
+  "corr_by_lag": {
+   "-60": 0.003,
+   "0": 0.963,
+   "60": 0.046
+  }
+ },
+ "US500|MEASURED (adopted)|summer_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": 0.028,
+   "0": 0.951,
+   "60": 0.001
+  }
+ },
+ "US100|America/New_York|winter_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": -0.014,
+   "0": 0.981,
+   "60": 0.005
+  }
+ },
+ "US100|America/New_York|us_eu_gap_2015": {
+  "days": 14,
+  "corr_by_lag": {
+   "-60": -0.017,
+   "0": 0.961,
+   "60": 0.032
+  }
+ },
+ "US100|America/New_York|summer_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": 0.025,
+   "0": 0.953,
+   "60": 0.005
+  }
+ },
+ "US100|EST_fixed|winter_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": -0.014,
+   "0": 0.981,
+   "60": 0.005
+  }
+ },
+ "US100|EST_fixed|us_eu_gap_2015": {
+  "days": 15,
+  "corr_by_lag": {
+   "-60": 0.964,
+   "0": -0.015,
+   "60": -0.007
+  }
+ },
+ "US100|EST_fixed|summer_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": 0.938,
+   "0": 0.021,
+   "60": 0.0
+  }
+ },
+ "US100|EST_EU (London - 5h)|winter_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": -0.014,
+   "0": 0.981,
+   "60": 0.005
+  }
+ },
+ "US100|EST_EU (London - 5h)|us_eu_gap_2015": {
+  "days": 15,
+  "corr_by_lag": {
+   "-60": 0.964,
+   "0": -0.015,
+   "60": -0.007
+  }
+ },
+ "US100|EST_EU (London - 5h)|summer_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": 0.025,
+   "0": 0.953,
+   "60": 0.005
+  }
+ },
+ "US100|MEASURED (adopted)|winter_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": -0.014,
+   "0": 0.981,
+   "60": 0.005
+  }
+ },
+ "US100|MEASURED (adopted)|us_eu_gap_2015": {
+  "days": 14,
+  "corr_by_lag": {
+   "-60": -0.017,
+   "0": 0.961,
+   "60": 0.032
+  }
+ },
+ "US100|MEASURED (adopted)|summer_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": 0.025,
+   "0": 0.953,
+   "60": 0.005
+  }
+ },
+ "GER40|America/New_York|winter_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": -0.015,
+   "0": 0.992,
+   "60": -0.02
+  }
+ },
+ "GER40|America/New_York|us_eu_gap_2015": {
+  "days": 15,
+  "corr_by_lag": {
+   "-60": 0.016,
+   "0": 0.984,
+   "60": 0.006
+  }
+ },
+ "GER40|America/New_York|summer_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": 0.012,
+   "0": 0.981,
+   "60": 0.011
+  }
+ },
+ "GER40|EST_fixed|winter_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": -0.015,
+   "0": 0.992,
+   "60": -0.02
+  }
+ },
+ "GER40|EST_fixed|us_eu_gap_2015": {
+  "days": 14,
+  "corr_by_lag": {
+   "-60": 0.989,
+   "0": 0.015,
+   "60": -0.009
+  }
+ },
+ "GER40|EST_fixed|summer_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": 0.983,
+   "0": 0.009,
+   "60": 0.026
+  }
+ },
+ "GER40|EST_EU (London - 5h)|winter_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": -0.015,
+   "0": 0.992,
+   "60": -0.02
+  }
+ },
+ "GER40|EST_EU (London - 5h)|us_eu_gap_2015": {
+  "days": 14,
+  "corr_by_lag": {
+   "-60": 0.989,
+   "0": 0.015,
+   "60": -0.009
+  }
+ },
+ "GER40|EST_EU (London - 5h)|summer_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": 0.012,
+   "0": 0.981,
+   "60": 0.011
+  }
+ },
+ "GER40|MEASURED (adopted)|winter_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": -0.015,
+   "0": 0.992,
+   "60": -0.02
+  }
+ },
+ "GER40|MEASURED (adopted)|us_eu_gap_2015": {
+  "days": 15,
+  "corr_by_lag": {
+   "-60": 0.016,
+   "0": 0.984,
+   "60": 0.006
+  }
+ },
+ "GER40|MEASURED (adopted)|summer_2015": {
+  "days": 25,
+  "corr_by_lag": {
+   "-60": 0.012,
+   "0": 0.981,
+   "60": 0.011
+  }
+ }
+}

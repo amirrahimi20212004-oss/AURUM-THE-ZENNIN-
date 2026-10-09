@@ -1,0 +1,98 @@
+{
+ "spring_gap_2021|America/New_York": {
+  "days": 10,
+  "corr_by_lag": {
+   "-60": 0.011,
+   "0": -0.022,
+   "60": 1.0
+  }
+ },
+ "spring_gap_2021|EST_fixed": {
+  "days": 10,
+  "corr_by_lag": {
+   "-60": -0.02,
+   "0": 1.0,
+   "60": -0.02
+  }
+ },
+ "spring_gap_2021|EST_EU (London-5h)": {
+  "days": 10,
+  "corr_by_lag": {
+   "-60": -0.02,
+   "0": 1.0,
+   "60": -0.02
+  }
+ },
+ "spring_gap_2021|MEASURED (P911 adopted)": {
+  "days": 10,
+  "corr_by_lag": {
+   "-60": -0.02,
+   "0": 1.0,
+   "60": -0.02
+  }
+ },
+ "spring_gap_2024|America/New_York": {
+  "days": 13,
+  "corr_by_lag": {
+   "-60": -0.04,
+   "0": 0.008,
+   "60": 1.0
+  }
+ },
+ "spring_gap_2024|EST_fixed": {
+  "days": 13,
+  "corr_by_lag": {
+   "-60": 0.001,
+   "0": 1.0,
+   "60": 0.007
+  }
+ },
+ "spring_gap_2024|EST_EU (London-5h)": {
+  "days": 13,
+  "corr_by_lag": {
+   "-60": 0.001,
+   "0": 1.0,
+   "60": 0.007
+  }
+ },
+ "spring_gap_2024|MEASURED (P911 adopted)": {
+  "days": 13,
+  "corr_by_lag": {
+   "-60": 0.001,
+   "0": 1.0,
+   "60": 0.007
+  }
+ },
+ "summer_2024|America/New_York": {
+  "days": 10,
+  "corr_by_lag": {
+   "-60": -0.013,
+   "0": 1.0,
+   "60": -0.009
+  }
+ },
+ "summer_2024|EST_fixed": {
+  "days": 10,
+  "corr_by_lag": {
+   "-60": 1.0,
+   "0": -0.013,
+   "60": 0.021
+  }
+ },
+ "summer_2024|EST_EU (London-5h)": {
+  "days": 10,
+  "corr_by_lag": {
+   "-60": -0.013,
+   "0": 1.0,
+   "60": -0.009
+  }
+ },
+ "summer_2024|MEASURED (P911 adopted)": {
+  "days": 10,
+  "corr_by_lag": {
+   "-60": -0.013,
+   "0": 1.0,
+   "60": -0.009
+  }
+ }
+}

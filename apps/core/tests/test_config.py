@@ -93,3 +93,16 @@ def test_get_settings_leaves_marketdata_credential_none_when_env_unset(
         assert settings.marketdata_oanda_account_token is None
     finally:
         get_settings.cache_clear()
+
+
+def test_default_marketdata_adapter_is_the_live_vendor_not_synthetic() -> None:
+    """A misconfigured deployment must fail closed on a missing key, never
+    fall back to synthetic data (P-11).
+
+    `"fixture"` serves test-only synthetic bars. When it was the default,
+    any deployment that forgot to set `AURUM_MARKETDATA_ADAPTER` produced
+    plausible-looking data from nowhere instead of an error — so this
+    default is a correctness property, not a preference, and is pinned
+    here so it cannot silently regress.
+    """
+    assert Settings().marketdata_adapter == "london_strategic_edge"

@@ -1,0 +1,460 @@
+{
+ "stage": "prehold",
+ "leakage_tests": "6 passed, 13 deselected in 6.59s",
+ "candidates": [
+  {
+   "candidate": "H1_OPEN_DRIFT",
+   "hypothesis": "sign of the first 5 minutes' mid return predicts the sign of the 09:35->15:55 return",
+   "rule": "d = sign(mid close of bar 4 - mid open of bar 0)",
+   "datasets": {
+    "primary": "HistData M1 SPXUSD+NSXUSD (hd_manifest.json)",
+    "transfer": "HistData M1 GRXEUR"
+   },
+   "code_version": {
+    "preregistration_commit": "5cbcaffc15e2e6386a0dcb20e69555679a3e7fb2",
+    "head_at_decision": "5cbcaffc15e2e6386a0dcb20e69555679a3e7fb2"
+   },
+   "sample_boundaries": {
+    "discovery": [
+     "2015-01-01",
+     "2019-12-31"
+    ],
+    "validation": [
+     "2020-01-01",
+     "2022-12-31"
+    ],
+    "holdout": [
+     "2023-01-01",
+     "2026-09-30"
+    ]
+   },
+   "cost_assumptions": {
+    "gross": {
+     "name": "gross",
+     "rt_bp": 0.0,
+     "stop_bp": 0.0
+    },
+    "optimistic": {
+     "name": "optimistic",
+     "rt_bp": 0.3,
+     "stop_bp": 0.0
+    },
+    "base": {
+     "name": "base",
+     "rt_bp": 1.0,
+     "stop_bp": 0.5
+    },
+    "conservative": {
+     "name": "conservative",
+     "rt_bp": NaN,
+     "stop_bp": 1.0
+    },
+    "conservative_rt_bp": {
+     "US500": 1.9,
+     "US100": 2.6,
+     "GER40": 0.9
+    }
+   },
+   "primary_metric": "pooled US500+US100 mean net R per trade, base costs",
+   "disc_val": {
+    "gross": {
+     "mean": 0.05023529549977592,
+     "se": 0.023165006788144076,
+     "t": 2.168585399486544,
+     "p": 0.015057087318746332,
+     "n": 3665,
+     "clusters": 1962
+    },
+    "optimistic": {
+     "mean": 0.04433109682658782,
+     "se": 0.023160585502234435,
+     "t": 1.9140749624965632,
+     "p": 0.027805289076479056,
+     "n": 3665,
+     "clusters": 1962
+    },
+    "base": {
+     "mean": 0.0251691258187153,
+     "se": 0.023168141507595632,
+     "t": 1.086367925129586,
+     "p": 0.13865812315444281,
+     "n": 3665,
+     "clusters": 1962
+    },
+    "conservative": {
+     "mean": -0.0002635312034941803,
+     "se": 0.023171537602798213,
+     "t": -0.011373056376817913,
+     "p": 0.5045370952363932,
+     "n": 3665,
+     "clusters": 1962
+    }
+   },
+   "disc_val_bootstrap_95": [
+    -0.014774227356813163,
+    0.06435725288562674
+   ],
+   "mde_80_disc_val": 0.05760700142370808,
+   "multiplicity": {
+    "method": "Holm over 3 primary tests per period, one-sided 0.05",
+    "discovery_adj_p": 0.47449871977068114,
+    "validation_adj_p": 0.928548095558657,
+    "not_corrected_for": "earlier Aurum searches (P818 9,450 / P828 1,936 / P834 236 cells)"
+   },
+   "negative_controls": {
+    "random_direction": {
+     "obs": 0.0251691258187153,
+     "p": 0.01098901098901099,
+     "null_mean": -0.01127761899314457,
+     "null_p95": 0.01629361846568225
+    },
+    "day_shift": {
+     "mean": -0.03180466294442204,
+     "se": 0.022476992219181785,
+     "t": -1.4149874962932119,
+     "p": 0.9214639189298166,
+     "n": 3596,
+     "clusters": 1947
+    },
+    "placebo_clock_1230": {
+     "mean": -0.013989528728370016,
+     "se": 0.01749288200680051,
+     "t": -0.7997269245245847,
+     "p": 0.7880654851175186,
+     "n": 3590,
+     "clusters": 1949
+    },
+    "transfer_GER40_base": {
+     "mean": 0.01188389183801809,
+     "se": 0.026517666528624674,
+     "t": 0.44814998428274005,
+     "p": 0.3270224781643406,
+     "n": 1739,
+     "clusters": 1739
+    }
+   },
+   "robustness": {
+    "perturbation_positive_share": 1.0,
+    "by_instrument": {
+     "US500": {
+      "mean": 0.01469823514371867,
+      "se": 0.02768461502019102,
+      "t": 0.5309170863672444,
+      "p": 0.2977381184501642,
+      "n": 1709,
+      "clusters": 1709
+     },
+     "US100": {
+      "mean": 0.034317772119108705,
+      "se": 0.02588923551111725,
+      "t": 1.325561432834589,
+      "p": 0.09249250405234055,
+      "n": 1956,
+      "clusters": 1956
+     }
+    },
+    "mean_ex_top1pct": -0.02160095665907038
+   },
+   "status": "INCONCLUSIVE",
+   "reason": "positive point estimate but discovery or validation fails Holm; the 95% interval still admits +0.02 R"
+  },
+  {
+   "candidate": "H2_EXT_REVERT",
+   "hypothesis": "after a 90-minute move >= 1.5 x its own 20-session mean size, price retraces toward the open",
+   "rule": "x = mid close bar 89 - mid open bar 0; fire if |x| >= 1.5 x M20 (mean |x| of the 20 prior sessions); d = -sign(x)",
+   "datasets": {
+    "primary": "HistData M1 SPXUSD+NSXUSD (hd_manifest.json)",
+    "transfer": "HistData M1 GRXEUR"
+   },
+   "code_version": {
+    "preregistration_commit": "5cbcaffc15e2e6386a0dcb20e69555679a3e7fb2",
+    "head_at_decision": "5cbcaffc15e2e6386a0dcb20e69555679a3e7fb2"
+   },
+   "sample_boundaries": {
+    "discovery": [
+     "2015-01-01",
+     "2019-12-31"
+    ],
+    "validation": [
+     "2020-01-01",
+     "2022-12-31"
+    ],
+    "holdout": [
+     "2023-01-01",
+     "2026-09-30"
+    ]
+   },
+   "cost_assumptions": {
+    "gross": {
+     "name": "gross",
+     "rt_bp": 0.0,
+     "stop_bp": 0.0
+    },
+    "optimistic": {
+     "name": "optimistic",
+     "rt_bp": 0.3,
+     "stop_bp": 0.0
+    },
+    "base": {
+     "name": "base",
+     "rt_bp": 1.0,
+     "stop_bp": 0.5
+    },
+    "conservative": {
+     "name": "conservative",
+     "rt_bp": NaN,
+     "stop_bp": 1.0
+    },
+    "conservative_rt_bp": {
+     "US500": 1.9,
+     "US100": 2.6,
+     "GER40": 0.9
+    }
+   },
+   "primary_metric": "pooled US500+US100 mean net R per trade, base costs",
+   "disc_val": {
+    "gross": {
+     "mean": -0.08119582835073808,
+     "se": 0.03978859619068326,
+     "t": -2.0406809016737957,
+     "p": 0.9793587225548637,
+     "n": 873,
+     "clusters": 601
+    },
+    "optimistic": {
+     "mean": -0.08742520868366621,
+     "se": 0.039796770978107576,
+     "t": -2.1967915118480166,
+     "p": 0.9859823302166659,
+     "n": 873,
+     "clusters": 601
+    },
+    "base": {
+     "mean": -0.10315458110736266,
+     "se": 0.03984722047452555,
+     "t": -2.588752236139273,
+     "p": 0.995183781367369,
+     "n": 873,
+     "clusters": 601
+    },
+    "conservative": {
+     "mean": -0.12639032168710143,
+     "se": 0.039840581480914995,
+     "t": -3.172401531028023,
+     "p": 0.9992440809065285,
+     "n": 873,
+     "clusters": 601
+    }
+   },
+   "disc_val_bootstrap_95": [
+    -0.17912138304951103,
+    -0.0249755449969216
+   ],
+   "mde_80_disc_val": 0.09907911197168037,
+   "multiplicity": {
+    "method": "Holm over 3 primary tests per period, one-sided 0.05",
+    "discovery_adj_p": 1.0,
+    "validation_adj_p": 1.0,
+    "not_corrected_for": "earlier Aurum searches (P818 9,450 / P828 1,936 / P834 236 cells)"
+   },
+   "negative_controls": {
+    "random_direction": {
+     "obs": -0.10315458110736266,
+     "p": 0.998001998001998,
+     "null_mean": -0.011554307378179238,
+     "null_p95": 0.03963464847510963
+    },
+    "day_shift": {
+     "mean": 0.02112114136266896,
+     "se": 0.036602425978275024,
+     "t": 0.5770421166948111,
+     "p": 0.2819555023620345,
+     "n": 856,
+     "clusters": 593
+    },
+    "placebo_clock_1230": null,
+    "transfer_GER40_base": {
+     "mean": -0.01911753384509299,
+     "se": 0.04423500991505467,
+     "t": -0.43218106838462916,
+     "p": 0.6671950911325949,
+     "n": 419,
+     "clusters": 419
+    }
+   },
+   "robustness": {
+    "perturbation_positive_share": 0.0,
+    "by_instrument": {
+     "US500": {
+      "mean": -0.07823961106093832,
+      "se": 0.04798203174148364,
+      "t": -1.6306022946772178,
+      "p": 0.9485128676618193,
+      "n": 400,
+      "clusters": 400
+     },
+     "US100": {
+      "mean": -0.12422432321850382,
+      "se": 0.04191430858339467,
+      "t": -2.9637688755223364,
+      "p": 0.9984805177854978,
+      "n": 473,
+      "clusters": 473
+     }
+    },
+    "mean_ex_top1pct": -0.12753004119105232
+   },
+   "status": "REJECTED",
+   "reason": "pooled discovery+validation net mean <= 0"
+  },
+  {
+   "candidate": "H3_PD_REJECT",
+   "hypothesis": "a break of the prior session's high (low) between 10:00 and 13:00 that closes back inside within 30 minutes is followed by movement away from the level",
+   "rule": "armed if bar 30 opens inside the prior range; break = first bar with mid high > PDH (mid low < PDL); reject = first bar within 30 bars after the break whose mid close is back inside; both sides in one bar = no trade",
+   "datasets": {
+    "primary": "HistData M1 SPXUSD+NSXUSD (hd_manifest.json)",
+    "transfer": "HistData M1 GRXEUR"
+   },
+   "code_version": {
+    "preregistration_commit": "5cbcaffc15e2e6386a0dcb20e69555679a3e7fb2",
+    "head_at_decision": "5cbcaffc15e2e6386a0dcb20e69555679a3e7fb2"
+   },
+   "sample_boundaries": {
+    "discovery": [
+     "2015-01-01",
+     "2019-12-31"
+    ],
+    "validation": [
+     "2020-01-01",
+     "2022-12-31"
+    ],
+    "holdout": [
+     "2023-01-01",
+     "2026-09-30"
+    ]
+   },
+   "cost_assumptions": {
+    "gross": {
+     "name": "gross",
+     "rt_bp": 0.0,
+     "stop_bp": 0.0
+    },
+    "optimistic": {
+     "name": "optimistic",
+     "rt_bp": 0.3,
+     "stop_bp": 0.0
+    },
+    "base": {
+     "name": "base",
+     "rt_bp": 1.0,
+     "stop_bp": 0.5
+    },
+    "conservative": {
+     "name": "conservative",
+     "rt_bp": NaN,
+     "stop_bp": 1.0
+    },
+    "conservative_rt_bp": {
+     "US500": 1.9,
+     "US100": 2.6,
+     "GER40": 0.9
+    }
+   },
+   "primary_metric": "pooled US500+US100 mean net R per trade, base costs",
+   "disc_val": {
+    "gross": {
+     "mean": 0.02512795656956502,
+     "se": 0.06306825402617335,
+     "t": 0.3984248011549029,
+     "p": 0.34515853964190657,
+     "n": 1022,
+     "clusters": 790
+    },
+    "optimistic": {
+     "mean": 0.01101717045307959,
+     "se": 0.06253103766587344,
+     "t": 0.1761872322021653,
+     "p": 0.4300734255548073,
+     "n": 1022,
+     "clusters": 790
+    },
+    "base": {
+     "mean": -0.0351720630369816,
+     "se": 0.061590356210179734,
+     "t": -0.5710644523138562,
+     "p": 0.7160220230569453,
+     "n": 1022,
+     "clusters": 790
+    },
+    "conservative": {
+     "mean": -0.10330174046302162,
+     "se": 0.05979231717043475,
+     "t": -1.7276758177570812,
+     "p": 0.9579768193030987,
+     "n": 1022,
+     "clusters": 790
+    }
+   },
+   "disc_val_bootstrap_95": [
+    -0.15237510705898455,
+    0.09052516024731558
+   ],
+   "mde_80_disc_val": 0.15314287236735388,
+   "multiplicity": {
+    "method": "Holm over 3 primary tests per period, one-sided 0.05",
+    "discovery_adj_p": 1.0,
+    "validation_adj_p": 1.0,
+    "not_corrected_for": "earlier Aurum searches (P818 9,450 / P828 1,936 / P834 236 cells)"
+   },
+   "negative_controls": {
+    "random_direction": {
+     "obs": -0.0351720630369816,
+     "p": 0.17382617382617382,
+     "null_mean": -0.0772139811826355,
+     "null_p95": -0.005007756418827198
+    },
+    "day_shift": {
+     "mean": -0.03446405166822103,
+     "se": 0.057111906285634645,
+     "t": -0.6034477556370723,
+     "p": 0.7268945694852006,
+     "n": 1006,
+     "clusters": 780
+    },
+    "placebo_clock_1230": null,
+    "transfer_GER40_base": {
+     "mean": 0.03618046432145383,
+     "se": 0.08656699191818108,
+     "t": 0.41794757470202787,
+     "p": 0.33799272388076684,
+     "n": 431,
+     "clusters": 431
+    }
+   },
+   "robustness": {
+    "perturbation_positive_share": 0.1111111111111111,
+    "by_instrument": {
+     "US500": {
+      "mean": -0.05579713126408316,
+      "se": 0.08313297533854437,
+      "t": -0.6711792888063874,
+      "p": 0.7489468394992523,
+      "n": 437,
+      "clusters": 437
+     },
+     "US100": {
+      "mean": -0.019764960788702473,
+      "se": 0.0788689942035574,
+      "t": -0.2506049555759514,
+      "p": 0.5989402250141751,
+      "n": 585,
+      "clusters": 585
+     }
+    },
+    "mean_ex_top1pct": -0.12926972825707908
+   },
+   "status": "REJECTED",
+   "reason": "pooled discovery+validation net mean <= 0"
+  }
+ ]
+}

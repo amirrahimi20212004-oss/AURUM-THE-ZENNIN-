@@ -1,0 +1,578 @@
+{
+ "fabricated_sets": 40,
+ "alpha": "0.05",
+ "real_events_in_window": 88,
+ "instruments": {
+  "EUR/USD": {
+   "attempted": 23,
+   "measured": 23,
+   "significant_reference_horizon": 0,
+   "false_positive_rate": "0.0000",
+   "expected_rate": "0.05",
+   "events_per_set": 30,
+   "candidate_times": 60,
+   "mean_distinct_events_per_set": "27.39",
+   "statuses": {
+    "DEAD": 23
+   },
+   "outcomes": [
+    {
+     "set": 0,
+     "events": 30,
+     "control_days": 127,
+     "status": "DEAD",
+     "reference_p": "0.97656",
+     "reference_excess_ratio": "0.2455",
+     "significant": false
+    },
+    {
+     "set": 3,
+     "events": 29,
+     "control_days": 155,
+     "status": "DEAD",
+     "reference_p": "1.00000",
+     "reference_excess_ratio": "0.2955",
+     "significant": false
+    },
+    {
+     "set": 4,
+     "events": 30,
+     "control_days": 165,
+     "status": "DEAD",
+     "reference_p": "0.96386",
+     "reference_excess_ratio": "0.3344",
+     "significant": false
+    },
+    {
+     "set": 6,
+     "events": 30,
+     "control_days": 175,
+     "status": "DEAD",
+     "reference_p": "0.97727",
+     "reference_excess_ratio": "0.3567",
+     "significant": false
+    },
+    {
+     "set": 8,
+     "events": 20,
+     "control_days": 188,
+     "status": "DEAD",
+     "reference_p": "0.82011",
+     "reference_excess_ratio": "0.4917",
+     "significant": false
+    },
+    {
+     "set": 11,
+     "events": 29,
+     "control_days": 154,
+     "status": "DEAD",
+     "reference_p": "0.93548",
+     "reference_excess_ratio": "0.4264",
+     "significant": false
+    },
+    {
+     "set": 12,
+     "events": 30,
+     "control_days": 180,
+     "status": "DEAD",
+     "reference_p": "0.91713",
+     "reference_excess_ratio": "0.4511",
+     "significant": false
+    },
+    {
+     "set": 13,
+     "events": 20,
+     "control_days": 188,
+     "status": "DEAD",
+     "reference_p": "0.82011",
+     "reference_excess_ratio": "0.4917",
+     "significant": false
+    },
+    {
+     "set": 15,
+     "events": 29,
+     "control_days": 163,
+     "status": "DEAD",
+     "reference_p": "0.97561",
+     "reference_excess_ratio": "0.3394",
+     "significant": false
+    },
+    {
+     "set": 17,
+     "events": 29,
+     "control_days": 155,
+     "status": "DEAD",
+     "reference_p": "1.00000",
+     "reference_excess_ratio": "0.2955",
+     "significant": false
+    },
+    {
+     "set": 18,
+     "events": 20,
+     "control_days": 188,
+     "status": "DEAD",
+     "reference_p": "0.82011",
+     "reference_excess_ratio": "0.4917",
+     "significant": false
+    },
+    {
+     "set": 20,
+     "events": 29,
+     "control_days": 162,
+     "status": "DEAD",
+     "reference_p": "0.96319",
+     "reference_excess_ratio": "0.3772",
+     "significant": false
+    },
+    {
+     "set": 22,
+     "events": 29,
+     "control_days": 160,
+     "status": "DEAD",
+     "reference_p": "0.92547",
+     "reference_excess_ratio": "0.4268",
+     "significant": false
+    },
+    {
+     "set": 24,
+     "events": 20,
+     "control_days": 188,
+     "status": "DEAD",
+     "reference_p": "0.82011",
+     "reference_excess_ratio": "0.4917",
+     "significant": false
+    },
+    {
+     "set": 25,
+     "events": 29,
+     "control_days": 155,
+     "status": "DEAD",
+     "reference_p": "1.00000",
+     "reference_excess_ratio": "0.2955",
+     "significant": false
+    },
+    {
+     "set": 27,
+     "events": 29,
+     "control_days": 172,
+     "status": "DEAD",
+     "reference_p": "0.93642",
+     "reference_excess_ratio": "0.3954",
+     "significant": false
+    },
+    {
+     "set": 29,
+     "events": 20,
+     "control_days": 188,
+     "status": "DEAD",
+     "reference_p": "0.82011",
+     "reference_excess_ratio": "0.4917",
+     "significant": false
+    },
+    {
+     "set": 30,
+     "events": 30,
+     "control_days": 180,
+     "status": "DEAD",
+     "reference_p": "0.91713",
+     "reference_excess_ratio": "0.4511",
+     "significant": false
+    },
+    {
+     "set": 31,
+     "events": 30,
+     "control_days": 181,
+     "status": "DEAD",
+     "reference_p": "0.97253",
+     "reference_excess_ratio": "0.3253",
+     "significant": false
+    },
+    {
+     "set": 34,
+     "events": 20,
+     "control_days": 188,
+     "status": "DEAD",
+     "reference_p": "0.82011",
+     "reference_excess_ratio": "0.4917",
+     "significant": false
+    },
+    {
+     "set": 36,
+     "events": 30,
+     "control_days": 182,
+     "status": "DEAD",
+     "reference_p": "0.96721",
+     "reference_excess_ratio": "0.3795",
+     "significant": false
+    },
+    {
+     "set": 38,
+     "events": 30,
+     "control_days": 155,
+     "status": "DEAD",
+     "reference_p": "0.99359",
+     "reference_excess_ratio": "0.2683",
+     "significant": false
+    },
+    {
+     "set": 39,
+     "events": 29,
+     "control_days": 155,
+     "status": "DEAD",
+     "reference_p": "1.00000",
+     "reference_excess_ratio": "0.2955",
+     "significant": false
+    }
+   ]
+  },
+  "BTC/USD": {
+   "attempted": 37,
+   "measured": 37,
+   "significant_reference_horizon": 0,
+   "false_positive_rate": "0.0000",
+   "expected_rate": "0.05",
+   "events_per_set": 30,
+   "candidate_times": 121,
+   "mean_distinct_events_per_set": "30.00",
+   "statuses": {
+    "DEAD": 37
+   },
+   "outcomes": [
+    {
+     "set": 0,
+     "events": 30,
+     "control_days": 117,
+     "status": "DEAD",
+     "reference_p": "1.00000",
+     "reference_excess_ratio": "0.3193",
+     "significant": false
+    },
+    {
+     "set": 1,
+     "events": 30,
+     "control_days": 199,
+     "status": "DEAD",
+     "reference_p": "0.86500",
+     "reference_excess_ratio": "0.6021",
+     "significant": false
+    },
+    {
+     "set": 2,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.98010",
+     "reference_excess_ratio": "0.4438",
+     "significant": false
+    },
+    {
+     "set": 4,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.78607",
+     "reference_excess_ratio": "0.7218",
+     "significant": false
+    },
+    {
+     "set": 5,
+     "events": 29,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.96020",
+     "reference_excess_ratio": "0.5049",
+     "significant": false
+    },
+    {
+     "set": 6,
+     "events": 29,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.87562",
+     "reference_excess_ratio": "0.5847",
+     "significant": false
+    },
+    {
+     "set": 7,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.66667",
+     "reference_excess_ratio": "0.8142",
+     "significant": false
+    },
+    {
+     "set": 8,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.94527",
+     "reference_excess_ratio": "0.5484",
+     "significant": false
+    },
+    {
+     "set": 9,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.90050",
+     "reference_excess_ratio": "0.6218",
+     "significant": false
+    },
+    {
+     "set": 10,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.96517",
+     "reference_excess_ratio": "0.4752",
+     "significant": false
+    },
+    {
+     "set": 11,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.86070",
+     "reference_excess_ratio": "0.6472",
+     "significant": false
+    },
+    {
+     "set": 12,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "1.00000",
+     "reference_excess_ratio": "0.3311",
+     "significant": false
+    },
+    {
+     "set": 13,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.87562",
+     "reference_excess_ratio": "0.6097",
+     "significant": false
+    },
+    {
+     "set": 15,
+     "events": 30,
+     "control_days": 199,
+     "status": "DEAD",
+     "reference_p": "0.80500",
+     "reference_excess_ratio": "0.7174",
+     "significant": false
+    },
+    {
+     "set": 16,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.97512",
+     "reference_excess_ratio": "0.4693",
+     "significant": false
+    },
+    {
+     "set": 17,
+     "events": 30,
+     "control_days": 173,
+     "status": "DEAD",
+     "reference_p": "0.88506",
+     "reference_excess_ratio": "0.6666",
+     "significant": false
+    },
+    {
+     "set": 18,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.82587",
+     "reference_excess_ratio": "0.7023",
+     "significant": false
+    },
+    {
+     "set": 19,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.79602",
+     "reference_excess_ratio": "0.7228",
+     "significant": false
+    },
+    {
+     "set": 20,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "1.00000",
+     "reference_excess_ratio": "0.4150",
+     "significant": false
+    },
+    {
+     "set": 21,
+     "events": 29,
+     "control_days": 199,
+     "status": "DEAD",
+     "reference_p": "0.99000",
+     "reference_excess_ratio": "0.4196",
+     "significant": false
+    },
+    {
+     "set": 22,
+     "events": 29,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.95522",
+     "reference_excess_ratio": "0.4771",
+     "significant": false
+    },
+    {
+     "set": 23,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.97512",
+     "reference_excess_ratio": "0.4796",
+     "significant": false
+    },
+    {
+     "set": 24,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "1.00000",
+     "reference_excess_ratio": "0.4001",
+     "significant": false
+    },
+    {
+     "set": 25,
+     "events": 30,
+     "control_days": 199,
+     "status": "DEAD",
+     "reference_p": "0.90000",
+     "reference_excess_ratio": "0.5532",
+     "significant": false
+    },
+    {
+     "set": 26,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.80100",
+     "reference_excess_ratio": "0.6957",
+     "significant": false
+    },
+    {
+     "set": 27,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.87562",
+     "reference_excess_ratio": "0.6352",
+     "significant": false
+    },
+    {
+     "set": 29,
+     "events": 29,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.99502",
+     "reference_excess_ratio": "0.3951",
+     "significant": false
+    },
+    {
+     "set": 30,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.99502",
+     "reference_excess_ratio": "0.3790",
+     "significant": false
+    },
+    {
+     "set": 31,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.94527",
+     "reference_excess_ratio": "0.5354",
+     "significant": false
+    },
+    {
+     "set": 32,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.99005",
+     "reference_excess_ratio": "0.4177",
+     "significant": false
+    },
+    {
+     "set": 33,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.66169",
+     "reference_excess_ratio": "0.8175",
+     "significant": false
+    },
+    {
+     "set": 34,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.92537",
+     "reference_excess_ratio": "0.5746",
+     "significant": false
+    },
+    {
+     "set": 35,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.97512",
+     "reference_excess_ratio": "0.4961",
+     "significant": false
+    },
+    {
+     "set": 36,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.98507",
+     "reference_excess_ratio": "0.4465",
+     "significant": false
+    },
+    {
+     "set": 37,
+     "events": 30,
+     "control_days": 198,
+     "status": "DEAD",
+     "reference_p": "0.96985",
+     "reference_excess_ratio": "0.4930",
+     "significant": false
+    },
+    {
+     "set": 38,
+     "events": 30,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.98010",
+     "reference_excess_ratio": "0.4962",
+     "significant": false
+    },
+    {
+     "set": 39,
+     "events": 29,
+     "control_days": 200,
+     "status": "DEAD",
+     "reference_p": "0.80100",
+     "reference_excess_ratio": "0.7079",
+     "significant": false
+    }
+   ]
+  }
+ },
+ "seconds": 149.3
+}

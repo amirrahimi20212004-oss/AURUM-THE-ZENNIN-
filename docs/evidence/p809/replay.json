@@ -1,0 +1,38 @@
+{
+  "measured": {
+    "wide_r": 0.077996,
+    "narrow_r": -0.15735,
+    "gap": 0.235345
+  },
+  "note": "No theorem fixes the drift-removed replay at zero: a real path with its mean taken out is not a martingale. Its distance from zero is the combined effect of real path shape, real recovery structure and real intrabar range, and it is reported as a measurement rather than as a bias.",
+  "rows": [
+    {
+      "name": "own path, own geometry (the gate)",
+      "wide_r": 0.077996,
+      "narrow_r": -0.15735,
+      "gap": 0.235345,
+      "error_vs_tape_wide": 0.0,
+      "error_vs_tape_narrow": 0.0,
+      "reproduces_the_tape": true,
+      "seconds": 0.0
+    },
+    {
+      "name": "real paths, measured drift",
+      "wide_r": -0.714527,
+      "narrow_r": -0.409803,
+      "gap": -0.304724,
+      "narrow_p_target": 0.052458,
+      "narrow_p_close": 0.011396,
+      "seconds": 1.4
+    },
+    {
+      "name": "real paths, drift removed",
+      "wide_r": -0.773896,
+      "narrow_r": -0.391588,
+      "gap": -0.382308,
+      "narrow_p_target": 0.054079,
+      "narrow_p_close": 0.013542,
+      "seconds": 1.3
+    }
+  ]
+}

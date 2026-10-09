@@ -1,0 +1,72 @@
+{
+ "table": {
+  "best|stop4|w0.5": 0.0732,
+  "best|stop4|w0.7": 0.0639,
+  "best|stop8|w0.5": 0.0366,
+  "best|stop8|w0.7": 0.032,
+  "best|stop12|w0.5": 0.0244,
+  "best|stop12|w0.7": 0.0213,
+  "best|stop20|w0.5": 0.0146,
+  "best|stop20|w0.7": 0.0128,
+  "best|stop40|w0.5": 0.0073,
+  "best|stop40|w0.7": 0.0064,
+  "base|stop4|w0.5": 0.1838,
+  "base|stop4|w0.7": 0.1631,
+  "base|stop8|w0.5": 0.0919,
+  "base|stop8|w0.7": 0.0815,
+  "base|stop12|w0.5": 0.0613,
+  "base|stop12|w0.7": 0.0544,
+  "base|stop20|w0.5": 0.0368,
+  "base|stop20|w0.7": 0.0326,
+  "base|stop40|w0.5": 0.0184,
+  "base|stop40|w0.7": 0.0163,
+  "worst|stop4|w0.5": 0.4445,
+  "worst|stop4|w0.7": 0.3654,
+  "worst|stop8|w0.5": 0.2223,
+  "worst|stop8|w0.7": 0.1827,
+  "worst|stop12|w0.5": 0.1482,
+  "worst|stop12|w0.7": 0.1218,
+  "worst|stop20|w0.5": 0.0889,
+  "worst|stop20|w0.7": 0.0731,
+  "worst|stop40|w0.5": 0.0445,
+  "worst|stop40|w0.7": 0.0365
+ },
+ "scenario": {
+  "best": [
+   0.01,
+   0.03
+  ],
+  "base": [
+   0.04,
+   0.08
+  ],
+  "worst": [
+   0.08,
+   0.14
+  ],
+  "catastrophic": [
+   0.12,
+   0.22
+  ]
+ },
+ "cases": {
+  "best": {
+   "comm": 1.0,
+   "entry": 0.0,
+   "loser": 0.9282000000000001,
+   "winner": 0.0
+  },
+  "base": {
+   "comm": 1.22,
+   "entry": 1.0429250000000003,
+   "loser": 2.4524500000000007,
+   "winner": 0.375
+  },
+  "worst": {
+   "comm": 1.6,
+   "entry": 2.2929250000000003,
+   "loser": 8.951475,
+   "winner": 1.0429250000000003
+  }
+ }
+}

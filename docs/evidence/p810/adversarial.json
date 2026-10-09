@@ -1,0 +1,390 @@
+{
+  "publication_split": {
+    "gross": {
+      "before_the_paper_window": {
+        "n": 1864,
+        "mean": 0.092933,
+        "sd": 2.5219,
+        "se": 0.058412,
+        "t": 1.591,
+        "p": 0.111609,
+        "ci95": [
+          -0.01537,
+          0.208817
+        ],
+        "ci90": [
+          -0.001289,
+          0.190636
+        ],
+        "win_rate": 0.2124,
+        "mean_win": 4.1209,
+        "mean_loss": -0.9936,
+        "payoff_ratio": 4.1473,
+        "profit_factor": 1.1188,
+        "label": "< 2016-01-01"
+      },
+      "the_paper_window": {
+        "n": 1764,
+        "mean": 0.14287,
+        "sd": 2.4746,
+        "se": 0.058919,
+        "t": 2.425,
+        "p": 0.015315,
+        "ci95": [
+          0.026346,
+          0.26251
+        ],
+        "ci90": [
+          0.044619,
+          0.240796
+        ],
+        "win_rate": 0.2336,
+        "mean_win": 3.8667,
+        "mean_loss": -0.9919,
+        "payoff_ratio": 3.8983,
+        "profit_factor": 1.1879,
+        "label": "2016-01-01..2023-02-17"
+      },
+      "after_the_paper_window": {
+        "n": 888,
+        "mean": 0.084145,
+        "sd": 2.358,
+        "se": 0.079131,
+        "t": 1.063,
+        "p": 0.287617,
+        "ci95": [
+          -0.070058,
+          0.240799
+        ],
+        "ci90": [
+          -0.041209,
+          0.213189
+        ],
+        "win_rate": 0.2444,
+        "mean_win": 3.4221,
+        "mean_loss": -0.9954,
+        "payoff_ratio": 3.4381,
+        "profit_factor": 1.1119,
+        "label": "> 2023-02-17"
+      },
+      "all_instruments_after": {
+        "n": 13058,
+        "mean": 0.017258,
+        "sd": 2.2171,
+        "se": 0.019402,
+        "t": 0.889,
+        "p": 0.373739,
+        "ci95": [
+          -0.02218,
+          0.055975
+        ],
+        "ci90": [
+          -0.014178,
+          0.048504
+        ],
+        "win_rate": 0.2485,
+        "mean_win": 3.0206,
+        "mean_loss": -0.9759,
+        "payoff_ratio": 3.0952,
+        "profit_factor": 1.0235,
+        "label": "pooled, post-publication"
+      },
+      "all_instruments_before": {
+        "n": 22966,
+        "mean": 0.099259,
+        "sd": 2.5197,
+        "se": 0.016626,
+        "t": 5.97,
+        "p": 0.0,
+        "ci95": [
+          0.068209,
+          0.131276
+        ],
+        "ci90": [
+          0.07288,
+          0.126048
+        ],
+        "win_rate": 0.2205,
+        "mean_win": 3.9339,
+        "mean_loss": -0.9852,
+        "payoff_ratio": 3.9931,
+        "profit_factor": 1.1292,
+        "label": "pooled, pre-publication"
+      }
+    },
+    "at_paper_cost": {
+      "before_the_paper_window": {
+        "n": 1864,
+        "mean": 0.08249,
+        "sd": 2.5217,
+        "se": 0.058408,
+        "t": 1.412,
+        "p": 0.157856,
+        "ci95": [
+          -0.026008,
+          0.198406
+        ],
+        "ci90": [
+          -0.011739,
+          0.180252
+        ],
+        "win_rate": 0.2124,
+        "mean_win": 4.1122,
+        "mean_loss": -1.0045,
+        "payoff_ratio": 4.0936,
+        "profit_factor": 1.1043,
+        "label": "< 2016-01-01"
+      },
+      "the_paper_window": {
+        "n": 1764,
+        "mean": 0.139155,
+        "sd": 2.4745,
+        "se": 0.058916,
+        "t": 2.362,
+        "p": 0.01818,
+        "ci95": [
+          0.022749,
+          0.258855
+        ],
+        "ci90": [
+          0.041024,
+          0.237136
+        ],
+        "win_rate": 0.2336,
+        "mean_win": 3.8634,
+        "mean_loss": -0.9957,
+        "payoff_ratio": 3.8799,
+        "profit_factor": 1.1823,
+        "label": "2016-01-01..2023-02-17"
+      },
+      "after_the_paper_window": {
+        "n": 888,
+        "mean": 0.082924,
+        "sd": 2.358,
+        "se": 0.079131,
+        "t": 1.048,
+        "p": 0.294666,
+        "ci95": [
+          -0.071283,
+          0.239583
+        ],
+        "ci90": [
+          -0.042441,
+          0.212023
+        ],
+        "win_rate": 0.2444,
+        "mean_win": 3.4212,
+        "mean_loss": -0.9967,
+        "payoff_ratio": 3.4326,
+        "profit_factor": 1.1101,
+        "label": "> 2023-02-17"
+      },
+      "all_instruments_after": {
+        "n": 13058,
+        "mean": 0.010274,
+        "sd": 2.2173,
+        "se": 0.019404,
+        "t": 0.529,
+        "p": 0.596476,
+        "ci95": [
+          -0.029147,
+          0.048924
+        ],
+        "ci90": [
+          -0.021151,
+          0.041538
+        ],
+        "win_rate": 0.2485,
+        "mean_win": 3.0151,
+        "mean_loss": -0.9834,
+        "payoff_ratio": 3.0661,
+        "profit_factor": 1.0139,
+        "label": "pooled, post-publication"
+      },
+      "all_instruments_before": {
+        "n": 22966,
+        "mean": 0.085907,
+        "sd": 2.5196,
+        "se": 0.016626,
+        "t": 5.167,
+        "p": 0.0,
+        "ci95": [
+          0.054863,
+          0.11779
+        ],
+        "ci90": [
+          0.05951,
+          0.112848
+        ],
+        "win_rate": 0.2204,
+        "mean_win": 3.9238,
+        "mean_loss": -0.9989,
+        "payoff_ratio": 3.9281,
+        "profit_factor": 1.1103,
+        "label": "pooled, pre-publication"
+      }
+    },
+    "note": "Zarattini and Aziz published in 2023 on 2016-01-01 to 2023-02-17. The window before it is out of sample because the authors did not use it; the window after it is out of sample in the stronger sense that it had not happened yet, and is the only stretch in which the rule could have been competed away by its own publication."
+  },
+  "dependence": {
+    "rows": [
+      {
+        "attack": "nothing removed",
+        "mean": 0.110711,
+        "trades": 4516
+      },
+      {
+        "attack": "without the single best trade",
+        "mean": 0.108521,
+        "trades": 4515
+      },
+      {
+        "attack": "without the best ten trades",
+        "mean": 0.088764,
+        "trades": 4506
+      },
+      {
+        "attack": "without the best 1% of trades",
+        "mean": 0.015643,
+        "trades": 4473
+      },
+      {
+        "attack": "without the best year (2016)",
+        "mean": 0.092161,
+        "trades": 4271
+      },
+      {
+        "attack": "without every ten-R target hit",
+        "mean": -0.156932,
+        "trades": 4397
+      },
+      {
+        "attack": "2013 onward only",
+        "mean": 0.131339,
+        "trades": 3369
+      },
+      {
+        "attack": "2016 onward only",
+        "mean": 0.123207,
+        "trades": 2652
+      },
+      {
+        "attack": "2020 onward only",
+        "mean": 0.060578,
+        "trades": 1667
+      },
+      {
+        "attack": "all fifteen instruments pooled",
+        "mean": 0.068286,
+        "trades": 61024
+      },
+      {
+        "attack": "pooled without commodity",
+        "mean": 0.075617,
+        "trades": 48080
+      },
+      {
+        "attack": "pooled without credit",
+        "mean": 0.066648,
+        "trades": 57205
+      },
+      {
+        "attack": "pooled without index",
+        "mean": 0.072376,
+        "trades": 42876
+      },
+      {
+        "attack": "pooled without international",
+        "mean": 0.066615,
+        "trades": 56640
+      },
+      {
+        "attack": "pooled without leveraged",
+        "mean": 0.059037,
+        "trades": 56021
+      },
+      {
+        "attack": "pooled without rates",
+        "mean": 0.066646,
+        "trades": 56601
+      },
+      {
+        "attack": "pooled without sector",
+        "mean": 0.073859,
+        "trades": 48721
+      },
+      {
+        "attack": "pooled without QQQ",
+        "mean": 0.064896,
+        "trades": 56508
+      }
+    ]
+  },
+  "convention": {
+    "five_minute_stop_first": 0.110711,
+    "five_minute_target_first": 0.120454,
+    "five_minute_width": 0.009743,
+    "five_minute_ambiguous_trades": 4,
+    "one_minute_sessions_covered": 4516,
+    "one_minute_stop_first": 0.110711,
+    "one_minute_target_first": 0.113147,
+    "one_minute_width": 0.002436,
+    "one_minute_ambiguous_trades": 1,
+    "note": "P809 measured this for the wide and narrow sides of a forced pair. Here it is measured for the published rule itself: how much of its expectancy rests on the choice P804 had to make when one candle spans both barriers."
+  },
+  "fragility": {
+    "years": 19,
+    "years_positive": 14,
+    "sign_test_p": 0.06357,
+    "winsorised_1pct_mean": 0.110711,
+    "raw_mean": 0.110711,
+    "share_of_mean_surviving_winsorisation": 1.0,
+    "bootstrap_share_positive": 0.9992,
+    "note": "Nineteen years is the whole sample and the sign test treats each as one observation, which is the most conservative reading available. Winsorising at 1% caps the ten-R hits and shows how much of the mean is the tail."
+  },
+  "new_market": {
+    "classes": [
+      "commodity",
+      "credit",
+      "index",
+      "international",
+      "leveraged",
+      "rates",
+      "sector"
+    ],
+    "effects": [
+      0.041056,
+      0.092822,
+      0.058625,
+      0.089877,
+      0.17185,
+      0.089277,
+      0.046217
+    ],
+    "random_effects": {
+      "units": 7,
+      "fixed_effect_mean": 0.067845,
+      "random_effect_mean": 0.077083,
+      "se_of_the_mean": 0.01567,
+      "tau": 0.030365,
+      "tau_squared": 0.00092205,
+      "cochran_q": 14.102,
+      "i_squared": 0.5745,
+      "ci95_for_the_mean": [
+        0.038739,
+        0.115426
+      ],
+      "prediction95_for_a_new_unit": [
+        -0.010754,
+        0.16492
+      ],
+      "p_a_new_unit_is_positive": 0.9631,
+      "p_a_new_unit_exceeds": {
+        "+0.00": 0.9631,
+        "+0.02": 0.9222,
+        "+0.05": 0.768,
+        "+0.10": 0.2661
+      }
+    }
+  }
+}

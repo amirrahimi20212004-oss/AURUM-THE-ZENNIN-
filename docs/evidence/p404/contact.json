@@ -1,0 +1,136 @@
+{
+ "probes": [
+  {
+   "probe": "practice_no_auth",
+   "url": "https://api-fxpractice.oanda.com/v3/accounts",
+   "authenticated": false,
+   "establishes": "the error envelope when no credential is presented",
+   "outcome": "RESPONDED",
+   "status": 401,
+   "content_type": "application/json",
+   "request_id": "79565468110014710",
+   "body": "{\"errorMessage\":\"Insufficient authorization to perform request.\"}",
+   "elapsed_s": 0.523
+  },
+  {
+   "probe": "practice_invalid_token",
+   "url": "https://api-fxpractice.oanda.com/v3/accounts",
+   "authenticated": true,
+   "establishes": "whether an invalid token is distinguishable from a missing one",
+   "outcome": "RESPONDED",
+   "status": 401,
+   "content_type": "application/json",
+   "request_id": "115594265134109271",
+   "body": "{\"errorMessage\":\"Insufficient authorization to perform request.\"}",
+   "elapsed_s": 0.52
+  },
+  {
+   "probe": "practice_malformed_auth",
+   "url": "https://api-fxpractice.oanda.com/v3/accounts",
+   "authenticated": true,
+   "establishes": "whether a malformed header is distinguishable from either",
+   "outcome": "RESPONDED",
+   "status": 401,
+   "content_type": "application/json",
+   "request_id": "79565468114210013",
+   "body": "{\"errorMessage\":\"Insufficient authorization to perform request.\"}",
+   "elapsed_s": 0.318
+  },
+  {
+   "probe": "practice_unknown_path",
+   "url": "https://api-fxpractice.oanda.com/v3/nonexistent",
+   "authenticated": false,
+   "establishes": "whether the error envelope is uniform across failure kinds",
+   "outcome": "RESPONDED",
+   "status": 404,
+   "content_type": "application/json",
+   "request_id": "",
+   "body": "{\"errorMessage\":\"Unrecognized endpoint: /v3/nonexistent\",\"errorCode\":\"oanda::rest::core::UnableToRouteException\"}",
+   "elapsed_s": 0.26
+  },
+  {
+   "probe": "practice_root",
+   "url": "https://api-fxpractice.oanda.com/",
+   "authenticated": false,
+   "establishes": "what a non-API path returns, and in what content type",
+   "outcome": "RESPONDED",
+   "status": 403,
+   "content_type": "text/html; charset=UTF-8",
+   "request_id": "",
+   "body": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]-->\n<head>\n<title>Attention Required! | Cloudflare</title>\n<meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" />\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<link rel=\"stylesheet\" id=\"cf_styles-css\" href=\"/cdn-cgi/styles/cf.errors.css\" />\n<!--[if lt IE 9]><link rel=\"stylesheet\" id='cf_styles-ie-css' href=\"/cdn-cgi/styles/cf.errors.ie.css\" /><![endif]-->\n<style>body{margin:0;padding:0}</style>\n\n\n<!--[if gte IE 10]><!-->\n<script>\n  if (!navigator.cookieEnabled) {\n    window.addEventListener('DOMContentLoaded', function () {\n      var cookieEl = document.getElementById('cookie-alert');\n      cookieEl.style.display = 'block';\n    })\n  }\n</script>\n<!--<![endif]-->\n\n</head>\n<body>\n  <div id=\"cf-wrapper\">\n    <div class=\"cf-alert cf-alert-error cf-cookie-error\" id=\"cookie-alert\" data-translate=\"enable_cookies\">Please enable cookies.</div>\n    <div id=\"cf-error-details\" class=\"cf-error-details-wrapper\">\n      <div class=\"cf-wrapper cf-header cf-error-overview\">\n        <h1 data-translate=\"block_headline\">Sorry, you have been blocked</h1>\n        <h2 class=\"cf-subheadline\"><span data-translate=\"unable_to_access\">You are unable to access</span> api-fxpractice.oanda.com</h2>\n      </div><!-- /.header -->\n\n      <div class=\"cf-section cf-highlight\">\n        <div class=\"cf-wrapper\">\n          <div class=\"cf-screenshot-container cf-screenshot-full\">\n            \n              <span class=\"cf-no-screenshot error\"></span>\n            \n          </div>\n        </div>\n      </div><!-- /.captcha-container -->\n\n      <div class=\"cf-section cf-wrapper\">\n    ",
+   "elapsed_s": 0.158
+  },
+  {
+   "probe": "live_no_auth",
+   "url": "https://api-fxtrade.oanda.com/v3/accounts",
+   "authenticated": false,
+   "establishes": "whether live and practice are distinguishable from the response",
+   "outcome": "RESPONDED",
+   "status": 401,
+   "content_type": "application/json",
+   "request_id": "169637460666877828",
+   "body": "{\"errorMessage\":\"Insufficient authorization to perform request.\"}",
+   "elapsed_s": 0.473
+  },
+  {
+   "probe": "stream_rest_path",
+   "url": "https://stream-fxpractice.oanda.com/v3/accounts",
+   "authenticated": false,
+   "establishes": "what a REST call to the streaming host returns over HTTP/1.1",
+   "outcome": "RESPONDED",
+   "status": 405,
+   "content_type": "application/json",
+   "request_id": "",
+   "body": "{\"errorMessage\":\"HTTP method 'GET' not allowed for this endpoint.\"}",
+   "elapsed_s": 0.235
+  }
+ ],
+ "findings": [
+  {
+   "finding": "The practice API is reachable from this environment",
+   "evidence": "HTTP 401 in 0.523s",
+   "verified": true
+  },
+  {
+   "finding": "Missing, invalid and malformed credentials are INDISTINGUISHABLE",
+   "evidence": "1 distinct response body/bodies across three different credential faults",
+   "verified": true
+  },
+  {
+   "finding": "The error envelope is NOT uniform - errorCode appears only sometimes",
+   "evidence": "401 body carries errorMessage alone; 404 body adds errorCode",
+   "verified": true
+  },
+  {
+   "finding": "A non-API path returns HTML, not JSON",
+   "evidence": "root path content-type: 'text/html; charset=UTF-8'",
+   "verified": true
+  },
+  {
+   "finding": "LIVE and PRACTICE are indistinguishable from the error response",
+   "evidence": "both hosts return the same status and body unauthenticated",
+   "verified": true
+  },
+  {
+   "finding": "The streaming host rejects a REST path cleanly over HTTP/1.1",
+   "evidence": "HTTP 405 in 0.235s",
+   "verified": true
+  }
+ ],
+ "http2_hang": {
+  "finding": "Over HTTP/2 the streaming host ACCEPTS the connection and never answers",
+  "condition": "stream-fxpractice.oanda.com + HTTP/2 + GET /v3/accounts",
+  "observed": "TLS completes in ~0.4s, then zero bytes until the client gives up (12s and 20s timeouts both reproduced)",
+  "contrast": "the same request over HTTP/1.1 returns 405 in ~0.5s, and the REST host answers 401 promptly over both versions",
+  "reproduce": "curl -sS --http2 -o /dev/null -w '%{http_code} %{time_total}' --max-time 12 https://stream-fxpractice.oanda.com/v3/accounts",
+  "why_it_matters": "A live instance of the UNKNOWN state: a request that neither succeeds nor fails. It is protocol-dependent, so a client on HTTP/1.1 never sees it and a client negotiating h2 hangs - which means the failure mode depends on the HTTP library chosen, not on the code.",
+  "not_observable_here": "urllib speaks HTTP/1.1 only, so the probes below cannot reproduce it. Recorded from curl with the command above rather than asserted by this script."
+ },
+ "provenance": [
+  "Every probe is an unauthenticated read-only GET. No account exists, no credentials were sent, no order was placed, nothing was modified.",
+  "Run against api-fxpractice.oanda.com, api-fxtrade.oanda.com and stream-fxpractice.oanda.com on the date recorded below.",
+  "This is the first network contact between this repository and any broker. Everything prior was documentation.",
+  "Responses are served behind Cloudflare, so some failure shapes may originate there rather than from OANDA."
+ ],
+ "seconds": 2.5
+}

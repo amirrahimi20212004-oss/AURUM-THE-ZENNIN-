@@ -1,0 +1,211 @@
+{
+ "ftmo": {
+  "url": "https://ftmo.com/wp-json/ftmo/symbols",
+  "file": "ftmo_symbols_20261009T013702Z.json",
+  "fetched_utc": "2026-10-09T01:37:02Z",
+  "sha256": "ab29745e429dce15fac502aa9370812d58d74c852857f8d7dc2cbeb96fc11f6b",
+  "bytes": 232494
+ },
+ "yahoo": {
+  "EUR/USD": {
+   "ticker": "EURUSD=X",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/EURUSD%3DX?range=1y&interval=1d",
+   "file": "yahoo_EURUSD_X.json",
+   "fetched_utc": "2026-10-09T01:41:14+00:00",
+   "sha256": "88f10f061a5327357886872516d414ae6dd3f31b706532c6c18bbbcb5b12db6b",
+   "bytes": 29042
+  },
+  "GBP/USD": {
+   "ticker": "GBPUSD=X",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/GBPUSD%3DX?range=1y&interval=1d",
+   "file": "yahoo_GBPUSD_X.json",
+   "fetched_utc": "2026-10-09T01:41:14+00:00",
+   "sha256": "f65ba262a92b3496a26630965e017d578f2f547eb0c02932c015c8d547ba9822",
+   "bytes": 29051
+  },
+  "USD/JPY": {
+   "ticker": "JPY=X",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/JPY%3DX?range=1y&interval=1d",
+   "file": "yahoo_JPY_X.json",
+   "fetched_utc": "2026-10-09T01:41:14+00:00",
+   "sha256": "3230033b9ea90d45144ef0160e170a1ffd346c8857570fa6ba7a7f87dda90810",
+   "bytes": 28713
+  },
+  "AUD/USD": {
+   "ticker": "AUDUSD=X",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/AUDUSD%3DX?range=1y&interval=1d",
+   "file": "yahoo_AUDUSD_X.json",
+   "fetched_utc": "2026-10-09T01:41:14+00:00",
+   "sha256": "9d84565244f9c3f992e5c053081300b352c760dd849bd3833c37d1c8f337f6c7",
+   "bytes": 29222
+  },
+  "USD/CAD": {
+   "ticker": "CAD=X",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/CAD%3DX?range=1y&interval=1d",
+   "file": "yahoo_CAD_X.json",
+   "fetched_utc": "2026-10-09T01:41:15+00:00",
+   "sha256": "96889cc5809e1d237af86a84a519aa9ae10dce437a6d12caad6363bb3ef06b39",
+   "bytes": 29106
+  },
+  "USD/CHF": {
+   "ticker": "CHF=X",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/CHF%3DX?range=1y&interval=1d",
+   "file": "yahoo_CHF_X.json",
+   "fetched_utc": "2026-10-09T01:41:15+00:00",
+   "sha256": "a761f015c3bfd65413a0da9e7cd0b9e50463ac88e3d5271b345c4343dc84506e",
+   "bytes": 29254
+  },
+  "NZD/USD": {
+   "ticker": "NZDUSD=X",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/NZDUSD%3DX?range=1y&interval=1d",
+   "file": "yahoo_NZDUSD_X.json",
+   "fetched_utc": "2026-10-09T01:41:15+00:00",
+   "sha256": "85abea1570722649cd68da70ea5bfadd7ef07bbc19a844bfeefa2cd9f6cd643f",
+   "bytes": 29244
+  },
+  "EUR/JPY": {
+   "ticker": "EURJPY=X",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/EURJPY%3DX?range=1y&interval=1d",
+   "file": "yahoo_EURJPY_X.json",
+   "fetched_utc": "2026-10-09T01:41:16+00:00",
+   "sha256": "fe86385b87e8195b2d5ef07bfedca64b0994faf381fcb35d2ab675648e4f89b5",
+   "bytes": 28773
+  },
+  "EUR/GBP": {
+   "ticker": "EURGBP=X",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/EURGBP%3DX?range=1y&interval=1d",
+   "file": "yahoo_EURGBP_X.json",
+   "fetched_utc": "2026-10-09T01:41:16+00:00",
+   "sha256": "b7e5fe64ac1ec9222b06c5d54e23f21a2215770b567b6d63bbcd528ad62d228b",
+   "bytes": 29244
+  },
+  "GBP/JPY": {
+   "ticker": "GBPJPY=X",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/GBPJPY%3DX?range=1y&interval=1d",
+   "file": "yahoo_GBPJPY_X.json",
+   "fetched_utc": "2026-10-09T01:41:16+00:00",
+   "sha256": "272b72e3344c64bef7198ce2d63c440e5493b82ca4f831531cf6b4b4f715a2e6",
+   "bytes": 28735
+  },
+  "XAU/USD": {
+   "ticker": "GC=F",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/GC%3DF?range=1y&interval=1d",
+   "file": "yahoo_GC_F.json",
+   "fetched_utc": "2026-10-09T01:41:16+00:00",
+   "sha256": "a4e35522d2227d9b2dfa655252b20074a9a2680ef4a846a5ac1ac46e991a6d1e",
+   "bytes": 23520
+  },
+  "XAG/USD": {
+   "ticker": "SI=F",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/SI%3DF?range=1y&interval=1d",
+   "file": "yahoo_SI_F.json",
+   "fetched_utc": "2026-10-09T01:41:17+00:00",
+   "sha256": "e1a63f65dfacfa6de8c7f39614c6c7bb3c712fabb3983832a46b677f14b48a37",
+   "bytes": 26910
+  },
+  "US500.cash": {
+   "ticker": "^GSPC",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=1y&interval=1d",
+   "file": "yahoo__GSPC.json",
+   "fetched_utc": "2026-10-09T01:41:17+00:00",
+   "sha256": "d774d9b18a47dc71b97868252f9b368b0e2d6e74d109906a5a0df3c78207a6d4",
+   "bytes": 26461
+  },
+  "US100.cash": {
+   "ticker": "^NDX",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?range=1y&interval=1d",
+   "file": "yahoo__NDX.json",
+   "fetched_utc": "2026-10-09T01:41:17+00:00",
+   "sha256": "20cfc596e5363aa02abe000a536e24d66151c1adcca60c7f4763d9e142cf986a",
+   "bytes": 25564
+  },
+  "US30.cash": {
+   "ticker": "^DJI",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=1y&interval=1d",
+   "file": "yahoo__DJI.json",
+   "fetched_utc": "2026-10-09T01:41:17+00:00",
+   "sha256": "448a355f063083ba33e7a4b9625d8084d015fbaf05864c9ac6fc5f019e9cd7fd",
+   "bytes": 23977
+  },
+  "US2000.cash": {
+   "ticker": "^RUT",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?range=1y&interval=1d",
+   "file": "yahoo__RUT.json",
+   "fetched_utc": "2026-10-09T01:41:18+00:00",
+   "sha256": "db9433925a938cdee5b117f66ec2285caaf7fbce132ed65dedfaa34c832cb1c9",
+   "bytes": 27749
+  },
+  "GER40.cash": {
+   "ticker": "^GDAXI",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGDAXI?range=1y&interval=1d",
+   "file": "yahoo__GDAXI.json",
+   "fetched_utc": "2026-10-09T01:41:18+00:00",
+   "sha256": "28d7b6a919334eb1d3e8a2e2cf83597b1bd006f7d56bfa7de7c39081f67382b8",
+   "bytes": 25181
+  },
+  "EU50.cash": {
+   "ticker": "^STOXX50E",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESTOXX50E?range=1y&interval=1d",
+   "file": "yahoo__STOXX50E.json",
+   "fetched_utc": "2026-10-09T01:41:18+00:00",
+   "sha256": "1a33e64784f6bd6920c6b36e895ee6c5715fa7cdba5013dead4e652629fd6114",
+   "bytes": 25986
+  },
+  "UK100.cash": {
+   "ticker": "^FTSE",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EFTSE?range=1y&interval=1d",
+   "file": "yahoo__FTSE.json",
+   "fetched_utc": "2026-10-09T01:41:18+00:00",
+   "sha256": "50465e210f3add7989737764ea661375c03e81356c7532734cf2357c5b04a0e6",
+   "bytes": 25163
+  },
+  "JP225.cash": {
+   "ticker": "^N225",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=1y&interval=1d",
+   "file": "yahoo__N225.json",
+   "fetched_utc": "2026-10-09T01:41:18+00:00",
+   "sha256": "366bfa3a392c2633d41ef2f25383689a828c01b6424951e6dc4a5e71975c51ef",
+   "bytes": 22886
+  },
+  "AUS200.cash": {
+   "ticker": "^AXJO",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EAXJO?range=1y&interval=1d",
+   "file": "yahoo__AXJO.json",
+   "fetched_utc": "2026-10-09T01:41:19+00:00",
+   "sha256": "34afc849b232a70e8c592f2d518a4b1995642383cf57817e476ef957ffa68e29",
+   "bytes": 23578
+  },
+  "USOIL.cash": {
+   "ticker": "CL=F",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/CL%3DF?range=1y&interval=1d",
+   "file": "yahoo_CL_F.json",
+   "fetched_utc": "2026-10-09T01:41:19+00:00",
+   "sha256": "d20011a3383430bf7da34641601e3d5036740cb6e8c8fe81fb64348d09a4f836",
+   "bytes": 27540
+  },
+  "UKOIL.cash": {
+   "ticker": "BZ=F",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/BZ%3DF?range=1y&interval=1d",
+   "file": "yahoo_BZ_F.json",
+   "fetched_utc": "2026-10-09T01:41:19+00:00",
+   "sha256": "afd8810d46b3019edcfa16078af56bb0d25d6fdd07a4b0a3b5c5590f1313e3ab",
+   "bytes": 27588
+  },
+  "BTCUSD": {
+   "ticker": "BTC-USD",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?range=1y&interval=1d",
+   "file": "yahoo_BTC_USD.json",
+   "fetched_utc": "2026-10-09T01:41:19+00:00",
+   "sha256": "f143fbba7b60d164e867c1428ed7b5c22abc467f4cfe930c70fe36e84c36b13d",
+   "bytes": 33857
+  },
+  "ETHUSD": {
+   "ticker": "ETH-USD",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/ETH-USD?range=1y&interval=1d",
+   "file": "yahoo_ETH_USD.json",
+   "fetched_utc": "2026-10-09T01:41:20+00:00",
+   "sha256": "c5d776da2805d9a7c43f93fd1d1f0c6328eefe3455c20028671f07cf57f7887f",
+   "bytes": 41017
+  }
+ }
+}

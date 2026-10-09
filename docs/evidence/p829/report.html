@@ -1,0 +1,463 @@
+<title>Scale Has No Sign</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,500;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a clinical post-mortem. Spectral for the verdicts, mono for
+   every measurement. Cold grey paper, a single teal for what is real,
+   crimson for what fails, ochre for the one thing that is both. */
+:root{
+  --paper:#F5F6F6; --ink:#14181A; --muted:#58626A; --rule:#D9DDDE;
+  --card:#FFFFFF; --wash:#EBEEEF; --grid:#E2E6E7;
+  --real:#126E6B; --fail:#A32C27; --both:#8C6410; --accent:#2D4A66;
+  --display:"Spectral",Georgia,serif;
+  --body:"Inter Tight",system-ui,sans-serif;
+  --data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0F1214; --ink:#E7EAEB; --muted:#949EA6; --rule:#252B2E;
+  --card:#161A1D; --wash:#1A1F22; --grid:#222829;
+  --real:#4FBDB3; --fail:#E27A72; --both:#D9A445; --accent:#86AECE;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0F1214; --ink:#E7EAEB; --muted:#949EA6; --rule:#252B2E;
+  --card:#161A1D; --wash:#1A1F22; --grid:#222829;
+  --real:#4FBDB3; --fail:#E27A72; --both:#D9A445; --accent:#86AECE;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16.5px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:830px;margin:0 auto;padding-block:clamp(40px,7vw,76px);
+  padding-left:20px;padding-right:20px}
+h1{font-family:var(--display);font-weight:700;
+  font-size:clamp(40px,7.8vw,74px);line-height:.98;letter-spacing:-.025em;
+  margin:.08em 0 .3em;text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;
+  font-size:clamp(23px,3.6vw,33px);line-height:1.14;margin:2.9em 0 .45em;
+  letter-spacing:-.012em;text-wrap:balance}
+h3{font-family:var(--body);font-weight:700;font-size:15px;margin:2em 0 .4em}
+p{margin:0 0 1.05em;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+.standfirst{font-family:var(--display);font-size:clamp(19px,2.7vw,24px);
+  font-weight:300;line-height:1.42;color:var(--muted);max-width:56ch;
+  margin:0 0 2.3em}
+.standfirst em{font-style:italic;color:var(--ink)}
+hr.rule{height:1px;background:var(--rule);border:0;margin:2.8em 0}
+
+.verdict{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:clamp(18px,3.2vw,28px);margin:0 0 1.4em;
+  border-left:4px solid var(--accent)}
+.verdict .q{font-family:var(--data);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .55em}
+.verdict .a{font-family:var(--display);font-weight:500;
+  font-size:clamp(21px,3.3vw,29px);line-height:1.2;margin:0;
+  letter-spacing:-.01em;text-wrap:balance}
+.verdict .a b{color:var(--accent);font-weight:700}
+.verdict .sub{font-size:14.5px;color:var(--muted);margin:.85em 0 0;max-width:none}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;
+  font-variant-numeric:tabular-nums}
+.scroll table{min-width:450px}
+th{font-family:var(--data);font-size:10.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:0 10px 7px 0;border-bottom:1px solid var(--rule);
+  vertical-align:bottom}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--grid)}
+th.n,td.n{text-align:right;font-family:var(--data)}
+tr:last-child td{border-bottom:0}
+tr.hi td{background:color-mix(in srgb,var(--both) 12%,transparent)}
+tr.good td{background:color-mix(in srgb,var(--real) 11%,transparent)}
+tr.bad td{background:color-mix(in srgb,var(--fail) 9%,transparent)}
+.real{color:var(--real);font-weight:600}
+.fail{color:var(--fail);font-weight:600}
+.both{color:var(--both);font-weight:600}
+.dim{color:var(--muted)}
+code,.mono{font-family:var(--data);font-size:.88em}
+.eq{font-family:var(--data);font-size:13.5px;background:var(--wash);
+  border:1px solid var(--rule);border-radius:3px;padding:14px 16px;
+  margin:1.3em 0;overflow-x:auto;white-space:pre;line-height:1.55}
+
+/* the drift chart: a single descending line, drawn to scale */
+figure{margin:1.6em 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:.5em}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.ax{stroke:var(--grid);stroke-width:1}
+.axlab{font-family:var(--data);font-size:9.5px;fill:var(--muted)}
+.ln{fill:none;stroke-width:2.2}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:13px;margin:1.6em 0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:17px;min-width:0}
+.card .tag{font-family:var(--data);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 .45em}
+.card .big{font-family:var(--data);font-size:27px;font-weight:600;
+  line-height:1.05;margin:0}
+.card .lbl{font-size:12.5px;color:var(--muted);margin:.2em 0 0}
+.card p{font-size:13.5px;color:var(--muted);margin:.7em 0 0;max-width:none}
+
+blockquote{margin:1.9em 0;padding:0 0 0 18px;border-left:3px solid var(--accent);
+  font-family:var(--display);font-size:clamp(19px,2.7vw,23px);line-height:1.38}
+blockquote p{margin:0;max-width:54ch}
+blockquote p + p{margin-top:.7em}
+ol,ul{max-width:66ch;padding-left:1.3em}
+li{margin:0 0 .55em}
+footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--muted)}
+footer p{max-width:none}
+</style>
+
+<div class="wrap">
+
+<p class="eyebrow">Project Aurum · P829 · Survival Intelligence Discovery</p>
+<h1>Scale Has No Sign</h1>
+<p class="standfirst">Survival is the most predictable quantity this programme has
+ever measured — held-out AUC 0.686 against 0.525 for profit.
+<em>And it is worth exactly nothing, for a reason that is now measured rather
+than guessed.</em></p>
+
+<div class="verdict">
+  <p class="q">The question</p>
+  <p class="a">What causes a trade to survive, and does survival contain most of
+  the economic value?</p>
+  <p class="sub">The brief carries forward that target winners are rare and that
+  most value comes from trades which simply survive. Both are false on this
+  panel, and the second is backwards.</p>
+</div>
+
+<div class="verdict">
+  <p class="q">The answer</p>
+  <p class="a">A <b>wide opening range</b> causes survival. And surviving is a
+  <b>losing</b> outcome: −0.16175 R at t −14.74.</p>
+  <p class="sub">Profitable trades do not survive. They <em>resolve</em> — one in
+  four reaches its target and supplies 72.6% of all gross winnings.</p>
+</div>
+
+<h2>The premise, checked</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>claim carried forward</th><th>verdict</th></tr></thead>
+<tbody>
+<tr class="bad"><td>"Target winners are rare"</td><td><strong class="fail">FALSE.</strong> 24.4% of trades, supplying <strong>72.6%</strong> of gross winnings</td></tr>
+<tr class="bad"><td>"Most value comes from trades that simply survive"</td><td><strong class="fail">FALSE, and backwards.</strong> 63.5% of trades, mean <strong>−0.16175 R at t −14.74</strong>, supplying <strong>61.5%</strong> of gross losses</td></tr>
+<tr class="good"><td>"Time exits beat the nominal target"</td><td><strong class="real">TRUE</strong> — but the best one is the <em>shortest</em></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Why a time exit still wins</h3>
+
+<p>If survivors were the source of value, cutting at sixty minutes would cut
+value short. It does not hold survivors — it <strong>disposes</strong> of them.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>what a 60-minute exit does</th><th class="n">trades</th><th class="n">R per trade</th></tr></thead>
+<tbody>
+<tr><td>cuts target winners short</td><td class="n">2,021</td><td class="n fail">−0.11636</td></tr>
+<tr><td>disposes of survivors before they bleed</td><td class="n">7,460</td><td class="n real">+0.08633</td></tr>
+<tr><td>avoids deaths</td><td class="n">774</td><td class="n real">+0.03363</td></tr>
+<tr class="hi"><td><strong>net</strong></td><td class="n"></td><td class="n both">+0.00361</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The net is the residual of two flows <strong>thirty times its own size</strong>.
+That is a reason to distrust its stability before any statistic is computed.</p>
+
+<h2>The trap, and the null built to avoid it</h2>
+
+<p>Expectancy given survival to five, fifteen, thirty and sixty minutes rises
+with certainty on <em>any</em> data, because a trade that has survived has not hit
+its stop. Conditioning on survival is conditioning on the absence of the loss.
+"Early deaths carry the losses" is true by definition of death. A falling hazard
+happens for any process drifting away from a barrier.</p>
+
+<p>So every curve is read against two nulls built from each trade's <em>own</em>
+bar returns: one with the order <strong>shuffled</strong>, one with the signs
+<strong>flipped</strong>. Both resolve on bar closes, and so does the real arm —
+a reordered sequence has no bars, so crediting the real arm with intrabar touches
+the null cannot have would manufacture a finding out of the comparison itself.</p>
+
+<h2>Where the real process differs from a reordering of itself</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th class="n">minutes</th><th class="n">at risk</th><th class="n">real hazard</th><th class="n">shuffled</th><th class="n">excess</th></tr></thead>
+<tbody>
+<tr><td class="n">5</td><td class="n">11,810</td><td class="n">0.0000</td><td class="n">0.0002</td><td class="n dim">−0.0002</td></tr>
+<tr><td class="n">20</td><td class="n">11,626</td><td class="n">0.0043</td><td class="n">0.0014</td><td class="n">+0.0029</td></tr>
+<tr><td class="n">30</td><td class="n">11,364</td><td class="n">0.0060</td><td class="n">0.0021</td><td class="n">+0.0039</td></tr>
+<tr class="hi"><td class="n">60</td><td class="n">10,427</td><td class="n">0.0081</td><td class="n">0.0037</td><td class="n both">+0.0044</td></tr>
+<tr><td class="n">120</td><td class="n">8,885</td><td class="n">0.0054</td><td class="n">0.0044</td><td class="n">+0.0010</td></tr>
+<tr><td class="n">180</td><td class="n">7,853</td><td class="n">0.0045</td><td class="n">0.0047</td><td class="n dim">−0.0002</td></tr>
+<tr><td class="n">240</td><td class="n">7,022</td><td class="n">0.0034</td><td class="n">0.0042</td><td class="n dim">−0.0007</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>The real process kills trades faster than a reordering of itself
+through the first hour, and at the same rate after three.</strong> That is genuine
+path structure — adverse resolution clusters early — and it lives entirely in the
+losses. A trade becomes statistically hard to kill after about three hours; peak
+danger is 45 to 60 minutes in.</p>
+
+<h2>The survivors bleed from the first bar</h2>
+
+<figure>
+<svg viewBox="0 0 700 250" role="img" aria-label="Mean open R of the session-survivor class, falling monotonically from minus 0.005 at five minutes to minus 0.172 at the session close.">
+  <line class="ax" x1="62" y1="22" x2="62" y2="205"/>
+  <line class="ax" x1="62" y1="22" x2="678" y2="22"/>
+  <line class="ax" x1="62" y1="68" x2="678" y2="68"/>
+  <line class="ax" x1="62" y1="114" x2="678" y2="114"/>
+  <line class="ax" x1="62" y1="160" x2="678" y2="160"/>
+  <line class="ax" x1="62" y1="205" x2="678" y2="205"/>
+  <text class="axlab" x="56" y="26" text-anchor="end">0.00</text>
+  <text class="axlab" x="56" y="72" text-anchor="end">−0.05</text>
+  <text class="axlab" x="56" y="118" text-anchor="end">−0.10</text>
+  <text class="axlab" x="56" y="164" text-anchor="end">−0.15</text>
+  <text class="axlab" x="56" y="209" text-anchor="end">−0.20</text>
+  <polyline class="ln" stroke="var(--fail)" points="62,27 72,30 82,33 104,35 148,43 192,61 236,80 324,124 412,158 445,163 478,175 511,190 538,213"/>
+  <circle cx="538" cy="213" r="3.5" fill="var(--fail)"/>
+  <circle cx="62" cy="27" r="3.5" fill="var(--fail)"/>
+  <text class="axlab" x="62" y="228" text-anchor="middle">5m</text>
+  <text class="axlab" x="192" y="228" text-anchor="middle">60m</text>
+  <text class="axlab" x="324" y="228" text-anchor="middle">180m</text>
+  <text class="axlab" x="412" y="228" text-anchor="middle">240m</text>
+  <text class="axlab" x="538" y="228" text-anchor="middle">355m</text>
+  <text class="axlab" x="596" y="213">close −0.172</text>
+</svg>
+<figcaption>Mean open R of the session-survivor class, by minutes after the fill.
+Monotone from the first bar, spread evenly across the hold: −0.044, −0.061,
+−0.045, −0.024 R per quarter.</figcaption>
+</figure>
+
+<h2>The hindsight ceiling — why the prediction question mattered</h2>
+
+<div class="cards">
+  <div class="card">
+    <p class="tag">Incumbent</p>
+    <p class="big">52.24%</p>
+    <p class="lbl">payout · null 34.08% · lift +18.16%</p>
+    <p>Ruin 32.64%, mean +0.01606 R.</p>
+  </div>
+  <div class="card">
+    <p class="tag">Mid-life deaths removed</p>
+    <p class="big both">99.88%</p>
+    <p class="lbl">payout · null 31.60% · lift +68.28%</p>
+    <p>Ruin <strong>0.08%</strong>, mean +0.12529 R. Mid-life deaths are 9.6% of
+    trades and 30.6% of losses — this is the ceiling on survival knowledge, with
+    hindsight.</p>
+  </div>
+</div>
+
+<h2>Survival is far easier to see coming than profit</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>target, from pre-entry state only</th><th class="n">best AUC</th><th class="n">|AUC − 0.5|</th></tr></thead>
+<tbody>
+<tr class="good"><td><strong>survived to close</strong> (<code>or_rel</code>)</td><td class="n real">0.6858</td><td class="n real">0.1858</td></tr>
+<tr><td>died (any stop)</td><td class="n">0.5755</td><td class="n">0.0755</td></tr>
+<tr><td>reached target</td><td class="n">0.5419</td><td class="n">0.0419</td></tr>
+<tr class="bad"><td><strong>net R positive</strong></td><td class="n fail">0.5245</td><td class="n fail">0.0245</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>7.6× more predictable.</strong> And it is not a different question —
+correlations with net R are −0.508 (died), −0.317 (survived),
+<strong>+0.740</strong> (reached target). Survival is the outcome, coarsened.</p>
+
+<h2>The mechanism</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th>opening range vs its own median</th><th class="n">survive</th><th class="n">target</th><th class="n">mean |R|</th><th class="n">mean R</th></tr></thead>
+<tbody>
+<tr><td>Q1 0.22–0.70 <span class="dim">narrowest</span></td><td class="n">41.9%</td><td class="n">37.6%</td><td class="n">0.8140</td><td class="n">+0.02416</td></tr>
+<tr><td>Q2 0.70–0.88</td><td class="n">53.1%</td><td class="n">30.4%</td><td class="n">0.7344</td><td class="n">+0.03208</td></tr>
+<tr><td>Q3 0.88–1.10</td><td class="n">65.4%</td><td class="n">23.5%</td><td class="n">0.6423</td><td class="n">+0.03087</td></tr>
+<tr><td>Q4 1.10–1.42</td><td class="n">73.3%</td><td class="n">18.8%</td><td class="n">0.5791</td><td class="n">+0.02327</td></tr>
+<tr class="hi"><td>Q5 1.43–6.83 <span class="dim">widest</span></td><td class="n both">83.5%</td><td class="n">12.0%</td><td class="n both">0.4847</td><td class="n">−0.00454</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="eq">the stop is 1.5x the opening range
+the target is 1R, so also a multiple of the opening range
+---------------------------------------------------------
+therefore R itself is denominated in the opening range</div>
+
+<p>A wide opening range puts <strong>both</strong> barriers out of reach. Survival
+climbs from 41.9% to 83.5%; mean |R| falls from 0.814 to 0.485. And the mean
+<em>signed</em> R is flat and non-monotone — +0.024, +0.032, +0.031, +0.023,
+−0.005.</p>
+
+<blockquote><p>Predicting survival is predicting that the day's move will be small
+relative to barriers the rule set from that same quantity. It is a forecast about
+the rule's own denominator.</p>
+<p>It carries scale, and sign is the only thing that pays.</p></blockquote>
+
+<h2>Every rule built on it</h2>
+
+<h3>Exits conditioned on the in-trade state</h3>
+
+<p>Decided on bar <em>k</em>'s close, executed at bar <em>k+1</em>'s open, per
+P828's look-ahead correction.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th class="n">decision at</th><th>best feature</th><th class="n">gain R</th><th class="n">t</th><th class="n">p</th></tr></thead>
+<tbody>
+<tr><td class="n">5 min</td><td><code>mae</code></td><td class="n fail">−0.00455</td><td class="n">+0.45</td><td class="n">0.983</td></tr>
+<tr><td class="n">15 min</td><td><code>mae</code></td><td class="n fail">−0.00435</td><td class="n">−0.00</td><td class="n">1.000</td></tr>
+<tr><td class="n">30 min</td><td><code>slope</code></td><td class="n fail">−0.00049</td><td class="n">+0.27</td><td class="n">0.967</td></tr>
+<tr class="hi"><td class="n">60 min</td><td><code>range</code></td><td class="n">+0.00761</td><td class="n">+0.97</td><td class="n both">0.417</td></tr>
+<tr><td class="n">120 min</td><td><code>range</code></td><td class="n fail">−0.00049</td><td class="n">+0.03</td><td class="n">1.000</td></tr>
+<tr><td class="n">180 min</td><td><code>range</code></td><td class="n">+0.00115</td><td class="n">+0.22</td><td class="n">0.767</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>A survival-conditional holding period</h3>
+
+<p>The one action the brief implies that nothing had run: flag likely survivors
+<em>before entry</em> and give them a short leash.</p>
+
+<div class="scroll">
+<table>
+<tbody>
+<tr><td>incumbent (1R target)</td><td class="n">+0.01134 R</td><td class="n">t +0.90</td></tr>
+<tr><td>best <strong>conditional</strong> leash</td><td class="n">+0.01532 R</td><td class="n">t +1.53</td></tr>
+<tr class="good"><td>best <strong>flat</strong> leash — 60 min for everyone</td><td class="n real">+0.01728 R</td><td class="n real">t +1.97</td></tr>
+<tr class="bad"><td><strong>conditioning is worth</strong></td><td class="n fail">−0.00196 R</td><td class="n fail">p = 0.585</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>A survival-conditional holding period is <strong>worse</strong> than the same
+leash applied to every trade.</p>
+
+<h3>And the exit menu, measured intrabar</h3>
+
+<p>The close-only convention flatters any strategy, so the surviving candidate was
+re-measured the way a trade resolves. Family-max null with the policy labels
+permuted <em>within each day</em>: median t +0.92, 95th <strong>+2.42</strong>.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>exit</th><th class="n">fit level</th><th class="n">test level</th><th class="n">paired Δ</th><th class="n">t</th><th class="n">p</th></tr></thead>
+<tbody>
+<tr><td>target_1R <span class="dim">incumbent</span></td><td class="n">+0.01379</td><td class="n">+0.01354</td><td class="n">+0.00000</td><td class="n">+0.00</td><td class="n dim">—</td></tr>
+<tr><td>time_60m <span class="dim">best in hindsight</span></td><td class="n">+0.01386</td><td class="n">+0.02381</td><td class="n">+0.01027</td><td class="n">+1.06</td><td class="n fail">0.350</td></tr>
+<tr class="hi"><td>time_240m <span class="dim">← fit pick</span></td><td class="n">+0.03126</td><td class="n">+0.01853</td><td class="n">+0.00499</td><td class="n">+0.64</td><td class="n fail">0.652</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Payout says the same: <code>time_240m</code> raises the payout probability to
+59.17% but <em>lowers</em> the lift over its own null (22.73% against 23.00%) and
+raises ruin from 29.0% to <strong>34.6%</strong>. Faster, not better.</p>
+
+<h3>A control that was run, found invalid, and is recorded</h3>
+
+<p>A first placebo permuted the <strong>day labels</strong> within each instrument
+and returned a median null t of <strong>+1.99</strong> and p = 0.997. It is
+invalid: sixteen instruments on one day move together, so a day mean has far less
+variance than sixteen independent trades. Permuting day labels destroys that
+correlation <em>at the same time</em> as the effect, inflating the null t's — the
+same class of error as P828's undersized state family. The valid replacement
+permutes which <em>policy</em> produced which outcome within each day.</p>
+
+<h2>The prescription the mechanism implied — tested, refuted</h2>
+
+<p>If the scaled denominator were the obstacle, a stop at a <strong>fixed</strong>
+number of basis points would decouple it. P828 swept eleven stop policies and all
+eleven were scaled. A fixed distance was untested.</p>
+
+<div class="scroll">
+<table>
+<thead><tr><th>stop</th><th class="n">fit R</th><th class="n">test R</th><th class="n">t</th><th class="n">survive</th><th class="n">stopped</th></tr></thead>
+<tbody>
+<tr><td>1.5× OR <span class="dim">incumbent</span></td><td class="n">+0.01379</td><td class="n">+0.01354</td><td class="n">+1.06</td><td class="n">49.0%</td><td class="n">24.0%</td></tr>
+<tr class="bad"><td>20 bp</td><td class="n">−0.27043</td><td class="n fail">−0.28058</td><td class="n fail">−19.90</td><td class="n">1.3%</td><td class="n">62.0%</td></tr>
+<tr><td>45 bp</td><td class="n">−0.02397</td><td class="n">−0.02150</td><td class="n">−1.48</td><td class="n">17.9%</td><td class="n">41.3%</td></tr>
+<tr class="hi"><td>90 bp <span class="dim">← fit pick</span></td><td class="n">+0.01794</td><td class="n">+0.01182</td><td class="n">+0.99</td><td class="n">54.5%</td><td class="n">22.1%</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Paired against the scaled stop: <strong class="fail">−0.00172 R at t −0.26,
+p = 0.890.</strong> The quintile spread does widen (0.0400 → 0.0649 R) and one
+cell in ten reaches t +2.04 — which is what a search of that size produces on
+nothing.</p>
+
+<blockquote><p>The scaled denominator was the <em>explanation</em>, not the
+obstacle.</p></blockquote>
+
+<h2>The verdict</h2>
+
+<p><strong>E — None</strong>, with <strong>D</strong> as the strongest signal and
+the weakest value.</p>
+
+<ul>
+<li><strong>A, Prediction — refuted.</strong> Best held-out AUC for profitability
+is 0.5245 over twelve pre-entry states.</li>
+<li><strong>B, Information — refuted</strong> by P827: 311 states, 1.02
+millibits, best gain p = 0.080.</li>
+<li><strong>C, Actions — refuted</strong> by P828, and again here: the exit menu's
+fit choice at p = 0.652, its hindsight best at p = 0.350.</li>
+<li><strong>D, Survival — the strongest signal in the programme and worth
+zero.</strong> AUC 0.6858 before entry. Every rule built on it returns −0.005 to
++0.008 R at p from 0.350 to 1.000.</li>
+<li><strong>E, None — supported</strong> at the margin. The incumbent's held-out
+edge is +0.01354 R at t +1.06, and three consecutive milestones have failed to
+improve it.</li>
+</ul>
+
+<h2>Ranked research directions</h2>
+
+<div class="scroll">
+<table>
+<thead><tr><th class="n">#</th><th>direction</th><th>expected value</th><th class="n">P(real)</th></tr></thead>
+<tbody>
+<tr class="good"><td class="n">1</td><td><strong>Stop searching this strategy; price the evaluation fee and solve the capital frontier</strong></td><td>+23.2 points of payout probability already in hand from risk fraction</td><td class="n real">0.95</td></tr>
+<tr class="good"><td class="n">2</td><td>Reduce friction toward P824's measured floor</td><td>up to +0.0053 R per trade</td><td class="n real">0.80</td></tr>
+<tr><td class="n">3</td><td>Raise statistical power — more instruments, longer history, finer tape</td><td>no new edge, but settles whether +0.0135 R at t +1.06 is real</td><td class="n">0.70</td></tr>
+<tr><td class="n">4</td><td>A different strategy family entirely</td><td>unknown by construction</td><td class="n">0.30</td></tr>
+<tr class="bad"><td class="n">5</td><td>More survival modelling</td><td class="fail">zero</td><td class="n fail">0.05</td></tr>
+<tr class="bad"><td class="n">6</td><td>More information or action search</td><td class="fail">zero</td><td class="n fail">0.03</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Direction 1 leads because risk fraction and concurrency are arithmetic on a
+barrier problem rather than market claims — they need no null to be believed, only
+a fee to be priced, and no milestone has measured the fee. Direction 5 is
+near-zero not because it is unmeasured but because it is <em>understood</em>.</p>
+
+<hr class="rule">
+
+<blockquote><p>Profitable trades do not survive. They resolve — one in four
+reaches its target and supplies three-quarters of the winnings. The trades that
+survive are the ones whose barriers were set too far apart to reach, and they
+bleed −0.172 R from the fill to the close, monotonically, supplying three-fifths
+of all losses.</p>
+<p>Survival can be seen coming long before profitability can. That is exactly why
+it is worthless: what makes it visible is the scale of the day, and scale has no
+sign.</p></blockquote>
+
+<footer>
+<p>Evidence: <code>docs/evidence/p829/00-survival.md</code> ·
+Seven atlases: <code>docs/evidence/p829/p829_atlas.json</code> ·
+Code: <code>apps/core/scripts/research/p829/</code></p>
+<p>36,852 trades on 16 instruments, held-out period from 2023-07-12. Phases 1–6
+resolve on bar closes so the real arm and its nulls are comparable; the surviving
+candidate is re-measured intrabar. All inference clustered on the day.</p>
+</footer>
+
+</div>

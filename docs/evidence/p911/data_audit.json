@@ -1,0 +1,89 @@
+{
+ "US500": {
+  "discovery": {
+   "weekdays": 1304,
+   "valid_sessions": 1000,
+   "share_valid": 0.7668711656441718,
+   "first": "2015-01-02",
+   "last": "2019-12-31",
+   "minutes_filled_mean": 3.661,
+   "zero_range_bars_share": 0.02568974358974359
+  },
+  "validation": {
+   "weekdays": 783,
+   "valid_sessions": 748,
+   "share_valid": 0.9553001277139208,
+   "first": "2020-01-02",
+   "last": "2022-12-30",
+   "minutes_filled_mean": 0.4144385026737968,
+   "zero_range_bars_share": 0.0015357191827780063
+  },
+  "holdout": {
+   "weekdays": 978,
+   "valid_sessions": 819,
+   "share_valid": 0.8374233128834356,
+   "first": "2023-01-03",
+   "last": "2026-09-30",
+   "minutes_filled_mean": 0.17826617826617827,
+   "zero_range_bars_share": 0.0005134466672928211
+  }
+ },
+ "US100": {
+  "discovery": {
+   "weekdays": 1304,
+   "valid_sessions": 1233,
+   "share_valid": 0.9455521472392638,
+   "first": "2015-01-02",
+   "last": "2019-12-31",
+   "minutes_filled_mean": 0.042984590429845905,
+   "zero_range_bars_share": 0.00016428556574541977
+  },
+  "validation": {
+   "weekdays": 783,
+   "valid_sessions": 749,
+   "share_valid": 0.9565772669220945,
+   "first": "2020-01-02",
+   "last": "2022-12-30",
+   "minutes_filled_mean": 0.06141522029372497,
+   "zero_range_bars_share": 0.00015747492383006402
+  },
+  "holdout": {
+   "weekdays": 978,
+   "valid_sessions": 815,
+   "share_valid": 0.8333333333333334,
+   "first": "2023-01-03",
+   "last": "2026-09-30",
+   "minutes_filled_mean": 0.21104294478527608,
+   "zero_range_bars_share": 0.001019348749410099
+  }
+ },
+ "GER40": {
+  "discovery": {
+   "weekdays": 1304,
+   "valid_sessions": 1253,
+   "share_valid": 0.9608895705521472,
+   "first": "2015-01-02",
+   "last": "2019-12-30",
+   "minutes_filled_mean": 0.16201117318435754,
+   "zero_range_bars_share": 0.00038339358089604556
+  },
+  "validation": {
+   "weekdays": 783,
+   "valid_sessions": 515,
+   "share_valid": 0.6577266922094508,
+   "first": "2020-01-02",
+   "last": "2022-12-20",
+   "minutes_filled_mean": 5.114563106796116,
+   "zero_range_bars_share": 0.02688749286122216
+  },
+  "holdout": {
+   "weekdays": 978,
+   "valid_sessions": 760,
+   "share_valid": 0.7770961145194274,
+   "first": "2023-01-03",
+   "last": "2026-09-30",
+   "minutes_filled_mean": 1.0526315789473684,
+   "zero_range_bars_share": 0.004868421052631579
+  }
+ }
+}

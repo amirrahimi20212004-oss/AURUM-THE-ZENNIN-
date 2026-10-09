@@ -1,0 +1,421 @@
+{
+ "phase2_audit": [
+  {
+   "name": "Probabilistic baselines (102 cells)",
+   "milestone": "M102",
+   "origin": "internal - forecast skill battery",
+   "introduced": "2025",
+   "methodology": "log loss, Brier, CRPS and skill score against a random walk",
+   "sample": "3,466 observations per cell, 13 instruments x horizons",
+   "in_sample": "0 of 102 cells beat the baseline",
+   "out_of_sample": "n/a - no cell survived to be tested",
+   "audit_class": "UNSUPPORTED",
+   "why": "tested with adequate sample and nothing found; this is a real negative, not a power failure"
+  },
+  {
+   "name": "Causal drivers (11 drivers)",
+   "milestone": "M104",
+   "origin": "internal - hypothesis registry",
+   "introduced": "2025",
+   "methodology": "parametric z-test, then a placebo gate of rotation nulls",
+   "sample": "up to 14,673 observations per driver",
+   "in_sample": "2 of 11 cleared the parametric Bonferroni bar",
+   "out_of_sample": "the placebo gate REVERSED both: regime_transition REJECTED_BY_PLACEBO, volatility_compression demoted to CANDIDATE at the floor of a 24-rotation test needing 1,039",
+   "audit_class": "INVALIDATED",
+   "why": "a later test inside the same milestone refuted the earlier one. Every driver's lift is also NEGATIVE - they anti-predict their declared direction"
+  },
+  {
+   "name": "Signal census (145 signal x horizon cells)",
+   "milestone": "M105",
+   "origin": "internal - systematic screen of 31 signals x 5 horizons",
+   "introduced": "2025",
+   "methodology": "rotation nulls, Bonferroni across the declared family",
+   "sample": "2,513 observations, 13 instruments",
+   "in_sample": "2 CANDIDATE, 0 SUPPORTED, 143 DEAD",
+   "out_of_sample": "none - and the family bar of 0.000345 was BELOW the empirical p floor the rotation count could reach, so no cell could have passed however real",
+   "audit_class": "INCONCLUSIVE",
+   "why": "the only study in the repository whose gate was arithmetically out of reach. Its nulls carry no information either way"
+  },
+  {
+   "name": "Information value (24 feature x target cells)",
+   "milestone": "M107",
+   "origin": "internal - external data sources against price",
+   "introduced": "2026",
+   "methodology": "mutual information and recoverability against rotation nulls",
+   "sample": "2,898 observations",
+   "in_sample": "5 CANDIDATE, 13 DEAD, 6 INSUFFICIENT",
+   "out_of_sample": "none",
+   "audit_class": "INCONCLUSIVE",
+   "why": "5 candidates in a family of 24 is close to what chance produces"
+  },
+  {
+   "name": "Scheduled macro release reaction",
+   "milestone": "M108 / M109",
+   "origin": "internal - event calendar against minute bars",
+   "introduced": "2026",
+   "methodology": "rotation nulls with control placements on release-free days at the same clock time; train and test windows separated",
+   "sample": "87 measured 08:30 ET releases; 28 tier-A events out of sample",
+   "in_sample": "one-minute ABSOLUTE volatility raised 2.0x to 4.1x; clears the milestone's own Bonferroni bar on BTC/USD at p=0.005525",
+   "out_of_sample": "alive in every measured half-year on all four instruments, and fading in all four; M109 grades tier A DECAYING",
+   "audit_class": "SUPPORTED",
+   "why": "THE strongest evidence packet in the repository, and it is a VOLATILITY effect: M108's own signed excess is -0.05 to +0.82 bps against absolute moves of 3.8 to 12.0 bps. Supported as measured; not tradeable as a direction"
+  },
+  {
+   "name": "Time-series momentum, pre-registered",
+   "milestone": "P500",
+   "origin": "external - Moskowitz/Ooi/Pedersen 2012, Hurst et al. 2017",
+   "introduced": "2026",
+   "methodology": "single pre-registered hypothesis, 2,000 rotations, one-sided",
+   "sample": "2,567 non-overlapping 21-day blocks, 13 instruments",
+   "in_sample": "44.22 bps observed against a 27.58 bps null, p=0.2309",
+   "out_of_sample": "n/a - the test IS the out-of-sample test of the literature",
+   "audit_class": "INCONCLUSIVE",
+   "why": "the observed excess is 0.198%/yr against a measured minimum detectable effect of 7.86%/yr. The null is uninformative: the test had 0.155 power against its own documented effect"
+  }
+ ],
+ "phase2_counts": {
+  "UNSUPPORTED": 1,
+  "INVALIDATED": 1,
+  "INCONCLUSIVE": 3,
+  "SUPPORTED": 1
+ },
+ "strongest_packet": "Scheduled macro release reaction",
+ "phase6_power": {
+  "mde_pct_yr": 7.85757,
+  "alpha": 0.05,
+  "ladder": [
+   {
+    "effect_pct_yr": 1.0,
+    "power": 0.092,
+    "expected_detections_of_20": 1.84,
+    "reliably_clears_4_of_20": false
+   },
+   {
+    "effect_pct_yr": 2.0,
+    "power": 0.1558,
+    "expected_detections_of_20": 3.12,
+    "reliably_clears_4_of_20": false
+   },
+   {
+    "effect_pct_yr": 3.0,
+    "power": 0.2434,
+    "expected_detections_of_20": 4.87,
+    "reliably_clears_4_of_20": false
+   },
+   {
+    "effect_pct_yr": 5.0,
+    "power": 0.475,
+    "expected_detections_of_20": 9.5,
+    "reliably_clears_4_of_20": true
+   }
+  ],
+  "answer": "the nulls are evidence of insufficient power, not of absence, at every plausible effect size",
+  "experiment_purpose": "to falsify the power model, not to learn the answer; it makes a sharp prediction that a real run can contradict",
+  "implemented": false
+ },
+ "phase8_costs": {
+  "instrument": "MES (CME Micro E-mini S&P 500), $5/point",
+  "round_trip_usd_per_contract": 2.5,
+  "round_trip_grade": "STATED INDUSTRY FIGURE, not measured here",
+  "risk_pct_intended": 0.0075,
+  "cells": [
+   {
+    "stop_points": 5.0,
+    "contracts_exact": 15.0,
+    "contracts": 15,
+    "realised_risk_pct": 0.0075,
+    "round_trip_usd": 37.5,
+    "cost_r": 0.1,
+    "pass_probability": 0.1736,
+    "p_payout_budget": 0.2802055468054443,
+    "trades_per_day": 1,
+    "target_pct_of_index": 0.0014925373134328358,
+    "session_coherent": true
+   },
+   {
+    "stop_points": 10.0,
+    "contracts_exact": 7.5,
+    "contracts": 7,
+    "realised_risk_pct": 0.007,
+    "round_trip_usd": 17.5,
+    "cost_r": 0.05,
+    "pass_probability": 0.21995,
+    "p_payout_budget": 0.30508925056945946,
+    "trades_per_day": 1,
+    "target_pct_of_index": 0.0029850746268656717,
+    "session_coherent": true
+   },
+   {
+    "stop_points": 20.0,
+    "contracts_exact": 3.75,
+    "contracts": 3,
+    "realised_risk_pct": 0.006,
+    "round_trip_usd": 7.5,
+    "cost_r": 0.025,
+    "pass_probability": 0.23215,
+    "p_payout_budget": 0.23825192958875996,
+    "trades_per_day": 1,
+    "target_pct_of_index": 0.005970149253731343,
+    "session_coherent": true
+   },
+   {
+    "stop_points": 40.0,
+    "contracts_exact": 1.875,
+    "contracts": 1,
+    "realised_risk_pct": 0.004,
+    "round_trip_usd": 2.5,
+    "cost_r": 0.0125,
+    "pass_probability": 0.15025,
+    "p_payout_budget": 0.05730535000000003,
+    "trades_per_day": 1,
+    "target_pct_of_index": 0.011940298507462687,
+    "session_coherent": false
+   },
+   {
+    "stop_points": 80.0,
+    "contracts_exact": 0.9375,
+    "contracts": 1,
+    "realised_risk_pct": 0.008,
+    "round_trip_usd": 2.5,
+    "cost_r": 0.00625,
+    "pass_probability": 0.2579,
+    "p_payout_budget": 0.4665474369897441,
+    "trades_per_day": 1,
+    "target_pct_of_index": 0.023880597014925373,
+    "session_coherent": false
+   },
+   {
+    "stop_points": 5.0,
+    "contracts_exact": 15.0,
+    "contracts": 15,
+    "realised_risk_pct": 0.0075,
+    "round_trip_usd": 37.5,
+    "cost_r": 0.1,
+    "pass_probability": 0.16645,
+    "p_payout_budget": 0.36739792508229296,
+    "trades_per_day": 2,
+    "target_pct_of_index": 0.0014925373134328358,
+    "session_coherent": true
+   },
+   {
+    "stop_points": 10.0,
+    "contracts_exact": 7.5,
+    "contracts": 7,
+    "realised_risk_pct": 0.007,
+    "round_trip_usd": 17.5,
+    "cost_r": 0.05,
+    "pass_probability": 0.22185,
+    "p_payout_budget": 0.511812842882541,
+    "trades_per_day": 2,
+    "target_pct_of_index": 0.0029850746268656717,
+    "session_coherent": true
+   },
+   {
+    "stop_points": 20.0,
+    "contracts_exact": 3.75,
+    "contracts": 3,
+    "realised_risk_pct": 0.006,
+    "round_trip_usd": 7.5,
+    "cost_r": 0.025,
+    "pass_probability": 0.2425,
+    "p_payout_budget": 0.42960060576935055,
+    "trades_per_day": 2,
+    "target_pct_of_index": 0.005970149253731343,
+    "session_coherent": false
+   },
+   {
+    "stop_points": 40.0,
+    "contracts_exact": 1.875,
+    "contracts": 1,
+    "realised_risk_pct": 0.004,
+    "round_trip_usd": 2.5,
+    "cost_r": 0.0125,
+    "pass_probability": 0.2259,
+    "p_payout_budget": 0.2193419597928975,
+    "trades_per_day": 2,
+    "target_pct_of_index": 0.011940298507462687,
+    "session_coherent": false
+   },
+   {
+    "stop_points": 80.0,
+    "contracts_exact": 0.9375,
+    "contracts": 1,
+    "realised_risk_pct": 0.008,
+    "round_trip_usd": 2.5,
+    "cost_r": 0.00625,
+    "pass_probability": 0.2608,
+    "p_payout_budget": 0.5956463293751355,
+    "trades_per_day": 2,
+    "target_pct_of_index": 0.023880597014925373,
+    "session_coherent": false
+   },
+   {
+    "stop_points": 5.0,
+    "contracts_exact": 15.0,
+    "contracts": 15,
+    "realised_risk_pct": 0.0075,
+    "round_trip_usd": 37.5,
+    "cost_r": 0.1,
+    "pass_probability": 0.17075,
+    "p_payout_budget": 0.3275450948627626,
+    "trades_per_day": 3,
+    "target_pct_of_index": 0.0014925373134328358,
+    "session_coherent": true
+   },
+   {
+    "stop_points": 10.0,
+    "contracts_exact": 7.5,
+    "contracts": 7,
+    "realised_risk_pct": 0.007,
+    "round_trip_usd": 17.5,
+    "cost_r": 0.05,
+    "pass_probability": 0.2082,
+    "p_payout_budget": 0.4269453780000486,
+    "trades_per_day": 3,
+    "target_pct_of_index": 0.0029850746268656717,
+    "session_coherent": true
+   },
+   {
+    "stop_points": 20.0,
+    "contracts_exact": 3.75,
+    "contracts": 3,
+    "realised_risk_pct": 0.006,
+    "round_trip_usd": 7.5,
+    "cost_r": 0.025,
+    "pass_probability": 0.2468,
+    "p_payout_budget": 0.5282619961456083,
+    "trades_per_day": 3,
+    "target_pct_of_index": 0.005970149253731343,
+    "session_coherent": false
+   },
+   {
+    "stop_points": 40.0,
+    "contracts_exact": 1.875,
+    "contracts": 1,
+    "realised_risk_pct": 0.004,
+    "round_trip_usd": 2.5,
+    "cost_r": 0.0125,
+    "pass_probability": 0.2285,
+    "p_payout_budget": 0.3329888632426551,
+    "trades_per_day": 3,
+    "target_pct_of_index": 0.011940298507462687,
+    "session_coherent": false
+   },
+   {
+    "stop_points": 80.0,
+    "contracts_exact": 0.9375,
+    "contracts": 1,
+    "realised_risk_pct": 0.008,
+    "round_trip_usd": 2.5,
+    "cost_r": 0.00625,
+    "pass_probability": 0.26315,
+    "p_payout_budget": 0.6437082393888635,
+    "trades_per_day": 3,
+    "target_pct_of_index": 0.023880597014925373,
+    "session_coherent": false
+   }
+  ],
+  "usable_cells": [
+   {
+    "stop_points": 20.0,
+    "contracts_exact": 3.75,
+    "contracts": 3,
+    "realised_risk_pct": 0.006,
+    "round_trip_usd": 7.5,
+    "cost_r": 0.025,
+    "pass_probability": 0.23215,
+    "p_payout_budget": 0.23825192958875996,
+    "trades_per_day": 1,
+    "target_pct_of_index": 0.005970149253731343,
+    "session_coherent": true
+   }
+  ],
+  "mve_r": -0.027,
+  "minimum_stop_points": 20.0,
+  "index_level": 6700.0,
+  "daily_range_pct": 0.011,
+  "index_grade": "STATED, not measured here",
+  "chosen_cell": {
+   "stop_points": 20.0,
+   "contracts_exact": 3.75,
+   "contracts": 3,
+   "realised_risk_pct": 0.006,
+   "round_trip_usd": 7.5,
+   "cost_r": 0.025,
+   "pass_probability": 0.23215,
+   "p_payout_budget": 0.23825192958875996,
+   "trades_per_day": 1,
+   "target_pct_of_index": 0.005970149253731343,
+   "session_coherent": true
+  }
+ },
+ "phase7_voi": [
+  {
+   "question": "What is the real round-trip cost at the chosen firm?",
+   "changes_the_decision": true,
+   "cost": "one funded-simulator session, free",
+   "swing": "moves P(payout) from 0.6437 at a wide stop to 0.2802 at a tight one",
+   "fits_in_window": true
+  },
+  {
+   "question": "Does intraday momentum hold on ES since 2013?",
+   "changes_the_decision": true,
+   "cost": "the data are NOT held; acquisition plus a study",
+   "swing": "it is the only census survivor that is directional, in futures and fires often enough; without it the plan has no signal at all",
+   "fits_in_window": false
+  },
+  {
+   "question": "Is the pipeline blind, or is there no edge?",
+   "changes_the_decision": false,
+   "cost": "compute only",
+   "swing": "already answered from P500's measured MDE (phase 6). The experiment checks the model; it does not change a deployment",
+   "fits_in_window": true
+  },
+  {
+   "question": "What are Tradeify's profit targets?",
+   "changes_the_decision": false,
+   "cost": "one retrieval that has already failed",
+   "swing": "Tradeify ranks fifth of seven on figures that already assume its target; a verified target would not move it to first",
+   "fits_in_window": true
+  },
+  {
+   "question": "Would more rotations rescue M105?",
+   "changes_the_decision": false,
+   "cost": "substantial compute",
+   "swing": "P600 recomputed that M105's observed z-scores are nowhere near its bar; fixing the floor does not reach it",
+   "fits_in_window": true
+  }
+ ],
+ "phase8_blueprint": {
+  "strategy": "NO SIGNAL. The census returned two survivors, both graded WEAK, and neither has ever been tested in this repository. The deployable object is a RISK PROCESS, not an edge: enter on the session's opening range in the direction of the first half-hour's move (Gao et al. 2018, the one census survivor that is directional, in futures and fires often enough), sized and stopped as below, and expect ZERO edge from it until it is measured",
+  "market": "CME equity index futures, US session",
+  "trades_per_day": "1. NOT a preference: exactly one cell of fifteen (stop x frequency) is both affordable and completable inside a session, and it is this one. At three trades a day a session affords a 12-point stop, which costs 0.042 R",
+  "instrument": "MES (Micro E-mini S&P 500), $5 per index point",
+  "prop_firm": "FundedNext Futures Rapid Pro 50K",
+  "why_that_firm": "one phase, $79.99 one time, a 6% target against a 4% end-of-day trailing limit that LOCKS at the starting balance, no daily loss limit, and a $250 first-payout threshold -- the lowest gate located in the field",
+  "risk_model": "fixed 0.75% of the starting balance per trade INTENDED, 0.60% realised after contract rounding",
+  "stop_distance": "20 MES points, giving a 40-point target, which is 0.60% of the index and fits inside a session at 1 trade(s) a day",
+  "position_sizing": "whole contracts only: floor(risk in dollars / (stop in points x $5)), never rounded up. At 20 points that is 3 contract(s), a realised 0.60% rather than the 0.75% intended",
+  "granularity_warning": "the 40-point row in the cost table is the trap: 1.9 contracts rounds to 1, realised risk falls to 0.40%, and P(payout) COLLAPSES to 0.3330 -- worse than every neighbouring stop. Contract quantisation is not a rounding detail on a 50K account; it is a hole in the sizing grid",
+  "sizing_modification": "RATCHET: halve the risk once the account is past 70% of the target. Measured +0.0264 on the pass probability, the largest of any rule tested and the only one that does not trade probability for protection",
+  "daily_risk_limit": "stand down for the session after -1.5%. Measured worth only +0.0018, so this is discipline insurance, not an edge",
+  "drawdown_limit": "the firm's: 4% end-of-day trailing, locking at start",
+  "minimum_stop": "20 MES points, a HARD RULE: below it the round trip alone exceeds the programme's whole margin",
+  "maximum_stop": "20 MES points, a HARD RULE for the opposite reason: a wider target does not complete inside a session, so the trade frequency the plan rests on disappears",
+  "attempts": "up to 6 at a $500 budget",
+  "capital_required": "$500 in evaluation fees, none at risk",
+  "timeline": "2026-09-24 to 2026-12-23; a median attempt resolves in days, not weeks",
+  "failure_conditions": [
+   "measured round-trip cost forces cost_r above 0.027 at a 20-point stop -> STOP, the venue is not viable at any stop this account can size",
+   "the fee budget is exhausted -> STOP, do not add capital",
+   "a funded account is reached -> the plan ENDS; withdrawing at $250 and re-entering is the whole objective"
+  ],
+  "expected_payout_probability": 0.2383,
+  "expected_payout_probability_caveats": [
+   "zero edge assumed; the signal is unmeasured and may be negative",
+   "attempts treated as independent, which they are not if the trader is the cause of failure",
+   "the round-trip cost is a stated industry figure, not measured",
+   "FundedNext's minimum trading days were not located"
+  ]
+ }
+}

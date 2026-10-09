@@ -1,0 +1,206 @@
+{
+ "phase4_variants": [
+  {
+   "name": "Condition direction on the surprise",
+   "changes": "trade the SIGN of (actual - consensus) rather than the magnitude of the reaction",
+   "evidence_for_it": "M108 measured absolute moves of 3.8-12.0 bps with signed excess near zero; a two-sided surprise producing a one-sided move is exactly what conditioning on the surprise would recover, and it is the only variant that turns the effect into something a stop-and-target trade can hold",
+   "data_held": false,
+   "fits_in_window": false,
+   "worth": "the whole difference between BLOCKED and tradeable: measured at +0.015 to +0.164 on the pass probability across the plausible range (p700/edges.json, conversion_sensitivity)",
+   "blocked_by": "no consensus or surprise series is held; acquiring it, validating a direction on it, and then passing two phases does not fit in 90 days"
+  },
+  {
+   "name": "Restrict to tier A releases",
+   "changes": "trade only the 33 highest-strength release classes",
+   "evidence_for_it": "M109 graded tier A DECAYING with reference excess 4.79 and tiers B and C DEAD at 0.22 and 0.39 - already measured, no new data needed",
+   "data_held": true,
+   "fits_in_window": true,
+   "worth": "raises the per-event effect and cuts firings from ~80 to ~21 in the window; irrelevant while the effect has no direction",
+   "blocked_by": "the effect it refines is still non-directional"
+  },
+  {
+   "name": "Select BTC/USD for its slower decay",
+   "changes": "trade the one instrument whose reaction survives Bonferroni, which is also the slowest to decay",
+   "evidence_for_it": "M108: BTC/USD half-life 10.63 minutes against 3.25 for EUR/USD, and the only cell in survives_bonferroni",
+   "data_held": true,
+   "fits_in_window": true,
+   "worth": "a 10.6-minute half-life is the difference between a machine-only effect and one a human could reach - if it had direction",
+   "blocked_by": "FTMO's 2-Step offers BTC/USD as a CFD, so the venue permits it; the effect still has no direction to trade"
+  },
+  {
+   "name": "Trade the volatility expansion directly",
+   "changes": "buy a straddle before the release rather than a direction",
+   "evidence_for_it": "this is what the measurement actually supports: a 2.0x to 4.1x absolute move against release-free control days",
+   "data_held": true,
+   "fits_in_window": false,
+   "worth": "the effect as measured, with no conversion assumption at all",
+   "blocked_by": "no venue in the programme offers it: FTMO's 2-Step is forex and CFDs, Topstep is CME futures with a 3:10pm flat rule"
+  }
+ ],
+ "phase5_design": {
+  "implemented": false,
+  "seeds_floor": 20,
+  "designs": [
+   {
+    "seeds": 10,
+    "detections_needed": 3,
+    "false_positive_rate": 0.011503557379296873,
+    "rule_of_three_bound": 0.3,
+    "power_against_80": 0.9999220736000001,
+    "power_against_50": 0.9453125
+   },
+   {
+    "seeds": 20,
+    "detections_needed": 4,
+    "false_positive_rate": 0.015901526019763555,
+    "rule_of_three_bound": 0.15,
+    "power_against_80": 0.9999999992022329,
+    "power_against_50": 0.9987115859985352
+   },
+   {
+    "seeds": 30,
+    "detections_needed": 5,
+    "false_positive_rate": 0.015635510128533082,
+    "rule_of_three_bound": 0.1,
+    "power_against_80": 0.9999999999999922,
+    "power_against_50": 0.99997026193887
+   },
+   {
+    "seeds": 50,
+    "detections_needed": 6,
+    "false_positive_rate": 0.03777617298977722,
+    "rule_of_three_bound": 0.06,
+    "power_against_80": 1.0,
+    "power_against_50": 0.999999997895074
+   }
+  ],
+  "negative_control": "s = 0, must detect at the nominal alpha",
+  "framework_modification": "none permitted",
+  "stopping_rule": [
+   "s=0 detects above 0.15: harness leaks, discard and fix",
+   "detections >= 4/20 at the smallest strength: pipeline sees, nulls stand",
+   "below that at every strength: pipeline blind, nulls withdrawn"
+  ],
+  "produces_payout": false
+ },
+ "phase6_voi": [
+  {
+   "question": "What is the real round-trip cost at FTMO?",
+   "changes_the_decision": true,
+   "measured_swing": "EV per attempt moves from 151.89 at cost_r 0 to -41.33 at cost_r 0.027 - a swing of 193 that CHANGES THE SIGN",
+   "cost": "one free-trial account and one session; no fee",
+   "fits_in_window": true,
+   "rank": 1
+  },
+  {
+   "question": "Can the release reaction be given a direction?",
+   "changes_the_decision": true,
+   "measured_swing": "+0.015 to +0.164 on the pass probability (p700/edges.json, conversion_sensitivity)",
+   "cost": "a consensus/surprise series Aurum does not hold, plus a study",
+   "fits_in_window": false,
+   "rank": 2
+  },
+  {
+   "question": "Is the pipeline blind or is there no edge?",
+   "changes_the_decision": true,
+   "measured_swing": "redirects all future research; moves the 90-day payout probability by ZERO, because no deployment changes on either outcome (P600 phase 6, unchanged here)",
+   "cost": "compute and one session",
+   "fits_in_window": true,
+   "rank": 3
+  },
+  {
+   "question": "What exactly does the FTMO 100K 2-Step cost?",
+   "changes_the_decision": false,
+   "measured_swing": "breakeven fee at the joint optimum is 719; the decision is the same anywhere below it",
+   "cost": "one retrieval that has already failed twice",
+   "fits_in_window": true,
+   "rank": 4
+  },
+  {
+   "question": "Would more rotations rescue M105's census?",
+   "changes_the_decision": false,
+   "measured_swing": "none: P600 recomputed that M105's observed z-scores are nowhere near its bar, so fixing the p floor does not reach it",
+   "cost": "substantial compute",
+   "fits_in_window": true,
+   "rank": 5
+  }
+ ],
+ "phase7_decision": {
+  "decision": "A",
+  "decision_text": "Deploy now",
+  "rejected": {
+   "B": "produces no payout and changes no deployment either way",
+   "C": "worth the most per unit of information and cannot fit inside the window in front of a 58-trading-day path"
+  },
+  "basis": {
+   "manually_deployable_strategies": 0,
+   "feasible_imported_edges": 0,
+   "p_payout_90d_zero_edge_at_optimum": 0.1524,
+   "breakeven_fee_at_optimum": 719.2,
+   "aggregator_fee": 540
+  },
+  "precondition": {
+   "measure": "round-trip cost at FTMO, on a free-trial account",
+   "abort_if": "cost_r >= 0.027",
+   "ev_if_aborted": -41.33
+  }
+ },
+ "phase8_plan": {
+  "today": "2026-09-23",
+  "deadline": "2026-12-22",
+  "steps": [
+   {
+    "step": 0,
+    "title": "Open the FTMO Free Trial and measure the round-trip cost",
+    "detail": "20 round trips on EUR/USD at the intended stop distance; record realised entry-to-exit cost in price, divide by the stop, and compare against 0.027",
+    "expect": "cost_r measured, GO or NO-GO fixed",
+    "start": "2026-09-23",
+    "end": "2026-09-24",
+    "calendar_days": 1
+   },
+   {
+    "step": 1,
+    "title": "GO gate",
+    "detail": "cost_r < 0.027 -> buy the FTMO 100K 2-Step. cost_r >= 0.027 -> STOP, and the 90-day payout goal is not achievable at this venue; report that rather than paying the fee",
+    "expect": "the fee is paid only against a measurement",
+    "start": "2026-09-24",
+    "end": "2026-09-25",
+    "calendar_days": 1
+   },
+   {
+    "step": 2,
+    "title": "Trade phase one at the measured optimum",
+    "detail": "1.0% risk per trade, 3 trades per day, stop no tighter than the distance that kept cost_r under 0.027, 10% target, 10% static max loss, 5% daily loss, minimum 4 trading days",
+    "expect": "median 17 trading days; 55% of paths do not clear this phase at all",
+    "start": "2026-09-25",
+    "end": "2026-10-19",
+    "calendar_days": 24
+   },
+   {
+    "step": 3,
+    "title": "Trade phase two on the same rules at a 5% target",
+    "detail": "identical sizing; the target halves and nothing else changes",
+    "expect": "median 7 trading days",
+    "start": "2026-10-19",
+    "end": "2026-10-29",
+    "calendar_days": 10
+   },
+   {
+    "step": 4,
+    "title": "Funded account: trade to a 5% payout target",
+    "detail": "the Reward claim cannot be made before the 14th day after the first trade, so the floor is 10 trading days whatever the balance does; 80% profit split on a 100K account is 4,000",
+    "expect": "median 10 trading days; the fee is refunded with this claim",
+    "start": "2026-10-29",
+    "end": "2026-11-12",
+    "calendar_days": 14
+   }
+  ],
+  "slack_days": 40,
+  "p_payout_by_deadline_one_attempt": 0.1524,
+  "p_payout_by_deadline_all_attempts": 0.28157,
+  "attempts_that_fit": 2,
+  "payout_value": 4000.0,
+  "ev_at_aggregator_fee": 151.89,
+  "most_likely_outcome": "no payout"
+ }
+}

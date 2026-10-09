@@ -1,0 +1,836 @@
+<title>The Breakeven Ruler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+/* Layout: a single measured column, with data rails that break the
+   margin. The recurring motif is a cost ruler in cents per share —
+   the one axis every result in the study lands on. */
+:root{
+  --ground:#F7F6F3;
+  --panel:#FFFFFF;
+  --rule:#DDD9D0;
+  --ink:#1B1E22;
+  --ink-soft:#585F68;
+  --ink-faint:#8A9099;
+  --accent:#0B6E6E;          /* petrol — the study's own colour */
+  --accent-soft:#D6E8E6;
+  --survive:#2F6B3A;
+  --survive-soft:#DDEBDD;
+  --fail:#9A3327;
+  --fail-soft:#F3DFDB;
+  --warn:#8A6410;
+  --cost:#9A3327;
+  --shadow:0 1px 2px rgba(27,30,34,.05), 0 8px 24px rgba(27,30,34,.05);
+  --serif:"Spectral",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#14171A;
+    --panel:#1C2024;
+    --rule:#2E343A;
+    --ink:#E9E7E2;
+    --ink-soft:#A8B0B8;
+    --ink-faint:#71797F;
+    --accent:#4FC2BC;
+    --accent-soft:#16332F;
+    --survive:#79C08A;
+    --survive-soft:#1A2E1F;
+    --fail:#E08878;
+    --fail-soft:#331C18;
+    --warn:#D6A83C;
+    --cost:#E08878;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#14171A;
+  --panel:#1C2024;
+  --rule:#2E343A;
+  --ink:#E9E7E2;
+  --ink-soft:#A8B0B8;
+  --ink-faint:#71797F;
+  --accent:#4FC2BC;
+  --accent-soft:#16332F;
+  --survive:#79C08A;
+  --survive-soft:#1A2E1F;
+  --fail:#E08878;
+  --fail-soft:#331C18;
+  --warn:#D6A83C;
+  --cost:#E08878;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.62;
+  margin:0;
+  padding-block:0;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px;padding-block:0 96px}
+p{margin:0 0 1.1em}
+a{color:var(--accent)}
+strong{font-weight:600}
+h1,h2,h3{text-wrap:balance;margin:0}
+.eyebrow{
+  font-family:var(--sans);font-size:11px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);
+}
+
+/* ---------------------------------------------------------- masthead */
+header{
+  border-bottom:1px solid var(--rule);
+  padding-block:52px 34px;margin-bottom:38px;
+}
+h1{
+  font-size:clamp(2.1rem,6.4vw,3.5rem);font-weight:700;line-height:1.04;
+  letter-spacing:-.022em;margin:14px 0 0;
+}
+.dek{
+  font-size:clamp(1.05rem,2.6vw,1.24rem);color:var(--ink-soft);
+  margin:16px 0 0;max-width:58ch;font-weight:300;
+}
+.meta{
+  display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px;
+  font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);
+  font-variant-numeric:tabular-nums;
+}
+.meta b{color:var(--ink-soft);font-weight:500}
+
+/* ------------------------------------------------------------ verdict */
+.verdict{
+  background:var(--panel);border:1px solid var(--rule);
+  border-left:4px solid var(--fail);
+  border-radius:3px;padding:22px 24px;margin:0 0 42px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;
+}
+.verdict .letter{
+  font-family:var(--mono);font-size:44px;font-weight:600;color:var(--fail);
+  line-height:1;grid-row:span 2;
+}
+.verdict h2{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.01em}
+.verdict p{margin:0;color:var(--ink-soft);font-size:15.5px;line-height:1.5}
+@media (max-width:480px){
+  .verdict{grid-template-columns:1fr;gap:10px}
+  .verdict .letter{grid-row:auto;font-size:34px}
+}
+
+/* --------------------------------------------------------- sections */
+section{margin-block:52px}
+h2.sec{
+  font-size:clamp(1.35rem,3.6vw,1.75rem);font-weight:600;letter-spacing:-.012em;
+  padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:8px;
+  display:flex;align-items:baseline;gap:12px;
+}
+h2.sec .n{
+  font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:500;
+  flex:none;
+}
+h3.sub{
+  font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.01em;
+  margin:32px 0 10px;color:var(--ink);
+}
+.lede{color:var(--ink-soft);font-size:17px}
+
+/* ------------------------------------------------------------ ruler */
+.ruler{
+  background:var(--panel);border:1px solid var(--rule);border-radius:3px;
+  padding:26px 22px 20px;box-shadow:var(--shadow);margin:24px 0 8px;
+}
+.rgrid{display:grid;grid-template-columns:minmax(88px,164px) 1fr;gap:0 14px;margin-top:20px}
+.rlab{
+  font-family:var(--sans);font-size:12px;color:var(--ink-soft);
+  height:26px;display:flex;align-items:center;justify-content:flex-end;
+  text-align:right;line-height:1.2;
+}
+.lane{position:relative;height:26px}
+.lane .fill{
+  position:absolute;top:8px;height:10px;border-radius:2px;
+  background:var(--accent);
+}
+.lane .val{
+  position:absolute;top:5px;font-family:var(--mono);font-size:11.5px;
+  font-variant-numeric:tabular-nums;color:var(--ink-soft);white-space:nowrap;
+}
+.lane.over .fill{background:var(--survive)}
+.lane.over .val{color:var(--survive);font-weight:600}
+.lane.under .fill{background:var(--fail)}
+.lane.under .val{color:var(--fail)}
+.axis{position:relative;height:34px;border-top:1px solid var(--rule);margin-top:4px}
+.axis .tick{
+  position:absolute;top:5px;transform:translateX(-50%);
+  font-family:var(--mono);font-size:11px;color:var(--ink-faint);white-space:nowrap;
+}
+.axis .tick::before{
+  content:"";position:absolute;left:50%;top:-6px;width:1px;height:5px;background:var(--rule);
+}
+.zeroline,.costline{position:absolute;top:0;bottom:0;width:1px}
+.zeroline{background:var(--rule)}
+.costline{width:2px;background:var(--cost);transform:translateX(-1px)}
+.costcap{
+  font-family:var(--sans);font-size:11px;font-weight:600;color:var(--cost);
+  white-space:nowrap;position:absolute;top:0;transform:translateX(-100%);
+  padding-right:7px;
+}
+.ruler-note{
+  font-family:var(--sans);font-size:12.5px;color:var(--ink-faint);
+  margin-top:20px;padding-top:12px;border-top:1px solid var(--rule);line-height:1.55;
+}
+@media (max-width:520px){
+  .rgrid{grid-template-columns:minmax(72px,96px) 1fr;gap:0 9px}
+  .rlab{font-size:10.5px}
+  .lane .val{font-size:10.5px}
+}
+
+/* ------------------------------------------------------------ tables */
+.scroll{overflow-x:auto;margin:18px 0;border:1px solid var(--rule);border-radius:3px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:0}
+caption{
+  caption-side:top;text-align:left;font-family:var(--sans);font-size:12px;
+  color:var(--ink-faint);padding:12px 14px 0;
+}
+th,td{padding:7px 12px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{
+  font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-faint);
+  border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--panel);
+}
+tbody td{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+tbody td:first-child{font-family:var(--sans);font-size:12.5px;color:var(--ink-soft)}
+tbody tr:last-child td{border-bottom:none}
+tr.hi td{background:var(--accent-soft)}
+tr.hi td:first-child{font-weight:600;color:var(--ink)}
+td.pos{color:var(--survive)}
+td.neg{color:var(--fail)}
+td.mute{color:var(--ink-faint)}
+
+/* --------------------------------------------------------- stat rows */
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;
+  overflow:hidden;margin:20px 0;
+}
+.stat{background:var(--panel);padding:15px 16px}
+.stat .k{
+  font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px;
+}
+.stat .v{
+  font-family:var(--mono);font-size:24px;font-weight:500;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;line-height:1.1;
+}
+.stat .n{font-family:var(--sans);font-size:11.5px;color:var(--ink-faint);margin-top:4px;line-height:1.35}
+.stat .v.neg{color:var(--fail)}
+.stat .v.pos{color:var(--survive)}
+.stat .v.acc{color:var(--accent)}
+
+/* ----------------------------------------------------------- decay */
+.decay{
+  background:var(--panel);border:1px solid var(--rule);border-radius:3px;
+  padding:22px;margin:22px 0;box-shadow:var(--shadow);
+}
+.decay-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.dstep{text-align:center;position:relative}
+.dstep .split{
+  font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-faint);
+}
+.dstep .years{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-bottom:10px}
+.dstep .big{
+  font-family:var(--mono);font-size:clamp(26px,7vw,40px);font-weight:600;
+  letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;
+}
+.dstep .unit{font-family:var(--sans);font-size:11px;color:var(--ink-faint);margin-top:4px}
+.dstep .net{font-family:var(--mono);font-size:12px;margin-top:8px}
+.dstep .colbar{height:6px;border-radius:2px;margin:12px auto 0;background:var(--accent)}
+
+/* ---------------------------------------------------------- battery */
+.battery{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin:20px 0}
+.brow{
+  background:var(--panel);display:grid;grid-template-columns:1fr auto;
+  gap:10px 16px;padding:11px 15px;align-items:center;
+}
+.brow .t{font-size:14.5px;line-height:1.4}
+.brow .t small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);margin-top:2px}
+.flag{
+  font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;padding:3px 9px;border-radius:2px;white-space:nowrap;
+}
+.flag.s{background:var(--survive-soft);color:var(--survive)}
+.flag.f{background:var(--fail-soft);color:var(--fail)}
+
+/* ------------------------------------------------------------ lists */
+ol.findings{counter-reset:f;list-style:none;padding:0;margin:20px 0}
+ol.findings li{
+  counter-increment:f;position:relative;padding:13px 0 13px 46px;
+  border-bottom:1px solid var(--rule);font-size:16px;line-height:1.55;
+}
+ol.findings li:last-child{border-bottom:none}
+ol.findings li::before{
+  content:counter(f,decimal-leading-zero);position:absolute;left:0;top:15px;
+  font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:500;
+}
+ol.findings.fails li::before{color:var(--fail)}
+
+.callout{
+  border-left:3px solid var(--accent);background:var(--panel);
+  padding:16px 20px;margin:24px 0;border-radius:0 3px 3px 0;
+  box-shadow:var(--shadow);
+}
+.callout p:last-child{margin-bottom:0}
+.callout.warn{border-left-color:var(--warn)}
+.callout .eyebrow{margin-bottom:7px;display:block}
+
+footer{
+  border-top:1px solid var(--rule);margin-top:60px;padding-top:22px;
+  font-family:var(--sans);font-size:12.5px;color:var(--ink-faint);line-height:1.65;
+}
+footer code{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Project Aurum · Milestone P814</span>
+  <h1>The breakeven ruler</h1>
+  <p class="dek">Fifty-eight thousand opening-range breakout trades, forty-nine
+  exit structures, a hundred and thirty-six pre-trade features, and one axis
+  that decides all of it: how many cents per share the strategy can pay before
+  it stops making money.</p>
+  <div class="meta">
+    <span><b>58,459</b> trades</span>
+    <span><b>15</b> US equity ETFs</span>
+    <span><b>2008–2026</b></span>
+    <span><b>0</b> path-engine mismatches</span>
+  </div>
+</header>
+
+<div class="verdict">
+  <div class="letter">D</div>
+  <h2>Recommendation — Reject</h2>
+  <p>The exit can be improved, and the improvement fails its own multiplicity
+  correction. Trade quality cannot be measured before entry. The best variant
+  the discovery sample could choose tolerated 9.2¢ of cost there and 0.35¢ on
+  holdout — after clearing a family-wise permutation null at p = 0.0005.</p>
+</div>
+
+<section>
+  <h2 class="sec"><span class="n">01</span> One axis</h2>
+  <p class="lede">Net R at cost <em>c</em> is gross minus <em>c</em> × burden,
+  exactly, where burden is <span style="font-family:var(--mono);font-size:.92em">0.01 ÷ stop width</span>.
+  No interaction term. So a whole population collapses to a single number — the
+  cost at which it breaks even — and every result in this study can be put on
+  one ruler.</p>
+
+  <div class="ruler">
+    <span class="eyebrow">Breakeven cost, cents per share · gross expectancy ÷ burden</span>
+    <div class="rgrid" id="ruler"></div>
+    <p class="ruler-note">A realistic all-in cost for these instruments is about
+    2.1¢ per share. Everything left of that line loses money. Two of fifteen
+    instruments clear it on the published rule, both by under half a cent — and
+    SPY, the instrument the published result is most often generalised to, has a
+    <em>negative</em> breakeven: there is no cost at which it pays.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">02</span> The exit was never tested. Now it has been.</h2>
+  <p>Every milestone since P804 was forbidden to change the trading rule. P814
+  lifts that for the exit, which means walking the tape once and storing each
+  trade's whole path — best, worst and closing R for all 78 five-minute bars.
+  Replaying the published 10R target over those paths reproduces the original
+  answer for all 58,459 trades, exactly, which is what licenses everything
+  below.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>Ten of forty-nine structures, ranked by breakeven cost. All net figures at 2.1¢.</caption>
+      <thead><tr><th>exit structure</th><th>gross R</th><th>net @2.1¢</th><th>breakeven ¢</th><th>win %</th><th>t</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>trail 1R</td><td>+0.0831</td><td class="neg">−0.1509</td><td>0.75</td><td>39.4</td><td>+9.46</td></tr>
+        <tr><td>trail 1.5R</td><td>+0.0790</td><td class="neg">−0.1550</td><td>0.61</td><td>36.1</td><td>+6.81</td></tr>
+        <tr><td>breakeven after 1R, no target</td><td>+0.0707</td><td class="neg">−0.1632</td><td>0.60</td><td>14.5</td><td>+4.58</td></tr>
+        <tr><td>trail 2R</td><td>+0.0726</td><td class="neg">−0.1614</td><td>0.58</td><td>32.7</td><td>+5.61</td></tr>
+        <tr><td>no target (stop and close only)</td><td>+0.0709</td><td class="neg">−0.1631</td><td>0.55</td><td>23.0</td><td>+3.60</td></tr>
+        <tr class="hi"><td>target 10R — the published rule</td><td>+0.0609</td><td class="neg">−0.1730</td><td>0.55</td><td>23.3</td><td>+3.26</td></tr>
+        <tr><td>target 3R</td><td>+0.0361</td><td class="neg">−0.1979</td><td>0.17</td><td>29.4</td><td>+1.78</td></tr>
+        <tr><td>target 2R</td><td>+0.0193</td><td class="neg">−0.2147</td><td>0.03</td><td>35.3</td><td>+0.36</td></tr>
+        <tr><td>take 50% at 1R, run to close</td><td>−0.0369</td><td class="neg">−0.2707</td><td>−0.62</td><td>44.8</td><td>−7.90</td></tr>
+        <tr><td>target 1R</td><td>−0.0175</td><td class="neg">−0.2515</td><td>−0.33</td><td>49.1</td><td>−5.73</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Every structure loses at 2.1¢.</strong> The best of forty-nine is
+  −0.15 R per trade, the published one −0.17, the worst −0.25. The exit question
+  turns out to be a question about which loss is smallest.</p>
+
+  <p>Reading the losers is more informative than reading the winner. Low targets
+  are actively destructive — a 1R target loses 0.079 R against the 10R despite a
+  49% win rate — and every partial, every scale-out and every time cut loses,
+  monotonically in how early it cuts. Both facts are one fact: the close exit,
+  not the target, carries the expectancy, so any rule that shortens the hold or
+  caps the upside is taxing the part that works.</p>
+
+  <h3 class="sub">Paying for the selection</h3>
+  <p>Forty-nine candidates measured on one sample produce a best one whose
+  measured advantage is its true advantage plus whatever noise favoured it.
+  Scored as paired differences against the published rule on the same trades,
+  <span style="font-family:var(--mono);font-size:.92em">trail 1R</span> gains
+  +0.0221 R, t = +2.64. Then it is priced.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Family-wise p</div><div class="v neg">0.263</div><div class="n">observed max t of +2.64 against a null p95 of +4.15</div></div>
+    <div class="stat"><div class="k">Bootstrap 95% CI</div><div class="v neg">±0</div><div class="n">[−0.0027, +0.0477] — straddles zero</div></div>
+    <div class="stat"><div class="k">Discovery's own pick</div><div class="v acc">1.5R</div><div class="n">a <em>different</em> trail; holdout advantage +0.0126</div></div>
+    <div class="stat"><div class="k">Walk-forward lift</div><div class="v pos">+0.013</div><div class="n">11 of 17 years, re-chosen annually from the past</div></div>
+  </div>
+
+  <p>The sign is robust — every leave-one-year-out and leave-one-instrument-out
+  stays positive — and the magnitude is indistinguishable from selection noise.
+  A trailing stop is <em>probably</em> a little better than a 10R target. It is
+  not enough better to matter, and the raw headline it would have produced
+  unqualified (breakeven up 36%, from 0.55¢ to 0.75¢) is the most misleading
+  number this study could have published.</p>
+
+  <div class="callout warn">
+    <span class="eyebrow">A family that was not doing anything</span>
+    <p>At the conventional 2×–4× ATR multiples the chandelier exit never binds.
+    The daily ATR here is a median <strong>7.4 times the opening-range stop
+    width</strong>, so a trail two ATRs below the high-water mark sits further
+    away than the whole day's range and the rule silently becomes "no target" —
+    a different structure wearing a chandelier's name. Three identical rows in
+    the first output looked like coincidence. They were a collapse.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">03</span> A trade tells you what it is in fifteen minutes</h2>
+  <p class="lede">And the information is worthless. That pairing is the most
+  interesting thing in the milestone.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>Expectancy of the published rule, conditional on the trade still being open.</caption>
+      <thead><tr><th>checkpoint</th><th>still alive</th><th>already stopped</th><th>gross R</th><th>t</th><th>net @2.1¢</th></tr></thead>
+      <tbody>
+        <tr><td>at entry</td><td>100.0%</td><td>0.0%</td><td>+0.0609</td><td>+6.20</td><td class="neg">−0.1730</td></tr>
+        <tr><td>15 minutes</td><td>59.9%</td><td>39.9%</td><td>+0.7321</td><td>+48.80</td><td class="pos">+0.5402</td></tr>
+        <tr><td>30 minutes</td><td>48.5%</td><td>51.0%</td><td>+1.0929</td><td>+62.93</td><td class="pos">+0.9069</td></tr>
+        <tr><td>60 minutes</td><td>39.6%</td><td>59.6%</td><td>+1.4499</td><td>+75.30</td><td class="pos">+1.2703</td></tr>
+        <tr><td>120 minutes</td><td>32.3%</td><td>66.3%</td><td>+1.8281</td><td>+89.04</td><td class="pos">+1.6540</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Forty per cent of trades are dead within fifteen minutes, and what survives
+  is a different object. The mark itself is sharper still: grouped by where a
+  trade stood at thirty minutes, the final outcome runs −0.65, −0.21, +0.27,
+  +0.73, +1.53, +3.46 R across six bands — <strong>roughly 1.5× the current
+  mark, with no mean reversion anywhere</strong>.</p>
+
+  <div class="callout">
+    <span class="eyebrow">Nine ways to use it, eight of which lose money</span>
+    <p>Closing every live trade below a threshold at a checkpoint, at a price
+    that existed, paying one extra round trip: cutting below 0R at 30 minutes
+    costs <strong>−0.0030 R</strong>; below +0.5R costs −0.0062; below −0.5R at
+    60 minutes gains +0.0006. The mark is already an <em>unbiased</em> estimate
+    of the final outcome, which is what an efficient intraday tape looks like
+    from the inside. The answer to "can a trade be abandoned after entry?" is a
+    clean no.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">04</span> Costs, measured rather than assumed</h2>
+  <p>P804 filled a stop that gapped through at the stop price and flagged the
+  choice as one made deliberately in the strategy's favour. It has now been
+  priced, and then re-priced at four times the resolution.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Stops that gapped</div><div class="v">133</div><div class="n">of 43,626 stop-outs — 0.3%</div></div>
+    <div class="stat"><div class="k">The assumption is worth</div><div class="v">0.013¢</div><div class="n">−0.0015 R per trade, per share of round trip</div></div>
+    <div class="stat"><div class="k">Re-checked at 1 minute</div><div class="v pos">133/133</div><div class="n">all real; zero bar-boundary artefacts</div></div>
+    <div class="stat"><div class="k">QQQ gaps</div><div class="v">0</div><div class="n">in 3,306 stop-outs; the gaps live in HYG</div></div>
+  </div>
+
+  <p>The five-minute proxy was exact — mean depth 5.32¢ at both resolutions. In
+  four milestones of this programme it is the only convenience assumption that
+  survived being measured without changing at all.</p>
+
+  <p>What does matter is the <em>shape</em> of the cost exposure. Burden is
+  <span style="font-family:var(--mono);font-size:.92em">0.01 ÷ stop width</span>,
+  so the distribution of stop widths <em>is</em> the distribution of cost
+  sensitivity. The median stop is 14¢ wide; <strong>14.5% of trades have a stop
+  under five cents</strong> and 35.5% under ten. Those trades are untradeable at
+  any realistic spread, and they are a third of the population.</p>
+
+  <div class="callout warn">
+    <span class="eyebrow">The largest unknown in the programme</span>
+    <p>The bid-ask spread actually quoted at 09:35:00 has never been measured,
+    because the tape is trade-derived OHLC at every resolution and carries no
+    quotes. Half the spread is paid twice per trade, and on the median 14¢ stop
+    a one-cent spread is 0.071 R — <strong>larger than the entire measured gross
+    expectancy of 0.061 R</strong>. The whole verdict turns on a number this
+    study could not observe.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">05</span> Can a trade be graded before it is taken?</h2>
+  <p class="lede">No. And the way it fails is more informative than the failure.</p>
+
+  <p>One hundred and thirty-six pre-trade features, including 56 new ones this
+  milestone added — the shape of yesterday as a trader would name it, weekly and
+  monthly trend alignment, volatility level held separate from volatility
+  direction, and the two calendar events arithmetic can actually produce. Fifty-
+  seven of 122 beat a month-block-shuffle null at p ≤ 0.05, against six expected
+  by chance.</p>
+
+  <p>That looks like a rich field, and it is one variable. The eight highest-
+  scoring features are all descriptions of the opening five-minute bar's
+  geometry — which is to say, of the stop width — and thirteen of the top
+  twelve's sixty-six pairs correlate above 0.5. Worse, the statistic is partly
+  tautological: mutual information between the distance to a barrier and whether
+  that barrier was touched is a fact about geometry, not about edge.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>A twelve-feature additive score, bins and means frozen on discovery, read out of sample.</caption>
+      <thead><tr><th>score decile</th><th>discovery E</th><th>validation E</th><th>holdout E</th><th>holdout stop rate</th></tr></thead>
+      <tbody>
+        <tr><td>1 — worst</td><td class="neg">−0.2755</td><td class="neg">−0.0817</td><td class="neg">−0.0312</td><td>0.790</td></tr>
+        <tr><td>3</td><td class="neg">−0.0299</td><td>+0.0237</td><td class="neg">−0.0332</td><td>0.761</td></tr>
+        <tr><td>5</td><td>+0.0493</td><td>+0.0396</td><td class="pos">+0.1020</td><td>0.720</td></tr>
+        <tr><td>6</td><td>+0.1325</td><td>+0.0521</td><td class="pos">+0.1130</td><td>0.715</td></tr>
+        <tr><td>8</td><td>+0.1961</td><td>+0.2412</td><td>+0.0348</td><td>0.707</td></tr>
+        <tr class="hi"><td>10 — best</td><td>+0.4246</td><td>+0.0607</td><td>+0.0216</td><td>0.686</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>On discovery the score spans 0.70 R and is almost perfectly monotone. On
+  holdout it spans 0.05 R, is not monotone, and <strong>the top decile is not
+  the best decile</strong> — the fifth and sixth are. Taking the top decile out
+  of sample produces a lift of <strong>−0.0083 R</strong>: worse than taking
+  everything.</p>
+
+  <p>One thing does survive. The stop rate falls monotonically with the score on
+  holdout, 0.790 to 0.686. <strong>The score genuinely predicts whether a trade
+  will be stopped out, and predicting that does not predict profit</strong> —
+  because the same wide stop that avoids being hit also earns fewer R per unit
+  of price movement. The two effects very nearly cancel, and what is left is
+  inside the noise.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">06</span> The variant that looked deployable</h2>
+  <p>2,303 cells of exit × instrument × gap band, scored on the discovery sample
+  alone, then read off the later splits without further choice. Discovery picked
+  <span style="font-family:var(--mono);font-size:.92em">breakeven after 1R, no
+  target</span> on IWM in the third gap quartile.</p>
+
+  <div class="decay">
+    <span class="eyebrow">Breakeven cost of discovery's pick, cents per share</span>
+    <div class="decay-row">
+      <div class="dstep">
+        <div class="split">Discovery</div><div class="years">2008–2016 · n=499</div>
+        <div class="big" style="color:var(--survive)">9.23</div>
+        <div class="unit">cents tolerated</div>
+        <div class="colbar" style="width:100%;background:var(--survive)"></div>
+        <div class="net" style="color:var(--survive)">net +0.437 R</div>
+      </div>
+      <div class="dstep">
+        <div class="split">Validation</div><div class="years">2017–2021 · n=315</div>
+        <div class="big" style="color:var(--warn)">3.47</div>
+        <div class="unit">cents tolerated</div>
+        <div class="colbar" style="width:38%;background:var(--warn)"></div>
+        <div class="net" style="color:var(--warn)">net +0.047 R</div>
+      </div>
+      <div class="dstep">
+        <div class="split">Holdout</div><div class="years">2022–2026 · n=355</div>
+        <div class="big" style="color:var(--fail)">0.35</div>
+        <div class="unit">cents tolerated</div>
+        <div class="colbar" style="width:4%;background:var(--fail)"></div>
+        <div class="net" style="color:var(--fail)">net −0.032 R</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <span class="eyebrow">And it cleared its multiplicity correction</span>
+    <p>A family-wise null over 400 of those cells, month-block sign-flipped
+    identically across all of them, puts the best-of-400 at a median of 3.12¢
+    and a p95 of 5.65¢. The observed 9.23¢ gives <strong>p = 0.0005</strong>.
+    The pick passes the correction and still evaporates. The null prices the
+    <em>search</em> — how high the best of 400 correlated cells climbs on noise.
+    It cannot price non-stationarity, and non-stationarity is what killed this
+    variant. Every milestone in this programme has treated a family-wise
+    correction as the hard test. It is necessary and nowhere near sufficient.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">07</span> Instruments, and the two things that held</h2>
+
+  <div class="scroll">
+    <table>
+      <caption>Fifteen instruments on the published rule. Score is the geometric mean of four percentile ranks.</caption>
+      <thead><tr><th>symbol</th><th>n</th><th>expectancy</th><th>t</th><th>breakeven ¢</th><th>breakeven bps</th><th>max DD (R)</th><th>score</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>SOXL</td><td>2,285</td><td>+0.2023</td><td>+4.21</td><td class="pos">2.51</td><td>21.68</td><td>−47</td><td>0.967</td></tr>
+        <tr><td>SMH</td><td>3,252</td><td>+0.1311</td><td>+3.38</td><td>1.76</td><td>3.76</td><td>−51</td><td>0.866</td></tr>
+        <tr><td>TQQQ</td><td>2,660</td><td>+0.1334</td><td>+2.89</td><td>0.62</td><td>7.55</td><td>−51</td><td>0.771</td></tr>
+        <tr><td>QQQ</td><td>4,321</td><td>+0.0989</td><td>+2.66</td><td>1.70</td><td>1.53</td><td>−96</td><td>0.711</td></tr>
+        <tr class="hi"><td>IWM</td><td>4,344</td><td>+0.0953</td><td>+2.59</td><td class="pos">2.15</td><td>1.80</td><td>−120</td><td>0.619</td></tr>
+        <tr><td>GLD</td><td>4,296</td><td>+0.0744</td><td>+1.80</td><td>0.87</td><td>0.62</td><td>−110</td><td>0.506</td></tr>
+        <tr><td>GDX</td><td>4,173</td><td>+0.0352</td><td>+1.05</td><td>0.40</td><td>1.34</td><td>−133</td><td>0.349</td></tr>
+        <tr><td>DIA</td><td>4,337</td><td>+0.0089</td><td>+0.25</td><td>0.18</td><td>0.10</td><td>−113</td><td>0.272</td></tr>
+        <tr><td>SLV</td><td>3,901</td><td>−0.0051</td><td>−0.13</td><td class="neg">−0.02</td><td>−0.10</td><td>−203</td><td>0.147</td></tr>
+        <tr><td>SPY</td><td>4,357</td><td>−0.0065</td><td>−0.17</td><td class="neg">−0.15</td><td>−0.06</td><td>−148</td><td>0.124</td></tr>
+        <tr><td>XLF</td><td>4,154</td><td>−0.0293</td><td>−0.93</td><td class="neg">−0.16</td><td>−0.66</td><td>−236</td><td>0.033</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Cents and basis points disagree by a factor of two hundred across this
+  universe — the same cent is a tenth of a basis point on DIA and 21.7 on SOXL.
+  Ranking in one unit and deploying against the other is how a real account
+  finds out.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Ranking persistence</div><div class="v pos">+0.18</div><div class="n">mean Spearman year to year, p = 0.0025 against a label-shuffle null</div></div>
+    <div class="stat"><div class="k">Gap effect, holdout</div><div class="v pos">5×</div><div class="n">breakeven quintuples from the narrowest to the widest gap quartile, and it replicates</div></div>
+    <div class="stat"><div class="k">Days the whole book loses</div><div class="v neg">14.0%</div><div class="n">median day loses on 80% of it</div></div>
+    <div class="stat"><div class="k">Worst stop-coincidence</div><div class="v neg">78%</div><div class="n">SMH given SOXL, as a share of the maximum possible</div></div>
+  </div>
+
+  <p>Those first two are the only findings in the milestone that survive
+  everything thrown at them. <strong>Neither makes money.</strong> The ranking
+  tells you which four instruments to test next; the gap effect lifts breakeven
+  to about 1.2¢ against a 2.1¢ cost.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">08</span> The funded account fails on shape, not on cost</h2>
+  <p>Every start date (428 of them, 130-day windows), every firm from the
+  verified specification set, four risk fractions, one trade per day.</p>
+
+  <div class="scroll">
+    <table>
+      <caption>Pass rate of a 100k evaluation. Published rule, net of 2.1¢, except the last row.</caption>
+      <thead><tr><th>firm</th><th>0.25%</th><th>0.50%</th><th>0.75%</th><th>1.00%</th><th>drawdown breach @1%</th></tr></thead>
+      <tbody>
+        <tr><td>FTMO — 10% target, 10% DD</td><td>6.1%</td><td>26.6%</td><td>33.6%</td><td>35.5%</td><td class="neg">64.5%</td></tr>
+        <tr><td>Topstep — 6% target, 3% DD</td><td>12.1%</td><td>15.9%</td><td>18.7%</td><td>18.2%</td><td class="neg">81.8%</td></tr>
+        <tr><td>Apex</td><td>14.7%</td><td>20.1%</td><td>25.0%</td><td>23.1%</td><td class="neg">76.9%</td></tr>
+        <tr><td>MyFundedFutures</td><td>14.9%</td><td>20.3%</td><td>25.7%</td><td>23.8%</td><td class="neg">76.2%</td></tr>
+        <tr class="hi"><td>FTMO at <em>zero</em> cost</td><td>13.3%</td><td>39.0%</td><td>43.7%</td><td>44.2%</td><td class="neg">55.6%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Remove the friction entirely and FTMO's pass rate goes from 35.5% to 44.2%.
+  Friction is worth eight points; the barrier geometry is worth the other
+  fifty-six. A strategy that loses on three quarters of its trades, whose book
+  of fifteen loses in concert on 14% of days, and whose drawdowns reach 236 R,
+  is the wrong <em>shape</em> for a 3–10% drawdown limit regardless of its
+  expectancy. Those are different problems and only one of them is fixable by
+  finding a cheaper broker.</p>
+
+  <p>Note also that raising risk fourfold, from 0.25% to 1.00%, raises the pass
+  rate and then <em>lowers</em> it again. The barrier geometry saturates: past a
+  point, more size reaches the target faster and breaches the drawdown faster in
+  the same proportion.</p>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">09</span> The destruction battery</h2>
+  <div class="battery">
+    <div class="brow"><div class="t">Leave one year out — trailing-stop advantage<small>min +0.0175 R, worst year 2010</small></div><span class="flag s">survives</span></div>
+    <div class="brow"><div class="t">Leave one instrument out — trailing-stop advantage<small>min +0.0179 R, worst instrument DIA</small></div><span class="flag s">survives</span></div>
+    <div class="brow"><div class="t">Family-wise permutation over 45 exit candidates<small>p = 0.263 · observed max t +2.64 vs null p95 +4.15</small></div><span class="flag f">fails</span></div>
+    <div class="brow"><div class="t">Block bootstrap on the best exit<small>95% CI [−0.0027, +0.0477]</small></div><span class="flag f">fails</span></div>
+    <div class="brow"><div class="t">Walk-forward, exit re-chosen each year<small>+0.0133 pooled, 11 of 17 years</small></div><span class="flag s">survives</span></div>
+    <div class="brow"><div class="t">Quality filter, leave one year / instrument out<small>min +0.063 and +0.067; 16 of 18 years positive</small></div><span class="flag s">survives</span></div>
+    <div class="brow"><div class="t">Quality filter, holdout top decile<small>lift −0.0083 R — worse than taking everything</small></div><span class="flag f">fails</span></div>
+    <div class="brow"><div class="t">Family-wise permutation over 400 deployable variants<small>p = 0.0005</small></div><span class="flag s">survives</span></div>
+    <div class="brow"><div class="t">The same variant, out of sample<small>9.23¢ → 3.47¢ → 0.35¢ of breakeven</small></div><span class="flag f">fails</span></div>
+    <div class="brow"><div class="t">Instrument ranking persistence<small>Spearman +0.18, p = 0.0025</small></div><span class="flag s">survives</span></div>
+    <div class="brow"><div class="t">Truncation leakage gate on 56 new features<small>400 of 400 identical with the future removed</small></div><span class="flag s">survives</span></div>
+    <div class="brow"><div class="t">Gap-through-stop depth at one-minute resolution<small>133 of 133 real, zero artefacts</small></div><span class="flag s">survives</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">10</span> Ten findings</h2>
+  <ol class="findings">
+    <li>Every one of forty-nine exit structures loses money at 2.1¢ per share. The best loses 0.15 R per trade; the published one 0.17.</li>
+    <li>The best exit's advantage fails its own multiplicity correction: +0.0221 R at t = +2.64, family-wise p = 0.263, bootstrap interval straddling zero.</li>
+    <li>A trade reveals itself within fifteen minutes and the information is worthless. The final outcome is 1.5× the current mark across the whole range, and every abandon-the-laggards rule loses money.</li>
+    <li>Trade quality cannot be measured before entry. A score spanning 0.70 R across discovery deciles spans 0.05 R on holdout, where the top decile's lift is negative.</li>
+    <li>What the score <em>does</em> predict out of sample is the stop rate — and predicting the stop rate does not predict profit, because the wide stop that avoids being hit earns fewer R per unit of movement.</li>
+    <li>The measured cost of the assumption P804 flagged as most flattering is 0.013¢ per share: 133 gapped stops in 43,626, all confirmed real at one-minute resolution.</li>
+    <li>Pooled breakeven is 0.55¢ against a realistic 2.1¢. Two instruments of fifteen clear it, both by under half a cent, and SPY has a negative breakeven at any cost.</li>
+    <li>The instrument ranking persists year to year (p = 0.0025) and the gap effect replicates out of sample. These are the only two findings that survive everything.</li>
+    <li>The funded account fails on drawdown shape, not on friction: at zero cost the best firm still breaches on 56% of evaluations.</li>
+    <li>Fifteen instruments are close to one bet on the days that matter — 14% of days lose across the entire book.</li>
+  </ol>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">11</span> Ten failures, all mine</h2>
+  <p class="lede">Five of these would have changed a reported number. That ratio
+  has been roughly constant across four milestones, and it is the best argument
+  for why every finding above is reported with the apparatus that killed the
+  others.</p>
+  <ol class="findings fails">
+    <li>The chandelier family was inoperative and I read three identical rows as coincidence rather than as a collapse into "no target".</li>
+    <li>The tail-dependence statistic measured nothing: a bottom-decile cut on a distribution with a 75% atom at −1R selects the whole atom, returning a "decile" of 67%.</li>
+    <li>The instrument quality score collapsed because no fixed offset makes drawdowns spanning −47 R to −236 R commensurable. Its first table ranked IWM at 0.057 against SOXL's 3.898 on that term alone.</li>
+    <li>I re-derived a feature P812 already had. The two correlate at r = 1.000 and both entered the score's top twelve, which would have double-weighted one variable.</li>
+    <li>Two of P812's excluded clock artifacts — the largest false discovery in that milestone — leaked back in because I passed every numeric column rather than the filtered list.</li>
+    <li>Single-precision path storage produced 11,816 false verification mismatches, all in the ninth significant digit.</li>
+    <li>A units error made the measured cost of the gap assumption read as 0.0001¢ when it is 0.0132¢.</li>
+    <li>The ATR feature was a hundred times too large, which is what made the chandelier degenerate.</li>
+    <li>The family-wise null as first written was 10<sup>10</sup> operations; it became tractable, and exact, only on noticing that a sign flip constant within a month leaves the sum of squares invariant.</li>
+    <li>A module named <span style="font-family:var(--mono);font-size:.92em">select.py</span> shadowed the standard library and cost one run.</li>
+  </ol>
+</section>
+
+<section>
+  <h2 class="sec"><span class="n">12</span> What would reverse this</h2>
+  <p>One thing. A level-1 NBBO history for these fifteen instruments over the
+  opening minutes, 2008–2026. If the true all-in cost at 09:35 turned out to be
+  under about <strong>0.6¢ per share</strong> for IWM, QQQ, SOXL and SMH, then
+  the published rule on those four in the upper two gap quartiles is marginally
+  positive rather than marginally negative, and the question reopens — as a cost
+  question, not a strategy question. That is a data acquisition, not a research
+  programme, and it is the only remaining item worth funding.</p>
+
+  <p>What should not be done: no further exit search, no further feature search,
+  no further parameter optimisation on this rule. The pre-registered splits are
+  now thoroughly used, and any new result on them would be unfalsifiable.</p>
+
+  <div class="callout">
+    <span class="eyebrow">The one thing worth keeping</span>
+    <p>The instrument ranking is real. It persists year to year at Spearman
+    +0.18 with p = 0.0025, and the ordering it produces — leveraged and
+    semiconductor ETFs at the top, SPY and XLF at the bottom — is stable,
+    interpretable, and the opposite of where most published opening-range work
+    looks. Any successor strategy built on opening-range geometry should be
+    tested on SOXL, SMH, TQQQ, QQQ and IWM, and should <em>not</em> be tested on
+    SPY. That is worth considerably more than the strategy it came from.</p>
+  </div>
+</section>
+
+<footer>
+  <p><strong>P814</strong> — Edge concentration, trade quality and deployment
+  intelligence. Object of study: the published five-minute opening-range
+  breakout of Zarattini &amp; Aziz (2023), reconstructed verbatim and unchanged
+  except where this milestone explicitly varies the exit.</p>
+  <p>Evidence: <code>docs/evidence/p814/00-deployment.md</code> and
+  <code>atlas.json</code> — seven atlases, every table above plus the rows that
+  did not fit. Code: <code>apps/core/scripts/research/p814/</code> — path engine
+  and verification, 49 exit structures, survival, multiplicity, measured
+  friction, state features, information screens, the trade score, instruments
+  and funded accounts.</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  // The ruler: every headline result placed on one axis, cents per share.
+  // Bars grow from zero; the cost line is the only thing that matters.
+  var LO = -0.5, HI = 3.0, COST = 2.1;
+  var rows = [
+    {lab: "XLF",                    v: -0.16},
+    {lab: "SPY",                    v: -0.15},
+    {lab: "Published rule",         v:  0.55},
+    {lab: "Best exit \u2014 trail 1R", v:  0.75},
+    {lab: "Widest gap quartile",    v:  1.17},
+    {lab: "QQQ",                    v:  1.70},
+    {lab: "IWM",                    v:  2.15},
+    {lab: "SOXL",                   v:  2.51}
+  ];
+  var host = document.getElementById("ruler");
+  if (!host) return;
+
+  function pct(x) { return ((x - LO) / (HI - LO)) * 100; }
+  var zero = pct(0);
+
+  rows.forEach(function (r) {
+    var lab = document.createElement("div");
+    lab.className = "rlab";
+    lab.textContent = r.lab;
+    host.appendChild(lab);
+
+    var lane = document.createElement("div");
+    lane.className = "lane " + (r.v >= COST ? "over" : (r.v < 0 ? "under" : ""));
+
+    var a = Math.min(pct(r.v), zero), b = Math.max(pct(r.v), zero);
+    var fill = document.createElement("div");
+    fill.className = "fill";
+    fill.style.left = a + "%";
+    fill.style.width = Math.max(b - a, 0.4) + "%";
+    lane.appendChild(fill);
+
+    var val = document.createElement("span");
+    val.className = "val";
+    val.textContent = (r.v > 0 ? "+" : "\u2212") + Math.abs(r.v).toFixed(2) + "\u00A2";
+    if (r.v < 0) {
+      val.style.right = (100 - a) + "%";
+      val.style.marginRight = "7px";
+    } else {
+      val.style.left = b + "%";
+      val.style.marginLeft = "7px";
+    }
+    lane.appendChild(val);
+    host.appendChild(lane);
+  });
+
+  // the axis spans the bar column only, so it sits in the grid's second track
+  var spacer = document.createElement("div");
+  host.appendChild(spacer);
+
+  var axis = document.createElement("div");
+  axis.className = "axis";
+
+  var z = document.createElement("div");
+  z.className = "zeroline";
+  z.style.left = zero + "%";
+  axis.appendChild(z);
+
+  var cl = document.createElement("div");
+  cl.className = "costline";
+  cl.style.left = pct(COST) + "%";
+  axis.appendChild(cl);
+
+  var cap = document.createElement("span");
+  cap.className = "costcap";
+  cap.textContent = "cost 2.1\u00A2";
+  cap.style.left = pct(COST) + "%";
+  axis.appendChild(cap);
+
+  [-0.5, 0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0].forEach(function (t) {
+    var el = document.createElement("span");
+    el.className = "tick";
+    el.style.left = pct(t) + "%";
+    el.textContent = t.toFixed(1);
+    axis.appendChild(el);
+  });
+  host.appendChild(axis);
+})();
+</script>

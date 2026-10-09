@@ -5,12 +5,11 @@ requirement 6). Requires a real Postgres with migrations applied.
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
-from support.verified_candles import prepare_verified_candles
-
 from aurum_core.research_runner import (
     check_warmup_readiness,
     required_warmup_candle_count,
 )
+from support.verified_candles import prepare_verified_candles
 
 
 def test_required_warmup_candle_count_is_600() -> None:

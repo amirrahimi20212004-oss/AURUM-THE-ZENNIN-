@@ -1,0 +1,316 @@
+{
+ "caveat": "elapsed_hours is wall-clock between commits and is an UPPER BOUND on effort, not a measurement of it",
+ "milestones": [
+  {
+   "tag": "M101",
+   "commits": 3,
+   "first": "2026-09-14",
+   "last": "2026-09-14",
+   "elapsed_hours": 1.7,
+   "source_added": 3696,
+   "evidence_lines": 183,
+   "modules": [
+    "forecast"
+   ],
+   "reachable": true,
+   "cited_by": [
+    "M102"
+   ]
+  },
+  {
+   "tag": "M102",
+   "commits": 1,
+   "first": "2026-09-14",
+   "last": "2026-09-14",
+   "elapsed_hours": 0.1,
+   "source_added": 0,
+   "evidence_lines": 226,
+   "modules": [
+    "forecast"
+   ],
+   "reachable": true,
+   "cited_by": [
+    "M103",
+    "M104",
+    "M105",
+    "M107",
+    "P400"
+   ]
+  },
+  {
+   "tag": "M103",
+   "commits": 2,
+   "first": "2026-09-14",
+   "last": "2026-09-14",
+   "elapsed_hours": 0.0,
+   "source_added": 2229,
+   "evidence_lines": 138,
+   "modules": [
+    "forecast"
+   ],
+   "reachable": true,
+   "cited_by": [
+    "M104",
+    "M105",
+    "M106",
+    "M109"
+   ]
+  },
+  {
+   "tag": "M104",
+   "commits": 1,
+   "first": "2026-09-15",
+   "last": "2026-09-15",
+   "elapsed_hours": 9.0,
+   "source_added": 2243,
+   "evidence_lines": 302,
+   "modules": [
+    "causal_discovery"
+   ],
+   "reachable": true,
+   "cited_by": [
+    "M105",
+    "M106",
+    "M107",
+    "M108",
+    "P350",
+    "P400"
+   ]
+  },
+  {
+   "tag": "M105",
+   "commits": 1,
+   "first": "2026-09-15",
+   "last": "2026-09-15",
+   "elapsed_hours": 5.2,
+   "source_added": 939,
+   "evidence_lines": 267,
+   "modules": [],
+   "reachable": null,
+   "cited_by": [
+    "M106",
+    "M107",
+    "M108",
+    "P350",
+    "P400",
+    "P500"
+   ]
+  },
+  {
+   "tag": "M106",
+   "commits": 1,
+   "first": "2026-09-15",
+   "last": "2026-09-15",
+   "elapsed_hours": 6.1,
+   "source_added": 1523,
+   "evidence_lines": 441,
+   "modules": [],
+   "reachable": null,
+   "cited_by": [
+    "M107"
+   ]
+  },
+  {
+   "tag": "M107",
+   "commits": 1,
+   "first": "2026-09-15",
+   "last": "2026-09-15",
+   "elapsed_hours": 0.7,
+   "source_added": 2820,
+   "evidence_lines": 232,
+   "modules": [],
+   "reachable": null,
+   "cited_by": [
+    "M108",
+    "P400"
+   ]
+  },
+  {
+   "tag": "M108",
+   "commits": 5,
+   "first": "2026-09-16",
+   "last": "2026-09-16",
+   "elapsed_hours": 5.3,
+   "source_added": 4627,
+   "evidence_lines": 349,
+   "modules": [],
+   "reachable": null,
+   "cited_by": [
+    "M109",
+    "P350",
+    "P400"
+   ]
+  },
+  {
+   "tag": "M109",
+   "commits": 4,
+   "first": "2026-09-16",
+   "last": "2026-09-20",
+   "elapsed_hours": 96.4,
+   "source_added": 3638,
+   "evidence_lines": 364,
+   "modules": [],
+   "reachable": null,
+   "cited_by": [
+    "P350",
+    "P400"
+   ]
+  },
+  {
+   "tag": "P350",
+   "commits": 3,
+   "first": "2026-09-20",
+   "last": "2026-09-20",
+   "elapsed_hours": 10.2,
+   "source_added": 2071,
+   "evidence_lines": 313,
+   "modules": [
+    "capital"
+   ],
+   "reachable": true,
+   "cited_by": [
+    "P351",
+    "P400",
+    "P401",
+    "P402",
+    "P403",
+    "P404",
+    "P500"
+   ]
+  },
+  {
+   "tag": "P351",
+   "commits": 1,
+   "first": "2026-09-20",
+   "last": "2026-09-20",
+   "elapsed_hours": 0.0,
+   "source_added": 749,
+   "evidence_lines": 343,
+   "modules": [
+    "capital"
+   ],
+   "reachable": true,
+   "cited_by": [
+    "P400",
+    "P401",
+    "P402",
+    "P403",
+    "P404",
+    "P500"
+   ]
+  },
+  {
+   "tag": "P400",
+   "commits": 2,
+   "first": "2026-09-20",
+   "last": "2026-09-20",
+   "elapsed_hours": 11.0,
+   "source_added": 2451,
+   "evidence_lines": 473,
+   "modules": [
+    "geometry"
+   ],
+   "reachable": true,
+   "cited_by": [
+    "P401",
+    "P402",
+    "P403",
+    "P404",
+    "P500"
+   ]
+  },
+  {
+   "tag": "P401",
+   "commits": 2,
+   "first": "2026-09-21",
+   "last": "2026-09-21",
+   "elapsed_hours": 12.9,
+   "source_added": 1313,
+   "evidence_lines": 415,
+   "modules": [
+    "geometry"
+   ],
+   "reachable": true,
+   "cited_by": [
+    "P402",
+    "P403",
+    "P404",
+    "P500"
+   ]
+  },
+  {
+   "tag": "P402",
+   "commits": 2,
+   "first": "2026-09-21",
+   "last": "2026-09-21",
+   "elapsed_hours": 2.5,
+   "source_added": 1865,
+   "evidence_lines": 472,
+   "modules": [
+    "execution"
+   ],
+   "reachable": false,
+   "cited_by": [
+    "P403",
+    "P404"
+   ]
+  },
+  {
+   "tag": "P403",
+   "commits": 1,
+   "first": "2026-09-21",
+   "last": "2026-09-21",
+   "elapsed_hours": 2.9,
+   "source_added": 397,
+   "evidence_lines": 386,
+   "modules": [
+    "execution"
+   ],
+   "reachable": false,
+   "cited_by": [
+    "P404"
+   ]
+  },
+  {
+   "tag": "P404",
+   "commits": 2,
+   "first": "2026-09-21",
+   "last": "2026-09-21",
+   "elapsed_hours": 1.5,
+   "source_added": 1046,
+   "evidence_lines": 313,
+   "modules": [
+    "execution"
+   ],
+   "reachable": false,
+   "cited_by": []
+  },
+  {
+   "tag": "P500",
+   "commits": 2,
+   "first": "2026-09-21",
+   "last": "2026-09-21",
+   "elapsed_hours": 4.1,
+   "source_added": 605,
+   "evidence_lines": 321,
+   "modules": [],
+   "reachable": null,
+   "cited_by": []
+  }
+ ],
+ "totals": {
+  "elapsed_hours_upper_bound": 169.6,
+  "source_lines_added": 32212,
+  "evidence_lines": 5538,
+  "milestones_without_code_or_citation": [
+   "P404",
+   "P500"
+  ],
+  "milestones_with_unreachable_module": [
+   "P402",
+   "P403",
+   "P404"
+  ]
+ },
+ "reachability_audit": "modules                     21/60 reachable\nsource reachable              56,809  (43.3%)\nsource UNREACHABLE            74,251  (56.7%)\ntests guarding dead code      92,276  (7,020 test functions)\n\ntotal dead weight            166,527 lines\n\nlargest unreachable modules:\n   portfolio                          9,173\n   analytics                          7,077\n   operator                           6,683\n   decision_graph                     3,389\n   research_intelligence              2,716\n   feature_mining                     2,653\n   discovery                          2,466\n   causal_reasoning                   2,417\n   challenger                         2,295\n   hypothesis_generation              2,057\n   edge_intelligence                  1,977\n   knowledge_graph_engine             1,970\n   shadow                             1,823\n   execution                          1,812\n   validation_intelligence            1,715\n   ... and 24 more\n"
+}

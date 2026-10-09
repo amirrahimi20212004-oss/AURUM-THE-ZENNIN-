@@ -1,0 +1,47 @@
+{
+ "breadth": [
+  {
+   "universe": "held (M105 census)",
+   "symbols": 13.0,
+   "mean_pairwise_correlation": 0.03382307212602149,
+   "effective_n_equicorrelated": 9.246898017105647,
+   "effective_n_participation": 9.83274270349085
+  },
+  {
+   "universe": "all reachable",
+   "symbols": 26.0,
+   "mean_pairwise_correlation": 0.030058101274756728,
+   "effective_n_equicorrelated": 14.844821385057031,
+   "effective_n_participation": 10.67578872905616
+  }
+ ],
+ "mde_ladder": [
+  {
+   "scenario": "held today (13 symbols)",
+   "effective_n": 9.246898017105647,
+   "mde_pct_yr": 7.85757
+  },
+  {
+   "scenario": "all reachable (26 symbols)",
+   "effective_n": 14.844821385057031,
+   "mde_pct_yr": 6.201529363413568
+  },
+  {
+   "scenario": "40 independent markets",
+   "effective_n": 40.0,
+   "mde_pct_yr": 3.7779507922089652
+  },
+  {
+   "scenario": "67 markets (Hurst et al. universe)",
+   "effective_n": 67.0,
+   "mde_pct_yr": 2.919099451027059
+  }
+ ],
+ "provenance": [
+  "Correlations are computed on non-overlapping 21-day returns, the same blocks the pre-registered test used.",
+  "Effective N is reported two ways because they disagree, and the participation ratio is the more honest on a set with FX block structure.",
+  "The MDE ladder rescales the MEASURED null sd from tsmom.py by sqrt(breadth ratio). It assumes the effect and the noise scale as a pooled mean does, which is an approximation and is why the ladder is read for its order of magnitude, not its decimals.",
+  "This is a measurement of the data, not a second test of the hypothesis."
+ ],
+ "seconds": 16.8
+}

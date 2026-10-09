@@ -1,0 +1,4794 @@
+{
+ "milestone": "P816",
+ "question": "What stands between the current evidence and a live funded account?",
+ "built": "2026-09-29",
+ "headline": "Six of seven prop firms in P800's set are CME_FUTURES and one is FOREX_CFD. None trade US equity ETFs. Every milestone from P804 to P815 studied fifteen instruments that cannot be held in any of the accounts whose payout probabilities were being computed. The edge was re-measured on the tradeable universe and it transfers.",
+ "phase1_2_blockers_and_evidence_gaps": "see 00-readiness.md sections 1 and 2",
+ "phase3_live_validation": {
+  "on_the_etf_candidate": {
+   "backtest_mean": 0.12528,
+   "sd": 1.1124,
+   "trades_per_trading_day": 1.322,
+   "power_table": [
+    {
+     "true_mean": 0.12528,
+     "power": 0.8,
+     "trades_required": 619,
+     "trading_days": 469,
+     "calendar_months": 22.3
+    },
+    {
+     "true_mean": 0.12528,
+     "power": 0.9,
+     "trades_required": 828,
+     "trading_days": 627,
+     "calendar_months": 29.9
+    },
+    {
+     "true_mean": 0.06264,
+     "power": 0.8,
+     "trades_required": 2473,
+     "trading_days": 1871,
+     "calendar_months": 89.1
+    },
+    {
+     "true_mean": 0.06264,
+     "power": 0.9,
+     "trades_required": 3311,
+     "trading_days": 2505,
+     "calendar_months": 119.3
+    },
+    {
+     "true_mean": 0.0,
+     "power": 0.8,
+     "trades_required": null
+    },
+    {
+     "true_mean": 0.0,
+     "power": 0.9,
+     "trades_required": null
+    }
+   ]
+  },
+  "on_the_deployable_candidate": {
+   "mean": 0.09811,
+   "sd": 1.173,
+   "trades_per_day": 7.96,
+   "power": [
+    {
+     "power": 0.8,
+     "trades": 1121,
+     "trading_days": 141,
+     "months": 6.7
+    },
+    {
+     "power": 0.9,
+     "trades": 1501,
+     "trading_days": 189,
+     "months": 9.0
+    }
+   ]
+  },
+  "cheap_kill_etf": [
+   {
+    "trades": 30,
+    "se": 0.2031,
+    "p_observe_zero_or_worse_if_thesis_true": 0.2687
+   },
+   {
+    "trades": 50,
+    "se": 0.1573,
+    "p_observe_zero_or_worse_if_thesis_true": 0.2129
+   },
+   {
+    "trades": 100,
+    "se": 0.1112,
+    "p_observe_zero_or_worse_if_thesis_true": 0.13
+   },
+   {
+    "trades": 200,
+    "se": 0.0787,
+    "p_observe_zero_or_worse_if_thesis_true": 0.0556
+   },
+   {
+    "trades": 400,
+    "se": 0.0556,
+    "p_observe_zero_or_worse_if_thesis_true": 0.0121
+   }
+  ],
+  "cheap_kill_deployable": [
+   {
+    "trades": 50,
+    "se": 0.1659,
+    "p_zero_or_worse": 0.2771,
+    "trading_days": 7
+   },
+   {
+    "trades": 100,
+    "se": 0.1173,
+    "p_zero_or_worse": 0.2015,
+    "trading_days": 13
+   },
+   {
+    "trades": 200,
+    "se": 0.0829,
+    "p_zero_or_worse": 0.1184,
+    "trading_days": 26
+   },
+   {
+    "trades": 400,
+    "se": 0.0587,
+    "p_zero_or_worse": 0.0472,
+    "trading_days": 51
+   }
+  ]
+ },
+ "phase4_payout_levers": {
+  "candidate_table": [
+   {
+    "label": "baseline",
+    "n": 57483,
+    "share_of_baseline": 1.0,
+    "gross": 0.02787,
+    "t": 6.132,
+    "net_at_cost": -0.06945,
+    "breakeven_cents": 0.601,
+    "win_rate": 0.4433,
+    "trading_days": 4600,
+    "days_coverage": 1.0,
+    "trades_per_trading_day": 12.496,
+    "discovery": {
+     "n": 25430,
+     "gross": 0.02064,
+     "net": -0.10729,
+     "breakeven_cents": 0.339
+    },
+    "validation": {
+     "n": 16385,
+     "gross": 0.03091,
+     "net": -0.06224,
+     "breakeven_cents": 0.697
+    },
+    "holdout": {
+     "n": 15668,
+     "gross": 0.03644,
+     "net": -0.01557,
+     "breakeven_cents": 1.471
+    },
+    "pass_0_5": 0.1682,
+    "payout_0_5": 0.1047,
+    "payout_1_0": 0.1343,
+    "ladder": [
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.005,
+      "starts": 434,
+      "pass_probability": 0.1014,
+      "payout_probability": 0.0806,
+      "payout_given_pass": 0.7955,
+      "outcomes": {
+       "evaluation:drawdown_breach": 80,
+       "evaluation:expired": 310,
+       "funded:expired": 9,
+       "funded:passed": 35
+      }
+     },
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.01,
+      "starts": 434,
+      "pass_probability": 0.2696,
+      "payout_probability": 0.2189,
+      "payout_given_pass": 0.812,
+      "outcomes": {
+       "evaluation:drawdown_breach": 262,
+       "evaluation:expired": 55,
+       "funded:drawdown_breach": 22,
+       "funded:passed": 95
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.005,
+      "starts": 434,
+      "pass_probability": 0.1521,
+      "payout_probability": 0.1083,
+      "payout_given_pass": 0.7121,
+      "outcomes": {
+       "evaluation:drawdown_breach": 366,
+       "evaluation:expired": 2,
+       "funded:drawdown_breach": 19,
+       "funded:passed": 47
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.01,
+      "starts": 434,
+      "pass_probability": 0.1959,
+      "payout_probability": 0.1129,
+      "payout_given_pass": 0.5765,
+      "outcomes": {
+       "evaluation:drawdown_breach": 349,
+       "funded:drawdown_breach": 36,
+       "funded:passed": 49
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.005,
+      "starts": 434,
+      "pass_probability": 0.1843,
+      "payout_probability": 0.0806,
+      "payout_given_pass": 0.4375,
+      "outcomes": {
+       "evaluation:drawdown_breach": 353,
+       "evaluation:expired": 1,
+       "funded:drawdown_breach": 45,
+       "funded:passed": 35
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.01,
+      "starts": 434,
+      "pass_probability": 0.2235,
+      "payout_probability": 0.0806,
+      "payout_given_pass": 0.3608,
+      "outcomes": {
+       "evaluation:drawdown_breach": 337,
+       "funded:drawdown_breach": 62,
+       "funded:passed": 35
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.005,
+      "starts": 434,
+      "pass_probability": 0.1843,
+      "payout_probability": 0.0806,
+      "payout_given_pass": 0.4375,
+      "outcomes": {
+       "evaluation:drawdown_breach": 351,
+       "evaluation:expired": 3,
+       "funded:drawdown_breach": 45,
+       "funded:passed": 35
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.01,
+      "starts": 434,
+      "pass_probability": 0.2304,
+      "payout_probability": 0.0829,
+      "payout_given_pass": 0.36,
+      "outcomes": {
+       "evaluation:drawdown_breach": 334,
+       "funded:drawdown_breach": 64,
+       "funded:passed": 36
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.005,
+      "starts": 434,
+      "pass_probability": 0.1843,
+      "payout_probability": 0.1498,
+      "payout_given_pass": 0.8125,
+      "outcomes": {
+       "evaluation:drawdown_breach": 351,
+       "evaluation:expired": 3,
+       "funded:drawdown_breach": 15,
+       "funded:passed": 65
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.01,
+      "starts": 434,
+      "pass_probability": 0.2304,
+      "payout_probability": 0.1774,
+      "payout_given_pass": 0.77,
+      "outcomes": {
+       "evaluation:drawdown_breach": 334,
+       "funded:drawdown_breach": 23,
+       "funded:passed": 77
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.005,
+      "starts": 434,
+      "pass_probability": 0.1866,
+      "payout_probability": 0.1521,
+      "payout_given_pass": 0.8148,
+      "outcomes": {
+       "evaluation:drawdown_breach": 353,
+       "funded:drawdown_breach": 15,
+       "funded:passed": 66
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.01,
+      "starts": 434,
+      "pass_probability": 0.2535,
+      "payout_probability": 0.1843,
+      "payout_given_pass": 0.7273,
+      "outcomes": {
+       "evaluation:drawdown_breach": 324,
+       "funded:drawdown_breach": 30,
+       "funded:passed": 80
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.005,
+      "starts": 434,
+      "pass_probability": 0.1843,
+      "payout_probability": 0.0806,
+      "payout_given_pass": 0.4375,
+      "outcomes": {
+       "evaluation:drawdown_breach": 351,
+       "evaluation:expired": 3,
+       "funded:drawdown_breach": 45,
+       "funded:passed": 35
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.01,
+      "starts": 434,
+      "pass_probability": 0.2304,
+      "payout_probability": 0.0829,
+      "payout_given_pass": 0.36,
+      "outcomes": {
+       "evaluation:drawdown_breach": 334,
+       "funded:drawdown_breach": 64,
+       "funded:passed": 36
+      }
+     }
+    ]
+   },
+   {
+    "label": "A. no Monday/Wednesday",
+    "n": 35011,
+    "share_of_baseline": 0.6091,
+    "gross": 0.04816,
+    "t": 8.253,
+    "net_at_cost": -0.04752,
+    "breakeven_cents": 1.057,
+    "win_rate": 0.4534,
+    "trading_days": 2789,
+    "days_coverage": 0.6063,
+    "trades_per_trading_day": 12.553,
+    "discovery": {
+     "n": 15402,
+     "gross": 0.03427,
+     "net": -0.09212,
+     "breakeven_cents": 0.569
+    },
+    "validation": {
+     "n": 9947,
+     "gross": 0.03565,
+     "net": -0.05588,
+     "breakeven_cents": 0.818
+    },
+    "holdout": {
+     "n": 9662,
+     "gross": 0.08318,
+     "net": 0.03217,
+     "breakeven_cents": 3.425
+    },
+    "pass_0_5": 0.2123,
+    "payout_0_5": 0.1191,
+    "payout_1_0": 0.1779,
+    "ladder": [
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.005,
+      "starts": 253,
+      "pass_probability": 0.0949,
+      "payout_probability": 0.0791,
+      "payout_given_pass": 0.8333,
+      "outcomes": {
+       "evaluation:drawdown_breach": 37,
+       "evaluation:expired": 192,
+       "funded:drawdown_breach": 3,
+       "funded:expired": 1,
+       "funded:passed": 20
+      }
+     },
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.01,
+      "starts": 253,
+      "pass_probability": 0.3992,
+      "payout_probability": 0.3241,
+      "payout_given_pass": 0.8119,
+      "outcomes": {
+       "evaluation:drawdown_breach": 113,
+       "evaluation:expired": 39,
+       "funded:drawdown_breach": 19,
+       "funded:passed": 82
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.005,
+      "starts": 253,
+      "pass_probability": 0.1818,
+      "payout_probability": 0.1304,
+      "payout_given_pass": 0.7174,
+      "outcomes": {
+       "evaluation:drawdown_breach": 207,
+       "funded:drawdown_breach": 13,
+       "funded:passed": 33
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.01,
+      "starts": 253,
+      "pass_probability": 0.2372,
+      "payout_probability": 0.1383,
+      "payout_given_pass": 0.5833,
+      "outcomes": {
+       "evaluation:drawdown_breach": 193,
+       "funded:drawdown_breach": 25,
+       "funded:passed": 35
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.005,
+      "starts": 253,
+      "pass_probability": 0.2411,
+      "payout_probability": 0.083,
+      "payout_given_pass": 0.3443,
+      "outcomes": {
+       "evaluation:drawdown_breach": 191,
+       "evaluation:expired": 1,
+       "funded:drawdown_breach": 40,
+       "funded:passed": 21
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.01,
+      "starts": 253,
+      "pass_probability": 0.2648,
+      "payout_probability": 0.1067,
+      "payout_given_pass": 0.403,
+      "outcomes": {
+       "evaluation:drawdown_breach": 186,
+       "funded:drawdown_breach": 40,
+       "funded:passed": 27
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.005,
+      "starts": 253,
+      "pass_probability": 0.253,
+      "payout_probability": 0.083,
+      "payout_given_pass": 0.3281,
+      "outcomes": {
+       "evaluation:drawdown_breach": 187,
+       "evaluation:expired": 2,
+       "funded:drawdown_breach": 43,
+       "funded:passed": 21
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.01,
+      "starts": 253,
+      "pass_probability": 0.2806,
+      "payout_probability": 0.1186,
+      "payout_given_pass": 0.4225,
+      "outcomes": {
+       "evaluation:drawdown_breach": 182,
+       "funded:drawdown_breach": 41,
+       "funded:passed": 30
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.005,
+      "starts": 253,
+      "pass_probability": 0.253,
+      "payout_probability": 0.2055,
+      "payout_given_pass": 0.8125,
+      "outcomes": {
+       "evaluation:drawdown_breach": 187,
+       "evaluation:expired": 2,
+       "funded:drawdown_breach": 12,
+       "funded:passed": 52
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.01,
+      "starts": 253,
+      "pass_probability": 0.2806,
+      "payout_probability": 0.2332,
+      "payout_given_pass": 0.831,
+      "outcomes": {
+       "evaluation:drawdown_breach": 182,
+       "funded:drawdown_breach": 12,
+       "funded:passed": 59
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.005,
+      "starts": 253,
+      "pass_probability": 0.2095,
+      "payout_probability": 0.17,
+      "payout_given_pass": 0.8113,
+      "outcomes": {
+       "evaluation:drawdown_breach": 200,
+       "funded:drawdown_breach": 10,
+       "funded:passed": 43
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.01,
+      "starts": 253,
+      "pass_probability": 0.2609,
+      "payout_probability": 0.2055,
+      "payout_given_pass": 0.7879,
+      "outcomes": {
+       "evaluation:drawdown_breach": 187,
+       "funded:drawdown_breach": 14,
+       "funded:passed": 52
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.005,
+      "starts": 253,
+      "pass_probability": 0.253,
+      "payout_probability": 0.083,
+      "payout_given_pass": 0.3281,
+      "outcomes": {
+       "evaluation:drawdown_breach": 187,
+       "evaluation:expired": 2,
+       "funded:drawdown_breach": 43,
+       "funded:passed": 21
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.01,
+      "starts": 253,
+      "pass_probability": 0.2806,
+      "payout_probability": 0.1186,
+      "payout_given_pass": 0.4225,
+      "outcomes": {
+       "evaluation:drawdown_breach": 182,
+       "funded:drawdown_breach": 41,
+       "funded:passed": 30
+      }
+     }
+    ]
+   },
+   {
+    "label": "B. top-5 instruments",
+    "n": 19646,
+    "share_of_baseline": 0.3418,
+    "gross": 0.04629,
+    "t": 5.89,
+    "net_at_cost": -0.00942,
+    "breakeven_cents": 1.745,
+    "win_rate": 0.4488,
+    "trading_days": 4600,
+    "days_coverage": 1.0,
+    "trades_per_trading_day": 4.271,
+    "discovery": {
+     "n": 8823,
+     "gross": 0.04938,
+     "net": -0.01556,
+     "breakeven_cents": 1.597
+    },
+    "validation": {
+     "n": 5573,
+     "gross": 0.04402,
+     "net": -0.01623,
+     "breakeven_cents": 1.534
+    },
+    "holdout": {
+     "n": 5250,
+     "gross": 0.04353,
+     "net": 0.00815,
+     "breakeven_cents": 2.583
+    },
+    "pass_0_5": 0.1883,
+    "payout_0_5": 0.1149,
+    "payout_1_0": 0.1303,
+    "ladder": [
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.005,
+      "starts": 434,
+      "pass_probability": 0.0737,
+      "payout_probability": 0.0599,
+      "payout_given_pass": 0.8125,
+      "outcomes": {
+       "evaluation:drawdown_breach": 82,
+       "evaluation:expired": 320,
+       "funded:drawdown_breach": 5,
+       "funded:expired": 1,
+       "funded:passed": 26
+      }
+     },
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.01,
+      "starts": 434,
+      "pass_probability": 0.2765,
+      "payout_probability": 0.235,
+      "payout_given_pass": 0.85,
+      "outcomes": {
+       "evaluation:drawdown_breach": 220,
+       "evaluation:expired": 94,
+       "funded:drawdown_breach": 18,
+       "funded:passed": 102
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.005,
+      "starts": 434,
+      "pass_probability": 0.1728,
+      "payout_probability": 0.1198,
+      "payout_given_pass": 0.6933,
+      "outcomes": {
+       "evaluation:drawdown_breach": 354,
+       "evaluation:expired": 5,
+       "funded:drawdown_breach": 23,
+       "funded:passed": 52
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.01,
+      "starts": 434,
+      "pass_probability": 0.1959,
+      "payout_probability": 0.0853,
+      "payout_given_pass": 0.4353,
+      "outcomes": {
+       "evaluation:drawdown_breach": 349,
+       "funded:drawdown_breach": 48,
+       "funded:passed": 37
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.005,
+      "starts": 434,
+      "pass_probability": 0.212,
+      "payout_probability": 0.0853,
+      "payout_given_pass": 0.4022,
+      "outcomes": {
+       "evaluation:drawdown_breach": 325,
+       "evaluation:expired": 17,
+       "funded:drawdown_breach": 55,
+       "funded:passed": 37
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.01,
+      "starts": 434,
+      "pass_probability": 0.2074,
+      "payout_probability": 0.0783,
+      "payout_given_pass": 0.3778,
+      "outcomes": {
+       "evaluation:drawdown_breach": 344,
+       "funded:drawdown_breach": 56,
+       "funded:passed": 34
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.005,
+      "starts": 434,
+      "pass_probability": 0.2166,
+      "payout_probability": 0.0899,
+      "payout_given_pass": 0.4149,
+      "outcomes": {
+       "evaluation:drawdown_breach": 321,
+       "evaluation:expired": 19,
+       "funded:drawdown_breach": 55,
+       "funded:passed": 39
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.01,
+      "starts": 434,
+      "pass_probability": 0.2396,
+      "payout_probability": 0.0922,
+      "payout_given_pass": 0.3846,
+      "outcomes": {
+       "evaluation:drawdown_breach": 330,
+       "funded:drawdown_breach": 64,
+       "funded:passed": 40
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.005,
+      "starts": 434,
+      "pass_probability": 0.2166,
+      "payout_probability": 0.1843,
+      "payout_given_pass": 0.8511,
+      "outcomes": {
+       "evaluation:drawdown_breach": 321,
+       "evaluation:expired": 19,
+       "funded:drawdown_breach": 14,
+       "funded:passed": 80
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.01,
+      "starts": 434,
+      "pass_probability": 0.2396,
+      "payout_probability": 0.1912,
+      "payout_given_pass": 0.7981,
+      "outcomes": {
+       "evaluation:drawdown_breach": 330,
+       "funded:drawdown_breach": 21,
+       "funded:passed": 83
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.005,
+      "starts": 434,
+      "pass_probability": 0.2097,
+      "payout_probability": 0.1751,
+      "payout_given_pass": 0.8352,
+      "outcomes": {
+       "evaluation:drawdown_breach": 341,
+       "evaluation:expired": 2,
+       "funded:drawdown_breach": 15,
+       "funded:passed": 76
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.01,
+      "starts": 434,
+      "pass_probability": 0.2304,
+      "payout_probability": 0.1382,
+      "payout_given_pass": 0.6,
+      "outcomes": {
+       "evaluation:drawdown_breach": 334,
+       "funded:drawdown_breach": 40,
+       "funded:passed": 60
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.005,
+      "starts": 434,
+      "pass_probability": 0.2166,
+      "payout_probability": 0.0899,
+      "payout_given_pass": 0.4149,
+      "outcomes": {
+       "evaluation:drawdown_breach": 321,
+       "evaluation:expired": 19,
+       "funded:drawdown_breach": 55,
+       "funded:passed": 39
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.01,
+      "starts": 434,
+      "pass_probability": 0.2396,
+      "payout_probability": 0.0922,
+      "payout_given_pass": 0.3846,
+      "outcomes": {
+       "evaluation:drawdown_breach": 330,
+       "funded:drawdown_breach": 64,
+       "funded:passed": 40
+      }
+     }
+    ]
+   },
+   {
+    "label": "C. OR below 80th pctile",
+    "n": 46310,
+    "share_of_baseline": 0.8056,
+    "gross": 0.03422,
+    "t": 6.566,
+    "net_at_cost": -0.07266,
+    "breakeven_cents": 0.672,
+    "win_rate": 0.4406,
+    "trading_days": 4538,
+    "days_coverage": 0.9865,
+    "trades_per_trading_day": 10.205,
+    "discovery": {
+     "n": 20808,
+     "gross": 0.02452,
+     "net": -0.11222,
+     "breakeven_cents": 0.377
+    },
+    "validation": {
+     "n": 13064,
+     "gross": 0.04374,
+     "net": -0.06087,
+     "breakeven_cents": 0.878
+    },
+    "holdout": {
+     "n": 12438,
+     "gross": 0.04043,
+     "net": -0.01886,
+     "breakeven_cents": 1.432
+    },
+    "pass_0_5": 0.1552,
+    "payout_0_5": 0.0955,
+    "payout_1_0": 0.1362,
+    "ladder": [
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.005,
+      "starts": 428,
+      "pass_probability": 0.1075,
+      "payout_probability": 0.1005,
+      "payout_given_pass": 0.9348,
+      "outcomes": {
+       "evaluation:drawdown_breach": 73,
+       "evaluation:expired": 309,
+       "funded:expired": 3,
+       "funded:passed": 43
+      }
+     },
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.01,
+      "starts": 428,
+      "pass_probability": 0.2757,
+      "payout_probability": 0.215,
+      "payout_given_pass": 0.7797,
+      "outcomes": {
+       "evaluation:drawdown_breach": 240,
+       "evaluation:expired": 70,
+       "funded:drawdown_breach": 26,
+       "funded:passed": 92
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.005,
+      "starts": 428,
+      "pass_probability": 0.1472,
+      "payout_probability": 0.1028,
+      "payout_given_pass": 0.6984,
+      "outcomes": {
+       "evaluation:drawdown_breach": 361,
+       "evaluation:expired": 4,
+       "funded:drawdown_breach": 19,
+       "funded:passed": 44
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.01,
+      "starts": 428,
+      "pass_probability": 0.2033,
+      "payout_probability": 0.1098,
+      "payout_given_pass": 0.5402,
+      "outcomes": {
+       "evaluation:drawdown_breach": 341,
+       "funded:drawdown_breach": 40,
+       "funded:passed": 47
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.005,
+      "starts": 428,
+      "pass_probability": 0.1542,
+      "payout_probability": 0.0654,
+      "payout_given_pass": 0.4242,
+      "outcomes": {
+       "evaluation:drawdown_breach": 359,
+       "evaluation:expired": 3,
+       "funded:drawdown_breach": 38,
+       "funded:passed": 28
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.01,
+      "starts": 428,
+      "pass_probability": 0.243,
+      "payout_probability": 0.0864,
+      "payout_given_pass": 0.3558,
+      "outcomes": {
+       "evaluation:drawdown_breach": 324,
+       "funded:drawdown_breach": 67,
+       "funded:passed": 37
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.005,
+      "starts": 428,
+      "pass_probability": 0.1659,
+      "payout_probability": 0.0678,
+      "payout_given_pass": 0.4085,
+      "outcomes": {
+       "evaluation:drawdown_breach": 352,
+       "evaluation:expired": 5,
+       "funded:drawdown_breach": 42,
+       "funded:passed": 29
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.01,
+      "starts": 428,
+      "pass_probability": 0.2453,
+      "payout_probability": 0.0864,
+      "payout_given_pass": 0.3524,
+      "outcomes": {
+       "evaluation:drawdown_breach": 323,
+       "funded:drawdown_breach": 68,
+       "funded:passed": 37
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.005,
+      "starts": 428,
+      "pass_probability": 0.1659,
+      "payout_probability": 0.1262,
+      "payout_given_pass": 0.7606,
+      "outcomes": {
+       "evaluation:drawdown_breach": 352,
+       "evaluation:expired": 5,
+       "funded:drawdown_breach": 17,
+       "funded:passed": 54
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.01,
+      "starts": 428,
+      "pass_probability": 0.2453,
+      "payout_probability": 0.1869,
+      "payout_given_pass": 0.7619,
+      "outcomes": {
+       "evaluation:drawdown_breach": 323,
+       "funded:drawdown_breach": 25,
+       "funded:passed": 80
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.005,
+      "starts": 428,
+      "pass_probability": 0.1799,
+      "payout_probability": 0.1379,
+      "payout_given_pass": 0.7662,
+      "outcomes": {
+       "evaluation:drawdown_breach": 351,
+       "funded:drawdown_breach": 18,
+       "funded:passed": 59
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.01,
+      "starts": 428,
+      "pass_probability": 0.2523,
+      "payout_probability": 0.1822,
+      "payout_given_pass": 0.7222,
+      "outcomes": {
+       "evaluation:drawdown_breach": 320,
+       "funded:drawdown_breach": 30,
+       "funded:passed": 78
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.005,
+      "starts": 428,
+      "pass_probability": 0.1659,
+      "payout_probability": 0.0678,
+      "payout_given_pass": 0.4085,
+      "outcomes": {
+       "evaluation:drawdown_breach": 352,
+       "evaluation:expired": 5,
+       "funded:drawdown_breach": 42,
+       "funded:passed": 29
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.01,
+      "starts": 428,
+      "pass_probability": 0.2453,
+      "payout_probability": 0.0864,
+      "payout_given_pass": 0.3524,
+      "outcomes": {
+       "evaluation:drawdown_breach": 323,
+       "funded:drawdown_breach": 68,
+       "funded:passed": 37
+      }
+     }
+    ]
+   },
+   {
+    "label": "A+B",
+    "n": 11951,
+    "share_of_baseline": 0.2079,
+    "gross": 0.06455,
+    "t": 6.414,
+    "net_at_cost": 0.01006,
+    "breakeven_cents": 2.487,
+    "win_rate": 0.4578,
+    "trading_days": 2789,
+    "days_coverage": 0.6063,
+    "trades_per_trading_day": 4.285,
+    "discovery": {
+     "n": 5345,
+     "gross": 0.05818,
+     "net": -0.0055,
+     "breakeven_cents": 1.919
+    },
+    "validation": {
+     "n": 3385,
+     "gross": 0.05289,
+     "net": -0.0061,
+     "breakeven_cents": 1.883
+    },
+    "holdout": {
+     "n": 3221,
+     "gross": 0.08738,
+     "net": 0.05284,
+     "breakeven_cents": 5.312
+    },
+    "pass_0_5": 0.1186,
+    "payout_0_5": 0.0615,
+    "payout_1_0": 0.1242,
+    "ladder": [
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.005,
+      "starts": 253,
+      "pass_probability": 0.0593,
+      "payout_probability": 0.0395,
+      "payout_given_pass": 0.6667,
+      "outcomes": {
+       "evaluation:drawdown_breach": 15,
+       "evaluation:expired": 223,
+       "funded:drawdown_breach": 3,
+       "funded:expired": 2,
+       "funded:passed": 10
+      }
+     },
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.01,
+      "starts": 253,
+      "pass_probability": 0.2806,
+      "payout_probability": 0.1976,
+      "payout_given_pass": 0.7042,
+      "outcomes": {
+       "evaluation:drawdown_breach": 127,
+       "evaluation:expired": 55,
+       "funded:drawdown_breach": 21,
+       "funded:passed": 50
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.005,
+      "starts": 253,
+      "pass_probability": 0.0949,
+      "payout_probability": 0.0751,
+      "payout_given_pass": 0.7917,
+      "outcomes": {
+       "evaluation:drawdown_breach": 216,
+       "evaluation:expired": 13,
+       "funded:drawdown_breach": 5,
+       "funded:passed": 19
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.01,
+      "starts": 253,
+      "pass_probability": 0.1897,
+      "payout_probability": 0.1146,
+      "payout_given_pass": 0.6042,
+      "outcomes": {
+       "evaluation:drawdown_breach": 205,
+       "funded:drawdown_breach": 19,
+       "funded:passed": 29
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.005,
+      "starts": 253,
+      "pass_probability": 0.1146,
+      "payout_probability": 0.0316,
+      "payout_given_pass": 0.2759,
+      "outcomes": {
+       "evaluation:drawdown_breach": 207,
+       "evaluation:expired": 17,
+       "funded:drawdown_breach": 17,
+       "funded:expired": 4,
+       "funded:passed": 8
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.01,
+      "starts": 253,
+      "pass_probability": 0.2055,
+      "payout_probability": 0.0632,
+      "payout_given_pass": 0.3077,
+      "outcomes": {
+       "evaluation:drawdown_breach": 201,
+       "funded:drawdown_breach": 36,
+       "funded:passed": 16
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.005,
+      "starts": 253,
+      "pass_probability": 0.1265,
+      "payout_probability": 0.0316,
+      "payout_given_pass": 0.25,
+      "outcomes": {
+       "evaluation:drawdown_breach": 203,
+       "evaluation:expired": 18,
+       "funded:drawdown_breach": 20,
+       "funded:expired": 4,
+       "funded:passed": 8
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.01,
+      "starts": 253,
+      "pass_probability": 0.2292,
+      "payout_probability": 0.0751,
+      "payout_given_pass": 0.3276,
+      "outcomes": {
+       "evaluation:drawdown_breach": 195,
+       "funded:drawdown_breach": 39,
+       "funded:passed": 19
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.005,
+      "starts": 253,
+      "pass_probability": 0.1265,
+      "payout_probability": 0.1146,
+      "payout_given_pass": 0.9062,
+      "outcomes": {
+       "evaluation:drawdown_breach": 203,
+       "evaluation:expired": 18,
+       "funded:drawdown_breach": 3,
+       "funded:passed": 29
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.01,
+      "starts": 253,
+      "pass_probability": 0.2292,
+      "payout_probability": 0.1897,
+      "payout_given_pass": 0.8276,
+      "outcomes": {
+       "evaluation:drawdown_breach": 195,
+       "funded:drawdown_breach": 10,
+       "funded:passed": 48
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.005,
+      "starts": 253,
+      "pass_probability": 0.1818,
+      "payout_probability": 0.1067,
+      "payout_given_pass": 0.587,
+      "outcomes": {
+       "evaluation:drawdown_breach": 201,
+       "evaluation:expired": 6,
+       "funded:drawdown_breach": 19,
+       "funded:passed": 27
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.01,
+      "starts": 253,
+      "pass_probability": 0.2332,
+      "payout_probability": 0.1542,
+      "payout_given_pass": 0.661,
+      "outcomes": {
+       "evaluation:drawdown_breach": 194,
+       "funded:drawdown_breach": 20,
+       "funded:passed": 39
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.005,
+      "starts": 253,
+      "pass_probability": 0.1265,
+      "payout_probability": 0.0316,
+      "payout_given_pass": 0.25,
+      "outcomes": {
+       "evaluation:drawdown_breach": 203,
+       "evaluation:expired": 18,
+       "funded:drawdown_breach": 20,
+       "funded:expired": 4,
+       "funded:passed": 8
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.01,
+      "starts": 253,
+      "pass_probability": 0.2292,
+      "payout_probability": 0.0751,
+      "payout_given_pass": 0.3276,
+      "outcomes": {
+       "evaluation:drawdown_breach": 195,
+       "funded:drawdown_breach": 39,
+       "funded:passed": 19
+      }
+     }
+    ]
+   },
+   {
+    "label": "A+C",
+    "n": 27882,
+    "share_of_baseline": 0.485,
+    "gross": 0.05716,
+    "t": 8.478,
+    "net_at_cost": -0.04873,
+    "breakeven_cents": 1.134,
+    "win_rate": 0.4509,
+    "trading_days": 2746,
+    "days_coverage": 0.597,
+    "trades_per_trading_day": 10.154,
+    "discovery": {
+     "n": 12459,
+     "gross": 0.04482,
+     "net": -0.09174,
+     "breakeven_cents": 0.689
+    },
+    "validation": {
+     "n": 7873,
+     "gross": 0.04961,
+     "net": -0.05313,
+     "breakeven_cents": 1.014
+    },
+    "holdout": {
+     "n": 7550,
+     "gross": 0.08538,
+     "net": 0.02682,
+     "breakeven_cents": 3.062
+    },
+    "pass_0_5": 0.202,
+    "payout_0_5": 0.1251,
+    "payout_1_0": 0.1773,
+    "ladder": [
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.005,
+      "starts": 249,
+      "pass_probability": 0.1406,
+      "payout_probability": 0.1245,
+      "payout_given_pass": 0.8857,
+      "outcomes": {
+       "evaluation:drawdown_breach": 22,
+       "evaluation:expired": 192,
+       "funded:drawdown_breach": 1,
+       "funded:expired": 3,
+       "funded:passed": 31
+      }
+     },
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.01,
+      "starts": 249,
+      "pass_probability": 0.4257,
+      "payout_probability": 0.3695,
+      "payout_given_pass": 0.8679,
+      "outcomes": {
+       "evaluation:drawdown_breach": 106,
+       "evaluation:expired": 37,
+       "funded:drawdown_breach": 14,
+       "funded:passed": 92
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.005,
+      "starts": 249,
+      "pass_probability": 0.1888,
+      "payout_probability": 0.1566,
+      "payout_given_pass": 0.8298,
+      "outcomes": {
+       "evaluation:drawdown_breach": 201,
+       "evaluation:expired": 1,
+       "funded:drawdown_breach": 8,
+       "funded:passed": 39
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.01,
+      "starts": 249,
+      "pass_probability": 0.2329,
+      "payout_probability": 0.1606,
+      "payout_given_pass": 0.6897,
+      "outcomes": {
+       "evaluation:drawdown_breach": 191,
+       "funded:drawdown_breach": 18,
+       "funded:passed": 40
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.005,
+      "starts": 249,
+      "pass_probability": 0.2088,
+      "payout_probability": 0.0723,
+      "payout_given_pass": 0.3462,
+      "outcomes": {
+       "evaluation:drawdown_breach": 196,
+       "evaluation:expired": 1,
+       "funded:drawdown_breach": 34,
+       "funded:passed": 18
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.01,
+      "starts": 249,
+      "pass_probability": 0.2369,
+      "payout_probability": 0.0924,
+      "payout_given_pass": 0.3898,
+      "outcomes": {
+       "evaluation:drawdown_breach": 190,
+       "funded:drawdown_breach": 36,
+       "funded:passed": 23
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.005,
+      "starts": 249,
+      "pass_probability": 0.2209,
+      "payout_probability": 0.0803,
+      "payout_given_pass": 0.3636,
+      "outcomes": {
+       "evaluation:drawdown_breach": 191,
+       "evaluation:expired": 3,
+       "funded:drawdown_breach": 35,
+       "funded:passed": 20
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.01,
+      "starts": 249,
+      "pass_probability": 0.261,
+      "payout_probability": 0.1004,
+      "payout_given_pass": 0.3846,
+      "outcomes": {
+       "evaluation:drawdown_breach": 184,
+       "funded:drawdown_breach": 40,
+       "funded:passed": 25
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.005,
+      "starts": 249,
+      "pass_probability": 0.2209,
+      "payout_probability": 0.1807,
+      "payout_given_pass": 0.8182,
+      "outcomes": {
+       "evaluation:drawdown_breach": 191,
+       "evaluation:expired": 3,
+       "funded:drawdown_breach": 10,
+       "funded:passed": 45
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.01,
+      "starts": 249,
+      "pass_probability": 0.261,
+      "payout_probability": 0.2129,
+      "payout_given_pass": 0.8154,
+      "outcomes": {
+       "evaluation:drawdown_breach": 184,
+       "funded:drawdown_breach": 12,
+       "funded:passed": 53
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.005,
+      "starts": 249,
+      "pass_probability": 0.2129,
+      "payout_probability": 0.1807,
+      "payout_given_pass": 0.8491,
+      "outcomes": {
+       "evaluation:drawdown_breach": 196,
+       "funded:drawdown_breach": 8,
+       "funded:passed": 45
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.01,
+      "starts": 249,
+      "pass_probability": 0.2892,
+      "payout_probability": 0.2048,
+      "payout_given_pass": 0.7083,
+      "outcomes": {
+       "evaluation:drawdown_breach": 177,
+       "funded:drawdown_breach": 21,
+       "funded:passed": 51
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.005,
+      "starts": 249,
+      "pass_probability": 0.2209,
+      "payout_probability": 0.0803,
+      "payout_given_pass": 0.3636,
+      "outcomes": {
+       "evaluation:drawdown_breach": 191,
+       "evaluation:expired": 3,
+       "funded:drawdown_breach": 35,
+       "funded:passed": 20
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.01,
+      "starts": 249,
+      "pass_probability": 0.261,
+      "payout_probability": 0.1004,
+      "payout_given_pass": 0.3846,
+      "outcomes": {
+       "evaluation:drawdown_breach": 184,
+       "funded:drawdown_breach": 40,
+       "funded:passed": 25
+      }
+     }
+    ]
+   },
+   {
+    "label": "B+C",
+    "n": 15876,
+    "share_of_baseline": 0.2762,
+    "gross": 0.0517,
+    "t": 5.723,
+    "net_at_cost": -0.01045,
+    "breakeven_cents": 1.747,
+    "win_rate": 0.4438,
+    "trading_days": 4461,
+    "days_coverage": 0.9698,
+    "trades_per_trading_day": 3.559,
+    "discovery": {
+     "n": 7199,
+     "gross": 0.05134,
+     "net": -0.02036,
+     "breakeven_cents": 1.504
+    },
+    "validation": {
+     "n": 4488,
+     "gross": 0.05647,
+     "net": -0.01099,
+     "breakeven_cents": 1.758
+    },
+    "holdout": {
+     "n": 4189,
+     "gross": 0.0472,
+     "net": 0.00716,
+     "breakeven_cents": 2.476
+    },
+    "pass_0_5": 0.167,
+    "payout_0_5": 0.0957,
+    "payout_1_0": 0.1442,
+    "ladder": [
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.005,
+      "starts": 421,
+      "pass_probability": 0.0665,
+      "payout_probability": 0.0594,
+      "payout_given_pass": 0.8929,
+      "outcomes": {
+       "evaluation:drawdown_breach": 82,
+       "evaluation:expired": 311,
+       "funded:drawdown_breach": 3,
+       "funded:passed": 25
+      }
+     },
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.01,
+      "starts": 421,
+      "pass_probability": 0.3135,
+      "payout_probability": 0.2637,
+      "payout_given_pass": 0.8409,
+      "outcomes": {
+       "evaluation:drawdown_breach": 205,
+       "evaluation:expired": 84,
+       "funded:drawdown_breach": 21,
+       "funded:passed": 111
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.005,
+      "starts": 421,
+      "pass_probability": 0.1544,
+      "payout_probability": 0.1211,
+      "payout_given_pass": 0.7846,
+      "outcomes": {
+       "evaluation:drawdown_breach": 350,
+       "evaluation:expired": 6,
+       "funded:drawdown_breach": 14,
+       "funded:passed": 51
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.01,
+      "starts": 421,
+      "pass_probability": 0.2043,
+      "payout_probability": 0.0903,
+      "payout_given_pass": 0.4419,
+      "outcomes": {
+       "evaluation:drawdown_breach": 335,
+       "funded:drawdown_breach": 48,
+       "funded:passed": 38
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.005,
+      "starts": 421,
+      "pass_probability": 0.1829,
+      "payout_probability": 0.0594,
+      "payout_given_pass": 0.3247,
+      "outcomes": {
+       "evaluation:drawdown_breach": 334,
+       "evaluation:expired": 10,
+       "funded:drawdown_breach": 49,
+       "funded:expired": 3,
+       "funded:passed": 25
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.01,
+      "starts": 421,
+      "pass_probability": 0.2375,
+      "payout_probability": 0.095,
+      "payout_given_pass": 0.4,
+      "outcomes": {
+       "evaluation:drawdown_breach": 321,
+       "funded:drawdown_breach": 60,
+       "funded:passed": 40
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.005,
+      "starts": 421,
+      "pass_probability": 0.1948,
+      "payout_probability": 0.0594,
+      "payout_given_pass": 0.3049,
+      "outcomes": {
+       "evaluation:drawdown_breach": 324,
+       "evaluation:expired": 15,
+       "funded:drawdown_breach": 54,
+       "funded:expired": 3,
+       "funded:passed": 25
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.01,
+      "starts": 421,
+      "pass_probability": 0.2494,
+      "payout_probability": 0.1021,
+      "payout_given_pass": 0.4095,
+      "outcomes": {
+       "evaluation:drawdown_breach": 316,
+       "funded:drawdown_breach": 62,
+       "funded:passed": 43
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.005,
+      "starts": 421,
+      "pass_probability": 0.1948,
+      "payout_probability": 0.1615,
+      "payout_given_pass": 0.8293,
+      "outcomes": {
+       "evaluation:drawdown_breach": 324,
+       "evaluation:expired": 15,
+       "funded:drawdown_breach": 14,
+       "funded:passed": 68
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.01,
+      "starts": 421,
+      "pass_probability": 0.2494,
+      "payout_probability": 0.1948,
+      "payout_given_pass": 0.781,
+      "outcomes": {
+       "evaluation:drawdown_breach": 316,
+       "funded:drawdown_breach": 23,
+       "funded:passed": 82
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.005,
+      "starts": 421,
+      "pass_probability": 0.1805,
+      "payout_probability": 0.1496,
+      "payout_given_pass": 0.8289,
+      "outcomes": {
+       "evaluation:drawdown_breach": 343,
+       "evaluation:expired": 2,
+       "funded:drawdown_breach": 13,
+       "funded:passed": 63
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.01,
+      "starts": 421,
+      "pass_probability": 0.2447,
+      "payout_probability": 0.1615,
+      "payout_given_pass": 0.6602,
+      "outcomes": {
+       "evaluation:drawdown_breach": 318,
+       "funded:drawdown_breach": 35,
+       "funded:passed": 68
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.005,
+      "starts": 421,
+      "pass_probability": 0.1948,
+      "payout_probability": 0.0594,
+      "payout_given_pass": 0.3049,
+      "outcomes": {
+       "evaluation:drawdown_breach": 324,
+       "evaluation:expired": 15,
+       "funded:drawdown_breach": 54,
+       "funded:expired": 3,
+       "funded:passed": 25
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.01,
+      "starts": 421,
+      "pass_probability": 0.2494,
+      "payout_probability": 0.1021,
+      "payout_given_pass": 0.4095,
+      "outcomes": {
+       "evaluation:drawdown_breach": 316,
+       "funded:drawdown_breach": 62,
+       "funded:passed": 43
+      }
+     }
+    ]
+   },
+   {
+    "label": "A+B+C (the candidate)",
+    "n": 9534,
+    "share_of_baseline": 0.1659,
+    "gross": 0.07292,
+    "t": 6.252,
+    "net_at_cost": 0.01187,
+    "breakeven_cents": 2.508,
+    "win_rate": 0.4535,
+    "trading_days": 2698,
+    "days_coverage": 0.5865,
+    "trades_per_trading_day": 3.534,
+    "discovery": {
+     "n": 4283,
+     "gross": 0.06721,
+     "net": -0.00357,
+     "breakeven_cents": 1.994
+    },
+    "validation": {
+     "n": 2710,
+     "gross": 0.0638,
+     "net": -0.00227,
+     "breakeven_cents": 2.028
+    },
+    "holdout": {
+     "n": 2541,
+     "gross": 0.09227,
+     "net": 0.05299,
+     "breakeven_cents": 4.932
+    },
+    "pass_0_5": 0.1317,
+    "payout_0_5": 0.0726,
+    "payout_1_0": 0.1183,
+    "ladder": [
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.005,
+      "starts": 244,
+      "pass_probability": 0.0615,
+      "payout_probability": 0.0451,
+      "payout_given_pass": 0.7333,
+      "outcomes": {
+       "evaluation:drawdown_breach": 8,
+       "evaluation:expired": 221,
+       "funded:drawdown_breach": 2,
+       "funded:expired": 2,
+       "funded:passed": 11
+      }
+     },
+     {
+      "firm": "FTMO",
+      "product": "100K 2-Step",
+      "risk_fraction": 0.01,
+      "starts": 244,
+      "pass_probability": 0.2787,
+      "payout_probability": 0.209,
+      "payout_given_pass": 0.75,
+      "outcomes": {
+       "evaluation:drawdown_breach": 104,
+       "evaluation:expired": 72,
+       "funded:drawdown_breach": 17,
+       "funded:passed": 51
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.005,
+      "starts": 244,
+      "pass_probability": 0.1148,
+      "payout_probability": 0.0779,
+      "payout_given_pass": 0.6786,
+      "outcomes": {
+       "evaluation:drawdown_breach": 210,
+       "evaluation:expired": 6,
+       "funded:drawdown_breach": 9,
+       "funded:passed": 19
+      }
+     },
+     {
+      "firm": "Topstep",
+      "product": "100K Combine",
+      "risk_fraction": 0.01,
+      "starts": 244,
+      "pass_probability": 0.1762,
+      "payout_probability": 0.0779,
+      "payout_given_pass": 0.4419,
+      "outcomes": {
+       "evaluation:drawdown_breach": 201,
+       "funded:drawdown_breach": 24,
+       "funded:passed": 19
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.005,
+      "starts": 244,
+      "pass_probability": 0.1434,
+      "payout_probability": 0.0533,
+      "payout_given_pass": 0.3714,
+      "outcomes": {
+       "evaluation:drawdown_breach": 198,
+       "evaluation:expired": 11,
+       "funded:drawdown_breach": 17,
+       "funded:expired": 5,
+       "funded:passed": 13
+      }
+     },
+     {
+      "firm": "Apex",
+      "product": "50K Intraday",
+      "risk_fraction": 0.01,
+      "starts": 244,
+      "pass_probability": 0.2295,
+      "payout_probability": 0.0697,
+      "payout_given_pass": 0.3036,
+      "outcomes": {
+       "evaluation:drawdown_breach": 188,
+       "funded:drawdown_breach": 39,
+       "funded:passed": 17
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.005,
+      "starts": 244,
+      "pass_probability": 0.1475,
+      "payout_probability": 0.0533,
+      "payout_given_pass": 0.3611,
+      "outcomes": {
+       "evaluation:drawdown_breach": 191,
+       "evaluation:expired": 17,
+       "funded:drawdown_breach": 18,
+       "funded:expired": 5,
+       "funded:passed": 13
+      }
+     },
+     {
+      "firm": "MyFundedFutures",
+      "product": "Rapid 50K",
+      "risk_fraction": 0.01,
+      "starts": 244,
+      "pass_probability": 0.2377,
+      "payout_probability": 0.0779,
+      "payout_given_pass": 0.3276,
+      "outcomes": {
+       "evaluation:drawdown_breach": 186,
+       "funded:drawdown_breach": 39,
+       "funded:passed": 19
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.005,
+      "starts": 244,
+      "pass_probability": 0.1475,
+      "payout_probability": 0.1107,
+      "payout_given_pass": 0.75,
+      "outcomes": {
+       "evaluation:drawdown_breach": 191,
+       "evaluation:expired": 17,
+       "funded:drawdown_breach": 9,
+       "funded:passed": 27
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Rapid Pro 50K",
+      "risk_fraction": 0.01,
+      "starts": 244,
+      "pass_probability": 0.2377,
+      "payout_probability": 0.1557,
+      "payout_given_pass": 0.6552,
+      "outcomes": {
+       "evaluation:drawdown_breach": 186,
+       "funded:drawdown_breach": 20,
+       "funded:passed": 38
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.005,
+      "starts": 244,
+      "pass_probability": 0.1598,
+      "payout_probability": 0.1148,
+      "payout_given_pass": 0.7179,
+      "outcomes": {
+       "evaluation:drawdown_breach": 201,
+       "evaluation:expired": 4,
+       "funded:drawdown_breach": 11,
+       "funded:passed": 28
+      }
+     },
+     {
+      "firm": "FundedNext",
+      "product": "Flex 50K",
+      "risk_fraction": 0.01,
+      "starts": 244,
+      "pass_probability": 0.2172,
+      "payout_probability": 0.1598,
+      "payout_given_pass": 0.7358,
+      "outcomes": {
+       "evaluation:drawdown_breach": 191,
+       "funded:drawdown_breach": 14,
+       "funded:passed": 39
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.005,
+      "starts": 244,
+      "pass_probability": 0.1475,
+      "payout_probability": 0.0533,
+      "payout_given_pass": 0.3611,
+      "outcomes": {
+       "evaluation:drawdown_breach": 191,
+       "evaluation:expired": 17,
+       "funded:drawdown_breach": 18,
+       "funded:expired": 5,
+       "funded:passed": 13
+      }
+     },
+     {
+      "firm": "Tradeify",
+      "product": "Growth 50K",
+      "risk_fraction": 0.01,
+      "starts": 244,
+      "pass_probability": 0.2377,
+      "payout_probability": 0.0779,
+      "payout_given_pass": 0.3276,
+      "outcomes": {
+       "evaluation:drawdown_breach": 186,
+       "funded:drawdown_breach": 39,
+       "funded:passed": 19
+      }
+     }
+    ]
+   }
+  ],
+  "levers": {
+   "risk_size": [
+    {
+     "risk": 0.0025,
+     "pass": 0.0484,
+     "payout": 0.0234
+    },
+    {
+     "risk": 0.005,
+     "pass": 0.1682,
+     "payout": 0.1047
+    },
+    {
+     "risk": 0.0075,
+     "pass": 0.1883,
+     "payout": 0.1093
+    },
+    {
+     "risk": 0.01,
+     "pass": 0.2334,
+     "payout": 0.1343
+    },
+    {
+     "risk": 0.015,
+     "pass": 0.2673,
+     "payout": 0.1508
+    },
+    {
+     "risk": 0.02,
+     "pass": 0.261,
+     "payout": 0.1313
+    }
+   ],
+   "trades_per_day": [
+    {
+     "cap": "one per day",
+     "mean_trades_per_day": 1.0,
+     "pass": 0.1682,
+     "payout": 0.1047
+    },
+    {
+     "cap": "two per day",
+     "mean_trades_per_day": 2.0,
+     "pass": 0.1379,
+     "payout": 0.0695
+    },
+    {
+     "cap": "all",
+     "mean_trades_per_day": 12.5,
+     "pass": 0.2577,
+     "payout": 0.0984
+    }
+   ],
+   "instrument_count": [
+    {
+     "instruments": 1,
+     "trades": 4226,
+     "trading_days": 4226,
+     "pass": 0.2191,
+     "payout": 0.1335
+    },
+    {
+     "instruments": 2,
+     "trades": 7197,
+     "trading_days": 4446,
+     "pass": 0.209,
+     "payout": 0.1292
+    },
+    {
+     "instruments": 3,
+     "trades": 11396,
+     "trading_days": 4589,
+     "pass": 0.2026,
+     "payout": 0.1013
+    },
+    {
+     "instruments": 5,
+     "trades": 19646,
+     "trading_days": 4600,
+     "pass": 0.1883,
+     "payout": 0.1149
+    },
+    {
+     "instruments": 8,
+     "trades": 29393,
+     "trading_days": 4600,
+     "pass": 0.1656,
+     "payout": 0.0922
+    },
+    {
+     "instruments": 10,
+     "trades": 37845,
+     "trading_days": 4600,
+     "pass": 0.1682,
+     "payout": 0.1047
+    },
+    {
+     "instruments": 15,
+     "trades": 57483,
+     "trading_days": 4600,
+     "pass": 0.1682,
+     "payout": 0.1047
+    }
+   ],
+   "selectivity": [
+    {
+     "share": 1.0,
+     "trades": 57483,
+     "trading_days": 4600,
+     "pass": 0.1682,
+     "payout": 0.1047
+    },
+    {
+     "share": 0.75,
+     "trades": 43063,
+     "trading_days": 4600,
+     "pass": 0.1247,
+     "payout": 0.0622
+    },
+    {
+     "share": 0.5,
+     "trades": 28649,
+     "trading_days": 4594,
+     "pass": 0.1191,
+     "payout": 0.0543
+    },
+    {
+     "share": 0.25,
+     "trades": 14271,
+     "trading_days": 4456,
+     "pass": 0.1027,
+     "payout": 0.0412
+    },
+    {
+     "share": 0.1,
+     "trades": 5797,
+     "trading_days": 3373,
+     "pass": 0.1795,
+     "payout": 0.0847
+    }
+   ]
+  },
+  "decomposition_pass_times_gate": [
+   {
+    "variant": "baseline",
+    "firm": "FTMO",
+    "pass": 0.1014,
+    "payout_given_pass": 0.7955,
+    "payout": 0.0806
+   },
+   {
+    "variant": "baseline",
+    "firm": "Topstep",
+    "pass": 0.1521,
+    "payout_given_pass": 0.7121,
+    "payout": 0.1083
+   },
+   {
+    "variant": "baseline",
+    "firm": "Apex",
+    "pass": 0.1843,
+    "payout_given_pass": 0.4375,
+    "payout": 0.0806
+   },
+   {
+    "variant": "baseline",
+    "firm": "MyFundedFutures",
+    "pass": 0.1843,
+    "payout_given_pass": 0.4375,
+    "payout": 0.0806
+   },
+   {
+    "variant": "baseline",
+    "firm": "FundedNext",
+    "pass": 0.1843,
+    "payout_given_pass": 0.8125,
+    "payout": 0.1498
+   },
+   {
+    "variant": "baseline",
+    "firm": "FundedNext",
+    "pass": 0.1866,
+    "payout_given_pass": 0.8148,
+    "payout": 0.1521
+   },
+   {
+    "variant": "baseline",
+    "firm": "Tradeify",
+    "pass": 0.1843,
+    "payout_given_pass": 0.4375,
+    "payout": 0.0806
+   },
+   {
+    "variant": "A. no Monday/Wednesday",
+    "firm": "FTMO",
+    "pass": 0.0949,
+    "payout_given_pass": 0.8333,
+    "payout": 0.0791
+   },
+   {
+    "variant": "A. no Monday/Wednesday",
+    "firm": "Topstep",
+    "pass": 0.1818,
+    "payout_given_pass": 0.7174,
+    "payout": 0.1304
+   },
+   {
+    "variant": "A. no Monday/Wednesday",
+    "firm": "Apex",
+    "pass": 0.2411,
+    "payout_given_pass": 0.3443,
+    "payout": 0.083
+   },
+   {
+    "variant": "A. no Monday/Wednesday",
+    "firm": "MyFundedFutures",
+    "pass": 0.253,
+    "payout_given_pass": 0.3281,
+    "payout": 0.083
+   },
+   {
+    "variant": "A. no Monday/Wednesday",
+    "firm": "FundedNext",
+    "pass": 0.253,
+    "payout_given_pass": 0.8125,
+    "payout": 0.2055
+   },
+   {
+    "variant": "A. no Monday/Wednesday",
+    "firm": "FundedNext",
+    "pass": 0.2095,
+    "payout_given_pass": 0.8113,
+    "payout": 0.17
+   },
+   {
+    "variant": "A. no Monday/Wednesday",
+    "firm": "Tradeify",
+    "pass": 0.253,
+    "payout_given_pass": 0.3281,
+    "payout": 0.083
+   },
+   {
+    "variant": "B. top-5 instruments",
+    "firm": "FTMO",
+    "pass": 0.0737,
+    "payout_given_pass": 0.8125,
+    "payout": 0.0599
+   },
+   {
+    "variant": "B. top-5 instruments",
+    "firm": "Topstep",
+    "pass": 0.1728,
+    "payout_given_pass": 0.6933,
+    "payout": 0.1198
+   },
+   {
+    "variant": "B. top-5 instruments",
+    "firm": "Apex",
+    "pass": 0.212,
+    "payout_given_pass": 0.4022,
+    "payout": 0.0853
+   },
+   {
+    "variant": "B. top-5 instruments",
+    "firm": "MyFundedFutures",
+    "pass": 0.2166,
+    "payout_given_pass": 0.4149,
+    "payout": 0.0899
+   },
+   {
+    "variant": "B. top-5 instruments",
+    "firm": "FundedNext",
+    "pass": 0.2166,
+    "payout_given_pass": 0.8511,
+    "payout": 0.1843
+   },
+   {
+    "variant": "B. top-5 instruments",
+    "firm": "FundedNext",
+    "pass": 0.2097,
+    "payout_given_pass": 0.8352,
+    "payout": 0.1751
+   },
+   {
+    "variant": "B. top-5 instruments",
+    "firm": "Tradeify",
+    "pass": 0.2166,
+    "payout_given_pass": 0.4149,
+    "payout": 0.0899
+   },
+   {
+    "variant": "A+B+C (the candidate)",
+    "firm": "FTMO",
+    "pass": 0.0615,
+    "payout_given_pass": 0.7333,
+    "payout": 0.0451
+   },
+   {
+    "variant": "A+B+C (the candidate)",
+    "firm": "Topstep",
+    "pass": 0.1148,
+    "payout_given_pass": 0.6786,
+    "payout": 0.0779
+   },
+   {
+    "variant": "A+B+C (the candidate)",
+    "firm": "Apex",
+    "pass": 0.1434,
+    "payout_given_pass": 0.3714,
+    "payout": 0.0533
+   },
+   {
+    "variant": "A+B+C (the candidate)",
+    "firm": "MyFundedFutures",
+    "pass": 0.1475,
+    "payout_given_pass": 0.3611,
+    "payout": 0.0533
+   },
+   {
+    "variant": "A+B+C (the candidate)",
+    "firm": "FundedNext",
+    "pass": 0.1475,
+    "payout_given_pass": 0.75,
+    "payout": 0.1107
+   },
+   {
+    "variant": "A+B+C (the candidate)",
+    "firm": "FundedNext",
+    "pass": 0.1598,
+    "payout_given_pass": 0.7179,
+    "payout": 0.1148
+   },
+   {
+    "variant": "A+B+C (the candidate)",
+    "firm": "Tradeify",
+    "pass": 0.1475,
+    "payout_given_pass": 0.3611,
+    "payout": 0.0533
+   }
+  ]
+ },
+ "phase5_universe_expansion": {
+  "equity_etf_grid": [
+   {
+    "instruments": 1,
+    "filter": "100% \u2014 no filter",
+    "trades": 4226,
+    "trading_days": 4226,
+    "trades_per_day": 1.0,
+    "gross": 0.03805,
+    "net": 0.00919,
+    "pass": 0.2191,
+    "payout": 0.1335
+   },
+   {
+    "instruments": 1,
+    "filter": "~60% \u2014 no Mon/Wed",
+    "trades": 2582,
+    "trading_days": 2582,
+    "trades_per_day": 1.0,
+    "gross": 0.04639,
+    "net": 0.01779,
+    "pass": 0.2385,
+    "payout": 0.1183
+   },
+   {
+    "instruments": 1,
+    "filter": "~45% \u2014 + OR<80th",
+    "trades": 2083,
+    "trading_days": 2083,
+    "trades_per_day": 1.0,
+    "gross": 0.05779,
+    "net": 0.02598,
+    "pass": 0.2248,
+    "payout": 0.0952
+   },
+   {
+    "instruments": 1,
+    "filter": "~25% \u2014 + untouched",
+    "trades": 1494,
+    "trading_days": 1494,
+    "trades_per_day": 1.0,
+    "gross": 0.06926,
+    "net": 0.04054,
+    "pass": 0.2869,
+    "payout": 0.1901
+   },
+   {
+    "instruments": 1,
+    "filter": "~15% \u2014 + vol state",
+    "trades": 643,
+    "trading_days": 643,
+    "trades_per_day": 1.0,
+    "gross": 0.07417,
+    "net": 0.04622,
+    "pass": 0.2088,
+    "payout": 0.0623
+   },
+   {
+    "instruments": 3,
+    "filter": "100% \u2014 no filter",
+    "trades": 11396,
+    "trading_days": 4589,
+    "trades_per_day": 2.48,
+    "gross": 0.04478,
+    "net": -0.00128,
+    "pass": 0.1155,
+    "payout": 0.0574
+   },
+   {
+    "instruments": 3,
+    "filter": "~60% \u2014 no Mon/Wed",
+    "trades": 6953,
+    "trading_days": 2781,
+    "trades_per_day": 2.5,
+    "gross": 0.06489,
+    "net": 0.01966,
+    "pass": 0.1987,
+    "payout": 0.1169
+   },
+   {
+    "instruments": 3,
+    "filter": "~45% \u2014 + OR<80th",
+    "trades": 5547,
+    "trading_days": 2601,
+    "trades_per_day": 2.13,
+    "gross": 0.07733,
+    "net": 0.02648,
+    "pass": 0.2407,
+    "payout": 0.1459
+   },
+   {
+    "instruments": 3,
+    "filter": "~25% \u2014 + untouched",
+    "trades": 4556,
+    "trading_days": 2496,
+    "trades_per_day": 1.83,
+    "gross": 0.08827,
+    "net": 0.0415,
+    "pass": 0.3342,
+    "payout": 0.2302
+   },
+   {
+    "instruments": 3,
+    "filter": "~15% \u2014 + vol state",
+    "trades": 2021,
+    "trading_days": 1529,
+    "trades_per_day": 1.32,
+    "gross": 0.12528,
+    "net": 0.07677,
+    "pass": 0.4421,
+    "payout": 0.3127
+   },
+   {
+    "instruments": 5,
+    "filter": "100% \u2014 no filter",
+    "trades": 19646,
+    "trading_days": 4600,
+    "trades_per_day": 4.27,
+    "gross": 0.04629,
+    "net": -0.00942,
+    "pass": 0.0471,
+    "payout": 0.0168
+   },
+   {
+    "instruments": 5,
+    "filter": "~60% \u2014 no Mon/Wed",
+    "trades": 11951,
+    "trading_days": 2789,
+    "trades_per_day": 4.29,
+    "gross": 0.06455,
+    "net": 0.01006,
+    "pass": 0.0915,
+    "payout": 0.0508
+   },
+   {
+    "instruments": 5,
+    "filter": "~45% \u2014 + OR<80th",
+    "trades": 9534,
+    "trading_days": 2698,
+    "trades_per_day": 3.53,
+    "gross": 0.07292,
+    "net": 0.01187,
+    "pass": 0.137,
+    "payout": 0.082
+   },
+   {
+    "instruments": 5,
+    "filter": "~25% \u2014 + untouched",
+    "trades": 8146,
+    "trading_days": 2719,
+    "trades_per_day": 3.0,
+    "gross": 0.0804,
+    "net": 0.02346,
+    "pass": 0.2085,
+    "payout": 0.1388
+   },
+   {
+    "instruments": 5,
+    "filter": "~15% \u2014 + vol state",
+    "trades": 3767,
+    "trading_days": 2093,
+    "trades_per_day": 1.8,
+    "gross": 0.09711,
+    "net": 0.03887,
+    "pass": 0.2943,
+    "payout": 0.1987
+   },
+   {
+    "instruments": 10,
+    "filter": "100% \u2014 no filter",
+    "trades": 37845,
+    "trading_days": 4600,
+    "trades_per_day": 8.23,
+    "gross": 0.04043,
+    "net": -0.02893,
+    "pass": 0.026,
+    "payout": 0.0095
+   },
+   {
+    "instruments": 10,
+    "filter": "~60% \u2014 no Mon/Wed",
+    "trades": 23078,
+    "trading_days": 2789,
+    "trades_per_day": 8.27,
+    "gross": 0.06015,
+    "net": -0.00812,
+    "pass": 0.0644,
+    "payout": 0.0288
+   },
+   {
+    "instruments": 10,
+    "filter": "~45% \u2014 + OR<80th",
+    "trades": 18411,
+    "trading_days": 2731,
+    "trades_per_day": 6.74,
+    "gross": 0.06743,
+    "net": -0.00905,
+    "pass": 0.0651,
+    "payout": 0.0231
+   },
+   {
+    "instruments": 10,
+    "filter": "~25% \u2014 + untouched",
+    "trades": 15698,
+    "trading_days": 2770,
+    "trades_per_day": 5.67,
+    "gross": 0.07889,
+    "net": 0.00765,
+    "pass": 0.119,
+    "payout": 0.0757
+   },
+   {
+    "instruments": 10,
+    "filter": "~15% \u2014 + vol state",
+    "trades": 7247,
+    "trading_days": 2432,
+    "trades_per_day": 2.98,
+    "gross": 0.10297,
+    "net": 0.03109,
+    "pass": 0.2962,
+    "payout": 0.1593
+   },
+   {
+    "instruments": 15,
+    "filter": "100% \u2014 no filter",
+    "trades": 57483,
+    "trading_days": 4600,
+    "trades_per_day": 12.5,
+    "gross": 0.02787,
+    "net": -0.06945,
+    "pass": 0.0095,
+    "payout": 0.0013
+   },
+   {
+    "instruments": 15,
+    "filter": "~60% \u2014 no Mon/Wed",
+    "trades": 35011,
+    "trading_days": 2789,
+    "trades_per_day": 12.55,
+    "gross": 0.04816,
+    "net": -0.04752,
+    "pass": 0.0401,
+    "payout": 0.0186
+   },
+   {
+    "instruments": 15,
+    "filter": "~45% \u2014 + OR<80th",
+    "trades": 27882,
+    "trading_days": 2746,
+    "trades_per_day": 10.15,
+    "gross": 0.05716,
+    "net": -0.04873,
+    "pass": 0.0321,
+    "payout": 0.012
+   },
+   {
+    "instruments": 15,
+    "filter": "~25% \u2014 + untouched",
+    "trades": 23411,
+    "trading_days": 2784,
+    "trades_per_day": 8.41,
+    "gross": 0.07016,
+    "net": -0.02711,
+    "pass": 0.0638,
+    "payout": 0.0429
+   },
+   {
+    "instruments": 15,
+    "filter": "~15% \u2014 + vol state",
+    "trades": 10874,
+    "trading_days": 2577,
+    "trades_per_day": 4.22,
+    "gross": 0.09648,
+    "net": 0.00109,
+    "pass": 0.1515,
+    "payout": 0.061
+   }
+  ],
+  "equity_best": {
+   "instruments": 3,
+   "filter": "~15% \u2014 + vol state",
+   "trades": 2021,
+   "trading_days": 1529,
+   "trades_per_day": 1.32,
+   "gross": 0.12528,
+   "net": 0.07677,
+   "pass": 0.4421,
+   "payout": 0.3127
+  },
+  "position_cap": [
+   {
+    "cap": 1,
+    "days": 4600,
+    "pass": 0.1682,
+    "payout": 0.1047
+   },
+   {
+    "cap": 2,
+    "days": 4600,
+    "pass": 0.0609,
+    "payout": 0.0355
+   },
+   {
+    "cap": 3,
+    "days": 4600,
+    "pass": 0.0415,
+    "payout": 0.0247
+   },
+   {
+    "cap": 5,
+    "days": 4600,
+    "pass": 0.0329,
+    "payout": 0.0191
+   },
+   {
+    "cap": "all",
+    "days": 4600,
+    "pass": 0.0095,
+    "payout": 0.0013
+   }
+  ],
+  "briefs_question": {
+   "accept_100pct_of_15": {
+    "trades": 57483,
+    "payout": 0.0013
+   },
+   "filter_25pct_of_15": {
+    "trades": 23411,
+    "payout": 0.0429
+   },
+   "note": "the vendor serves only 3 of 45 additional US equity ETFs, so the 60-instrument arm of the brief's question cannot be run on equities at all; the tradeable-universe study replaces it"
+  },
+  "vendor_coverage": "only 3 of 45 additional US equity ETFs are served by the data vendor, so the 60-equity arm of the brief's question cannot be run at all; the tradeable cross-asset universe replaces it",
+  "tradeable_universe_grid": [
+   {
+    "label": "3 instruments, no filter",
+    "trades": 6047,
+    "trading_days": 2594,
+    "trades_per_day": 2.33,
+    "gross": 0.08317,
+    "t": 5.7,
+    "net_bps_adjusted": 0.05622,
+    "breakeven_bps": 4.82,
+    "pass_1pct": 0.4756,
+    "payout_1pct": 0.3541,
+    "payout_within_90_days": 0.2392
+   },
+   {
+    "label": "3 instruments, no Mon/Wed",
+    "trades": 3722,
+    "trading_days": 1576,
+    "trades_per_day": 2.36,
+    "gross": 0.09156,
+    "t": 4.88,
+    "net_bps_adjusted": 0.06478,
+    "breakeven_bps": 5.34,
+    "pass_1pct": 0.4318,
+    "payout_1pct": 0.3128,
+    "payout_within_90_days": 0.2753
+   },
+   {
+    "label": "3 instruments, untouched",
+    "trades": 4080,
+    "trading_days": 2232,
+    "trades_per_day": 1.83,
+    "gross": 0.10468,
+    "t": 5.74,
+    "net_bps_adjusted": 0.07754,
+    "breakeven_bps": 6.08,
+    "pass_1pct": 0.4841,
+    "payout_1pct": 0.3766,
+    "payout_within_90_days": 0.2795
+   },
+   {
+    "label": "3 instruments, both",
+    "trades": 2503,
+    "trading_days": 1352,
+    "trades_per_day": 1.85,
+    "gross": 0.11379,
+    "t": 4.85,
+    "net_bps_adjusted": 0.08664,
+    "breakeven_bps": 6.62,
+    "pass_1pct": 0.4481,
+    "payout_1pct": 0.3623,
+    "payout_within_90_days": 0.2985
+   },
+   {
+    "label": "4 instruments, no filter",
+    "trades": 8342,
+    "trading_days": 2595,
+    "trades_per_day": 3.21,
+    "gross": 0.07884,
+    "t": 6.41,
+    "net_bps_adjusted": 0.05513,
+    "breakeven_bps": 4.36,
+    "pass_1pct": 0.4622,
+    "payout_1pct": 0.3224,
+    "payout_within_90_days": 0.2212
+   },
+   {
+    "label": "4 instruments, no Mon/Wed",
+    "trades": 5128,
+    "trading_days": 1577,
+    "trades_per_day": 3.25,
+    "gross": 0.09199,
+    "t": 5.82,
+    "net_bps_adjusted": 0.06844,
+    "breakeven_bps": 5.13,
+    "pass_1pct": 0.4448,
+    "payout_1pct": 0.342,
+    "payout_within_90_days": 0.2833
+   },
+   {
+    "label": "4 instruments, untouched",
+    "trades": 5556,
+    "trading_days": 2240,
+    "trades_per_day": 2.48,
+    "gross": 0.10307,
+    "t": 6.68,
+    "net_bps_adjusted": 0.07904,
+    "breakeven_bps": 5.69,
+    "pass_1pct": 0.4928,
+    "payout_1pct": 0.3564,
+    "payout_within_90_days": 0.2759
+   },
+   {
+    "label": "4 instruments, both",
+    "trades": 3403,
+    "trading_days": 1357,
+    "trades_per_day": 2.51,
+    "gross": 0.11769,
+    "t": 5.92,
+    "net_bps_adjusted": 0.09367,
+    "breakeven_bps": 6.52,
+    "pass_1pct": 0.4584,
+    "payout_1pct": 0.3636,
+    "payout_within_90_days": 0.3011
+   },
+   {
+    "label": "6 instruments, no filter",
+    "trades": 12672,
+    "trading_days": 2615,
+    "trades_per_day": 4.85,
+    "gross": 0.07041,
+    "t": 7.06,
+    "net_bps_adjusted": 0.04353,
+    "breakeven_bps": 3.3,
+    "pass_1pct": 0.454,
+    "payout_1pct": 0.3305,
+    "payout_within_90_days": 0.2016
+   },
+   {
+    "label": "6 instruments, no Mon/Wed",
+    "trades": 7778,
+    "trading_days": 1588,
+    "trades_per_day": 4.9,
+    "gross": 0.09799,
+    "t": 7.64,
+    "net_bps_adjusted": 0.07154,
+    "breakeven_bps": 4.68,
+    "pass_1pct": 0.4737,
+    "payout_1pct": 0.3931,
+    "payout_within_90_days": 0.341
+   },
+   {
+    "label": "6 instruments, untouched",
+    "trades": 8889,
+    "trading_days": 2541,
+    "trades_per_day": 3.5,
+    "gross": 0.09155,
+    "t": 7.54,
+    "net_bps_adjusted": 0.06407,
+    "breakeven_bps": 4.22,
+    "pass_1pct": 0.4522,
+    "payout_1pct": 0.3512,
+    "payout_within_90_days": 0.2305
+   },
+   {
+    "label": "6 instruments, both",
+    "trades": 5434,
+    "trading_days": 1538,
+    "trades_per_day": 3.53,
+    "gross": 0.12485,
+    "t": 7.95,
+    "net_bps_adjusted": 0.0975,
+    "breakeven_bps": 5.79,
+    "pass_1pct": 0.5056,
+    "payout_1pct": 0.404,
+    "payout_within_90_days": 0.3278
+   },
+   {
+    "label": "13 instruments, no filter",
+    "trades": 29259,
+    "trading_days": 2707,
+    "trades_per_day": 10.81,
+    "gross": 0.04849,
+    "t": 7.24,
+    "net_bps_adjusted": 0.0169,
+    "breakeven_bps": 1.61,
+    "pass_1pct": 0.323,
+    "payout_1pct": 0.1883,
+    "payout_within_90_days": 0.0886
+   },
+   {
+    "label": "13 instruments, no Mon/Wed",
+    "trades": 17870,
+    "trading_days": 1626,
+    "trades_per_day": 10.99,
+    "gross": 0.07826,
+    "t": 9.09,
+    "net_bps_adjusted": 0.04748,
+    "breakeven_bps": 2.69,
+    "pass_1pct": 0.4338,
+    "payout_1pct": 0.3546,
+    "payout_within_90_days": 0.2529
+   },
+   {
+    "label": "13 instruments, untouched",
+    "trades": 21125,
+    "trading_days": 2690,
+    "trades_per_day": 7.85,
+    "gross": 0.0642,
+    "t": 8.01,
+    "net_bps_adjusted": 0.03223,
+    "breakeven_bps": 2.08,
+    "pass_1pct": 0.398,
+    "payout_1pct": 0.3086,
+    "payout_within_90_days": 0.1714
+   },
+   {
+    "label": "13 instruments, both",
+    "trades": 12848,
+    "trading_days": 1615,
+    "trades_per_day": 7.96,
+    "gross": 0.09811,
+    "t": 9.48,
+    "net_bps_adjusted": 0.06677,
+    "breakeven_bps": 3.27,
+    "pass_1pct": 0.4853,
+    "payout_1pct": 0.4244,
+    "payout_within_90_days": 0.2536
+   },
+   {
+    "label": "CME futures only, no filter",
+    "trades": 9106,
+    "trading_days": 2528,
+    "trades_per_day": 3.6,
+    "gross": 0.04044,
+    "t": 3.43,
+    "net_bps_adjusted": 0.02055,
+    "breakeven_bps": 1.53,
+    "pass_1pct": 0.3021,
+    "payout_1pct": 0.1774,
+    "payout_within_90_days": 0.111
+   },
+   {
+    "label": "CME futures only, both",
+    "trades": 3953,
+    "trading_days": 1473,
+    "trades_per_day": 2.68,
+    "gross": 0.10266,
+    "t": 5.61,
+    "net_bps_adjusted": 0.08288,
+    "breakeven_bps": 3.89,
+    "pass_1pct": 0.4602,
+    "payout_1pct": 0.3864,
+    "payout_within_90_days": 0.3126
+   }
+  ]
+ },
+ "phase6_execution_realism": {
+  "scenarios_on_the_full_etf_universe": [
+   {
+    "scenario": "research assumptions",
+    "trades": 58363,
+    "gross": 0.02928,
+    "net": -0.06872,
+    "breakeven_cents": 0.627,
+    "pass": 0.0084,
+    "payout": 0.0013,
+    "skipped": {
+     "short_session": 0,
+     "sub_tick_range": 554,
+     "no_breakout": 6475,
+     "outage": 0
+    }
+   },
+   {
+    "scenario": "entry slip 1c",
+    "trades": 58363,
+    "gross": -0.01252,
+    "net": -0.09807,
+    "breakeven_cents": -0.307,
+    "pass": 0.0013,
+    "payout": 0.0003,
+    "skipped": {
+     "short_session": 0,
+     "sub_tick_range": 554,
+     "no_breakout": 6475,
+     "outage": 0
+    }
+   },
+   {
+    "scenario": "entry slip 2c",
+    "trades": 58363,
+    "gross": -0.04647,
+    "net": -0.12445,
+    "breakeven_cents": -1.252,
+    "pass": 0.0,
+    "payout": 0.0,
+    "skipped": {
+     "short_session": 0,
+     "sub_tick_range": 554,
+     "no_breakout": 6475,
+     "outage": 0
+    }
+   },
+   {
+    "scenario": "stop slip 1c",
+    "trades": 58363,
+    "gross": 0.00937,
+    "net": -0.08863,
+    "breakeven_cents": 0.201,
+    "pass": 0.0048,
+    "payout": 0.0013,
+    "skipped": {
+     "short_session": 0,
+     "sub_tick_range": 554,
+     "no_breakout": 6475,
+     "outage": 0
+    }
+   },
+   {
+    "scenario": "stop slip 2c",
+    "trades": 58363,
+    "gross": -0.01055,
+    "net": -0.10854,
+    "breakeven_cents": -0.226,
+    "pass": 0.0013,
+    "payout": 0.0006,
+    "skipped": {
+     "short_session": 0,
+     "sub_tick_range": 554,
+     "no_breakout": 6475,
+     "outage": 0
+    }
+   },
+   {
+    "scenario": "honest gapped stops",
+    "trades": 58363,
+    "gross": 0.02908,
+    "net": -0.06892,
+    "breakeven_cents": 0.623,
+    "pass": 0.0084,
+    "payout": 0.0013,
+    "skipped": {
+     "short_session": 0,
+     "sub_tick_range": 554,
+     "no_breakout": 6475,
+     "outage": 0
+    }
+   },
+   {
+    "scenario": "miss fills under 1c penetration",
+    "trades": 55181,
+    "gross": 0.07318,
+    "net": -0.00911,
+    "breakeven_cents": 1.867,
+    "pass": 0.0292,
+    "payout": 0.012,
+    "skipped": {
+     "short_session": 0,
+     "sub_tick_range": 554,
+     "no_breakout": 9657,
+     "outage": 0
+    }
+   },
+   {
+    "scenario": "miss fills under 2c penetration",
+    "trades": 52542,
+    "gross": 0.09939,
+    "net": 0.02575,
+    "breakeven_cents": 2.834,
+    "pass": 0.0859,
+    "payout": 0.0457,
+    "skipped": {
+     "short_session": 0,
+     "sub_tick_range": 554,
+     "no_breakout": 12296,
+     "outage": 0
+    }
+   },
+   {
+    "scenario": "one bar late",
+    "trades": 58214,
+    "gross": 0.01479,
+    "net": -0.0865,
+    "breakeven_cents": 0.307,
+    "pass": 0.0029,
+    "payout": 0.001,
+    "skipped": {
+     "short_session": 0,
+     "sub_tick_range": 703,
+     "no_breakout": 6475,
+     "outage": 0
+    }
+   },
+   {
+    "scenario": "outage 5% of sessions",
+    "trades": 55525,
+    "gross": 0.03,
+    "net": -0.06795,
+    "breakeven_cents": 0.643,
+    "pass": 0.0084,
+    "payout": 0.0023,
+    "skipped": {
+     "short_session": 0,
+     "sub_tick_range": 527,
+     "no_breakout": 6167,
+     "outage": 3173
+    }
+   },
+   {
+    "scenario": "outage 15% of sessions",
+    "trades": 50241,
+    "gross": 0.02891,
+    "net": -0.06921,
+    "breakeven_cents": 0.619,
+    "pass": 0.0016,
+    "payout": 0.0003,
+    "skipped": {
+     "short_session": 0,
+     "sub_tick_range": 488,
+     "no_breakout": 5556,
+     "outage": 9107
+    }
+   },
+   {
+    "scenario": "realistic: 1c each way, honest gaps, 1c penetration",
+    "trades": 55181,
+    "gross": 0.01862,
+    "net": -0.05697,
+    "breakeven_cents": 0.517,
+    "pass": 0.0088,
+    "payout": 0.0036,
+    "skipped": {
+     "short_session": 0,
+     "sub_tick_range": 554,
+     "no_breakout": 9657,
+     "outage": 0
+    }
+   },
+   {
+    "scenario": "pessimistic: 2c each way, honest gaps, 2c penetration, one bar late, 5% outage",
+    "trades": 49931,
+    "gross": -0.06573,
+    "net": -0.1267,
+    "breakeven_cents": -2.264,
+    "pass": 0.001,
+    "payout": 0.0003,
+    "skipped": {
+     "short_session": 0,
+     "sub_tick_range": 567,
+     "no_breakout": 11721,
+     "outage": 3173
+    }
+   }
+  ],
+  "scenarios_on_the_best_config": [
+   {
+    "scenario": "research assumptions",
+    "trades": 2021,
+    "gross": 0.12528,
+    "net": 0.07677,
+    "breakeven_cents": 5.424,
+    "payout_at_1pct": 0.3262
+   },
+   {
+    "scenario": "entry slip 1c",
+    "trades": 2021,
+    "gross": 0.10299,
+    "net": 0.05659,
+    "breakeven_cents": 4.661,
+    "payout_at_1pct": 0.279
+   },
+   {
+    "scenario": "entry slip 2c",
+    "trades": 2021,
+    "gross": 0.08452,
+    "net": 0.03996,
+    "breakeven_cents": 3.984,
+    "payout_at_1pct": 0.2373
+   },
+   {
+    "scenario": "stop slip 1c",
+    "trades": 2021,
+    "gross": 0.11625,
+    "net": 0.06775,
+    "breakeven_cents": 5.033,
+    "payout_at_1pct": 0.3048
+   },
+   {
+    "scenario": "stop slip 2c",
+    "trades": 2021,
+    "gross": 0.10722,
+    "net": 0.05872,
+    "breakeven_cents": 4.642,
+    "payout_at_1pct": 0.2824
+   },
+   {
+    "scenario": "honest gapped stops",
+    "trades": 2021,
+    "gross": 0.12528,
+    "net": 0.07677,
+    "breakeven_cents": 5.424,
+    "payout_at_1pct": 0.3262
+   },
+   {
+    "scenario": "miss fills under 1c penetration",
+    "trades": 1981,
+    "gross": 0.14752,
+    "net": 0.10008,
+    "breakeven_cents": 6.53,
+    "payout_at_1pct": 0.4194
+   },
+   {
+    "scenario": "miss fills under 2c penetration",
+    "trades": 1941,
+    "gross": 0.16268,
+    "net": 0.1168,
+    "breakeven_cents": 7.447,
+    "payout_at_1pct": 0.3984
+   },
+   {
+    "scenario": "one bar late",
+    "trades": 2014,
+    "gross": 0.0845,
+    "net": 0.03339,
+    "breakeven_cents": 3.472,
+    "payout_at_1pct": 0.2025
+   },
+   {
+    "scenario": "outage 5% of sessions",
+    "trades": 1919,
+    "gross": 0.12299,
+    "net": 0.07438,
+    "breakeven_cents": 5.313,
+    "payout_at_1pct": 0.3306
+   },
+   {
+    "scenario": "outage 15% of sessions",
+    "trades": 1761,
+    "gross": 0.12865,
+    "net": 0.08021,
+    "breakeven_cents": 5.578,
+    "payout_at_1pct": 0.3145
+   },
+   {
+    "scenario": "realistic: 1c each way, honest gaps, 1c penetration",
+    "trades": 1981,
+    "gross": 0.11649,
+    "net": 0.07105,
+    "breakeven_cents": 5.384,
+    "payout_at_1pct": 0.3326
+   },
+   {
+    "scenario": "pessimistic: 2c each way, honest gaps, 2c penetration, one bar late, 5% outage",
+    "trades": 1838,
+    "gross": 0.00704,
+    "net": -0.03357,
+    "breakeven_cents": 0.364,
+    "payout_at_1pct": 0.1503
+   }
+  ],
+  "not_measurable_from_bars": [
+   {
+    "risk": "the quoted spread at the moment of the breakout",
+    "why_not": "the tape is trade-derived OHLC and carries no quotes at any resolution the vendor serves",
+    "what_would_settle_it": "level-1 NBBO history over 10:00-11:00 Eastern",
+    "handled_here_by": "sweeping entry and stop slippage from 0 to 2 cents, which brackets any plausible half-spread on these instruments"
+   },
+   {
+    "risk": "queue position of a resting stop order",
+    "why_not": "fill probability at a touched level depends on depth there, which bars do not record",
+    "what_would_settle_it": "level-2 depth, or the trader's own fill log",
+    "handled_here_by": "the minimum-penetration scenarios, which delete the trades where a resting order most plausibly missed"
+   },
+   {
+    "risk": "platform-specific failure modes (NT8 disconnects, order rejects, rollover handling)",
+    "why_not": "these are properties of software that is not yet written",
+    "what_would_settle_it": "a paper-traded deployment producing a real order log",
+    "handled_here_by": "the outage scenarios, which bound the cost of losing whole blocks of sessions"
+   }
+  ]
+ },
+ "phase7_firm_ranking": {
+  "on_the_etf_candidate": [
+   {
+    "firm": "FTMO",
+    "product": "100K 2-Step",
+    "class": "FOREX_CFD",
+    "size": 100000.0,
+    "target_pct": 0.1,
+    "dd_pct": 0.1,
+    "trailing": false,
+    "fee": 540.0,
+    "pass_0.005": 0.2835,
+    "payout_0.005": 0.2756,
+    "gate_given_pass_0.005": 0.9722,
+    "pass_0.01": 0.6693,
+    "payout_0.01": 0.6063,
+    "gate_given_pass_0.01": 0.9059,
+    "pass_0.015": 0.7087,
+    "payout_0.015": 0.622,
+    "gate_given_pass_0.015": 0.8778,
+    "median_trading_days_to_payout": 70,
+    "starts_reaching_payout": 77,
+    "expected_payout_dollars": 485.04,
+    "expected_value_per_attempt": -54.96,
+    "capital_efficiency": 0.898
+   },
+   {
+    "firm": "FundedNext",
+    "product": "Rapid Pro 50K",
+    "class": "CME_FUTURES",
+    "size": 50000.0,
+    "target_pct": 0.06,
+    "dd_pct": 0.04,
+    "trailing": true,
+    "fee": 79.99,
+    "pass_0.005": 0.4724,
+    "payout_0.005": 0.4488,
+    "gate_given_pass_0.005": 0.95,
+    "pass_0.01": 0.4646,
+    "payout_0.01": 0.3701,
+    "gate_given_pass_0.01": 0.7966,
+    "pass_0.015": 0.4016,
+    "payout_0.015": 0.3228,
+    "gate_given_pass_0.015": 0.8039,
+    "median_trading_days_to_payout": 20,
+    "starts_reaching_payout": 47,
+    "expected_payout_dollars": 83.27,
+    "expected_value_per_attempt": 3.28,
+    "capital_efficiency": 1.041
+   },
+   {
+    "firm": "FundedNext",
+    "product": "Flex 50K",
+    "class": "CME_FUTURES",
+    "size": 50000.0,
+    "target_pct": 0.05,
+    "dd_pct": 0.03,
+    "trailing": true,
+    "fee": 79.99,
+    "pass_0.005": 0.4882,
+    "payout_0.005": 0.3937,
+    "gate_given_pass_0.005": 0.8065,
+    "pass_0.01": 0.3937,
+    "payout_0.01": 0.2913,
+    "gate_given_pass_0.01": 0.74,
+    "pass_0.015": 0.3858,
+    "payout_0.015": 0.2677,
+    "gate_given_pass_0.015": 0.6939,
+    "median_trading_days_to_payout": 17,
+    "starts_reaching_payout": 37,
+    "expected_payout_dollars": 65.54,
+    "expected_value_per_attempt": -14.45,
+    "capital_efficiency": 0.819
+   },
+   {
+    "firm": "MyFundedFutures",
+    "product": "Rapid 50K",
+    "class": "CME_FUTURES",
+    "size": 50000.0,
+    "target_pct": 0.06,
+    "dd_pct": 0.04,
+    "trailing": true,
+    "fee": 63.0,
+    "pass_0.005": 0.4724,
+    "payout_0.005": 0.2362,
+    "gate_given_pass_0.005": 0.5,
+    "pass_0.01": 0.4646,
+    "payout_0.01": 0.2598,
+    "gate_given_pass_0.01": 0.5593,
+    "pass_0.015": 0.4016,
+    "payout_0.015": 0.2205,
+    "gate_given_pass_0.015": 0.549,
+    "median_trading_days_to_payout": 34,
+    "starts_reaching_payout": 33,
+    "expected_payout_dollars": 491.02,
+    "expected_value_per_attempt": 428.02,
+    "capital_efficiency": 7.794
+   },
+   {
+    "firm": "Tradeify",
+    "product": "Growth 50K",
+    "class": "CME_FUTURES",
+    "size": 50000.0,
+    "target_pct": 0.06,
+    "dd_pct": 0.04,
+    "trailing": true,
+    "fee": 80.0,
+    "pass_0.005": 0.4724,
+    "payout_0.005": 0.2362,
+    "gate_given_pass_0.005": 0.5,
+    "pass_0.01": 0.4646,
+    "payout_0.01": 0.2598,
+    "gate_given_pass_0.01": 0.5593,
+    "pass_0.015": 0.4016,
+    "payout_0.015": 0.2205,
+    "gate_given_pass_0.015": 0.549,
+    "median_trading_days_to_payout": 34,
+    "starts_reaching_payout": 33,
+    "expected_payout_dollars": 491.02,
+    "expected_value_per_attempt": 411.02,
+    "capital_efficiency": 6.138
+   },
+   {
+    "firm": "Topstep",
+    "product": "100K Combine",
+    "class": "CME_FUTURES",
+    "size": 100000.0,
+    "target_pct": 0.06,
+    "dd_pct": 0.03,
+    "trailing": true,
+    "fee": 99.0,
+    "pass_0.005": 0.4409,
+    "payout_0.005": 0.3701,
+    "gate_given_pass_0.005": 0.8393,
+    "pass_0.01": 0.3701,
+    "payout_0.01": 0.252,
+    "gate_given_pass_0.01": 0.6809,
+    "pass_0.015": 0.3307,
+    "payout_0.015": 0.2126,
+    "gate_given_pass_0.015": 0.6429,
+    "median_trading_days_to_payout": 21,
+    "starts_reaching_payout": 32,
+    "expected_payout_dollars": 170.1,
+    "expected_value_per_attempt": 71.1,
+    "capital_efficiency": 1.718
+   },
+   {
+    "firm": "Apex",
+    "product": "50K Intraday",
+    "class": "CME_FUTURES",
+    "size": 50000.0,
+    "target_pct": 0.06,
+    "dd_pct": 0.04,
+    "trailing": true,
+    "fee": 85.0,
+    "pass_0.005": 0.4646,
+    "payout_0.005": 0.2283,
+    "gate_given_pass_0.005": 0.4915,
+    "pass_0.01": 0.4094,
+    "payout_0.01": 0.2441,
+    "gate_given_pass_0.01": 0.5962,
+    "pass_0.015": 0.3858,
+    "payout_0.015": 0.189,
+    "gate_given_pass_0.015": 0.4898,
+    "median_trading_days_to_payout": 32,
+    "starts_reaching_payout": 31,
+    "expected_payout_dollars": 512.61,
+    "expected_value_per_attempt": 427.61,
+    "capital_efficiency": 6.031
+   }
+  ],
+  "on_the_deployable_candidate": [
+   {
+    "firm": "FundedNext",
+    "product": "Flex 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.01,
+    "pass": 0.4485,
+    "payout": 0.4265,
+    "gate_given_pass": 0.9508,
+    "payout_90d": 0.3826,
+    "fee": 79.99
+   },
+   {
+    "firm": "FundedNext",
+    "product": "Rapid Pro 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.015,
+    "pass": 0.4706,
+    "payout": 0.3676,
+    "gate_given_pass": 0.7812,
+    "payout_90d": 0.373,
+    "fee": 79.99
+   },
+   {
+    "firm": "FundedNext",
+    "product": "Flex 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.015,
+    "pass": 0.4191,
+    "payout": 0.3529,
+    "gate_given_pass": 0.8421,
+    "payout_90d": 0.3537,
+    "fee": 79.99
+   },
+   {
+    "firm": "FundedNext",
+    "product": "Rapid Pro 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.01,
+    "pass": 0.5074,
+    "payout": 0.4853,
+    "gate_given_pass": 0.9565,
+    "payout_90d": 0.328,
+    "fee": 79.99
+   },
+   {
+    "firm": "Topstep",
+    "product": "100K Combine",
+    "class": "CME_FUTURES",
+    "risk": 0.01,
+    "pass": 0.4485,
+    "payout": 0.3897,
+    "gate_given_pass": 0.8689,
+    "payout_90d": 0.2797,
+    "fee": 99.0
+   },
+   {
+    "firm": "Topstep",
+    "product": "100K Combine",
+    "class": "CME_FUTURES",
+    "risk": 0.015,
+    "pass": 0.4118,
+    "payout": 0.2794,
+    "gate_given_pass": 0.6786,
+    "payout_90d": 0.2605,
+    "fee": 99.0
+   },
+   {
+    "firm": "FTMO",
+    "product": "100K 2-Step",
+    "class": "FOREX_CFD",
+    "risk": 0.015,
+    "pass": 0.6324,
+    "payout": 0.5882,
+    "gate_given_pass": 0.9302,
+    "payout_90d": 0.2412,
+    "fee": 540.0
+   },
+   {
+    "firm": "MyFundedFutures",
+    "product": "Rapid 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.015,
+    "pass": 0.4706,
+    "payout": 0.3015,
+    "gate_given_pass": 0.6406,
+    "payout_90d": 0.1833,
+    "fee": 63.0
+   },
+   {
+    "firm": "Tradeify",
+    "product": "Growth 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.015,
+    "pass": 0.4706,
+    "payout": 0.3015,
+    "gate_given_pass": 0.6406,
+    "payout_90d": 0.1833,
+    "fee": 80.0
+   },
+   {
+    "firm": "Apex",
+    "product": "50K Intraday",
+    "class": "CME_FUTURES",
+    "risk": 0.015,
+    "pass": 0.4559,
+    "payout": 0.2941,
+    "gate_given_pass": 0.6452,
+    "payout_90d": 0.1801,
+    "fee": 85.0
+   },
+   {
+    "firm": "Apex",
+    "product": "50K Intraday",
+    "class": "CME_FUTURES",
+    "risk": 0.01,
+    "pass": 0.4779,
+    "payout": 0.3824,
+    "gate_given_pass": 0.8,
+    "payout_90d": 0.1093,
+    "fee": 85.0
+   },
+   {
+    "firm": "MyFundedFutures",
+    "product": "Rapid 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.01,
+    "pass": 0.5074,
+    "payout": 0.4118,
+    "gate_given_pass": 0.8116,
+    "payout_90d": 0.1093,
+    "fee": 63.0
+   },
+   {
+    "firm": "Tradeify",
+    "product": "Growth 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.01,
+    "pass": 0.5074,
+    "payout": 0.4118,
+    "gate_given_pass": 0.8116,
+    "payout_90d": 0.1093,
+    "fee": 80.0
+   },
+   {
+    "firm": "FTMO",
+    "product": "100K 2-Step",
+    "class": "FOREX_CFD",
+    "risk": 0.01,
+    "pass": 0.5,
+    "payout": 0.4632,
+    "gate_given_pass": 0.9265,
+    "payout_90d": 0.0997,
+    "fee": 540.0
+   }
+  ]
+ },
+ "transfer_test": {
+  "instruments": 16,
+  "window": "2016-2026",
+  "trades": 29260,
+  "baseline": {
+   "n": 29260,
+   "gross": 0.0485,
+   "se": 0.0067,
+   "t": 7.243,
+   "median_r": -0.2956,
+   "win_rate": 0.439,
+   "stop_rate": 0.4313,
+   "target_rate": 0.1683,
+   "mean_mae": -0.7998,
+   "mean_mfe": 0.975,
+   "bars_to_target": 29.28,
+   "bars_to_stop": 21.46,
+   "minutes_to_entry": 8.0,
+   "breakeven_cents": 1.371,
+   "breakeven_bps": 1.61,
+   "net_at_cost": -0.0258,
+   "burden_per_cent": 0.03538
+  },
+  "per_instrument": [
+   {
+    "n": 2352,
+    "gross": 0.10344,
+    "se": 0.02237,
+    "t": 4.624,
+    "median_r": -0.0599,
+    "win_rate": 0.4855,
+    "stop_rate": 0.3563,
+    "target_rate": 0.1407,
+    "mean_mae": -0.7018,
+    "mean_mfe": 0.9195,
+    "bars_to_target": 36.52,
+    "bars_to_stop": 23.68,
+    "minutes_to_entry": 8.5,
+    "breakeven_cents": 102.997,
+    "breakeven_bps": 5.91,
+    "net_at_cost": 0.10133,
+    "burden_per_cent": 0.001,
+    "symbol": "US2000/USD",
+    "class": "index_cfd"
+   },
+   {
+    "n": 1295,
+    "gross": 0.05157,
+    "se": 0.03539,
+    "t": 1.457,
+    "median_r": -1.0,
+    "win_rate": 0.4046,
+    "stop_rate": 0.5236,
+    "target_rate": 0.244,
+    "mean_mae": -0.897,
+    "mean_mfe": 1.108,
+    "bars_to_target": 25.04,
+    "bars_to_stop": 17.94,
+    "minutes_to_entry": 8.7,
+    "breakeven_cents": 0.161,
+    "breakeven_bps": 5.31,
+    "net_at_cost": -0.61988,
+    "burden_per_cent": 0.31974,
+    "symbol": "NATGAS/USD",
+    "class": "energy"
+   },
+   {
+    "n": 2400,
+    "gross": 0.08034,
+    "se": 0.02254,
+    "t": 3.564,
+    "median_r": -0.1493,
+    "win_rate": 0.4683,
+    "stop_rate": 0.3921,
+    "target_rate": 0.1379,
+    "mean_mae": -0.7445,
+    "mean_mfe": 0.9374,
+    "bars_to_target": 35.78,
+    "bars_to_stop": 25.58,
+    "minutes_to_entry": 8.6,
+    "breakeven_cents": 354.481,
+    "breakeven_bps": 3.8,
+    "net_at_cost": 0.07987,
+    "burden_per_cent": 0.00023,
+    "symbol": "NAS100/USD",
+    "class": "index_cfd"
+   },
+   {
+    "n": 2295,
+    "gross": 0.06746,
+    "se": 0.02274,
+    "t": 2.966,
+    "median_r": -0.1481,
+    "win_rate": 0.4662,
+    "stop_rate": 0.3904,
+    "target_rate": 0.132,
+    "mean_mae": -0.7477,
+    "mean_mfe": 0.9235,
+    "bars_to_target": 36.94,
+    "bars_to_stop": 25.94,
+    "minutes_to_entry": 8.5,
+    "breakeven_cents": 327.019,
+    "breakeven_bps": 3.33,
+    "net_at_cost": 0.06702,
+    "burden_per_cent": 0.00021,
+    "symbol": "NQ.F",
+    "class": "future"
+   },
+   {
+    "n": 1943,
+    "gross": 0.03856,
+    "se": 0.02504,
+    "t": 1.54,
+    "median_r": -0.2149,
+    "win_rate": 0.4457,
+    "stop_rate": 0.4035,
+    "target_rate": 0.1503,
+    "mean_mae": -0.764,
+    "mean_mfe": 0.9272,
+    "bars_to_target": 23.77,
+    "bars_to_stop": 19.79,
+    "minutes_to_entry": 8.2,
+    "breakeven_cents": 0.508,
+    "breakeven_bps": 2.31,
+    "net_at_cost": -0.12071,
+    "burden_per_cent": 0.07584,
+    "symbol": "XAG/USD",
+    "class": "metal"
+   },
+   {
+    "n": 2387,
+    "gross": 0.06687,
+    "se": 0.02323,
+    "t": 2.879,
+    "median_r": -0.2153,
+    "win_rate": 0.4449,
+    "stop_rate": 0.4034,
+    "target_rate": 0.1726,
+    "mean_mae": -0.7965,
+    "mean_mfe": 0.9961,
+    "bars_to_target": 25.18,
+    "bars_to_stop": 19.63,
+    "minutes_to_entry": 7.6,
+    "breakeven_cents": 30.119,
+    "breakeven_bps": 1.84,
+    "net_at_cost": 0.06221,
+    "burden_per_cent": 0.00222,
+    "symbol": "XAU/USD",
+    "class": "metal"
+   },
+   {
+    "n": 2478,
+    "gross": 0.02581,
+    "se": 0.02485,
+    "t": 1.039,
+    "median_r": -1.0,
+    "win_rate": 0.3971,
+    "stop_rate": 0.5109,
+    "target_rate": 0.2187,
+    "mean_mae": -0.9199,
+    "mean_mfe": 1.0655,
+    "bars_to_target": 22.64,
+    "bars_to_stop": 15.97,
+    "minutes_to_entry": 8.0,
+    "breakeven_cents": 1.009,
+    "breakeven_bps": 1.65,
+    "net_at_cost": -0.02792,
+    "burden_per_cent": 0.02558,
+    "symbol": "WTICO/USD",
+    "class": "energy"
+   },
+   {
+    "n": 2432,
+    "gross": 0.0489,
+    "se": 0.02405,
+    "t": 2.034,
+    "median_r": -0.4161,
+    "win_rate": 0.428,
+    "stop_rate": 0.4638,
+    "target_rate": 0.1842,
+    "mean_mae": -0.8073,
+    "mean_mfe": 0.9957,
+    "bars_to_target": 35.1,
+    "bars_to_stop": 24.93,
+    "minutes_to_entry": 7.9,
+    "breakeven_cents": 51.062,
+    "breakeven_bps": 1.46,
+    "net_at_cost": 0.04689,
+    "burden_per_cent": 0.00096,
+    "symbol": "SPX500/USD",
+    "class": "index_cfd"
+   },
+   {
+    "n": 2287,
+    "gross": 0.03761,
+    "se": 0.02297,
+    "t": 1.637,
+    "median_r": -0.2134,
+    "win_rate": 0.4477,
+    "stop_rate": 0.4014,
+    "target_rate": 0.1452,
+    "mean_mae": -0.7602,
+    "mean_mfe": 0.9217,
+    "bars_to_target": 36.45,
+    "bars_to_stop": 26.26,
+    "minutes_to_entry": 9.3,
+    "breakeven_cents": 353.921,
+    "breakeven_bps": 1.27,
+    "net_at_cost": 0.03738,
+    "burden_per_cent": 0.00011,
+    "symbol": "US30/USD",
+    "class": "index_cfd"
+   },
+   {
+    "n": 2367,
+    "gross": 0.03967,
+    "se": 0.02436,
+    "t": 1.628,
+    "median_r": -0.4588,
+    "win_rate": 0.4246,
+    "stop_rate": 0.4715,
+    "target_rate": 0.1825,
+    "mean_mae": -0.8188,
+    "mean_mfe": 0.9927,
+    "bars_to_target": 34.88,
+    "bars_to_stop": 24.62,
+    "minutes_to_entry": 7.6,
+    "breakeven_cents": 42.784,
+    "breakeven_bps": 1.19,
+    "net_at_cost": 0.03772,
+    "burden_per_cent": 0.00093,
+    "symbol": "ES.F",
+    "class": "future"
+   },
+   {
+    "n": 2162,
+    "gross": 0.04035,
+    "se": 0.02425,
+    "t": 1.664,
+    "median_r": -0.2473,
+    "win_rate": 0.438,
+    "stop_rate": 0.4158,
+    "target_rate": 0.1665,
+    "mean_mae": -0.8008,
+    "mean_mfe": 0.9789,
+    "bars_to_target": 25.59,
+    "bars_to_stop": 18.94,
+    "minutes_to_entry": 7.2,
+    "breakeven_cents": 19.301,
+    "breakeven_bps": 1.17,
+    "net_at_cost": 0.03596,
+    "burden_per_cent": 0.00209,
+    "symbol": "GC.F",
+    "class": "future"
+   },
+   {
+    "n": 2282,
+    "gross": 0.01414,
+    "se": 0.02293,
+    "t": 0.617,
+    "median_r": -0.2581,
+    "win_rate": 0.4325,
+    "stop_rate": 0.415,
+    "target_rate": 0.1455,
+    "mean_mae": -0.7763,
+    "mean_mfe": 0.9146,
+    "bars_to_target": 23.2,
+    "bars_to_stop": 19.27,
+    "minutes_to_entry": 7.4,
+    "breakeven_cents": 0.157,
+    "breakeven_bps": 0.78,
+    "net_at_cost": -0.17469,
+    "burden_per_cent": 0.08992,
+    "symbol": "SI.F",
+    "class": "future"
+   },
+   {
+    "n": 2579,
+    "gross": 0.0171,
+    "se": 0.02343,
+    "t": 0.73,
+    "median_r": -0.6015,
+    "win_rate": 0.4137,
+    "stop_rate": 0.4835,
+    "target_rate": 0.1908,
+    "mean_mae": -0.8838,
+    "mean_mfe": 1.0308,
+    "bars_to_target": 23.78,
+    "bars_to_stop": 17.58,
+    "minutes_to_entry": 7.2,
+    "breakeven_cents": 0.237,
+    "breakeven_bps": 0.19,
+    "net_at_cost": -0.13467,
+    "burden_per_cent": 0.07227,
+    "symbol": "USD/JPY",
+    "class": "fx"
+   }
+  ],
+  "findings": [
+   {
+    "finding": "Tue/Thu/Fri vs Mon/Wed",
+    "selected": 0.07826,
+    "rejected": 0.00182,
+    "difference": 0.07645,
+    "t": 5.584,
+    "early": 0.03817,
+    "late": 0.10513
+   },
+   {
+    "finding": "prev close untouched",
+    "selected": 0.0642,
+    "rejected": 0.00774,
+    "difference": 0.05646,
+    "t": 3.89,
+    "early": 0.03465,
+    "late": 0.07286
+   },
+   {
+    "finding": "low volatility regime",
+    "selected": 0.07328,
+    "rejected": 0.04057,
+    "difference": 0.0327,
+    "t": 2.089,
+    "early": -0.00838,
+    "late": 0.05975
+   },
+   {
+    "finding": "prior day inside",
+    "selected": 0.05249,
+    "rejected": 0.04805,
+    "difference": 0.00444,
+    "t": 0.202,
+    "early": 0.01179,
+    "late": -0.00019
+   },
+   {
+    "finding": "OR below 80th pctile",
+    "selected": 0.05385,
+    "rejected": 0.02715,
+    "difference": 0.02671,
+    "t": 1.772,
+    "early": -0.00889,
+    "late": 0.05417
+   }
+  ]
+ },
+ "deployable_candidate": {
+  "variants": [
+   {
+    "label": "3 instruments, no filter",
+    "trades": 6047,
+    "trading_days": 2594,
+    "trades_per_day": 2.33,
+    "gross": 0.08317,
+    "t": 5.7,
+    "net_bps_adjusted": 0.05622,
+    "breakeven_bps": 4.82,
+    "pass_1pct": 0.4756,
+    "payout_1pct": 0.3541,
+    "payout_within_90_days": 0.2392
+   },
+   {
+    "label": "3 instruments, no Mon/Wed",
+    "trades": 3722,
+    "trading_days": 1576,
+    "trades_per_day": 2.36,
+    "gross": 0.09156,
+    "t": 4.88,
+    "net_bps_adjusted": 0.06478,
+    "breakeven_bps": 5.34,
+    "pass_1pct": 0.4318,
+    "payout_1pct": 0.3128,
+    "payout_within_90_days": 0.2753
+   },
+   {
+    "label": "3 instruments, untouched",
+    "trades": 4080,
+    "trading_days": 2232,
+    "trades_per_day": 1.83,
+    "gross": 0.10468,
+    "t": 5.74,
+    "net_bps_adjusted": 0.07754,
+    "breakeven_bps": 6.08,
+    "pass_1pct": 0.4841,
+    "payout_1pct": 0.3766,
+    "payout_within_90_days": 0.2795
+   },
+   {
+    "label": "3 instruments, both",
+    "trades": 2503,
+    "trading_days": 1352,
+    "trades_per_day": 1.85,
+    "gross": 0.11379,
+    "t": 4.85,
+    "net_bps_adjusted": 0.08664,
+    "breakeven_bps": 6.62,
+    "pass_1pct": 0.4481,
+    "payout_1pct": 0.3623,
+    "payout_within_90_days": 0.2985
+   },
+   {
+    "label": "4 instruments, no filter",
+    "trades": 8342,
+    "trading_days": 2595,
+    "trades_per_day": 3.21,
+    "gross": 0.07884,
+    "t": 6.41,
+    "net_bps_adjusted": 0.05513,
+    "breakeven_bps": 4.36,
+    "pass_1pct": 0.4622,
+    "payout_1pct": 0.3224,
+    "payout_within_90_days": 0.2212
+   },
+   {
+    "label": "4 instruments, no Mon/Wed",
+    "trades": 5128,
+    "trading_days": 1577,
+    "trades_per_day": 3.25,
+    "gross": 0.09199,
+    "t": 5.82,
+    "net_bps_adjusted": 0.06844,
+    "breakeven_bps": 5.13,
+    "pass_1pct": 0.4448,
+    "payout_1pct": 0.342,
+    "payout_within_90_days": 0.2833
+   },
+   {
+    "label": "4 instruments, untouched",
+    "trades": 5556,
+    "trading_days": 2240,
+    "trades_per_day": 2.48,
+    "gross": 0.10307,
+    "t": 6.68,
+    "net_bps_adjusted": 0.07904,
+    "breakeven_bps": 5.69,
+    "pass_1pct": 0.4928,
+    "payout_1pct": 0.3564,
+    "payout_within_90_days": 0.2759
+   },
+   {
+    "label": "4 instruments, both",
+    "trades": 3403,
+    "trading_days": 1357,
+    "trades_per_day": 2.51,
+    "gross": 0.11769,
+    "t": 5.92,
+    "net_bps_adjusted": 0.09367,
+    "breakeven_bps": 6.52,
+    "pass_1pct": 0.4584,
+    "payout_1pct": 0.3636,
+    "payout_within_90_days": 0.3011
+   },
+   {
+    "label": "6 instruments, no filter",
+    "trades": 12672,
+    "trading_days": 2615,
+    "trades_per_day": 4.85,
+    "gross": 0.07041,
+    "t": 7.06,
+    "net_bps_adjusted": 0.04353,
+    "breakeven_bps": 3.3,
+    "pass_1pct": 0.454,
+    "payout_1pct": 0.3305,
+    "payout_within_90_days": 0.2016
+   },
+   {
+    "label": "6 instruments, no Mon/Wed",
+    "trades": 7778,
+    "trading_days": 1588,
+    "trades_per_day": 4.9,
+    "gross": 0.09799,
+    "t": 7.64,
+    "net_bps_adjusted": 0.07154,
+    "breakeven_bps": 4.68,
+    "pass_1pct": 0.4737,
+    "payout_1pct": 0.3931,
+    "payout_within_90_days": 0.341
+   },
+   {
+    "label": "6 instruments, untouched",
+    "trades": 8889,
+    "trading_days": 2541,
+    "trades_per_day": 3.5,
+    "gross": 0.09155,
+    "t": 7.54,
+    "net_bps_adjusted": 0.06407,
+    "breakeven_bps": 4.22,
+    "pass_1pct": 0.4522,
+    "payout_1pct": 0.3512,
+    "payout_within_90_days": 0.2305
+   },
+   {
+    "label": "6 instruments, both",
+    "trades": 5434,
+    "trading_days": 1538,
+    "trades_per_day": 3.53,
+    "gross": 0.12485,
+    "t": 7.95,
+    "net_bps_adjusted": 0.0975,
+    "breakeven_bps": 5.79,
+    "pass_1pct": 0.5056,
+    "payout_1pct": 0.404,
+    "payout_within_90_days": 0.3278
+   },
+   {
+    "label": "13 instruments, no filter",
+    "trades": 29259,
+    "trading_days": 2707,
+    "trades_per_day": 10.81,
+    "gross": 0.04849,
+    "t": 7.24,
+    "net_bps_adjusted": 0.0169,
+    "breakeven_bps": 1.61,
+    "pass_1pct": 0.323,
+    "payout_1pct": 0.1883,
+    "payout_within_90_days": 0.0886
+   },
+   {
+    "label": "13 instruments, no Mon/Wed",
+    "trades": 17870,
+    "trading_days": 1626,
+    "trades_per_day": 10.99,
+    "gross": 0.07826,
+    "t": 9.09,
+    "net_bps_adjusted": 0.04748,
+    "breakeven_bps": 2.69,
+    "pass_1pct": 0.4338,
+    "payout_1pct": 0.3546,
+    "payout_within_90_days": 0.2529
+   },
+   {
+    "label": "13 instruments, untouched",
+    "trades": 21125,
+    "trading_days": 2690,
+    "trades_per_day": 7.85,
+    "gross": 0.0642,
+    "t": 8.01,
+    "net_bps_adjusted": 0.03223,
+    "breakeven_bps": 2.08,
+    "pass_1pct": 0.398,
+    "payout_1pct": 0.3086,
+    "payout_within_90_days": 0.1714
+   },
+   {
+    "label": "13 instruments, both",
+    "trades": 12848,
+    "trading_days": 1615,
+    "trades_per_day": 7.96,
+    "gross": 0.09811,
+    "t": 9.48,
+    "net_bps_adjusted": 0.06677,
+    "breakeven_bps": 3.27,
+    "pass_1pct": 0.4853,
+    "payout_1pct": 0.4244,
+    "payout_within_90_days": 0.2536
+   },
+   {
+    "label": "CME futures only, no filter",
+    "trades": 9106,
+    "trading_days": 2528,
+    "trades_per_day": 3.6,
+    "gross": 0.04044,
+    "t": 3.43,
+    "net_bps_adjusted": 0.02055,
+    "breakeven_bps": 1.53,
+    "pass_1pct": 0.3021,
+    "payout_1pct": 0.1774,
+    "payout_within_90_days": 0.111
+   },
+   {
+    "label": "CME futures only, both",
+    "trades": 3953,
+    "trading_days": 1473,
+    "trades_per_day": 2.68,
+    "gross": 0.10266,
+    "t": 5.61,
+    "net_bps_adjusted": 0.08288,
+    "breakeven_bps": 3.89,
+    "pass_1pct": 0.4602,
+    "payout_1pct": 0.3864,
+    "payout_within_90_days": 0.3126
+   }
+  ],
+  "best": {
+   "label": "6 instruments, no Mon/Wed",
+   "trades": 7778,
+   "trading_days": 1588,
+   "trades_per_day": 4.9,
+   "gross": 0.09799,
+   "t": 7.64,
+   "net_bps_adjusted": 0.07154,
+   "breakeven_bps": 4.68,
+   "pass_1pct": 0.4737,
+   "payout_1pct": 0.3931,
+   "payout_within_90_days": 0.341
+  },
+  "per_firm": [
+   {
+    "firm": "FundedNext",
+    "product": "Flex 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.01,
+    "pass": 0.4485,
+    "payout": 0.4265,
+    "gate_given_pass": 0.9508,
+    "payout_90d": 0.3826,
+    "fee": 79.99
+   },
+   {
+    "firm": "FundedNext",
+    "product": "Rapid Pro 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.015,
+    "pass": 0.4706,
+    "payout": 0.3676,
+    "gate_given_pass": 0.7812,
+    "payout_90d": 0.373,
+    "fee": 79.99
+   },
+   {
+    "firm": "FundedNext",
+    "product": "Flex 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.015,
+    "pass": 0.4191,
+    "payout": 0.3529,
+    "gate_given_pass": 0.8421,
+    "payout_90d": 0.3537,
+    "fee": 79.99
+   },
+   {
+    "firm": "FundedNext",
+    "product": "Rapid Pro 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.01,
+    "pass": 0.5074,
+    "payout": 0.4853,
+    "gate_given_pass": 0.9565,
+    "payout_90d": 0.328,
+    "fee": 79.99
+   },
+   {
+    "firm": "Topstep",
+    "product": "100K Combine",
+    "class": "CME_FUTURES",
+    "risk": 0.01,
+    "pass": 0.4485,
+    "payout": 0.3897,
+    "gate_given_pass": 0.8689,
+    "payout_90d": 0.2797,
+    "fee": 99.0
+   },
+   {
+    "firm": "Topstep",
+    "product": "100K Combine",
+    "class": "CME_FUTURES",
+    "risk": 0.015,
+    "pass": 0.4118,
+    "payout": 0.2794,
+    "gate_given_pass": 0.6786,
+    "payout_90d": 0.2605,
+    "fee": 99.0
+   },
+   {
+    "firm": "FTMO",
+    "product": "100K 2-Step",
+    "class": "FOREX_CFD",
+    "risk": 0.015,
+    "pass": 0.6324,
+    "payout": 0.5882,
+    "gate_given_pass": 0.9302,
+    "payout_90d": 0.2412,
+    "fee": 540.0
+   },
+   {
+    "firm": "MyFundedFutures",
+    "product": "Rapid 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.015,
+    "pass": 0.4706,
+    "payout": 0.3015,
+    "gate_given_pass": 0.6406,
+    "payout_90d": 0.1833,
+    "fee": 63.0
+   },
+   {
+    "firm": "Tradeify",
+    "product": "Growth 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.015,
+    "pass": 0.4706,
+    "payout": 0.3015,
+    "gate_given_pass": 0.6406,
+    "payout_90d": 0.1833,
+    "fee": 80.0
+   },
+   {
+    "firm": "Apex",
+    "product": "50K Intraday",
+    "class": "CME_FUTURES",
+    "risk": 0.015,
+    "pass": 0.4559,
+    "payout": 0.2941,
+    "gate_given_pass": 0.6452,
+    "payout_90d": 0.1801,
+    "fee": 85.0
+   },
+   {
+    "firm": "Apex",
+    "product": "50K Intraday",
+    "class": "CME_FUTURES",
+    "risk": 0.01,
+    "pass": 0.4779,
+    "payout": 0.3824,
+    "gate_given_pass": 0.8,
+    "payout_90d": 0.1093,
+    "fee": 85.0
+   },
+   {
+    "firm": "MyFundedFutures",
+    "product": "Rapid 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.01,
+    "pass": 0.5074,
+    "payout": 0.4118,
+    "gate_given_pass": 0.8116,
+    "payout_90d": 0.1093,
+    "fee": 63.0
+   },
+   {
+    "firm": "Tradeify",
+    "product": "Growth 50K",
+    "class": "CME_FUTURES",
+    "risk": 0.01,
+    "pass": 0.5074,
+    "payout": 0.4118,
+    "gate_given_pass": 0.8116,
+    "payout_90d": 0.1093,
+    "fee": 80.0
+   },
+   {
+    "firm": "FTMO",
+    "product": "100K 2-Step",
+    "class": "FOREX_CFD",
+    "risk": 0.01,
+    "pass": 0.5,
+    "payout": 0.4632,
+    "gate_given_pass": 0.9265,
+    "payout_90d": 0.0997,
+    "fee": 540.0
+   }
+  ],
+  "cost_assumption_bps": {
+   "future": 0.75,
+   "index_cfd": 1.5,
+   "fx": 0.6,
+   "metal": 1.2,
+   "energy": 2.0
+  },
+  "cost_sensitivity": [
+   {
+    "cost_multiple": 0.5,
+    "net": 0.08244,
+    "payout_1pct": 0.4842,
+    "payout_90d": 0.3101
+   },
+   {
+    "cost_multiple": 1.0,
+    "net": 0.06677,
+    "payout_1pct": 0.4244,
+    "payout_90d": 0.2536
+   },
+   {
+    "cost_multiple": 1.5,
+    "net": 0.0511,
+    "payout_1pct": 0.3676,
+    "payout_90d": 0.2306
+   },
+   {
+    "cost_multiple": 2.0,
+    "net": 0.03543,
+    "payout_1pct": 0.2994,
+    "payout_90d": 0.2039
+   },
+   {
+    "cost_multiple": 3.0,
+    "net": 0.00408,
+    "payout_1pct": 0.2269,
+    "payout_90d": 0.1502
+   }
+  ]
+ },
+ "ninety_day_question": [
+  {
+   "eval_days": 30,
+   "risk": 0.01,
+   "firm": "FTMO",
+   "product": "100K 2-Step",
+   "starts": 294,
+   "pass_probability": 0.1769,
+   "payout_probability": 0.1429
+  },
+  {
+   "eval_days": 30,
+   "risk": 0.01,
+   "firm": "Topstep",
+   "product": "100K Combine",
+   "starts": 294,
+   "pass_probability": 0.3367,
+   "payout_probability": 0.2483
+  },
+  {
+   "eval_days": 30,
+   "risk": 0.01,
+   "firm": "Apex",
+   "product": "50K Intraday",
+   "starts": 294,
+   "pass_probability": 0.3673,
+   "payout_probability": 0.2177
+  },
+  {
+   "eval_days": 30,
+   "risk": 0.01,
+   "firm": "MyFundedFutures",
+   "product": "Rapid 50K",
+   "starts": 294,
+   "pass_probability": 0.3741,
+   "payout_probability": 0.2177
+  },
+  {
+   "eval_days": 30,
+   "risk": 0.01,
+   "firm": "FundedNext",
+   "product": "Rapid Pro 50K",
+   "starts": 294,
+   "pass_probability": 0.3741,
+   "payout_probability": 0.3299
+  },
+  {
+   "eval_days": 30,
+   "risk": 0.01,
+   "firm": "FundedNext",
+   "product": "Flex 50K",
+   "starts": 294,
+   "pass_probability": 0.3673,
+   "payout_probability": 0.2993
+  },
+  {
+   "eval_days": 30,
+   "risk": 0.01,
+   "firm": "Tradeify",
+   "product": "Growth 50K",
+   "starts": 294,
+   "pass_probability": 0.3741,
+   "payout_probability": 0.2177
+  },
+  {
+   "eval_days": 30,
+   "risk": 0.015,
+   "firm": "FTMO",
+   "product": "100K 2-Step",
+   "starts": 294,
+   "pass_probability": 0.3537,
+   "payout_probability": 0.3027
+  },
+  {
+   "eval_days": 30,
+   "risk": 0.015,
+   "firm": "Topstep",
+   "product": "100K Combine",
+   "starts": 294,
+   "pass_probability": 0.3163,
+   "payout_probability": 0.1973
+  },
+  {
+   "eval_days": 30,
+   "risk": 0.015,
+   "firm": "Apex",
+   "product": "50K Intraday",
+   "starts": 294,
+   "pass_probability": 0.3878,
+   "payout_probability": 0.2109
+  },
+  {
+   "eval_days": 30,
+   "risk": 0.015,
+   "firm": "MyFundedFutures",
+   "product": "Rapid 50K",
+   "starts": 294,
+   "pass_probability": 0.3946,
+   "payout_probability": 0.2279
+  },
+  {
+   "eval_days": 30,
+   "risk": 0.015,
+   "firm": "FundedNext",
+   "product": "Rapid Pro 50K",
+   "starts": 294,
+   "pass_probability": 0.3946,
+   "payout_probability": 0.3231
+  },
+  {
+   "eval_days": 30,
+   "risk": 0.015,
+   "firm": "FundedNext",
+   "product": "Flex 50K",
+   "starts": 294,
+   "pass_probability": 0.3639,
+   "payout_probability": 0.2755
+  },
+  {
+   "eval_days": 30,
+   "risk": 0.015,
+   "firm": "Tradeify",
+   "product": "Growth 50K",
+   "starts": 294,
+   "pass_probability": 0.3946,
+   "payout_probability": 0.2279
+  },
+  {
+   "eval_days": 40,
+   "risk": 0.01,
+   "firm": "FTMO",
+   "product": "100K 2-Step",
+   "starts": 294,
+   "pass_probability": 0.2687,
+   "payout_probability": 0.2007
+  },
+  {
+   "eval_days": 40,
+   "risk": 0.01,
+   "firm": "Topstep",
+   "product": "100K Combine",
+   "starts": 294,
+   "pass_probability": 0.3571,
+   "payout_probability": 0.2619
+  },
+  {
+   "eval_days": 40,
+   "risk": 0.01,
+   "firm": "Apex",
+   "product": "50K Intraday",
+   "starts": 294,
+   "pass_probability": 0.4048,
+   "payout_probability": 0.2313
+  },
+  {
+   "eval_days": 40,
+   "risk": 0.01,
+   "firm": "MyFundedFutures",
+   "product": "Rapid 50K",
+   "starts": 294,
+   "pass_probability": 0.4286,
+   "payout_probability": 0.2313
+  },
+  {
+   "eval_days": 40,
+   "risk": 0.01,
+   "firm": "FundedNext",
+   "product": "Rapid Pro 50K",
+   "starts": 294,
+   "pass_probability": 0.4286,
+   "payout_probability": 0.3537
+  },
+  {
+   "eval_days": 40,
+   "risk": 0.01,
+   "firm": "FundedNext",
+   "product": "Flex 50K",
+   "starts": 294,
+   "pass_probability": 0.3878,
+   "payout_probability": 0.3095
+  },
+  {
+   "eval_days": 40,
+   "risk": 0.01,
+   "firm": "Tradeify",
+   "product": "Growth 50K",
+   "starts": 294,
+   "pass_probability": 0.4286,
+   "payout_probability": 0.2313
+  },
+  {
+   "eval_days": 40,
+   "risk": 0.015,
+   "firm": "FTMO",
+   "product": "100K 2-Step",
+   "starts": 294,
+   "pass_probability": 0.4558,
+   "payout_probability": 0.3844
+  },
+  {
+   "eval_days": 40,
+   "risk": 0.015,
+   "firm": "Topstep",
+   "product": "100K Combine",
+   "starts": 294,
+   "pass_probability": 0.3163,
+   "payout_probability": 0.1973
+  },
+  {
+   "eval_days": 40,
+   "risk": 0.015,
+   "firm": "Apex",
+   "product": "50K Intraday",
+   "starts": 294,
+   "pass_probability": 0.3878,
+   "payout_probability": 0.2109
+  },
+  {
+   "eval_days": 40,
+   "risk": 0.015,
+   "firm": "MyFundedFutures",
+   "product": "Rapid 50K",
+   "starts": 294,
+   "pass_probability": 0.398,
+   "payout_probability": 0.2279
+  },
+  {
+   "eval_days": 40,
+   "risk": 0.015,
+   "firm": "FundedNext",
+   "product": "Rapid Pro 50K",
+   "starts": 294,
+   "pass_probability": 0.398,
+   "payout_probability": 0.3231
+  },
+  {
+   "eval_days": 40,
+   "risk": 0.015,
+   "firm": "FundedNext",
+   "product": "Flex 50K",
+   "starts": 294,
+   "pass_probability": 0.3639,
+   "payout_probability": 0.2755
+  },
+  {
+   "eval_days": 40,
+   "risk": 0.015,
+   "firm": "Tradeify",
+   "product": "Growth 50K",
+   "starts": 294,
+   "pass_probability": 0.398,
+   "payout_probability": 0.2279
+  },
+  {
+   "eval_days": 45,
+   "risk": 0.01,
+   "firm": "FTMO",
+   "product": "100K 2-Step",
+   "starts": 294,
+   "pass_probability": 0.3061,
+   "payout_probability": 0.2177
+  },
+  {
+   "eval_days": 45,
+   "risk": 0.01,
+   "firm": "Topstep",
+   "product": "100K Combine",
+   "starts": 294,
+   "pass_probability": 0.3605,
+   "payout_probability": 0.2619
+  },
+  {
+   "eval_days": 45,
+   "risk": 0.01,
+   "firm": "Apex",
+   "product": "50K Intraday",
+   "starts": 294,
+   "pass_probability": 0.4116,
+   "payout_probability": 0.2211
+  },
+  {
+   "eval_days": 45,
+   "risk": 0.01,
+   "firm": "MyFundedFutures",
+   "product": "Rapid 50K",
+   "starts": 294,
+   "pass_probability": 0.4388,
+   "payout_probability": 0.2211
+  },
+  {
+   "eval_days": 45,
+   "risk": 0.01,
+   "firm": "FundedNext",
+   "product": "Rapid Pro 50K",
+   "starts": 294,
+   "pass_probability": 0.4388,
+   "payout_probability": 0.3571
+  },
+  {
+   "eval_days": 45,
+   "risk": 0.01,
+   "firm": "FundedNext",
+   "product": "Flex 50K",
+   "starts": 294,
+   "pass_probability": 0.3878,
+   "payout_probability": 0.3095
+  },
+  {
+   "eval_days": 45,
+   "risk": 0.01,
+   "firm": "Tradeify",
+   "product": "Growth 50K",
+   "starts": 294,
+   "pass_probability": 0.4388,
+   "payout_probability": 0.2211
+  },
+  {
+   "eval_days": 45,
+   "risk": 0.015,
+   "firm": "FTMO",
+   "product": "100K 2-Step",
+   "starts": 294,
+   "pass_probability": 0.5102,
+   "payout_probability": 0.4014
+  },
+  {
+   "eval_days": 45,
+   "risk": 0.015,
+   "firm": "Topstep",
+   "product": "100K Combine",
+   "starts": 294,
+   "pass_probability": 0.3163,
+   "payout_probability": 0.1973
+  },
+  {
+   "eval_days": 45,
+   "risk": 0.015,
+   "firm": "Apex",
+   "product": "50K Intraday",
+   "starts": 294,
+   "pass_probability": 0.3878,
+   "payout_probability": 0.2109
+  },
+  {
+   "eval_days": 45,
+   "risk": 0.015,
+   "firm": "MyFundedFutures",
+   "product": "Rapid 50K",
+   "starts": 294,
+   "pass_probability": 0.398,
+   "payout_probability": 0.2279
+  },
+  {
+   "eval_days": 45,
+   "risk": 0.015,
+   "firm": "FundedNext",
+   "product": "Rapid Pro 50K",
+   "starts": 294,
+   "pass_probability": 0.398,
+   "payout_probability": 0.3231
+  },
+  {
+   "eval_days": 45,
+   "risk": 0.015,
+   "firm": "FundedNext",
+   "product": "Flex 50K",
+   "starts": 294,
+   "pass_probability": 0.3639,
+   "payout_probability": 0.2755
+  },
+  {
+   "eval_days": 45,
+   "risk": 0.015,
+   "firm": "Tradeify",
+   "product": "Growth 50K",
+   "starts": 294,
+   "pass_probability": 0.398,
+   "payout_probability": 0.2279
+  }
+ ]
+}

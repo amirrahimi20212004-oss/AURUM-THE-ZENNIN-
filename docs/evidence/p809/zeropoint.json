@@ -1,0 +1,49 @@
+{
+  "rows": [
+    {
+      "name": "P808 baseline",
+      "driftless_gap": 0.018287,
+      "driftless_wide_r": -0.001988,
+      "driftless_narrow_r": -0.020274,
+      "driftless_gap_target_bucket": -0.579242,
+      "theory": 0.0,
+      "seconds": 40.2
+    },
+    {
+      "name": "measured drift ramp",
+      "driftless_gap": 0.018287,
+      "driftless_wide_r": -0.001988,
+      "driftless_narrow_r": -0.020274,
+      "driftless_gap_target_bucket": -0.579242,
+      "theory": 0.0,
+      "seconds": 43.8
+    },
+    {
+      "name": "ramp + vol shape",
+      "driftless_gap": 0.059282,
+      "driftless_wide_r": 0.002981,
+      "driftless_narrow_r": -0.0563,
+      "driftless_gap_target_bucket": -0.5472,
+      "theory": 0.0,
+      "seconds": 37.0
+    },
+    {
+      "name": "ramp + vol + empirical",
+      "driftless_gap": 0.094516,
+      "driftless_wide_r": -0.012424,
+      "driftless_narrow_r": -0.10694,
+      "driftless_gap_target_bucket": -0.512208,
+      "theory": 0.0,
+      "seconds": 39.4
+    },
+    {
+      "name": "target wins ties",
+      "driftless_gap": -0.240901,
+      "driftless_wide_r": -0.001988,
+      "driftless_narrow_r": 0.238913,
+      "driftless_gap_target_bucket": -0.815842,
+      "theory": 0.0,
+      "seconds": 39.6
+    }
+  ]
+}

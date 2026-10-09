@@ -1,0 +1,173 @@
+{
+ "paths": 20000,
+ "cells": {
+  "0.005|0.0": {
+   "p_first_payout_64d": 5e-05,
+   "mean_day_if_paid": 62.0,
+   "payout_per_year_pct": 3.9973795107679027,
+   "p_alive_1y": 0.70655
+  },
+  "0.005|0.3": {
+   "p_first_payout_64d": 0.0,
+   "mean_day_if_paid": null,
+   "payout_per_year_pct": 5.032140045974488,
+   "p_alive_1y": 0.78505
+  },
+  "0.005|0.5": {
+   "p_first_payout_64d": 5e-05,
+   "mean_day_if_paid": 59.0,
+   "payout_per_year_pct": 5.803108835791163,
+   "p_alive_1y": 0.8316
+  },
+  "0.005|0.8": {
+   "p_first_payout_64d": 0.00025,
+   "mean_day_if_paid": 60.4,
+   "payout_per_year_pct": 7.049993354878209,
+   "p_alive_1y": 0.88325
+  },
+  "0.005|1.0": {
+   "p_first_payout_64d": 0.00045,
+   "mean_day_if_paid": 56.333333333333336,
+   "payout_per_year_pct": 8.111053202610428,
+   "p_alive_1y": 0.90635
+  },
+  "0.005|1.5": {
+   "p_first_payout_64d": 0.0003,
+   "mean_day_if_paid": 57.666666666666664,
+   "payout_per_year_pct": 10.595918039988051,
+   "p_alive_1y": 0.94975
+  },
+  "0.005|2.0": {
+   "p_first_payout_64d": 0.00055,
+   "mean_day_if_paid": 58.45454545454545,
+   "payout_per_year_pct": 13.322540162545609,
+   "p_alive_1y": 0.9685
+  },
+  "0.0075|0.0": {
+   "p_first_payout_64d": 0.00255,
+   "mean_day_if_paid": 54.90196078431372,
+   "payout_per_year_pct": 5.736134616560682,
+   "p_alive_1y": 0.4031
+  },
+  "0.0075|0.3": {
+   "p_first_payout_64d": 0.0032,
+   "mean_day_if_paid": 57.140625,
+   "payout_per_year_pct": 7.263498441358692,
+   "p_alive_1y": 0.4982
+  },
+  "0.0075|0.5": {
+   "p_first_payout_64d": 0.005,
+   "mean_day_if_paid": 56.15,
+   "payout_per_year_pct": 8.372704476650817,
+   "p_alive_1y": 0.55365
+  },
+  "0.0075|0.8": {
+   "p_first_payout_64d": 0.0067,
+   "mean_day_if_paid": 55.94776119402985,
+   "payout_per_year_pct": 10.210515930353221,
+   "p_alive_1y": 0.6328
+  },
+  "0.0075|1.0": {
+   "p_first_payout_64d": 0.00845,
+   "mean_day_if_paid": 55.662721893491124,
+   "payout_per_year_pct": 11.550279382317092,
+   "p_alive_1y": 0.67635
+  },
+  "0.0075|1.5": {
+   "p_first_payout_64d": 0.0159,
+   "mean_day_if_paid": 54.85849056603774,
+   "payout_per_year_pct": 15.232768882077758,
+   "p_alive_1y": 0.7749
+  },
+  "0.0075|2.0": {
+   "p_first_payout_64d": 0.02775,
+   "mean_day_if_paid": 55.22162162162162,
+   "payout_per_year_pct": 19.32324005247502,
+   "p_alive_1y": 0.83625
+  },
+  "0.01|0.0": {
+   "p_first_payout_64d": 0.01545,
+   "mean_day_if_paid": 51.94822006472492,
+   "payout_per_year_pct": 6.885648255352151,
+   "p_alive_1y": 0.2031
+  },
+  "0.01|0.3": {
+   "p_first_payout_64d": 0.02265,
+   "mean_day_if_paid": 52.29139072847682,
+   "payout_per_year_pct": 8.634700166717625,
+   "p_alive_1y": 0.26705
+  },
+  "0.01|0.5": {
+   "p_first_payout_64d": 0.0274,
+   "mean_day_if_paid": 52.35766423357664,
+   "payout_per_year_pct": 10.084469968380828,
+   "p_alive_1y": 0.31885
+  },
+  "0.01|0.8": {
+   "p_first_payout_64d": 0.036,
+   "mean_day_if_paid": 52.18611111111111,
+   "payout_per_year_pct": 12.102418816793987,
+   "p_alive_1y": 0.38935
+  },
+  "0.01|1.0": {
+   "p_first_payout_64d": 0.04665,
+   "mean_day_if_paid": 52.663451232583064,
+   "payout_per_year_pct": 13.798688486014857,
+   "p_alive_1y": 0.43395
+  },
+  "0.01|1.5": {
+   "p_first_payout_64d": 0.07015,
+   "mean_day_if_paid": 52.241625089094796,
+   "payout_per_year_pct": 18.445444510429947,
+   "p_alive_1y": 0.53985
+  },
+  "0.01|2.0": {
+   "p_first_payout_64d": 0.11715,
+   "mean_day_if_paid": 52.37217242851046,
+   "payout_per_year_pct": 23.43261900215211,
+   "p_alive_1y": 0.62335
+  },
+  "0.015|0.0": {
+   "p_first_payout_64d": 0.07185,
+   "mean_day_if_paid": 47.49686847599165,
+   "payout_per_year_pct": 7.423420601393006,
+   "p_alive_1y": 0.03535
+  },
+  "0.015|0.3": {
+   "p_first_payout_64d": 0.0929,
+   "mean_day_if_paid": 47.55651237890204,
+   "payout_per_year_pct": 8.941061972130534,
+   "p_alive_1y": 0.05195
+  },
+  "0.015|0.5": {
+   "p_first_payout_64d": 0.1128,
+   "mean_day_if_paid": 47.40691489361702,
+   "payout_per_year_pct": 10.363273741019345,
+   "p_alive_1y": 0.06555
+  },
+  "0.015|0.8": {
+   "p_first_payout_64d": 0.1401,
+   "mean_day_if_paid": 47.01998572448251,
+   "payout_per_year_pct": 12.45243474084004,
+   "p_alive_1y": 0.088
+  },
+  "0.015|1.0": {
+   "p_first_payout_64d": 0.16335,
+   "mean_day_if_paid": 47.24273033363942,
+   "payout_per_year_pct": 14.219078165017661,
+   "p_alive_1y": 0.109
+  },
+  "0.015|1.5": {
+   "p_first_payout_64d": 0.2209,
+   "mean_day_if_paid": 46.539610683567226,
+   "payout_per_year_pct": 18.901580027532518,
+   "p_alive_1y": 0.1544
+  },
+  "0.015|2.0": {
+   "p_first_payout_64d": 0.30445,
+   "mean_day_if_paid": 46.338150763672196,
+   "payout_per_year_pct": 24.23423976408414,
+   "p_alive_1y": 0.21045
+  }
+ }
+}

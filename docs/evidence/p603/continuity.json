@@ -1,0 +1,118 @@
+{
+ "caveats": {
+  "natural_experiment": "n=1 without a summary against n=8 with one; indicative only",
+  "classification": "mechanical, rules in the source; unmatched commands are counted UNCLASSIFIED and never assigned",
+  "scope": "one session, one machine"
+ },
+ "existing_capture": {
+  "compactions": 8,
+  "post_tokens_min": 6296,
+  "post_tokens_mean": 8025,
+  "post_tokens_max": 11942
+ },
+ "natural_experiment": {
+  "without_summary": [
+   45779
+  ],
+  "with_summary": [
+   28512,
+   54862,
+   31314,
+   85911,
+   26330,
+   50101,
+   38306,
+   14919
+  ],
+  "mean_without": 45779,
+  "mean_with": 41282
+ },
+ "remaining_work": {
+  "locate": 21,
+  "read": 28,
+  "verify": 8,
+  "unclassified": 1,
+  "total": 58,
+  "locate_share_low": 0.3621,
+  "locate_share_high": 0.3793
+ },
+ "file_overlap": {
+  "per_reset": [
+   {
+    "reset": 919,
+    "before": 10,
+    "after": 2,
+    "shared": 0,
+    "overlap": 0.0
+   },
+   {
+    "reset": 1840,
+    "before": 15,
+    "after": 8,
+    "shared": 1,
+    "overlap": 0.125
+   },
+   {
+    "reset": 2578,
+    "before": 23,
+    "after": 2,
+    "shared": 0,
+    "overlap": 0.0
+   },
+   {
+    "reset": 3173,
+    "before": 8,
+    "after": 3,
+    "shared": 0,
+    "overlap": 0.0
+   },
+   {
+    "reset": 3526,
+    "before": 19,
+    "after": 4,
+    "shared": 2,
+    "overlap": 0.5
+   },
+   {
+    "reset": 4255,
+    "before": 18,
+    "after": 6,
+    "shared": 1,
+    "overlap": 0.1667
+   },
+   {
+    "reset": 4970,
+    "before": 17,
+    "after": 2,
+    "shared": 0,
+    "overlap": 0.0
+   }
+  ],
+  "mean": 0.1131,
+  "median": 0.0,
+  "zero_overlap_resets": 4,
+  "measured_resets": 7
+ },
+ "recoverable": {
+  "ramp_mean": 41782,
+  "locate_share": 0.3621,
+  "revisit_fraction": 0.1131,
+  "addressable_share_low": 0.0409,
+  "addressable_share_high": 0.0429,
+  "addressable_tokens_low": 1711,
+  "addressable_tokens_high": 1792,
+  "resets_needed_per_arm": 2321
+ },
+ "rule_hits": {
+  "read: read a file": 22,
+  "locate: list a directory": 17,
+  "read: read matching lines": 6,
+  "verify: repository state": 4,
+  "locate: search the tree": 2,
+  "verify: run a script": 2,
+  "verify: gate or test": 2,
+  "locate: which files match": 1,
+  "unclassified: no rule matched": 1,
+  "locate: how big is it": 1
+ }
+}

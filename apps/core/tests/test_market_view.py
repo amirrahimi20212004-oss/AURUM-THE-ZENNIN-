@@ -60,8 +60,19 @@ def _prepare_verified(instrument: str, start: datetime, end: datetime) -> None:
 
 
 def _seed_state(
-    instrument: str, layer: str, tf: str, start: datetime, end: datetime, state: str
+    instrument: str,
+    layer: str,
+    tf: str,
+    start: datetime,
+    end: datetime,
+    state: str,
+    *,
+    occurred_at: datetime | None = None,
 ) -> None:
+    """`occurred_at` is explicit where a test's meaning depends on the
+    relative order of two states covering the same candle — the
+    newest-wins rule must not rest on two `datetime.now()` calls
+    happening to differ."""
     with session_scope() as session:
         session.add(
             DataQualityState(
@@ -81,9 +92,32 @@ def _seed_state(
                 new_state=state,
                 reasons=["TEST_SEEDED"],
                 check_name="test_seed",
-                occurred_at=datetime.now(UTC),
+                occurred_at=(
+                    occurred_at if occurred_at is not None else datetime.now(UTC)
+                ),
             )
         )
+
+
+def _prepare_candles_only(instrument: str, start: datetime, end: datetime) -> None:
+    """Ingest/normalise/build L2 candles WITHOUT seeding any quality
+    state, so a test can supply the `data_quality_states` rows itself."""
+    window: IngestWindow = {
+        "instrument": instrument,
+        "resolution": "1m",
+        "start": start,
+        "end": end,
+    }
+    adapter = FakeAdapter(generate_1m_bars(instrument, start, end), is_synthetic=False)
+    ingest_historical_bars(adapter, **window)
+    normalise_raw_bars(**window)
+    build_candles(
+        instrument=instrument,
+        source_resolution="1m",
+        target_timeframe="5m",
+        start=start,
+        end=end,
+    )
 
 
 def test_market_view_never_returns_candles_after_evaluation_time() -> None:
@@ -312,3 +346,64 @@ def test_latest_candles_obtains_600_where_span_fetch_cannot() -> None:
     assert len(by_span) < 600, "fixture must actually contain closures"
     assert len(by_count) == 600
     assert [c.close_time for c in by_count] == sorted(c.close_time for c in by_count)
+
+
+def test_market_view_newest_quality_state_wins_over_older_broader_region() -> None:
+    """A narrow `verified` region recorded *after* a broad `bad` one
+    serves its candles: the covering state with the newest `occurred_at`
+    decides, not the widest or the first.
+
+    This is the rule a real multi-year corpus depends on — `docs/07` §10
+    leaves market-holiday gaps deliberately unresolved, so a month-wide
+    integrity check over real data reports `bad`, and only a re-check of
+    the holiday-free spans inside it can verify them.
+    """
+    instrument = "XAU/USD-MV-NEWEST-STATE-WINS-TEST"
+    start = datetime(2024, 1, 2, 2, 0, tzinfo=UTC)
+    end = datetime(2024, 1, 2, 2, 20, tzinfo=UTC)  # 4 x 5m candles
+    _prepare_candles_only(instrument, start, end)
+
+    base = datetime(2024, 6, 1, 12, 0, tzinfo=UTC)
+    _seed_state(instrument, "L2", "5m", start, end, "bad", occurred_at=base)
+    _seed_state(
+        instrument,
+        "L2",
+        "5m",
+        start,
+        start + timedelta(minutes=10),
+        "verified",
+        occurred_at=base + timedelta(seconds=1),
+    )
+
+    view = build_market_view(evaluation_time=end)
+    served = view.candles(instrument=instrument, timeframe="5m", start=start)
+
+    # Only the two candles inside the newer `verified` region are served.
+    assert [c.close_time for c in served] == [
+        start + timedelta(minutes=5),
+        start + timedelta(minutes=10),
+    ]
+
+
+def test_market_view_newest_quality_state_can_revoke_verification() -> None:
+    """The same newest-wins rule in the other direction: a later `bad`
+    over an earlier `verified` withdraws the candles."""
+    instrument = "XAU/USD-MV-STATE-REVOKED-TEST"
+    start = datetime(2024, 1, 2, 2, 30, tzinfo=UTC)
+    end = datetime(2024, 1, 2, 2, 40, tzinfo=UTC)
+    _prepare_candles_only(instrument, start, end)
+
+    base = datetime(2024, 6, 1, 12, 0, tzinfo=UTC)
+    _seed_state(instrument, "L2", "5m", start, end, "verified", occurred_at=base)
+    _seed_state(
+        instrument,
+        "L2",
+        "5m",
+        start,
+        end,
+        "bad",
+        occurred_at=base + timedelta(seconds=1),
+    )
+
+    view = build_market_view(evaluation_time=end)
+    assert view.candles(instrument=instrument, timeframe="5m", start=start) == ()

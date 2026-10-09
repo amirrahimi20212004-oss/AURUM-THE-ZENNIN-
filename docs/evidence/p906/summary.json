@@ -1,0 +1,46 @@
+{
+ "best": {
+  "draws": 40,
+  "machine": 1.0,
+  "p905_policy": 1.0,
+  "sizing>edge": 0.3,
+  "choice>edge": 0.625,
+  "best_ecav_median": 1337.1572411783113,
+  "best_ecav_p10": 900.9959487629839,
+  "best_ecav_p90": 1786.4529474838505,
+  "best_p90_median": 0.644
+ },
+ "base": {
+  "draws": 40,
+  "machine": 0.825,
+  "p905_policy": 0.825,
+  "sizing>edge": 0.7,
+  "choice>edge": 0.425,
+  "best_ecav_median": 256.5728519264038,
+  "best_ecav_p10": -19.885877589636806,
+  "best_ecav_p90": 786.7859792737116,
+  "best_p90_median": 0.192
+ },
+ "worst": {
+  "draws": 40,
+  "machine": 0.025,
+  "p905_policy": 0.025,
+  "sizing>edge": 0.875,
+  "choice>edge": 0.775,
+  "best_ecav_median": -292.49111374181996,
+  "best_ecav_p10": -311.012611587994,
+  "best_ecav_p90": -274.4593940753257,
+  "best_p90_median": 0.046
+ },
+ "catastrophic": {
+  "draws": 40,
+  "machine": 0.0,
+  "p905_policy": 0.0,
+  "sizing>edge": 0.0,
+  "choice>edge": 1.0,
+  "best_ecav_median": -158.09693437830293,
+  "best_ecav_p10": -164.641,
+  "best_ecav_p90": -148.927,
+  "best_p90_median": 0.013000000000000001
+ }
+}

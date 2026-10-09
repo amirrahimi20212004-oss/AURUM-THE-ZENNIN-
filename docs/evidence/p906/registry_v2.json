@@ -1,0 +1,712 @@
+{
+ "retrieved": "2026-10-08",
+ "products": [
+  {
+   "key": "ftmo_2step_100k",
+   "firm": "FTMO",
+   "product": "2-Step 100K (CFD)",
+   "model": "two_step",
+   "market": "cfd",
+   "size": 100000,
+   "fee": 626.4,
+   "monthly": false,
+   "reset": 626.4,
+   "activation": 0,
+   "phases": [
+    [
+     10000,
+     4
+    ],
+    [
+     5000,
+     4
+    ]
+   ],
+   "eval_dd": 10000,
+   "eval_kind": "static",
+   "eval_daily": 5000,
+   "eval_daily_hard": true,
+   "eval_consistency": null,
+   "eval_max_days": null,
+   "f_dd": 10000,
+   "f_kind": "static",
+   "f_daily": 5000,
+   "f_daily_hard": true,
+   "f_consistency": null,
+   "first_days": 10,
+   "cycle_days": 10,
+   "win_days": 0,
+   "win_thr": 0,
+   "buffer": 0,
+   "pay_frac": 1.0,
+   "pay_cap": null,
+   "min_wd": 0,
+   "split": 0.8,
+   "gate": 0.0,
+   "refund": true,
+   "lock": 0.0,
+   "overnight": true,
+   "news": "allowed",
+   "max_pos": "",
+   "scaling": "",
+   "complete": true,
+   "grades": {
+    "targets/limits/min days": "PRIMARY",
+    "fee EUR540": "P800 (not re-read)",
+    "split 80%": "P800",
+    "refund": "PRIMARY-SNIP (2-Step only)"
+   },
+   "sources": [
+    "https://ftmo.com/en/trading-objectives/",
+    "https://ftmo.com/en/faq/how-do-i-withdraw-my-profits/"
+   ],
+   "notes": "",
+   "cycle_min": 0.0,
+   "max_payouts": null,
+   "cons_perpetual": false,
+   "cons_positive": false,
+   "available": true,
+   "quotes": {
+    "limits": "maximum daily loss 5% of initial balance, maximum loss 10% (forbidden-practices page)",
+    "payout": "rewards \"processed on request, after a minimum of 14 days from the first day of trading\""
+   },
+   "conduct": {
+    "per_trade_cap": "none hard; 1-1.5% of initial balance recommended",
+    "quote_forbid": "trades contradicting real market practice \"(e.g., overleveraging, overexposure, one-sided bets, account rolling)\"; avoid \"opening substantially larger position sizes compared to your other simulated trades, on any of your accounts\" and \"repeated simulated trading activity that results in higher Risk per Trade Idea\"",
+    "quote_gambling": "monitoring article: gambling includes \"all-in\" strategies; a single oversized position counts",
+    "consequence": "\"forfeiture of any potential Rewards\", \"termination of all agreements\" after a warning",
+    "sources": [
+     "https://ftmo.com/en/forbidden-trading-practices/",
+     "https://ftmo.com/en/blog/why-ftmo-monitors-certain-patterns-in-trading-behaviour/",
+     "https://ftmo.com/en/blog/how-much-should-you-risk-on-one-trade/"
+    ]
+   }
+  },
+  {
+   "key": "ftmo_1step_100k",
+   "firm": "FTMO",
+   "product": "1-Step 100K (CFD)",
+   "model": "one_step",
+   "market": "cfd",
+   "size": 100000,
+   "fee": 578.8399999999999,
+   "monthly": false,
+   "reset": 578.8399999999999,
+   "activation": 0,
+   "phases": [
+    [
+     10000,
+     0
+    ]
+   ],
+   "eval_dd": 10000,
+   "eval_kind": "eod",
+   "eval_daily": 3000,
+   "eval_daily_hard": true,
+   "eval_consistency": 0.5,
+   "eval_max_days": null,
+   "f_dd": 10000,
+   "f_kind": "eod",
+   "f_daily": 3000,
+   "f_daily_hard": true,
+   "f_consistency": null,
+   "first_days": 10,
+   "cycle_days": 10,
+   "win_days": 0,
+   "win_thr": 0,
+   "buffer": 0,
+   "pay_frac": 1.0,
+   "pay_cap": null,
+   "min_wd": 0,
+   "split": 0.9,
+   "gate": 0.0,
+   "refund": false,
+   "lock": 0.0,
+   "overnight": true,
+   "news": "allowed",
+   "max_pos": "",
+   "scaling": "",
+   "complete": true,
+   "grades": {
+    "objectives": "PRIMARY",
+    "price EUR499 (EUR439 promo)": "PRIMARY-SNIP (pages disagree)",
+    "trail never locks": "ASSUMED (no lock stated; P905 assumed a lock)",
+    "no fee refund": "PRIMARY-SNIP (refund stated for 2-Step only; P905 assumed a refund)"
+   },
+   "sources": [
+    "https://ftmo.com/en/trading-objectives/",
+    "https://ftmo.com/en/1-step-challenge/"
+   ],
+   "notes": "",
+   "cycle_min": 0.0,
+   "max_payouts": null,
+   "cons_perpetual": false,
+   "cons_positive": true,
+   "available": true,
+   "quotes": {
+    "objectives": "profit target 10%, max daily loss 3%, max loss 10%, best day rule max 50%, rewards 90%",
+    "max loss": "a limit equity cannot breach at any time; \"trails only from end-of-day balances\"",
+    "best day": "must not exceed 50% of \"Positive Days' Profit\"; not a breach -- keep trading"
+   },
+   "conduct": {
+    "per_trade_cap": "none hard; 1-1.5% of initial balance recommended",
+    "quote_forbid": "trades contradicting real market practice \"(e.g., overleveraging, overexposure, one-sided bets, account rolling)\"; avoid \"opening substantially larger position sizes compared to your other simulated trades, on any of your accounts\" and \"repeated simulated trading activity that results in higher Risk per Trade Idea\"",
+    "quote_gambling": "monitoring article: gambling includes \"all-in\" strategies; a single oversized position counts",
+    "consequence": "\"forfeiture of any potential Rewards\", \"termination of all agreements\" after a warning",
+    "sources": [
+     "https://ftmo.com/en/forbidden-trading-practices/",
+     "https://ftmo.com/en/blog/why-ftmo-monitors-certain-patterns-in-trading-behaviour/",
+     "https://ftmo.com/en/blog/how-much-should-you-risk-on-one-trade/"
+    ]
+   }
+  },
+  {
+   "key": "topstep_50k_std",
+   "firm": "Topstep",
+   "product": "50K Combine, Standard path",
+   "model": "one_step",
+   "market": "futures",
+   "size": 50000,
+   "fee": 49,
+   "monthly": true,
+   "reset": 49,
+   "activation": 149,
+   "phases": [
+    [
+     3000,
+     2
+    ]
+   ],
+   "eval_dd": 2000,
+   "eval_kind": "eod_lock",
+   "eval_daily": null,
+   "eval_daily_hard": false,
+   "eval_consistency": 0.55,
+   "eval_max_days": null,
+   "f_dd": 2000,
+   "f_kind": "eod_lock",
+   "f_daily": null,
+   "f_daily_hard": false,
+   "f_consistency": null,
+   "first_days": 5,
+   "cycle_days": 5,
+   "win_days": 5,
+   "win_thr": 150,
+   "buffer": 0,
+   "pay_frac": 0.5,
+   "pay_cap": 2000,
+   "min_wd": 0,
+   "split": 0.9,
+   "gate": 0.0,
+   "refund": false,
+   "lock": 0.0,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "5 contracts / 50 micros",
+   "scaling": "",
+   "complete": true,
+   "grades": {
+    "price/activation": "PRIMARY",
+    "consistency 55%": "PRIMARY",
+    "MLL/XFA": "PRIMARY",
+    "payout cap $2,000": "PRIMARY (P905 used $5,000)",
+    "target $3,000": "AGGREGATOR"
+   },
+   "sources": [
+    "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+    "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+    "https://www.topstep.com/express-funded-account-rules",
+    "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+   ],
+   "notes": "",
+   "cycle_min": 0.0,
+   "max_payouts": null,
+   "cons_perpetual": false,
+   "cons_positive": false,
+   "available": true,
+   "quotes": {
+    "price": "Standard Path $49 per month, activation fee $149",
+    "consistency": "\"your best single day should stay below 55% of your Profit Target\"",
+    "XFA MLL": "$2,000 (50K), based on highest end-of-day balance, locks at $0",
+    "payout": "5 winning days of $150+; up to 50% of balance; cap $2,000 (Standard, 50K)"
+   },
+   "conduct": {
+    "per_trade_cap": "none; Maximum Position Size 5 contracts / 50 micros (50K)",
+    "quote_stacking": "Account Stacking: \"Repeatedly trading aggressively, hitting the Maximum Loss Limit (MLL) in one account\" then switching to another account and repeating -- \"not permitted\"",
+    "quote_rtp": "Responsible Trading Program triggers: \"Multiple accounts hit the Maximum Loss Limit in one day\", maxing position on most trades, going full port; effect: Consistency path only (best day < 40%), $1,000 DLL on 50K, standard XFAs unavailable",
+    "consequence": "\"We retain the right to reject profit claims if abuse is suspected.\"",
+    "sources": [
+     "https://help.topstep.com/en/articles/10305426-prohibited-trading-strategies-at-topstep",
+     "https://help.topstep.com/en/articles/13620045-what-is-the-responsible-trading-program"
+    ]
+   }
+  },
+  {
+   "key": "topstep_50k_noact",
+   "firm": "Topstep",
+   "product": "50K Combine, No-Activation path",
+   "model": "one_step",
+   "market": "futures",
+   "size": 50000,
+   "fee": 95,
+   "monthly": true,
+   "reset": 95,
+   "activation": 0,
+   "phases": [
+    [
+     3000,
+     2
+    ]
+   ],
+   "eval_dd": 2000,
+   "eval_kind": "eod_lock",
+   "eval_daily": null,
+   "eval_daily_hard": false,
+   "eval_consistency": 0.55,
+   "eval_max_days": null,
+   "f_dd": 2000,
+   "f_kind": "eod_lock",
+   "f_daily": null,
+   "f_daily_hard": false,
+   "f_consistency": null,
+   "first_days": 5,
+   "cycle_days": 5,
+   "win_days": 5,
+   "win_thr": 150,
+   "buffer": 0,
+   "pay_frac": 0.5,
+   "pay_cap": 2000,
+   "min_wd": 0,
+   "split": 0.9,
+   "gate": 0.0,
+   "refund": false,
+   "lock": 0.0,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "",
+   "scaling": "",
+   "complete": true,
+   "grades": {
+    "price": "PRIMARY",
+    "rest": "as Standard path"
+   },
+   "sources": [
+    "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions"
+   ],
+   "notes": "",
+   "cycle_min": 0.0,
+   "max_payouts": null,
+   "cons_perpetual": false,
+   "cons_positive": false,
+   "available": true,
+   "quotes": {
+    "price": "No Activation Fee Path is $95 per month"
+   },
+   "conduct": {
+    "per_trade_cap": "none; Maximum Position Size 5 contracts / 50 micros (50K)",
+    "quote_stacking": "Account Stacking: \"Repeatedly trading aggressively, hitting the Maximum Loss Limit (MLL) in one account\" then switching to another account and repeating -- \"not permitted\"",
+    "quote_rtp": "Responsible Trading Program triggers: \"Multiple accounts hit the Maximum Loss Limit in one day\", maxing position on most trades, going full port; effect: Consistency path only (best day < 40%), $1,000 DLL on 50K, standard XFAs unavailable",
+    "consequence": "\"We retain the right to reject profit claims if abuse is suspected.\"",
+    "sources": [
+     "https://help.topstep.com/en/articles/10305426-prohibited-trading-strategies-at-topstep",
+     "https://help.topstep.com/en/articles/13620045-what-is-the-responsible-trading-program"
+    ]
+   }
+  },
+  {
+   "key": "apex_50k_eod",
+   "firm": "Apex",
+   "product": "50K EOD (2026)",
+   "model": "one_step",
+   "market": "futures",
+   "size": 50000,
+   "fee": 197,
+   "monthly": false,
+   "reset": 197,
+   "activation": 99,
+   "phases": [
+    [
+     3000,
+     0
+    ]
+   ],
+   "eval_dd": 2000,
+   "eval_kind": "eod",
+   "eval_daily": null,
+   "eval_daily_hard": false,
+   "eval_consistency": null,
+   "eval_max_days": 21,
+   "f_dd": 2000,
+   "f_kind": "eod_lock",
+   "f_daily": null,
+   "f_daily_hard": false,
+   "f_consistency": 0.5,
+   "first_days": 5,
+   "cycle_days": 5,
+   "win_days": 5,
+   "win_thr": 250,
+   "buffer": 2100,
+   "pay_frac": 1.0,
+   "pay_cap": null,
+   "min_wd": 500,
+   "split": 1.0,
+   "gate": 0.0,
+   "refund": false,
+   "lock": 100,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "4 contracts",
+   "scaling": "",
+   "complete": true,
+   "grades": {
+    "drawdown/payout rules": "PRIMARY-SNIP (HTTP 403)",
+    "price $197 + $99 activation, 30-day limit": "AGGREGATOR",
+    "no payout cap": "ASSUMED (generous to Apex)"
+   },
+   "sources": [
+    "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-performance-accounts-pa/",
+    "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-payouts/",
+    "https://apextraderfunding.com/resources/trading-education-resources/navigating-proprietary-trading-rules-a-closer-look-at-apex-trader-funding/"
+   ],
+   "notes": "",
+   "cycle_min": 0.0,
+   "max_payouts": 6,
+   "cons_perpetual": false,
+   "cons_positive": false,
+   "available": true,
+   "quotes": {
+    "drawdown": "$2,000 max EOD drawdown for 50K",
+    "safety net": "drawdown limit plus $100 ... must be maintained for the lifetime of the PA",
+    "payout": "5 trading days with a minimum of $250 profit each; $500 minimum; no single day >= 50% of profit since the last payout; maximum six payouts per PA"
+   },
+   "conduct": {
+    "per_trade_cap": "legacy: open loss <= 30% of start-of-day profit balance ($187.50 below the safety net); 2026 product: homepage advertises \"NO MAE Rule\" and \"NO Payout Denials\"",
+    "consequence": "legacy: warnings or restrictions on repeated breaches",
+    "sources": [
+     "https://support.apextraderfunding.com/hc/en-us/articles/40463232267035-30-Negative-P-L-Rule-Maximum-Adverse-Excursion-MAE",
+     "https://apextraderfunding.com/resources/trading-education-resources/navigating-proprietary-trading-rules-a-closer-look-at-apex-trader-funding/"
+    ]
+   }
+  },
+  {
+   "key": "mffu_rapid_50k",
+   "firm": "MyFundedFutures",
+   "product": "Rapid 50K",
+   "model": "one_step",
+   "market": "futures",
+   "size": 50000,
+   "fee": 104.5,
+   "monthly": true,
+   "reset": null,
+   "activation": 0,
+   "phases": [
+    [
+     3000,
+     2
+    ]
+   ],
+   "eval_dd": 2000,
+   "eval_kind": "intra",
+   "eval_daily": null,
+   "eval_daily_hard": false,
+   "eval_consistency": 0.5,
+   "eval_max_days": null,
+   "f_dd": 2000,
+   "f_kind": "intra_lock",
+   "f_daily": null,
+   "f_daily_hard": false,
+   "f_consistency": null,
+   "first_days": 1,
+   "cycle_days": 1,
+   "win_days": 0,
+   "win_thr": 0,
+   "buffer": 2100,
+   "pay_frac": 1.0,
+   "pay_cap": null,
+   "min_wd": 500,
+   "split": 0.9,
+   "gate": 0.0,
+   "refund": false,
+   "lock": 100,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "",
+   "scaling": "",
+   "complete": true,
+   "grades": {
+    "rules": "PRIMARY-SNIP",
+    "price $104.50 monthly": "AGGREGATOR"
+   },
+   "sources": [
+    "https://myfundedfutures.com/plans/rapid",
+    "https://help.myfundedfutures.com/en/articles/14116402-rapid-plan-25k-a-comprehensive-look"
+   ],
+   "notes": "",
+   "cycle_min": 500,
+   "max_payouts": null,
+   "cons_perpetual": false,
+   "cons_positive": false,
+   "available": true,
+   "quotes": {
+    "eval": "$3,000 profit target, $2,000 intraday trailing max drawdown, no daily loss limit, 50% consistency during evaluation only",
+    "funded": "drawdown trails intraday and locks at $100; at least $2,100 realized before the first payout; later payouts once net profit since the last payout reaches $500; daily; $500 minimum; 90/10",
+    "breach": "a breach ends the account, and there is no reset"
+   },
+   "conduct": {
+    "per_trade_cap": "none stated",
+    "quote_coord": "\"Collaborating with others to execute identical or opposite strategies across unconnected accounts is prohibited.\"",
+    "consequence": "\"Profits generated from prohibited trading practices will be confiscated.\"",
+    "sources": [
+     "https://help.myfundedfutures.com/en/articles/8444599-fair-play-and-prohibited-trading-practices"
+    ]
+   }
+  },
+  {
+   "key": "fn_flex_50k",
+   "firm": "FundedNext",
+   "product": "Futures Flex 50K",
+   "model": "one_step",
+   "market": "futures",
+   "size": 50000,
+   "fee": 69.99,
+   "monthly": false,
+   "reset": 77.99,
+   "activation": 0,
+   "phases": [
+    [
+     2500,
+     0
+    ]
+   ],
+   "eval_dd": 1500,
+   "eval_kind": "eod_lock",
+   "eval_daily": null,
+   "eval_daily_hard": false,
+   "eval_consistency": 0.4,
+   "eval_max_days": null,
+   "f_dd": 1500,
+   "f_kind": "eod_lock",
+   "f_daily": null,
+   "f_daily_hard": false,
+   "f_consistency": null,
+   "first_days": 5,
+   "cycle_days": 5,
+   "win_days": 5,
+   "win_thr": 200,
+   "buffer": 0,
+   "pay_frac": 0.5,
+   "pay_cap": 1500,
+   "min_wd": 250,
+   "split": 0.95,
+   "gate": 0.0,
+   "refund": false,
+   "lock": 100,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "3 minis / 30 micros",
+   "scaling": "",
+   "complete": true,
+   "grades": {
+    "funded rules": "PRIMARY (modified 2026-09-30)",
+    "price/reset": "PRIMARY",
+    "eval target/40%": "PRIMARY"
+   },
+   "sources": [
+    "https://helpfutures.fundednext.com/en/articles/17229848-fundednext-futures-flex-fundednext-account-all-rules",
+    "https://helpfutures.fundednext.com/en/articles/15053874-what-are-the-available-account-sizes-and-their-prices-in-fundednext-futures"
+   ],
+   "notes": "P905 modelled Flex funded with no benchmark days and 100% withdrawals; both were wrong in Flex's favour.",
+   "cycle_min": 500,
+   "max_payouts": null,
+   "cons_perpetual": false,
+   "cons_positive": false,
+   "available": true,
+   "quotes": {
+    "MLL": "\"Trailing End-of-Day (EOD)\", $1,500, \"stops trailing and locks\" at $50,100",
+    "funded": "\"no daily loss limit\"; \"no Consistency Rule\"; five Benchmark Days of at least $200 plus $500 profit in the cycle; \"Up to 50% (max $1,500)\"; minimum $250; \"95% Reward Share\""
+   },
+   "conduct": {
+    "per_trade_cap": "none numeric for futures; CFD: all-in = risking the full or near-full daily loss limit",
+    "quote_rolling": "Account Rolling: \"Buying multiple Challenges to pass by chance rather than skill.\"",
+    "quote_flipping": "Account Flipping: \"Maximum-risk activity to grow or blow accounts quickly with no sustainable plan.\"",
+    "quote_copy": "Copy & Group Trading prohibited, \"Exception: copying between accounts all registered to you.\"",
+    "consequence": "account termination, reward denial, permanent ban (help centre)",
+    "sources": [
+     "https://fundednext.com/general-rules/futures/what-is-forbidden",
+     "https://help.fundednext.com/en/articles/8020351-what-are-the-restricted-prohibited-trading-strategies"
+    ]
+   }
+  },
+  {
+   "key": "fn_direct_50k",
+   "firm": "FundedNext",
+   "product": "Futures Direct 50K (instant)",
+   "model": "instant",
+   "market": "futures",
+   "size": 50000,
+   "fee": 169.99,
+   "monthly": false,
+   "reset": 169.99,
+   "activation": 0,
+   "phases": [],
+   "eval_dd": 0,
+   "eval_kind": "static",
+   "eval_daily": null,
+   "eval_daily_hard": false,
+   "eval_consistency": null,
+   "eval_max_days": null,
+   "f_dd": 2000,
+   "f_kind": "eod_lock",
+   "f_daily": 1000,
+   "f_daily_hard": false,
+   "f_consistency": 0.2,
+   "first_days": 0,
+   "cycle_days": 0,
+   "win_days": 0,
+   "win_thr": 0,
+   "buffer": 2100,
+   "pay_frac": 1.0,
+   "pay_cap": 1200,
+   "min_wd": 800,
+   "split": 0.9,
+   "gate": 0.0,
+   "refund": false,
+   "lock": 100,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "3 minis / 30 micros",
+   "scaling": "",
+   "complete": true,
+   "grades": {
+    "rules": "PRIMARY (modified 2026-10-07)",
+    "price $169.99": "PRIMARY-SNIP (product page)"
+   },
+   "sources": [
+    "https://helpfutures.fundednext.com/en/articles/17430065-fundednext-futures-direct-account-all-rules"
+   ],
+   "notes": "",
+   "cycle_min": 0.0,
+   "max_payouts": 5,
+   "cons_perpetual": true,
+   "cons_positive": false,
+   "available": true,
+   "quotes": {
+    "MLL": "\"the MLL is $2,000\", trailing EOD, locks at $50,100",
+    "DLL": "$1,000, \"a soft breach: trading is disabled for the rest of the day\"",
+    "consistency": "\"your highest single-day profit ever recorded on the account may not exceed 20% of your current cycle's total profit\"",
+    "payout": "clear a $2,100 buffer, at least $800 over it; \"Maximum withdrawal: $1,200 per cycle\"; concludes after the 5th reward; 90%",
+    "inactivity": "at least one trade per week"
+   },
+   "conduct": {
+    "per_trade_cap": "none numeric for futures; CFD: all-in = risking the full or near-full daily loss limit",
+    "quote_rolling": "Account Rolling: \"Buying multiple Challenges to pass by chance rather than skill.\"",
+    "quote_flipping": "Account Flipping: \"Maximum-risk activity to grow or blow accounts quickly with no sustainable plan.\"",
+    "quote_copy": "Copy & Group Trading prohibited, \"Exception: copying between accounts all registered to you.\"",
+    "consequence": "account termination, reward denial, permanent ban (help centre)",
+    "sources": [
+     "https://fundednext.com/general-rules/futures/what-is-forbidden",
+     "https://help.fundednext.com/en/articles/8020351-what-are-the-restricted-prohibited-trading-strategies"
+    ]
+   }
+  },
+  {
+   "key": "fn_rapid_50k",
+   "firm": "FundedNext",
+   "product": "Futures Rapid 50K (P905 #1)",
+   "model": "one_step",
+   "market": "futures",
+   "size": 50000,
+   "fee": 79.99,
+   "monthly": false,
+   "reset": 79.99,
+   "activation": 0,
+   "phases": [
+    [
+     3000,
+     0
+    ]
+   ],
+   "eval_dd": 2000,
+   "eval_kind": "eod_lock",
+   "eval_daily": null,
+   "eval_daily_hard": false,
+   "eval_consistency": null,
+   "eval_max_days": null,
+   "f_dd": 2000,
+   "f_kind": "eod_lock",
+   "f_daily": null,
+   "f_daily_hard": false,
+   "f_consistency": 0.4,
+   "first_days": 3,
+   "cycle_days": 3,
+   "win_days": 0,
+   "win_thr": 0,
+   "buffer": 0,
+   "pay_frac": 1.0,
+   "pay_cap": 1200,
+   "min_wd": 250,
+   "split": 0.9,
+   "gate": 0,
+   "refund": false,
+   "lock": 0.0,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "",
+   "scaling": "",
+   "complete": true,
+   "grades": {
+    "availability": "PRIMARY",
+    "consistency": "PRIMARY",
+    "cap $1,200, $500 cycle": "PRIMARY-SNIP"
+   },
+   "sources": [
+    "https://helpfutures.fundednext.com/en/articles/14282890-what-is-the-consistency-rule-in-the-fundednext-futures-rapid-challenge-and-fundednext-account"
+   ],
+   "notes": "Not purchasable. Kept only to re-price P905's #1 with its corrected payout gate.",
+   "cycle_min": 500,
+   "max_payouts": null,
+   "cons_perpetual": false,
+   "cons_positive": false,
+   "available": false,
+   "quotes": {
+    "discontinued": "\"Effective 10 July 2026, Rapid and Bolt accounts will no longer be available for new purchases or account resets.\"",
+    "consistency": "funded: \"if your highest profit in a single day is more than 40% of your total profit, you'll need to keep trading\""
+   },
+   "conduct": {
+    "per_trade_cap": "none numeric for futures; CFD: all-in = risking the full or near-full daily loss limit",
+    "quote_rolling": "Account Rolling: \"Buying multiple Challenges to pass by chance rather than skill.\"",
+    "quote_flipping": "Account Flipping: \"Maximum-risk activity to grow or blow accounts quickly with no sustainable plan.\"",
+    "quote_copy": "Copy & Group Trading prohibited, \"Exception: copying between accounts all registered to you.\"",
+    "consequence": "account termination, reward denial, permanent ban (help centre)",
+    "sources": [
+     "https://fundednext.com/general-rules/futures/what-is-forbidden",
+     "https://help.fundednext.com/en/articles/8020351-what-are-the-restricted-prohibited-trading-strategies"
+    ]
+   }
+  }
+ ],
+ "incomplete": [
+  {
+   "firm": "Elite Trader Funding",
+   "why": "all pages HTTP 403; aggregator figures only"
+  },
+  {
+   "firm": "Take Profit Trader PRO",
+   "why": "funded rules primary (no consistency, buffer = drawdown, 80% above buffer, daily payouts) but price and evaluation barrier not found on a primary page",
+   "source": "https://takeprofittrader.com/blog/prop-firm-payouts"
+  },
+  {
+   "firm": "Tradeify Lightning (instant)",
+   "why": "rules primary (50K: $2,000 EOD trail locking at $50,100, $1,250 DLL, consistency 20/25/30% by payout, $1,000 minimum) but no price found",
+   "source": "https://help.tradeify.co/en/articles/10495938-lightning-funded-accounts"
+  },
+  {
+   "firm": "Tradeify Growth / Select",
+   "why": "Select $95-215 one-time, Growth funded 35% consistency; barrier sizes not read"
+  },
+  {
+   "firm": "FundedNext Legacy",
+   "why": "prices primary ($199.99 50K) but barrier not read"
+  }
+ ]
+}

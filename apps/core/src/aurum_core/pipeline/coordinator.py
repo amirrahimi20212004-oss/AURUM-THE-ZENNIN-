@@ -46,8 +46,10 @@ from aurum_core.common.eventbus import EventBus
 from aurum_core.common.identifiers import new_id
 from aurum_core.intelligence import (
     CURRENT_FEATURE_ENGINE_VERSION,
+    CURRENT_FEATURE_VERSIONS,
     FEATURE_VECTOR_SCHEMA_VERSION,
     FeatureEngine,
+    FeatureView,
     RegimeEngine,
     build_feature_view,
     classify_session,
@@ -91,6 +93,43 @@ from aurum_core.strategies.framework import NoTrade, StrategyContext, StrategyIn
 _NO_STRATEGIES_ENABLED_REASON = "NO_STRATEGIES_ENABLED"
 _DATA_UNAVAILABLE_REASON = "DATA_UNAVAILABLE"
 _STRATEGY_NO_TRADE_REASON = "STRATEGY_NO_TRADE"
+_UNKNOWN_FEATURE_STATUS = "UNKNOWN_FEATURE"
+"""A strategy declared a `required_features` entry the Feature Engine does
+not define. Distinct from `"UNAVAILABLE"` (a feature the engine *does*
+define but has not computed at or before this instant) because the two
+have different causes and different fixes: this one is a registration
+error, not a data condition. Both are non-`"OK"`, so either way the
+strategy is ineligible — fail-closed (P-08)."""
+
+
+def _resolve_feature_status(
+    feature_view: FeatureView, *, feature_id: str, instrument: str
+) -> str:
+    """One `required_features` entry's status at this evaluation instant.
+
+    The version is read from `intelligence.CURRENT_FEATURE_VERSIONS`, the
+    engine's own derived `(feature_id -> version)` map, never a literal.
+    This previously hard-coded `"v1"`, which silently and permanently
+    made any strategy requiring a non-`v1` feature ineligible: `ema_
+    close_1h` went `v1` -> `v2`, no `v1` row has ever existed for it, and
+    `FeatureView.feature` matches `definition_version` exactly — so the
+    lookup could never resolve on any corpus, at any warm-up depth. The
+    strategy simply produced nothing, which is exactly the "silently
+    broken" failure `docs/14` §21 names as a thing to watch for.
+
+    An unrecognised `feature_id` returns `_UNKNOWN_FEATURE_STATUS` rather
+    than guessing a version or falling back to a default: the engine is
+    the only authority on what version a feature is at, and a strategy
+    requiring a feature the engine does not define must never be treated
+    as satisfiable.
+    """
+    version = CURRENT_FEATURE_VERSIONS.get(feature_id)
+    if version is None:
+        return _UNKNOWN_FEATURE_STATUS
+    served = feature_view.feature(
+        feature_id=feature_id, version=version, instrument=instrument
+    )
+    return served.entry.status if served is not None else "UNAVAILABLE"
 
 
 class UltronCoordinator:
@@ -107,6 +146,7 @@ class UltronCoordinator:
         risk_evaluator: RiskEvaluator,
         trade_sink: TradeSink,
         strategy_parameters: Mapping[str, Mapping[str, DecimalValue]] | None = None,
+        configuration_version: str | None = None,
     ) -> None:
         self._clock = clock
         self._bus = bus
@@ -116,6 +156,14 @@ class UltronCoordinator:
         self._risk_evaluator = risk_evaluator
         self._trade_sink = trade_sink
         self._strategy_parameters = strategy_parameters or {}
+        self._configuration_version = configuration_version
+        """Which registered configuration version this coordinator runs, i.e.
+        which strategies are enabled (`registry.register_configuration_
+        version`). `None` keeps the Milestone-1 walking-skeleton default —
+        `phase1-empty-config-v1`, zero strategies enabled — which is what this
+        class hard-coded before the parameter existed, so every existing caller
+        behaves byte-identically. A caller that actually wants a strategy to run
+        must name a version; there is deliberately no implicit 'latest'."""
 
     def handle_candle_closed(self, event: CandleClosed) -> NoTradeRecorded | None:
         correlation_id = new_id()
@@ -158,7 +206,11 @@ class UltronCoordinator:
             },
         )
 
-        config_version = ensure_phase1_empty_configuration_version()
+        config_version = (
+            self._configuration_version
+            if self._configuration_version is not None
+            else ensure_phase1_empty_configuration_version()
+        )
         enabled_strategy_ids: list[str] = get_configuration_version_payload(
             config_version
         )["enabled_strategies"]
@@ -238,17 +290,10 @@ class UltronCoordinator:
                     strategy_id=strategy.strategy_id, version=strategy.strategy_version
                 )
                 feature_statuses = {
-                    feature_id: (
-                        served.entry.status
-                        if (
-                            served := feature_view.feature(
-                                feature_id=feature_id,
-                                version="v1",
-                                instrument=self._instrument,
-                            )
-                        )
-                        is not None
-                        else "UNAVAILABLE"
+                    feature_id: _resolve_feature_status(
+                        feature_view,
+                        feature_id=feature_id,
+                        instrument=self._instrument,
                     )
                     for feature_id in registration["required_features"]
                 }

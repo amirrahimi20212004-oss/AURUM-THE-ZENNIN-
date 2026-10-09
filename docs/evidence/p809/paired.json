@@ -1,0 +1,52 @@
+{
+  "rows": [
+    {
+      "configuration": "P808 flat drift",
+      "sessions": 4000,
+      "observed_gap": 0.235345,
+      "simulated_gap": 0.12123,
+      "residual": 0.114115,
+      "residual_se": 0.062656,
+      "residual_t": 1.821,
+      "residual_p": 0.06856,
+      "residual_ci95": [
+        -0.009423,
+        0.236689
+      ],
+      "share_explained": 0.5151,
+      "unpaired_se": 0.062746
+    },
+    {
+      "configuration": "measured drift ramp",
+      "sessions": 4000,
+      "observed_gap": 0.235345,
+      "simulated_gap": 0.208524,
+      "residual": 0.026822,
+      "residual_se": 0.062731,
+      "residual_t": 0.428,
+      "residual_p": 0.66897,
+      "residual_ci95": [
+        -0.096605,
+        0.149177
+      ],
+      "share_explained": 0.886,
+      "unpaired_se": 0.062746
+    },
+    {
+      "configuration": "ramp + vol shape",
+      "sessions": 4000,
+      "observed_gap": 0.235345,
+      "simulated_gap": 0.181684,
+      "residual": 0.053661,
+      "residual_se": 0.062638,
+      "residual_t": 0.857,
+      "residual_p": 0.39161,
+      "residual_ci95": [
+        -0.068204,
+        0.175128
+      ],
+      "share_explained": 0.772,
+      "unpaired_se": 0.062746
+    }
+  ]
+}

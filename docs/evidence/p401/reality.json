@@ -1,0 +1,302 @@
+{
+ "phase2_verification": [
+  {
+   "firm": "Topstep 100K",
+   "verified": 10,
+   "total": 13,
+   "verified_fraction": "0.769",
+   "priceable": false,
+   "unverified": [
+    "monthly_fee",
+    "activation_fee",
+    "min_trading_days"
+   ]
+  },
+  {
+   "firm": "FTMO 100K",
+   "verified": 8,
+   "total": 10,
+   "verified_fraction": "0.800",
+   "priceable": false,
+   "unverified": [
+    "fee",
+    "funded_consistency_cap"
+   ]
+  },
+  {
+   "firm": "Apex 100K",
+   "verified": 0,
+   "total": 6,
+   "verified_fraction": "0.000",
+   "priceable": false,
+   "unverified": [
+    "profit_target_pct",
+    "trailing_threshold_pct",
+    "consistency_cap_funded",
+    "max_payouts",
+    "per_payout_cap",
+    "monthly_fee"
+   ]
+  }
+ ],
+ "phase3_payout_evidence": [
+  {
+   "firm": "FTMO 100K",
+   "grade": "STRONG",
+   "basis": "The only firm located with payout totals attested by a named independent third party (Mazars, formerly PKF Apogeo). The attestation was not itself retrieved here, so the STRONG grade rests on secondary reporting of the audit's existence.",
+   "has_outcome_disclosure": false
+  },
+  {
+   "firm": "Topstep 100K",
+   "grade": "MODERATE",
+   "basis": "Publishes per-period outcome statistics specific enough to check a model against. The '$1B+ paid' headline is unaudited and is treated as WEAK on its own; the disclosure is what earns MODERATE.",
+   "has_outcome_disclosure": true
+  },
+  {
+   "firm": "Apex 100K",
+   "grade": "NONE",
+   "basis": "No independent attestation and no outcome disclosure located. Primary documentation was unreachable (HTTP 403), so this grade reflects what could be retrieved, not what exists.",
+   "has_outcome_disclosure": false
+  }
+ ],
+ "phase6_verified_elce": [
+  {
+   "firm": "Topstep 100K",
+   "combined_pass": "0.2260",
+   "expected_attempts": "4.42",
+   "expected_fee": "587",
+   "expected_cycles": "0.303",
+   "elce": "150",
+   "unmodelled": [
+    "5 winning days of $150+ per payout (time cost, not modelled)",
+    "scaling plan constrains contracts as balance grows",
+    "fee and activation price are UNVERIFIED"
+   ]
+  },
+  {
+   "firm": "FTMO 100K",
+   "combined_pass": "0.2481",
+   "expected_attempts": "4.03",
+   "expected_fee": "1637",
+   "expected_cycles": "1.517",
+   "elce": "3824",
+   "unmodelled": [
+    "fee is UNVERIFIED (price page not retrieved)",
+    "whether the 2-Step funded account carries a best-day rule is UNKNOWN",
+    "CFD spreads and swaps are execution costs, not modelled"
+   ]
+  }
+ ],
+ "phase6b_grid": [
+  {
+   "risk_per_trade": "0.0025",
+   "trades_per_day": 3,
+   "daily_risk": "0.0075",
+   "pass": "0.1852"
+  },
+  {
+   "risk_per_trade": "0.005",
+   "trades_per_day": 3,
+   "daily_risk": "0.015",
+   "pass": "0.2260"
+  },
+  {
+   "risk_per_trade": "0.0075",
+   "trades_per_day": 3,
+   "daily_risk": "0.0225",
+   "pass": "0.1924"
+  },
+  {
+   "risk_per_trade": "0.01",
+   "trades_per_day": 3,
+   "daily_risk": "0.03",
+   "pass": "0.1998"
+  },
+  {
+   "risk_per_trade": "0.015",
+   "trades_per_day": 3,
+   "daily_risk": "0.045",
+   "pass": "0.1707"
+  },
+  {
+   "risk_per_trade": "0.02",
+   "trades_per_day": 3,
+   "daily_risk": "0.06",
+   "pass": "0.1712"
+  },
+  {
+   "risk_per_trade": "0.005",
+   "trades_per_day": 1,
+   "daily_risk": "0.005",
+   "pass": "0.2031"
+  },
+  {
+   "risk_per_trade": "0.005",
+   "trades_per_day": 6,
+   "daily_risk": "0.030",
+   "pass": "0.2112"
+  },
+  {
+   "risk_per_trade": "0.005",
+   "trades_per_day": 12,
+   "daily_risk": "0.060",
+   "pass": "0.1829"
+  },
+  {
+   "risk_per_trade": "0.01",
+   "trades_per_day": 6,
+   "daily_risk": "0.06",
+   "pass": "0.1541"
+  }
+ ],
+ "phase6b_check": {
+  "disclosed": "0.168",
+  "modelled_low": "0.1541",
+  "modelled_high": "0.2260",
+  "consistent": true,
+  "reading": "Disclosed 0.168 sits inside the zero-edge range [0.1541, 0.22605]. The population's outcome is consistent with having no edge at all; this does not establish that it has none."
+ },
+ "phase6b_corrections": [
+  {
+   "variant": "P400: intraday trail, no lock",
+   "pass": "0.1673"
+  },
+  {
+   "variant": "+ end-of-day trail (verified)",
+   "pass": "0.1996"
+  },
+  {
+   "variant": "+ lock at start (verified)",
+   "pass": "0.2260"
+  }
+ ],
+ "phase7_compatibility": [
+  {
+   "edge": "Time-series momentum / trend",
+   "instrument_class": "MACRO",
+   "needs_overnight": true,
+   "topstep": false,
+   "ftmo": true,
+   "constraint": "multi-day to multi-month holds"
+  },
+  {
+   "edge": "Carry",
+   "instrument_class": "MACRO",
+   "needs_overnight": true,
+   "topstep": false,
+   "ftmo": true,
+   "constraint": "held for weeks; funding accrues overnight"
+  },
+  {
+   "edge": "Cross-sectional momentum",
+   "instrument_class": "EQUITIES",
+   "needs_overnight": true,
+   "topstep": false,
+   "ftmo": false,
+   "constraint": "needs hundreds of single names"
+  },
+  {
+   "edge": "Volatility risk premium",
+   "instrument_class": "OPTIONS",
+   "needs_overnight": true,
+   "topstep": false,
+   "ftmo": false,
+   "constraint": "option positions held to decay"
+  },
+  {
+   "edge": "Systematic futures",
+   "instrument_class": "FUTURES",
+   "needs_overnight": true,
+   "topstep": false,
+   "ftmo": false,
+   "constraint": "portfolio of futures, overnight"
+  },
+  {
+   "edge": "Options-based carry",
+   "instrument_class": "OPTIONS",
+   "needs_overnight": true,
+   "topstep": false,
+   "ftmo": false,
+   "constraint": "defined-risk spreads held overnight"
+  },
+  {
+   "edge": "Opening range breakout",
+   "instrument_class": "ANY",
+   "needs_overnight": false,
+   "topstep": true,
+   "ftmo": true,
+   "constraint": "intraday by construction"
+  },
+  {
+   "edge": "Short-term momentum",
+   "instrument_class": "ANY",
+   "needs_overnight": false,
+   "topstep": true,
+   "ftmo": true,
+   "constraint": "minutes to hours"
+  },
+  {
+   "edge": "Intraday mean reversion",
+   "instrument_class": "ANY",
+   "needs_overnight": false,
+   "topstep": true,
+   "ftmo": true,
+   "constraint": "minutes to hours"
+  },
+  {
+   "edge": "Intraday volatility strategies",
+   "instrument_class": "ANY",
+   "needs_overnight": false,
+   "topstep": true,
+   "ftmo": true,
+   "constraint": "session-bounded"
+  }
+ ],
+ "phase7_blocked_by_topstep": 6,
+ "phase7_blocked_by_both": 4,
+ "phase9_stress": [
+  {
+   "perturbation": "FTMO base (verified rules)",
+   "firm": "FTMO 100K",
+   "elce": "3824"
+  },
+  {
+   "perturbation": "FTMO fee refund is not honoured",
+   "firm": "FTMO 100K",
+   "elce": "3284"
+  },
+  {
+   "perturbation": "FTMO fee is 2x the aggregator figure",
+   "firm": "FTMO 100K",
+   "elce": "2188"
+  },
+  {
+   "perturbation": "FTMO funded carries a 50% best-day rule",
+   "firm": "FTMO 100K",
+   "elce": "3715"
+  },
+  {
+   "perturbation": "Topstep base (verified rules)",
+   "firm": "Topstep 100K",
+   "elce": "150"
+  },
+  {
+   "perturbation": "Topstep at -0.03 R net edge",
+   "firm": "Topstep 100K",
+   "elce": "-102"
+  },
+  {
+   "perturbation": "Topstep fee is 2x the aggregator figure",
+   "firm": "Topstep 100K",
+   "elce": "-288"
+  }
+ ],
+ "provenance": [
+  "Every VERIFIED parameter carries a URL on the firm's own domain, a retrieval date of 2026-09-21, and the quoted rule text. See scripts/research/p401/verified.py.",
+  "Apex could not be verified at all: apextraderfunding.com and support.apextraderfunding.com returned HTTP 403 to every request. This is an absence of evidence, not evidence of absence.",
+  "No parameter is graded MEASURED. Aurum holds no account anywhere.",
+  "Topstep's disclosure is self-reported and unaudited. It is used as an external check because it is specific enough to contradict the model, not because it is independently attested.",
+  "FTMO's STRONG payout grade rests on secondary reporting that a named auditor attests its totals; the attestation itself was not retrieved here."
+ ],
+ "seconds": 31.1
+}

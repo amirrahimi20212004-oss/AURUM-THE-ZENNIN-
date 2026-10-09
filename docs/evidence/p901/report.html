@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capital Acquisition Stress Test</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: an audit opinion. Newsreader for the findings, mono for every
+   measurement. Warm paper, a single ink-blue for the verdict, green for
+   what survives, red for what does not, amber for the one number the
+   whole question reduces to. */
+:root{
+  --paper:#F6F5F2; --ink:#16181B; --muted:#5C6268; --rule:#DBD9D3;
+  --card:#FFFFFF; --wash:#EDEBE5; --grid:#E4E2DB;
+  --yes:#1C6B4A; --no:#A3271F; --key:#8A5A0B; --accent:#24446E;
+  --display:"Newsreader",Georgia,serif;
+  --body:"Inter",system-ui,sans-serif;
+  --data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16.5px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:830px;margin:0 auto;padding-block:clamp(40px,7vw,76px);
+  padding-left:20px;padding-right:20px}
+h1{font-family:var(--display);font-weight:700;
+  font-size:clamp(36px,7vw,66px);
+  line-height:1.0;letter-spacing:-.022em;margin:.08em 0 .3em;
+  text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;
+  font-size:clamp(23px,3.6vw,32px);line-height:1.15;margin:2.9em 0 .45em;
+  letter-spacing:-.011em;text-wrap:balance}
+h3{font-family:var(--body);font-weight:700;font-size:15px;margin:2em 0 .4em}
+p{margin:0 0 1.05em;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+.standfirst{font-family:var(--display);font-size:clamp(19px,2.7vw,24px);
+  font-weight:300;line-height:1.42;color:var(--muted);max-width:57ch;
+  margin:0 0 2.3em}
+.standfirst em{font-style:italic;color:var(--ink)}
+hr.rule{height:1px;background:var(--rule);border:0;margin:2.8em 0}
+
+.verdict{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:clamp(18px,3.2vw,28px);margin:0 0 1.4em;
+  border-left:4px solid var(--accent)}
+.verdict .q{font-family:var(--data);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .55em}
+.verdict .a{font-family:var(--display);font-weight:500;
+  font-size:clamp(21px,3.3vw,29px);line-height:1.2;margin:0;
+  letter-spacing:-.01em;text-wrap:balance}
+.verdict .a b{color:var(--accent);font-weight:700}
+.verdict .sub{font-size:14.5px;color:var(--muted);margin:.85em 0 0;max-width:none}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;
+  font-variant-numeric:tabular-nums}
+.scroll table{min-width:450px}
+th{font-family:var(--data);font-size:10.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:0 10px 7px 0;border-bottom:1px solid var(--rule);
+  vertical-align:bottom}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--grid)}
+th.n,td.n{text-align:right;font-family:var(--data)}
+tr:last-child td{border-bottom:0}
+tr.key td{background:color-mix(in srgb,var(--key) 13%,transparent)}
+tr.ok td{background:color-mix(in srgb,var(--yes) 10%,transparent)}
+tr.bad td{background:color-mix(in srgb,var(--no) 9%,transparent)}
+.yes{color:var(--yes);font-weight:600}
+.no{color:var(--no);font-weight:600}
+.key{color:var(--key);font-weight:600}
+.dim{color:var(--muted)}
+code,.mono{font-family:var(--data);font-size:.88em}
+
+figure{margin:1.7em 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:.5em}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.ax{stroke:var(--grid);stroke-width:1}
+.zero{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.axlab{font-family:var(--data);font-size:9.5px;fill:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:13px;margin:1.6em 0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:17px;min-width:0}
+.card .tag{font-family:var(--data);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 .45em}
+.card .big{font-family:var(--data);font-size:28px;font-weight:600;
+  line-height:1.05;margin:0}
+.card .lbl{font-size:12.5px;color:var(--muted);margin:.2em 0 0}
+.card p{font-size:13.5px;color:var(--muted);margin:.7em 0 0;max-width:none}
+
+blockquote{margin:1.9em 0;padding:0 0 0 18px;border-left:3px solid var(--accent);
+  font-family:var(--display);font-size:clamp(19px,2.7vw,23px);line-height:1.38}
+blockquote p{margin:0;max-width:54ch}
+blockquote p + p{margin-top:.7em}
+ol,ul{max-width:66ch;padding-left:1.3em}
+li{margin:0 0 .55em}
+footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--muted)}
+footer p{max-width:none}
+</style>
+<style>
+table{width:100%;border-collapse:collapse;font:500 13px/1.5 'IBM Plex Mono',monospace}
+th{text-align:left;padding:6px 9px;border-bottom:1.5px solid var(--rule);font:600 11px/1.3 'Inter',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+td{padding:5px 9px;border-bottom:1px solid var(--hair);vertical-align:top}
+.scroll{overflow-x:auto;margin:18px 0} pre{overflow-x:auto}
+</style></head><body><div class="wrap">
+<p class="eyebrow">Project Aurum &middot; P901 &middot; Milestone</p>
+<h1>P901 — Capital Acquisition Stress Test</h1>
+<p class="q"><strong>Question.</strong> Is capital acquisition constrained mainly by edge quality, risk management, or challenge rules?</p>
+<p class="q"><strong>Answer. By challenge rules and risk management. Edge quality is a second-order variable for the first payout.</strong> Across the full range of expectancies this programme has ever measured, edge moves P(first payout) by less than the restart budget alone, less than the funded consistency rule alone, and far less than the choice of risk per trade.</p>
+<div class="scroll"><table><thead><tr><th>Lever (from the P900 playbook, scenario A)</th><th>Change in P(first payout)</th><th>Edge needed to offset it</th></tr></thead><tbody><tr><td>Risk 2% → 0.75%</td><td><strong>−0.608</strong></td><td>n/a — beyond any edge measured</td></tr><tr><td>Fee budget $500 → one account</td><td><strong>−0.497</strong></td><td>≈ 0.21 R</td></tr><tr><td>Risk 2% → 1%</td><td><strong>−0.454</strong></td><td>≈ 0.19 R</td></tr><tr><td>Funded consistency cap 40%</td><td><strong>−0.344</strong></td><td>≈ 0.14 R</td></tr><tr><td>Missed trades 25%</td><td>−0.076</td><td>≈ 0.032 R</td></tr><tr><td>Slippage ×2</td><td>−0.035</td><td>≈ 0.015 R</td></tr><tr><td>Risk 2% → 3%</td><td>−0.028</td><td>≈ 0.012 R</td></tr><tr><td><strong>Net expectancy 0.000 → +0.010 R (A → C)</strong></td><td><strong>+0.025</strong></td><td>—</td></tr><tr><td>Missed trades 10%</td><td>−0.021</td><td>≈ 0.009 R</td></tr><tr><td>Commission ×2</td><td>−0.015</td><td>≈ 0.006 R</td></tr></tbody></table></div>
+<p class="q"><em>Edge-equivalents use the measured slope of 2.40 payout-probability points per R of net expectancy (no cap); 2.29 per R under a 40% cap.</em></p>
+<hr class="rule">
+<h2>Set-up</h2>
+<p class="q"><strong>Playbook, unchanged from P900.</strong> MES, 30-minute opening range, resting stop entries at both range edges, stop 1.5× range, target 1R, flat at 15:55 ET, 2% of starting balance per trade (whole contracts), one trade a day, FundedNext Rapid Pro 50K (6% target, 4% EOD trailing floor locking at start, $250 first payout), $500 fee budget, 64 trading days, restart immediately on failure.</p>
+<p class="q"><strong>One journey = one 90-day campaign.</strong> 100,000 journeys per cell, four 25,000-journey replicas run in parallel; standard error on a probability near 0.68 is 0.0015.</p>
+<p class="q"><strong>Trade model.</strong> P900's adverse-excursion model: 2,556 ES 30-minute sessions rebuilt from the tape with measured R, stop width and intraday adverse excursion, so a winning day that dips to the floor is a breach.</p>
+<p class="q"><strong>The scenarios are NET expectancies.</strong> Mean friction per trade is 0.01418 R (P831 spread + P833 stop exit) plus 0.00635 R (assumed $1.00 micro commission) = <strong>0.02052 R</strong>. The gross edge is solved so the net mean is exactly 0.000 / +0.005 / +0.010 R, then <strong>held fixed</strong> for the cost stresses, so doubled costs reach the account as lower net expectancy.</p>
+<div class="card"><p class="q"><strong>Scenario A is more favourable than P900's central case.</strong> P900 set the <em>gross</em> edge to zero, which nets to −0.0205 R. A net-zero ORB needs +0.0205 R of gross edge that P834 could not validate. At P900's −0.0205 R the playbook gives 0.632; at A it gives 0.682.</p></div>
+<p class="q"><strong>Definitions.</strong></p>
+<ul><li><em>Challenge pass probability</em> — per attempt, P(evaluation passed).</li><li><em>First payout probability</em> — per journey, P(≥1 payout in 90 days).</li><li><em>Expected fees</em> — per journey.</li><li><em>Median days to payout</em> — trading days, among journeys that pay.</li><li><em>Survival to payout</em> — per funded account, P(payout claimed before the floor is breached | evaluation passed).</li></ul>
+<hr class="rule">
+<h2>1–2. The three scenarios, base case</h2>
+<div class="scroll"><table><thead><tr><th></th><th>A: 0.000 R</th><th>B: +0.005 R</th><th>C: +0.010 R</th></tr></thead><tbody><tr><td>Challenge pass probability</td><td>0.2494</td><td>0.2561</td><td>0.2630</td></tr><tr><td><strong>First payout probability</strong></td><td><strong>0.6840</strong></td><td><strong>0.6960</strong></td><td><strong>0.7086</strong></td></tr><tr><td>Expected fees consumed</td><td>$303</td><td>$299</td><td>$295</td></tr><tr><td>Median days to payout</td><td>25</td><td>25</td><td>25</td></tr><tr><td>Survival to payout</td><td>0.7229</td><td>0.7267</td><td>0.7309</td></tr></tbody></table></div>
+<p class="q">Doubling the edge from B to C adds 0.013. The whole A → C range adds 0.025, and leaves the timeline and the fee bill unchanged.</p>
+<h2>3. Sensitivity</h2>
+<p class="q"><strong>First payout probability</strong> (change from each scenario's base in brackets):</p>
+<div class="scroll"><table><thead><tr><th>Stress</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><td>base</td><td>0.6840</td><td>0.6960</td><td>0.7086</td></tr><tr><td>commission ×2</td><td>0.6687 (−0.015)</td><td>0.6805 (−0.016)</td><td>0.6925 (−0.016)</td></tr><tr><td>slippage ×2</td><td>0.6486 (−0.035)</td><td>0.6610 (−0.035)</td><td>0.6737 (−0.035)</td></tr><tr><td>consistency cap 40%</td><td><strong>0.3405 (−0.344)</strong></td><td><strong>0.3522 (−0.344)</strong></td><td><strong>0.3638 (−0.345)</strong></td></tr><tr><td>missed trades 10%</td><td>0.6634 (−0.021)</td><td>0.6757 (−0.020)</td><td>0.6875 (−0.021)</td></tr><tr><td>missed trades 25%</td><td>0.6080 (−0.076)</td><td>0.6195 (−0.077)</td><td>0.6305 (−0.078)</td></tr><tr><td>all four (×2, ×2, 40%, 10%)</td><td>0.2737 (−0.410)</td><td>0.2836 (−0.412)</td><td>0.2936 (−0.415)</td></tr></tbody></table></div>
+<p class="q"><strong>The other metrics under the same stresses (scenario A):</strong></p>
+<div class="scroll"><table><thead><tr><th>Stress</th><th>Pass</th><th>Fees</th><th>Median day</th><th>Survival to payout</th></tr></thead><tbody><tr><td>base</td><td>0.2494</td><td>$303</td><td>25</td><td>0.7229</td></tr><tr><td>commission ×2</td><td>0.2412</td><td>$309</td><td>25</td><td>0.7185</td></tr><tr><td>slippage ×2</td><td>0.2309</td><td>$315</td><td>25</td><td>0.7131</td></tr><tr><td>consistency 40%</td><td>0.2427</td><td>$383</td><td>34</td><td><strong>0.2932</strong></td></tr><tr><td>missed 10%</td><td>0.2453</td><td>$301</td><td>27</td><td>0.7196</td></tr><tr><td>missed 25%</td><td>0.2345</td><td>$292</td><td>30</td><td>0.7113</td></tr><tr><td>all four</td><td>0.2114</td><td>$388</td><td>35.5</td><td>0.2669</td></tr></tbody></table></div>
+<p class="q"><em>Slippage</em> doubles both measured components together: the spread (which carries the entry half-spread, P832) and the stop-exit cost (P833). <em>Missed trades</em> are entries not taken at all; the session still passes on the clock.</p>
+<h3>What the stresses do, mechanically</h3>
+<ul><li><strong>Costs (commission, slippage)</strong> act purely through expectancy. Their payout effect matches the slope exactly: commission ×2 adds 0.0064 R of cost and costs 0.015; slippage ×2 adds 0.0142 R and costs 0.035. They lower the pass rate and change nothing else.</li><li><strong>Missed trades</strong> act through the <strong>clock</strong>, not the edge. A 25% miss rate barely changes per-attempt pass rates (0.249 → 0.235) but moves the median payout from day 25 to day 30 and fits fewer attempts into 90 days. The 10% effect is the size of a 0.009 R edge.</li><li><strong>The consistency cap</strong> acts on the <strong>funded stage</strong>. The pass rate hardly moves (0.249 → 0.243) but survival to payout falls from 0.72 to 0.29: at 2% risk most funded accounts reach $250 in one or two winning days, which a 40% cap forbids, and they then have to keep trading with the floor about two full losses away.</li></ul>
+<h2>4. Which variable contributes most</h2>
+<h3>Edge, swept across everything ever measured</h3>
+<div class="scroll"><table><thead><tr><th>Net expectancy</th><th>−0.030</th><th>−0.0205 (P900 central)</th><th>−0.010</th><th>0.000</th><th>+0.010</th><th>+0.020</th><th>+0.030</th><th>+0.050</th></tr></thead><tbody><tr><td>P(payout), no cap</td><td>0.607</td><td>0.632</td><td>0.658</td><td>0.682</td><td>0.706</td><td>0.731</td><td>0.754</td><td>0.795</td></tr><tr><td>P(payout), cap 40%</td><td>0.275</td><td>0.295</td><td>0.317</td><td>0.339</td><td>0.362</td><td>0.386</td><td>0.409</td><td>0.459</td></tr></tbody></table></div>
+<p class="q">Going from −0.03 R to +0.05 R, a range wider than every single-cell estimate in P834, moves P(payout) by 0.19. Even at +0.05 R, a 40% cap leaves P(payout) at 0.459, below the zero-edge, no-cap figure of 0.682. <strong>No plausible edge offsets the consistency rule.</strong></p>
+<h3>Risk per trade</h3>
+<div class="scroll"><table><thead><tr><th>Risk</th><th>0.75%</th><th>1.0%</th><th>1.5%</th><th><strong>2.0%</strong></th><th>2.5%</th><th>3.0%</th></tr></thead><tbody><tr><td>P, net 0, no cap</td><td>0.074</td><td>0.229</td><td>0.538</td><td><strong>0.682</strong></td><td>0.691</td><td>0.655</td></tr><tr><td>P, net 0, cap 40%</td><td>0.033</td><td>0.111</td><td>0.267</td><td><strong>0.339</strong></td><td>0.343</td><td>0.297</td></tr><tr><td>P, net +0.010, no cap</td><td>0.086</td><td>0.254</td><td>0.566</td><td><strong>0.706</strong></td><td>0.710</td><td>0.674</td></tr></tbody></table></div>
+<p class="q">Risk swings P(payout) by 0.62. In P900 it was already optimised (2.0–2.5% is the flat top in every scenario here too), so it is the largest lever but no longer a free one.</p>
+<h3>The fee budget</h3>
+<div class="scroll"><table><thead><tr><th>Budget</th><th>One account</th><th>$250</th><th><strong>$500</strong></th><th>Unlimited</th></tr></thead><tbody><tr><td>A</td><td>0.185</td><td>0.457</td><td><strong>0.682</strong></td><td>0.735</td></tr><tr><td>C</td><td>0.197</td><td>0.480</td><td><strong>0.706</strong></td><td>0.756</td></tr></tbody></table></div>
+<p class="q">A single account pays out 18.5% of the time. The $500 budget, which buys up to six fast restarts, is responsible for +0.50 of the 0.68. <strong>Most of the first-payout probability is bought, not earned.</strong></p>
+<h3>Ranking</h3>
+<ol><li><strong>Risk per trade</strong> — 0.62 swing. <em>Risk management.</em> Already solved at 2%.</li><li><strong>Restart budget</strong> — 0.50 swing. <em>Challenge economics:</em> fee price × speed of resolution.</li><li><strong>Funded consistency rule</strong> — 0.34 swing. <em>Challenge rules.</em> Unresolved: its percentage has never been located.</li><li><strong>Edge, full measured range</strong> — 0.19 swing; <strong>A → C only 0.025.</strong></li><li>Missed trades (25%) — 0.08. <em>Operations.</em></li><li>Slippage ×2 — 0.035; missed trades 10% — 0.021; commission ×2 — 0.015.</li></ol>
+<hr class="rule">
+<h2>Conclusion</h2>
+<p class="q"><strong>Capital acquisition, measured as the probability of a first payout, is constrained by challenge rules and risk management, not by edge quality.</strong> Within the range of expectancies this programme can plausibly achieve, edge is worth about 0.024 payout-probability points per 0.01 R. The consistency cap is worth 0.34, the restart budget 0.50, and the risk level 0.62.</p>
+<p class="q">Three consequences:</p>
+<ol><li><strong>The single most valuable next action is reading FundedNext's funded consistency rule.</strong> It is worth more than the equivalent of a +0.14 R edge, and it costs nothing to look up.</li><li><strong>Execution quality matters only through reliability.</strong> Costs are already in the expectancy; missing one trade in four costs as much as losing 0.03 R of edge, through time alone.</li><li><strong>This does not make edge irrelevant.</strong> It is irrelevant to the <em>first</em> payout because a fee-capped, restartable barrier problem is dominated by variance and speed. A funded account with zero net edge still has zero expected profit after the first claim, so edge governs whether there is a second payout. That is outside this test, and P834 found no validated edge to bring to it.</li></ol>
+<h2>Assumptions carried from P900</h2>
+<ul><li>Micro commission $1.00 round turn (ASSUMED).</li><li>FundedNext rules from P800's registry, retrieved 2026-09-24; minimum trading days 1 (assumed); max position size unverified.</li><li>No delay between evaluation pass and funded activation.</li><li>Missed trades are independent across sessions; clustered outages (a lost day of connectivity repeated) would cost more than shown.</li></ul>
+<h2>Reproduction</h2>
+<pre><code>apps/core/scripts/research/p901/stress.py   100,000 journeys x 27 cells
+apps/core/scripts/research/p901/sweep.py    edge and risk sweeps, 40,000 each
+apps/core/scripts/research/p901/budget.py   fee-budget lever, 100,000 each
+apps/core/scripts/research/p900/sim.py      the simulator (adds missed trades
+                                            and a stressable stop-exit cost)
+docs/evidence/p901/p901_stress.json, p901_sweep.json, p901_budget.json</code></pre>
+</div></body></html>

@@ -30,9 +30,9 @@ from typing import Any
 
 from aurum_core.common.identifiers import new_id
 from aurum_core.intelligence import (
+    CURRENT_FEATURE_ENGINE_VERSION,
     CURRENT_REGIME_ENGINE_VERSION,
     CURRENT_TAXONOMY_VERSION,
-    FEATURE_VECTOR_SCHEMA_VERSION,
 )
 from aurum_core.marketdata.dataset_certification import DatasetCertificationReport
 from aurum_core.research.metrics import ResearchMetrics, serialise_metrics
@@ -122,7 +122,7 @@ def persist_run_evidence(
                 dataset_certification_id=str(dataset_certification.dataset_id),
                 certification_status=dataset_certification.certification_status,
                 integrity_state=integrity_state,
-                feature_engine_version=FEATURE_VECTOR_SCHEMA_VERSION,
+                feature_engine_version=CURRENT_FEATURE_ENGINE_VERSION,
                 regime_engine_version=CURRENT_REGIME_ENGINE_VERSION,
                 regime_taxonomy_version=CURRENT_TAXONOMY_VERSION,
                 report_id=regime_report_id,

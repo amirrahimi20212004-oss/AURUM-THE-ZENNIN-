@@ -1,0 +1,329 @@
+<title>The Deployable Universe</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Familjen+Grotesk:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/* Layout: a decision document. Grotesque display, reading serif,
+   mono figures, plum accent; green includes, red excludes. */
+:root{
+  --paper:#F6F5F7; --ink:#191619; --muted:#5E5A62; --rule:#DFDBE1;
+  --card:#FFFFFF; --accent:#6B3A5B; --pass:#2A6B4A; --fail:#A33528;
+  --grid:#E8E5EA; --wash:#F0EAF0;
+  --display:"Familjen Grotesk",system-ui,sans-serif;
+  --body:"Newsreader",Georgia,serif;
+  --data:"DM Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#141216; --ink:#EAE7EC; --muted:#9A95A0; --rule:#2C2830;
+  --card:#1B181E; --accent:#C890B4; --pass:#5CB387; --fail:#E07B6C;
+  --grid:#272329; --wash:#211B23; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#141216; --ink:#EAE7EC; --muted:#9A95A0; --rule:#2C2830;
+  --card:#1B181E; --accent:#C890B4; --pass:#5CB387; --fail:#E07B6C;
+  --grid:#272329; --wash:#211B23; color-scheme:dark;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:17px;line-height:1.65;margin:0}
+.wrap{max-width:880px;margin:0 auto;padding-block:56px 80px;
+  padding-left:20px;padding-right:20px}
+h1,h2{font-family:var(--display);font-weight:700;text-wrap:balance;
+  line-height:1.07;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.5rem,7.5vw,4.2rem)}
+h2{font-size:clamp(1.45rem,3.8vw,2rem);font-weight:600}
+p{margin:0;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:.7rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);font-weight:500}
+.lede{font-size:1.18rem;color:var(--muted);max-width:60ch}
+header{display:flex;flex-direction:column;gap:16px;padding-bottom:32px}
+section{display:flex;flex-direction:column;gap:18px;padding-block:38px;
+  border-top:1px solid var(--rule)}
+.hero{background:var(--card);border:1px solid var(--rule);
+  border-top:4px solid var(--accent);padding:26px 24px;
+  display:flex;flex-direction:column;gap:12px}
+.bignum{font-family:var(--display);font-weight:700;
+  font-size:clamp(2rem,6vw,3rem);letter-spacing:-.03em;
+  color:var(--pass);line-height:1}
+.eq{font-family:var(--data);font-size:.92rem;display:flex;
+  flex-direction:column;gap:8px;font-variant-numeric:tabular-nums}
+.eq .row{display:flex;justify-content:space-between;gap:16px}
+.eq .row span:first-child{color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--rule);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-family:var(--data);
+  font-size:.77rem;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:14px 16px 2px;font-family:var(--body);
+  font-size:.92rem;color:var(--muted)}
+th,td{padding:8px 11px;text-align:right;white-space:nowrap;
+  border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:500;color:var(--muted);font-size:.66rem;
+  letter-spacing:.07em;text-transform:uppercase;
+  border-bottom:1px solid var(--rule)}
+tbody tr:last-child td{border-bottom:none}
+tr.mark td{background:var(--wash);font-weight:500}
+.pos{color:var(--pass)}.neg{color:var(--fail)}
+.note{font-size:.95rem;color:var(--muted);max-width:64ch}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{font-size:.9rem;color:var(--muted);max-width:64ch}
+svg{display:block;width:100%;height:auto;max-width:100%}
+ul,ol{margin:0;padding-left:1.3em;max-width:64ch}
+li{margin-bottom:9px}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:600px){.lists{grid-template-columns:1fr}}
+.listbox{background:var(--card);border:1px solid var(--rule);
+  padding:16px 18px}
+.listbox.yes{border-left:4px solid var(--pass)}
+.listbox.no{border-left:4px solid var(--fail)}
+.listbox h3{font-family:var(--display);font-weight:700;font-size:.9rem;
+  text-transform:uppercase;letter-spacing:.05em;margin:0 0 10px}
+.listbox.yes h3{color:var(--pass)}.listbox.no h3{color:var(--fail)}
+.listbox .syms{font-family:var(--data);font-size:.8rem;line-height:1.9}
+.kill,.keep{padding:14px 18px;background:var(--card);max-width:66ch}
+.kill{border-left:4px solid var(--fail)}
+.keep{border-left:4px solid var(--pass)}
+.kill strong,.keep strong{font-family:var(--display);font-weight:700;
+  text-transform:uppercase;letter-spacing:.04em;font-size:.88rem}
+.kill strong{color:var(--fail)}.keep strong{color:var(--pass)}
+footer{border-top:1px solid var(--rule);padding-top:26px;margin-top:42px;
+  font-size:.85rem;color:var(--muted);display:flex;
+  flex-direction:column;gap:7px}
+footer code{font-family:var(--data);font-size:.78rem}
+@media (max-width:460px){body{font-size:16px}th,td{padding:7px 8px}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Aurum · P826 · Failure Localisation</div>
+  <h1>The deployable universe</h1>
+  <p class="lede">Two structural exclusions. Neither fitted to
+  performance. Together they produce the first result in this programme
+  to clear significance out of sample.</p>
+</header>
+
+<section>
+  <div class="hero">
+    <div class="eyebrow">no FX · no FOMC days · double holdout</div>
+    <div class="bignum">+0.01804 R &nbsp;·&nbsp; t +2.56</div>
+    <div class="eq" style="margin-top:4px">
+      <div class="row"><span>held-out trades</span><span>11,885</span></div>
+      <div class="row"><span>P(pass)</span><span>61.2%</span></div>
+      <div class="row"><span>P(withdraw | pass)</span><span>90.6%</span></div>
+      <div class="row"><span>P(payout)</span><span class="pos">55.43% &nbsp;vs 34.05% null &nbsp;(+21.38%)</span></div>
+      <div class="row"><span>P(ruin)</span><span class="pos">30.7% &nbsp;vs 48.8% null</span></div>
+      <div class="row"><span>median days to first payout</span><span>55 &nbsp;(~2.6 months)</span></div>
+    </div>
+  </div>
+  <p class="note">Fitted on one set of instruments in the early period,
+  applied to <em>different</em> instruments in the late one. Payout is
+  measured against its own zero-edge null, per P825.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q10 · The decision</div>
+  <h2>What to trade tomorrow</h2>
+  <div class="lists">
+    <div class="listbox yes">
+      <h3>Trade &mdash; 16</h3>
+      <div class="syms">BCO/USD &middot; ES.F &middot; GC.F &middot;
+      NAS100/USD &middot; NATGAS/USD &middot; NQ.F &middot; SI.F &middot;
+      SPX500/USD &middot; US2000/USD &middot; US30/USD &middot;
+      WTICO/USD &middot; XAG/USD &middot; XAU/USD &middot; XCU/USD
+      &middot; XPD/USD &middot; XPT/USD</div>
+    </div>
+    <div class="listbox no">
+      <h3>Exclude &mdash; 12 + FOMC days</h3>
+      <div class="syms">AUD/JPY &middot; AUD/USD &middot; EUR/CHF
+      &middot; EUR/GBP &middot; EUR/JPY &middot; EUR/USD &middot;
+      GBP/JPY &middot; GBP/USD &middot; NZD/USD &middot; USD/CAD
+      &middot; USD/CHF &middot; USD/JPY</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Q3, Q5 · The mechanism</div>
+  <h2>The threshold is not a parameter</h2>
+  <p>The opening range sets the R unit and friction is a fixed number of
+  basis points, so an instrument whose 30-minute range is a small
+  fraction of its price pays more R for the same spread. Rank
+  correlation of OR/price with cost across all 28 instruments:
+  <strong>&minus;0.996</strong>.</p>
+  <figure>
+  <svg viewBox="0 0 720 240" role="img" aria-label="Opening range as basis points of price for all 28 instruments. The twelve FX pairs sit between 10.5 and 19.7 bp; every other instrument sits at 31.5 bp or above, leaving a clean gap.">
+    <rect x="161.8" y="26" width="61" height="150" fill="var(--accent)" opacity="0.14"/>
+    <line x1="161.8" y1="26" x2="161.8" y2="176" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="222.8" y1="26" x2="222.8" y2="176" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="192" y="20" font-family="DM Mono, monospace" font-size="11" fill="var(--accent)" font-weight="500" text-anchor="middle">1.60&#215; gap</text>
+    <g font-family="DM Mono, monospace" font-size="10.5" fill="var(--muted)" text-anchor="end">
+      <text x="54" y="54">energy</text><text x="54" y="89">metal</text>
+      <text x="54" y="124">index</text><text x="54" y="159">FX</text>
+    </g>
+    <g fill="var(--pass)">
+      <circle cx="647.9" cy="50" r="5.5"/><circle cx="433" cy="50" r="5.5"/><circle cx="389.6" cy="50" r="5.5"/>
+      <circle cx="469.8" cy="85" r="5.5"/><circle cx="417" cy="85" r="5.5"/><circle cx="400.5" cy="85" r="5.5"/>
+      <circle cx="392.2" cy="85" r="5.5"/><circle cx="300.3" cy="85" r="5.5"/><circle cx="229.5" cy="85" r="5.5"/>
+      <circle cx="222.8" cy="85" r="5.5"/>
+      <circle cx="396.9" cy="120" r="5.5"/><circle cx="345.7" cy="120" r="5.5"/><circle cx="336.9" cy="120" r="5.5"/>
+      <circle cx="262.5" cy="120" r="5.5"/><circle cx="233.6" cy="120" r="5.5"/><circle cx="232" cy="120" r="5.5"/>
+    </g>
+    <g fill="var(--fail)">
+      <circle cx="161.8" cy="155" r="5.5"/><circle cx="158.2" cy="155" r="5.5"/><circle cx="156.6" cy="155" r="5.5"/>
+      <circle cx="147.3" cy="155" r="5.5"/><circle cx="138.5" cy="155" r="5.5"/><circle cx="137.5" cy="155" r="5.5"/>
+      <circle cx="133.9" cy="155" r="5.5"/><circle cx="132.9" cy="155" r="5.5"/><circle cx="129.8" cy="155" r="5.5"/>
+      <circle cx="126.7" cy="155" r="5.5"/><circle cx="125.6" cy="155" r="5.5"/><circle cx="114.3" cy="155" r="5.5"/>
+    </g>
+    <line x1="60" y1="190" x2="690" y2="190" stroke="var(--muted)" stroke-width="1"/>
+    <g font-family="DM Mono, monospace" font-size="10.5" fill="var(--muted)" text-anchor="middle">
+      <text x="60" y="206">0</text><text x="163" y="206">20</text>
+      <text x="267" y="206">40</text><text x="370" y="206">60</text>
+      <text x="473" y="206">80</text><text x="577" y="206">100</text>
+      <text x="680" y="206">120</text>
+      <text x="375" y="228">opening range, basis points of price</text>
+    </g>
+    <text x="157" y="176" font-family="DM Mono, monospace" font-size="10" fill="var(--fail)" text-anchor="end">19.7</text>
+    <text x="228" y="176" font-family="DM Mono, monospace" font-size="10" fill="var(--pass)">31.5</text>
+  </svg>
+  <figcaption>Largest FX is NZD/USD at 19.7 bp; smallest non-FX is
+  XAU/USD at 31.5 bp. Any threshold between them gives the identical
+  16-instrument universe &mdash; so "OR/price &gt; 30 bp" and "no FX"
+  are the same cut, and neither is a tuned parameter.</figcaption>
+  </figure>
+  <div class="tw"><table>
+    <thead><tr><th>class</th><th>OR/price</th><th>cost R</th><th>gross R</th><th>net R</th><th>t</th></tr></thead>
+    <tbody>
+      <tr><td>energy</td><td>75.3 bp</td><td>0.00858</td><td>+0.01103</td><td>+0.00245</td><td>+0.23</td></tr>
+      <tr><td>metal</td><td>50.8 bp</td><td>0.01047</td><td>+0.01885</td><td>+0.00838</td><td>+1.37</td></tr>
+      <tr><td>index</td><td>46.1 bp</td><td>0.01094</td><td>+0.02707</td><td>+0.01613</td><td>+2.64</td></tr>
+      <tr class="mark"><td>FX</td><td>15.0 bp</td><td>0.02204</td><td class="neg">&minus;0.00245</td><td class="neg">&minus;0.02448</td><td>&minus;5.51</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><strong>Q1's answer is both, and mostly the first.</strong>
+  Against index, FX's deficit is 73% gross and 27% cost. Its gross alone
+  is &minus;0.00245 at t &minus;0.55 &mdash; indistinguishable from zero,
+  not negative. The burden identity explains the cost quarter exactly
+  and the gross three quarters not at all.</p>
+</section>
+
+<section>
+  <div class="eyebrow">A mechanism I got wrong first</div>
+  <h2>A units bug, recorded</h2>
+  <div class="kill">
+    <strong>Refuted by its own numbers</strong>
+    <p style="margin-top:8px">The first measure was the overnight gap
+    over ATR, on the reasoning that a continuously traded instrument has
+    no 09:30 open. The sort came back <em>inverted</em> &mdash; and
+    within FX it ran from <strong>0.6601</strong> to
+    <strong>0.0027</strong>, a 240-fold spread between near-identical
+    pairs.</p>
+    <p style="margin-top:8px"><code style="font-family:var(--data);font-size:.85em">on_gap_abs</code>
+    is already a fraction of price; <code style="font-family:var(--data);font-size:.85em">vol_atr14</code>
+    is absolute. Their ratio is proportional to 1/price and nothing
+    else &mdash; multiply each FX value by its price and they all
+    collapse to about 0.37. The sort was ranking instruments by inverse
+    price level, and because price tracks asset class it reproduced the
+    FX split while looking like a mechanism.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Q4 · Regimes</div>
+  <h2>Twenty-five of thirty cells positive</h2>
+  <p>Exactly one is significantly negative, and it has an obvious
+  mechanism: an opening-range breakout taken between 09:30 and 10:00 on
+  a day whose structure is owned by a 14:00 announcement.</p>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>mean R</th><th>t</th><th>n</th></tr></thead>
+    <tbody>
+      <tr class="mark"><td>FOMC day</td><td class="neg">&minus;0.15426</td><td>&minus;5.86</td><td>1,213</td></tr>
+      <tr><td>every other day</td><td class="pos">+0.01684</td><td>+3.93</td><td>34,367</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">One cell of thirty is a multiplicity problem, and this
+  one pays it: raw p 2.31e&minus;09, Bonferroni over all thirty cuts
+  <strong>6.94e&minus;08</strong>. No other regime is adopted.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q6 · Universes</div>
+  <h2>Structural selection beats performance ranking</h2>
+  <div class="tw"><table>
+    <caption>Structural universes, built with no outcome data at all.</caption>
+    <thead><tr><th>universe</th><th>inst</th><th>mean R</th><th>t</th><th>P(payout)</th><th>null</th><th>lift</th></tr></thead>
+    <tbody>
+      <tr><td>all 28</td><td>28</td><td class="neg">&minus;0.00536</td><td>&minus;1.02</td><td>34.67%</td><td>39.97%</td><td class="neg">&minus;5.30%</td></tr>
+      <tr class="mark"><td>no FX &nbsp;=&nbsp; OR/price &gt; 30bp</td><td>16</td><td class="pos">+0.01341</td><td>+1.92</td><td>49.87%</td><td>35.87%</td><td class="pos">+14.00%</td></tr>
+      <tr><td>OR/price above median</td><td>14</td><td class="pos">+0.01682</td><td>+2.25</td><td>51.20%</td><td>31.77%</td><td class="pos">+19.43%</td></tr>
+      <tr><td>OR/price top third</td><td>9</td><td>+0.00379</td><td>+0.40</td><td>40.73%</td><td>37.30%</td><td>+3.43%</td></tr>
+      <tr><td>no indices</td><td>22</td><td class="neg">&minus;0.02011</td><td>&minus;3.37</td><td>20.63%</td><td>38.67%</td><td class="neg">&minus;18.03%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw"><table>
+    <caption>Ranked on early-period net only &mdash; the full set-size curve, because P824 found one that spiked.</caption>
+    <thead><tr><th>top N</th><th>4</th><th>6</th><th>8</th><th>10</th><th>12</th><th>14</th><th>16</th><th>18</th><th>20</th><th>22</th><th>24</th><th>26</th><th>28</th></tr></thead>
+    <tbody><tr><td>t</td><td>+0.27</td><td>&minus;0.95</td><td>&minus;1.11</td><td>&minus;0.40</td><td>&minus;0.51</td><td>+0.43</td><td>+0.96</td><td>+1.09</td><td>+0.60</td><td><strong>+1.35</strong></td><td>&minus;0.07</td><td>&minus;0.54</td><td>&minus;1.02</td></tr></tbody>
+  </table></div>
+  <p class="note"><strong>Nothing clears t = 2.</strong> The best sits
+  between neighbours at +0.60 and &minus;0.07 &mdash; a spike, exactly
+  like P824's cheapest-21. Third milestone running in which ranking
+  instruments by how much they made fails to transfer. Excluding them
+  for <em>having a property that destroys the edge</em> does not.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q7, Q9 · Stability and refutation</div>
+  <h2>What it survived</h2>
+  <div class="keep">
+    <strong>Survives</strong>
+    <p style="margin-top:8px"><strong>Leave-one-instrument-out:</strong>
+    +0.01475 to +0.02021, <strong>0 of 16</strong> turn negative; the
+    worst drop (NAS100/USD) still leaves t +2.02.</p>
+    <p style="margin-top:8px"><strong>Leave-one-year-out:</strong>
+    +0.01404 to +0.02138, all four positive, three clearing t = 2.</p>
+    <p style="margin-top:8px"><strong>FOMC day-shuffle placebo:</strong>
+    real gain +0.00533 against a shuffled 95th percentile of +0.00209,
+    <strong>p = 0.0025</strong>.</p>
+  </div>
+  <div class="kill">
+    <strong>One caveat, stated plainly</strong>
+    <p style="margin-top:8px">The universe placebo gives
+    <strong>p = 0.0400</strong> against 24 random 16-instrument
+    universes &mdash; but 0.0400 is the <em>resolution floor</em> at 24
+    draws, (0+1)/(24+1). No draw beat the real value, so the p cannot go
+    lower without more draws. P819 hit the same ceiling at 40. The
+    better statistic is the margin: +0.01804 against a 95th percentile
+    of +0.01053.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">The verdict</div>
+  <h2>Why these cuts and not others</h2>
+  <ul>
+    <li><strong>The instruments</strong>, because their opening range is
+    15.0 bp of price against 46&ndash;75 bp for everything else, so they
+    pay 0.02204 R of friction against 0.0086&ndash;0.0109 &mdash; and
+    because their gross edge is indistinguishable from zero while every
+    other class carries +0.011 to +0.027.</li>
+    <li><strong>The days</strong>, because a breakout taken at 09:30 on a
+    day owned by a 14:00 announcement loses 0.154 R, the only
+    significantly negative cell of thirty.</li>
+    <li><strong>Neither cut works alone.</strong> No FX reaches t +1.92;
+    no FOMC reaches t &minus;0.38. Together, t +2.56.</li>
+    <li><strong>No instrument was selected for performance.</strong> Both
+    cuts are structural &mdash; an asset class with a measured mechanism,
+    and a calendar &mdash; so there is no ranking to shrink and no set
+    size to tune. P824's cheapest-21 and P825's top-10% died because they
+    were fitted. These are not.</li>
+  </ul>
+</section>
+
+<footer>
+  <div>Panel: 71,362 trades, 28 instruments, 2016&ndash;2026, on P824's
+  corrected cost model. Double holdout: unseen instruments in unseen
+  periods, 11,885 trades in the candidate universe. No ETFs in the
+  panel &mdash; QQQ and SPY exist only in the one-second execution lab,
+  so Q1's ETF row is unavailable rather than estimated.</div>
+  <div>Evidence: <code>docs/evidence/p826/00-localisation.md</code>
+  &middot; seven atlases in <code>p826_atlas.json</code> &middot; the
+  universe in <code>apps/core/scripts/research/p826/universe.py</code>.</div>
+  <div>No numpy, scipy, pandas or sklearn.</div>
+</footer>
+</div>

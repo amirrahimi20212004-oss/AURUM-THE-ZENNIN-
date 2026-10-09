@@ -70,8 +70,14 @@ def test_feature_view_feature_vector_reassembles_all_entries() -> None:
     _run_engine(instrument, start, evaluation_time)
 
     view = build_feature_view(evaluation_time=evaluation_time)
-    vector = view.feature_vector(instrument=instrument, vector_schema_version="fv-v1")
+    # `fv-v4` and 13 entries are `intelligence.engine`'s own current
+    # FEATURE_VECTOR_SCHEMA_VERSION and its 13 distinct feature_ids. Both
+    # literals here had gone stale: the schema version was last bumped
+    # fv-v3 -> fv-v4 by c6bb8f0, which updated thirteen other files but
+    # missed this one, and the entry count predates the feature set
+    # growing to its current size.
+    vector = view.feature_vector(instrument=instrument, vector_schema_version="fv-v4")
     assert vector is not None
     assert vector.instrument == instrument
     assert vector.evaluation_time == evaluation_time
-    assert len(vector.entries) == 10
+    assert len(vector.entries) == 13

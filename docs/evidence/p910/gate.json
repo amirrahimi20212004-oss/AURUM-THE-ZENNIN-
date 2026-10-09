@@ -1,0 +1,43 @@
+{
+ "conditions": {
+  "1 rules verified, simulator reproduced": {
+   "status": "UNKNOWN",
+   "evidence": "P909 JSON reproduced bit-exact: True; non-decisive rule UNKNOWNs: ['payout cycle after the first reward (engine: 10 trading days; official page states only the first request at day 14)', 'whether the 50% Best Day rule gates rewards on the funded FTMO Account (engine: no; sensitivity run in 06)', 'review/denial probability at a given risk (engine: P906 JUDGEMENT table)']",
+   "missing": "measurement"
+  },
+  "2 costs measured": {
+   "status": "NOT MET",
+   "evidence": "commission and swap rates PUBLISHED (25 instruments); spread, slippage, charged swap and fills UNOBSERVED (free trial not accessible from this environment)",
+   "missing": "measurement"
+  },
+  "3 validated positive net expectancy (holdout)": {
+   "status": "NOT MET",
+   "evidence": "no specified strategy exists; P834 +0.0014 R (t 0.36); P904 0/7 mechanisms; Phase 3 replay BLOCKED",
+   "missing": "edge"
+  },
+  "4 drawdown distribution compatible with 3%/10% limits": {
+   "status": "UNKNOWN",
+   "evidence": "no strategy return distribution exists to test",
+   "missing": "edge"
+  },
+  "5 positive EV under conservative assumptions incl. failed attempts": {
+   "status": "NOT MET",
+   "evidence": "at net edge -0.10 R the best risk level still loses (worst-case row EV $-579); net edge cannot be bounded above -0.10 R while spread is unobserved and no gross edge exists",
+   "missing": "edge"
+  },
+  "6 affordable without assuming future profits": {
+   "status": "UNKNOWN",
+   "evidence": "available capital not stated; P909 starts from GBP 0; ticket EUR 499 (~$560 at today's EUR/USD)",
+   "missing": null
+  },
+  "7 no prohibited conduct": {
+   "status": "MET",
+   "evidence": "one ticket, constant risk <= 1.4% of initial balance, within FTMO's 1-1.5% 'maximum recommended'; no rolling or stacking",
+   "missing": null
+  }
+ },
+ "decision": "NO PURCHASE / INSUFFICIENT EVIDENCE",
+ "direction": "RESEARCH EDGE",
+ "blocking_edge": 3,
+ "blocking_measurement": 2
+}

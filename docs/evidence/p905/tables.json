@@ -1,0 +1,4550 @@
+{
+ "geometry": [
+  {
+   "key": "ftmo_2step_100k",
+   "firm": "FTMO",
+   "product": "2-Step 100K",
+   "model": "two_step",
+   "market": "cfd",
+   "size": 100000,
+   "fee": 540,
+   "monthly": false,
+   "reset": 540,
+   "activation": 0,
+   "target": "10% / 5%",
+   "min_days": [
+    4,
+    4
+   ],
+   "eval_dd": 0.1,
+   "eval_kind": "static",
+   "eval_daily": 0.05,
+   "eval_consistency": null,
+   "eval_max_days": null,
+   "f_dd": 0.1,
+   "f_kind": "static",
+   "f_daily": 0.05,
+   "f_consistency": null,
+   "first_days": 10,
+   "cycle_days": 10,
+   "win_days": 0,
+   "buffer": 0,
+   "gate": 0.0,
+   "pay_cap": null,
+   "min_wd": 0,
+   "split": 0.8,
+   "refund": true,
+   "overnight": true,
+   "news": "restricted on standard funded accounts (P800)",
+   "max_pos": "",
+   "scaling": "+25% size every 4 months with 10% net profit and 2 rewards",
+   "grades": {
+    "targets": "OFFICIAL",
+    "dd": "OFFICIAL",
+    "daily": "OFFICIAL",
+    "min_days": "OFFICIAL",
+    "fee": "P800 (unverified EUR->USD)",
+    "split": "P800 (80%; scaling page states 90% for 2-Step)",
+    "payout_cycle": "P800 (14 calendar days, then bi-weekly)",
+    "scaling": "OFFICIAL"
+   },
+   "sources": [
+    "https://ftmo.com/en/trading-objectives/",
+    "https://ftmo.com/en/reward-growth-and-scaling-plan/"
+   ]
+  },
+  {
+   "key": "ftmo_1step_100k",
+   "firm": "FTMO",
+   "product": "1-Step 100K",
+   "model": "one_step",
+   "market": "cfd",
+   "size": 100000,
+   "fee": 580,
+   "monthly": false,
+   "reset": 580,
+   "activation": 0,
+   "target": "10%",
+   "min_days": [
+    0
+   ],
+   "eval_dd": 0.1,
+   "eval_kind": "eod_lock",
+   "eval_daily": 0.03,
+   "eval_consistency": 0.5,
+   "eval_max_days": null,
+   "f_dd": 0.1,
+   "f_kind": "eod_lock",
+   "f_daily": 0.03,
+   "f_consistency": null,
+   "first_days": 10,
+   "cycle_days": 10,
+   "win_days": 0,
+   "buffer": 0,
+   "gate": 0.0,
+   "pay_cap": null,
+   "min_wd": 0,
+   "split": 0.9,
+   "refund": true,
+   "overnight": true,
+   "news": "allowed",
+   "max_pos": "",
+   "scaling": "",
+   "grades": {
+    "target": "OFFICIAL",
+    "daily 3% of prior close": "OFFICIAL",
+    "max loss 10% EOD trailing": "OFFICIAL",
+    "trail locks at start": "ASSUMED",
+    "best-day 50% (not a breach)": "OFFICIAL",
+    "fee EUR499 ~ $580": "AGGREGATOR",
+    "split 90%": "AGGREGATOR",
+    "min days": "ASSUMED (none found)",
+    "payout cycle bi-weekly": "AGGREGATOR"
+   },
+   "sources": [
+    "https://ftmo.com/en/trading-objectives/",
+    "aggregators (traderspost, proptradingvibes, propfirmmap, fundedtrading.com), 2026"
+   ]
+  },
+  {
+   "key": "topstep_50k",
+   "firm": "Topstep",
+   "product": "50K Combine -> XFA",
+   "model": "one_step",
+   "market": "futures",
+   "size": 50000,
+   "fee": 49,
+   "monthly": true,
+   "reset": 49,
+   "activation": 149,
+   "target": "6%",
+   "min_days": [
+    2
+   ],
+   "eval_dd": 0.04,
+   "eval_kind": "eod_lock",
+   "eval_daily": null,
+   "eval_consistency": 0.5,
+   "eval_max_days": null,
+   "f_dd": 0.04,
+   "f_kind": "eod_lock",
+   "f_daily": null,
+   "f_consistency": null,
+   "first_days": 5,
+   "cycle_days": 5,
+   "win_days": 5,
+   "buffer": 0,
+   "gate": 0.0,
+   "pay_cap": 5000,
+   "min_wd": 125,
+   "split": 0.9,
+   "refund": false,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "5 active XFAs; flat by 15:10 CT",
+   "scaling": "",
+   "grades": {
+    "XFA max loss / lock / payout policy": "OFFICIAL",
+    "combine price $49/mo + $149 activation": "AGGREGATOR",
+    "target $3,000, $2,000 EOD, 50% consistency": "AGGREGATOR",
+    "daily limit none on TopstepX": "AGGREGATOR",
+    "min_wd": "ASSUMED"
+   },
+   "sources": [
+    "https://www.topstep.com/express-funded-account-rules",
+    "aggregators (traderspost, proptradingvibes, propfirmmap, fundedtrading.com), 2026"
+   ]
+  },
+  {
+   "key": "topstep_100k",
+   "firm": "Topstep",
+   "product": "100K Combine -> XFA",
+   "model": "one_step",
+   "market": "futures",
+   "size": 100000,
+   "fee": 99,
+   "monthly": true,
+   "reset": 99,
+   "activation": 149,
+   "target": "6%",
+   "min_days": [
+    2
+   ],
+   "eval_dd": 0.03,
+   "eval_kind": "eod_lock",
+   "eval_daily": null,
+   "eval_consistency": 0.5,
+   "eval_max_days": null,
+   "f_dd": 0.03,
+   "f_kind": "eod_lock",
+   "f_daily": null,
+   "f_consistency": null,
+   "first_days": 5,
+   "cycle_days": 5,
+   "win_days": 5,
+   "buffer": 0,
+   "gate": 0.0,
+   "pay_cap": 5000,
+   "min_wd": 125,
+   "split": 0.9,
+   "refund": false,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "",
+   "scaling": "",
+   "grades": {
+    "XFA rules": "OFFICIAL",
+    "combine": "P800",
+    "consistency 50% (P800 had 55%)": "AGGREGATOR"
+   },
+   "sources": [
+    "https://www.topstep.com/express-funded-account-rules",
+    "p800/firms.py"
+   ]
+  },
+  {
+   "key": "apex_50k_eod",
+   "firm": "Apex",
+   "product": "50K EOD (4.0)",
+   "model": "one_step",
+   "market": "futures",
+   "size": 50000,
+   "fee": 197,
+   "monthly": false,
+   "reset": 197,
+   "activation": 99,
+   "target": "6%",
+   "min_days": [
+    0
+   ],
+   "eval_dd": 0.05,
+   "eval_kind": "eod",
+   "eval_daily": null,
+   "eval_consistency": null,
+   "eval_max_days": 21,
+   "f_dd": 0.05,
+   "f_kind": "eod_lock",
+   "f_daily": null,
+   "f_consistency": 0.5,
+   "first_days": 5,
+   "cycle_days": 5,
+   "win_days": 5,
+   "buffer": 2600,
+   "gate": 0.0,
+   "pay_cap": 2000,
+   "min_wd": 500,
+   "split": 1.0,
+   "refund": false,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "",
+   "scaling": "",
+   "grades": {
+    "everything": "AGGREGATOR (official pages return 403; sources disagree on dd $2,000 vs $2,500, consistency 30% vs 50%, cycle 5 vs 8 days)",
+    "pay_cap": "ASSUMED",
+    "30-day limit": "AGGREGATOR"
+   },
+   "sources": [
+    "aggregators (traderspost, proptradingvibes, propfirmmap, fundedtrading.com), 2026"
+   ]
+  },
+  {
+   "key": "apex_50k_intra",
+   "firm": "Apex",
+   "product": "50K Intraday",
+   "model": "one_step",
+   "market": "futures",
+   "size": 50000,
+   "fee": 147,
+   "monthly": false,
+   "reset": 147,
+   "activation": 79,
+   "target": "6%",
+   "min_days": [
+    0
+   ],
+   "eval_dd": 0.05,
+   "eval_kind": "intra",
+   "eval_daily": null,
+   "eval_consistency": null,
+   "eval_max_days": 21,
+   "f_dd": 0.05,
+   "f_kind": "intra_lock",
+   "f_daily": null,
+   "f_consistency": 0.5,
+   "first_days": 5,
+   "cycle_days": 5,
+   "win_days": 5,
+   "buffer": 2600,
+   "gate": 0.0,
+   "pay_cap": 2000,
+   "min_wd": 500,
+   "split": 1.0,
+   "refund": false,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "",
+   "scaling": "",
+   "grades": {
+    "everything": "AGGREGATOR",
+    "pay_cap": "ASSUMED"
+   },
+   "sources": [
+    "aggregators (traderspost, proptradingvibes, propfirmmap, fundedtrading.com), 2026",
+    "p800/firms.py"
+   ]
+  },
+  {
+   "key": "mffu_rapid_50k",
+   "firm": "MyFundedFutures",
+   "product": "Rapid 50K",
+   "model": "one_step",
+   "market": "futures",
+   "size": 50000,
+   "fee": 104.5,
+   "monthly": true,
+   "reset": 104.5,
+   "activation": 0,
+   "target": "6%",
+   "min_days": [
+    2
+   ],
+   "eval_dd": 0.04,
+   "eval_kind": "eod_lock",
+   "eval_daily": null,
+   "eval_consistency": 0.5,
+   "eval_max_days": null,
+   "f_dd": 0.04,
+   "f_kind": "intra_lock",
+   "f_daily": null,
+   "f_consistency": null,
+   "first_days": 1,
+   "cycle_days": 1,
+   "win_days": 0,
+   "buffer": 2100,
+   "gate": 0.0,
+   "pay_cap": null,
+   "min_wd": 500,
+   "split": 0.9,
+   "refund": false,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "",
+   "scaling": "",
+   "grades": {
+    "structure, $0 activation, 50% eval consistency, 24h payouts, $500 min": "AGGREGATOR",
+    "buffer $2,100": "P800",
+    "fee $104.50 (P800 $63)": "AGGREGATOR"
+   },
+   "sources": [
+    "aggregators (traderspost, proptradingvibes, propfirmmap, fundedtrading.com), 2026",
+    "p800/firms.py"
+   ]
+  },
+  {
+   "key": "fn_rapid_50k",
+   "firm": "FundedNext",
+   "product": "Futures Rapid 50K",
+   "model": "one_step",
+   "market": "futures",
+   "size": 50000,
+   "fee": 79.99,
+   "monthly": false,
+   "reset": 79.99,
+   "activation": 0,
+   "target": "6%",
+   "min_days": [
+    0
+   ],
+   "eval_dd": 0.04,
+   "eval_kind": "eod_lock",
+   "eval_daily": null,
+   "eval_consistency": null,
+   "eval_max_days": null,
+   "f_dd": 0.04,
+   "f_kind": "eod_lock",
+   "f_daily": null,
+   "f_consistency": 0.4,
+   "first_days": 3,
+   "cycle_days": 3,
+   "win_days": 0,
+   "buffer": 0,
+   "gate": 250,
+   "pay_cap": 1500,
+   "min_wd": 250,
+   "split": 0.9,
+   "refund": false,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "",
+   "scaling": "",
+   "grades": {
+    "no eval consistency, no min days, 90%, $1,500 cap, 3-day cycle, $250 min": "OFFICIAL",
+    "target / dd / fee": "P800",
+    "funded consistency 40%": "ASSUMED (P900 swept 40-50%)"
+   },
+   "sources": [
+    "https://fundednext.com/futures",
+    "p800/firms.py"
+   ]
+  },
+  {
+   "key": "fn_flex_50k",
+   "firm": "FundedNext",
+   "product": "Futures Flex 50K",
+   "model": "one_step",
+   "market": "futures",
+   "size": 50000,
+   "fee": 69.99,
+   "monthly": false,
+   "reset": 77.99,
+   "activation": 0,
+   "target": "5%",
+   "min_days": [
+    0
+   ],
+   "eval_dd": 0.03,
+   "eval_kind": "eod_lock",
+   "eval_daily": null,
+   "eval_consistency": 0.4,
+   "eval_max_days": null,
+   "f_dd": 0.03,
+   "f_kind": "eod_lock",
+   "f_daily": null,
+   "f_consistency": null,
+   "first_days": 5,
+   "cycle_days": 5,
+   "win_days": 0,
+   "buffer": 0,
+   "gate": 0.0,
+   "pay_cap": 1500,
+   "min_wd": 250,
+   "split": 0.95,
+   "refund": false,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "3 minis / 30 micros",
+   "scaling": "",
+   "grades": {
+    "price, target, EOD max loss, no daily, 40% challenge consistency, none funded, reset, 5 days, $1,500, 95%": "OFFICIAL",
+    "trail locks at start": "ASSUMED"
+   },
+   "sources": [
+    "https://fundednext.com/futures"
+   ]
+  },
+  {
+   "key": "etf_50k_intra",
+   "firm": "Elite Trader Funding",
+   "product": "50K 1-Step",
+   "model": "one_step",
+   "market": "futures",
+   "size": 50000,
+   "fee": 165,
+   "monthly": true,
+   "reset": 87,
+   "activation": 177,
+   "target": "6%",
+   "min_days": [
+    0
+   ],
+   "eval_dd": 0.04,
+   "eval_kind": "intra",
+   "eval_daily": null,
+   "eval_consistency": null,
+   "eval_max_days": null,
+   "f_dd": 0.04,
+   "f_kind": "intra_lock",
+   "f_daily": null,
+   "f_consistency": null,
+   "first_days": 8,
+   "cycle_days": 8,
+   "win_days": 0,
+   "buffer": 2100,
+   "gate": 0.0,
+   "pay_cap": null,
+   "min_wd": 500,
+   "split": 1.0,
+   "refund": false,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "8 minis",
+   "scaling": "",
+   "grades": {
+    "price, target, dd, reset, activation, split": "AGGREGATOR",
+    "funded payout gate": "ASSUMED (Apex-like)"
+   },
+   "sources": [
+    "aggregators (traderspost, proptradingvibes, propfirmmap, fundedtrading.com), 2026"
+   ]
+  },
+  {
+   "key": "tradeify_50k",
+   "firm": "Tradeify",
+   "product": "Growth 50K",
+   "model": "one_step",
+   "market": "futures",
+   "size": 50000,
+   "fee": 80,
+   "monthly": false,
+   "reset": 80,
+   "activation": 0,
+   "target": "6%",
+   "min_days": [
+    0
+   ],
+   "eval_dd": 0.04,
+   "eval_kind": "eod_lock",
+   "eval_daily": null,
+   "eval_consistency": null,
+   "eval_max_days": null,
+   "f_dd": 0.04,
+   "f_kind": "eod_lock",
+   "f_daily": null,
+   "f_consistency": null,
+   "first_days": 5,
+   "cycle_days": 5,
+   "win_days": 0,
+   "buffer": 2100,
+   "gate": 0.0,
+   "pay_cap": null,
+   "min_wd": 500,
+   "split": 0.9,
+   "refund": false,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "",
+   "scaling": "",
+   "grades": {
+    "everything": "P800 UNVERIFIED (official page served template placeholders on 2026-10-08)"
+   },
+   "sources": [
+    "p800/firms.py"
+   ]
+  },
+  {
+   "key": "fn_stellar_instant_20k",
+   "firm": "FundedNext",
+   "product": "Stellar Instant 20K (CFD)",
+   "model": "instant",
+   "market": "cfd",
+   "size": 20000,
+   "fee": 480,
+   "monthly": false,
+   "reset": 480,
+   "activation": 0,
+   "target": "none",
+   "min_days": [],
+   "eval_dd": null,
+   "eval_kind": null,
+   "eval_daily": null,
+   "eval_consistency": null,
+   "eval_max_days": null,
+   "f_dd": 0.06,
+   "f_kind": "eod",
+   "f_daily": null,
+   "f_consistency": null,
+   "first_days": 0,
+   "cycle_days": 0,
+   "win_days": 0,
+   "buffer": 0,
+   "gate": 1000,
+   "pay_cap": null,
+   "min_wd": 0,
+   "split": 0.7,
+   "refund": false,
+   "overnight": true,
+   "news": "allowed",
+   "max_pos": "",
+   "scaling": "",
+   "grades": {
+    "6% trailing, no daily, 5% growth before reward, 70% split, no consistency, no min days": "AGGREGATOR",
+    "price at 20K": "ASSUMED (only the smallest size's $59.99 was found; $480 scales it at ~2.4% of size)",
+    "trail never locks": "AGGREGATOR"
+   },
+   "sources": [
+    "aggregators (traderspost, proptradingvibes, propfirmmap, fundedtrading.com), 2026"
+   ]
+  },
+  {
+   "key": "instant_futures_50k",
+   "firm": "(archetype)",
+   "product": "Instant futures 50K",
+   "model": "instant",
+   "market": "futures",
+   "size": 50000,
+   "fee": 400,
+   "monthly": false,
+   "reset": 400,
+   "activation": 0,
+   "target": "none",
+   "min_days": [],
+   "eval_dd": null,
+   "eval_kind": null,
+   "eval_daily": null,
+   "eval_consistency": null,
+   "eval_max_days": null,
+   "f_dd": 0.04,
+   "f_kind": "eod_lock",
+   "f_daily": null,
+   "f_consistency": 0.4,
+   "first_days": 5,
+   "cycle_days": 5,
+   "win_days": 0,
+   "buffer": 0,
+   "gate": 500,
+   "pay_cap": 1500,
+   "min_wd": 250,
+   "split": 0.9,
+   "refund": false,
+   "overnight": false,
+   "news": "allowed",
+   "max_pos": "",
+   "scaling": "",
+   "grades": {
+    "everything": "ASSUMED -- a synthetic composite of the named instant futures products (FundedNext Direct, Tradeify Lightning) whose prices could not be read"
+   },
+   "sources": [
+    "https://fundednext.com/futures"
+   ]
+  }
+ ],
+ "incomplete": [
+  {
+   "firm": "FundedNext",
+   "product": "Futures Bolt 50K",
+   "fee": 99.99,
+   "known": "daily payouts, $1,200 per cycle, last cycle $7,700",
+   "missing": "target, drawdown",
+   "grade": "OFFICIAL (partial)"
+  },
+  {
+   "firm": "FundedNext",
+   "product": "Futures Legacy 25K",
+   "fee": 79.99,
+   "known": "up to $6,000 per cycle on 50K/100K, 5 benchmark days",
+   "missing": "target, drawdown",
+   "grade": "OFFICIAL (partial)"
+  },
+  {
+   "firm": "FundedNext",
+   "product": "Futures Direct 50K (instant)",
+   "fee": null,
+   "known": "no target, EOD trailing, 90% split",
+   "missing": "price, drawdown",
+   "grade": "OFFICIAL (partial)"
+  },
+  {
+   "firm": "Tradeify",
+   "product": "Lightning (instant), Select",
+   "fee": null,
+   "known": "named only",
+   "missing": "everything",
+   "grade": "UNVERIFIED"
+  },
+  {
+   "firm": "MyFundedFutures",
+   "product": "Builder, Pro, Rapid EOD",
+   "fee": null,
+   "known": "named by July-Sept 2026 aggregators",
+   "missing": "everything",
+   "grade": "AGGREGATOR"
+  }
+ ],
+ "ranking": [
+  {
+   "key": "fn_rapid_50k",
+   "edge": "e0.0",
+   "ecav": {
+    "ecav": 2356.4725935714087,
+    "ecav_se": 23.968435564146624,
+    "p_pass": 0.9775,
+    "p_pay90": 0.5329,
+    "p_pay": 0.8995,
+    "t_first_med": 53,
+    "income": 3265.678928571436,
+    "fees": 909.2063349999853,
+    "eff": 3.5917907771413504,
+    "payouts_yr": 3.8964,
+    "survival": 0.633534975435313,
+    "p_loss": 0.2056,
+    "net_p10": -799.9,
+    "net_p90": 5709.395714285719,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 1388.8880479997244,
+    "ecav_se": 23.49239236989542,
+    "p_pass": 0.9743,
+    "p_pay90": 0.5664,
+    "p_pay": 0.7552,
+    "t_first_med": 41,
+    "income": 2345.1525,
+    "fees": 956.2644520000156,
+    "eff": 2.4524099950543405,
+    "payouts_yr": 1.9116,
+    "survival": 0.43320258047784227,
+    "p_loss": 0.2971,
+    "net_p10": -959.88,
+    "net_p90": 4440.12,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.5,
+    "n": 3
+   },
+   "ref": {
+    "ecav": 573.4845739999691,
+    "ecav_se": 13.577355839719996,
+    "p_pass": 0.6916,
+    "p_pay90": 0.07,
+    "p_pay": 0.4997,
+    "t_first_med": 130,
+    "eff": 2.626685428295399,
+    "survival": 0.6512289485662267,
+    "payouts_yr": 1.3719
+   },
+   "dominated_by": []
+  },
+  {
+   "key": "ftmo_2step_100k",
+   "edge": "e0.0",
+   "ecav": {
+    "ecav": 2180.2206666666707,
+    "ecav_se": 87.26623037300938,
+    "p_pass": 0.4864,
+    "p_pay90": 0.0541,
+    "p_pay": 0.1751,
+    "t_first_med": 85,
+    "income": 2720.2206666666716,
+    "fees": 540.0,
+    "eff": 5.037445679012355,
+    "payouts_yr": 0.4062,
+    "survival": 0.5516698172652804,
+    "p_loss": 0.8249,
+    "net_p10": -540.0,
+    "net_p90": 6666.666666666672,
+    "k_eval": 12,
+    "k_funded": 4,
+    "w": 0.3,
+    "n": 1
+   },
+   "p_pay90": {
+    "ecav": 1745.8386666666631,
+    "ecav_se": 48.27627040900812,
+    "p_pass": 0.506,
+    "p_pay90": 0.239,
+    "p_pay": 0.2818,
+    "t_first_med": 36,
+    "income": 2285.83866666667,
+    "fees": 540.0,
+    "eff": 4.233034567901241,
+    "payouts_yr": 1.6417,
+    "survival": 0.8554948391013965,
+    "p_loss": 0.7182,
+    "net_p10": -540.0,
+    "net_p90": 8666.666666666668,
+    "k_eval": 4,
+    "k_funded": 12,
+    "w": 0.5,
+    "n": 1
+   },
+   "ref": {
+    "ecav": 1927.382,
+    "ecav_se": 56.757943770238725,
+    "p_pass": 0.4992,
+    "p_pay90": 0.0658,
+    "p_pay": 0.2633,
+    "t_first_med": 91,
+    "eff": 4.569225925925926,
+    "survival": 0.7954682779456194,
+    "payouts_yr": 1.1524
+   },
+   "dominated_by": [
+    "fn_rapid_50k"
+   ]
+  },
+  {
+   "key": "ftmo_1step_100k",
+   "edge": "e0.0",
+   "ecav": {
+    "ecav": 2137.385,
+    "ecav_se": 50.479149117499,
+    "p_pass": 0.4154,
+    "p_pay90": 0.3321,
+    "p_pay": 0.357,
+    "t_first_med": 24,
+    "income": 2717.385,
+    "fees": 580.0,
+    "eff": 4.685146551724138,
+    "payouts_yr": 1.6704,
+    "survival": 0.8594126143476167,
+    "p_loss": 0.643,
+    "net_p10": -580.0,
+    "net_p90": 9000.0,
+    "k_eval": 4,
+    "k_funded": 12,
+    "w": 0.5,
+    "n": 1
+   },
+   "p_pay90": {
+    "ecav": 2137.385,
+    "ecav_se": 50.479149117499,
+    "p_pass": 0.4154,
+    "p_pay90": 0.3321,
+    "p_pay": 0.357,
+    "t_first_med": 24,
+    "income": 2717.385,
+    "fees": 580.0,
+    "eff": 4.685146551724138,
+    "payouts_yr": 1.6704,
+    "survival": 0.8594126143476167,
+    "p_loss": 0.643,
+    "net_p10": -580.0,
+    "net_p90": 9000.0,
+    "k_eval": 4,
+    "k_funded": 12,
+    "w": 0.5,
+    "n": 1
+   },
+   "ref": {
+    "ecav": 1692.785,
+    "ecav_se": 43.990063957101974,
+    "p_pass": 0.3996,
+    "p_pay90": 0.1978,
+    "p_pay": 0.312,
+    "t_first_med": 53,
+    "eff": 3.918594827586207,
+    "survival": 0.7807807807807807,
+    "payouts_yr": 0.8682
+   },
+   "dominated_by": []
+  },
+  {
+   "key": "tradeify_50k",
+   "edge": "e0.0",
+   "ecav": {
+    "ecav": 1870.725,
+    "ecav_se": 43.090749792842246,
+    "p_pass": 0.9727,
+    "p_pay90": 0.3815,
+    "p_pay": 0.5521,
+    "t_first_med": 45,
+    "income": 2830.725,
+    "fees": 960.0,
+    "eff": 2.948671875,
+    "payouts_yr": 1.3924,
+    "survival": 0.2435589035892891,
+    "p_loss": 0.523,
+    "net_p10": -960.0,
+    "net_p90": 7650.000000000002,
+    "k_eval": 6,
+    "k_funded": 4,
+    "w": 0.3,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 1815.381,
+    "ecav_se": 42.721532795773285,
+    "p_pass": 0.9717,
+    "p_pay90": 0.5446,
+    "p_pay": 0.5458,
+    "t_first_med": 22,
+    "income": 2775.381,
+    "fees": 960.0,
+    "eff": 2.891021875,
+    "payouts_yr": 1.3673,
+    "survival": 0.24568685951485278,
+    "p_loss": 0.5309,
+    "net_p10": -960.0,
+    "net_p90": 7649.999999999998,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.3,
+    "n": 3
+   },
+   "ref": {
+    "ecav": -26.66600000000003,
+    "ecav_se": 9.17648133684005,
+    "p_pass": 0.6916,
+    "p_pay90": 0.004,
+    "p_pay": 0.1788,
+    "t_first_med": 164,
+    "eff": 0.9197850989074456,
+    "survival": 0.21491646778042958,
+    "payouts_yr": 0.4672
+   },
+   "dominated_by": []
+  },
+  {
+   "key": "fn_flex_50k",
+   "edge": "e0.0",
+   "ecav": {
+    "ecav": 1757.635310571447,
+    "ecav_se": 19.007408261168468,
+    "p_pass": 0.9631,
+    "p_pay90": 0.628,
+    "p_pay": 0.9205,
+    "t_first_med": 45,
+    "income": 2672.2058035714213,
+    "fees": 914.5704930000184,
+    "eff": 2.9218150203008655,
+    "payouts_yr": 6.4637,
+    "survival": 0.7510865408017802,
+    "p_loss": 0.1987,
+    "net_p10": -641.6199999999999,
+    "net_p90": 4379.32642857143,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 1400.147231500246,
+    "ecav_se": 18.982264778406368,
+    "p_pass": 0.949,
+    "p_pay90": 0.7395,
+    "p_pay": 0.8933,
+    "t_first_med": 33,
+    "income": 2380.3734375000004,
+    "fees": 980.2262059999686,
+    "eff": 2.4283919598657175,
+    "payouts_yr": 4.72,
+    "survival": 0.7350058384345919,
+    "p_loss": 0.2732,
+    "net_p10": -927.88,
+    "net_p90": 4021.630000000001,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.3,
+    "n": 1
+   },
+   "ref": {
+    "ecav": 253.5860955000082,
+    "ecav_se": 9.463728171026151,
+    "p_pass": 0.5779,
+    "p_pay90": 0.0417,
+    "p_pay": 0.4378,
+    "t_first_med": 138,
+    "eff": 1.7967284645470971,
+    "survival": 0.7109595135696277,
+    "payouts_yr": 1.3521
+   },
+   "dominated_by": []
+  },
+  {
+   "key": "topstep_50k",
+   "edge": "e0.0",
+   "ecav": {
+    "ecav": 1633.7883824501037,
+    "ecav_se": 20.35428294035942,
+    "p_pass": 0.9988,
+    "p_pay90": 0.7348,
+    "p_pay": 0.9485,
+    "t_first_med": 36,
+    "income": 2588.6073824501036,
+    "fees": 954.819,
+    "eff": 2.7110974775848655,
+    "payouts_yr": 6.4905,
+    "survival": 0.6355371369827808,
+    "p_loss": 0.2466,
+    "net_p10": -635.0,
+    "net_p90": 4503.40625,
+    "k_eval": 4,
+    "k_funded": 12,
+    "w": 0.5,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 1345.246217037201,
+    "ecav_se": 19.767661006912043,
+    "p_pass": 0.9938,
+    "p_pay90": 0.7671,
+    "p_pay": 0.9192,
+    "t_first_med": 33,
+    "income": 2306.032717037201,
+    "fees": 960.7865,
+    "eff": 2.400151039837884,
+    "payouts_yr": 5.7728,
+    "survival": 0.6336500797910924,
+    "p_loss": 0.3008,
+    "net_p10": -831.9999999999999,
+    "net_p90": 4122.59375,
+    "k_eval": 3,
+    "k_funded": 12,
+    "w": 0.5,
+    "n": 3
+   },
+   "ref": {
+    "ecav": 11.78301526428461,
+    "ecav_se": 11.521871688575581,
+    "p_pass": 0.6853,
+    "p_pay90": 0.0798,
+    "p_pay": 0.5531,
+    "t_first_med": 129,
+    "eff": 1.016144704020927,
+    "survival": 0.7447105324343176,
+    "payouts_yr": 2.182
+   },
+   "dominated_by": []
+  },
+  {
+   "key": "instant_futures_50k",
+   "edge": "e0.0",
+   "ecav": {
+    "ecav": 1607.4678571428317,
+    "ecav_se": 19.044414863494325,
+    "p_pass": 1.0,
+    "p_pay90": 0.9115,
+    "p_pay": 0.9174,
+    "t_first_med": 10,
+    "income": 2407.4678571428803,
+    "fees": 800.0,
+    "eff": 3.0093348214286006,
+    "payouts_yr": 3.6481,
+    "survival": 0.7123,
+    "p_loss": 0.196,
+    "net_p10": -285.71428571428544,
+    "net_p90": 4150.000000000003,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.7,
+    "n": 1
+   },
+   "p_pay90": {
+    "ecav": 1607.4678571428317,
+    "ecav_se": 19.044414863494325,
+    "p_pass": 1.0,
+    "p_pay90": 0.9115,
+    "p_pay": 0.9174,
+    "t_first_med": 10,
+    "income": 2407.4678571428803,
+    "fees": 800.0,
+    "eff": 3.0093348214286006,
+    "payouts_yr": 3.6481,
+    "survival": 0.7123,
+    "p_loss": 0.196,
+    "net_p10": -285.71428571428544,
+    "net_p90": 4150.000000000003,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.7,
+    "n": 1
+   },
+   "ref": {
+    "ecav": 1640.415,
+    "ecav_se": 19.04976809948157,
+    "p_pass": 1.0,
+    "p_pay90": 0.8362,
+    "p_pay": 0.9093,
+    "t_first_med": 17,
+    "eff": 3.0510315078769694,
+    "survival": 0.6964741185296324,
+    "payouts_yr": 3.4962
+   },
+   "dominated_by": []
+  },
+  {
+   "key": "topstep_100k",
+   "edge": "e0.0",
+   "ecav": {
+    "ecav": 1101.1833219085693,
+    "ecav_se": 24.38565615035348,
+    "p_pass": 0.9141,
+    "p_pay90": 0.7018,
+    "p_pay": 0.7375,
+    "t_first_med": 27,
+    "income": 2060.9097219085693,
+    "fees": 959.7264,
+    "eff": 2.1473929673171117,
+    "payouts_yr": 3.576,
+    "survival": 0.6458320703243408,
+    "p_loss": 0.4462,
+    "net_p10": -990.0,
+    "net_p90": 4421.96484375,
+    "k_eval": 3,
+    "k_funded": 12,
+    "w": 0.5,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 1101.1833219085693,
+    "ecav_se": 24.38565615035348,
+    "p_pass": 0.9141,
+    "p_pay90": 0.7018,
+    "p_pay": 0.7375,
+    "t_first_med": 27,
+    "income": 2060.9097219085693,
+    "fees": 959.7264,
+    "eff": 2.1473929673171117,
+    "payouts_yr": 3.576,
+    "survival": 0.6458320703243408,
+    "p_loss": 0.4462,
+    "net_p10": -990.0,
+    "net_p90": 4421.96484375,
+    "k_eval": 3,
+    "k_funded": 12,
+    "w": 0.5,
+    "n": 3
+   },
+   "ref": {
+    "ecav": -534.7318614731788,
+    "ecav_se": 11.958914517071912,
+    "p_pass": 0.362,
+    "p_pay90": 0.0224,
+    "p_pay": 0.2219,
+    "t_first_med": 113,
+    "eff": 0.44915515564670516,
+    "survival": 0.6031914893617021,
+    "payouts_yr": 0.8464
+   },
+   "dominated_by": [
+    "instant_futures_50k"
+   ]
+  },
+  {
+   "key": "mffu_rapid_50k",
+   "edge": "e0.0",
+   "ecav": {
+    "ecav": 1029.849,
+    "ecav_se": 29.895637871374237,
+    "p_pass": 0.9435,
+    "p_pay90": 0.4822,
+    "p_pay": 0.5277,
+    "t_first_med": 32,
+    "income": 1970.349,
+    "fees": 940.5,
+    "eff": 2.0950015948963316,
+    "payouts_yr": 2.2254,
+    "survival": 0.2901129943502825,
+    "p_loss": 0.5413,
+    "net_p10": -940.5,
+    "net_p90": 4969.5,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.3,
+    "n": 1
+   },
+   "p_pay90": {
+    "ecav": 1029.849,
+    "ecav_se": 29.895637871374237,
+    "p_pass": 0.9435,
+    "p_pay90": 0.4822,
+    "p_pay": 0.5277,
+    "t_first_med": 32,
+    "income": 1970.349,
+    "fees": 940.5,
+    "eff": 2.0950015948963316,
+    "payouts_yr": 2.2254,
+    "survival": 0.2901129943502825,
+    "p_loss": 0.5413,
+    "net_p10": -940.5,
+    "net_p90": 4969.5,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.3,
+    "n": 1
+   },
+   "ref": {
+    "ecav": -610.7829,
+    "ecav_se": 9.341899920047357,
+    "p_pass": 0.5205,
+    "p_pay90": 0.0037,
+    "p_pay": 0.1608,
+    "t_first_med": 157,
+    "eff": 0.32243485657747467,
+    "survival": 0.2666227781435155,
+    "payouts_yr": 0.4522
+   },
+   "dominated_by": [
+    "topstep_100k",
+    "instant_futures_50k"
+   ]
+  },
+  {
+   "key": "apex_50k_intra",
+   "edge": "e0.0",
+   "ecav": {
+    "ecav": 763.8822000000002,
+    "ecav_se": 31.712382651153575,
+    "p_pass": 0.9125,
+    "p_pay90": 0.3267,
+    "p_pay": 0.4293,
+    "t_first_med": 43,
+    "income": 1689.7050000000004,
+    "fees": 925.8228,
+    "eff": 1.8250846706302766,
+    "payouts_yr": 1.2243,
+    "survival": 0.2863164900992845,
+    "p_loss": 0.6922,
+    "net_p10": -961.0,
+    "net_p90": 5084.833333333338,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.3,
+    "n": 1
+   },
+   "p_pay90": {
+    "ecav": 642.1138000000078,
+    "ecav_se": 32.798616175017294,
+    "p_pass": 0.9134,
+    "p_pay90": 0.3697,
+    "p_pay": 0.3708,
+    "t_first_med": 25,
+    "income": 1563.5249999999737,
+    "fees": 921.4112,
+    "eff": 1.6968808280168222,
+    "payouts_yr": 0.8909,
+    "survival": 0.2367953839325344,
+    "p_loss": 0.6672,
+    "net_p10": -961.0,
+    "net_p90": 4048.666666666668,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.3,
+    "n": 1
+   },
+   "ref": {
+    "ecav": -759.0706,
+    "ecav_se": 7.632877853011886,
+    "p_pass": 0.1537,
+    "p_pay90": 0.0069,
+    "p_pay": 0.0491,
+    "t_first_med": 119,
+    "eff": 0.14518653020352806,
+    "survival": 0.30312308634415186,
+    "payouts_yr": 0.1815
+   },
+   "dominated_by": [
+    "topstep_50k",
+    "topstep_100k",
+    "mffu_rapid_50k",
+    "instant_futures_50k"
+   ]
+  },
+  {
+   "key": "fn_stellar_instant_20k",
+   "edge": "e0.0",
+   "ecav": {
+    "ecav": 487.81,
+    "ecav_se": 15.409828249226818,
+    "p_pass": 1.0,
+    "p_pay90": 0.7075,
+    "p_pay": 0.7075,
+    "t_first_med": 3,
+    "income": 1447.81,
+    "fees": 960.0,
+    "eff": 1.5081354166666667,
+    "payouts_yr": 1.7848,
+    "survival": 0.45725,
+    "p_loss": 0.5494,
+    "net_p10": -960.0,
+    "net_p90": 2400.0,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.3,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 487.81,
+    "ecav_se": 15.409828249226818,
+    "p_pass": 1.0,
+    "p_pay90": 0.7075,
+    "p_pay": 0.7075,
+    "t_first_med": 3,
+    "income": 1447.81,
+    "fees": 960.0,
+    "eff": 1.5081354166666667,
+    "payouts_yr": 1.7848,
+    "survival": 0.45725,
+    "p_loss": 0.5494,
+    "net_p10": -960.0,
+    "net_p90": 2400.0,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.3,
+    "n": 3
+   },
+   "ref": {
+    "ecav": 134.0235,
+    "ecav_se": 10.855249492247166,
+    "p_pass": 1.0,
+    "p_pay90": 0.4627,
+    "p_pay": 0.6921,
+    "t_first_med": 47,
+    "eff": 1.1408117529880477,
+    "survival": 0.43668364516617075,
+    "payouts_yr": 1.4773
+   },
+   "dominated_by": []
+  },
+  {
+   "key": "apex_50k_eod",
+   "edge": "e0.0",
+   "ecav": {
+    "ecav": 381.8539500000002,
+    "ecav_se": 28.344875669105363,
+    "p_pass": 0.9171,
+    "p_pay90": 0.3356,
+    "p_pay": 0.3366,
+    "t_first_med": 18,
+    "income": 1315.993750000002,
+    "fees": 934.1398,
+    "eff": 1.408776020462892,
+    "payouts_yr": 0.7702,
+    "survival": 0.23992837958818264,
+    "p_loss": 0.7054,
+    "net_p10": -986.0,
+    "net_p90": 3539.0,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.3,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 426.9161444444473,
+    "ecav_se": 28.024151277922048,
+    "p_pass": 0.9133,
+    "p_pay90": 0.3617,
+    "p_pay": 0.3836,
+    "t_first_med": 27,
+    "income": 1361.9244444444353,
+    "fees": 935.0083,
+    "eff": 1.4565907537338816,
+    "payouts_yr": 0.9492,
+    "survival": 0.2791067565848072,
+    "p_loss": 0.7215,
+    "net_p10": -986.0,
+    "net_p90": 3816.777777777779,
+    "k_eval": 3,
+    "k_funded": 12,
+    "w": 0.3,
+    "n": 3
+   },
+   "ref": {
+    "ecav": -879.23305,
+    "ecav_se": 6.791175162096618,
+    "p_pass": 0.1289,
+    "p_pay90": 0.0058,
+    "p_pay": 0.0345,
+    "t_first_med": 99,
+    "eff": 0.09629395778252113,
+    "survival": 0.2605105105105105,
+    "payouts_yr": 0.1331
+   },
+   "dominated_by": [
+    "fn_stellar_instant_20k",
+    "instant_futures_50k"
+   ]
+  },
+  {
+   "key": "etf_50k_intra",
+   "edge": "e0.0",
+   "ecav": {
+    "ecav": 255.83963333333392,
+    "ecav_se": 25.98001179081059,
+    "p_pass": 0.9507,
+    "p_pay90": 0.3367,
+    "p_pay": 0.3371,
+    "t_first_med": 26,
+    "income": 1172.6033333333326,
+    "fees": 916.7637,
+    "eff": 1.2790682411763605,
+    "payouts_yr": 0.7864,
+    "survival": 0.23090408214375158,
+    "p_loss": 0.7514,
+    "net_p10": -945.0,
+    "net_p90": 3291.333333333334,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.3,
+    "n": 1
+   },
+   "p_pay90": {
+    "ecav": 255.83963333333392,
+    "ecav_se": 25.98001179081059,
+    "p_pass": 0.9507,
+    "p_pay90": 0.3367,
+    "p_pay": 0.3371,
+    "t_first_med": 26,
+    "income": 1172.6033333333326,
+    "fees": 916.7637,
+    "eff": 1.2790682411763605,
+    "payouts_yr": 0.7864,
+    "survival": 0.23090408214375158,
+    "p_loss": 0.7514,
+    "net_p10": -945.0,
+    "net_p90": 3291.333333333334,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.3,
+    "n": 1
+   },
+   "ref": {
+    "ecav": -764.6334,
+    "ecav_se": 7.736254343257557,
+    "p_pass": 0.372,
+    "p_pay90": 0.004,
+    "p_pay": 0.0724,
+    "t_first_med": 116,
+    "eff": 0.17394387514673576,
+    "survival": 0.19138250066085116,
+    "payouts_yr": 0.2093
+   },
+   "dominated_by": [
+    "apex_50k_eod",
+    "fn_stellar_instant_20k",
+    "instant_futures_50k"
+   ]
+  },
+  {
+   "key": "ftmo_2step_100k",
+   "edge": "e0.02",
+   "ecav": {
+    "ecav": 5697.579428571427,
+    "ecav_se": 104.29854837263156,
+    "p_pass": 0.6653,
+    "p_pay90": 0.1552,
+    "p_pay": 0.4332,
+    "t_first_med": 78,
+    "income": 6237.579428571417,
+    "fees": 540.0,
+    "eff": 11.551073015872994,
+    "payouts_yr": 2.6699,
+    "survival": 0.8600357355568791,
+    "p_loss": 0.5668,
+    "net_p10": -540.0,
+    "net_p90": 21257.142857142888,
+    "k_eval": 8,
+    "k_funded": 8,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 2423.158000000001,
+    "ecav_se": 58.12260733050828,
+    "p_pass": 0.5356,
+    "p_pay90": 0.2733,
+    "p_pay": 0.3197,
+    "t_first_med": 36,
+    "income": 2963.1579999999926,
+    "fees": 540.0,
+    "eff": 5.487329629629616,
+    "payouts_yr": 2.4856,
+    "survival": 0.9123858447488584,
+    "p_loss": 0.6803,
+    "net_p10": -540.0,
+    "net_p90": 11386.666666666679,
+    "k_eval": 4,
+    "k_funded": 12,
+    "w": 0.5,
+    "n": 1
+   },
+   "ref": {
+    "ecav": 2880.536,
+    "ecav_se": 68.50473237014727,
+    "p_pass": 0.5659,
+    "p_pay90": 0.0804,
+    "p_pay": 0.3362,
+    "t_first_med": 93,
+    "eff": 6.334325925925926,
+    "survival": 0.845360824742268,
+    "payouts_yr": 1.8773
+   },
+   "dominated_by": []
+  },
+  {
+   "key": "ftmo_1step_100k",
+   "edge": "e0.02",
+   "ecav": {
+    "ecav": 4526.14442857142,
+    "ecav_se": 69.52044613054242,
+    "p_pass": 0.5867,
+    "p_pay90": 0.1771,
+    "p_pay": 0.5361,
+    "t_first_med": 81,
+    "income": 5106.144428571429,
+    "fees": 580.0,
+    "eff": 8.803697290640395,
+    "payouts_yr": 2.8194,
+    "survival": 0.9137549002897563,
+    "p_loss": 0.4639,
+    "net_p10": -580.0,
+    "net_p90": 14721.42857142858,
+    "k_eval": 12,
+    "k_funded": 12,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 2632.712,
+    "ecav_se": 57.580635559754285,
+    "p_pass": 0.4214,
+    "p_pay90": 0.3614,
+    "p_pay": 0.3822,
+    "t_first_med": 24,
+    "income": 3212.712,
+    "fees": 580.0,
+    "eff": 5.539158620689655,
+    "payouts_yr": 2.2806,
+    "survival": 0.9069767441860465,
+    "p_loss": 0.6178,
+    "net_p10": -580.0,
+    "net_p90": 10740.0,
+    "k_eval": 4,
+    "k_funded": 12,
+    "w": 0.5,
+    "n": 1
+   },
+   "ref": {
+    "ecav": 2194.5110000000004,
+    "ecav_se": 50.34382646039428,
+    "p_pass": 0.4381,
+    "p_pay90": 0.2401,
+    "p_pay": 0.3645,
+    "t_first_med": 53,
+    "eff": 4.783639655172414,
+    "survival": 0.8320018260671079,
+    "payouts_yr": 1.1965
+   },
+   "dominated_by": []
+  },
+  {
+   "key": "fn_rapid_50k",
+   "edge": "e0.02",
+   "ecav": {
+    "ecav": 4272.484912571506,
+    "ecav_se": 29.856732931590933,
+    "p_pass": 0.9934,
+    "p_pay90": 0.661,
+    "p_pay": 0.9663,
+    "t_first_med": 45,
+    "income": 5140.248428571417,
+    "fees": 867.7635159999646,
+    "eff": 5.92355905012677,
+    "payouts_yr": 5.8196,
+    "survival": 0.7132128273223107,
+    "p_loss": 0.0805,
+    "net_p10": 679.4057142857151,
+    "net_p90": 8264.38571428572,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 2317.3264260000155,
+    "ecav_se": 30.50209042863063,
+    "p_pass": 0.9823,
+    "p_pay90": 0.6297,
+    "p_pay": 0.8238,
+    "t_first_med": 39,
+    "income": 3261.4164,
+    "fees": 944.089974000006,
+    "eff": 3.454560995051918,
+    "payouts_yr": 2.5859,
+    "survival": 0.47894988637722763,
+    "p_loss": 0.2152,
+    "net_p10": -959.88,
+    "net_p90": 6519.120000000002,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.5,
+    "n": 3
+   },
+   "ref": {
+    "ecav": 878.8131579999538,
+    "ecav_se": 15.650480720818157,
+    "p_pass": 0.7618,
+    "p_pay90": 0.0829,
+    "p_pay": 0.5791,
+    "t_first_med": 127,
+    "eff": 3.6628866625196372,
+    "survival": 0.678215850258861,
+    "payouts_yr": 1.6854
+   },
+   "dominated_by": []
+  },
+  {
+   "key": "tradeify_50k",
+   "edge": "e0.02",
+   "ecav": {
+    "ecav": 3506.6209999999883,
+    "ecav_se": 46.88061956383622,
+    "p_pass": 0.9905,
+    "p_pay90": 0.4358,
+    "p_pay": 0.7884,
+    "t_first_med": 58,
+    "income": 4452.165000000006,
+    "fees": 945.544,
+    "eff": 4.708575169426284,
+    "payouts_yr": 4.8399,
+    "survival": 0.3720564737931215,
+    "p_loss": 0.3,
+    "net_p10": -960.0,
+    "net_p90": 10187.142857142871,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 2380.574,
+    "ecav_se": 42.28767969914878,
+    "p_pass": 0.9848,
+    "p_pay90": 0.6423,
+    "p_pay": 0.692,
+    "t_first_med": 29,
+    "income": 3340.494,
+    "fees": 959.92,
+    "eff": 3.479971247603967,
+    "payouts_yr": 3.2481,
+    "survival": 0.32048074987779984,
+    "p_loss": 0.4058,
+    "net_p10": -960.0,
+    "net_p90": 8130.000000000004,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.3,
+    "n": 3
+   },
+   "ref": {
+    "ecav": 185.5004000000001,
+    "ecav_se": 11.93900982140209,
+    "p_pass": 0.7589,
+    "p_pay90": 0.0056,
+    "p_pay": 0.2518,
+    "t_first_med": 159,
+    "eff": 1.6031513370096768,
+    "survival": 0.2702012136697541,
+    "payouts_yr": 0.8522
+   },
+   "dominated_by": []
+  },
+  {
+   "key": "fn_flex_50k",
+   "edge": "e0.02",
+   "ecav": {
+    "ecav": 3324.805832285715,
+    "ecav_se": 22.808172029089448,
+    "p_pass": 0.9882,
+    "p_pay90": 0.741,
+    "p_pay": 0.9773,
+    "t_first_med": 38,
+    "income": 4183.505839285693,
+    "fees": 858.7000070000395,
+    "eff": 4.871906143219002,
+    "payouts_yr": 9.1346,
+    "survival": 0.8022339218709096,
+    "p_loss": 0.0697,
+    "net_p10": 392.23714285714334,
+    "net_p90": 6389.270714285716,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 3324.805832285715,
+    "ecav_se": 22.808172029089448,
+    "p_pass": 0.9882,
+    "p_pay90": 0.741,
+    "p_pay": 0.9773,
+    "t_first_med": 38,
+    "income": 4183.505839285693,
+    "fees": 858.7000070000395,
+    "eff": 4.871906143219002,
+    "payouts_yr": 9.1346,
+    "survival": 0.8022339218709096,
+    "p_loss": 0.0697,
+    "net_p10": 392.23714285714334,
+    "net_p90": 6389.270714285716,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.7,
+    "n": 3
+   },
+   "ref": {
+    "ecav": 526.354026999973,
+    "ecav_se": 11.312100637364631,
+    "p_pass": 0.6973,
+    "p_pay90": 0.0655,
+    "p_pay": 0.5589,
+    "t_first_med": 132,
+    "eff": 2.755110026183756,
+    "survival": 0.7417900092506938,
+    "payouts_yr": 1.9185
+   },
+   "dominated_by": []
+  },
+  {
+   "key": "instant_futures_50k",
+   "edge": "e0.02",
+   "ecav": {
+    "ecav": 2935.164428571423,
+    "ecav_se": 22.10421723358904,
+    "p_pass": 1.0,
+    "p_pay90": 0.841,
+    "p_pay": 0.9752,
+    "t_first_med": 19,
+    "income": 3713.2444285714178,
+    "fees": 778.08,
+    "eff": 4.772317022120371,
+    "payouts_yr": 6.2009,
+    "survival": 0.8327164301871273,
+    "p_loss": 0.0787,
+    "net_p10": 331.428571428572,
+    "net_p90": 5988.571428571436,
+    "k_eval": 3,
+    "k_funded": 12,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 1995.2572857142704,
+    "ecav_se": 20.81558048367963,
+    "p_pass": 1.0,
+    "p_pay90": 0.926,
+    "p_pay": 0.9324,
+    "t_first_med": 9,
+    "income": 2795.257285714208,
+    "fees": 800.0,
+    "eff": 3.4940716071427604,
+    "payouts_yr": 3.9871,
+    "survival": 0.7436,
+    "p_loss": 0.1623,
+    "net_p10": -221.42857142857122,
+    "net_p90": 4767.142857142862,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.7,
+    "n": 1
+   },
+   "ref": {
+    "ecav": 2001.9342,
+    "ecav_se": 21.301279062911153,
+    "p_pass": 1.0,
+    "p_pay90": 0.8565,
+    "p_pay": 0.925,
+    "t_first_med": 17,
+    "eff": 3.5030435108777196,
+    "survival": 0.7248312078019505,
+    "payouts_yr": 3.7737
+   },
+   "dominated_by": []
+  },
+  {
+   "key": "topstep_50k",
+   "edge": "e0.02",
+   "ecav": {
+    "ecav": 2728.334595473917,
+    "ecav_se": 24.808891630690162,
+    "p_pass": 0.9994,
+    "p_pay90": 0.7291,
+    "p_pay": 0.9745,
+    "t_first_med": 41,
+    "income": 3654.0592954739072,
+    "fees": 925.7247,
+    "eff": 3.9472418695038676,
+    "payouts_yr": 6.8913,
+    "survival": 0.6854270733145109,
+    "p_loss": 0.1261,
+    "net_p10": -196.91071428571138,
+    "net_p90": 6139.920758928577,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 2113.361112812805,
+    "ecav_se": 23.97925377695914,
+    "p_pass": 0.9969,
+    "p_pay90": 0.8012,
+    "p_pay": 0.9514,
+    "t_first_med": 32,
+    "income": 3071.028612812805,
+    "fees": 957.6675,
+    "eff": 3.206779610682001,
+    "payouts_yr": 7.1072,
+    "survival": 0.6824242424242424,
+    "p_loss": 0.2047,
+    "net_p10": -560.9999999999997,
+    "net_p90": 5472.453125000001,
+    "k_eval": 3,
+    "k_funded": 12,
+    "w": 0.5,
+    "n": 3
+   },
+   "ref": {
+    "ecav": 267.7480119550705,
+    "ecav_se": 13.43588358006378,
+    "p_pass": 0.7569,
+    "p_pay90": 0.0984,
+    "p_pay": 0.6338,
+    "t_first_med": 124,
+    "eff": 1.3690052728592994,
+    "survival": 0.7646639511201629,
+    "payouts_yr": 2.8362
+   },
+   "dominated_by": [
+    "instant_futures_50k"
+   ]
+  },
+  {
+   "key": "topstep_100k",
+   "edge": "e0.02",
+   "ecav": {
+    "ecav": 2471.577348496822,
+    "ecav_se": 28.57235325455331,
+    "p_pass": 0.9531,
+    "p_pay90": 0.6185,
+    "p_pay": 0.8615,
+    "t_first_med": 46,
+    "income": 3348.669448496811,
+    "fees": 877.0921,
+    "eff": 3.817922255253252,
+    "payouts_yr": 6.3954,
+    "survival": 0.7670149163596836,
+    "p_loss": 0.2466,
+    "net_p10": -941.0,
+    "net_p90": 6495.1289062500055,
+    "k_eval": 3,
+    "k_funded": 12,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 1825.6961276903155,
+    "ecav_se": 30.30792315789189,
+    "p_pass": 0.9292,
+    "p_pay90": 0.745,
+    "p_pay": 0.7883,
+    "t_first_med": 27,
+    "income": 2785.2553276903154,
+    "fees": 959.5592,
+    "eff": 2.902640428740942,
+    "payouts_yr": 4.3689,
+    "survival": 0.6801706970128023,
+    "p_loss": 0.359,
+    "net_p10": -990.0,
+    "net_p90": 6088.828125000011,
+    "k_eval": 3,
+    "k_funded": 12,
+    "w": 0.5,
+    "n": 3
+   },
+   "ref": {
+    "ecav": -315.6620655094147,
+    "ecav_se": 14.994162627587327,
+    "p_pass": 0.4502,
+    "p_pay90": 0.0258,
+    "p_pay": 0.2854,
+    "t_first_med": 114,
+    "eff": 0.6730169304673854,
+    "survival": 0.6208942572578936,
+    "payouts_yr": 1.2634
+   },
+   "dominated_by": [
+    "instant_futures_50k"
+   ]
+  },
+  {
+   "key": "mffu_rapid_50k",
+   "edge": "e0.02",
+   "ecav": {
+    "ecav": 2073.0589714285716,
+    "ecav_se": 38.43471367947488,
+    "p_pass": 0.9705,
+    "p_pay90": 0.4219,
+    "p_pay": 0.6514,
+    "t_first_med": 50,
+    "income": 3012.8065714285754,
+    "fees": 939.7476,
+    "eff": 3.2059742120422285,
+    "payouts_yr": 4.7199,
+    "survival": 0.3468760907504363,
+    "p_loss": 0.4167,
+    "net_p10": -940.5,
+    "net_p90": 7275.2142857142935,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 1236.87,
+    "ecav_se": 31.87778664898376,
+    "p_pass": 0.9456,
+    "p_pay90": 0.5023,
+    "p_pay": 0.5502,
+    "t_first_med": 32,
+    "income": 2177.37,
+    "fees": 940.5,
+    "eff": 2.3151196172248802,
+    "payouts_yr": 2.388,
+    "survival": 0.3058973949176922,
+    "p_loss": 0.5236,
+    "net_p10": -940.5,
+    "net_p90": 5539.5,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.3,
+    "n": 1
+   },
+   "ref": {
+    "ecav": -415.52175,
+    "ecav_se": 12.283292889068115,
+    "p_pass": 0.5934,
+    "p_pay90": 0.006,
+    "p_pay": 0.2275,
+    "t_first_med": 152,
+    "eff": 0.5323943447997631,
+    "survival": 0.3251092626533202,
+    "payouts_yr": 0.9214
+   },
+   "dominated_by": [
+    "topstep_50k",
+    "topstep_100k",
+    "fn_rapid_50k",
+    "fn_flex_50k",
+    "instant_futures_50k"
+   ]
+  },
+  {
+   "key": "apex_50k_intra",
+   "edge": "e0.02",
+   "ecav": {
+    "ecav": 2026.1651571428667,
+    "ecav_se": 38.645175712050246,
+    "p_pass": 0.9209,
+    "p_pay90": 0.2819,
+    "p_pay": 0.5787,
+    "t_first_med": 65,
+    "income": 2902.390357142862,
+    "fees": 876.2252,
+    "eff": 3.3123794626573875,
+    "payouts_yr": 2.6529,
+    "survival": 0.3949200913242009,
+    "p_loss": 0.5135,
+    "net_p10": -961.0,
+    "net_p90": 7822.285714285737,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 2027.2724428571482,
+    "ecav_se": 53.53829529132552,
+    "p_pass": 0.9245,
+    "p_pay90": 0.4605,
+    "p_pay": 0.4868,
+    "t_first_med": 33,
+    "income": 2945.1321428571305,
+    "fees": 917.8597,
+    "eff": 3.2086953407553795,
+    "payouts_yr": 1.7708,
+    "survival": 0.32004537352130935,
+    "p_loss": 0.579,
+    "net_p10": -961.0,
+    "net_p90": 8728.42857142858,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.7,
+    "n": 3
+   },
+   "ref": {
+    "ecav": -618.9965,
+    "ecav_se": 11.402969796759601,
+    "p_pass": 0.2354,
+    "p_pay90": 0.0088,
+    "p_pay": 0.0895,
+    "t_first_med": 124,
+    "eff": 0.3037837150828407,
+    "survival": 0.34932301740812377,
+    "payouts_yr": 0.3308
+   },
+   "dominated_by": [
+    "topstep_50k",
+    "topstep_100k",
+    "fn_rapid_50k",
+    "fn_flex_50k",
+    "instant_futures_50k"
+   ]
+  },
+  {
+   "key": "apex_50k_eod",
+   "edge": "e0.02",
+   "ecav": {
+    "ecav": 1706.3598428571465,
+    "ecav_se": 37.6870239208681,
+    "p_pass": 0.9151,
+    "p_pay90": 0.2609,
+    "p_pay": 0.5258,
+    "t_first_med": 64,
+    "income": 2609.112142857144,
+    "fees": 902.7523,
+    "eff": 2.890175015734819,
+    "payouts_yr": 2.3798,
+    "survival": 0.4058153397801033,
+    "p_loss": 0.5601,
+    "net_p10": -986.0,
+    "net_p90": 7396.142857142877,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 1739.1963428571514,
+    "ecav_se": 51.18546762342183,
+    "p_pass": 0.917,
+    "p_pay90": 0.4402,
+    "p_pay": 0.4567,
+    "t_first_med": 30,
+    "income": 2670.2946428571254,
+    "fees": 931.0983,
+    "eff": 2.8678976675793795,
+    "payouts_yr": 1.6114,
+    "survival": 0.34535491270549257,
+    "p_loss": 0.6085,
+    "net_p10": -986.0,
+    "net_p90": 8056.857142857145,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.7,
+    "n": 3
+   },
+   "ref": {
+    "ecav": -768.33255,
+    "ecav_se": 10.477684163979518,
+    "p_pass": 0.1989,
+    "p_pay90": 0.0078,
+    "p_pay": 0.0624,
+    "t_first_med": 104,
+    "eff": 0.20425713202102258,
+    "survival": 0.3008595988538682,
+    "payouts_yr": 0.2415
+   },
+   "dominated_by": [
+    "topstep_50k",
+    "topstep_100k",
+    "fn_rapid_50k",
+    "fn_flex_50k",
+    "instant_futures_50k"
+   ]
+  },
+  {
+   "key": "etf_50k_intra",
+   "edge": "e0.02",
+   "ecav": {
+    "ecav": 963.4844571428579,
+    "ecav_se": 28.741149966133488,
+    "p_pass": 0.9498,
+    "p_pay90": 0.1975,
+    "p_pay": 0.476,
+    "t_first_med": 70,
+    "income": 1855.9778571428635,
+    "fees": 892.4934,
+    "eff": 2.079542388932919,
+    "payouts_yr": 2.4572,
+    "survival": 0.3436313653619584,
+    "p_loss": 0.6024,
+    "net_p10": -945.0,
+    "net_p90": 5399.571428571437,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 399.4567,
+    "ecav_se": 28.16133522034444,
+    "p_pass": 0.9577,
+    "p_pay90": 0.3456,
+    "p_pay": 0.346,
+    "t_first_med": 26,
+    "income": 1315.39,
+    "fees": 915.9333,
+    "eff": 1.4361198571992086,
+    "payouts_yr": 0.8279,
+    "survival": 0.2323071262112106,
+    "p_loss": 0.7386,
+    "net_p10": -945.0,
+    "net_p90": 3742.0,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.3,
+    "n": 1
+   },
+   "ref": {
+    "ecav": -649.5419,
+    "ecav_se": 10.416428190221895,
+    "p_pass": 0.4283,
+    "p_pay90": 0.0058,
+    "p_pay": 0.1068,
+    "t_first_med": 112,
+    "eff": 0.2933739505593844,
+    "survival": 0.24501489800595921,
+    "payouts_yr": 0.3978
+   },
+   "dominated_by": [
+    "topstep_50k",
+    "topstep_100k",
+    "apex_50k_eod",
+    "apex_50k_intra",
+    "mffu_rapid_50k",
+    "fn_rapid_50k",
+    "fn_flex_50k",
+    "tradeify_50k",
+    "instant_futures_50k"
+   ]
+  },
+  {
+   "key": "fn_stellar_instant_20k",
+   "edge": "e0.02",
+   "ecav": {
+    "ecav": 961.3644000000002,
+    "ecav_se": 16.146216237594206,
+    "p_pass": 1.0,
+    "p_pay90": 0.6732,
+    "p_pay": 0.8211,
+    "t_first_med": 34,
+    "income": 1910.8044000000004,
+    "fees": 949.44,
+    "eff": 2.0125594034378165,
+    "payouts_yr": 2.5039,
+    "survival": 0.5696663296258847,
+    "p_loss": 0.3898,
+    "net_p10": -960.0,
+    "net_p90": 3390.0000000000055,
+    "k_eval": 3,
+    "k_funded": 8,
+    "w": 0.7,
+    "n": 3
+   },
+   "p_pay90": {
+    "ecav": 721.2096000000001,
+    "ecav_se": 16.59156804463621,
+    "p_pass": 1.0,
+    "p_pay90": 0.7632,
+    "p_pay": 0.7632,
+    "t_first_med": 10,
+    "income": 1681.2096000000004,
+    "fees": 960.0,
+    "eff": 1.7512600000000005,
+    "payouts_yr": 2.1066,
+    "survival": 0.51285,
+    "p_loss": 0.4791,
+    "net_p10": -960.0,
+    "net_p90": 3018.000000000001,
+    "k_eval": 3,
+    "k_funded": 4,
+    "w": 0.7,
+    "n": 3
+   },
+   "ref": {
+    "ecav": 405.40115999999875,
+    "ecav_se": 12.550657542884009,
+    "p_pass": 1.0,
+    "p_pay90": 0.5114,
+    "p_pay": 0.7459,
+    "t_first_med": 44,
+    "eff": 1.4279200233064804,
+    "survival": 0.48872675685261185,
+    "payouts_yr": 1.7923
+   },
+   "dominated_by": [
+    "instant_futures_50k"
+   ]
+  }
+ ],
+ "profiles": {
+  "fn_rapid_50k": {
+   "e0.0": {
+    "ecav": {
+     "best": "fn_rapid_50k|e0.0|w0.7|ke3|kf8|n3",
+     "n_near": 3,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.5",
+       "w0.7"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf12",
+       "kf8"
+      ],
+      "n": [
+       "n1",
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "fn_rapid_50k|e0.0|w0.5|ke3|kf8|n3",
+     "n_near": 3,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.5"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf12",
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 945.029851555578,
+      "w0.5": 1070.489626444471,
+      "w0.7": 714.5632689206407
+     },
+     "ke": {
+      "ke3": 1464.1360004233147,
+      "ke4": 1348.34804777781,
+      "ke6": 915.4182647090141,
+      "ke8": 591.1380293121758,
+      "ke12": 231.09756931216873
+     },
+     "kf": {
+      "kf4": 756.2856993333482,
+      "kf8": 995.0616441904947,
+      "kf12": 978.7354033968471
+     },
+     "n": {
+      "n1": 858.9192504973723,
+      "n3": 961.1359141164208
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.30748888888888887,
+      "w0.5": 0.2672,
+      "w0.7": 0.16520000000000004
+     },
+     "ke": {
+      "ke3": 0.48355555555555557,
+      "ke4": 0.3769259259259259,
+      "ke6": 0.21166666666666664,
+      "ke8": 0.11822222222222223,
+      "ke12": 0.04277777777777779
+     },
+     "kf": {
+      "kf4": 0.2238888888888889,
+      "kf8": 0.2622000000000001,
+      "kf12": 0.2538000000000001
+     },
+     "n": {
+      "n1": 0.1974962962962963,
+      "n3": 0.2957629629629629
+     }
+    }
+   },
+   "e0.02": {
+    "ecav": {
+     "best": "fn_rapid_50k|e0.02|w0.7|ke3|kf8|n3",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "fn_rapid_50k|e0.02|w0.5|ke3|kf8|n3",
+     "n_near": 4,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.5",
+       "w0.7"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf12",
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 1349.5732595555914,
+      "w0.5": 1610.528181333368,
+      "w0.7": 1544.8836055555655
+     },
+     "ke": {
+      "ke3": 2228.43665772491,
+      "ke4": 2041.365817195804,
+      "ke6": 1533.1741871957954,
+      "ke8": 1114.9513607407598,
+      "ke12": 590.3803878836068
+     },
+     "kf": {
+      "kf4": 1303.487462888916,
+      "kf8": 1635.0153084444726,
+      "kf12": 1566.4822751111367
+     },
+     "n": {
+      "n1": 1184.0093860529319,
+      "n3": 1819.3139782434191
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.34326666666666666,
+      "w0.5": 0.2975777777777777,
+      "w0.7": 0.23237777777777774
+     },
+     "ke": {
+      "ke3": 0.5517037037037036,
+      "ke4": 0.43170370370370365,
+      "ke6": 0.2591851851851852,
+      "ke8": 0.15055555555555555,
+      "ke12": 0.06222222222222223
+     },
+     "kf": {
+      "kf4": 0.26313333333333333,
+      "kf8": 0.3076444444444445,
+      "kf12": 0.3024444444444444
+     },
+     "n": {
+      "n1": 0.22034074074074078,
+      "n3": 0.36180740740740724
+     }
+    }
+   }
+  },
+  "instant_futures_50k": {
+   "e0.0": {
+    "ecav": {
+     "best": "instant_futures_50k|e0.0|w0.7|ke3|kf4|n1",
+     "n_near": 15,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.5",
+       "w0.7"
+      ],
+      "ke": [
+       "ke12",
+       "ke3",
+       "ke4",
+       "ke6",
+       "ke8"
+      ],
+      "kf": [
+       "kf12",
+       "kf4",
+       "kf8"
+      ],
+      "n": [
+       "n1"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "instant_futures_50k|e0.0|w0.7|ke3|kf4|n1",
+     "n_near": 5,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke12",
+       "ke3",
+       "ke4",
+       "ke6",
+       "ke8"
+      ],
+      "kf": [
+       "kf4"
+      ],
+      "n": [
+       "n1"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 623.4333333333335,
+      "w0.5": 1073.5861111111108,
+      "w0.7": 1225.737698412698
+     },
+     "ke": {
+      "ke3": 974.2523809523809,
+      "ke4": 974.2523809523809,
+      "ke6": 974.2523809523809,
+      "ke8": 974.2523809523809,
+      "ke12": 974.2523809523809
+     },
+     "kf": {
+      "kf4": 739.4714285714284,
+      "kf8": 1063.880158730158,
+      "kf12": 1119.4055555555556
+     },
+     "n": {
+      "n1": 1172.7560846560846,
+      "n3": 775.7486772486768
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.5235555555555556,
+      "w0.5": 0.7002222222222223,
+      "w0.7": 0.7346666666666667
+     },
+     "ke": {
+      "ke3": 0.6528148148148148,
+      "ke4": 0.6528148148148148,
+      "ke6": 0.6528148148148148,
+      "ke8": 0.6528148148148148,
+      "ke12": 0.6528148148148148
+     },
+     "kf": {
+      "kf4": 0.5961111111111113,
+      "kf8": 0.6994444444444446,
+      "kf12": 0.662888888888889
+     },
+     "n": {
+      "n1": 0.7099999999999999,
+      "n3": 0.5956296296296298
+     }
+    }
+   },
+   "e0.02": {
+    "ecav": {
+     "best": "instant_futures_50k|e0.02|w0.7|ke3|kf12|n3",
+     "n_near": 5,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke12",
+       "ke3",
+       "ke4",
+       "ke6",
+       "ke8"
+      ],
+      "kf": [
+       "kf12"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "instant_futures_50k|e0.02|w0.7|ke3|kf4|n1",
+     "n_near": 5,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke12",
+       "ke3",
+       "ke4",
+       "ke6",
+       "ke8"
+      ],
+      "kf": [
+       "kf4"
+      ],
+      "n": [
+       "n1"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 847.3611111111111,
+      "w0.5": 1445.413888888889,
+      "w0.7": 1906.1107936507926
+     },
+     "ke": {
+      "ke3": 1399.6285978835976,
+      "ke4": 1399.6285978835976,
+      "ke6": 1399.6285978835976,
+      "ke8": 1399.6285978835976,
+      "ke12": 1399.6285978835976
+     },
+     "kf": {
+      "kf4": 1041.7532380952377,
+      "kf8": 1523.448333333333,
+      "kf12": 1633.684222222222
+     },
+     "n": {
+      "n1": 1489.870465608466,
+      "n3": 1309.386730158729
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.5522222222222223,
+      "w0.5": 0.7242222222222223,
+      "w0.7": 0.7989999999999999
+     },
+     "ke": {
+      "ke3": 0.691814814814815,
+      "ke4": 0.691814814814815,
+      "ke6": 0.691814814814815,
+      "ke8": 0.691814814814815,
+      "ke12": 0.691814814814815
+     },
+     "kf": {
+      "kf4": 0.618,
+      "kf8": 0.740222222222222,
+      "kf12": 0.7172222222222223
+     },
+     "n": {
+      "n1": 0.7347407407407407,
+      "n3": 0.6488888888888888
+     }
+    }
+   }
+  },
+  "ftmo_2step_100k": {
+   "e0.0": {
+    "ecav": {
+     "best": "ftmo_2step_100k|e0.0|w0.3|ke12|kf4|n1",
+     "n_near": 12,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.5",
+       "w0.7"
+      ],
+      "ke": [
+       "ke12",
+       "ke3",
+       "ke4",
+       "ke6",
+       "ke8"
+      ],
+      "kf": [
+       "kf12",
+       "kf4",
+       "kf8"
+      ],
+      "n": [
+       "n1",
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "ftmo_2step_100k|e0.0|w0.5|ke4|kf12|n1",
+     "n_near": 4,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.5"
+      ],
+      "ke": [
+       "ke3",
+       "ke4"
+      ],
+      "kf": [
+       "kf12",
+       "kf8"
+      ],
+      "n": [
+       "n1"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 878.1666666666669,
+      "w0.5": 996.0925925925926,
+      "w0.7": 610.4215238095254
+     },
+     "ke": {
+      "ke3": 520.327736625515,
+      "ke4": 720.0834685479135,
+      "ke6": 776.4532275132283,
+      "ke8": 1200.0641387419178,
+      "ke12": 924.2060670194007
+     },
+     "kf": {
+      "kf4": 654.624994708995,
+      "kf8": 999.3533544973551,
+      "kf12": 830.7024338624345
+     },
+     "n": {
+      "n1": 1375.7340199882428,
+      "n3": 280.7198353909471
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.09377777777777778,
+      "w0.5": 0.09446666666666664,
+      "w0.7": 0.060444444444444446
+     },
+     "ke": {
+      "ke3": 0.10037037037037039,
+      "ke4": 0.10425925925925923,
+      "ke6": 0.08551851851851852,
+      "ke8": 0.08577777777777777,
+      "ke12": 0.038555555555555565
+     },
+     "kf": {
+      "kf4": 0.055888888888888884,
+      "kf8": 0.09326666666666665,
+      "kf12": 0.09953333333333331
+     },
+     "n": {
+      "n1": 0.11481481481481484,
+      "n3": 0.05097777777777778
+     }
+    }
+   },
+   "e0.02": {
+    "ecav": {
+     "best": "ftmo_2step_100k|e0.02|w0.7|ke8|kf8|n3",
+     "n_near": 2,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke12",
+       "ke8"
+      ],
+      "kf": [
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "ftmo_2step_100k|e0.02|w0.5|ke4|kf12|n1",
+     "n_near": 4,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.5",
+       "w0.7"
+      ],
+      "ke": [
+       "ke3",
+       "ke4"
+      ],
+      "kf": [
+       "kf12",
+       "kf8"
+      ],
+      "n": [
+       "n1"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 1221.7142222222226,
+      "w0.5": 1658.5805925925924,
+      "w0.7": 1867.046010582012
+     },
+     "ke": {
+      "ke3": 908.0307936507942,
+      "ke4": 1246.7230335097006,
+      "ke6": 1461.7795767195776,
+      "ke8": 2296.0331922398595,
+      "ke12": 1999.66811287478
+     },
+     "kf": {
+      "kf4": 1175.560380952381,
+      "kf8": 1922.8739682539692,
+      "kf12": 1648.906476190477
+     },
+     "n": {
+      "n1": 2155.788035273369,
+      "n3": 1009.1058483245154
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.10328888888888889,
+      "w0.5": 0.11117777777777779,
+      "w0.7": 0.08946666666666664
+     },
+     "ke": {
+      "ke3": 0.11637037037037039,
+      "ke4": 0.12233333333333334,
+      "ke6": 0.10292592592592592,
+      "ke8": 0.11066666666666665,
+      "ke12": 0.054259259259259264
+     },
+     "kf": {
+      "kf4": 0.06731111111111111,
+      "kf8": 0.11513333333333331,
+      "kf12": 0.12148888888888891
+     },
+     "n": {
+      "n1": 0.13405925925925927,
+      "n3": 0.06856296296296295
+     }
+    }
+   }
+  },
+  "fn_flex_50k": {
+   "e0.0": {
+    "ecav": {
+     "best": "fn_flex_50k|e0.0|w0.7|ke3|kf8|n3",
+     "n_near": 4,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.5",
+       "w0.7"
+      ],
+      "ke": [
+       "ke3",
+       "ke4"
+      ],
+      "kf": [
+       "kf12",
+       "kf8"
+      ],
+      "n": [
+       "n1",
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "fn_flex_50k|e0.0|w0.3|ke3|kf8|n1",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf8"
+      ],
+      "n": [
+       "n1"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 830.7186650740636,
+      "w0.5": 786.0966665555467,
+      "w0.7": 440.0503105873015
+     },
+     "ke": {
+      "ke3": 966.4992591887024,
+      "ke4": 950.9341944885255,
+      "ke6": 775.2880002116327,
+      "ke8": 489.2853249118128,
+      "ke12": 246.10262489417957
+     },
+     "kf": {
+      "kf4": 652.3372411111017,
+      "kf8": 731.3416076984049,
+      "kf12": 673.1867934074049
+     },
+     "n": {
+      "n1": 587.4738437848264,
+      "n3": 783.7699176931144
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.39419999999999983,
+      "w0.5": 0.31846666666666656,
+      "w0.7": 0.16711111111111107
+     },
+     "ke": {
+      "ke3": 0.540962962962963,
+      "ke4": 0.43414814814814817,
+      "ke6": 0.27385185185185185,
+      "ke8": 0.15214814814814814,
+      "ke12": 0.0651851851851852
+     },
+     "kf": {
+      "kf4": 0.2699111111111111,
+      "kf8": 0.308,
+      "kf12": 0.3018666666666666
+     },
+     "n": {
+      "n1": 0.2292148148148148,
+      "n3": 0.3573037037037036
+     }
+    }
+   },
+   "e0.02": {
+    "ecav": {
+     "best": "fn_flex_50k|e0.02|w0.7|ke3|kf8|n3",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "fn_flex_50k|e0.02|w0.7|ke3|kf8|n3",
+     "n_near": 4,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.5",
+       "w0.7"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf4",
+       "kf8"
+      ],
+      "n": [
+       "n1",
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 1172.0960294444283,
+      "w0.5": 1281.4966958888795,
+      "w0.7": 1075.6270283015913
+     },
+     "ke": {
+      "ke3": 1537.4639453438988,
+      "ke4": 1541.2242269576554,
+      "ke6": 1306.3291042592484,
+      "ke8": 949.0609262698407,
+      "ke12": 547.9547198941882
+     },
+     "kf": {
+      "kf4": 1138.543189682527,
+      "kf8": 1237.8995930317392,
+      "kf12": 1152.7769709206327
+     },
+     "n": {
+      "n1": 856.6223715238054,
+      "n3": 1496.1907975661277
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.4300666666666666,
+      "w0.5": 0.3549555555555555,
+      "w0.7": 0.23097777777777775
+     },
+     "ke": {
+      "ke3": 0.5968148148148149,
+      "ke4": 0.4909629629629629,
+      "ke6": 0.32533333333333336,
+      "ke8": 0.19448148148148148,
+      "ke12": 0.08574074074074074
+     },
+     "kf": {
+      "kf4": 0.30904444444444457,
+      "kf8": 0.35737777777777774,
+      "kf12": 0.3495777777777778
+     },
+     "n": {
+      "n1": 0.25004444444444446,
+      "n3": 0.42728888888888894
+     }
+    }
+   }
+  },
+  "etf_50k_intra": {
+   "e0.0": {
+    "ecav": {
+     "best": "etf_50k_intra|e0.0|w0.3|ke3|kf4|n1",
+     "n_near": 7,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.5"
+      ],
+      "ke": [
+       "ke3",
+       "ke4",
+       "ke8"
+      ],
+      "kf": [
+       "kf4",
+       "kf8"
+      ],
+      "n": [
+       "n1",
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "etf_50k_intra|e0.0|w0.3|ke3|kf4|n1",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf4"
+      ],
+      "n": [
+       "n1"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": -134.3461950617283,
+      "w0.5": -387.6228074074075,
+      "w0.7": -687.2860793650791
+     },
+     "ke": {
+      "ke3": -186.9940135214578,
+      "ke4": -199.29542739564945,
+      "ke6": -375.7503092298647,
+      "ke8": -517.5002827748383,
+      "ke12": -735.8851034685478
+     },
+     "kf": {
+      "kf4": -311.06687619047597,
+      "kf8": -404.66146560846556,
+      "kf12": -493.52674003527324
+     },
+     "n": {
+      "n1": -522.5060265726042,
+      "n3": -283.66402798353886
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.15975555555555554,
+      "w0.5": 0.08984444444444444,
+      "w0.7": 0.027422222222222226
+     },
+     "ke": {
+      "ke3": 0.1495925925925926,
+      "ke4": 0.13444444444444448,
+      "ke6": 0.091,
+      "ke8": 0.06129629629629629,
+      "ke12": 0.025370370370370373
+     },
+     "kf": {
+      "kf4": 0.12504444444444446,
+      "kf8": 0.09315555555555556,
+      "kf12": 0.058822222222222206
+     },
+     "n": {
+      "n1": 0.05725925925925927,
+      "n3": 0.12742222222222216
+     }
+    }
+   },
+   "e0.02": {
+    "ecav": {
+     "best": "etf_50k_intra|e0.02|w0.7|ke3|kf8|n3",
+     "n_near": 2,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke3",
+       "ke4"
+      ],
+      "kf": [
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "etf_50k_intra|e0.02|w0.3|ke3|kf4|n1",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf4"
+      ],
+      "n": [
+       "n1"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 89.17531851851845,
+      "w0.5": -123.28920740740726,
+      "w0.7": -336.1031216931208
+     },
+     "ke": {
+      "ke3": 199.93627513227568,
+      "ke4": 158.43744091710812,
+      "ke6": -78.03001587301563,
+      "ke8": -299.8259664902996,
+      "ke12": -597.5460846560846
+     },
+     "kf": {
+      "kf4": -78.21733968253943,
+      "kf8": -94.790936507936,
+      "kf12": -197.20873439153422
+     },
+     "n": {
+      "n1": -378.50073086419735,
+      "n3": 131.689390476191
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.1861111111111111,
+      "w0.5": 0.11446666666666667,
+      "w0.7": 0.048644444444444455
+     },
+     "ke": {
+      "ke3": 0.19048148148148147,
+      "ke4": 0.16511111111111107,
+      "ke6": 0.11633333333333333,
+      "ke8": 0.07662962962962963,
+      "ke12": 0.03348148148148148
+     },
+     "kf": {
+      "kf4": 0.1488888888888889,
+      "kf8": 0.12277777777777774,
+      "kf12": 0.07755555555555556
+     },
+     "n": {
+      "n1": 0.06856296296296294,
+      "n3": 0.16425185185185187
+     }
+    }
+   }
+  },
+  "fn_stellar_instant_20k": {
+   "e0.0": {
+    "ecav": {
+     "best": "fn_stellar_instant_20k|e0.0|w0.3|ke3|kf4|n3",
+     "n_near": 5,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3"
+      ],
+      "ke": [
+       "ke12",
+       "ke3",
+       "ke4",
+       "ke6",
+       "ke8"
+      ],
+      "kf": [
+       "kf4"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "fn_stellar_instant_20k|e0.0|w0.3|ke3|kf4|n3",
+     "n_near": 20,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.5"
+      ],
+      "ke": [
+       "ke12",
+       "ke3",
+       "ke4",
+       "ke6",
+       "ke8"
+      ],
+      "kf": [
+       "kf4",
+       "kf8"
+      ],
+      "n": [
+       "n1",
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 296.29870370370367,
+      "w0.5": 154.42333333333337,
+      "w0.7": -41.73277777777773
+     },
+     "ke": {
+      "ke3": 136.3297530864198,
+      "ke4": 136.3297530864198,
+      "ke6": 136.3297530864198,
+      "ke8": 136.3297530864198,
+      "ke12": 136.3297530864198
+     },
+     "kf": {
+      "kf4": 272.5922222222223,
+      "kf8": 142.2722222222223,
+      "kf12": -5.875185185185156
+     },
+     "n": {
+      "n1": 52.49123456790124,
+      "n3": 220.1682716049383
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.6365555555555555,
+      "w0.5": 0.5366666666666667,
+      "w0.7": 0.37399999999999994
+     },
+     "ke": {
+      "ke3": 0.5157407407407406,
+      "ke4": 0.5157407407407406,
+      "ke6": 0.5157407407407406,
+      "ke8": 0.5157407407407406,
+      "ke12": 0.5157407407407406
+     },
+     "kf": {
+      "kf4": 0.6557777777777779,
+      "kf8": 0.5251111111111111,
+      "kf12": 0.36633333333333334
+     },
+     "n": {
+      "n1": 0.4354814814814814,
+      "n3": 0.5959999999999999
+     }
+    }
+   },
+   "e0.02": {
+    "ecav": {
+     "best": "fn_stellar_instant_20k|e0.02|w0.7|ke3|kf8|n3",
+     "n_near": 5,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke12",
+       "ke3",
+       "ke4",
+       "ke6",
+       "ke8"
+      ],
+      "kf": [
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "fn_stellar_instant_20k|e0.02|w0.7|ke3|kf4|n3",
+     "n_near": 10,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.5",
+       "w0.7"
+      ],
+      "ke": [
+       "ke12",
+       "ke3",
+       "ke4",
+       "ke6",
+       "ke8"
+      ],
+      "kf": [
+       "kf4",
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 420.74777777777774,
+      "w0.5": 421.9499999999995,
+      "w0.7": 439.76511111111114
+     },
+     "ke": {
+      "ke3": 427.48762962962945,
+      "ke4": 427.48762962962945,
+      "ke6": 427.48762962962945,
+      "ke8": 427.48762962962945,
+      "ke12": 427.48762962962945
+     },
+     "kf": {
+      "kf4": 482.9139999999999,
+      "kf8": 466.3217333333331,
+      "kf12": 333.2271555555554
+     },
+     "n": {
+      "n1": 259.982059259259,
+      "n3": 594.9932000000002
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.6573333333333333,
+      "w0.5": 0.5846666666666667,
+      "w0.7": 0.4742222222222223
+     },
+     "ke": {
+      "ke3": 0.5720740740740742,
+      "ke4": 0.5720740740740742,
+      "ke6": 0.5720740740740742,
+      "ke8": 0.5720740740740742,
+      "ke12": 0.5720740740740742
+     },
+     "kf": {
+      "kf4": 0.6953333333333335,
+      "kf8": 0.5944444444444446,
+      "kf12": 0.4264444444444445
+     },
+     "n": {
+      "n1": 0.4757777777777778,
+      "n3": 0.6683703703703704
+     }
+    }
+   }
+  },
+  "mffu_rapid_50k": {
+   "e0.0": {
+    "ecav": {
+     "best": "mffu_rapid_50k|e0.0|w0.3|ke3|kf4|n1",
+     "n_near": 3,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.5"
+      ],
+      "ke": [
+       "ke3",
+       "ke4"
+      ],
+      "kf": [
+       "kf4"
+      ],
+      "n": [
+       "n1",
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "mffu_rapid_50k|e0.0|w0.3|ke3|kf4|n1",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf4"
+      ],
+      "n": [
+       "n1"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 314.0544111111113,
+      "w0.5": -50.96045555555555,
+      "w0.7": -500.57444920634873
+     },
+     "ke": {
+      "ke3": 219.5075952380955,
+      "ke4": 219.39478042328062,
+      "ke6": -34.28389153439136,
+      "ke8": -250.73630687830686,
+      "ke12": -549.683
+     },
+     "kf": {
+      "kf4": 112.12448412698436,
+      "kf8": -88.59922380952372,
+      "kf12": -261.00575396825377
+     },
+     "n": {
+      "n1": -265.5531957671957,
+      "n3": 107.2328666666668
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.19939999999999994,
+      "w0.5": 0.10622222222222223,
+      "w0.7": 0.029311111111111114
+     },
+     "ke": {
+      "ke3": 0.19329629629629624,
+      "ke4": 0.16788888888888887,
+      "ke6": 0.10340740740740742,
+      "ke8": 0.06581481481481481,
+      "ke12": 0.027814814814814817
+     },
+     "kf": {
+      "kf4": 0.16755555555555543,
+      "kf8": 0.10599999999999997,
+      "kf12": 0.06137777777777778
+     },
+     "n": {
+      "n1": 0.06515555555555554,
+      "n3": 0.15813333333333324
+     }
+    }
+   },
+   "e0.02": {
+    "ecav": {
+     "best": "mffu_rapid_50k|e0.02|w0.7|ke3|kf4|n3",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf4"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "mffu_rapid_50k|e0.02|w0.3|ke3|kf4|n1",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf4"
+      ],
+      "n": [
+       "n1"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 631.2590777777775,
+      "w0.5": 376.55045555555574,
+      "w0.7": 55.13997619047712
+     },
+     "ke": {
+      "ke3": 745.9971111111116,
+      "ke4": 745.9400291005295,
+      "ke6": 437.51796296296334,
+      "ke8": 141.27881481481512,
+      "ke12": -299.1514021164019
+     },
+     "kf": {
+      "kf4": 524.7220476190478,
+      "kf8": 390.114571428572,
+      "kf12": 148.11289047619076
+     },
+     "n": {
+      "n1": -46.36884656084639,
+      "n3": 755.0018529100536
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.22866666666666663,
+      "w0.5": 0.1378222222222222,
+      "w0.7": 0.0535111111111111
+     },
+     "ke": {
+      "ke3": 0.23296296296296296,
+      "ke4": 0.20625925925925928,
+      "ke6": 0.1335925925925926,
+      "ke8": 0.08807407407407407,
+      "ke12": 0.03911111111111111
+     },
+     "kf": {
+      "kf4": 0.20493333333333333,
+      "kf8": 0.13602222222222218,
+      "kf12": 0.07904444444444444
+     },
+     "n": {
+      "n1": 0.0770074074074074,
+      "n3": 0.20299259259259259
+     }
+    }
+   }
+  },
+  "ftmo_1step_100k": {
+   "e0.0": {
+    "ecav": {
+     "best": "ftmo_1step_100k|e0.0|w0.5|ke4|kf12|n1",
+     "n_near": 4,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.5",
+       "w0.7"
+      ],
+      "ke": [
+       "ke4",
+       "ke6",
+       "ke8"
+      ],
+      "kf": [
+       "kf12",
+       "kf8"
+      ],
+      "n": [
+       "n1"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "ftmo_1step_100k|e0.0|w0.5|ke4|kf12|n1",
+     "n_near": 3,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.5"
+      ],
+      "ke": [
+       "ke4",
+       "ke6"
+      ],
+      "kf": [
+       "kf12",
+       "kf8"
+      ],
+      "n": [
+       "n1"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 259.44922222222226,
+      "w0.5": 481.11644444444454,
+      "w0.7": 371.5043968253975
+     },
+     "ke": {
+      "ke3": -265.79539682539667,
+      "ke4": 479.41280423280426,
+      "ke6": 563.2791798941802,
+      "ke8": 505.7673544973547,
+      "ke12": 570.7861640211645
+     },
+     "kf": {
+      "kf4": 125.00257142857126,
+      "kf8": 345.28253968254,
+      "kf12": 641.784952380953
+     },
+     "n": {
+      "n1": 992.5532698412699,
+      "n3": -251.1732275132273
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.10504444444444444,
+      "w0.5": 0.10864444444444445,
+      "w0.7": 0.07697777777777777
+     },
+     "ke": {
+      "ke3": 0.04462962962962963,
+      "ke4": 0.14074074074074075,
+      "ke6": 0.12722222222222224,
+      "ke8": 0.09822222222222222,
+      "ke12": 0.07362962962962966
+     },
+     "kf": {
+      "kf4": 0.05826666666666666,
+      "kf8": 0.09768888888888891,
+      "kf12": 0.13471111111111111
+     },
+     "n": {
+      "n1": 0.15497777777777777,
+      "n3": 0.03880000000000001
+     }
+    }
+   },
+   "e0.02": {
+    "ecav": {
+     "best": "ftmo_1step_100k|e0.02|w0.7|ke12|kf12|n3",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke12"
+      ],
+      "kf": [
+       "kf12"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "ftmo_1step_100k|e0.02|w0.5|ke4|kf12|n1",
+     "n_near": 3,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.5",
+       "w0.7"
+      ],
+      "ke": [
+       "ke4"
+      ],
+      "kf": [
+       "kf12",
+       "kf8"
+      ],
+      "n": [
+       "n1"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 378.4218888888889,
+      "w0.5": 739.9066666666669,
+      "w0.7": 1056.7652222222225
+     },
+     "ke": {
+      "ke3": -205.6086507936506,
+      "ke4": 763.9937566137567,
+      "ke6": 933.3668518518518,
+      "ke8": 933.5699999999999,
+      "ke12": 1199.8343386243387
+     },
+     "kf": {
+      "kf4": 323.5074603174601,
+      "kf8": 679.6190476190479,
+      "kf12": 1171.96726984127
+     },
+     "n": {
+      "n1": 1496.6077354497354,
+      "n3": -46.54521693121701
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.11535555555555557,
+      "w0.5": 0.12686666666666666,
+      "w0.7": 0.10557777777777777
+     },
+     "ke": {
+      "ke3": 0.04722222222222222,
+      "ke4": 0.1595925925925926,
+      "ke6": 0.15044444444444446,
+      "ke8": 0.12303703703703706,
+      "ke12": 0.09937037037037039
+     },
+     "kf": {
+      "kf4": 0.07353333333333333,
+      "kf8": 0.11482222222222224,
+      "kf12": 0.15944444444444444
+     },
+     "n": {
+      "n1": 0.18136296296296298,
+      "n3": 0.05050370370370371
+     }
+    }
+   }
+  },
+  "tradeify_50k": {
+   "e0.0": {
+    "ecav": {
+     "best": "tradeify_50k|e0.0|w0.3|ke6|kf4|n3",
+     "n_near": 7,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.5"
+      ],
+      "ke": [
+       "ke3",
+       "ke4",
+       "ke6",
+       "ke8"
+      ],
+      "kf": [
+       "kf4"
+      ],
+      "n": [
+       "n1",
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "tradeify_50k|e0.0|w0.3|ke3|kf4|n3",
+     "n_near": 2,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf4",
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 1066.7737777777775,
+      "w0.5": 522.292888888889,
+      "w0.7": 52.07638095238147
+     },
+     "ke": {
+      "ke3": 778.4243915343918,
+      "ke4": 742.619814814815,
+      "ke6": 582.5597089947091,
+      "ke8": 425.9233597883599,
+      "ke12": 205.71113756613758
+     },
+     "kf": {
+      "kf4": 916.2843492063492,
+      "kf8": 506.03473015873016,
+      "kf12": 218.82396825396845
+     },
+     "n": {
+      "n1": 250.43058201058219,
+      "n3": 843.6647830687832
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.2366888888888889,
+      "w0.5": 0.11280000000000003,
+      "w0.7": 0.030733333333333338
+     },
+     "ke": {
+      "ke3": 0.23240740740740742,
+      "ke4": 0.18655555555555559,
+      "ke6": 0.11399999999999998,
+      "ke8": 0.07055555555555554,
+      "ke12": 0.030185185185185186
+     },
+     "kf": {
+      "kf4": 0.18515555555555557,
+      "kf8": 0.12395555555555557,
+      "kf12": 0.0711111111111111
+     },
+     "n": {
+      "n1": 0.06325925925925927,
+      "n3": 0.19022222222222226
+     }
+    }
+   },
+   "e0.02": {
+    "ecav": {
+     "best": "tradeify_50k|e0.02|w0.7|ke3|kf4|n3",
+     "n_near": 2,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke3",
+       "ke4"
+      ],
+      "kf": [
+       "kf4"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "tradeify_50k|e0.02|w0.3|ke3|kf8|n3",
+     "n_near": 2,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf4",
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 1594.8006666666665,
+      "w0.5": 1114.990666666667,
+      "w0.7": 719.8503174603187
+     },
+     "ke": {
+      "ke3": 1560.656253968254,
+      "ke4": 1440.3043386243394,
+      "ke6": 1194.5803544973548,
+      "ke8": 955.5682751322753,
+      "ke12": 564.9601957671958
+     },
+     "kf": {
+      "kf4": 1596.0285333333338,
+      "kf8": 1128.524146031746,
+      "kf12": 705.0889714285718
+     },
+     "n": {
+      "n1": 514.4143301587303,
+      "n3": 1772.0134370370374
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.2768222222222222,
+      "w0.5": 0.14771111111111113,
+      "w0.7": 0.057355555555555555
+     },
+     "ke": {
+      "ke3": 0.28862962962962957,
+      "ke4": 0.23103703703703704,
+      "ke6": 0.14840740740740743,
+      "ke8": 0.09377777777777778,
+      "ke12": 0.041296296296296296
+     },
+     "kf": {
+      "kf4": 0.2305555555555556,
+      "kf8": 0.15815555555555558,
+      "kf12": 0.09317777777777778
+     },
+     "n": {
+      "n1": 0.07659259259259259,
+      "n3": 0.24466666666666667
+     }
+    }
+   }
+  },
+  "topstep_100k": {
+   "e0.0": {
+    "ecav": {
+     "best": "topstep_100k|e0.0|w0.5|ke3|kf12|n3",
+     "n_near": 4,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.5"
+      ],
+      "ke": [
+       "ke3",
+       "ke4"
+      ],
+      "kf": [
+       "kf12",
+       "kf8"
+      ],
+      "n": [
+       "n1",
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "topstep_100k|e0.0|w0.5|ke3|kf12|n3",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.5"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf12"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 377.18429713880755,
+      "w0.5": 160.53953530421794,
+      "w0.7": -402.3924175237368
+     },
+     "ke": {
+      "ke3": 623.2779884823278,
+      "ke4": 428.0749627620523,
+      "ke6": 48.468297122972515,
+      "ke8": -246.82824238224126,
+      "ke12": -627.4406477862967
+     },
+     "kf": {
+      "kf4": 53.26783090628986,
+      "kf8": 56.89413318667472,
+      "kf12": 25.169450826324145
+     },
+     "n": {
+      "n1": -164.68427112370566,
+      "n3": 254.90521440323144
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.24000000000000002,
+      "w0.5": 0.2497333333333333,
+      "w0.7": 0.09579999999999995
+     },
+     "ke": {
+      "ke3": 0.4179629629629629,
+      "ke4": 0.3025555555555555,
+      "ke6": 0.15514814814814812,
+      "ke8": 0.07777777777777778,
+      "ke12": 0.022444444444444447
+     },
+     "kf": {
+      "kf4": 0.15913333333333338,
+      "kf8": 0.2070222222222222,
+      "kf12": 0.21937777777777775
+     },
+     "n": {
+      "n1": 0.1479851851851852,
+      "n3": 0.24237037037037043
+     }
+    }
+   },
+   "e0.02": {
+    "ecav": {
+     "best": "topstep_100k|e0.02|w0.7|ke3|kf12|n3",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf12"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "topstep_100k|e0.02|w0.5|ke3|kf12|n3",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.5"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf12"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 765.5693481241013,
+      "w0.5": 591.3886574791111,
+      "w0.7": 190.4885941088181
+     },
+     "ke": {
+      "ke3": 1198.173083072284,
+      "ke4": 1014.6738934648391,
+      "ke6": 567.2908678309643,
+      "ke8": 158.8929248330558,
+      "ke12": -359.9531030144261
+     },
+     "kf": {
+      "kf4": 503.11175864596936,
+      "kf8": 541.0624839784084,
+      "kf12": 503.27235708765255
+     },
+     "n": {
+      "n1": 76.52431822142735,
+      "n3": 955.1067482532592
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.26793333333333336,
+      "w0.5": 0.27584444444444434,
+      "w0.7": 0.13835555555555556
+     },
+     "ke": {
+      "ke3": 0.4541481481481481,
+      "ke4": 0.35122222222222227,
+      "ke6": 0.19662962962962963,
+      "ke8": 0.10503703703703704,
+      "ke12": 0.02985185185185185
+     },
+     "kf": {
+      "kf4": 0.18771111111111108,
+      "kf8": 0.24035555555555552,
+      "kf12": 0.2540666666666667
+     },
+     "n": {
+      "n1": 0.1626666666666666,
+      "n3": 0.29208888888888895
+     }
+    }
+   }
+  },
+  "apex_50k_intra": {
+   "e0.0": {
+    "ecav": {
+     "best": "apex_50k_intra|e0.0|w0.3|ke3|kf8|n1",
+     "n_near": 4,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.5"
+      ],
+      "ke": [
+       "ke3",
+       "ke4"
+      ],
+      "kf": [
+       "kf4",
+       "kf8"
+      ],
+      "n": [
+       "n1"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "apex_50k_intra|e0.0|w0.3|ke3|kf4|n1",
+     "n_near": 2,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf12",
+       "kf4"
+      ],
+      "n": [
+       "n1",
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 102.41005555555576,
+      "w0.5": -175.1174333333333,
+      "w0.7": -580.0353333333327
+     },
+     "ke": {
+      "ke3": 183.01171399177008,
+      "ke4": 47.96536919459188,
+      "ke6": -209.1443624338622,
+      "ke8": -416.1138236331568,
+      "ke12": -693.6234156378601
+     },
+     "kf": {
+      "kf4": -178.0206105820105,
+      "kf8": -175.86467513227478,
+      "kf12": -298.85742539682514
+     },
+     "n": {
+      "n1": -338.7016746619634,
+      "n3": -96.46013274544347
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.1940666666666667,
+      "w0.5": 0.12057777777777774,
+      "w0.7": 0.03524444444444444
+     },
+     "ke": {
+      "ke3": 0.20833333333333326,
+      "ke4": 0.16411111111111112,
+      "ke6": 0.11307407407407408,
+      "ke8": 0.07166666666666667,
+      "ke12": 0.025962962962962955
+     },
+     "kf": {
+      "kf4": 0.1471555555555555,
+      "kf8": 0.12331111111111108,
+      "kf12": 0.07942222222222221
+     },
+     "n": {
+      "n1": 0.07527407407407403,
+      "n3": 0.15798518518518515
+     }
+    }
+   },
+   "e0.02": {
+    "ecav": {
+     "best": "apex_50k_intra|e0.02|w0.7|ke3|kf8|n3",
+     "n_near": 3,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke3",
+       "ke4"
+      ],
+      "kf": [
+       "kf4",
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "apex_50k_intra|e0.02|w0.7|ke3|kf4|n3",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf4"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 437.52078888888906,
+      "w0.5": 291.68277777777797,
+      "w0.7": -58.30665079365003
+     },
+     "ke": {
+      "ke3": 803.4526781305117,
+      "ke4": 642.3146384479725,
+      "ke6": 299.95933950617325,
+      "ke8": -86.85363932980573,
+      "ke12": -540.7114902998236
+     },
+     "kf": {
+      "kf4": 222.36348571428582,
+      "kf8": 307.30866825396873,
+      "kf12": 141.22476190476243
+     },
+     "n": {
+      "n1": -102.78739858906512,
+      "n3": 550.0520091710764
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.2233333333333333,
+      "w0.5": 0.15024444444444443,
+      "w0.7": 0.06679999999999998
+     },
+     "ke": {
+      "ke3": 0.24837037037037035,
+      "ke4": 0.207,
+      "ke6": 0.14788888888888885,
+      "ke8": 0.09485185185185185,
+      "ke12": 0.03585185185185186
+     },
+     "kf": {
+      "kf4": 0.1806666666666667,
+      "kf8": 0.15617777777777775,
+      "kf12": 0.10353333333333331
+     },
+     "n": {
+      "n1": 0.08761481481481481,
+      "n3": 0.20597037037037041
+     }
+    }
+   }
+  },
+  "apex_50k_eod": {
+   "e0.0": {
+    "ecav": {
+     "best": "apex_50k_eod|e0.0|w0.3|ke3|kf8|n3",
+     "n_near": 5,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.5"
+      ],
+      "ke": [
+       "ke3",
+       "ke4"
+      ],
+      "kf": [
+       "kf12",
+       "kf4",
+       "kf8"
+      ],
+      "n": [
+       "n1",
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "apex_50k_eod|e0.0|w0.3|ke3|kf12|n3",
+     "n_near": 2,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf12",
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": -99.03345555555534,
+      "w0.5": -358.6301814814815,
+      "w0.7": -699.9455539682534
+     },
+     "ke": {
+      "ke3": -16.722670781892486,
+      "ke4": -144.2370937683711,
+      "ke6": -383.17869606114033,
+      "ke8": -563.8785655496765,
+      "ke12": -821.3316255144032
+     },
+     "kf": {
+      "kf4": -360.7662656084654,
+      "kf8": -352.8161084656082,
+      "kf12": -444.0268169312166
+     },
+     "n": {
+      "n1": -535.4735837742503,
+      "n3": -236.2658768959432
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.17975555555555559,
+      "w0.5": 0.11351111111111108,
+      "w0.7": 0.03406666666666667
+     },
+     "ke": {
+      "ke3": 0.18785185185185185,
+      "ke4": 0.15529629629629627,
+      "ke6": 0.10651851851851851,
+      "ke8": 0.06877777777777777,
+      "ke12": 0.02711111111111111
+     },
+     "kf": {
+      "kf4": 0.13599999999999998,
+      "kf8": 0.11513333333333334,
+      "kf12": 0.0762
+     },
+     "n": {
+      "n1": 0.0674074074074074,
+      "n3": 0.15081481481481485
+     }
+    }
+   },
+   "e0.02": {
+    "ecav": {
+     "best": "apex_50k_eod|e0.02|w0.7|ke3|kf8|n3",
+     "n_near": 2,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf4",
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "apex_50k_eod|e0.02|w0.7|ke3|kf4|n3",
+     "n_near": 2,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.3",
+       "w0.7"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf12",
+       "kf4"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 200.56692222222233,
+      "w0.5": 49.239414814814964,
+      "w0.7": -256.7252714285706
+     },
+     "ke": {
+      "ke3": 530.7140194003534,
+      "ke4": 390.5237627865967,
+      "ke6": 54.41533862433894,
+      "ke8": -301.5162980599646,
+      "ke12": -685.6683800705467
+     },
+     "kf": {
+      "kf4": -17.343352380952172,
+      "kf8": 59.792869841270246,
+      "kf12": -49.36845185185146
+     },
+     "n": {
+      "n1": -337.5219527336859,
+      "n3": 332.90932980599683
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.20986666666666676,
+      "w0.5": 0.14048888888888883,
+      "w0.7": 0.06264444444444446
+     },
+     "ke": {
+      "ke3": 0.22914814814814813,
+      "ke4": 0.19207407407407406,
+      "ke6": 0.1411111111111111,
+      "ke8": 0.08807407407407408,
+      "ke12": 0.037925925925925925
+     },
+     "kf": {
+      "kf4": 0.16762222222222214,
+      "kf8": 0.14593333333333328,
+      "kf12": 0.09944444444444445
+     },
+     "n": {
+      "n1": 0.08007407407407406,
+      "n3": 0.19525925925925922
+     }
+    }
+   }
+  },
+  "topstep_50k": {
+   "e0.0": {
+    "ecav": {
+     "best": "topstep_50k|e0.0|w0.5|ke4|kf12|n3",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.5"
+      ],
+      "ke": [
+       "ke4"
+      ],
+      "kf": [
+       "kf12"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "topstep_50k|e0.0|w0.5|ke3|kf12|n3",
+     "n_near": 2,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.5"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf12",
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 859.2985819539388,
+      "w0.5": 708.1082333105194,
+      "w0.7": 5.626302266172672
+     },
+     "ke": {
+      "ke3": 942.5673427754937,
+      "ke4": 902.0041494088654,
+      "ke6": 583.8222387404418,
+      "ke8": 297.3828059250564,
+      "ke12": -104.05467429880613
+     },
+     "kf": {
+      "kf4": 618.6141369770594,
+      "kf8": 488.2868976337435,
+      "kf12": 466.13208291982784
+     },
+     "n": {
+      "n1": 279.7337629161219,
+      "n3": 768.9549821042988
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.32988888888888884,
+      "w0.5": 0.34708888888888895,
+      "w0.7": 0.1382888888888889
+     },
+     "ke": {
+      "ke3": 0.5060370370370371,
+      "ke4": 0.41174074074074063,
+      "ke6": 0.24040740740740738,
+      "ke8": 0.14522222222222222,
+      "ke12": 0.055370370370370375
+     },
+     "kf": {
+      "kf4": 0.24188888888888888,
+      "kf8": 0.27915555555555555,
+      "kf12": 0.2942222222222222
+     },
+     "n": {
+      "n1": 0.20613333333333336,
+      "n3": 0.33737777777777783
+     }
+    }
+   },
+   "e0.02": {
+    "ecav": {
+     "best": "topstep_50k|e0.02|w0.7|ke3|kf8|n3",
+     "n_near": 1,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.7"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "p_pay90": {
+     "best": "topstep_50k|e0.02|w0.5|ke3|kf12|n3",
+     "n_near": 2,
+     "of": 90,
+     "near": {
+      "w": [
+       "w0.5"
+      ],
+      "ke": [
+       "ke3"
+      ],
+      "kf": [
+       "kf12",
+       "kf8"
+      ],
+      "n": [
+       "n3"
+      ]
+     }
+    },
+    "marg_ecav": {
+     "w": {
+      "w0.3": 1266.796057189772,
+      "w0.5": 1181.9551223835765,
+      "w0.7": 591.9450669181953
+     },
+     "ke": {
+      "ke3": 1494.9574722835066,
+      "ke4": 1455.1446460205634,
+      "ke6": 1109.0785319563413,
+      "ke8": 768.2771015582891,
+      "ke12": 240.36932566720478
+     },
+     "kf": {
+      "kf4": 1145.7155763946294,
+      "kf8": 968.0420634001991,
+      "kf12": 926.9386066967145
+     },
+     "n": {
+      "n1": 506.76220970877677,
+      "n3": 1520.3686212855848
+     }
+    },
+    "marg_pay90": {
+     "w": {
+      "w0.3": 0.355088888888889,
+      "w0.5": 0.3753777777777778,
+      "w0.7": 0.1924222222222222
+     },
+     "ke": {
+      "ke3": 0.546074074074074,
+      "ke4": 0.4546666666666666,
+      "ke6": 0.28655555555555545,
+      "ke8": 0.17751851851851852,
+      "ke12": 0.07333333333333332
+     },
+     "kf": {
+      "kf4": 0.2807333333333334,
+      "kf8": 0.3133777777777777,
+      "kf12": 0.32877777777777784
+     },
+     "n": {
+      "n1": 0.22162962962962965,
+      "n3": 0.3936296296296296
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,92 @@
+# Field name and meaning differences between datasets and venues.
+# A field with the same name can mean different things; a field with a
+# different name can mean the same thing. Both cause silent errors.
+version: 1
+updated: 2026-09-12
+
+differences:
+
+  - id: SD-001
+    title: The bid column is named `price` in some datasets and `bid` in others
+    status: VERIFIED
+    vendor: London Strategic Edge
+    description: >
+      Tick exports carry two schemas. `commodity` and `index` datasets return
+      (ts, symbol, price, volume, ask) where `price` IS THE BID. The `fx`
+      dataset returns (ts, symbol, bid, ask). There is no `bid` column in the
+      commodity schema and no `price` column in the fx schema.
+    affected_instruments: [XAU/USD, NAS100/USD, EUR/USD, BTC/USD]
+    risk: >
+      Code that reads `price` as a trade price, or that assumes a `bid` column
+      exists, will either crash on one dataset or silently treat the bid as a
+      mid. Spread would then be computed as zero or as ask-minus-mid.
+    detection: Inspect the parquet schema before reading; branch on column presence.
+    mitigation: >
+      Resolve the bid column as `bid if "bid" in names else "price"` in every
+      reader. Aurum's M91 and M92 scripts do this in one helper.
+    evidence: docs/evidence/m91/01-section0-integrity.md
+
+  - id: SD-002
+    title: Aurum's historical candle corpus is a BID series, not a mid or trade series
+    status: VERIFIED
+    vendor: London Strategic Edge
+    description: >
+      The vendor's own candles reproduce exactly from the tick `price` column,
+      verified to the digit including volume = tick count. Aurum's corpus is
+      therefore a pure bid series with no transaction prices in it at all.
+    affected_instruments: [XAU/USD]
+    risk: >
+      A bid-only tape cannot exhibit Roll (1984) bid-ask bounce, because bounce
+      requires transaction prices alternating between bid and ask. M83 attributed
+      its surviving effect to Roll bounce; that mechanism could not have been
+      right as stated, and M86 Phase 1 falsified it directly.
+    detection: Compare vendor candle OHLC against tick `price` OHLC over one bar.
+    mitigation: >
+      State the price definition of every series explicitly. Build mid and ask
+      series from ticks when a price-definition robustness test is required.
+    evidence: docs/evidence/m86-phase1/mechanism-falsified.md
+
+  - id: SD-003
+    title: Coinbase `side` is the MAKER's side, so it is inverted as an aggressor flag
+    status: VERIFIED
+    vendor: Coinbase
+    description: >
+      Coinbase reports `side` as the side of the resting (maker) order, not the
+      aggressor. Verified empirically from the trade sequence alone, with no
+      reference to any external price: side="sell" precedes upticks 94.3% of the
+      time, side="buy" precedes upticks 7.5% of the time.
+      Therefore:
+        side="sell"  ->  the resting order was a sell  ->  BUYER aggression
+        side="buy"   ->  the resting order was a buy   ->  SELLER aggression
+    affected_instruments: [BTC-USD, and all Coinbase products]
+    risk: >
+      Taking `side` at face value inverts signed volume, delta and CVD — every
+      order-flow quantity flips sign. An inverted CVD looks plausible and will
+      not fail loudly on its own.
+    detection: >
+      Over a trade sequence, measure P(next price move is up | side). A
+      maker-side venue shows side="sell" strongly associated with upticks.
+      Aurum enforces this permanently as a unit test, not as a one-off check.
+    mitigation: >
+      Map side -> aggressor at ingestion: aggressor = BUY when side == "sell".
+      The mapping is asserted by
+      apps/core/tests/test_orderflow_maker_side_semantics.py, which must fail
+      loudly if venue behaviour changes.
+    evidence: docs/evidence/m92/05-orderflow-recorders.md
+
+  - id: SD-004
+    title: The first M91 cross-market pull used a dataset name that does not exist
+    status: VERIFIED
+    vendor: London Strategic Edge
+    description: >
+      XAU/USD lives in the `commodity` dataset. `metals` is not a valid dataset
+      name and the export endpoint rejects it. The valid list is:
+      bond_futures, bonds, commodity, corporate_bonds, credit_indices, crypto,
+      currency_index, economics, etf, futures, fx, fx_derivatives, index,
+      interest_rates, options, sovereign_yields, stocks, volatility.
+    risk: >
+      The rejection is a 200 response with a `detail` field, not an HTTP error,
+      so a script that only checks the status code records an empty file.
+    detection: Check for `job_id` in the export response, not the HTTP status.
+    mitigation: Validate the dataset name against the list above before pulling.
+    evidence: docs/evidence/m92/00-preregistration.md

@@ -1,0 +1,2356 @@
+{
+ "01_friction_inventory": {
+  "what": "every friction component the strategy pays, with the grade it has earned rather than the grade it was given",
+  "the_discovery_that_came_first": "P822's panel charges 0.33120 bp to ALL TWENTY-EIGHT instruments, to five decimal places, including the four whose spreads P820 measured on the one-second tape. SI.F measures 1.1962 bp and is charged 0.3312. The standing description -- measured for six, assumed for twenty-two -- was wrong in the direction that flatters the result",
+  "how_that_was_established": "each trade's stop width was rebuilt from the five-minute tape rather than recovered from the stored _spread_r, which would have required dividing by the very spread under test. The rebuilt engine reproduces P822's outcomes on 99.83% of 71,362 trades, and the implied spread then reads 0.33120 +/- 0.0004 for every instrument",
+  "components": {
+   "effective_spread": {
+    "grade": "MEASURED",
+    "thin": "NATGAS/USD is the only instrument whose estimate rests on fewer than forty sessions -- six, because it prints too sparsely for the window filter. Dropping it moves the panel from +0.01121 to +0.01164 R at measured spreads and from -0.00840 to -0.00831 R at the most likely friction, so no conclusion here depends on it",
+    "method": "Roll's estimator on one-second closes, non-overlapping five-minute windows, median across windows then across sessions",
+    "coverage": "31 of 31 deployable instruments (16 panel, 15 ETF)",
+    "was": "ASSUMED for 28 of 28 panel instruments at 0.3312 bp",
+    "limit": "the vendor's sub-minute archive starts 2025-09 for CME futures, 2026-03 for index CFDs and 2026-04/05 for commodity CFDs and every ETF, so between 101 and 257 sessions per instrument. The spread is a near-constant property of an instrument and this is ample for it; it is NOT ample for establishing how the spread behaved in 2016"
+   },
+   "quoted_spread": {
+    "grade": "UNAVAILABLE",
+    "why": "the vendor serves candles, not quotes. A quoted spread needs a book and no proxy for one is offered"
+   },
+   "realized_spread": {
+    "grade": "UNAVAILABLE",
+    "why": "needs the quote midpoint some interval AFTER the trade. Without quotes it cannot be separated from the effective spread at all"
+   },
+   "price_impact": {
+    "grade": "UNAVAILABLE",
+    "why": "same reason, and additionally defined against order size, which the tape does not carry"
+   },
+   "entry_slippage": {
+    "grade": "MEASURED",
+    "value_bp": 0.8652,
+    "was": "0.1734 bp, from P823's one-second LATENCY model on 1,150 trades across six instruments",
+    "method": "the signed distance from the trigger level to the crossing second's close -- what a stop-triggered market order actually faces, rather than what one second of delay costs",
+    "coverage": "2,074 crossings, 16 instruments, 99.7% of the trades inside the one-second window",
+    "finding": "5.0x the charge, and entirely outside P823's bootstrap of [0.0993, 0.2424] bp. The median is +0.2702 bp and the mean is +0.8652, because the cost lives in a tail whose 99th percentile is 10.3 bp. 25.3% of crossings are favourable",
+    "limit": "measured on the recent archive only, so this is the slippage of 2026. Unlike the spread there is no five-minute proxy whose bias cancels, so no statement is made about 2016"
+   },
+   "stop_slippage": {
+    "grade": "PARTIALLY MEASURED",
+    "value_bp": 0.6388,
+    "was": "0.0520 bp, from P823's 143 exits",
+    "raw_visible_bp": 1.5467,
+    "method": "the same signed gap, at the level the trade's own risk implies, then corrected for selection",
+    "coverage": "136 visible crossings, but only 128 of 513 stop-outs fall inside the one-second window",
+    "selection": "the window ends at 11:00 and the rule can hold to 15:55, so only early stops are visible -- and an early stop is a stop in a fast market. Slippage collapses with the clock: +3.491 bp in the earliest visible third, +0.839 in the middle, +0.337 in the latest. The invisible majority are weighted at the latest third, giving 0.6388 bp against a raw visible 1.5467",
+    "bootstrap_r": [
+     -0.00656,
+     0.00948
+    ],
+    "limit": "THE INTERVAL CROSSES ZERO. 4.9% of stops fill at their level, 38.5% worse, 56.6% better, and the cost lives in a thin tail whose 99th percentile is +0.17808 R. Leave-one-instrument-out swings it from -0.00224 to +0.00598. This is evidence that P822's 0.01013 was wrong, not evidence that 0.00122 is right"
+   },
+   "opening_spread": {
+    "grade": "MEASURED",
+    "finding": "the spread falls monotonically from the bell into 11:00 on every instrument measured. The strategy enters at 10:00 or later and therefore pays the narrow end, not the wide one"
+   },
+   "volatility_dependence": {
+    "grade": "MEASURED",
+    "finding": "busy sessions carry spreads 1.03x to 1.59x wider than quiet ones, split at each instrument's own median opening-range width. But the opening range itself roughly doubles, and the stop is 1.5x the range, so the burden falls faster than the spread rises: a constant-spread model UNDER-charges busy sessions and OVER-charges quiet ones"
+   },
+   "commission": {
+    "grade": "ASSUMED",
+    "value": 0.0,
+    "why": "no commission is charged anywhere in the programme. On CFDs that is usually right, the cost being in the spread. On the four CME futures it is wrong: at $4 per round-trip contract the fee is 0.074 bp (NQ.F) to 0.118 bp (SI.F) of price, which is 7% to 10% of the headroom -- real, confined to four of sixteen instruments, and smaller than it looks because a futures stop is wide",
+    "per_instrument_bp": {
+     "ES.F": 0.1102,
+     "NQ.F": 0.0739,
+     "GC.F": 0.0897,
+     "SI.F": 0.1175
+    }
+   },
+   "financing": {
+    "grade": "ASSUMED",
+    "value": 0.0,
+    "why": "every position opens after 09:30 and closes by 11:00, so no position is held overnight and no financing accrues. This one is safe"
+   },
+   "queue_position": {
+    "grade": "UNAVAILABLE",
+    "why": "defined over a book"
+   },
+   "market_impact": {
+    "grade": "UNAVAILABLE",
+    "why": "defined over a book"
+   }
+  },
+  "measured_spreads_bp": {
+   "ES.F": 0.3296730309592687,
+   "GC.F": 0.4940616499585041,
+   "NQ.F": 0.3337833490224308,
+   "QQQ": 0.38210605567909023,
+   "SI.F": 1.317969038238437,
+   "SPY": 0.18205060156949704,
+   "BCO/USD": 0.7135610529895029,
+   "DIA": 0.32198095285560724,
+   "EEM": 0.6543142686444108,
+   "GDX": 0.8238214366790093,
+   "GLD": 0.4579966911099392,
+   "HYG": 0.5454972816499339,
+   "IWM": 0.33408396267530066,
+   "NAS100/USD": 0.29699231451450886,
+   "NATGAS/USD": 3.5342559429427727,
+   "SLV": 0.8521437975771513,
+   "SMH": 1.3494982885555202,
+   "SOXL": 3.7413207883986925,
+   "SPX500/USD": 0.23151358988204498,
+   "TLT": 0.6022517577131105,
+   "TQQQ": 1.1349899863753465,
+   "US2000/USD": 0.29908423636190196,
+   "US30/USD": 0.1990238188826316,
+   "WTICO/USD": 0.779068534718346,
+   "XAG/USD": 0.5222098686928243,
+   "XAU/USD": 0.2692720979360327,
+   "XCU/USD": 0.47032120216807144,
+   "XLE": 0.8122152257724249,
+   "XLF": 0.8836325465838417,
+   "XPD/USD": 2.5977556979695784,
+   "XPT/USD": 0.5783238420992753
+  },
+  "what_the_incumbent_charged_bp": {
+   "spread": 0.3312,
+   "entry_slippage": 0.1734,
+   "stop_slippage": 0.052,
+   "total": 0.5566
+  },
+  "per_instrument": {
+   "ES.F": {
+    "entry_window_bp": 0.3296730309592687,
+    "opening_bp": 0.3728017885102558,
+    "opening_range_bp": 0.3474902353895949,
+    "sessions": 257,
+    "window_success": 0.8890922401171303,
+    "half_hour_bp": {
+     "0": 0.3474902353895949,
+     "1": 0.3349561712600185,
+     "2": 0.3302177818145011
+    },
+    "volatility": {
+     "n": 257,
+     "quiet_or_bp": 24.775020949466246,
+     "quiet_spread_bp": 0.3207734752025756,
+     "busy_or_bp": 49.09805062554553,
+     "busy_spread_bp": 0.3317615329673821
+    }
+   },
+   "GC.F": {
+    "entry_window_bp": 0.4940616499585041,
+    "opening_bp": null,
+    "opening_range_bp": 0.5032170691130676,
+    "sessions": 246,
+    "window_success": 0.7933261571582346,
+    "half_hour_bp": {
+     "0": 0.5032170691130676,
+     "1": 0.5361868077923956,
+     "2": 0.4962757214901696
+    },
+    "volatility": {
+     "n": 246,
+     "quiet_or_bp": 38.03650604307721,
+     "quiet_spread_bp": 0.4480898223776037,
+     "busy_or_bp": 67.68516727905627,
+     "busy_spread_bp": 0.5503159078496712
+    }
+   },
+   "NQ.F": {
+    "entry_window_bp": 0.3337833490224308,
+    "opening_bp": 0.5272921730206515,
+    "opening_range_bp": 0.432607257734205,
+    "sessions": 257,
+    "window_success": 0.674325309992706,
+    "half_hour_bp": {
+     "0": 0.432607257734205,
+     "1": 0.3623035463164705,
+     "2": 0.3262045850503549
+    },
+    "volatility": {
+     "n": 257,
+     "quiet_or_bp": 44.02697823347072,
+     "quiet_spread_bp": 0.25418445118683186,
+     "busy_or_bp": 80.14420879809076,
+     "busy_spread_bp": 0.40289209556199795
+    }
+   },
+   "QQQ": {
+    "entry_window_bp": 0.38210605567909023,
+    "opening_bp": 0.467743773400808,
+    "opening_range_bp": 0.5431944221703389,
+    "sessions": 101,
+    "window_success": 0.7534626038781164,
+    "half_hour_bp": {
+     "0": 0.5431944221703389,
+     "1": 0.43768029159039185,
+     "2": 0.3447815116206421
+    },
+    "volatility": {
+     "n": 101,
+     "quiet_or_bp": 49.302407723553635,
+     "quiet_spread_bp": 0.3012437400037707,
+     "busy_or_bp": 90.4783059381018,
+     "busy_spread_bp": 0.47776555321430797
+    }
+   },
+   "SI.F": {
+    "entry_window_bp": 1.317969038238437,
+    "opening_bp": null,
+    "opening_range_bp": 1.4882287465286945,
+    "sessions": 222,
+    "window_success": 0.8210332103321033,
+    "half_hour_bp": {
+     "0": 1.4882287465286945,
+     "1": 1.4308571465385993,
+     "2": 1.2007972386040522
+    },
+    "volatility": {
+     "n": 219,
+     "quiet_or_bp": 74.95948136142574,
+     "quiet_spread_bp": 1.1221089460219427,
+     "busy_or_bp": 160.65781151170276,
+     "busy_spread_bp": 1.5517949969480984
+    }
+   },
+   "SPY": {
+    "entry_window_bp": 0.18205060156949704,
+    "opening_bp": 0.20988462903279917,
+    "opening_range_bp": 0.25354357202056355,
+    "sessions": 101,
+    "window_success": 0.667900092506938,
+    "half_hour_bp": {
+     "0": 0.25354357202056355,
+     "1": 0.19531544343118146,
+     "2": 0.20145152222037932
+    },
+    "volatility": {
+     "n": 101,
+     "quiet_or_bp": 23.883168239302048,
+     "quiet_spread_bp": 0.16023929467838904,
+     "busy_or_bp": 42.99226139294896,
+     "busy_spread_bp": 0.2313329134595987
+    }
+   },
+   "BCO/USD": {
+    "entry_window_bp": 0.7135610529895029,
+    "opening_bp": null,
+    "opening_range_bp": 0.8217149974419882,
+    "sessions": 102,
+    "window_success": 0.7568270481144344,
+    "half_hour_bp": {
+     "0": 0.8217149974419882,
+     "1": 0.7637579075960098,
+     "2": 0.7858599046746187
+    },
+    "volatility": {
+     "n": 100,
+     "quiet_or_bp": 56.61353866303191,
+     "quiet_spread_bp": 0.7368520251626047,
+     "busy_or_bp": 95.92963059664669,
+     "busy_spread_bp": 0.7770172515139329
+    }
+   },
+   "DIA": {
+    "entry_window_bp": 0.32198095285560724,
+    "opening_bp": null,
+    "opening_range_bp": 0.471630600078337,
+    "sessions": 101,
+    "window_success": 0.6264775413711584,
+    "half_hour_bp": {
+     "0": 0.471630600078337,
+     "1": 0.37901256975752917,
+     "2": 0.3285945913073787
+    },
+    "volatility": {
+     "n": 97,
+     "quiet_or_bp": 35.46969039488323,
+     "quiet_spread_bp": 0.3119372832732888,
+     "busy_or_bp": 55.574503942378705,
+     "busy_spread_bp": 0.3723970326866275
+    }
+   },
+   "EEM": {
+    "entry_window_bp": 0.6543142686444108,
+    "opening_bp": null,
+    "opening_range_bp": 0.7580834693176839,
+    "sessions": 99,
+    "window_success": 0.6181818181818182,
+    "half_hour_bp": {
+     "0": 0.7580834693176839,
+     "1": 0.6947626261342332,
+     "2": 0.6713799826536476
+    },
+    "volatility": {
+     "n": 91,
+     "quiet_or_bp": 45.52352048558379,
+     "quiet_spread_bp": 0.6583213067732998,
+     "busy_or_bp": 89.97828110456071,
+     "busy_spread_bp": 0.6609450538651525
+    }
+   },
+   "GDX": {
+    "entry_window_bp": 0.8238214366790093,
+    "opening_bp": null,
+    "opening_range_bp": 1.342320832089808,
+    "sessions": 101,
+    "window_success": 0.44550408719346046,
+    "half_hour_bp": {
+     "0": 1.342320832089808,
+     "1": 0.9666573333039614,
+     "2": 0.7273942573954326
+    },
+    "volatility": {
+     "n": 97,
+     "quiet_or_bp": 133.88123011664968,
+     "quiet_spread_bp": 0.8779775984365163,
+     "busy_or_bp": 186.54370153007767,
+     "busy_spread_bp": 0.8298178920590998
+    }
+   },
+   "GLD": {
+    "entry_window_bp": 0.4579966911099392,
+    "opening_bp": null,
+    "opening_range_bp": 0.5649543463628388,
+    "sessions": 101,
+    "window_success": 0.7366818873668188,
+    "half_hour_bp": {
+     "0": 0.5649543463628388,
+     "1": 0.5032053132862534,
+     "2": 0.46917584360275083
+    },
+    "volatility": {
+     "n": 100,
+     "quiet_or_bp": 39.90769648432117,
+     "quiet_spread_bp": 0.4504846894914987,
+     "busy_or_bp": 62.450592885375606,
+     "busy_spread_bp": 0.47311406904895853
+    }
+   },
+   "HYG": {
+    "entry_window_bp": 0.5454972816499339,
+    "opening_bp": null,
+    "opening_range_bp": 0.5445156566063126,
+    "sessions": 102,
+    "window_success": 1.0,
+    "half_hour_bp": {
+     "0": 0.5445156566063126,
+     "1": 0.5039427891191028,
+     "2": 0.5247910020301289
+    },
+    "volatility": {
+     "n": 102,
+     "quiet_or_bp": 7.520681875156966,
+     "quiet_spread_bp": 0.5116113727756271,
+     "busy_or_bp": 12.5423303649811,
+     "busy_spread_bp": 0.5847421030697221
+    }
+   },
+   "IWM": {
+    "entry_window_bp": 0.33408396267530066,
+    "opening_bp": null,
+    "opening_range_bp": 0.45599412601495304,
+    "sessions": 101,
+    "window_success": 0.58,
+    "half_hour_bp": {
+     "0": 0.45599412601495304,
+     "1": 0.4001897175092561,
+     "2": 0.3258463815235963
+    },
+    "volatility": {
+     "n": 101,
+     "quiet_or_bp": 48.27468978412429,
+     "quiet_spread_bp": 0.2719510077865235,
+     "busy_or_bp": 82.42041278889994,
+     "busy_spread_bp": 0.4169980891205937
+    }
+   },
+   "NAS100/USD": {
+    "entry_window_bp": 0.29699231451450886,
+    "opening_bp": 0.37448720523932255,
+    "opening_range_bp": 0.45680888894394867,
+    "sessions": 154,
+    "window_success": 0.3641585295807008,
+    "half_hour_bp": {
+     "0": 0.45680888894394867,
+     "1": 0.33546798738789485,
+     "2": 0.30624113557295385
+    },
+    "volatility": {
+     "n": 105,
+     "quiet_or_bp": 48.59653882743249,
+     "quiet_spread_bp": 0.2562809220403332,
+     "busy_or_bp": 86.964277750524,
+     "busy_spread_bp": 0.36374682574620776
+    }
+   },
+   "NATGAS/USD": {
+    "entry_window_bp": 3.5342559429427727,
+    "opening_bp": null,
+    "opening_range_bp": null,
+    "sessions": 8,
+    "window_success": 0.6666666666666666,
+    "half_hour_bp": {
+     "0": null,
+     "1": null,
+     "2": 2.735709864809193
+    },
+    "volatility": null
+   },
+   "SLV": {
+    "entry_window_bp": 0.8521437975771513,
+    "opening_bp": null,
+    "opening_range_bp": 0.861766759047447,
+    "sessions": 99,
+    "window_success": 0.5912162162162162,
+    "half_hour_bp": {
+     "0": 0.861766759047447,
+     "1": 0.869429438066154,
+     "2": 0.8631250760798471
+    },
+    "volatility": {
+     "n": 95,
+     "quiet_or_bp": 70.02561912894903,
+     "quiet_spread_bp": 0.8276684203360485,
+     "busy_or_bp": 116.57809017658147,
+     "busy_spread_bp": 0.8772663251618065
+    }
+   },
+   "SMH": {
+    "entry_window_bp": 1.3494982885555202,
+    "opening_bp": null,
+    "opening_range_bp": 1.8511054646230334,
+    "sessions": 100,
+    "window_success": 0.8975409836065574,
+    "half_hour_bp": {
+     "0": 1.8511054646230334,
+     "1": 1.4876213728786654,
+     "2": 1.2443877213042536
+    },
+    "volatility": {
+     "n": 98,
+     "quiet_or_bp": 120.59799479073736,
+     "quiet_spread_bp": 1.1250325319256538,
+     "busy_or_bp": 197.56200084068936,
+     "busy_spread_bp": 1.6260415070526149
+    }
+   },
+   "SOXL": {
+    "entry_window_bp": 3.7413207883986925,
+    "opening_bp": 3.570485081451545,
+    "opening_range_bp": 4.243575912747536,
+    "sessions": 101,
+    "window_success": 0.8773062730627307,
+    "half_hour_bp": {
+     "0": 4.243575912747536,
+     "1": 4.088161524601727,
+     "2": 3.0803778734940197
+    },
+    "volatility": {
+     "n": 101,
+     "quiet_or_bp": 403.81434270701624,
+     "quiet_spread_bp": 2.614221465754476,
+     "busy_or_bp": 706.5823726292297,
+     "busy_spread_bp": 4.834051773566822
+    }
+   },
+   "SPX500/USD": {
+    "entry_window_bp": 0.23151358988204498,
+    "opening_bp": null,
+    "opening_range_bp": 0.2631670685822209,
+    "sessions": 153,
+    "window_success": 0.3964539007092199,
+    "half_hour_bp": {
+     "0": 0.2631670685822209,
+     "1": 0.24266126585401054,
+     "2": 0.23539855716521235
+    },
+    "volatility": {
+     "n": 113,
+     "quiet_or_bp": 23.717063254189345,
+     "quiet_spread_bp": 0.21986930482041853,
+     "busy_or_bp": 42.75674086742738,
+     "busy_spread_bp": 0.23012969876835626
+    }
+   },
+   "TLT": {
+    "entry_window_bp": 0.6022517577131105,
+    "opening_bp": null,
+    "opening_range_bp": 0.579549534326312,
+    "sessions": 104,
+    "window_success": 0.8963210702341137,
+    "half_hour_bp": {
+     "0": 0.579549534326312,
+     "1": 0.6051664373911098,
+     "2": 0.5692209150701265
+    },
+    "volatility": {
+     "n": 103,
+     "quiet_or_bp": 16.129032258065717,
+     "quiet_spread_bp": 0.6097804817897813,
+     "busy_or_bp": 25.85570056636219,
+     "busy_spread_bp": 0.6093678262272032
+    }
+   },
+   "TQQQ": {
+    "entry_window_bp": 1.1349899863753465,
+    "opening_bp": null,
+    "opening_range_bp": 1.4939761227099184,
+    "sessions": 100,
+    "window_success": 0.6813977389516958,
+    "half_hour_bp": {
+     "0": 1.4939761227099184,
+     "1": 1.3460920078958332,
+     "2": 1.0665636685343165
+    },
+    "volatility": {
+     "n": 99,
+     "quiet_or_bp": 146.08994557433547,
+     "quiet_spread_bp": 0.8801534790705293,
+     "busy_or_bp": 279.269602577873,
+     "busy_spread_bp": 1.5018754226876685
+    }
+   },
+   "US2000/USD": {
+    "entry_window_bp": 0.29908423636190196,
+    "opening_bp": 0.4545279944875296,
+    "opening_range_bp": 0.4358722431093555,
+    "sessions": 155,
+    "window_success": 0.5525227460711332,
+    "half_hour_bp": {
+     "0": 0.4358722431093555,
+     "1": 0.3806315700796655,
+     "2": 0.286001135820435
+    },
+    "volatility": {
+     "n": 102,
+     "quiet_or_bp": 45.21729914952683,
+     "quiet_spread_bp": 0.252771621837913,
+     "busy_or_bp": 83.21652325458489,
+     "busy_spread_bp": 0.35569871286156596
+    }
+   },
+   "US30/USD": {
+    "entry_window_bp": 0.1990238188826316,
+    "opening_bp": 0.49080745706723605,
+    "opening_range_bp": 0.32047047727736666,
+    "sessions": 155,
+    "window_success": 0.45525525525525523,
+    "half_hour_bp": {
+     "0": 0.32047047727736666,
+     "1": 0.22458869916272872,
+     "2": 0.18053867774297522
+    },
+    "volatility": {
+     "n": 132,
+     "quiet_or_bp": 35.45226826712025,
+     "quiet_spread_bp": 0.18637904097623578,
+     "busy_or_bp": 61.982644859439354,
+     "busy_spread_bp": 0.21177066763568048
+    }
+   },
+   "WTICO/USD": {
+    "entry_window_bp": 0.779068534718346,
+    "opening_bp": null,
+    "opening_range_bp": 0.9355360455084056,
+    "sessions": 107,
+    "window_success": 0.7666314677930306,
+    "half_hour_bp": {
+     "0": 0.9355360455084056,
+     "1": 0.82112768753701,
+     "2": 0.8275643873579213
+    },
+    "volatility": {
+     "n": 107,
+     "quiet_or_bp": 63.40262345753071,
+     "quiet_spread_bp": 0.807011208926118,
+     "busy_or_bp": 107.04675510851574,
+     "busy_spread_bp": 0.8496453273688411
+    }
+   },
+   "XAG/USD": {
+    "entry_window_bp": 0.5222098686928243,
+    "opening_bp": 1.1855828889673554,
+    "opening_range_bp": 0.6053349456358484,
+    "sessions": 103,
+    "window_success": 0.4618834080717489,
+    "half_hour_bp": {
+     "0": 0.6053349456358484,
+     "1": 0.5729623209958395,
+     "2": 0.49429763596589693
+    },
+    "volatility": {
+     "n": 101,
+     "quiet_or_bp": 67.41178017719531,
+     "quiet_spread_bp": 0.4596906469909589,
+     "busy_or_bp": 109.26490539614136,
+     "busy_spread_bp": 0.6277404093570245
+    }
+   },
+   "XAU/USD": {
+    "entry_window_bp": 0.2692720979360327,
+    "opening_bp": 0.5449919555800716,
+    "opening_range_bp": 0.3014023412015978,
+    "sessions": 103,
+    "window_success": 0.48665480427046265,
+    "half_hour_bp": {
+     "0": 0.3014023412015978,
+     "1": 0.32098845643581897,
+     "2": 0.25172081241813776
+    },
+    "volatility": {
+     "n": 103,
+     "quiet_or_bp": 38.5025026626733,
+     "quiet_spread_bp": 0.2582706380971106,
+     "busy_or_bp": 61.1544104868819,
+     "busy_spread_bp": 0.28626834065983986
+    }
+   },
+   "XCU/USD": {
+    "entry_window_bp": 0.47032120216807144,
+    "opening_bp": null,
+    "opening_range_bp": 0.468442896353581,
+    "sessions": 104,
+    "window_success": 0.7595108695652174,
+    "half_hour_bp": {
+     "0": 0.468442896353581,
+     "1": 0.47744609539393695,
+     "2": 0.4963388595322315
+    },
+    "volatility": {
+     "n": 102,
+     "quiet_or_bp": 30.585134832112498,
+     "quiet_spread_bp": 0.4438207454495241,
+     "busy_or_bp": 52.11675857181565,
+     "busy_spread_bp": 0.48828860250638956
+    }
+   },
+   "XLE": {
+    "entry_window_bp": 0.8122152257724249,
+    "opening_bp": null,
+    "opening_range_bp": 0.9523453999204757,
+    "sessions": 101,
+    "window_success": 0.746218487394958,
+    "half_hour_bp": {
+     "0": 0.9523453999204757,
+     "1": 0.8591938526362473,
+     "2": 0.8352542078303757
+    },
+    "volatility": {
+     "n": 96,
+     "quiet_or_bp": 82.2904165952347,
+     "quiet_spread_bp": 0.7750883794169078,
+     "busy_or_bp": 122.79765082754899,
+     "busy_spread_bp": 0.8199642097851783
+    }
+   },
+   "XLF": {
+    "entry_window_bp": 0.8836325465838417,
+    "opening_bp": null,
+    "opening_range_bp": 0.8451839248139428,
+    "sessions": 98,
+    "window_success": 0.8939759036144578,
+    "half_hour_bp": {
+     "0": 0.8451839248139428,
+     "1": 0.9344055876867807,
+     "2": 0.9129562098705437
+    },
+    "volatility": {
+     "n": 96,
+     "quiet_or_bp": 53.380782918150224,
+     "quiet_spread_bp": 0.9197540056438692,
+     "busy_or_bp": 83.220437391136,
+     "busy_spread_bp": 0.862472419444493
+    }
+   },
+   "XPD/USD": {
+    "entry_window_bp": 2.5977556979695784,
+    "opening_bp": null,
+    "opening_range_bp": 2.549547139943579,
+    "sessions": 100,
+    "window_success": 0.9310344827586207,
+    "half_hour_bp": {
+     "0": 2.549547139943579,
+     "1": 2.5542389217330697,
+     "2": 2.4699565069092317
+    },
+    "volatility": {
+     "n": 99,
+     "quiet_or_bp": 67.57981888995509,
+     "quiet_spread_bp": 2.6452090079193096,
+     "busy_or_bp": 109.09866480887182,
+     "busy_spread_bp": 2.6159066449802872
+    }
+   },
+   "XPT/USD": {
+    "entry_window_bp": 0.5783238420992753,
+    "opening_bp": null,
+    "opening_range_bp": 0.6489819429363424,
+    "sessions": 104,
+    "window_success": 0.5472689075630253,
+    "half_hour_bp": {
+     "0": 0.6489819429363424,
+     "1": 0.5888557609839529,
+     "2": 0.5823227532580216
+    },
+    "volatility": {
+     "n": 104,
+     "quiet_or_bp": 66.35401625682023,
+     "quiet_spread_bp": 0.5477826266785815,
+     "busy_or_bp": 100.14941693713335,
+     "busy_spread_bp": 0.6041313576451611
+    }
+   }
+  },
+  "unavailable": [
+   "quoted_spread",
+   "realized_spread",
+   "price_impact",
+   "queue_position",
+   "market_impact"
+  ],
+  "slippage_measured": {
+   "what": "P823 charged entry 0.1734 bp and stop 0.0520 bp from a one-second LATENCY model on six instruments. Measured instead as the signed distance from the trigger level to the crossing second's close -- the quantity a stop-triggered market order actually faces -- on the full one-second archive",
+   "entry": {
+    "n": 2074,
+    "mean_bp": 0.8651770076751681,
+    "median_bp": 0.27020454484019846,
+    "share_favourable": 0.2531340405014465,
+    "p95_bp": 4.261104234725971,
+    "p99_bp": 10.25531207783684
+   },
+   "entry_pessimistic_bound": {
+    "n": 2074,
+    "mean_bp": 1.6940034797168044,
+    "median_bp": 0.6932843966996641,
+    "share_favourable": 0.0,
+    "p95_bp": 5.963431786216289,
+    "p99_bp": 15.079544597753147
+   },
+   "stop_visible": {
+    "n": 136,
+    "mean_bp": 1.5467268605692877,
+    "median_bp": 0.195573158507199,
+    "share_favourable": 0.3088235294117647,
+    "p95_bp": 8.2186151633448,
+    "p99_bp": 34.94318181818418
+   },
+   "stop_pessimistic_bound": {
+    "n": 136,
+    "mean_bp": 2.5718751059175653,
+    "median_bp": 0.782436775291514,
+    "share_favourable": 0.0,
+    "p95_bp": 9.857669093612953,
+    "p99_bp": 35.75487012987249
+   },
+   "stop_by_time": [
+    {
+     "from_bell_min": 30,
+     "to_bell_min": 58,
+     "n": 45,
+     "mean_bp": 3.4907982574911505
+    },
+    {
+     "from_bell_min": 58,
+     "to_bell_min": 68,
+     "n": 45,
+     "mean_bp": 0.839260695902589
+    },
+    {
+     "from_bell_min": 69,
+     "to_bell_min": 90,
+     "n": 46,
+     "mean_bp": 0.33700435075445356
+    }
+   ],
+   "stop_selection_correction": {
+    "stops_total": 513,
+    "stops_visible": 128,
+    "visible_mean_bp": 1.5467268605692874,
+    "late_third_mean_bp": 0.33700435075445356,
+    "corrected_all_stops_mean_bp": 0.6388454448213128,
+    "p823_bp": 0.052,
+    "method": "the invisible stops -- those hit after 11:00, where the one-second window ends -- are assigned the mean of the latest visible third, which is the nearest the data comes to a late stop"
+   },
+   "why_the_entry_figure_is_sound": "the entry level is crossed inside the one-second window for 99.7% of the trades in it, so there is no selection to correct",
+   "why_the_stop_figure_needed_correcting": "the window ends at 11:00 and the rule can hold to 15:55, so only early stops are visible -- and slippage collapses with the clock, from +5.91 bp in the earliest third of visible stops to -0.02 bp in the latest. The raw visible mean is therefore dominated by violent early exits, and the invisible majority are weighted at the latest third's figure",
+   "per_instrument": {
+    "ES.F": {
+     "e_signed": 0.0397232185269714,
+     "e_extreme": 0.8262094070465597,
+     "s_signed": 2.0591896693454372,
+     "s_extreme": 3.4787827314230713,
+     "entry_n": 231,
+     "stop_n": 17
+    },
+    "GC.F": {
+     "e_signed": 0.7394065334441522,
+     "e_extreme": 2.3265192355374555,
+     "s_signed": 0.870289867177481,
+     "s_extreme": 2.5631608335549325,
+     "entry_n": 220,
+     "stop_n": 16
+    },
+    "NQ.F": {
+     "e_signed": 0.8295346951619569,
+     "e_extreme": 2.0374704002078854,
+     "s_signed": 3.9288566753231584,
+     "s_extreme": 4.413317821044931,
+     "entry_n": 231,
+     "stop_n": 9
+    },
+    "QQQ": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "SI.F": {
+     "e_signed": 1.857691026003443,
+     "e_extreme": 3.963345150799108,
+     "s_signed": 2.182886467810753,
+     "s_extreme": 5.329128346937607,
+     "entry_n": 192,
+     "stop_n": 12
+    },
+    "SPY": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "BCO/USD": {
+     "e_signed": 1.7226950702614234,
+     "e_extreme": 2.2422006493620805,
+     "s_signed": 1.764724954371473,
+     "s_extreme": 2.1968598778583046,
+     "entry_n": 93,
+     "stop_n": 10
+    },
+    "DIA": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "EEM": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "GDX": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "GLD": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "HYG": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "IWM": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "NAS100/USD": {
+     "e_signed": 0.9313662382065669,
+     "e_extreme": 1.1515637621219772,
+     "s_signed": -0.09284005755312837,
+     "s_extreme": 0.26943141293084427,
+     "entry_n": 142,
+     "stop_n": 5
+    },
+    "NATGAS/USD": {
+     "e_signed": 2.492368918274202,
+     "e_extreme": 2.492368918274202,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 4,
+     "stop_n": 0
+    },
+    "SLV": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "SMH": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "SOXL": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "SPX500/USD": {
+     "e_signed": 0.3099423132032559,
+     "e_extreme": 0.41147692090185073,
+     "s_signed": 0.3142142762313538,
+     "s_extreme": 0.48024339109693653,
+     "entry_n": 138,
+     "stop_n": 12
+    },
+    "TLT": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "TQQQ": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "US2000/USD": {
+     "e_signed": 0.626899867144695,
+     "e_extreme": 0.8055247103192488,
+     "s_signed": 2.955865119606736,
+     "s_extreme": 3.024660995706676,
+     "entry_n": 137,
+     "stop_n": 5
+    },
+    "US30/USD": {
+     "e_signed": 0.43482894580195297,
+     "e_extreme": 0.5396969165343694,
+     "s_signed": 0.10836516297189004,
+     "s_extreme": 0.20254955694568916,
+     "entry_n": 128,
+     "stop_n": 4
+    },
+    "WTICO/USD": {
+     "e_signed": 0.7139789054010464,
+     "e_extreme": 1.9403242214426268,
+     "s_signed": 1.007529382755626,
+     "s_extreme": 2.8322406276831114,
+     "entry_n": 102,
+     "stop_n": 13
+    },
+    "XAG/USD": {
+     "e_signed": 1.195073296438514,
+     "e_extreme": 1.8242834741350438,
+     "s_signed": 3.9758579653385246,
+     "s_extreme": 4.572660187518316,
+     "entry_n": 88,
+     "stop_n": 7
+    },
+    "XAU/USD": {
+     "e_signed": 0.7286128451467548,
+     "e_extreme": 0.9949043952540543,
+     "s_signed": 1.239718503551669,
+     "s_extreme": 1.4092246761771452,
+     "entry_n": 94,
+     "stop_n": 7
+    },
+    "XCU/USD": {
+     "e_signed": 0.5484819461768466,
+     "e_extreme": 0.8952219249525473,
+     "s_signed": 0.8203409531866396,
+     "s_extreme": 1.26426130258267,
+     "entry_n": 95,
+     "stop_n": 6
+    },
+    "XLE": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "XLF": {
+     "e_signed": null,
+     "e_extreme": null,
+     "s_signed": null,
+     "s_extreme": null,
+     "entry_n": 0,
+     "stop_n": 0
+    },
+    "XPD/USD": {
+     "e_signed": 2.4545561829397395,
+     "e_extreme": 3.018707251604631,
+     "s_signed": 1.0777733521029358,
+     "s_extreme": 1.4307310362375087,
+     "entry_n": 90,
+     "stop_n": 5
+    },
+    "XPT/USD": {
+     "e_signed": 0.7638778107511273,
+     "e_extreme": 1.709188985457336,
+     "s_signed": 0.47317581671724523,
+     "s_extreme": 0.9390011419891463,
+     "entry_n": 89,
+     "stop_n": 8
+    }
+   }
+  }
+ },
+ "02_uncertainty_decomposition": {
+  "what": "every unsettled quantity converted into the same unit -- R per trade -- so they can be ranked and the binding one named",
+  "clustering": {
+   "trades": 36862,
+   "sessions": 2654,
+   "trade_level": {
+    "mean": 0.01702,
+    "sd": 0.7785,
+    "se": 0.00406,
+    "t": 4.2
+   },
+   "clustered": {
+    "mean": 0.01445,
+    "se": 0.0072,
+    "t": 2.01
+   },
+   "design_effect": 3.15,
+   "se_inflation": 1.78,
+   "effective_n": 11695,
+   "note": "P830 measured 3.47 on fifteen ETFs; 3.15 here on sixteen panel instruments. The two agree, and both say a trade-level t is overstated by about 1.8x"
+  },
+  "ranked": [
+   {
+    "source": "statistical sampling error",
+    "low": -0.0028970412125897734,
+    "high": 0.025323697230299667,
+    "width": 0.028220738442889443,
+    "note": "2,654 sessions, clustered at design effect 3.15. P830 established that settling this needs about a century of sessions, so it cannot be reduced by any action available",
+    "reducible": "no -- needs about 100 years of sessions"
+   },
+   {
+    "source": "stop slippage",
+    "low": -0.011711703509868294,
+    "high": 0.011213328008854948,
+    "width": 0.022925031518723243,
+    "note": "P823 charged 0.0520 bp from 143 exits with a bootstrap crossing zero. Measured on 136 visible crossings the raw mean is 1.5467 bp, but only 128 of 513 stop-outs fall inside the one-second window and slippage collapses with the clock (+3.491 bp in the earliest third, +0.337 in the latest). Weighting the invisible majority at the latest third gives 0.6388 bp. THIS IS THE WIDEST REMAINING BAND THAT AN ACTION COULD CLOSE",
+    "reducible": "yes -- a full-session one-second fetch, 09:30 to 15:55, would make every stop visible and end the extrapolation"
+   },
+   {
+    "source": "era instability",
+    "low": 0.0003560119982423682,
+    "high": 0.016280586500785062,
+    "width": 0.015924574502542695,
+    "note": "three eras of the deployable panel. This is not an error band -- it is evidence that the quantity itself moves, and no amount of measurement collapses it",
+    "reducible": "no -- it is instability, not ignorance"
+   },
+   {
+    "source": "spread level (RESOLVED BY THIS MILESTONE)",
+    "low": 0.001179241811271614,
+    "high": 0.016784326574045508,
+    "width": 0.015605084762773894,
+    "note": "before: no instrument carried its own measured spread, and the only honest band was the full range of every one-second measurement the programme had made, 0.179 bp to 1.196 bp. After: every instrument carries its own",
+    "reducible": "DONE -- collapsed to the per-instrument estimate"
+   },
+   {
+    "source": "entry slippage",
+    "low": 0.0006038166026400894,
+    "high": 0.011213328008854948,
+    "width": 0.010609511406214859,
+    "note": "P823 charged 0.1734 bp from a one-second latency model on six instruments. Measured as the gap a stop-triggered market order actually crosses, on 2,074 crossings across sixteen instruments, it is 0.8652 bp -- 5.0x, and entirely outside P823's bootstrap of [0.0993, 0.2424] bp. Coverage is 99.7%, so there is no selection to correct",
+    "reducible": "DONE -- collapsed to the measured value, which is not where the programme had it"
+   },
+   {
+    "source": "universe construction",
+    "low": 0.010166920025182703,
+    "high": 0.012965584616637023,
+    "width": 0.0027986645914543206,
+    "note": "leave-one-instrument-out; extremes are US2000/USD and SI.F",
+    "reducible": "no -- it is a property of a sixteen-instrument universe"
+   },
+   {
+    "source": "spread history",
+    "low": 0.009966493213050672,
+    "high": 0.01131307479251928,
+    "width": 0.001346581579468608,
+    "note": "the one-second archive reaches 2025-09 at best, and the trades start in 2016. Bounded with the five-minute Roll estimator normalised by realised volatility: that ratio is flat across 2016-2026 at 0.988 to 1.150, so the decade's spreads were not wider than today's relative to volatility",
+    "reducible": "no -- the vendor has no sub-minute data before 2025"
+   },
+   {
+    "source": "CME commission",
+    "low": 0.010765025551059026,
+    "high": 0.011213328008854948,
+    "width": 0.0004483024577959221,
+    "note": "charged nowhere in the programme. At $4 per round-trip contract it is 0.074 to 0.118 bp of price on the four futures and zero on the twelve CFDs",
+    "reducible": "yes -- it is a published fee schedule, not a measurement"
+   }
+  ],
+  "the_point": "a list of caveats is not a decomposition. Only one of these bands could be collapsed by an action available this week, and this milestone collapsed it",
+  "spread_history": {
+   "normalised_ratio_by_year": {
+    "2016": 1.0514297309427552,
+    "2017": 1.0697367072963344,
+    "2018": 0.9981757207528035,
+    "2019": 1.070050761110242,
+    "2020": 1.0909711943490776,
+    "2021": 1.1502749865954445,
+    "2022": 0.9884214990715681,
+    "2023": 1.0575363297782974,
+    "2024": 1.1085443594679414,
+    "2025": 1.0,
+    "2026": 1.0949612979145875
+   },
+   "anchor": "2025",
+   "reading": "the raw five-minute Roll ratio swings from 0.736 (2017) to 1.620 (2022), and the realised-volatility ratio swings almost identically, 0.688 to 1.680. Dividing one by the other leaves 0.988 to 1.150 across eleven years. The spread's variation over the decade is volatility, not a secular trend",
+   "consequence": "spread scales close to proportionally with volatility, and the stop is 1.5x the opening range, which IS the session's volatility. So the two largely cancel and the cost in R is nearly volatility-invariant -- which is why a constant-R cost model has held up better than it deserved to"
+  }
+ },
+ "03_cost_stress_test": {
+  "what": "the edge recomputed at added friction, on measured spreads and on the assumed one, so the two can be read side by side",
+  "breakeven_total_friction_bp": {
+   "panel16": 1.6833653576273242,
+   "etf15": 1.0358011092641297,
+   "combined": 1.2832150137795428
+  },
+  "why_breakeven_is_assumption_free": "it is gross R divided by summed burden, and burden is 1/stop_bp. No cost estimate enters it, so it is the one friction number in this milestone that cannot be wrong about friction",
+  "panel16": {
+   "gross": {
+    "mean": 0.022982650236854,
+    "se": 0.007198932994151147,
+    "t": 3.1925078696421414,
+    "n": 2654
+   },
+   "assumed": {
+    "mean": 0.01444581276270483,
+    "se": 0.0071991144734605,
+    "t": 2.006609676226048,
+    "n": 2654
+   },
+   "measured": {
+    "mean": 0.011213328008854948,
+    "se": 0.007199167970124858,
+    "t": 1.557586662151525,
+    "n": 2654
+   },
+   "measured_plus_commission": {
+    "mean": 0.010765025551059026,
+    "se": 0.00719922025942399,
+    "t": 1.4953043750769108,
+    "n": 2654
+   },
+   "stress_measured": {
+    "0.0": {
+     "mean": 0.011213328008854948,
+     "se": 0.007199167970124858,
+     "t": 1.557586662151525,
+     "n": 2654
+    },
+    "0.1": {
+     "mean": 0.00967961708165148,
+     "se": 0.007199281095552914,
+     "t": 1.344525509308242,
+     "n": 2654
+    },
+    "0.2": {
+     "mean": 0.008145906154447982,
+     "se": 0.007199412149816944,
+     "t": 1.1314682344801033,
+     "n": 2654
+    },
+    "0.3": {
+     "mean": 0.006612195227244502,
+     "se": 0.007199561131937832,
+     "t": 0.9184164292893177,
+     "n": 2654
+    },
+    "0.4": {
+     "mean": 0.005078484300041014,
+     "se": 0.007199728040802647,
+     "t": 0.7053716850497661,
+     "n": 2654
+    },
+    "0.5": {
+     "mean": 0.003544773372837535,
+     "se": 0.007199912875164684,
+     "t": 0.4923355927076347,
+     "n": 2654
+    },
+    "1.0": {
+     "mean": -0.004123781263179895,
+     "se": 0.00720110587643686,
+     "t": -0.5726594406386316,
+     "n": 2654
+    },
+    "2.0": {
+     "mean": -0.019460890535214655,
+     "se": 0.007204835193704234,
+     "t": -2.701087535245785,
+     "n": 2654
+    }
+   },
+   "stress_assumed": {
+    "0.0": {
+     "mean": 0.01444581276270483,
+     "se": 0.0071991144734605,
+     "t": 2.006609676226048,
+     "n": 2654
+    },
+    "0.1": {
+     "mean": 0.012912101835501398,
+     "se": 0.007199205946421904,
+     "t": 1.7935452786871413,
+     "n": 2654
+    },
+    "0.2": {
+     "mean": 0.011378390908297906,
+     "se": 0.007199315349075659,
+     "t": 1.5804823593064041,
+     "n": 2654
+    },
+    "0.3": {
+     "mean": 0.009844679981094407,
+     "se": 0.007199442680604418,
+     "t": 1.3674225100251667,
+     "n": 2654
+    },
+    "0.4": {
+     "mean": 0.008310969053890921,
+     "se": 0.007199587940056889,
+     "t": 1.1543673225589144,
+     "n": 2654
+    },
+    "0.5": {
+     "mean": 0.006777258126687451,
+     "se": 0.0071997511263479684,
+     "t": 0.9413183883378445,
+     "n": 2654
+    },
+    "1.0": {
+     "mean": -0.0008912965093299484,
+     "se": 0.007200835913038862,
+     "t": -0.123776811483239,
+     "n": 2654
+    },
+    "2.0": {
+     "mean": -0.016228405781364818,
+     "se": 0.00720434899447794,
+     "t": -2.252584625453837,
+     "n": 2654
+    }
+   }
+  },
+  "etf15": {
+   "gross": {
+    "mean": 0.013429535860255103,
+    "se": 0.00544301499423073,
+    "t": 2.467297237742245,
+    "n": 4584
+   },
+   "assumed": {
+    "mean": 0.005539801716878808,
+    "se": 0.0054432415063065485,
+    "t": 1.0177394683775072,
+    "n": 4584
+   },
+   "measured": {
+    "mean": 0.0020100175027843023,
+    "se": 0.0054431505518546235,
+    "t": 0.3692746477679984,
+    "n": 4584
+   },
+   "stress_measured": {
+    "0.0": {
+     "mean": 0.0020100175027843023,
+     "se": 0.0054431505518546235,
+     "t": 0.3692746477679984,
+     "n": 4584
+    },
+    "0.1": {
+     "mean": 0.0005925638491252092,
+     "se": 0.005443249344231224,
+     "t": 0.10886215413835683,
+     "n": 4584
+    },
+    "0.2": {
+     "mean": -0.0008248898045338711,
+     "se": 0.00544335872810511,
+     "t": -0.15154059207503745,
+     "n": 4584
+    },
+    "0.3": {
+     "mean": -0.0022423434581929657,
+     "se": 0.005443478702837808,
+     "t": -0.411932071493911,
+     "n": 4584
+    },
+    "0.4": {
+     "mean": -0.003659797111852059,
+     "se": 0.00544360926772904,
+     "t": -0.6723107651293367,
+     "n": 4584
+    },
+    "0.5": {
+     "mean": -0.005077250765511161,
+     "se": 0.005443750422016841,
+     "t": -0.9326751544260001,
+     "n": 4584
+    },
+    "1.0": {
+     "mean": -0.01216451903380661,
+     "se": 0.005444615003415341,
+     "t": -2.234229422314701,
+     "n": 4584
+    },
+    "2.0": {
+     "mean": -0.026339055570397632,
+     "se": 0.005447137757142784,
+     "t": -4.8353936956816375,
+     "n": 4584
+    }
+   }
+  },
+  "combined": {
+   "gross": {
+    "mean": 0.014361471627261757,
+    "se": 0.005423028687928905,
+    "t": 2.648238180858031,
+    "n": 4651
+   },
+   "measured": {
+    "mean": 0.002893512642987413,
+    "se": 0.005423262304661559,
+    "t": 0.5335372844681139,
+    "n": 4651
+   },
+   "stress_measured": {
+    "0.0": {
+     "mean": 0.002893512642987413,
+     "se": 0.005423262304661559,
+     "t": 0.5335372844681139,
+     "n": 4651
+    },
+    "0.1": {
+     "mean": 0.0014446760203978934,
+     "se": 0.005423350825495045,
+     "t": 0.2663807057449622,
+     "n": 4651
+    },
+    "0.2": {
+     "mean": -4.160602191624119e-06,
+     "se": 0.00542345052508714,
+     "t": -0.0007671503911354053,
+     "n": 4651
+    },
+    "0.3": {
+     "mean": -0.0014529972247811411,
+     "se": 0.005423561402821361,
+     "t": -0.26790463255846714,
+     "n": 4651
+    },
+    "0.4": {
+     "mean": -0.0029018338473706415,
+     "se": 0.005423683458012156,
+     "t": -0.5350300897601051,
+     "n": 4651
+    },
+    "0.5": {
+     "mean": -0.004350670469960151,
+     "se": 0.005423816689904938,
+     "t": -0.8021418714348925,
+     "n": 4651
+    },
+    "1.0": {
+     "mean": -0.011594853582907709,
+     "se": 0.005424650468657604,
+     "t": -2.1374379141845425,
+     "n": 4651
+    },
+    "2.0": {
+     "mean": -0.026083219808802727,
+     "se": 0.005427155648459048,
+     "t": -4.806057076363496,
+     "n": 4651
+    }
+   }
+  }
+ },
+ "04_attribution": {
+  "what": "where the surviving edge lives, by instrument and by era",
+  "panel16_by_instrument": {
+   "BCO/USD": {
+    "n": 2578,
+    "gross": 0.019843212981261096,
+    "measured_bp": 0.7135610529895029,
+    "breakeven_total_bp": 1.7356232757593832,
+    "friction_at_measured_bp": 0.9389679529895029,
+    "net_assumed": 0.013479508118253377,
+    "net_measured": 0.009108083224720297,
+    "survives": true
+   },
+   "ES.F": {
+    "n": 2476,
+    "gross": 0.0218115751448091,
+    "measured_bp": 0.3296730309592687,
+    "breakeven_total_bp": 0.9931523535146191,
+    "friction_at_measured_bp": 0.5550799309592688,
+    "net_assumed": 0.009587256690147837,
+    "net_measured": 0.009620930292941116,
+    "survives": true
+   },
+   "GC.F": {
+    "n": 2309,
+    "gross": 0.022105292051427482,
+    "measured_bp": 0.4940616499585041,
+    "breakeven_total_bp": 0.9805568873330242,
+    "friction_at_measured_bp": 0.7194685499585042,
+    "net_assumed": 0.009557221144314426,
+    "net_measured": 0.005885873653473458,
+    "survives": true
+   },
+   "NAS100/USD": {
+    "n": 2579,
+    "gross": 0.033113653095905915,
+    "measured_bp": 0.29699231451450886,
+    "breakeven_total_bp": 2.396365926285289,
+    "friction_at_measured_bp": 0.5223992145145089,
+    "net_assumed": 0.025422216567465003,
+    "net_measured": 0.025894994969756363,
+    "survives": true
+   },
+   "NATGAS/USD": {
+    "n": 1400,
+    "gross": 0.021860838256245897,
+    "measured_bp": 3.5342559429427727,
+    "breakeven_total_bp": 3.290591507643756,
+    "friction_at_measured_bp": 3.759662842942773,
+    "net_assumed": 0.01816301337789077,
+    "net_measured": -0.0031162459903617368,
+    "survives": false
+   },
+   "NQ.F": {
+    "n": 2460,
+    "gross": 0.034696270780609384,
+    "measured_bp": 0.3337833490224308,
+    "breakeven_total_bp": 2.5808823145115296,
+    "friction_at_measured_bp": 0.5591902490224309,
+    "net_assumed": 0.02721340253567867,
+    "net_measured": 0.027178757801087566,
+    "survives": true
+   },
+   "SI.F": {
+    "n": 2439,
+    "gross": 0.007593510588455548,
+    "measured_bp": 1.317969038238437,
+    "breakeven_total_bp": 0.643118124890171,
+    "friction_at_measured_bp": 1.5433759382384369,
+    "net_assumed": 0.0010213925497594078,
+    "net_measured": -0.010629644809291221,
+    "survives": false
+   },
+   "SPX500/USD": {
+    "n": 2544,
+    "gross": 0.03032599336016422,
+    "measured_bp": 0.23151358988204498,
+    "breakeven_total_bp": 1.387669796971332,
+    "friction_at_measured_bp": 0.456920489882045,
+    "net_assumed": 0.018161825594081787,
+    "net_measured": 0.020340499856934077,
+    "survives": true
+   },
+   "US2000/USD": {
+    "n": 2571,
+    "gross": 0.04332376873296979,
+    "measured_bp": 0.29908423636190196,
+    "breakeven_total_bp": 3.8199432628960936,
+    "friction_at_measured_bp": 0.5244911363619019,
+    "net_assumed": 0.03701095728505838,
+    "net_measured": 0.03737526868194858,
+    "survives": true
+   },
+   "US30/USD": {
+    "n": 2571,
+    "gross": 0.022001081127978436,
+    "measured_bp": 0.1990238188826316,
+    "breakeven_total_bp": 1.1459686559013857,
+    "friction_at_measured_bp": 0.42443071888263156,
+    "net_assumed": 0.01131484454371447,
+    "net_measured": 0.013852573198677304,
+    "survives": true
+   },
+   "WTICO/USD": {
+    "n": 2578,
+    "gross": 0.01057128841948379,
+    "measured_bp": 0.779068534718346,
+    "breakeven_total_bp": 1.0482134861613992,
+    "friction_at_measured_bp": 1.004475434718346,
+    "net_assumed": 0.004957814871030677,
+    "net_measured": 0.0004411005609209816,
+    "survives": true
+   },
+   "XAG/USD": {
+    "n": 2085,
+    "gross": 0.025204407477857346,
+    "measured_bp": 0.5222098686928243,
+    "breakeven_total_bp": 2.3279887500808747,
+    "friction_at_measured_bp": 0.7476167686928242,
+    "net_assumed": 0.019178130114787778,
+    "net_measured": 0.01711019410386302,
+    "survives": true
+   },
+   "XAU/USD": {
+    "n": 2557,
+    "gross": 0.03507845056585543,
+    "measured_bp": 0.2692720979360327,
+    "breakeven_total_bp": 1.4956501578591646,
+    "friction_at_measured_bp": 0.49467899793603265,
+    "net_assumed": 0.022023841153426125,
+    "net_measured": 0.023476424059935108,
+    "survives": true
+   },
+   "XCU/USD": {
+    "n": 2028,
+    "gross": 0.022594398772924677,
+    "measured_bp": 0.47032120216807144,
+    "breakeven_total_bp": 1.4642708356148457,
+    "friction_at_measured_bp": 0.6957281021680715,
+    "net_assumed": 0.014005591086307388,
+    "net_measured": 0.011858981665941936,
+    "survives": true
+   },
+   "XPD/USD": {
+    "n": 1502,
+    "gross": 0.02777698733467476,
+    "measured_bp": 2.5977556979695784,
+    "breakeven_total_bp": 2.7221321956416857,
+    "friction_at_measured_bp": 2.8231625979695787,
+    "net_assumed": 0.02209723458872379,
+    "net_measured": -0.0010309272306364475,
+    "survives": false
+   },
+   "XPT/USD": {
+    "n": 2185,
+    "gross": 0.0269219440178025,
+    "measured_bp": 0.5783238420992753,
+    "breakeven_total_bp": 2.38541468050045,
+    "friction_at_measured_bp": 0.8037307420992753,
+    "net_assumed": 0.020639971521114367,
+    "net_measured": 0.017850986996759924,
+    "survives": true
+   }
+  },
+  "etf15_by_instrument": {
+   "DIA": {
+    "n": 4549,
+    "gross": -0.007575072476898552,
+    "measured_bp": 0.32198095285560724,
+    "breakeven_total_bp": -0.40190443880819543,
+    "friction_at_measured_bp": 0.5473878528556072,
+    "net_assumed": -0.018066087071876555,
+    "net_measured": -0.017892208238452084,
+    "survives": false
+   },
+   "EEM": {
+    "n": 4545,
+    "gross": 0.02140870400635862,
+    "measured_bp": 0.6543142686444108,
+    "breakeven_total_bp": 1.3506891168281236,
+    "friction_at_measured_bp": 0.8797211686444107,
+    "net_assumed": 0.01258626877589614,
+    "net_measured": 0.007464940135761992,
+    "survives": true
+   },
+   "GDX": {
+    "n": 4344,
+    "gross": 0.030910714994195593,
+    "measured_bp": 0.8238214366790093,
+    "breakeven_total_bp": 5.233825787316457,
+    "friction_at_measured_bp": 1.0492283366790092,
+    "net_assumed": 0.027623385095684204,
+    "net_measured": 0.024714024581321117,
+    "survives": true
+   },
+   "GLD": {
+    "n": 4517,
+    "gross": 0.01728634901123835,
+    "measured_bp": 0.4579966911099392,
+    "breakeven_total_bp": 0.804147430961932,
+    "friction_at_measured_bp": 0.6834035911099392,
+    "net_assumed": 0.005321117670651385,
+    "net_measured": 0.0025955690166687834,
+    "survives": true
+   },
+   "HYG": {
+    "n": 3976,
+    "gross": 0.03284855332985247,
+    "measured_bp": 0.5454972816499339,
+    "breakeven_total_bp": 1.1325393564276192,
+    "friction_at_measured_bp": 0.7709041816499339,
+    "net_assumed": 0.016704356408120336,
+    "net_measured": 0.010488988534673062,
+    "survives": true
+   },
+   "IWM": {
+    "n": 4545,
+    "gross": 0.007227317260608098,
+    "measured_bp": 0.33408396267530066,
+    "breakeven_total_bp": 0.6778533723854452,
+    "friction_at_measured_bp": 0.5594908626753007,
+    "net_assumed": 0.0012926706934144286,
+    "net_measured": 0.0012619888670415578,
+    "survives": true
+   },
+   "QQQ": {
+    "n": 4559,
+    "gross": 0.003572146400838895,
+    "measured_bp": 0.38210605567909023,
+    "breakeven_total_bp": 0.2667262081267367,
+    "friction_at_measured_bp": 0.6075129556790902,
+    "net_assumed": -0.0038823285598969122,
+    "net_measured": -0.004564006522914742,
+    "survives": false
+   },
+   "SLV": {
+    "n": 4504,
+    "gross": 0.002958086303415849,
+    "measured_bp": 0.8521437975771513,
+    "breakeven_total_bp": 0.25996915228127115,
+    "friction_at_measured_bp": 1.0775506975771512,
+    "net_assumed": -0.003375395455652915,
+    "net_measured": -0.009302937482554305,
+    "survives": false
+   },
+   "SMH": {
+    "n": 3403,
+    "gross": 0.03130865109820621,
+    "measured_bp": 1.3494982885555202,
+    "breakeven_total_bp": 3.7898661529459083,
+    "friction_at_measured_bp": 1.57490518855552,
+    "net_assumed": 0.026710386204592734,
+    "net_measured": 0.01829812379425079,
+    "survives": true
+   },
+   "SOXL": {
+    "n": 2470,
+    "gross": 0.05114062238919791,
+    "measured_bp": 3.7413207883986925,
+    "breakeven_total_bp": 22.700101026330824,
+    "friction_at_measured_bp": 3.966727688398693,
+    "net_assumed": 0.0498866391819571,
+    "net_measured": 0.042204057631276215,
+    "survives": true
+   },
+   "SPY": {
+    "n": 4565,
+    "gross": -0.02016036096926213,
+    "measured_bp": 0.18205060156949704,
+    "breakeven_total_bp": -1.0066817318553865,
+    "friction_at_measured_bp": 0.407457501569497,
+    "net_assumed": -0.03130740246386087,
+    "net_measured": -0.02832032856511287,
+    "survives": false
+   },
+   "TLT": {
+    "n": 4571,
+    "gross": 0.039202326865346755,
+    "measured_bp": 0.6022517577131105,
+    "breakeven_total_bp": 1.548483428892137,
+    "friction_at_measured_bp": 0.8276586577131105,
+    "net_assumed": 0.02511077625152826,
+    "net_measured": 0.018248828347240512,
+    "survives": true
+   },
+   "TQQQ": {
+    "n": 3745,
+    "gross": 0.016159748008014747,
+    "measured_bp": 1.1349899863753465,
+    "breakeven_total_bp": 3.421832445785432,
+    "friction_at_measured_bp": 1.3603968863753464,
+    "net_assumed": 0.01353111870014415,
+    "net_measured": 0.00973521635048428,
+    "survives": true
+   },
+   "XLE": {
+    "n": 4477,
+    "gross": 0.013308618763676151,
+    "measured_bp": 0.8122152257724249,
+    "breakeven_total_bp": 1.6152029461729112,
+    "friction_at_measured_bp": 1.0376221257724247,
+    "net_assumed": 0.008722351200078558,
+    "net_measured": 0.004759032270300503,
+    "survives": true
+   },
+   "XLF": {
+    "n": 4504,
+    "gross": 0.005358020430295377,
+    "measured_bp": 0.8836325465838417,
+    "breakeven_total_bp": 0.4999045440049017,
+    "friction_at_measured_bp": 1.1090394465838416,
+    "net_assumed": -0.000607808315127802,
+    "net_measured": -0.006528760924389568,
+    "survives": false
+   }
+  },
+  "panel16_by_era": {
+   "2016-2018": {
+    "mean": 0.0003560119982423682,
+    "t": 0.025322116924835048,
+    "n": 737,
+    "n_trades": 9137
+   },
+   "2019-2021": {
+    "mean": 0.013973184035544414,
+    "t": 1.0816694378816218,
+    "n": 742,
+    "n_trades": 10311
+   },
+   "2022-2024": {
+    "mean": 0.016280586500785062,
+    "t": 1.4848885975035584,
+    "n": 1175,
+    "n_trades": 17414
+   }
+  },
+  "etf15_by_era": {
+   "2008-2013": {
+    "mean": 0.00042320690988949787,
+    "t": 0.039466978429306056,
+    "n": 1498,
+    "n_trades": 18729
+   },
+   "2014-2019": {
+    "mean": -0.0056384496146330235,
+    "t": -0.6166302036553871,
+    "n": 1464,
+    "n_trades": 20769
+   },
+   "2020-2025": {
+    "mean": 0.010378943598996038,
+    "t": 1.236331637499138,
+    "n": 1622,
+    "n_trades": 23776
+   }
+  },
+  "panel16_split_half": {
+   "pivot_year": 2021,
+   "early": {
+    "mean": 0.003200896692327015,
+    "se": 0.01070315443457565,
+    "t": 0.299061058297616,
+    "n": 1229
+   },
+   "late": {
+    "mean": 0.018123698596934128,
+    "se": 0.009724313723527939,
+    "t": 1.8637509146875744,
+    "n": 1425
+   },
+   "difference": 0.014922801904607113
+  },
+  "etf15_split_half": {
+   "pivot_year": 2017,
+   "early": {
+    "mean": -0.005076807761838779,
+    "se": 0.008378888363258577,
+    "t": -0.6059046906628545,
+    "n": 2240
+   },
+   "late": {
+    "mean": 0.00878241024713403,
+    "se": 0.007013017598951336,
+    "t": 1.2523011846494256,
+    "n": 2344
+   },
+   "difference": 0.013859218008972808
+  }
+ },
+ "05_deployability": {
+  "what": "whether the position can actually be taken, which is arithmetic rather than an estimate",
+  "sizing": {
+   "convention": "2% of the account risked across the whole day's portfolio, split equally over the sixteen instruments, which is where the challenge frontier peaks. CFD granularity is taken as one unit of the underlying, which is OANDA's minimum; a prop firm quoting MT5 lots has a coarser one and this figure is then optimistic",
+   "at_100k": {
+    "sizeable": 10,
+    "of": 16,
+    "blocked": [
+     "ES.F",
+     "GC.F",
+     "NAS100/USD",
+     "NQ.F",
+     "SI.F",
+     "US30/USD"
+    ]
+   },
+   "by_account": {
+    "25000": 8,
+    "50000": 10,
+    "100000": 10,
+    "200000": 11,
+    "400000": 12
+   },
+   "minimum_account_for_full_universe_usd": null,
+   "worst_offenders": {
+    "NQ.F": 4083000,
+    "SI.F": 4320000,
+    "GC.F": 2808000,
+    "ES.F": 1545000,
+    "US30/USD": 297660,
+    "NAS100/USD": 192000
+   },
+   "micro_contracts": {
+    "MES": 154500,
+    "MGC": 280800,
+    "MNQ": 408300,
+    "SIL": 864000,
+    "note": "the micros cut the requirement tenfold and change the picture for two of the four: MES and MGC come within reach of a large funded account, MNQ needs $408k and SIL $864k"
+   },
+   "reading": "at a $100k account ten of sixteen instruments can be sized at all, and the four CME futures need between $1.5M and $4.3M at full contract size. Two of those four become reachable through micros. The twelve CFDs are deployable, and eleven of them carried a spread that had never been measured until this milestone"
+  },
+  "archive_depth": {
+   "note": "the one-second archive bounds what can be said about friction HISTORY, not about friction now",
+   "cme_futures_from": "2025-09-24",
+   "index_cfds_from": "2026-03-11",
+   "commodity_cfds_and_etfs_from": "2026-04-29 to 2026-05-06",
+   "sessions_per_instrument": {
+    "ES.F": 257,
+    "GC.F": 246,
+    "NQ.F": 257,
+    "QQQ": 101,
+    "SI.F": 222,
+    "SPY": 101,
+    "BCO/USD": 102,
+    "DIA": 101,
+    "EEM": 99,
+    "GDX": 101,
+    "GLD": 101,
+    "HYG": 102,
+    "IWM": 101,
+    "NAS100/USD": 154,
+    "NATGAS/USD": 8,
+    "SLV": 99,
+    "SMH": 100,
+    "SOXL": 101,
+    "SPX500/USD": 153,
+    "TLT": 104,
+    "TQQQ": 100,
+    "US2000/USD": 155,
+    "US30/USD": 155,
+    "WTICO/USD": 107,
+    "XAG/USD": 103,
+    "XAU/USD": 103,
+    "XCU/USD": 104,
+    "XLE": 101,
+    "XLF": 98,
+    "XPD/USD": 100,
+    "XPT/USD": 104
+   }
+  }
+ },
+ "06_capital_acquisition": {
+  "what": "the funded-account challenge at measured friction, against a zero-drift series of identical variance",
+  "why_the_null_governs": "P825 measured it: a driftless series clears a symmetric 10%/10% challenge 25% to 40% of the time. A raw pass rate is therefore almost entirely barrier geometry, and only the lift over the null carries information",
+  "panel16_measured": [
+   {
+    "risk": 0.005,
+    "observed": 0.004,
+    "null": 0.00025,
+    "lift": 0.00375,
+    "p_breach": 0.0,
+    "null_breach": 0.001
+   },
+   {
+    "risk": 0.01,
+    "observed": 0.191,
+    "null": 0.088,
+    "lift": 0.10300000000000001,
+    "p_breach": 0.05475,
+    "null_breach": 0.126
+   },
+   {
+    "risk": 0.02,
+    "observed": 0.5065,
+    "null": 0.344,
+    "lift": 0.16249999999999998,
+    "p_breach": 0.398,
+    "null_breach": 0.55375
+   },
+   {
+    "risk": 0.04,
+    "observed": 0.49575,
+    "null": 0.401,
+    "lift": 0.09475,
+    "p_breach": 0.50425,
+    "null_breach": 0.599
+   },
+   {
+    "risk": 0.08,
+    "observed": 0.40375,
+    "null": 0.35025,
+    "lift": 0.05349999999999999,
+    "p_breach": 0.59625,
+    "null_breach": 0.64975
+   },
+   {
+    "risk": 0.16,
+    "observed": 0.36675,
+    "null": 0.32575,
+    "lift": 0.041000000000000036,
+    "p_breach": 0.63325,
+    "null_breach": 0.67425
+   }
+  ],
+  "panel16_assumed": [
+   {
+    "risk": 0.005,
+    "observed": 0.0055,
+    "null": 0.00025,
+    "lift": 0.0052499999999999995,
+    "p_breach": 0.0,
+    "null_breach": 0.001
+   },
+   {
+    "risk": 0.01,
+    "observed": 0.233,
+    "null": 0.08775,
+    "lift": 0.14525000000000002,
+    "p_breach": 0.044,
+    "null_breach": 0.126
+   },
+   {
+    "risk": 0.02,
+    "observed": 0.54725,
+    "null": 0.344,
+    "lift": 0.20325000000000004,
+    "p_breach": 0.3515,
+    "null_breach": 0.5535
+   },
+   {
+    "risk": 0.04,
+    "observed": 0.52075,
+    "null": 0.40175,
+    "lift": 0.11900000000000005,
+    "p_breach": 0.47925,
+    "null_breach": 0.598
+   },
+   {
+    "risk": 0.08,
+    "observed": 0.41875,
+    "null": 0.34975,
+    "lift": 0.069,
+    "p_breach": 0.58125,
+    "null_breach": 0.65025
+   },
+   {
+    "risk": 0.16,
+    "observed": 0.3725,
+    "null": 0.3255,
+    "lift": 0.046999999999999986,
+    "p_breach": 0.6275,
+    "null_breach": 0.6745
+   }
+  ],
+  "etf15_measured": [
+   {
+    "risk": 0.005,
+    "observed": 0.00075,
+    "null": 0.00125,
+    "lift": -0.0005,
+    "p_breach": 0.0015,
+    "null_breach": 0.001
+   },
+   {
+    "risk": 0.01,
+    "observed": 0.1045,
+    "null": 0.09225,
+    "lift": 0.012249999999999997,
+    "p_breach": 0.11775,
+    "null_breach": 0.1265
+   },
+   {
+    "risk": 0.02,
+    "observed": 0.38575,
+    "null": 0.35625,
+    "lift": 0.02949999999999997,
+    "p_breach": 0.50625,
+    "null_breach": 0.537
+   },
+   {
+    "risk": 0.04,
+    "observed": 0.429,
+    "null": 0.41475,
+    "lift": 0.014249999999999985,
+    "p_breach": 0.571,
+    "null_breach": 0.58525
+   },
+   {
+    "risk": 0.08,
+    "observed": 0.38075,
+    "null": 0.36925,
+    "lift": 0.011499999999999955,
+    "p_breach": 0.61925,
+    "null_breach": 0.63075
+   },
+   {
+    "risk": 0.16,
+    "observed": 0.3485,
+    "null": 0.34,
+    "lift": 0.008499999999999952,
+    "p_breach": 0.6515,
+    "null_breach": 0.66
+   }
+  ],
+  "at_most_likely_friction": {
+   "panel16": [
+    {
+     "risk": 0.005,
+     "observed": 0.00016666666666666666,
+     "null": 0.0006666666666666666,
+     "lift": -0.0005,
+     "p_breach": 0.002,
+     "null_breach": 0.0006666666666666666
+    },
+    {
+     "risk": 0.01,
+     "observed": 0.0455,
+     "null": 0.0865,
+     "lift": -0.040999999999999995,
+     "p_breach": 0.21233333333333335,
+     "null_breach": 0.12666666666666668
+    },
+    {
+     "risk": 0.02,
+     "observed": 0.24583333333333332,
+     "null": 0.347,
+     "lift": -0.10116666666666665,
+     "p_breach": 0.6651666666666667,
+     "null_breach": 0.5456666666666666
+    },
+    {
+     "risk": 0.04,
+     "observed": 0.33416666666666667,
+     "null": 0.3985,
+     "lift": -0.06433333333333335,
+     "p_breach": 0.6658333333333334,
+     "null_breach": 0.6015
+    },
+    {
+     "risk": 0.08,
+     "observed": 0.33116666666666666,
+     "null": 0.35783333333333334,
+     "lift": -0.026666666666666672,
+     "p_breach": 0.6688333333333333,
+     "null_breach": 0.6421666666666667
+    },
+    {
+     "risk": 0.16,
+     "observed": 0.32116666666666666,
+     "null": 0.3298333333333333,
+     "lift": -0.008666666666666656,
+     "p_breach": 0.6788333333333333,
+     "null_breach": 0.6701666666666667
+    }
+   ],
+   "etf15": [
+    {
+     "risk": 0.005,
+     "observed": 0.0003333333333333333,
+     "null": 0.0011666666666666668,
+     "lift": -0.0008333333333333335,
+     "p_breach": 0.004833333333333334,
+     "null_breach": 0.0008333333333333334
+    },
+    {
+     "risk": 0.01,
+     "observed": 0.023666666666666666,
+     "null": 0.09483333333333334,
+     "lift": -0.07116666666666667,
+     "p_breach": 0.2965,
+     "null_breach": 0.123
+    },
+    {
+     "risk": 0.02,
+     "observed": 0.1745,
+     "null": 0.3551666666666667,
+     "lift": -0.1806666666666667,
+     "p_breach": 0.7513333333333333,
+     "null_breach": 0.5366666666666666
+    },
+    {
+     "risk": 0.04,
+     "observed": 0.2895,
+     "null": 0.41583333333333333,
+     "lift": -0.12633333333333335,
+     "p_breach": 0.7105,
+     "null_breach": 0.5841666666666666
+    },
+    {
+     "risk": 0.08,
+     "observed": 0.3011666666666667,
+     "null": 0.368,
+     "lift": -0.0668333333333333,
+     "p_breach": 0.6988333333333333,
+     "null_breach": 0.632
+    },
+    {
+     "risk": 0.16,
+     "observed": 0.31,
+     "null": 0.3445,
+     "lift": -0.034499999999999975,
+     "p_breach": 0.69,
+     "null_breach": 0.6555
+    }
+   ],
+   "combined": [
+    {
+     "risk": 0.005,
+     "observed": 0.00016666666666666666,
+     "null": 0.001,
+     "lift": -0.0008333333333333334,
+     "p_breach": 0.004333333333333333,
+     "null_breach": 0.0008333333333333334
+    },
+    {
+     "risk": 0.01,
+     "observed": 0.029,
+     "null": 0.08733333333333333,
+     "lift": -0.058333333333333334,
+     "p_breach": 0.2961666666666667,
+     "null_breach": 0.13183333333333333
+    },
+    {
+     "risk": 0.02,
+     "observed": 0.17616666666666667,
+     "null": 0.3363333333333333,
+     "lift": -0.16016666666666665,
+     "p_breach": 0.7453333333333333,
+     "null_breach": 0.5475
+    },
+    {
+     "risk": 0.04,
+     "observed": 0.2865,
+     "null": 0.403,
+     "lift": -0.11650000000000005,
+     "p_breach": 0.7135,
+     "null_breach": 0.597
+    },
+    {
+     "risk": 0.08,
+     "observed": 0.3035,
+     "null": 0.3616666666666667,
+     "lift": -0.0581666666666667,
+     "p_breach": 0.6965,
+     "null_breach": 0.6383333333333333
+    },
+    {
+     "risk": 0.16,
+     "observed": 0.30683333333333335,
+     "null": 0.343,
+     "lift": -0.03616666666666668,
+     "p_breach": 0.6931666666666667,
+     "null_breach": 0.657
+    }
+   ]
+  },
+  "reading": "at the incumbent's assumed friction the panel cleared a funded challenge with a +0.203 lift over its own null. At measured spreads that falls to +0.162. At the most likely friction -- measured spreads, measured entry slippage, selection-corrected stop slippage, CME commission -- the lift is what the table above shows, and the barrier null is doing almost all of the work"
+ },
+ "07_false_edge_and_verdict": {
+  "what": "the competing explanations for the edge being false, each with a magnitude, ranked; then the decision",
+  "fill_convention": {
+   "conservative_entry_bar": 0.01445,
+   "optimistic_entry_bar": 0.01488,
+   "worth": 0.00044,
+   "t": 2.06,
+   "sessions": 2654,
+   "share_of_net_edge": 0.03,
+   "reading": "the incumbent is already built on the conservative convention, and here the convention is worth 3% of the edge rather than the 160% P828 found for a half-R target. A 1.0R target with a 1.5x stop is rarely resolved inside the entry bar either way, so this axis is small AND already handled"
+  },
+  "scenarios": {
+   "panel16": {
+    "worst": {
+     "stack": "measured spreads, measured entry slippage (0.865 bp) and measured stop slippage (1.547 bp, the raw visible mean, selected toward fast markets), CME commission charged, last four years only",
+     "mean": -0.02429839781427194,
+     "se": 0.011962259125083616,
+     "t": -2.031254929373727,
+     "n": 928
+    },
+    "best": {
+     "stack": "measured spreads, P823's entry slippage, stop slippage at the lower bootstrap bound (-0.00656 R, a credit), no commission, full sample",
+     "mean": 0.016297668687768278,
+     "se": 0.007198921195516272,
+     "t": 2.2639043052616006,
+     "n": 2654
+    },
+    "most_likely": {
+     "stack": "measured spreads, measured entry slippage (0.865 bp, 99.7% coverage), selection-corrected stop slippage (0.639 bp), CME commission charged, full sample",
+     "mean": -0.008845240894502681,
+     "se": 0.007202104427509196,
+     "t": -1.2281467151069556,
+     "n": 2654
+    }
+   },
+   "etf15": {
+    "worst": {
+     "stack": "measured spreads, measured entry slippage (0.865 bp) and measured stop slippage (1.547 bp, the raw visible mean, selected toward fast markets), CME commission charged, last four years only",
+     "mean": -0.021820011763745685,
+     "se": 0.010661757287359545,
+     "t": -2.0465680446144874,
+     "n": 898
+    },
+    "best": {
+     "stack": "measured spreads, P823's entry slippage, stop slippage at the lower bootstrap bound (-0.00656 R, a credit), no commission, full sample",
+     "mean": 0.006708958576976114,
+     "se": 0.005442898810174695,
+     "t": 1.2326076252666514,
+     "n": 4584
+    },
+    "most_likely": {
+     "stack": "measured spreads, measured entry slippage (0.865 bp, 99.7% coverage), selection-corrected stop slippage (0.639 bp), CME commission charged, full sample",
+     "mean": -0.016113765362330498,
+     "se": 0.005445211579958644,
+     "t": -2.9592542228548044,
+     "n": 4584
+    }
+   },
+   "combined": {
+    "worst": {
+     "stack": "measured spreads, measured entry slippage (0.865 bp) and measured stop slippage (1.547 bp, the raw visible mean, selected toward fast markets), CME commission charged, last four years only",
+     "mean": -0.027698193086665965,
+     "se": 0.01105565081145028,
+     "t": -2.505342612483662,
+     "n": 928
+    },
+    "best": {
+     "stack": "measured spreads, P823's entry slippage, stop slippage at the lower bootstrap bound (-0.00656 R, a credit), no commission, full sample",
+     "mean": 0.00769649007939576,
+     "se": 0.00542304881360685,
+     "t": 1.4192182928696253,
+     "n": 4651
+    },
+    "most_likely": {
+     "stack": "measured spreads, measured entry slippage (0.865 bp, 99.7% coverage), selection-corrected stop slippage (0.639 bp), CME commission charged, full sample",
+     "mean": -0.01575814364900208,
+     "se": 0.005425216365700712,
+     "t": -2.9046110950759814,
+     "n": 4651
+    }
+   }
+  },
+  "explanations": [
+   {
+    "rank": 1,
+    "explanation": "statistical noise",
+    "magnitude_r": 0.028220738442889443,
+    "status": "LIVE and now the binding constraint",
+    "evidence": "the measured-friction edge is +0.01121 R at t +1.56. P830 measured the minimum detectable effect at 80% power as +0.01763 R, which is LARGER than the edge, and the sessions needed to settle it at about a century. The design effect is 3.15 here and 3.47 on the ETFs, so the trade-level t of +4.20 is an illusion of 1.8x"
+   },
+   {
+    "rank": 2,
+    "explanation": "stop-slippage magnitude",
+    "magnitude_r": 0.022925031518723243,
+    "status": "PARTLY RESOLVED, and the largest band an action could still close",
+    "evidence": "measured on 136 visible crossings at 1.5467 bp, against P823's 0.0520. But only 128 of 513 stop-outs fall inside the one-second window, and slippage collapses with the clock -- +3.491 bp in the earliest visible third against +0.337 in the latest. Correcting for that gives 0.6388 bp. The band between P823's charge and the raw visible mean is 0.02293 R, and a full-session fetch would close it"
+   },
+   {
+    "rank": 3,
+    "explanation": "era instability",
+    "magnitude_r": 0.015924574502542695,
+    "status": "LIVE, but it runs the WRONG WAY to explain a false edge",
+    "evidence": "the eras differ by 0.01592 R, which is large -- but the recent eras are the STRONGER ones, so this cannot be an edge that existed and decayed. It is a reason the estimate is imprecise, not a reason it is spurious, and the honest reading is that it slightly favours the strategy: the panel's three eras read 2016-2018 +0.00036 (t +0.03), 2019-2021 +0.01397 (t +1.08), 2022-2024 +0.01628 (t +1.48). Split half at 2021: early +0.00320, late +0.01812, difference +0.01492"
+   },
+   {
+    "rank": 4,
+    "explanation": "spread understatement",
+    "magnitude_r": 0.015605084762773894,
+    "status": "RESOLVED -- and it moved the edge -0.00323 R",
+    "evidence": "P830 ranked this first. Measured on the one-second tape for all 31 instruments, the panel's edge moves from +0.01445 R (assumed 0.3312 bp) to +0.01121 R (t +1.56), and the ETF panel from +0.00554 to +0.00201"
+   },
+   {
+    "rank": 5,
+    "explanation": "entry slippage understatement",
+    "magnitude_r": 0.010609511406214859,
+    "status": "RESOLVED -- and it is what removed the edge",
+    "evidence": "P823 charged 0.1734 bp from a one-second latency model on six instruments. Measured as the gap a stop-triggered market order actually crosses, on 2,074 crossings across sixteen instruments with 99.7% coverage, it is 0.8652 bp -- 5.0x the charge and entirely outside P823's bootstrap. Adding it alone takes the panel from +0.01077 R (t +1.50) to +0.00060 R (t +0.08)"
+   },
+   {
+    "rank": 6,
+    "explanation": "universe selection",
+    "magnitude_r": 0.0027986645914543206,
+    "status": "CLOSED by P825 and P826",
+    "evidence": "dropping FX was one pre-specified hypothesis, not a swept parameter, and the 30 bp threshold that selects the sixteen sits in a 1.60x gap with nothing inside it. No single instrument drop turns the panel negative"
+   },
+   {
+    "rank": 7,
+    "explanation": "omitted commission",
+    "magnitude_r": 0.0004483024577959221,
+    "status": "REAL but confined",
+    "evidence": "0.074 to 0.118 bp of price on the four CME futures, zero on the twelve CFDs. Those four futures are also four of the six instruments that cannot be sized at a $100k account at all, so most of this cost is owed on positions a funded account could not take in the first place"
+   },
+   {
+    "rank": 8,
+    "explanation": "optimistic fill convention",
+    "magnitude_r": 0.00044,
+    "status": "CLOSED",
+    "evidence": "the incumbent already uses the conservative entry-bar convention. Crediting the entry bar's favourable extreme would add +0.00044 R, 3.0% of the edge -- against the 160% P828 found for a half-R target, because a 1.0R target with a 1.5x stop is rarely resolved inside the entry bar"
+   }
+  ],
+  "verdict": {
+   "decision": "D",
+   "statement": "The strategy does not survive realistic execution. On the most likely friction the deployable panel reads -0.00885 R per trade (t -1.23) and the 31-instrument combination -0.01576 R (t -2.90), which is significantly NEGATIVE. No economically meaningful edge remains.",
+   "confidence": "moderate-to-high on the direction, moderate on the magnitude",
+   "why_that_confidence": "the entry-slippage measurement is the load-bearing one and it is solid: 2,074 crossings, sixteen instruments, 99.7% coverage, no selection to correct, and the result is 5.0x the charge rather than marginally above it. The stop-slippage figure is an extrapolation and is the reason the magnitude is less certain than the sign",
+   "what_would_overturn_it": "a full-session one-second fetch showing that stop slippage after 11:00 is not merely small but NEGATIVE -- a credit large enough to offset entry slippage. P823 found 56.6% of stops fill better than their level, so this is not absurd, and it is exactly the best case below",
+   "estimates": {
+    "best": {
+     "net_r": 0.016297668687768278,
+     "t": 2.2639043052616006,
+     "stack": "measured spreads, P823's entry slippage, stop slippage at the lower bootstrap bound (-0.00656 R, a credit), no commission, full sample"
+    },
+    "most_likely": {
+     "net_r": -0.008845240894502681,
+     "t": -1.2281467151069556,
+     "stack": "measured spreads, measured entry slippage (0.865 bp, 99.7% coverage), selection-corrected stop slippage (0.639 bp), CME commission charged, full sample"
+    },
+    "worst": {
+     "net_r": -0.02429839781427194,
+     "t": -2.031254929373727,
+     "stack": "measured spreads, measured entry slippage (0.865 bp) and measured stop slippage (1.547 bp, the raw visible mean, selected toward fast markets), CME commission charged, last four years only"
+    }
+   },
+   "the_single_uncertainty_to_resolve": {
+    "what": "stop slippage over the full session",
+    "band_r": 0.022925031518723243,
+    "why": "It is the widest band that any available action can close. Statistical noise is wider -- 0.02822 R against 0.02293 R -- but P830 established that settling it needs about a century of sessions. Stop slippage needs a fetch: the one-second window used here ends at 11:00 while the rule can hold to 15:55, so 385 of 513 stop-outs were invisible and had to be extrapolated. Fetching 11:00-16:00 for the same instruments would make every stop visible and turn the widest remaining actionable band into a measurement",
+    "cost": "about four times the data of this milestone's fetch, or one third of it if restricted to the eight instruments that carry the most trades"
+   }
+  },
+  "answer": "**No.** The gross edge is real and reproducible at +0.02298 R per trade (t +3.19), and it is smaller than the friction it has to pay. Measuring the spread -- the quantity P830 named -- cost 0.00323 R and took the t from +2.01 to +1.56. Measuring the ENTRY SLIPPAGE, which no milestone had thought to question, cost a further 0.01017 R and took the edge to +0.00060 R at t +0.08. The strategy's whole margin was the difference between a slippage figure extrapolated from a latency model on six liquid instruments and the gap a stop-triggered market order actually crosses."
+ }
+}

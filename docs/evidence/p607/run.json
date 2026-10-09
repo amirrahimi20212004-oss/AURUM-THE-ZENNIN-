@@ -1,0 +1,58 @@
+{
+ "benchmark": {
+  "tasks": 15,
+  "ground_truth_items": 66,
+  "task_ids": [
+   "D-import-participants",
+   "D-import-information_registry",
+   "D-import-monte_carlo_scenario_engine",
+   "D-import-persistence",
+   "D-import-relationship_discovery",
+   "D-define-discover_feature_signals",
+   "D-define-PublishedResearchOpportunity",
+   "D-define-CandleLike",
+   "D-define-list_expired_studies",
+   "D-define-ClassificationResult",
+   "I-raise-CapitalError",
+   "I-raise-CausalDiscoveryError",
+   "I-raise-CointegrationLifecycleError",
+   "I-raise-CorrelationLifecycleError",
+   "I-raise-DiffusionError"
+  ]
+ },
+ "arms": [
+  {
+   "arm": "routed",
+   "tasks": 15,
+   "mean_recall": 1.0,
+   "mean_precision": 1.0,
+   "exact_matches": 15,
+   "tasks_with_hallucination": 0,
+   "total_hallucinations": 0,
+   "total_omissions": 0,
+   "flagged_omission_share": 1.0,
+   "escalations": 0,
+   "expected_calibration_error": 0.05,
+   "calibration_bins": [
+    {
+     "range": [
+      0.8,
+      1.0
+     ],
+     "count": 15,
+     "mean_confidence": 0.95,
+     "mean_accuracy": 1.0,
+     "gap": -0.05
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "verdict": {
+  "decision": "CONDITIONAL_GO",
+  "reasons": [
+   "CONDITIONAL GO: no fabrication, recall 100.0%, calibration error 0.050. But 66 items bound the fabrication rate only at 4.5% -- widen to 200+ items before deploying"
+  ]
+ },
+ "worker": "scripted:perfect"
+}

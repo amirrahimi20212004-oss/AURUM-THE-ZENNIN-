@@ -1,0 +1,363 @@
+<title>The Cost Was Wrong</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: a measurement report. Condensed sans for headings, serif for
+   argument, mono carrying every figure, on a cool instrument grey. */
+:root{
+  --paper:#F4F6F6; --ink:#121719; --muted:#59656A; --rule:#D7DDDE;
+  --card:#FFFFFF; --accent:#0E6E6B; --pass:#1F6F4F; --fail:#A33B24;
+  --grid:#E3E8E9; --wash:#EAF1F0;
+  --display:"IBM Plex Sans Condensed",system-ui,sans-serif;
+  --body:"IBM Plex Serif",Georgia,serif;
+  --data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101415; --ink:#E6EBEB; --muted:#8E9B9F; --rule:#262E30;
+  --card:#171D1F; --accent:#4FBDB6; --pass:#56B389; --fail:#E07A5F;
+  --grid:#212A2C; --wash:#15201F; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#101415; --ink:#E6EBEB; --muted:#8E9B9F; --rule:#262E30;
+  --card:#171D1F; --accent:#4FBDB6; --pass:#56B389; --fail:#E07A5F;
+  --grid:#212A2C; --wash:#15201F; color-scheme:dark;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:17px;line-height:1.62;margin:0}
+.wrap{max-width:880px;margin:0 auto;padding-block:56px 80px;
+  padding-left:20px;padding-right:20px}
+h1,h2{font-family:var(--display);font-weight:700;text-wrap:balance;
+  line-height:1.08;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(2.6rem,8vw,4.4rem);text-transform:uppercase}
+h2{font-size:clamp(1.5rem,4vw,2rem)}
+p{margin:0;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:.69rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);font-weight:600}
+.lede{font-size:1.18rem;color:var(--muted);max-width:60ch}
+header{display:flex;flex-direction:column;gap:16px;padding-bottom:34px}
+section{display:flex;flex-direction:column;gap:18px;padding-block:38px;
+  border-top:1px solid var(--rule)}
+.eq{background:var(--card);border:1px solid var(--rule);
+  border-left:3px solid var(--accent);padding:24px 22px;
+  font-family:var(--data);font-size:.95rem;display:flex;
+  flex-direction:column;gap:9px;font-variant-numeric:tabular-nums}
+.eq .row{display:flex;justify-content:space-between;gap:18px;
+  align-items:baseline}
+.eq .row span:first-child{color:var(--muted)}
+.eq .row.total{border-top:1px solid var(--rule);padding-top:11px;
+  margin-top:3px;font-weight:600;font-size:1.05rem}
+.tw{overflow-x:auto;border:1px solid var(--rule);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-family:var(--data);
+  font-size:.79rem;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:14px 16px 2px;font-family:var(--body);
+  font-size:.92rem;color:var(--muted)}
+th,td{padding:8px 13px;text-align:right;white-space:nowrap;
+  border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;color:var(--muted);font-size:.68rem;
+  letter-spacing:.08em;text-transform:uppercase;
+  border-bottom:1px solid var(--rule)}
+tbody tr:last-child td{border-bottom:none}
+tr.mark td{background:var(--wash);font-weight:600}
+.pos{color:var(--pass)}.neg{color:var(--fail)}
+.note{font-size:.95rem;color:var(--muted);max-width:64ch}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{font-size:.9rem;color:var(--muted);max-width:64ch}
+svg{display:block;width:100%;height:auto;max-width:100%}
+ol,ul{margin:0;padding-left:1.3em;max-width:64ch}
+li{margin-bottom:9px}
+.kill{border-left:3px solid var(--fail);padding:14px 18px;
+  background:var(--card);max-width:66ch}
+.kill strong{font-family:var(--display);text-transform:uppercase;
+  letter-spacing:.04em;font-size:.95rem}
+.verdict{font-family:var(--display);font-weight:700;
+  font-size:clamp(1.5rem,4.4vw,2.1rem);line-height:1.18;max-width:24ch;
+  text-transform:uppercase;letter-spacing:-.01em}
+footer{border-top:1px solid var(--rule);padding-top:26px;margin-top:42px;
+  font-size:.85rem;color:var(--muted);display:flex;
+  flex-direction:column;gap:7px}
+footer code{font-family:var(--data);font-size:.79rem}
+@media (max-width:460px){body{font-size:16px}th,td{padding:7px 9px}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Aurum · P823 · Execution Conversion Engine</div>
+  <h1>The cost was wrong</h1>
+  <p class="lede">P822 found the information transfers but lands on zero:
+  a selection lift of +0.02132 R against friction of 0.02526 R. Measuring
+  that friction instead of assuming it finds two of its three terms
+  wrong.</p>
+</header>
+
+<section>
+  <div class="eyebrow">What changed</div>
+  <h2>Assumed versus measured, on 1,150 trades</h2>
+  <div class="eq">
+    <div class="row"><span>spread &mdash; assumed 0.01513</span><span class="pos">measured 0.00495</span></div>
+    <div class="row"><span>stop gap &mdash; assumed 0.01013</span><span class="pos">measured 0.00015</span></div>
+    <div class="row"><span>entry slippage &mdash; never charged</span><span class="neg">measured +0.00407</span></div>
+    <div class="row total"><span>total execution cost</span><span>0.00511 R &nbsp;<span style="font-weight:400;color:var(--muted)">vs 0.02526 assumed &mdash; 20.2%</span></span></div>
+  </div>
+  <p class="note">The laboratory is one-second OHLCV: six instruments,
+  1,194 instrument-days, 11.7 million bars. Two checks confirm it measures
+  the same thing as the earlier milestones &mdash; the Roll spread in basis
+  points replicates P820 at a ratio of 1.01, and the one-second opening
+  range matches the five-minute panel day by day. The R units are identical,
+  so the disagreement is methodological.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Error one</div>
+  <h2>The round trip was counted twice</h2>
+  <p>Roll's estimator returns the <em>full</em> bid-ask spread. A market buy
+  pays half of it and a market sell pays half again: one full spread per
+  round trip. P822 charged two.</p>
+  <div class="tw"><table>
+    <thead><tr><th>charging model</th><th>R per trade</th><th>vs P822</th></tr></thead>
+    <tbody>
+      <tr><td>2&times; full spread &mdash; P822's charge</td><td>0.00991</td><td>1.00&times;</td></tr>
+      <tr class="mark"><td>1&times; full spread &mdash; textbook round trip</td><td>0.00495</td><td>0.50&times;</td></tr>
+      <tr><td>half in, half out only if market exit</td><td>0.00461</td><td>0.47&times;</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Exactly 2.0&times; by algebra. A further 10.3% of exits are
+  resting target limits, which cross no spread at all. This correction is
+  arithmetic and holds on every instrument in the panel.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Error two</div>
+  <h2>Most stops fill better than their level</h2>
+  <figure>
+  <svg viewBox="0 0 720 112" role="img" aria-label="Of 143 stop exits, 56.6 per cent filled better than the stop level, 38.5 per cent worse, and 4.9 per cent exactly at it.">
+    <rect x="0" y="26" width="407.5" height="40" fill="var(--pass)"/>
+    <rect x="407.5" y="26" width="35.3" height="40" fill="var(--muted)"/>
+    <rect x="442.8" y="26" width="277.2" height="40" fill="var(--fail)"/>
+    <text x="10" y="51" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#FFFFFF">56.6%  BETTER than the level</text>
+    <text x="452" y="51" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#FFFFFF">38.5%  WORSE</text>
+    <text x="0" y="17" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">143 stop exits, measured at one second of latency</text>
+    <text x="407.5" y="88" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)" text-anchor="middle">4.9% exactly at the level</text>
+    <line x1="425" y1="68" x2="425" y2="78" stroke="var(--muted)" stroke-width="1"/>
+  </svg>
+  </figure>
+  <p>P822 charged 0.01013 R for the stop, scaled from a figure measured at a
+  one-times stop. Measured directly at the 1.5&times; stop the mean is
+  <strong>+0.00122 R</strong> and the median is <strong>&minus;0.00337</strong>
+  &mdash; a credit. Price oscillates around the level within the second, so
+  the fill is usually slightly favourable. The cost lives entirely in a thin
+  tail: p99 +0.17808, max +0.29551.</p>
+  <p class="note">P820's own table had already recorded 0.0 at this stop
+  width.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q1 · Where the money leaks</div>
+  <h2>Spread and entry slippage are 93% of it</h2>
+  <div class="tw"><table>
+    <thead><tr><th>component</th><th>R per trade</th><th>share</th><th>total R</th></tr></thead>
+    <tbody>
+      <tr class="mark"><td>spread</td><td>+0.00495</td><td>51.1%</td><td>+5.7</td></tr>
+      <tr class="mark"><td>entry slippage</td><td>+0.00407</td><td>42.0%</td><td>+4.7</td></tr>
+      <tr><td>target credit</td><td class="pos">&minus;0.00053</td><td>5.4%</td><td>&minus;0.6</td></tr>
+      <tr><td>stop slippage</td><td>+0.00015</td><td>1.6%</td><td>+0.2</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">P822 charged most for the stop, which turns out to be
+  1.6% of all leakage.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q3, Q8 · Timing</div>
+  <h2>Slippage becomes a credit if you wait</h2>
+  <div class="tw"><table>
+    <thead><tr><th>latency</th><th>1s</th><th>2s</th><th>5s</th><th>10s</th><th>30s</th></tr></thead>
+    <tbody><tr><td>entry slippage</td><td>+0.00407</td><td>+0.00399</td><td>+0.00340</td><td>+0.00119</td><td class="pos">&minus;0.00385</td></tr></tbody>
+  </table></div>
+  <p class="note">The execution-side echo of P822's finding that waiting
+  three bars beat entering at the break: a breakout that is going to pull
+  back usually does so quickly.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q5, Q6 · The queue</div>
+  <h2>Undetermined, and that is the answer</h2>
+  <p>Every quantity Q6 names &mdash; queue depth, advancement, expected wait,
+  partial fills &mdash; is defined on an order book this programme does not
+  have. Fabricating a queue model would have made every downstream number
+  inherit the fabrication while looking measured. So the limit order is
+  resolved twice instead.</p>
+  <div class="tw"><table>
+    <thead><tr><th>mechanism</th><th>P(fill)</th><th>net, all attempts</th></tr></thead>
+    <tbody>
+      <tr><td>stop-limit, front of queue</td><td>100.0%</td><td class="pos">&minus;0.00874</td></tr>
+      <tr class="mark"><td>stop-market (always fills)</td><td>100.0%</td><td>&minus;0.01453</td></tr>
+      <tr><td>stop-limit, back of queue</td><td>91.4%</td><td class="neg">&minus;0.02291</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The stop-market outcome lies <em>inside</em> the bracket, so
+  which mechanism is better cannot be settled without order-book data.
+  Reported as undetermined rather than resolved.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q7 · Destroyed by its own placebo</div>
+  <h2>The execution states did not survive</h2>
+  <div class="kill">
+    <strong>Discarded</strong>
+    <p style="margin-top:8px">A six-state taxonomy was built &mdash; sweep,
+    vacuum, absorption, initiative, quiet, normal. Shuffling the state labels
+    produces a <em>larger</em> spread of entry slippage across states than the
+    real labels do: real +0.00450 against a shuffled 95th percentile of
+    +0.01372, <strong>p = 0.7325</strong>. The apparent state effects are
+    what relabelling produces by chance.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Q15 · The conversion frontier</div>
+  <h2>P822's pipeline, re-run under six cost models</h2>
+  <figure>
+  <svg viewBox="0 0 720 310" role="img" aria-label="t-statistics across six cost models. The in-sample band crosses t equals 2 once the round trip is corrected; the double holdout only reaches it when execution is free.">
+    <g stroke="var(--grid)" stroke-width="1">
+      <line x1="80" y1="204.4" x2="690" y2="204.4"/>
+      <line x1="80" y1="113.1" x2="690" y2="113.1"/>
+      <line x1="80" y1="67.5" x2="690" y2="67.5"/>
+    </g>
+    <line x1="80" y1="250" x2="690" y2="250" stroke="var(--muted)" stroke-width="1.2"/>
+    <line x1="80" y1="158.7" x2="690" y2="158.7" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="690" y="153" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--accent)" font-weight="600" text-anchor="end">t = 2</text>
+    <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)" text-anchor="end">
+      <text x="72" y="254">0</text><text x="72" y="208">1</text>
+      <text x="72" y="163">2</text><text x="72" y="117">3</text>
+      <text x="72" y="71">4</text>
+    </g>
+    <polyline points="80,200.7 202,150.5 324,94.3 446,122.2 568,87 690,49.1"
+      fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+    <polyline points="80,245.9 202,209.8 324,172.8 446,188.8 568,169.2 690,137.7"
+      fill="none" stroke="var(--muted)" stroke-width="2.4" stroke-dasharray="6 3"/>
+    <g fill="var(--accent)">
+      <circle cx="80" cy="200.7" r="4"/><circle cx="202" cy="150.5" r="4"/>
+      <circle cx="324" cy="94.3" r="4"/><circle cx="446" cy="122.2" r="4"/>
+      <circle cx="568" cy="87" r="4"/><circle cx="690" cy="49.1" r="4"/>
+    </g>
+    <g fill="var(--muted)">
+      <circle cx="80" cy="245.9" r="4"/><circle cx="202" cy="209.8" r="4"/>
+      <circle cx="324" cy="172.8" r="4"/><circle cx="446" cy="188.8" r="4"/>
+      <circle cx="568" cy="169.2" r="4"/><circle cx="690" cy="137.7" r="4"/>
+    </g>
+    <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)" text-anchor="middle">
+      <text x="80" y="272">A</text><text x="202" y="272">B</text>
+      <text x="324" y="272">C</text><text x="446" y="272">D</text>
+      <text x="568" y="272">E</text><text x="690" y="272">F</text>
+      <text x="80" y="286">as pub.</text><text x="202" y="286">round trip</text>
+      <text x="324" y="286">+ stop</text><text x="446" y="286">+ entry</text>
+      <text x="568" y="286">spread only</text><text x="690" y="286">free</text>
+    </g>
+    <text x="14" y="26" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--accent)" font-weight="600">&#9679; in-sample band</text>
+    <text x="180" y="26" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--muted)">&#9679; double holdout (unseen instruments and periods)</text>
+  </svg>
+  </figure>
+  <div class="tw"><table>
+    <thead><tr><th>cost model</th><th>cost R</th><th>band net</th><th>t</th><th>double holdout</th><th>t</th><th>perm p</th></tr></thead>
+    <tbody>
+      <tr><td>A &mdash; P822 as published</td><td>0.03113</td><td>+0.00731</td><td>+1.08</td><td>+0.00090</td><td>+0.09</td><td>0.0050</td></tr>
+      <tr><td>B &mdash; round trip corrected</td><td>0.02063</td><td>+0.01491</td><td class="pos">+2.18</td><td>+0.00930</td><td>+0.88</td><td>0.0050</td></tr>
+      <tr><td>C &mdash; + measured stop</td><td>0.01172</td><td>+0.02331</td><td class="pos">+3.41</td><td>+0.01793</td><td>+1.69</td><td>0.0050</td></tr>
+      <tr class="mark"><td>D &mdash; + measured entry slip</td><td>0.01579</td><td>+0.01916</td><td class="pos">+2.80</td><td>+0.01423</td><td>+1.34</td><td>0.0050</td></tr>
+      <tr><td>E &mdash; spread only</td><td>0.01050</td><td>+0.02440</td><td class="pos">+3.57</td><td>+0.01879</td><td>+1.77</td><td>0.0050</td></tr>
+      <tr><td>F &mdash; execution is free</td><td>0.00000</td><td>+0.03062</td><td class="pos">+4.40</td><td>+0.02636</td><td class="pos">+2.46</td><td>0.0149</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The in-sample band crosses t = 2 on the arithmetic
+  correction alone. The double holdout only reaches it when execution is
+  free, which is the ceiling rather than an option.</p>
+</section>
+
+<section>
+  <div class="eyebrow">Q12 · The payout</div>
+  <h2>P(ruin) falls below a coin flip</h2>
+  <div class="tw"><table>
+    <caption>FTMO at 0.5% risk, 4,000 paths, the best cell in each model.</caption>
+    <thead><tr><th>cost model</th><th>P(pass)</th><th>P(payout)</th><th>P(ruin)</th></tr></thead>
+    <tbody>
+      <tr><td>A &mdash; as published</td><td>43.0%</td><td>36.33%</td><td class="neg">61.8%</td></tr>
+      <tr class="mark"><td>D &mdash; measured</td><td>51.4%</td><td class="pos">44.20%</td><td>53.8%</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="eyebrow">Refutation</div>
+  <h2>What survives, and what this milestone is not</h2>
+  <div class="kill">
+    <strong>P823 adds no information</strong>
+    <p style="margin-top:8px">Mean cost falls 0.01534 R; band net rises
+    0.01185 R; &minus;0.00349 R is unexplained by the shift. The dispersion of
+    outcomes is untouched. The whole improvement is arithmetic. This
+    milestone corrected an accounting error &mdash; it did not find an
+    edge.</p>
+  </div>
+  <div class="tw"><table>
+    <caption>Bootstrap intervals over the measured components, 2,000 draws.</caption>
+    <thead><tr><th>component</th><th>n</th><th>mean</th><th>95% CI</th><th>crosses 0</th></tr></thead>
+    <tbody>
+      <tr><td>spread (1&times;)</td><td>1,150</td><td>+0.00495</td><td>[+0.00470, +0.00522]</td><td class="pos">no</td></tr>
+      <tr><td>entry slippage</td><td>1,150</td><td>+0.00407</td><td>[+0.00233, +0.00569]</td><td class="pos">no</td></tr>
+      <tr><td>stop slippage</td><td>143</td><td>+0.00122</td><td>[&minus;0.00656, +0.00948]</td><td class="neg">YES</td></tr>
+      <tr><td>target credit</td><td>1,150</td><td>+0.00053</td><td>[&minus;0.00046, +0.00182]</td><td class="neg">YES</td></tr>
+    </tbody>
+  </table></div>
+  <p>Stable across a year holdout and across leave-one-instrument-out
+  (spread 0.00437&ndash;0.00565, entry 0.00251&ndash;0.00542). The stop slip is
+  not: it swings &minus;0.00224 to +0.00598 across the six drops. It is
+  evidence that the 0.01013 charge was wrong, <em>not</em> evidence that
+  0.00122 is right.</p>
+  <div class="kill">
+    <strong>The weakest link</strong>
+    <p style="margin-top:8px">The lab is six instruments chosen <em>because</em>
+    one-second data exists for them, which is the same as choosing them for
+    liquidity. The panel has 28. The round-trip correction is algebra and
+    holds everywhere. The stop and entry corrections are measurements on six
+    liquid instruments applied to 22 that were never measured.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Q16 · The answer</div>
+  <h2>Can execution improvement alone do it?</h2>
+  <p class="verdict">Not yet &mdash; but it is now a cost-engineering target,
+  not an information problem.</p>
+  <div class="eq">
+    <div class="row"><span>double holdout today</span><span>+0.01423 R &nbsp;(t +1.34)</span></div>
+    <div class="row"><span>effect needed for t = 2</span><span>+0.02118 R</span></div>
+    <div class="row"><span>gap</span><span class="neg">+0.00695 R</span></div>
+    <div class="row"><span>remaining execution cost</span><span>0.01579 R</span></div>
+    <div class="row total"><span>share of remaining cost that must go</span><span>44%</span></div>
+  </div>
+  <p>Free execution would put the double holdout at +0.02636 R and t +2.46,
+  which clears the bar &mdash; so execution alone is sufficient
+  <em>in principle</em>. Two routes, both engineering rather than research:</p>
+  <ol>
+    <li><strong>Remove entry slippage</strong> (+0.00407 R, 59% of the gap)
+    with a stop-limit at the break level. Front-of-queue that is worth
+    +0.00579 R; back-of-queue it costs &minus;0.00838 R &mdash; and which one
+    obtains is exactly what the missing order book would tell us.</li>
+    <li><strong>Halve the spread</strong> (+0.00525 R) through venue,
+    instrument selection, or resting rather than crossing.</li>
+  </ol>
+  <p class="note">Either alone is not enough. Together they overshoot. No
+  further information is required to reach significance; what is required is
+  a cheaper fill &mdash; and the one measurement that would settle how to get
+  it is the order book this programme does not have.</p>
+</section>
+
+<footer>
+  <div>One-second OHLCV: ESF, GCF, NQF, QQQ, SIF, SPY &mdash; 1,194
+  instrument-days, 11,703,506 bars, 2025-09-22 to 2026-09-29. Of 27 execution
+  quantities the brief names: 14 measurable, 5 proxy, 8 unavailable.</div>
+  <div>Evidence: <code>docs/evidence/p823/00-execution.md</code> &middot; ten
+  deliverables in <code>p823_atlas.json</code> &middot; the live engine in
+  <code>apps/core/scripts/research/p823/ece.py</code>.</div>
+  <div>No numpy, scipy, pandas or sklearn.</div>
+</footer>
+</div>

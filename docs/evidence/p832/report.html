@@ -1,0 +1,216 @@
+<title>Already Counted Once</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: an audit opinion. Newsreader for the findings, mono for every
+   measurement. Warm paper, a single ink-blue for the verdict, green for
+   what survives, red for what does not, amber for the one number the
+   whole question reduces to. */
+:root{
+  --paper:#F6F5F2; --ink:#16181B; --muted:#5C6268; --rule:#DBD9D3;
+  --card:#FFFFFF; --wash:#EDEBE5; --grid:#E4E2DB;
+  --yes:#1C6B4A; --no:#A3271F; --key:#8A5A0B; --accent:#24446E;
+  --display:"Newsreader",Georgia,serif;
+  --body:"Inter",system-ui,sans-serif;
+  --data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#111315; --ink:#E8E7E3; --muted:#9AA0A7; --rule:#272A2E;
+  --card:#181A1D; --wash:#1C1F22; --grid:#232629;
+  --yes:#56B58C; --no:#E2786C; --key:#D9A33F; --accent:#7FA4CE;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);
+  font-size:16.5px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:830px;margin:0 auto;padding-block:clamp(40px,7vw,76px);
+  padding-left:20px;padding-right:20px}
+h1{font-family:var(--display);font-weight:700;
+  font-size:clamp(36px,7vw,66px);
+  line-height:1.0;letter-spacing:-.022em;margin:.08em 0 .3em;
+  text-wrap:balance}
+h2{font-family:var(--display);font-weight:500;
+  font-size:clamp(23px,3.6vw,32px);line-height:1.15;margin:2.9em 0 .45em;
+  letter-spacing:-.011em;text-wrap:balance}
+h3{font-family:var(--body);font-weight:700;font-size:15px;margin:2em 0 .4em}
+p{margin:0 0 1.05em;max-width:66ch}
+.eyebrow{font-family:var(--data);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0}
+.standfirst{font-family:var(--display);font-size:clamp(19px,2.7vw,24px);
+  font-weight:300;line-height:1.42;color:var(--muted);max-width:57ch;
+  margin:0 0 2.3em}
+.standfirst em{font-style:italic;color:var(--ink)}
+hr.rule{height:1px;background:var(--rule);border:0;margin:2.8em 0}
+
+.verdict{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:clamp(18px,3.2vw,28px);margin:0 0 1.4em;
+  border-left:4px solid var(--accent)}
+.verdict .q{font-family:var(--data);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .55em}
+.verdict .a{font-family:var(--display);font-weight:500;
+  font-size:clamp(21px,3.3vw,29px);line-height:1.2;margin:0;
+  letter-spacing:-.01em;text-wrap:balance}
+.verdict .a b{color:var(--accent);font-weight:700}
+.verdict .sub{font-size:14.5px;color:var(--muted);margin:.85em 0 0;max-width:none}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;
+  font-variant-numeric:tabular-nums}
+.scroll table{min-width:450px}
+th{font-family:var(--data);font-size:10.5px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:0 10px 7px 0;border-bottom:1px solid var(--rule);
+  vertical-align:bottom}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--grid)}
+th.n,td.n{text-align:right;font-family:var(--data)}
+tr:last-child td{border-bottom:0}
+tr.key td{background:color-mix(in srgb,var(--key) 13%,transparent)}
+tr.ok td{background:color-mix(in srgb,var(--yes) 10%,transparent)}
+tr.bad td{background:color-mix(in srgb,var(--no) 9%,transparent)}
+.yes{color:var(--yes);font-weight:600}
+.no{color:var(--no);font-weight:600}
+.key{color:var(--key);font-weight:600}
+.dim{color:var(--muted)}
+code,.mono{font-family:var(--data);font-size:.88em}
+
+figure{margin:1.7em 0}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:.5em}
+svg{display:block;width:100%;height:auto;max-width:100%}
+.ax{stroke:var(--grid);stroke-width:1}
+.zero{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.axlab{font-family:var(--data);font-size:9.5px;fill:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:13px;margin:1.6em 0}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:3px;
+  padding:17px;min-width:0}
+.card .tag{font-family:var(--data);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 .45em}
+.card .big{font-family:var(--data);font-size:28px;font-weight:600;
+  line-height:1.05;margin:0}
+.card .lbl{font-size:12.5px;color:var(--muted);margin:.2em 0 0}
+.card p{font-size:13.5px;color:var(--muted);margin:.7em 0 0;max-width:none}
+
+blockquote{margin:1.9em 0;padding:0 0 0 18px;border-left:3px solid var(--accent);
+  font-family:var(--display);font-size:clamp(19px,2.7vw,23px);line-height:1.38}
+blockquote p{margin:0;max-width:54ch}
+blockquote p + p{margin-top:.7em}
+ol,ul{max-width:66ch;padding-left:1.3em}
+li{margin:0 0 .55em}
+footer{margin-top:4em;padding-top:1.4em;border-top:1px solid var(--rule);
+  font-size:13px;color:var(--muted)}
+footer p{max-width:none}
+</style>
+<div class="wrap">
+<p class="eyebrow">Project Aurum · P832 · Execution Reality Discovery</p>
+<h1>Already Counted Once</h1>
+<p class="standfirst">The question was whether execution costs are unavoidable or an artefact of the implementation. <em>They were partly an artefact of the accounting: the entry half-spread was charged twice.</em></p>
+<div class="verdict">
+  <p class="q">Is the bottleneck prediction or execution?</p>
+  <p class="a"><b>Prediction</b> — narrowly, and only because no execution choice can lift this signal to significance.</p>
+  <p class="sub">Correcting the double count and using a resting stop order moves the edge from P831's <strong>−0.00884 R</strong> to <strong>+0.00442 R</strong>, across zero — a swing of +0.01326 R, larger than the edge itself. But t reaches only +0.61. <strong>Verdict C.</strong></p>
+</div>
+<div class="verdict">
+  <p class="q">What P831 charged twice</p>
+  <p class="a">A resting stop order's fill <em>is</em> the level plus half the spread. The measured fill gap is <b>0.2938 bp</b>. The measured half-spread is <b>the same number</b>.</p>
+  <p class="sub">P823 established a round trip crosses the spread once. P831 charged that full spread, then added 0.8652 bp of entry slippage on top of it. Eighth sighting of the same failure mode — a quantity on both sides of a comparison — and the first time it was in the cost model rather than the signal.</p>
+</div>
+<h2>What was checked first, and did not hold</h2>
+<p>P831 measured the gap to the close of the second in which price crossed the trigger. For a long breakout that gap is positive partly <em>because price kept going</em> — the continuation the strategy exists to capture. The first suspicion was that P831 had deducted the signal.</p>
+<p>It had not. Re-running every trade with the bracket anchored to the actual fill — so a worse fill shifts the stop and target into the price path instead of being subtracted — costs <strong>0.00850 R</strong> against P831's 0.01017 R deduction. The arithmetic was sound. What it was added to was not.</p>
+<h2>The decomposition</h2>
+<div class="cards">
+  <div class="card"><p class="tag">Already counted</p><p class="big">0.2938</p><p class="lbl">bp · the entry half-spread</p><p>Inside the round-trip spread charge. Charging it again is a double count.</p></div>
+  <div class="card"><p class="tag">Real but avoidable</p><p class="big">0.5940</p><p class="lbl">bp · the chasing excess</p><p>What a market order sent on signal pays over a stop order already resting at the level. An implementation choice.</p></div>
+  <div class="card"><p class="tag">Pessimistic bound</p><p class="big">1.4338</p><p class="lbl">bp · worst print in the second</p><p>What a market order could pay if the book is thin. The top of the band, not the centre.</p></div>
+</div>
+<h2>Does waiting help?</h2>
+<p>No, and it is not close. Every delay is worse than filling at the level, paired on the same trades and clustered by session.</p>
+<div class="scroll"><table>
+<tr><th>Entry timing</th><th class='n'>vs resting stop</th></tr>
+<tr><td>next second open</td><td class='n no'>-0.00391 R</td></tr>
+<tr><td>delay 1s</td><td class='n no'>-0.00619 R</td></tr>
+<tr><td>delay 5s</td><td class='n no'>-0.00756 R</td></tr>
+<tr><td>delay 15s</td><td class='n no'>-0.00930 R</td></tr>
+<tr><td>delay 30s</td><td class='n no'>-0.00302 R</td></tr>
+</table></div>
+<p>Every delay is worse than filling at the level, the cost is roughly flat after the first second, and the 30-second figure recovering to -0.00302 is noise rather than a floor -- the sequence is not monotone and 245 sessions cannot resolve 0.003 R.</p>
+<h2>Which order type captures the most signal?</h2>
+<p><strong>The plain resting stop order. Nothing beat it per attempt.</strong> A missed trade is scored as zero R, because no position was held — reporting only the mean over filled trades makes a fussy limit order look profitable.</p>
+<div class="scroll"><table>
+<tr><th>Order type</th><th class='n'>Per-attempt R</th></tr>
+<tr class='ok'><td>resting stop</td><td class='n'>+0.03802</td></tr>
+<tr><td>marketable limit 0.5bp</td><td class='n'>+0.03725</td></tr>
+<tr><td>marketable limit 0.25bp</td><td class='n'>+0.03586</td></tr>
+<tr><td>marketable limit 2.0bp</td><td class='n'>+0.03358</td></tr>
+<tr><td>chasing</td><td class='n'>+0.03301</td></tr>
+<tr><td>marketable limit 1.0bp</td><td class='n'>+0.03215</td></tr>
+<tr><td>passive limit</td><td class='n'>+0.02474</td></tr>
+<tr><td>stop limit 0.5bp</td><td class='n'>+0.02466</td></tr>
+<tr><td>pessimistic bound</td><td class='n'>+0.02143</td></tr>
+</table></div>
+<p><strong>The selection trap.</strong> The stop-limit thresholds are non-monotone in their selection effect -- -0.00719, +0.00932, -0.02679, -0.03382 across 0.25, 0.5, 1.0 and 2.0 bp. A real effect would be ordered. These are noise, and the +0.00932 that makes stop_limit_0.5bp look good is the same noise.</p>
+<p><strong>The passive limit</strong> prices perfectly -- a fill gap of exactly zero -- and earns less than the resting stop, because the 2.1% of breakouts it never fills are worth about +0.74 R each. Insisting on a good price misses precisely the trades that do not come back.</p>
+<h2>The denominator, again</h2>
+<p>The fill gap <em>is</em> forecastable, and better than profit ever was: opening-range width predicts a bad fill at <strong>AUC 0.6548</strong>, against the 0.5245 P829 managed on a profit target. Then the question P829 forced: is the forecastable quantity the rule's own denominator?</p>
+<div class="scroll"><table>
+<tr><th>Opening-range quintile</th><th class='n'>1</th><th class='n'>2</th><th class='n'>3</th><th class='n'>4</th><th class='n'>5</th><th class='n'>widest ÷ narrowest</th></tr>
+<tr><td>fill gap, basis points</td><td class='n'>0.228</td><td class='n'>0.631</td><td class='n'>0.910</td><td class='n'>0.960</td><td class='n'>1.708</td><td class='n key'>7.50×</td></tr>
+<tr><td>fill gap, in R</td><td class='n'>0.00440</td><td class='n'>0.00912</td><td class='n'>0.01012</td><td class='n'>0.00804</td><td class='n'>0.00772</td><td class='n key'>1.75×</td></tr>
+<tr><td>net R</td><td class='n'>+0.044</td><td class='n'>+0.053</td><td class='n'>-0.051</td><td class='n'>+0.016</td><td class='n'>+0.045</td><td class='n dim'>—</td></tr>
+</table></div>
+<p>Sevenfold in basis points, 1.75× in R, and the net R is unordered noise. The stop is 1.5× the opening range, so the feature doing the forecasting is the feature that converts basis points into R. Most of the AUC is the opening range forecasting itself.</p>
+<p><strong>And avoiding the forecast-bad fills loses money at every threshold:</strong></p>
+<div class="scroll"><table>
+<tr><th>Skip the widest</th><th class='n'>Per-attempt R</th></tr>
+<tr><td>0%</td><td class='n'>+0.03802</td></tr>
+<tr><td>10%</td><td class='n'>+0.02840</td></tr>
+<tr><td>20%</td><td class='n'>+0.02069</td></tr>
+<tr><td>30%</td><td class='n'>+0.01331</td></tr>
+<tr><td>40%</td><td class='n'>+0.01502</td></tr>
+<tr><td>50%</td><td class='n'>+0.01604</td></tr>
+</table></div>
+<p>P829 found survival 7.6× more predictable than profit and worth exactly zero, because it forecast the rule's own denominator. This is the same finding in a new domain.</p>
+<h2>How much alpha does execution destroy?</h2>
+<p>On the one-second subsample, whose <em>level</em> is not transferable — its gross alpha is +0.04151 R against the full panel's +0.02298, because the archive is recent and P831 established the recent era is strongest.</p>
+<div class="scroll"><table>
+<tr><th>Stage</th><th class='n'>Net R</th><th class='n'>% of gross</th></tr>
+<tr><td>idealised fill</td><td class='n'>+0.04151</td><td class='n'>100.0%</td></tr>
+<tr><td>resting stop (entry half-spread)</td><td class='n'>+0.03802</td><td class='n'>91.6%</td></tr>
+<tr><td>chasing (market on signal)</td><td class='n'>+0.03301</td><td class='n'>79.5%</td></tr>
+<tr><td>pessimistic fill bound</td><td class='n'>+0.02143</td><td class='n'>51.6%</td></tr>
+<tr><td>resting stop + stop-exit slippage</td><td class='n'>+0.03502</td><td class='n'>84.4%</td></tr>
+<tr><td>chasing + stop-exit slippage</td><td class='n'>+0.03002</td><td class='n'>72.3%</td></tr>
+</table></div>
+<p>Execution destroys <span class='yes'>15.6%</span> of gross alpha with a resting stop order and <span class='no'>27.7%</span> if the order chases. The 12.1 points between them is an implementation choice, not a market cost.</p>
+<p>The counterfactual bounds it. Taking only the trades that reach target at the idealised fill — perfect foresight, unattainable — chasing still costs 0.03421 R per trade and flips <strong>2.5% of certain winners into losers</strong>. That is 3.7% of a perfect-foresight edge. Execution is not capable of destroying a large edge; it is only capable of destroying a marginal one.</p>
+<h2>Carried back to the full panel</h2>
+<p>What transfers is the relative cost in basis points, which the burden identity converts at each trade's own stop width. On P831's full panel — 36,862 trades, 2,654 sessions, measured spreads and CME commission:</p>
+<div class="scroll"><table>
+<tr><th>Execution model</th><th class='n'>Extra bp</th><th class='n'>Net R</th><th class='n'>t</th><th class='n'>p</th><th class='n'>Challenge lift</th></tr>
+<tr class='bad'><td>P831 as published</td><td class='n'>0.8652</td><td class='n'>-0.00884</td><td class='n'>-1.23</td><td class='n'>0.2194</td><td class='n'>-0.040</td></tr>
+<tr class='ok'><td>resting stop order</td><td class='n'>0.0000</td><td class='n'>+0.00442</td><td class='n'>+0.61</td><td class='n'>0.5388</td><td class='n'>+0.066</td></tr>
+<tr><td>chasing on signal</td><td class='n'>0.5940</td><td class='n'>-0.00469</td><td class='n'>-0.65</td><td class='n'>0.5153</td><td class='n'>-0.019</td></tr>
+<tr class='bad'><td>pessimistic bound</td><td class='n'>1.4338</td><td class='n'>-0.01756</td><td class='n'>-2.44</td><td class='n'>0.0148</td><td class='n'>-0.071</td></tr>
+<tr><td>resting stop, no stop slippage</td><td class='n'>0.0000</td><td class='n'>+0.01422</td><td class='n'>+1.98</td><td class='n'>0.0482</td><td class='n'>+0.202</td></tr>
+</table></div>
+<h2>Which band is binding?</h2>
+<div class="cards">
+  <div class="card"><p class="tag">Statistical</p><p class="big">0.02822</p><p class="lbl">R · the wider band</p><p>1.96× the session-clustered standard error at the resting-stop model. P830 established that settling it needs about a century of sessions.</p></div>
+  <div class="card"><p class="tag">Execution</p><p class="big">0.02199</p><p class="lbl">R · 78% as wide</p><p>Resting stop +0.00442 to the pessimistic bound −0.01756. Far from negligible, and far from decisive.</p></div>
+</div>
+<p>Prediction is the larger constraint, so that is the answer to the question as asked. But the honest version has two halves: P831 treated execution as decisive and that was wrong; treating it as settled would be wrong too.</p>
+<h2>The one thing that would change it</h2>
+<blockquote><p>Fetch the one-second tape from 11:00 to 16:00. Setting stop-exit slippage to zero gives +0.01422 R at t +1.98, p 0.048 — the only configuration in this milestone that clears a two-sided 5% test.</p></blockquote>
+<p>It rests on 132 visible stop exits out of 513, all of them early and fast, so the figure charged is an upper bound and the true one is unknown. P831 named the same experiment for a different reason, which is now two milestones pointing at one fetch.</p>
+<hr class="rule">
+<footer>
+<p><strong>Verdict C.</strong> Signal is too small for realistic execution. It is NOT true that execution destroys it -- correcting P831's double count and using a resting stop order moves the edge from -0.00884 to +0.00442 R, across zero. But +0.00442 R at t +0.61 is indistinguishable from nothing, and the pessimistic fill bound returns it to -0.01756 R at t -2.44.</p>
+<p>Project Aurum · P832 · Execution Reality Discovery · 2,007 trades, 245 sessions, 16 instruments for the execution work; 36,862 trades and 2,654 sessions for the transferred verdict · every figure generated from <code>p832_atlas.json</code></p>
+</footer>
+</div>

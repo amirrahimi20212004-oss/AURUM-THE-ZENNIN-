@@ -1,0 +1,70 @@
+# Dated changes in how a vendor encodes a field. Distinct from artifacts:
+# the data is not wrong on either side of the change, but it is not comparable
+# across it, and any study spanning the boundary mixes two populations.
+version: 1
+updated: 2026-09-12
+
+changes:
+
+  - id: EC-001
+    title: XAU/USD spread encoding switched from hour-stamped to live
+    status: VERIFIED
+    vendor: London Strategic Edge
+    dataset: commodity
+    instrument: XAU/USD
+    field: spread (derived from ask - price)
+    changed_between: {after: "2026-07-17T08:22:03Z", before: "2026-07-22T00:00:00Z"}
+    completed_on: 2026-07-22
+    before: >
+      100.00% of ticks on EVERY day from 2026-05-19 to 2026-07-17 sit inside a
+      constant-spread stretch of integer-hour duration. The spread field carries
+      no tick-level information.
+    after: >
+      0.00% of ticks on EVERY day from 2026-07-23 to 2026-08-07 are pinned. The
+      spread changes on 91% of ticks.
+    transition: 2026-07-22 reads 20.55% — the only mixed day.
+    description: >
+      The change is a step, not a drift: every day is either 100.00% or 0.00%.
+      It happens inside a 4.65-day data gap, so the exact moment is not
+      observable.
+    impact: >
+      Bounds every tick-level spread study Aurum can run. Usable XAU/USD spread
+      history begins 2026-07-22, which as of 2026-09-12 is under two months.
+      It cannot be backfilled from this vendor at any price.
+    detection: Per-day pinned fraction (see vendor_artifacts.yaml VA-002).
+    mitigation: >
+      Treat 2026-07-22 as a hard left boundary for dynamic spread work. Never
+      pool data across the boundary.
+    cause: UNKNOWN
+    evidence: docs/evidence/m91/05-sample-scope.md
+
+  - id: EC-002
+    title: NAS100/USD spread encoding switched on the same day as XAU/USD
+    status: VERIFIED
+    vendor: London Strategic Edge
+    dataset: index
+    instrument: NAS100/USD
+    field: spread
+    changed_between: {after: "2026-07-17", before: "2026-07-22"}
+    completed_on: 2026-07-22
+    description: >
+      NAS100/USD is 100.00% hour-stamped through 2026-07-17, with stretches
+      within six seconds of an integer hour — the same signature as XAU/USD —
+      then 0.00% from 2026-07-23. Measured on a 2026-07-22..2026-08-04 export:
+
+        2026-07-22   19.36% pinned   (the single mixed day)
+        2026-07-23 onward   0.00% on every day
+
+      XAU/USD's mixed day reads 20.55% on the same date. Both instruments
+      switch together, so the change is DATASET-WIDE rather than
+      instrument-specific. EUR/USD (fx) was never stamped and is unaffected.
+    impact: >
+      Cross-instrument execution-state work is possible from 2026-07-22 for both
+      XAU/USD (commodity) and NAS100/USD (index), and throughout for EUR/USD.
+      M91 Section 4b used all three.
+    detection: Per-day pinned fraction (see vendor_artifacts.yaml VA-002).
+    mitigation: >
+      Treat 2026-07-22 as the left boundary for NAS100/USD dynamic spread work,
+      exactly as for XAU/USD.
+    cause: UNKNOWN
+    evidence: docs/evidence/m91/07-completion-oos-and-crossmarket.md

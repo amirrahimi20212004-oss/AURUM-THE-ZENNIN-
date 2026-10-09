@@ -1,0 +1,525 @@
+<title>Magnitude, Not Direction</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+/* One reading column. The argument is a single contrast -- the auction
+   knows how far and not which way -- reached three independent times,
+   so the contrast leads and everything else corroborates or corrects. */
+:root{
+  --ground:#F4F2EE; --panel:#FFFFFF; --sunk:#E9E6E0; --rule:#D9D5CD;
+  --rule-soft:#E9E6E0;
+  --ink:#15130F; --ink-soft:#544F45; --ink-faint:#8B8578;
+  --mag:#1D5B6B;        /* magnitude: what is there */
+  --mag-soft:#DBEAEE;
+  --dir:#8C3A2B;        /* direction: what is not */
+  --dir-soft:#F5E2DD;
+  --gross:#1D5B6B; --net:#A8752A; --net-soft:#F7ECD8;
+  --pass:#2C6B4F; --pass-soft:#DCEBE2;
+  --warn:#8A6208; --warn-soft:#F6EBD2;
+  --fail:#8C3A2B; --fail-soft:#F5E2DD;
+  --verdict-bg:#15130F; --verdict-fg:#F4F2EE; --verdict-accent:#6FB6C6;
+  --verdict-rule:rgba(244,242,238,.22);
+  --shadow:0 1px 2px rgba(21,19,15,.05), 0 12px 30px rgba(21,19,15,.06);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#100F0D; --panel:#181714; --sunk:#201F1B;
+    --rule:#2F2D28; --rule-soft:#242219;
+    --ink:#EEECE6; --ink-soft:#A9A599; --ink-faint:#757160;
+    --mag:#68B8CB; --mag-soft:#11272D;
+    --dir:#DE8C78; --dir-soft:#2D1713;
+    --gross:#68B8CB; --net:#D9A757; --net-soft:#2B2212;
+    --pass:#5FB488; --pass-soft:#12291F;
+    --warn:#D6A945; --warn-soft:#2A2110;
+    --fail:#DE8C78; --fail-soft:#2D1713;
+    --verdict-bg:#EEECE6; --verdict-fg:#100F0D; --verdict-accent:#17505E;
+    --verdict-rule:rgba(16,15,13,.18);
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#100F0D; --panel:#181714; --sunk:#201F1B;
+  --rule:#2F2D28; --rule-soft:#242219;
+  --ink:#EEECE6; --ink-soft:#A9A599; --ink-faint:#757160;
+  --mag:#68B8CB; --mag-soft:#11272D;
+  --dir:#DE8C78; --dir-soft:#2D1713;
+  --gross:#68B8CB; --net:#D9A757; --net-soft:#2B2212;
+  --pass:#5FB488; --pass-soft:#12291F;
+  --warn:#D6A945; --warn-soft:#2A2110;
+  --fail:#DE8C78; --fail-soft:#2D1713;
+  --verdict-bg:#EEECE6; --verdict-fg:#100F0D; --verdict-accent:#17505E;
+  --verdict-rule:rgba(16,15,13,.18);
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--body); font-size:17px; line-height:1.62;
+  font-feature-settings:"kern" 1,"liga" 1;
+}
+.wrap{max-width:760px; margin:0 auto; padding:0 16px 96px}
+header{padding:72px 0 40px; border-bottom:1px solid var(--rule)}
+.eyebrow{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-faint); margin:0 0 18px;
+}
+h1{
+  font-family:var(--display); font-weight:600; font-size:clamp(38px,8vw,60px);
+  line-height:1.03; letter-spacing:-.022em; margin:0 0 20px;
+}
+.standfirst{font-size:20px; line-height:1.55; color:var(--ink-soft); margin:0; max-width:60ch}
+h2{
+  font-family:var(--display); font-weight:600; font-size:28px;
+  letter-spacing:-.014em; line-height:1.2; margin:64px 0 8px;
+}
+h3{font-size:17px; font-weight:600; margin:36px 0 6px; letter-spacing:-.005em}
+.kicker{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-faint); margin:0 0 4px;
+}
+p{margin:0 0 17px; max-width:66ch}
+strong{font-weight:600}
+.num{font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:500}
+figure{margin:32px 0}
+figcaption{font-size:14.5px; color:var(--ink-soft); margin-top:12px; max-width:62ch}
+.card{
+  background:var(--panel); border:1px solid var(--rule); border-radius:14px;
+  padding:24px; box-shadow:var(--shadow);
+}
+.pair{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:34px 0}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+.stat{border-radius:14px; padding:22px 20px; border:1px solid var(--rule)}
+.stat.dir{background:var(--dir-soft); border-color:color-mix(in srgb,var(--dir) 26%,transparent)}
+.stat.mag{background:var(--mag-soft); border-color:color-mix(in srgb,var(--mag) 26%,transparent)}
+.stat .lab{font-family:var(--mono); font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-soft)}
+.stat .big{font-family:var(--mono); font-size:38px; font-weight:600; letter-spacing:-.02em; line-height:1.1; margin:8px 0 4px; font-variant-numeric:tabular-nums}
+.stat.dir .big{color:var(--dir)} .stat.mag .big{color:var(--mag)}
+.stat .sub{font-size:14px; color:var(--ink-soft); line-height:1.45}
+table{
+  width:100%; border-collapse:collapse; font-size:14.5px; margin:22px 0;
+  font-variant-numeric:tabular-nums;
+}
+caption{text-align:left; font-size:14px; color:var(--ink-soft); padding-bottom:10px}
+th{
+  text-align:left; font-family:var(--mono); font-size:10.5px; font-weight:500;
+  letter-spacing:.11em; text-transform:uppercase; color:var(--ink-faint);
+  border-bottom:1px solid var(--rule); padding:0 10px 8px 0; vertical-align:bottom;
+}
+td{padding:8px 10px 8px 0; border-bottom:1px solid var(--rule-soft)}
+td.n,th.n{text-align:right; font-family:var(--mono); font-size:13.5px}
+tr:last-child td{border-bottom:none}
+.tag{
+  display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:500;
+  letter-spacing:.07em; text-transform:uppercase; padding:2px 7px; border-radius:5px;
+}
+.tag.ok{background:var(--pass-soft); color:var(--pass)}
+.tag.no{background:var(--fail-soft); color:var(--fail)}
+.tag.mid{background:var(--warn-soft); color:var(--warn)}
+.note{
+  border-left:2px solid var(--rule); padding:2px 0 2px 18px; margin:26px 0;
+  color:var(--ink-soft); font-size:15.5px;
+}
+.note strong{color:var(--ink)}
+.verdict{
+  background:var(--verdict-bg); color:var(--verdict-fg); border-radius:18px;
+  padding:40px 34px; margin:56px 0 12px;
+}
+.verdict .kicker{color:var(--verdict-accent)}
+.verdict h2{margin:0 0 14px; color:var(--verdict-fg); font-size:32px}
+.verdict p{color:color-mix(in srgb,var(--verdict-fg) 84%,transparent); max-width:62ch}
+.verdict strong{color:var(--verdict-fg)}
+.verdict .letter{
+  font-family:var(--display); font-size:64px; font-weight:700; line-height:1;
+  color:var(--verdict-accent); margin:0 0 6px;
+}
+.vgrid{display:grid; gap:10px; margin-top:26px}
+.vrow{
+  display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:baseline;
+  padding-top:12px; border-top:1px solid var(--verdict-rule);
+}
+.vrow .l{font-family:var(--mono); font-size:12px; letter-spacing:.1em; color:var(--verdict-accent)}
+.vrow .b{font-size:15px; color:color-mix(in srgb,var(--verdict-fg) 82%,transparent)}
+svg{display:block; width:100%; height:auto; overflow:visible}
+.sv-lab{font-family:var(--mono); font-size:10px; fill:var(--ink-faint); letter-spacing:.06em}
+.sv-val{font-family:var(--mono); font-size:11px; fill:var(--ink); font-weight:500}
+.sv-ax{stroke:var(--rule); stroke-width:1}
+.sv-grid{stroke:var(--rule-soft); stroke-width:1}
+footer{margin-top:72px; padding-top:26px; border-top:1px solid var(--rule); font-size:14px; color:var(--ink-faint)}
+footer a{color:var(--ink-soft)}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">Project Aurum · P819 · Auction intelligence</p>
+  <h1>Magnitude, not direction</h1>
+  <p class="standfirst">The opening auction knows a great deal about how
+  far price is going to travel and essentially nothing about which way.
+  Finding that out required first finding a data leak that had been in
+  place since P816 and that reaches back into P818's published
+  conclusions.</p>
+</header>
+
+<h2>The contrast the whole milestone reduces to</h2>
+<p>A ridge model on sixty-four causal features, ninety-one columns after
+encoding, scored out of sample on a rolling origin across
+<span class="num">54,609</span> sessions, ten years and thirty-seven
+instruments. Same rows, same moment, two questions.</p>
+
+<div class="pair">
+  <div class="stat dir">
+    <div class="lab">Which way it will go</div>
+    <div class="big">+0.0061</div>
+    <div class="sub">Information coefficient. Fails its shuffled-target
+    control at p&nbsp;=&nbsp;0.091 and its shuffled-feature control at
+    p&nbsp;=&nbsp;<strong>0.36</strong> — the same columns in the wrong
+    order do about as well.</div>
+  </div>
+  <div class="stat mag">
+    <div class="lab">How far it will go</div>
+    <div class="big">+0.1252</div>
+    <div class="sub">After correcting both the target and the inputs for
+    a shared denominator. Before those corrections it reads +0.2577, and
+    both figures are on the record.</div>
+  </div>
+</div>
+
+<p>Three independent routes reached this and none was looking for it.</p>
+
+<figure>
+<svg viewBox="0 0 720 234" role="img" aria-label="Three independent routes, each finding magnitude information and no directional information">
+  <line class="sv-ax" x1="250" y1="16" x2="250" y2="214"/>
+  <text class="sv-lab" x="250" y="230" text-anchor="middle">0</text>
+  <text class="sv-lab" x="470" y="230" text-anchor="middle">stronger →</text>
+  <g>
+    <text class="sv-lab" x="0" y="40">SIX HYPOTHESES</text>
+    <text class="sv-lab" x="0" y="54" fill="currentColor" opacity=".55">§4 · pre-registered</text>
+    <rect x="250" y="28" width="286" height="15" rx="3" fill="var(--mag)"/>
+    <text class="sv-val" x="546" y="40">every survivor predicts magnitude</text>
+    <rect x="250" y="48" width="28" height="15" rx="3" fill="var(--dir)"/>
+    <text class="sv-val" x="288" y="60">one directional survivor, ρ = +0.023</text>
+  </g>
+  <g>
+    <text class="sv-lab" x="0" y="106">ONE-SECOND TAPE</text>
+    <text class="sv-lab" x="0" y="120" fill="currentColor" opacity=".55">§5 · 1,186 sessions</text>
+    <rect x="250" y="94" width="196" height="15" rx="3" fill="var(--mag)"/>
+    <text class="sv-val" x="456" y="106">adds +0.0484, p = 0.010</text>
+    <rect x="182" y="114" width="68" height="15" rx="3" fill="var(--dir)"/>
+    <text class="sv-val" x="172" y="126" text-anchor="end">−0.0461</text>
+    <text class="sv-val" x="288" y="126">subtracts from direction</text>
+  </g>
+  <g>
+    <text class="sv-lab" x="0" y="172">FULL FEATURE SET</text>
+    <text class="sv-lab" x="0" y="186" fill="currentColor" opacity=".55">§6 · 54,609 sessions</text>
+    <rect x="250" y="160" width="250" height="15" rx="3" fill="var(--mag)"/>
+    <text class="sv-val" x="510" y="172">IC +0.1252</text>
+    <rect x="250" y="180" width="12" height="15" rx="3" fill="var(--dir)"/>
+    <text class="sv-val" x="272" y="192">IC +0.0061, fails both controls</text>
+  </g>
+</svg>
+<figcaption>Three methods, three data sets, three different failure
+modes available to each of them. All three say the auction forecasts
+size and not sign. The one-second tape is the sharpest case: finer
+resolution makes the magnitude model better and the directional model
+<em>worse</em>.</figcaption>
+</figure>
+
+<div class="note"><strong>Why this matters more than it sounds.</strong>
+It is not that this feature set failed to find the directional signal.
+On this panel, at this moment, there is no directional signal to find —
+so an opening-range breakout's inability to predict direction is not a
+defect in ORB. It is a property of the market at 10:00, and nine
+milestones of searching for better directional features were aimed at a
+term that is zero.</div>
+
+<h2>First, the leak</h2>
+<p>The upstream test's first run returned an out-of-sample information
+coefficient of <span class="num">+0.70</span> on directional
+prediction. Financial direction prediction does not work like that, so
+the feature set was scanned one variable at a time.</p>
+
+<table>
+<caption>Rank correlation with the rest-of-session move, before the fix</caption>
+<tr><th>Feature</th><th class="n">ρ</th><th>What it claims to be</th></tr>
+<tr><td><span class="num">on_inventory</span></td><td class="n">−0.529</td><td>overnight positioning</td></tr>
+<tr><td><span class="num">on_asia_return</span></td><td class="n">+0.441</td><td>the Asian session's move</td></tr>
+<tr><td><span class="num">liqd_on_high</span></td><td class="n">+0.358</td><td>distance to the overnight high</td></tr>
+<tr><td><span class="num">liqd_on_low</span></td><td class="n">+0.321</td><td>distance to the overnight low</td></tr>
+<tr><td>everything else</td><td class="n">&lt; 0.03</td><td>—</td></tr>
+</table>
+
+<p>All four are overnight variables. The session loader bucketed bars by
+Eastern date and put <em>everything</em> outside 09:30–16:00 on that
+date into the overnight pile — including the bars from 16:00 to
+midnight, which follow the session rather than precede it.</p>
+
+<table>
+<caption>NQ.F, 2018-06-07, the clean case</caption>
+<tr><th>Quantity</th><th class="n">Value</th></tr>
+<tr><td>bars in the overnight bucket</td><td class="n">195</td></tr>
+<tr><td>of those, at or after 16:00</td><td class="n">81</td></tr>
+<tr><td>overnight low using all of them</td><td class="n">7142.25</td></tr>
+<tr><td>overnight low using only pre-open bars</td><td class="n">7205.75</td></tr>
+<tr><td>the session's actual close</td><td class="n">7154.50</td></tr>
+</table>
+
+<p>The low of 7142.25 was printed after the close and sits below it. A
+feature named <em>distance from the open to the overnight low</em>
+therefore knew the session had fallen, which is the thing it was being
+asked to predict.</p>
+
+<div class="note"><strong>P818 ran a leakage gate and reported it
+clean.</strong> That gate corrupted a session's afternoon in the
+regular-hours arrays and checked which features moved. The overnight
+bars live in a separate set of columns the gate never touched. The one
+place the leak lived is the one place the gate did not look, and no
+amount of running it harder would have found the bug.</div>
+
+<h3>What it costs P818</h3>
+<table>
+<caption>P818's §7.2 survivors, re-measured on the corrected tape with the same code and splits</caption>
+<tr><th>Feature</th><th class="n">P818 t</th><th class="n">Corrected t</th><th>Survives?</th></tr>
+<tr><td>distance, open to overnight high</td><td class="n">18.81</td><td class="n">−0.56</td><td><span class="tag no">no</span></td></tr>
+<tr><td>distance, open to overnight low</td><td class="n">−15.12</td><td class="n">−0.93</td><td><span class="tag no">no</span></td></tr>
+<tr><td>pools left untouched</td><td class="n">10.14</td><td class="n">+3.69</td><td><span class="tag ok">yes</span></td></tr>
+</table>
+
+<p>Two of the three variables P818 promoted as its substantive finding
+were the leak and nothing else. Its Phase 10 attribution reverses
+with them:</p>
+
+<table>
+<caption>Holdout quintile spread by feature family</caption>
+<tr><th>Family</th><th class="n">P818 published</th><th class="n">Corrected</th><th class="n">Change</th></tr>
+<tr><td><strong>liquidity</strong></td><td class="n">0.4243 (1st)</td><td class="n">0.0208 (5th)</td><td class="n">−95%</td></tr>
+<tr><td><strong>overnight</strong></td><td class="n">0.2728 (2nd)</td><td class="n">0.0333 (3rd)</td><td class="n">−88%</td></tr>
+<tr><td>volatility</td><td class="n">0.0712</td><td class="n">0.0712 (1st)</td><td class="n">—</td></tr>
+<tr><td>calendar</td><td class="n">0.0402</td><td class="n">0.0402 (2nd)</td><td class="n">—</td></tr>
+<tr><td>microstructure</td><td class="n">0.0302</td><td class="n">0.0302 (4th)</td><td class="n">—</td></tr>
+</table>
+
+<p>The three families containing no overnight variables are unchanged to
+four decimal places, which is the control showing the correction did
+what it should and nothing else. P818's headline that opening-range
+profitability is a liquidity phenomenon rather than a microstructure one
+was the leak talking.</p>
+
+<h2>The one thing that worked, and what killed it</h2>
+<p>Direction is unpredictable and magnitude is predictable, so there is
+exactly one legitimate use for the information: let the rule choose the
+side, and use the model to decide whether to take the signal at all.</p>
+
+<table>
+<caption>Selecting the top quartile of ORB signals, out of sample, threshold taken from the previous block</caption>
+<tr><th>Arm</th><th class="n">Trades</th><th class="n">Gross R</th><th class="n">t</th><th class="n">Net R</th><th class="n">t</th></tr>
+<tr><td>no filter</td><td class="n">60,609</td><td class="n">+0.00056</td><td class="n">+0.12</td><td class="n">−0.05443</td><td class="n">−11.53</td></tr>
+<tr><td>random, same size</td><td class="n">11,966</td><td class="n">—</td><td class="n">—</td><td class="n">−0.04504</td><td class="n">−4.29</td></tr>
+<tr><td><strong>model, top 25%</strong></td><td class="n">11,666</td><td class="n">+0.06698</td><td class="n">+6.23</td><td class="n">+0.02091</td><td class="n">+1.94</td></tr>
+</table>
+
+<div class="note"><strong>Read the first row before anything
+else.</strong> Unfiltered, across 60,609 trades, the reference rule's
+gross outcome is +0.00056&nbsp;R at t&nbsp;=&nbsp;0.12 — indistinguishable
+from zero. The breakout contributes nothing. Every unit of measured edge
+in this milestone comes from the selection.</div>
+
+<h3>Twenty-one attempts to destroy it</h3>
+<figure>
+<svg viewBox="0 0 720 300" role="img" aria-label="Leave-one-out t-statistics: gross always above 4.2, net almost never above 2">
+  <line class="sv-grid" x1="70" y1="40" x2="700" y2="40"/>
+  <line class="sv-grid" x1="70" y1="92" x2="700" y2="92"/>
+  <line class="sv-grid" x1="70" y1="144" x2="700" y2="144"/>
+  <line class="sv-ax"   x1="70" y1="196" x2="700" y2="196"/>
+  <line x1="70" y1="144" x2="700" y2="144" stroke="var(--fail)" stroke-width="1.5" stroke-dasharray="5 4" opacity=".8"/>
+  <text class="sv-lab" x="62" y="44"  text-anchor="end">t = 6</text>
+  <text class="sv-lab" x="62" y="96"  text-anchor="end">t = 4</text>
+  <text class="sv-lab" x="62" y="148" text-anchor="end">t = 2</text>
+  <text class="sv-lab" x="62" y="200" text-anchor="end">t = 0</text>
+  <text class="sv-lab" x="706" y="141" fill="var(--fail)">significance</text>
+  <!-- gross series: 21 refits, t from 4.25 to 6.49 -->
+  <g fill="var(--gross)">
+    <circle cx="90"  cy="72"  r="4"/><circle cx="118" cy="85"  r="4"/>
+    <circle cx="146" cy="52"  r="4"/><circle cx="174" cy="58"  r="4"/>
+    <circle cx="202" cy="41"  r="4"/><circle cx="230" cy="60"  r="4"/>
+    <circle cx="258" cy="59"  r="4"/><circle cx="286" cy="98"  r="4"/>
+    <circle cx="314" cy="89"  r="4"/><circle cx="342" cy="91"  r="4"/>
+    <circle cx="370" cy="48"  r="4"/>
+    <circle cx="410" cy="68"  r="4"/><circle cx="438" cy="70"  r="4"/>
+    <circle cx="466" cy="64"  r="4"/><circle cx="494" cy="40"  r="4"/>
+    <circle cx="522" cy="74"  r="4"/><circle cx="550" cy="65"  r="4"/>
+    <circle cx="578" cy="63"  r="4"/><circle cx="606" cy="53"  r="4"/>
+    <circle cx="634" cy="57"  r="4"/><circle cx="662" cy="78"  r="4"/>
+  </g>
+  <!-- net series -->
+  <g fill="var(--net)">
+    <circle cx="90"  cy="173" r="4"/><circle cx="118" cy="180" r="4"/>
+    <circle cx="146" cy="150" r="4"/><circle cx="174" cy="154" r="4"/>
+    <circle cx="202" cy="131" r="4"/><circle cx="230" cy="163" r="4"/>
+    <circle cx="258" cy="167" r="4"/><circle cx="286" cy="193" r="4"/>
+    <circle cx="314" cy="181" r="4"/><circle cx="342" cy="185" r="4"/>
+    <circle cx="370" cy="145" r="4"/>
+    <circle cx="410" cy="176" r="4"/><circle cx="438" cy="177" r="4"/>
+    <circle cx="466" cy="168" r="4"/><circle cx="494" cy="142" r="4"/>
+    <circle cx="522" cy="178" r="4"/><circle cx="550" cy="171" r="4"/>
+    <circle cx="578" cy="166" r="4"/><circle cx="606" cy="160" r="4"/>
+    <circle cx="634" cy="162" r="4"/><circle cx="662" cy="177" r="4"/>
+  </g>
+  <line class="sv-grid" x1="390" y1="30" x2="390" y2="210" stroke-dasharray="3 3"/>
+  <text class="sv-lab" x="230" y="226" text-anchor="middle">ELEVEN CALENDAR YEARS REMOVED</text>
+  <text class="sv-lab" x="536" y="226" text-anchor="middle">TEN INSTRUMENTS REMOVED</text>
+  <g transform="translate(70,254)">
+    <circle cx="6" cy="-4" r="4" fill="var(--gross)"/>
+    <text class="sv-val" x="18" y="0">gross — never below t = 4.25</text>
+    <circle cx="316" cy="-4" r="4" fill="var(--net)"/>
+    <text class="sv-val" x="328" y="0">net — above t = 2 in 2 of 21</text>
+  </g>
+</svg>
+<figcaption>Every calendar year and each of the ten deepest instruments
+removed in turn, the model refitted and the quartile re-selected each
+time. The gross selection never breaks. The net edge almost never
+holds. The vertical gap between the two clouds is friction.</figcaption>
+</figure>
+
+<p>After ten milestones of findings that evaporated when a year or an
+instrument was taken away, the gross selection does not. That is worth
+saying plainly, because it is the first time in this programme it has
+happened. And it is not enough, because the money is in the other
+cloud.</p>
+
+<h3>The friction wall</h3>
+<figure>
+<svg viewBox="0 0 720 176" role="img" aria-label="Waterfall: gross base zero, selection plus 0.066, cost minus 0.046, net plus 0.021">
+  <line class="sv-ax" x1="40" y1="130" x2="700" y2="130"/>
+  <rect x="60"  y="127" width="110" height="4"   rx="2" fill="var(--ink-faint)"/>
+  <text class="sv-val" x="115" y="120" text-anchor="middle">+0.00056</text>
+  <text class="sv-lab" x="115" y="150" text-anchor="middle">THE BREAKOUT</text>
+  <text class="sv-lab" x="115" y="164" text-anchor="middle" opacity=".6">t = 0.12</text>
+  <rect x="230" y="34"  width="110" height="96"  rx="3" fill="var(--gross)"/>
+  <text class="sv-val" x="285" y="26" text-anchor="middle">+0.06642</text>
+  <text class="sv-lab" x="285" y="150" text-anchor="middle">SELECTION</text>
+  <text class="sv-lab" x="285" y="164" text-anchor="middle" opacity=".6">t = 6.23</text>
+  <rect x="400" y="34"  width="110" height="67"  rx="3" fill="var(--fail)"/>
+  <text class="sv-val" x="455" y="26" text-anchor="middle">−0.04607</text>
+  <text class="sv-lab" x="455" y="150" text-anchor="middle">FRICTION</text>
+  <text class="sv-lab" x="455" y="164" text-anchor="middle" opacity=".6">69% of it</text>
+  <rect x="570" y="101" width="110" height="29"  rx="3" fill="var(--net)"/>
+  <text class="sv-val" x="625" y="93" text-anchor="middle">+0.02091</text>
+  <text class="sv-lab" x="625" y="150" text-anchor="middle">NET</text>
+  <text class="sv-lab" x="625" y="164" text-anchor="middle" opacity=".6">t = 1.94</text>
+</svg>
+<figcaption>Three terms measured on the same rows over the same rolling
+origin, so they add exactly. Net reaches zero at <span class="num">1.45×</span>
+the cost already charged — and the charged cost is the optimistic end of
+what these instruments trade at.</figcaption>
+</figure>
+
+<h2>Two results that were mine and wrong</h2>
+<p>Four defects were found by running tests rather than by reading code.
+Two of them were my own analysis rather than inherited.</p>
+
+<table>
+<caption>What each one would have cost if it had gone unnoticed</caption>
+<tr><th>Defect</th><th>Found by</th><th>Cost</th></tr>
+<tr><td>the overnight leak</td><td>IC of +0.70 on direction</td><td>two of P818's three survivors; a reversed attribution</td></tr>
+<tr><td>the volatility artifact</td><td>the sign flipping under renormalisation</td><td>ρ = −0.232 at t = −60.4, reported backwards</td></tr>
+<tr><td>the midpoint anchor</td><td>three directional ρ above 0.21</td><td>a false directional finding at one second</td></tr>
+<tr><td>the ratio denominator</td><td>net IC four times gross IC</td><td>half the magnitude headline</td></tr>
+</table>
+
+<p>They share one shape: <strong>a quantity appearing on both sides of a
+comparison</strong>. Three of the four were caught because the answer
+was too large, which is the only reason any of them were caught at all.
+A t-statistic is evidence about a well-posed test and says nothing about
+whether the test is well posed.</p>
+
+<div class="note"><strong>The placebo sets the scale.</strong> Running
+the identical pipeline on permuted targets — the model still fits, still
+ranks, still takes a quartile, it just cannot know anything — one draw in
+six produced <span class="num">+0.028&nbsp;R at t&nbsp;=&nbsp;2.53</span>.
+Any result in this family below about +0.03&nbsp;R should not be
+believed. The real selection is +0.06698, outside the placebo range
+entirely.</div>
+
+<h2>Diversification makes the evaluation harder</h2>
+<p>Books of each size drawn at random and averaged, which removes the
+hindsight ordering that made an earlier version of this table read as a
+smooth decline from 0.95.</p>
+
+<table>
+<caption>Payout probability by book size, each at its own best risk fraction</caption>
+<tr><th>Instruments</th><th class="n">Mean daily R</th><th class="n">Static drawdown</th><th class="n">Trailing drawdown</th></tr>
+<tr><td>1</td><td class="n">−0.0344</td><td class="n">0.328</td><td class="n">0.127</td></tr>
+<tr><td>2</td><td class="n">+0.0111</td><td class="n">0.387</td><td class="n">0.100</td></tr>
+<tr><td>4</td><td class="n">+0.0409</td><td class="n">0.379</td><td class="n">0.092</td></tr>
+<tr><td>8</td><td class="n">+0.0953</td><td class="n">0.380</td><td class="n">0.078</td></tr>
+<tr><td>16</td><td class="n">+0.0740</td><td class="n">0.340</td><td class="n">0.062</td></tr>
+<tr><td>28</td><td class="n">+0.1449</td><td class="n">0.354</td><td class="n">0.074</td></tr>
+</table>
+
+<p>Under a static drawdown, breadth does nothing: the payout probability
+is flat while mean daily return rises fourfold, because all the extra
+return goes into extra size against the same barrier. Under a trailing
+drawdown it <strong>monotonically hurts</strong>, 0.127 down to 0.062,
+because a trailing limit measures from the equity peak and punishes the
+path rather than the terminal balance.</p>
+
+<div class="note"><strong>A trap in the objective itself.</strong> The
+fade rule has a worse net outcome than the reference rule (−0.0563
+against −0.0504) and a <em>higher</em> payout probability (0.206 against
+0.123). When expectancy is negative the only route to a profit target is
+a lucky run, so the risk optimiser selects maximum variance and the
+strategy with fatter tails wins. A payout probability is only meaningful
+once net expectancy is positive with a standard error behind it.</div>
+
+<div class="verdict">
+  <p class="kicker">One of four permitted outcomes</p>
+  <div class="letter">C</div>
+  <h2>The auction contains information. The information is not economically tradeable.</h2>
+  <p>Selection produces about <strong>+0.066&nbsp;R</strong> and survives
+  every one of twenty-one leave-one-out refits at t above 4.25. Friction
+  removes about <strong>+0.046&nbsp;R</strong> of it, and the remainder
+  clears significance in two of those twenty-one. The information is
+  real, robust and measurable, and it does not currently pay.</p>
+  <div class="vgrid">
+    <div class="vrow"><div class="l">NOT A</div><div class="b">No superior edge: the best object is a filter on the old rule, net +0.0209 R at t = 1.94.</div></div>
+    <div class="vrow"><div class="l">NOT B</div><div class="b">ORB captures not "nearly all" of the information but approximately none: gross +0.00056 R at t = 0.12.</div></div>
+    <div class="vrow"><div class="l">NOT D</div><div class="b">Terminating would discard the one finding in ten milestones that no leave-one-out breaks.</div></div>
+  </div>
+</div>
+
+<h2>What follows is a different problem</h2>
+<p>The binding constraint is not the signal. It is the friction. Nine
+milestones searched for better features; this one says the search was
+aimed at a term that is already zero, and the term that is not zero was
+never measured — the panel's cost comes from an identity, not from
+fills.</p>
+
+<table>
+<caption>Routes out of verdict C, ordered by how much evidence supports them</caption>
+<tr><th class="n">#</th><th>Route</th><th>Why</th></tr>
+<tr><td class="n">1</td><td>Cheaper execution</td><td>net reaches zero at 1.45× assumed cost; the panel's burden varies sixfold across instruments, and unlike an edge, a spread can be shopped for</td></tr>
+<tr><td class="n">2</td><td>A wider stop</td><td>burden is entry ÷ stop width ÷ 10⁴, so cost in R falls with the stop; expectancy, pass rate and friction should be optimised together rather than in sequence</td></tr>
+<tr><td class="n">3</td><td>A live test at minimum size</td><td>the only purpose is to measure realised round-trip cost against the assumed 0.04607 R, on the instruments the filter actually selects</td></tr>
+</table>
+
+<p>If realised cost comes in below assumed, verdict C moves toward A on
+evidence rather than on hope. If it comes in above, the programme has
+its answer and should stop paying for features.</p>
+
+<footer>
+  <p>P819 · Project Aurum. Full evidence and every number's provenance in
+  <span class="num">docs/evidence/p819/00-auction.md</span>; machine-readable
+  in <span class="num">auction_atlas.json</span>.</p>
+  <p>Measurements span 71,802 sessions across 37 instruments, 2016–2026,
+  plus a one-second archive of 1,186 sessions across six instruments from
+  September 2025. Every result is out of sample on a rolling origin.</p>
+</footer>
+</div>

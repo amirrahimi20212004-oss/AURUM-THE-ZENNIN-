@@ -1,0 +1,529 @@
+{
+ "paths": 100000,
+ "friction_r": {
+  "spread_exit": 0.014178911744137865,
+  "commission": 0.0063452196882606195
+ },
+ "gross_edge": {
+  "A": 0.020524131432398486,
+  "B": 0.025524131432398484,
+  "C": 0.030524131432398488
+ },
+ "net_scenarios": {
+  "A": 0.0,
+  "B": 0.005,
+  "C": 0.01
+ },
+ "cells": {
+  "A|base": {
+   "journeys": 100000,
+   "p_first_payout": 0.68396,
+   "mean_fees": 303.46926160011117,
+   "mean_payout_usd": 450.3054760606822,
+   "median_day_to_payout": 25.0,
+   "attempts": 379384,
+   "attempts_per_journey": 3.79384,
+   "p_pass_challenge": 0.2493937540855703,
+   "p_survive_to_payout": 0.7228798511879597,
+   "p_paid_per_attempt": 0.1802817198405837,
+   "stages": {
+    "eval_breach": 279362,
+    "funded_breach": 25261,
+    "paid": 68396,
+    "eval_expire": 5406,
+    "funded_expire": 959
+   }
+  },
+  "A|commission x2": {
+   "journeys": 100000,
+   "p_first_payout": 0.66874,
+   "mean_fees": 308.69500830011407,
+   "mean_payout_usd": 437.2728483547179,
+   "median_day_to_payout": 25.0,
+   "attempts": 385917,
+   "attempts_per_journey": 3.85917,
+   "p_pass_challenge": 0.24117362023440272,
+   "p_survive_to_payout": 0.7185112760951081,
+   "p_paid_per_attempt": 0.1732859656350977,
+   "stages": {
+    "eval_breach": 287492,
+    "funded_breach": 25226,
+    "paid": 66874,
+    "eval_expire": 5352,
+    "funded_expire": 973
+   }
+  },
+  "A|slippage x2": {
+   "journeys": 100000,
+   "p_first_payout": 0.6486,
+   "mean_fees": 315.0494139001179,
+   "mean_payout_usd": 420.446882447019,
+   "median_day_to_payout": 25.0,
+   "attempts": 393861,
+   "attempts_per_journey": 3.93861,
+   "p_pass_challenge": 0.23092156877680198,
+   "p_survive_to_payout": 0.7131312464953656,
+   "p_paid_per_attempt": 0.1646773861844661,
+   "stages": {
+    "eval_breach": 297574,
+    "funded_breach": 25082,
+    "paid": 64860,
+    "eval_expire": 5336,
+    "funded_expire": 1009
+   }
+  },
+  "A|consistency 40%": {
+   "journeys": 100000,
+   "p_first_payout": 0.34049,
+   "mean_fees": 382.7713476000944,
+   "mean_payout_usd": 827.5430331351872,
+   "median_day_to_payout": 34.0,
+   "attempts": 478524,
+   "attempts_per_journey": 4.78524,
+   "p_pass_challenge": 0.24265031638956458,
+   "p_survive_to_payout": 0.2932376802108273,
+   "p_paid_per_attempt": 0.07115421588049921,
+   "stages": {
+    "eval_breach": 346212,
+    "funded_breach": 75010,
+    "eval_expire": 16198,
+    "paid": 34049,
+    "funded_expire": 7055
+   }
+  },
+  "A|missed 10%": {
+   "journeys": 100000,
+   "p_first_payout": 0.6634,
+   "mean_fees": 300.6264170001084,
+   "mean_payout_usd": 436.92307039378716,
+   "median_day_to_payout": 27.0,
+   "attempts": 375830,
+   "attempts_per_journey": 3.7583,
+   "p_pass_challenge": 0.24530505813798792,
+   "p_survive_to_payout": 0.7195774082631002,
+   "p_paid_per_attempt": 0.17651597796876248,
+   "stages": {
+    "eval_breach": 273728,
+    "funded_breach": 24145,
+    "paid": 66340,
+    "eval_expire": 9909,
+    "funded_expire": 1708
+   }
+  },
+  "A|missed 25%": {
+   "journeys": 100000,
+   "p_first_payout": 0.60805,
+   "mean_fees": 291.56035040009755,
+   "mean_payout_usd": 401.6521541806312,
+   "median_day_to_payout": 30.0,
+   "attempts": 364496,
+   "attempts_per_journey": 3.64496,
+   "p_pass_challenge": 0.23453480970984592,
+   "p_survive_to_payout": 0.711277738135623,
+   "p_paid_per_attempt": 0.16681938896448795,
+   "stages": {
+    "eval_breach": 257878,
+    "paid": 60805,
+    "eval_expire": 21131,
+    "funded_expire": 2940,
+    "funded_breach": 21742
+   }
+  },
+  "A|risk 1%": {
+   "journeys": 100000,
+   "p_first_payout": 0.22762,
+   "mean_fees": 173.63829250004954,
+   "mean_payout_usd": 85.13927994583631,
+   "median_day_to_payout": 43.0,
+   "attempts": 217075,
+   "attempts_per_journey": 2.17075,
+   "p_pass_challenge": 0.1436231717148451,
+   "p_survive_to_payout": 0.7300894890464125,
+   "p_paid_per_attempt": 0.10485776805251641,
+   "stages": {
+    "eval_breach": 115285,
+    "eval_expire": 70613,
+    "paid": 22762,
+    "funded_breach": 3582,
+    "funded_expire": 4833
+   }
+  },
+  "A|risk 3%": {
+   "journeys": 100000,
+   "p_first_payout": 0.65633,
+   "mean_fees": 321.5078065001227,
+   "mean_payout_usd": 640.919651444555,
+   "median_day_to_payout": 14.0,
+   "attempts": 401935,
+   "attempts_per_journey": 4.01935,
+   "p_pass_challenge": 0.2537599363081095,
+   "p_survive_to_payout": 0.6434923280552969,
+   "p_paid_per_attempt": 0.16329257218206925,
+   "stages": {
+    "eval_breach": 299940,
+    "funded_breach": 36361,
+    "paid": 65633,
+    "funded_expire": 1
+   }
+  },
+  "A|all four stresses": {
+   "journeys": 100000,
+   "p_first_payout": 0.2737,
+   "mean_fees": 388.0474880000867,
+   "mean_payout_usd": 648.3421018513175,
+   "median_day_to_payout": 35.5,
+   "attempts": 485120,
+   "attempts_per_journey": 4.8512,
+   "p_pass_challenge": 0.21137450527704485,
+   "p_survive_to_payout": 0.26691502018685026,
+   "p_paid_per_attempt": 0.056419030343007916,
+   "stages": {
+    "eval_breach": 358827,
+    "funded_breach": 66742,
+    "paid": 27370,
+    "funded_expire": 8430,
+    "eval_expire": 23751
+   }
+  },
+  "B|base": {
+   "journeys": 100000,
+   "p_first_payout": 0.69604,
+   "mean_fees": 299.18979660010905,
+   "mean_payout_usd": 460.0625376608301,
+   "median_day_to_payout": 25.0,
+   "attempts": 374034,
+   "attempts_per_journey": 3.74034,
+   "p_pass_challenge": 0.2560756508766583,
+   "p_survive_to_payout": 0.7266994497864921,
+   "p_paid_per_attempt": 0.1860900345957854,
+   "stages": {
+    "eval_breach": 272898,
+    "funded_breach": 25236,
+    "paid": 69604,
+    "eval_expire": 5355,
+    "funded_expire": 941
+   }
+  },
+  "B|commission x2": {
+   "journeys": 100000,
+   "p_first_payout": 0.68052,
+   "mean_fees": 304.56192500011196,
+   "mean_payout_usd": 446.9046400294867,
+   "median_day_to_payout": 25.0,
+   "attempts": 380750,
+   "attempts_per_journey": 3.8075,
+   "p_pass_challenge": 0.24738804990151017,
+   "p_survive_to_payout": 0.7224740691983481,
+   "p_paid_per_attempt": 0.17873145108338806,
+   "stages": {
+    "eval_breach": 281166,
+    "funded_breach": 25202,
+    "paid": 68052,
+    "eval_expire": 5391,
+    "funded_expire": 939
+   }
+  },
+  "B|slippage x2": {
+   "journeys": 100000,
+   "p_first_payout": 0.66099,
+   "mean_fees": 311.1347033001157,
+   "mean_payout_usd": 430.23141933491326,
+   "median_day_to_payout": 25.0,
+   "attempts": 388967,
+   "attempts_per_journey": 3.88967,
+   "p_pass_challenge": 0.23744173670259944,
+   "p_survive_to_payout": 0.7156902021503514,
+   "p_paid_per_attempt": 0.1699347245396139,
+   "stages": {
+    "eval_breach": 291276,
+    "funded_breach": 25273,
+    "paid": 66099,
+    "eval_expire": 5334,
+    "funded_expire": 985
+   }
+  },
+  "B|consistency 40%": {
+   "journeys": 100000,
+   "p_first_payout": 0.35219,
+   "mean_fees": 379.0822088000979,
+   "mean_payout_usd": 860.3971786456436,
+   "median_day_to_payout": 34.0,
+   "attempts": 473912,
+   "attempts_per_journey": 4.73912,
+   "p_pass_challenge": 0.24897238305845812,
+   "p_survive_to_payout": 0.29848886779500133,
+   "p_paid_per_attempt": 0.07431548473134253,
+   "stages": {
+    "eval_breach": 339552,
+    "funded_breach": 75585,
+    "eval_expire": 16369,
+    "paid": 35219,
+    "funded_expire": 7187
+   }
+  },
+  "B|missed 10%": {
+   "journeys": 100000,
+   "p_first_payout": 0.67571,
+   "mean_fees": 296.39014660010605,
+   "mean_payout_usd": 446.4792991216351,
+   "median_day_to_payout": 27.0,
+   "attempts": 370534,
+   "attempts_per_journey": 3.70534,
+   "p_pass_challenge": 0.2523088299589242,
+   "p_survive_to_payout": 0.7227695236872788,
+   "p_paid_per_attempt": 0.1823611328515062,
+   "stages": {
+    "eval_breach": 267202,
+    "funded_breach": 24232,
+    "paid": 67571,
+    "eval_expire": 9843,
+    "funded_expire": 1686
+   }
+  },
+  "B|missed 25%": {
+   "journeys": 100000,
+   "p_first_payout": 0.61952,
+   "mean_fees": 287.4040700000963,
+   "mean_payout_usd": 410.88655645257467,
+   "median_day_to_payout": 30.0,
+   "attempts": 359300,
+   "attempts_per_journey": 3.593,
+   "p_pass_challenge": 0.2413164486501531,
+   "p_survive_to_payout": 0.7145147338677124,
+   "p_paid_per_attempt": 0.1724241580851656,
+   "stages": {
+    "eval_breach": 251843,
+    "paid": 61952,
+    "eval_expire": 20752,
+    "funded_expire": 2985,
+    "funded_breach": 21768
+   }
+  },
+  "B|risk 1%": {
+   "journeys": 100000,
+   "p_first_payout": 0.24021,
+   "mean_fees": 170.83464300004863,
+   "mean_payout_usd": 90.16257547426235,
+   "median_day_to_payout": 43.0,
+   "attempts": 213570,
+   "attempts_per_journey": 2.1357,
+   "p_pass_challenge": 0.15291473521562018,
+   "p_survive_to_payout": 0.7355318758037847,
+   "p_paid_per_attempt": 0.11247366203118415,
+   "stages": {
+    "eval_breach": 111599,
+    "eval_expire": 69313,
+    "paid": 24021,
+    "funded_breach": 3683,
+    "funded_expire": 4954
+   }
+  },
+  "B|risk 3%": {
+   "journeys": 100000,
+   "p_first_payout": 0.66588,
+   "mean_fees": 318.6177678001211,
+   "mean_payout_usd": 652.5609981734158,
+   "median_day_to_payout": 14.0,
+   "attempts": 398322,
+   "attempts_per_journey": 3.98322,
+   "p_pass_challenge": 0.25848183128222896,
+   "p_survive_to_payout": 0.6467428782330831,
+   "p_paid_per_attempt": 0.16717128353442692,
+   "stages": {
+    "eval_breach": 295363,
+    "funded_breach": 36370,
+    "paid": 66588,
+    "funded_expire": 1
+   }
+  },
+  "B|all four stresses": {
+   "journeys": 100000,
+   "p_first_payout": 0.28364,
+   "mean_fees": 384.64391350008964,
+   "mean_payout_usd": 675.7020072660714,
+   "median_day_to_payout": 35.5,
+   "attempts": 480865,
+   "attempts_per_journey": 4.80865,
+   "p_pass_challenge": 0.21730631258253355,
+   "p_survive_to_payout": 0.27143882482415427,
+   "p_paid_per_attempt": 0.05898537011427324,
+   "stages": {
+    "eval_breach": 352499,
+    "funded_breach": 67438,
+    "paid": 28364,
+    "funded_expire": 8693,
+    "eval_expire": 23871
+   }
+  },
+  "C|base": {
+   "journeys": 100000,
+   "p_first_payout": 0.70856,
+   "mean_fees": 294.86313750010686,
+   "mean_payout_usd": 470.62692491820616,
+   "median_day_to_payout": 25.0,
+   "attempts": 368625,
+   "attempts_per_journey": 3.68625,
+   "p_pass_challenge": 0.26298813157002376,
+   "p_survive_to_payout": 0.7308961874896848,
+   "p_paid_per_attempt": 0.19221702271956595,
+   "stages": {
+    "eval_breach": 266416,
+    "funded_breach": 25093,
+    "paid": 70856,
+    "eval_expire": 5265,
+    "funded_expire": 995
+   }
+  },
+  "C|commission x2": {
+   "journeys": 100000,
+   "p_first_payout": 0.69249,
+   "mean_fees": 300.45603830010964,
+   "mean_payout_usd": 456.77269395006493,
+   "median_day_to_payout": 25.0,
+   "attempts": 375617,
+   "attempts_per_journey": 3.75617,
+   "p_pass_challenge": 0.2541178913627445,
+   "p_survive_to_payout": 0.7254926611559858,
+   "p_paid_per_attempt": 0.1843606652521052,
+   "stages": {
+    "eval_breach": 274794,
+    "funded_breach": 25255,
+    "paid": 69249,
+    "eval_expire": 5372,
+    "funded_expire": 947
+   }
+  },
+  "C|slippage x2": {
+   "journeys": 100000,
+   "p_first_payout": 0.67368,
+   "mean_fees": 306.96482460011333,
+   "mean_payout_usd": 441.21144668772934,
+   "median_day_to_payout": 25.0,
+   "attempts": 383754,
+   "attempts_per_journey": 3.83754,
+   "p_pass_challenge": 0.24361961047963018,
+   "p_survive_to_payout": 0.7205904374799443,
+   "p_paid_per_attempt": 0.17554996169421036,
+   "stages": {
+    "eval_breach": 284912,
+    "funded_breach": 25165,
+    "paid": 67368,
+    "eval_expire": 5352,
+    "funded_expire": 957
+   }
+  },
+  "C|consistency 40%": {
+   "journeys": 100000,
+   "p_first_payout": 0.36377,
+   "mean_fees": 375.3786718001015,
+   "mean_payout_usd": 892.909160735421,
+   "median_day_to_payout": 34.0,
+   "attempts": 469282,
+   "attempts_per_journey": 4.69282,
+   "p_pass_challenge": 0.25560963344002113,
+   "p_survive_to_payout": 0.30326044367377225,
+   "p_paid_per_attempt": 0.0775162908443111,
+   "stages": {
+    "eval_breach": 332829,
+    "funded_breach": 76168,
+    "eval_expire": 16500,
+    "paid": 36377,
+    "funded_expire": 7408
+   }
+  },
+  "C|missed 10%": {
+   "journeys": 100000,
+   "p_first_payout": 0.68752,
+   "mean_fees": 292.08188520010407,
+   "mean_payout_usd": 456.44324898971746,
+   "median_day_to_payout": 27.0,
+   "attempts": 365148,
+   "attempts_per_journey": 3.65148,
+   "p_pass_challenge": 0.2588594213853013,
+   "p_survive_to_payout": 0.7273650578701255,
+   "p_paid_per_attempt": 0.18828529801614688,
+   "stages": {
+    "eval_breach": 260987,
+    "funded_breach": 24121,
+    "paid": 68752,
+    "eval_expire": 9639,
+    "funded_expire": 1649
+   }
+  },
+  "C|missed 25%": {
+   "journeys": 100000,
+   "p_first_payout": 0.63051,
+   "mean_fees": 283.52295520009494,
+   "mean_payout_usd": 419.7243599874245,
+   "median_day_to_payout": 30.0,
+   "attempts": 354448,
+   "attempts_per_journey": 3.54448,
+   "p_pass_challenge": 0.24793763824312734,
+   "p_survive_to_payout": 0.7174588363810153,
+   "p_paid_per_attempt": 0.17788504942897124,
+   "stages": {
+    "eval_breach": 246114,
+    "paid": 63051,
+    "eval_expire": 20453,
+    "funded_expire": 2995,
+    "funded_breach": 21835
+   }
+  },
+  "C|risk 1%": {
+   "journeys": 100000,
+   "p_first_payout": 0.2538,
+   "mean_fees": 167.9718009000471,
+   "mean_payout_usd": 95.47917550220662,
+   "median_day_to_payout": 43.0,
+   "attempts": 209991,
+   "attempts_per_journey": 2.09991,
+   "p_pass_challenge": 0.1627974532241858,
+   "p_survive_to_payout": 0.742409173345814,
+   "p_paid_per_attempt": 0.12086232267097162,
+   "stages": {
+    "eval_expire": 67908,
+    "eval_breach": 107897,
+    "paid": 25380,
+    "funded_breach": 3755,
+    "funded_expire": 5051
+   }
+  },
+  "C|risk 3%": {
+   "journeys": 100000,
+   "p_first_payout": 0.67502,
+   "mean_fees": 315.6317411001193,
+   "mean_payout_usd": 664.4660669937564,
+   "median_day_to_payout": 14.0,
+   "attempts": 394589,
+   "attempts_per_journey": 3.94589,
+   "p_pass_challenge": 0.2633601038042115,
+   "p_survive_to_payout": 0.6495636024211164,
+   "p_paid_per_attempt": 0.17106913776106278,
+   "stages": {
+    "eval_breach": 290669,
+    "funded_breach": 36417,
+    "paid": 67502,
+    "eval_expire": 1
+   }
+  },
+  "C|all four stresses": {
+   "journeys": 100000,
+   "p_first_payout": 0.29364,
+   "mean_fees": 381.1907452000922,
+   "mean_payout_usd": 703.4751785761591,
+   "median_day_to_payout": 35.0,
+   "attempts": 476548,
+   "attempts_per_journey": 4.76548,
+   "p_pass_challenge": 0.22317374115514071,
+   "p_survive_to_payout": 0.2760994048122761,
+   "p_paid_per_attempt": 0.06161813710266332,
+   "stages": {
+    "eval_breach": 346256,
+    "funded_breach": 68009,
+    "paid": 29364,
+    "funded_expire": 8980,
+    "eval_expire": 23939
+   }
+  }
+ }
+}

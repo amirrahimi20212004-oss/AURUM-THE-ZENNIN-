@@ -1,0 +1,52 @@
+{
+  "pooled": {
+    "window_months": 44,
+    "post_publication_start": "2023-02-21",
+    "post_publication_trades": 13058,
+    "post_publication_mean": 0.017258,
+    "comparable_windows": 180,
+    "windows_at_or_below_it": 2,
+    "percentile": 0.0111,
+    "window_distribution": {
+      "min": 0.010474,
+      "p10": 0.030489,
+      "median": 0.063532,
+      "p90": 0.140257,
+      "max": 0.157809
+    },
+    "reading": "a percentile near zero would mean the post-publication stretch is among the worst the sample has produced; a percentile near the middle would mean it is ordinary",
+    "permutation": {
+      "months_in_the_window": 44,
+      "calendar_months_available": 223,
+      "observed_mean": 0.016941,
+      "p_one_sided": 0.05359,
+      "draws": 5000,
+      "null": "the edge does not depend on when a month happened; whole months are resampled so that a day's fifteen instruments stay together"
+    }
+  },
+  "QQQ": {
+    "window_months": 44,
+    "post_publication_start": "2023-02-21",
+    "post_publication_trades": 888,
+    "post_publication_mean": 0.084145,
+    "comparable_windows": 180,
+    "windows_at_or_below_it": 77,
+    "percentile": 0.4278,
+    "window_distribution": {
+      "min": -0.085197,
+      "p10": 0.00026,
+      "median": 0.101748,
+      "p90": 0.205245,
+      "max": 0.257992
+    },
+    "reading": "a percentile near zero would mean the post-publication stretch is among the worst the sample has produced; a percentile near the middle would mean it is ordinary",
+    "permutation": {
+      "months_in_the_window": 44,
+      "calendar_months_available": 223,
+      "observed_mean": 0.079209,
+      "p_one_sided": 0.33633,
+      "draws": 5000,
+      "null": "the edge does not depend on when a month happened; whole months are resampled so that a day's fifteen instruments stay together"
+    }
+  }
+}

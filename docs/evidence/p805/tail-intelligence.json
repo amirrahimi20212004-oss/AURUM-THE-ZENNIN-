@@ -1,0 +1,1921 @@
+{
+  "seed": 20260925,
+  "permutations": 20000,
+  "tail_definition": {
+    "trades_analysed": 4328,
+    "one_percent_cut": 43,
+    "trades_tied_at_exactly_10R": 109,
+    "trades_exiting_at_the_target": 109,
+    "cut_is_inside_the_tie": true,
+    "nth_largest_r": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      9.84127
+    ],
+    "finding": "Every target exit returns exactly +10.0 R, so the R series has a 109-way tie at its maximum. A 1% cut takes 43 of those 109 in sort order, which is not a property of the trades. The population that exists is the 109 target hits, and this analysis uses it."
+  },
+  "family_wise_test": {
+    "features": 53,
+    "permutations": 20000,
+    "observed_max_abs_z": 17.82913636724313,
+    "p_family": 4.999750012499375e-05
+  },
+  "comparisons": [
+    {
+      "feature": "mfe_r_in_trade",
+      "kind": "INTRA",
+      "description": "maximum favourable excursion while the trade was open, in R",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 10.501667,
+      "median_rest": 1.1,
+      "is_binary": false,
+      "mean_tail": 10.948138,
+      "mean_rest": 1.89056,
+      "cliffs_delta": 0.9987,
+      "delta_ci95": [
+        0.9973,
+        1.0
+      ],
+      "magnitude": "large",
+      "z": 17.829,
+      "p_raw": 4.198565674806915e-71,
+      "p_bonferroni": 2.225239807647665e-69,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "breakout_distance_r",
+      "kind": "INTRA",
+      "description": "how far past the opening-range extreme the session went, in R",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 12.045455,
+      "median_rest": 2.282088,
+      "is_binary": false,
+      "mean_tail": 14.121434,
+      "mean_rest": 3.238691,
+      "cliffs_delta": 0.9448,
+      "delta_ci95": [
+        0.9343,
+        0.9554
+      ],
+      "magnitude": "large",
+      "z": 16.867,
+      "p_raw": 7.84441551473178e-64,
+      "p_bonferroni": 4.157540222807844e-62,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "mfe_r_session",
+      "kind": "INTRA",
+      "description": "favourable travel over the whole session, in R",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 13.25,
+      "median_rest": 2.61831,
+      "is_binary": false,
+      "mean_tail": 15.336945,
+      "mean_rest": 3.738352,
+      "cliffs_delta": 0.9443,
+      "delta_ci95": [
+        0.9345,
+        0.9541
+      ],
+      "magnitude": "large",
+      "z": 16.857,
+      "p_raw": 9.244324706372708e-64,
+      "p_bonferroni": 4.899492094377535e-62,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "momentum_persistence",
+      "kind": "INTRA",
+      "description": "share of held bars that closed the trade's way",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.666667,
+      "median_rest": 0.4,
+      "is_binary": false,
+      "mean_tail": 0.694453,
+      "mean_rest": 0.327731,
+      "cliffs_delta": 0.8536,
+      "delta_ci95": [
+        0.8232,
+        0.8841
+      ],
+      "magnitude": "large",
+      "z": 15.447,
+      "p_raw": 7.888060287857628e-54,
+      "p_bonferroni": 4.180671952564543e-52,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "day_range_r",
+      "kind": "INTRA",
+      "description": "the session's whole high-low range, in R",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 15.153846,
+      "median_rest": 5.976667,
+      "is_binary": false,
+      "mean_tail": 18.014275,
+      "mean_rest": 7.686626,
+      "cliffs_delta": 0.8424,
+      "delta_ci95": [
+        0.8209,
+        0.8639
+      ],
+      "magnitude": "large",
+      "z": 15.039,
+      "p_raw": 4.0966950082804424e-51,
+      "p_bonferroni": 2.1712483543886344e-49,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "mae_r_in_trade",
+      "kind": "INTRA",
+      "description": "maximum adverse excursion while the trade was open, in R",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": -0.333333,
+      "median_rest": -1.20614,
+      "is_binary": false,
+      "mean_tail": -0.357154,
+      "mean_rest": -1.327876,
+      "cliffs_delta": 0.8204,
+      "delta_ci95": [
+        0.7937,
+        0.8472
+      ],
+      "magnitude": "large",
+      "z": 14.647,
+      "p_raw": 1.406160624711871e-48,
+      "p_bonferroni": 7.452651310972917e-47,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "expansion_ratio",
+      "kind": "INTRA",
+      "description": "session range divided by the opening range",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 8.4,
+      "median_rest": 4.470588,
+      "is_binary": false,
+      "mean_tail": 8.810346,
+      "mean_rest": 5.018008,
+      "cliffs_delta": 0.7333,
+      "delta_ci95": [
+        0.6777,
+        0.7889
+      ],
+      "magnitude": "large",
+      "z": 13.091,
+      "p_raw": 3.6904751417624946e-39,
+      "p_bonferroni": 1.955951825134122e-37,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "mae_r_session",
+      "kind": "INTRA",
+      "description": "adverse travel over the whole session, in R",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": -0.416667,
+      "median_rest": -2.428571,
+      "is_binary": false,
+      "mean_tail": -2.118263,
+      "mean_rest": -3.792045,
+      "cliffs_delta": 0.6335,
+      "delta_ci95": [
+        0.5371,
+        0.7299
+      ],
+      "magnitude": "large",
+      "z": 11.31,
+      "p_raw": 1.1757576817812855e-29,
+      "p_bonferroni": 6.231515713440814e-28,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "stop_pct",
+      "kind": "PRE",
+      "description": "entry-to-stop distance as a fraction of the entry price",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.001033,
+      "median_rest": 0.00202,
+      "is_binary": false,
+      "mean_tail": 0.001261,
+      "mean_rest": 0.002377,
+      "cliffs_delta": -0.5296,
+      "delta_ci95": [
+        -0.6164,
+        -0.4429
+      ],
+      "magnitude": "large",
+      "z": -9.455,
+      "p_raw": 3.2299592206990974e-21,
+      "p_bonferroni": 1.7118783869705216e-19,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "or_pctile_250",
+      "kind": "PRE",
+      "description": "percentile of the opening range in its trailing 250",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.296,
+      "median_rest": 0.568,
+      "is_binary": false,
+      "mean_tail": 0.356881,
+      "mean_rest": 0.543215,
+      "cliffs_delta": -0.3606,
+      "delta_ci95": [
+        -0.4561,
+        -0.2651
+      ],
+      "magnitude": "medium",
+      "z": -6.438,
+      "p_raw": 1.214065143689269e-10,
+      "p_bonferroni": 6.4345452615531266e-09,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "or_vs_median250",
+      "kind": "PRE",
+      "description": "opening range against its trailing 250-session median",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.8125,
+      "median_rest": 1.071429,
+      "is_binary": false,
+      "mean_tail": 0.92466,
+      "mean_rest": 1.218903,
+      "cliffs_delta": -0.3568,
+      "delta_ci95": [
+        -0.4563,
+        -0.2573
+      ],
+      "magnitude": "medium",
+      "z": -6.37,
+      "p_raw": 1.8869030169378865e-10,
+      "p_bonferroni": 1.0000585989770798e-08,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "or_vs_median20",
+      "kind": "PRE",
+      "description": "opening range against its own trailing 20-session median",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.818182,
+      "median_rest": 0.989474,
+      "is_binary": false,
+      "mean_tail": 0.836523,
+      "mean_rest": 1.09229,
+      "cliffs_delta": -0.3376,
+      "delta_ci95": [
+        -0.426,
+        -0.2492
+      ],
+      "magnitude": "medium",
+      "z": -6.026,
+      "p_raw": 1.677626794950515e-09,
+      "p_bonferroni": 8.891422013237729e-08,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "day_range_pct",
+      "kind": "INTRA",
+      "description": "the session's whole range as a fraction of price",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.017991,
+      "median_rest": 0.012123,
+      "is_binary": false,
+      "mean_tail": 0.020411,
+      "mean_rest": 0.014437,
+      "cliffs_delta": 0.3357,
+      "delta_ci95": [
+        0.236,
+        0.4355
+      ],
+      "magnitude": "medium",
+      "z": 5.994,
+      "p_raw": 2.0505118589637187e-09,
+      "p_bonferroni": 1.0867712852507709e-07,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "or_pct",
+      "kind": "PRE",
+      "description": "opening range width as a fraction of the entry price",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.001938,
+      "median_rest": 0.002682,
+      "is_binary": false,
+      "mean_tail": 0.002307,
+      "mean_rest": 0.003103,
+      "cliffs_delta": -0.3266,
+      "delta_ci95": [
+        -0.4283,
+        -0.225
+      ],
+      "magnitude": "small",
+      "z": -5.831,
+      "p_raw": 5.50116336587419e-09,
+      "p_bonferroni": 2.9156165839133206e-07,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "bars_held",
+      "kind": "INTRA",
+      "description": "five-minute bars from entry to exit",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 19.0,
+      "median_rest": 5.0,
+      "is_binary": false,
+      "mean_tail": 27.724771,
+      "mean_rest": 24.131311,
+      "cliffs_delta": 0.2579,
+      "delta_ci95": [
+        0.1977,
+        0.3181
+      ],
+      "magnitude": "small",
+      "z": 4.66,
+      "p_raw": 3.166103085929404e-06,
+      "p_bonferroni": 0.0001678034635542584,
+      "p_bh": 9e-06,
+      "survives": true
+    },
+    {
+      "feature": "close_to_close_return",
+      "kind": "INTRA",
+      "description": "the session's own open-to-close return",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": -0.00713,
+      "median_rest": 0.00094,
+      "is_binary": false,
+      "mean_tail": -0.004015,
+      "mean_rest": 0.000456,
+      "cliffs_delta": -0.2483,
+      "delta_ci95": [
+        -0.3883,
+        -0.1083
+      ],
+      "magnitude": "small",
+      "z": -4.432,
+      "p_raw": 9.317347912927775e-06,
+      "p_bonferroni": 0.0004938194393851721,
+      "p_bh": 2.6e-05,
+      "survives": true
+    },
+    {
+      "feature": "exit_hour",
+      "kind": "INTRA",
+      "description": "Eastern hour in which the trade closed",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 11.0,
+      "median_rest": 9.0,
+      "is_binary": false,
+      "mean_tail": 11.357798,
+      "mean_rest": 10.880303,
+      "cliffs_delta": 0.2438,
+      "delta_ci95": [
+        0.1704,
+        0.3173
+      ],
+      "magnitude": "small",
+      "z": 4.688,
+      "p_raw": 2.7603922084825928e-06,
+      "p_bonferroni": 0.00014630078704957743,
+      "p_bh": 9e-06,
+      "survives": true
+    },
+    {
+      "feature": "regime_compression_compressed",
+      "kind": "PRE",
+      "description": "a regime indicator",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.0,
+      "median_rest": 0.0,
+      "is_binary": true,
+      "mean_tail": 0.440367,
+      "mean_rest": 0.216165,
+      "cliffs_delta": 0.2242,
+      "delta_ci95": [
+        0.1298,
+        0.3186
+      ],
+      "magnitude": "small",
+      "z": 5.562,
+      "p_raw": 2.667334218549268e-08,
+      "p_bonferroni": 1.413687135831112e-06,
+      "p_bh": 0.0,
+      "survives": true
+    },
+    {
+      "feature": "regime_compression_expanded",
+      "kind": "PRE",
+      "description": "a regime indicator",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.0,
+      "median_rest": 0.0,
+      "is_binary": true,
+      "mean_tail": 0.091743,
+      "mean_rest": 0.312396,
+      "cliffs_delta": -0.2207,
+      "delta_ci95": [
+        -0.2769,
+        -0.1644
+      ],
+      "magnitude": "small",
+      "z": -4.931,
+      "p_raw": 8.168147812157557e-07,
+      "p_bonferroni": 4.3291183404435054e-05,
+      "p_bh": 3e-06,
+      "survives": true
+    },
+    {
+      "feature": "direction_is_long",
+      "kind": "PRE",
+      "description": "a regime indicator",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.0,
+      "median_rest": 1.0,
+      "is_binary": true,
+      "mean_tail": 0.348624,
+      "mean_rest": 0.507229,
+      "cliffs_delta": -0.1586,
+      "delta_ci95": [
+        -0.2497,
+        -0.0675
+      ],
+      "magnitude": "small",
+      "z": -3.269,
+      "p_raw": 0.0010773837629444772,
+      "p_bonferroni": 0.057101339436057295,
+      "p_bh": 0.002719,
+      "survives": false
+    },
+    {
+      "feature": "narrowest_of_7",
+      "kind": "PRE",
+      "description": "1 if the opening range is the narrowest of the last seven",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.0,
+      "median_rest": 0.0,
+      "is_binary": true,
+      "mean_tail": 0.247706,
+      "mean_rest": 0.1242,
+      "cliffs_delta": 0.1235,
+      "delta_ci95": [
+        0.0415,
+        0.2055
+      ],
+      "magnitude": "negligible",
+      "z": 3.819,
+      "p_raw": 0.00013398477104350026,
+      "p_bonferroni": 0.007101192865305514,
+      "p_bh": 0.000355,
+      "survives": false
+    },
+    {
+      "feature": "slope_20",
+      "kind": "PRE",
+      "description": "20-session price slope, normalised by price",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.000619,
+      "median_rest": 0.00099,
+      "is_binary": false,
+      "mean_tail": 0.000461,
+      "mean_rest": 0.000798,
+      "cliffs_delta": -0.0779,
+      "delta_ci95": [
+        -0.1859,
+        0.0301
+      ],
+      "magnitude": "negligible",
+      "z": -1.391,
+      "p_raw": 0.16426779444896766,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.37853,
+      "survives": false
+    },
+    {
+      "feature": "autocorr_60",
+      "kind": "PRE",
+      "description": "lag-1 autocorrelation of daily returns over 60 sessions",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": -0.061196,
+      "median_rest": -0.042026,
+      "is_binary": false,
+      "mean_tail": -0.051655,
+      "mean_rest": -0.036484,
+      "cliffs_delta": -0.0732,
+      "delta_ci95": [
+        -0.1985,
+        0.0522
+      ],
+      "magnitude": "negligible",
+      "z": -1.306,
+      "p_raw": 0.19157859173105346,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.406147,
+      "survives": false
+    },
+    {
+      "feature": "trend_50",
+      "kind": "PRE",
+      "description": "prior close against its 50-session mean, as a fraction",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.019412,
+      "median_rest": 0.02353,
+      "is_binary": false,
+      "mean_tail": 0.014186,
+      "mean_rest": 0.018307,
+      "cliffs_delta": -0.0712,
+      "delta_ci95": [
+        -0.1714,
+        0.0291
+      ],
+      "magnitude": "negligible",
+      "z": -1.27,
+      "p_raw": 0.2039546881447183,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.407702,
+      "survives": false
+    },
+    {
+      "feature": "prior_day_close_position",
+      "kind": "PRE",
+      "description": "where the prior close sat inside the prior range, 0 to 1",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.548387,
+      "median_rest": 0.607464,
+      "is_binary": false,
+      "mean_tail": 0.53219,
+      "mean_rest": 0.565321,
+      "cliffs_delta": -0.0706,
+      "delta_ci95": [
+        -0.173,
+        0.0319
+      ],
+      "magnitude": "negligible",
+      "z": -1.26,
+      "p_raw": 0.20769704473592643,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.407702,
+      "survives": false
+    },
+    {
+      "feature": "prior_2day_return",
+      "kind": "PRE",
+      "description": "two-session return into today",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.000168,
+      "median_rest": 0.002862,
+      "is_binary": false,
+      "mean_tail": 0.000407,
+      "mean_rest": 0.001642,
+      "cliffs_delta": -0.0672,
+      "delta_ci95": [
+        -0.1649,
+        0.0306
+      ],
+      "magnitude": "negligible",
+      "z": -1.199,
+      "p_raw": 0.23046181172526461,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.436231,
+      "survives": false
+    },
+    {
+      "feature": "trend_duration",
+      "kind": "PRE",
+      "description": "consecutive sessions on the same side of the 50-session mean",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 22.0,
+      "median_rest": 18.0,
+      "is_binary": false,
+      "mean_tail": 32.477064,
+      "mean_rest": 27.975824,
+      "cliffs_delta": 0.0634,
+      "delta_ci95": [
+        -0.0532,
+        0.18
+      ],
+      "magnitude": "negligible",
+      "z": 1.132,
+      "p_raw": 0.25755487023993695,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.470704,
+      "survives": false
+    },
+    {
+      "feature": "gap_pct",
+      "kind": "PRE",
+      "description": "today's open against the prior close",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.001881,
+      "median_rest": 0.000745,
+      "is_binary": false,
+      "mean_tail": 0.000436,
+      "mean_rest": 0.00047,
+      "cliffs_delta": 0.0602,
+      "delta_ci95": [
+        -0.0509,
+        0.1713
+      ],
+      "magnitude": "negligible",
+      "z": 1.074,
+      "p_raw": 0.282745719667005,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.499517,
+      "survives": false
+    },
+    {
+      "feature": "prior_day_return",
+      "kind": "PRE",
+      "description": "prior session's open-to-close return",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": -0.000594,
+      "median_rest": 0.000898,
+      "is_binary": false,
+      "mean_tail": -0.000448,
+      "mean_rest": 0.000365,
+      "cliffs_delta": -0.059,
+      "delta_ci95": [
+        -0.1563,
+        0.0383
+      ],
+      "magnitude": "negligible",
+      "z": -1.053,
+      "p_raw": 0.29240525104787973,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.499919,
+      "survives": false
+    },
+    {
+      "feature": "regime_volatility_low",
+      "kind": "PRE",
+      "description": "a regime indicator",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.0,
+      "median_rest": 0.0,
+      "is_binary": true,
+      "mean_tail": 0.321101,
+      "mean_rest": 0.262858,
+      "cliffs_delta": 0.0582,
+      "delta_ci95": [
+        -0.0308,
+        0.1473
+      ],
+      "magnitude": "negligible",
+      "z": 1.361,
+      "p_raw": 0.17342139230342438,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.382972,
+      "survives": false
+    },
+    {
+      "feature": "gap_abs_pct",
+      "kind": "PRE",
+      "description": "the same gap, unsigned",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.003808,
+      "median_rest": 0.003691,
+      "is_binary": false,
+      "mean_tail": 0.00544,
+      "mean_rest": 0.005272,
+      "cliffs_delta": 0.0527,
+      "delta_ci95": [
+        -0.052,
+        0.1574
+      ],
+      "magnitude": "negligible",
+      "z": 0.942,
+      "p_raw": 0.3463758125969417,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.556301,
+      "survives": false
+    },
+    {
+      "feature": "bb_width_pctile",
+      "kind": "PRE",
+      "description": "percentile of 20-session Bollinger width, a compression gauge",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.44,
+      "median_rest": 0.476,
+      "is_binary": false,
+      "mean_tail": 0.459853,
+      "mean_rest": 0.483019,
+      "cliffs_delta": -0.0468,
+      "delta_ci95": [
+        -0.1636,
+        0.07
+      ],
+      "magnitude": "negligible",
+      "z": -0.835,
+      "p_raw": 0.4036870837776124,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.628056,
+      "survives": false
+    },
+    {
+      "feature": "rvol20",
+      "kind": "PRE",
+      "description": "20-session close-to-close realised volatility, annualised",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.159819,
+      "median_rest": 0.165692,
+      "is_binary": false,
+      "mean_tail": 0.17944,
+      "mean_rest": 0.185898,
+      "cliffs_delta": -0.0457,
+      "delta_ci95": [
+        -0.1597,
+        0.0684
+      ],
+      "magnitude": "negligible",
+      "z": -0.816,
+      "p_raw": 0.41475367581233186,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.628056,
+      "survives": false
+    },
+    {
+      "feature": "regime_trend_bear",
+      "kind": "PRE",
+      "description": "a regime indicator",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.0,
+      "median_rest": 0.0,
+      "is_binary": true,
+      "mean_tail": 0.155963,
+      "mean_rest": 0.112823,
+      "cliffs_delta": 0.0431,
+      "delta_ci95": [
+        -0.0259,
+        0.1122
+      ],
+      "magnitude": "negligible",
+      "z": 1.4,
+      "p_raw": 0.16164748701930418,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.37853,
+      "survives": false
+    },
+    {
+      "feature": "efficiency_ratio_20",
+      "kind": "PRE",
+      "description": "Kaufman efficiency: net move over total travel, 20 sessions",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.183556,
+      "median_rest": 0.216638,
+      "is_binary": false,
+      "mean_tail": 0.232791,
+      "mean_rest": 0.24914,
+      "cliffs_delta": -0.0376,
+      "delta_ci95": [
+        -0.1438,
+        0.0687
+      ],
+      "magnitude": "negligible",
+      "z": -0.671,
+      "p_raw": 0.5024721059498032,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.707388,
+      "survives": false
+    },
+    {
+      "feature": "regime_volatility_middle",
+      "kind": "PRE",
+      "description": "a regime indicator",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.0,
+      "median_rest": 1.0,
+      "is_binary": true,
+      "mean_tail": 0.495413,
+      "mean_rest": 0.532591,
+      "cliffs_delta": -0.0372,
+      "delta_ci95": [
+        -0.1327,
+        0.0583
+      ],
+      "magnitude": "negligible",
+      "z": -0.768,
+      "p_raw": 0.4425408232329965,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.651518,
+      "survives": false
+    },
+    {
+      "feature": "atr14_pct",
+      "kind": "PRE",
+      "description": "14-session ATR as a fraction of price, prior session",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.013606,
+      "median_rest": 0.014262,
+      "is_binary": false,
+      "mean_tail": 0.016164,
+      "mean_rest": 0.016221,
+      "cliffs_delta": -0.0372,
+      "delta_ci95": [
+        -0.1527,
+        0.0784
+      ],
+      "magnitude": "negligible",
+      "z": -0.663,
+      "p_raw": 0.5071836092808698,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.707388,
+      "survives": false
+    },
+    {
+      "feature": "prior_day_range_pct",
+      "kind": "PRE",
+      "description": "prior session's high-low range as a fraction of price",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.012052,
+      "median_rest": 0.012259,
+      "is_binary": false,
+      "mean_tail": 0.014542,
+      "mean_rest": 0.014592,
+      "cliffs_delta": -0.0358,
+      "delta_ci95": [
+        -0.1477,
+        0.0762
+      ],
+      "magnitude": "negligible",
+      "z": -0.638,
+      "p_raw": 0.5232230673097401,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.711047,
+      "survives": false
+    },
+    {
+      "feature": "regime_trend_sideways",
+      "kind": "PRE",
+      "description": "a regime indicator",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.0,
+      "median_rest": 0.0,
+      "is_binary": true,
+      "mean_tail": 0.100917,
+      "mean_rest": 0.132733,
+      "cliffs_delta": -0.0318,
+      "delta_ci95": [
+        -0.0895,
+        0.0259
+      ],
+      "magnitude": "negligible",
+      "z": -0.969,
+      "p_raw": 0.3325596416853228,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.550802,
+      "survives": false
+    },
+    {
+      "feature": "rvol5_over_rvol20",
+      "kind": "PRE",
+      "description": "5-session over 20-session volatility, a vol-expansion ratio",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.907227,
+      "median_rest": 0.912863,
+      "is_binary": false,
+      "mean_tail": 0.969662,
+      "mean_rest": 0.941954,
+      "cliffs_delta": 0.0275,
+      "delta_ci95": [
+        -0.0887,
+        0.1437
+      ],
+      "magnitude": "negligible",
+      "z": 0.491,
+      "p_raw": 0.623572381209357,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.789092,
+      "survives": false
+    },
+    {
+      "feature": "or_volume_vs_median20",
+      "kind": "PRE",
+      "description": "opening-bar volume against its trailing 20-session median",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.961467,
+      "median_rest": 0.975081,
+      "is_binary": false,
+      "mean_tail": 1.097541,
+      "mean_rest": 1.114298,
+      "cliffs_delta": -0.0212,
+      "delta_ci95": [
+        -0.1339,
+        0.0915
+      ],
+      "magnitude": "negligible",
+      "z": -0.378,
+      "p_raw": 0.7052114172559847,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.845643,
+      "survives": false
+    },
+    {
+      "feature": "regime_volatility_high",
+      "kind": "PRE",
+      "description": "a regime indicator",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.0,
+      "median_rest": 0.0,
+      "is_binary": true,
+      "mean_tail": 0.183486,
+      "mean_rest": 0.204551,
+      "cliffs_delta": -0.0211,
+      "delta_ci95": [
+        -0.0951,
+        0.0529
+      ],
+      "magnitude": "negligible",
+      "z": -0.539,
+      "p_raw": 0.5900572386242824,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.781826,
+      "survives": false
+    },
+    {
+      "feature": "atr_pctile_250",
+      "kind": "PRE",
+      "description": "percentile of that ATR in its trailing 250",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.476,
+      "median_rest": 0.46,
+      "is_binary": false,
+      "mean_tail": 0.476477,
+      "mean_rest": 0.46636,
+      "cliffs_delta": 0.02,
+      "delta_ci95": [
+        -0.0885,
+        0.1285
+      ],
+      "magnitude": "negligible",
+      "z": 0.358,
+      "p_raw": 0.7206912873043245,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.845643,
+      "survives": false
+    },
+    {
+      "feature": "week_to_date_return",
+      "kind": "PRE",
+      "description": "return from the week's first session to the prior close",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.0,
+      "median_rest": 0.0,
+      "is_binary": false,
+      "mean_tail": 0.00154,
+      "mean_rest": 0.001935,
+      "cliffs_delta": -0.019,
+      "delta_ci95": [
+        -0.1136,
+        0.0757
+      ],
+      "magnitude": "negligible",
+      "z": -0.34,
+      "p_raw": 0.733954025759052,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.845643,
+      "survives": false
+    },
+    {
+      "feature": "regime_crisis_calm",
+      "kind": "PRE",
+      "description": "a regime indicator",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 1.0,
+      "median_rest": 1.0,
+      "is_binary": true,
+      "mean_tail": 0.807339,
+      "mean_rest": 0.824603,
+      "cliffs_delta": -0.0173,
+      "delta_ci95": [
+        -0.0925,
+        0.058
+      ],
+      "magnitude": "negligible",
+      "z": -0.467,
+      "p_raw": 0.6402070658348845,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.789092,
+      "survives": false
+    },
+    {
+      "feature": "regime_crisis_crisis",
+      "kind": "PRE",
+      "description": "a regime indicator",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.0,
+      "median_rest": 0.0,
+      "is_binary": true,
+      "mean_tail": 0.192661,
+      "mean_rest": 0.175397,
+      "cliffs_delta": 0.0173,
+      "delta_ci95": [
+        -0.058,
+        0.0925
+      ],
+      "magnitude": "negligible",
+      "z": 0.467,
+      "p_raw": 0.6402070658348845,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.789092,
+      "survives": false
+    },
+    {
+      "feature": "rvol_pctile_250",
+      "kind": "PRE",
+      "description": "percentile of that volatility in its trailing 250",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.476,
+      "median_rest": 0.484,
+      "is_binary": false,
+      "mean_tail": 0.464954,
+      "mean_rest": 0.475613,
+      "cliffs_delta": -0.0169,
+      "delta_ci95": [
+        -0.1261,
+        0.0924
+      ],
+      "magnitude": "negligible",
+      "z": -0.301,
+      "p_raw": 0.7632258291013128,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.860659,
+      "survives": false
+    },
+    {
+      "feature": "regime_trend_bull",
+      "kind": "PRE",
+      "description": "a regime indicator",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 1.0,
+      "median_rest": 1.0,
+      "is_binary": true,
+      "mean_tail": 0.743119,
+      "mean_rest": 0.754444,
+      "cliffs_delta": -0.0113,
+      "delta_ci95": [
+        -0.0947,
+        0.0721
+      ],
+      "magnitude": "negligible",
+      "z": -0.271,
+      "p_raw": 0.786328041511449,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.868237,
+      "survives": false
+    },
+    {
+      "feature": "regime_behaviour_mean_reverting",
+      "kind": "PRE",
+      "description": "a regime indicator",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 1.0,
+      "median_rest": 1.0,
+      "is_binary": true,
+      "mean_tail": 0.66055,
+      "mean_rest": 0.655132,
+      "cliffs_delta": 0.0054,
+      "delta_ci95": [
+        -0.085,
+        0.0959
+      ],
+      "magnitude": "negligible",
+      "z": 0.118,
+      "p_raw": 0.9064535352868689,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.942285,
+      "survives": false
+    },
+    {
+      "feature": "regime_behaviour_trending",
+      "kind": "PRE",
+      "description": "a regime indicator",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.0,
+      "median_rest": 0.0,
+      "is_binary": true,
+      "mean_tail": 0.33945,
+      "mean_rest": 0.344868,
+      "cliffs_delta": -0.0054,
+      "delta_ci95": [
+        -0.0959,
+        0.085
+      ],
+      "magnitude": "negligible",
+      "z": -0.118,
+      "p_raw": 0.9064535352868689,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.942285,
+      "survives": false
+    },
+    {
+      "feature": "trend_200",
+      "kind": "PRE",
+      "description": "prior close against its 200-session mean, as a fraction",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.08355,
+      "median_rest": 0.083015,
+      "is_binary": false,
+      "mean_tail": 0.064286,
+      "mean_rest": 0.06927,
+      "cliffs_delta": -0.0046,
+      "delta_ci95": [
+        -0.1155,
+        0.1063
+      ],
+      "magnitude": "negligible",
+      "z": -0.082,
+      "p_raw": 0.9348734789662698,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.942285,
+      "survives": false
+    },
+    {
+      "feature": "dist_from_252d_high",
+      "kind": "PRE",
+      "description": "drawdown from the trailing 252-session high",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": -0.02467,
+      "median_rest": -0.030343,
+      "is_binary": false,
+      "mean_tail": -0.065252,
+      "mean_rest": -0.061867,
+      "cliffs_delta": -0.0041,
+      "delta_ci95": [
+        -0.1105,
+        0.1023
+      ],
+      "magnitude": "negligible",
+      "z": -0.072,
+      "p_raw": 0.9422850305886861,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.942285,
+      "survives": false
+    },
+    {
+      "feature": "regime_compression_normal",
+      "kind": "PRE",
+      "description": "a regime indicator",
+      "n_tail": 109,
+      "n_rest": 4219,
+      "median_tail": 0.0,
+      "median_rest": 0.0,
+      "is_binary": true,
+      "mean_tail": 0.46789,
+      "mean_rest": 0.471439,
+      "cliffs_delta": -0.0035,
+      "delta_ci95": [
+        -0.0989,
+        0.0918
+      ],
+      "magnitude": "negligible",
+      "z": -0.073,
+      "p_raw": 0.9415877324729686,
+      "p_bonferroni": 1.0,
+      "p_bh": 0.942285,
+      "survives": false
+    }
+  ],
+  "temporal": {
+    "year": {
+      "levels": 18,
+      "chi_square": 28.551316069025074,
+      "p_permutation": 0.03349832508374581,
+      "tail_counts": {
+        "2009": 11,
+        "2010": 6,
+        "2011": 5,
+        "2012": 3,
+        "2013": 8,
+        "2014": 9,
+        "2015": 5,
+        "2016": 12,
+        "2017": 4,
+        "2018": 11,
+        "2019": 7,
+        "2020": 4,
+        "2022": 5,
+        "2023": 4,
+        "2024": 3,
+        "2025": 8,
+        "2026": 4
+      },
+      "tail_rate_per_level": {
+        "2009": 0.046,
+        "2010": 0.0249,
+        "2011": 0.0209,
+        "2012": 0.0125,
+        "2013": 0.0343,
+        "2014": 0.037,
+        "2015": 0.0207,
+        "2016": 0.049,
+        "2017": 0.0164,
+        "2018": 0.0444,
+        "2019": 0.0282,
+        "2020": 0.0163,
+        "2021": 0.0,
+        "2022": 0.02,
+        "2023": 0.0163,
+        "2024": 0.012,
+        "2025": 0.0327,
+        "2026": 0.022
+      }
+    },
+    "month": {
+      "levels": 12,
+      "chi_square": 5.143473158351555,
+      "p_permutation": 0.9209539523023849,
+      "tail_counts": {
+        "1": 11,
+        "2": 9,
+        "3": 9,
+        "4": 5,
+        "5": 11,
+        "6": 8,
+        "7": 11,
+        "8": 10,
+        "9": 10,
+        "10": 12,
+        "11": 7,
+        "12": 6
+      },
+      "tail_rate_per_level": {
+        "1": 0.0311,
+        "2": 0.0267,
+        "3": 0.0238,
+        "4": 0.0137,
+        "5": 0.0295,
+        "6": 0.0214,
+        "7": 0.03,
+        "8": 0.0259,
+        "9": 0.028,
+        "10": 0.0324,
+        "11": 0.0215,
+        "12": 0.0176
+      }
+    },
+    "quarter": {
+      "levels": 4,
+      "chi_square": 1.11720045404708,
+      "p_permutation": 0.7647617619119044,
+      "tail_counts": {
+        "1": 29,
+        "2": 24,
+        "3": 31,
+        "4": 25
+      },
+      "tail_rate_per_level": {
+        "1": 0.0271,
+        "2": 0.0216,
+        "3": 0.0279,
+        "4": 0.0241
+      }
+    },
+    "day_of_week": {
+      "levels": 5,
+      "chi_square": 1.945033448885981,
+      "p_permutation": 0.7428628568571571,
+      "tail_counts": {
+        "0": 16,
+        "1": 25,
+        "2": 26,
+        "3": 22,
+        "4": 20
+      },
+      "tail_rate_per_level": {
+        "0": 0.0197,
+        "1": 0.0281,
+        "2": 0.0292,
+        "3": 0.0249,
+        "4": 0.0234
+      }
+    },
+    "week_of_month": {
+      "levels": 5,
+      "chi_square": 1.6113440419374683,
+      "p_permutation": 0.8062096895155242,
+      "tail_counts": {
+        "1": 24,
+        "2": 28,
+        "3": 20,
+        "4": 27,
+        "5": 10
+      },
+      "tail_rate_per_level": {
+        "1": 0.0247,
+        "2": 0.0269,
+        "3": 0.0201,
+        "4": 0.0278,
+        "5": 0.0289
+      }
+    }
+  },
+  "regime_composition": {
+    "trend": {
+      "bull": {
+        "p_tail": 0.7431192660550459,
+        "p_tail_ci": [
+          0.6538053234245886,
+          0.8158802030924919
+        ],
+        "p_rest": 0.7544441810855653,
+        "p_rest_ci": [
+          0.7412288696312879,
+          0.7671965640336248
+        ],
+        "difference": -0.011324915030519467,
+        "cohens_h": -0.026112968167830708,
+        "z": -0.27111322362068196,
+        "p_value": 0.7863039513556862,
+        "tail_count": 81,
+        "rest_count": 3183
+      },
+      "bear": {
+        "p_tail": 0.1559633027522936,
+        "p_tail_ci": [
+          0.09971544798382298,
+          0.23563522203917633
+        ],
+        "p_rest": 0.11282294382555108,
+        "p_rest_ci": [
+          0.10362643224082484,
+          0.12272387433427098
+        ],
+        "difference": 0.043140358926742506,
+        "cohens_h": 0.12686303778260477,
+        "z": 1.3997138116956596,
+        "p_value": 0.1615990361362084,
+        "tail_count": 17,
+        "rest_count": 476
+      },
+      "sideways": {
+        "p_tail": 0.10091743119266056,
+        "p_tail_ci": [
+          0.05728972858730629,
+          0.17171704863937287
+        ],
+        "p_rest": 0.13273287508888362,
+        "p_rest_ci": [
+          0.12282832191022304,
+          0.14330562362887156
+        ],
+        "difference": -0.03181544389622307,
+        "cohens_h": -0.09926326140652764,
+        "z": -0.9690829954398932,
+        "p_value": 0.33250378119853685,
+        "tail_count": 11,
+        "rest_count": 560
+      }
+    },
+    "volatility": {
+      "high": {
+        "p_tail": 0.1834862385321101,
+        "p_tail_ci": [
+          0.12203674359261468,
+          0.2664858728285447
+        ],
+        "p_rest": 0.20455084143161886,
+        "p_rest_ci": [
+          0.192650506234285,
+          0.2169887084249479
+        ],
+        "difference": -0.02106460289950876,
+        "cohens_h": -0.053285968883154955,
+        "z": -0.5388153371241146,
+        "p_value": 0.5900142797867852,
+        "tail_count": 20,
+        "rest_count": 863
+      },
+      "middle": {
+        "p_tail": 0.4954128440366973,
+        "p_tail_ci": [
+          0.4033190641117097,
+          0.5878189448219303
+        ],
+        "p_rest": 0.5325906612941456,
+        "p_rest_ci": [
+          0.5175125556438621,
+          0.5476094724222074
+        ],
+        "difference": -0.03717781725744829,
+        "cohens_h": -0.07440200663000818,
+        "z": -0.7679984480120452,
+        "p_value": 0.44248810693493507,
+        "tail_count": 54,
+        "rest_count": 2247
+      },
+      "low": {
+        "p_tail": 0.3211009174311927,
+        "p_tail_ci": [
+          0.24082976314956703,
+          0.4135525852623925
+        ],
+        "p_rest": 0.2628584972742356,
+        "p_rest_ci": [
+          0.24979601350482092,
+          0.2763524295489797
+        ],
+        "difference": 0.058242420156957075,
+        "cohens_h": 0.12824053839337646,
+        "z": 1.361449412762539,
+        "p_value": 0.1733717097581936,
+        "tail_count": 35,
+        "rest_count": 1109
+      }
+    },
+    "crisis": {
+      "crisis": {
+        "p_tail": 0.1926605504587156,
+        "p_tail_ci": [
+          0.12960733439827354,
+          0.27663926415560586
+        ],
+        "p_rest": 0.1753970135103105,
+        "p_rest_ci": [
+          0.16421808184256798,
+          0.1871665186193811
+        ],
+        "difference": 0.0172635369484051,
+        "cohens_h": 0.044561225115978376,
+        "z": 0.46746331365457083,
+        "p_value": 0.6401684336314746,
+        "tail_count": 21,
+        "rest_count": 740
+      },
+      "calm": {
+        "p_tail": 0.8073394495412844,
+        "p_tail_ci": [
+          0.7233607358443942,
+          0.8703926656017265
+        ],
+        "p_rest": 0.8246029864896895,
+        "p_rest_ci": [
+          0.8128334813806191,
+          0.8357819181574321
+        ],
+        "difference": -0.0172635369484051,
+        "cohens_h": -0.0445612251159786,
+        "z": -0.46746331365457083,
+        "p_value": 0.6401684336314746,
+        "tail_count": 88,
+        "rest_count": 3479
+      }
+    },
+    "behaviour": {
+      "trending": {
+        "p_tail": 0.3394495412844037,
+        "p_tail_ci": [
+          0.2573759686255312,
+          0.43245434405186844
+        ],
+        "p_rest": 0.3448684522398673,
+        "p_rest_ci": [
+          0.3306725914245793,
+          0.35934655498093054
+        ],
+        "difference": -0.005418910955463596,
+        "cohens_h": -0.011421961912862377,
+        "z": -0.11752658787429461,
+        "p_value": 0.9064427759617673,
+        "tail_count": 37,
+        "rest_count": 1455
+      },
+      "mean_reverting": {
+        "p_tail": 0.6605504587155964,
+        "p_tail_ci": [
+          0.5675456559481316,
+          0.7426240313744688
+        ],
+        "p_rest": 0.6551315477601327,
+        "p_rest_ci": [
+          0.6406534450190695,
+          0.6693274085754207
+        ],
+        "difference": 0.005418910955463652,
+        "cohens_h": 0.011421961912862821,
+        "z": 0.11752658787429579,
+        "p_value": 0.9064427759617664,
+        "tail_count": 72,
+        "rest_count": 2764
+      }
+    },
+    "compression": {
+      "compressed": {
+        "p_tail": 0.44036697247706424,
+        "p_tail_ci": [
+          0.35077934941339284,
+          0.534014766723927
+        ],
+        "p_rest": 0.2161649680018962,
+        "p_rest_ci": [
+          0.2040053705545494,
+          0.22884096683368282
+        ],
+        "difference": 0.22420200447516805,
+        "cohens_h": 0.48412230918053445,
+        "z": 5.562620998032254,
+        "p_value": 2.657526442171781e-08,
+        "tail_count": 48,
+        "rest_count": 912
+      },
+      "normal": {
+        "p_tail": 0.46788990825688076,
+        "p_tail_ci": [
+          0.3769132855341853,
+          0.5610527770012946
+        ],
+        "p_rest": 0.471438729556767,
+        "p_rest_ci": [
+          0.45640881391773974,
+          0.48652060875890496
+        ],
+        "difference": -0.0035488212998862623,
+        "cohens_h": -0.007110757183739436,
+        "z": -0.07328290469779938,
+        "p_value": 0.9415809951937294,
+        "tail_count": 51,
+        "rest_count": 1989
+      },
+      "expanded": {
+        "p_tail": 0.09174311926605505,
+        "p_tail_ci": [
+          0.05059743473250576,
+          0.1606853603614534
+        ],
+        "p_rest": 0.3123963024413368,
+        "p_rest_ci": [
+          0.298587190157719,
+          0.3265467355565071
+        ],
+        "difference": -0.22065318317528176,
+        "cohens_h": -0.5707258704820624,
+        "z": -4.93187623932124,
+        "p_value": 8.144351453419632e-07,
+        "tail_count": 10,
+        "rest_count": 1318
+      }
+    }
+  },
+  "tail_rate_by_regime": {
+    "trend": {
+      "bull": {
+        "trades": 3264,
+        "tail": 81,
+        "rate": 0.02482
+      },
+      "bear": {
+        "trades": 493,
+        "tail": 17,
+        "rate": 0.03448
+      },
+      "sideways": {
+        "trades": 571,
+        "tail": 11,
+        "rate": 0.01926
+      }
+    },
+    "volatility": {
+      "high": {
+        "trades": 883,
+        "tail": 20,
+        "rate": 0.02265
+      },
+      "middle": {
+        "trades": 2301,
+        "tail": 54,
+        "rate": 0.02347
+      },
+      "low": {
+        "trades": 1144,
+        "tail": 35,
+        "rate": 0.03059
+      }
+    },
+    "crisis": {
+      "crisis": {
+        "trades": 761,
+        "tail": 21,
+        "rate": 0.0276
+      },
+      "calm": {
+        "trades": 3567,
+        "tail": 88,
+        "rate": 0.02467
+      }
+    },
+    "behaviour": {
+      "trending": {
+        "trades": 1492,
+        "tail": 37,
+        "rate": 0.0248
+      },
+      "mean_reverting": {
+        "trades": 2836,
+        "tail": 72,
+        "rate": 0.02539
+      }
+    },
+    "compression": {
+      "compressed": {
+        "trades": 960,
+        "tail": 48,
+        "rate": 0.05
+      },
+      "normal": {
+        "trades": 2040,
+        "tail": 51,
+        "rate": 0.025
+      },
+      "expanded": {
+        "trades": 1328,
+        "tail": 10,
+        "rate": 0.00753
+      }
+    }
+  },
+  "tail_rate_by_opening_range_quintile": {
+    "Q1": {
+      "opening_range_percentile_range": [
+        0.0,
+        0.232
+      ],
+      "trades": 866,
+      "tail_trades": 43,
+      "tail_rate": 0.04965,
+      "gross_expectancy_r": 0.1264,
+      "net_expectancy_r": 0.0855,
+      "median_cost_r": 0.03478
+    },
+    "Q2": {
+      "opening_range_percentile_range": [
+        0.232,
+        0.448
+      ],
+      "trades": 866,
+      "tail_trades": 29,
+      "tail_rate": 0.03349,
+      "gross_expectancy_r": 0.1814,
+      "net_expectancy_r": 0.1517,
+      "median_cost_r": 0.0248
+    },
+    "Q3": {
+      "opening_range_percentile_range": [
+        0.448,
+        0.664
+      ],
+      "trades": 865,
+      "tail_trades": 17,
+      "tail_rate": 0.01965,
+      "gross_expectancy_r": 0.0554,
+      "net_expectancy_r": 0.0326,
+      "median_cost_r": 0.01951
+    },
+    "Q4": {
+      "opening_range_percentile_range": [
+        0.664,
+        0.844
+      ],
+      "trades": 866,
+      "tail_trades": 14,
+      "tail_rate": 0.01617,
+      "gross_expectancy_r": 0.1279,
+      "net_expectancy_r": 0.1098,
+      "median_cost_r": 0.01509
+    },
+    "Q5": {
+      "opening_range_percentile_range": [
+        0.844,
+        1.0
+      ],
+      "trades": 865,
+      "tail_trades": 6,
+      "tail_rate": 0.00694,
+      "gross_expectancy_r": 0.0039,
+      "net_expectancy_r": -0.0074,
+      "median_cost_r": 0.01027
+    },
+    "concentration_ratio_Q1_over_Q5": 7.15,
+    "test_Q1_vs_Q5": {
+      "p_tail": 0.049653579676674366,
+      "p_tail_ci": [
+        0.03707015958388671,
+        0.06621470676878785
+      ],
+      "p_rest": 0.006936416184971098,
+      "p_rest_ci": [
+        0.0031827857894465485,
+        0.015050067467770614
+      ],
+      "difference": 0.042717163491703264,
+      "cohens_h": 0.28267123874222766,
+      "z": 5.358051762228884,
+      "p_value": 8.412414170734673e-08
+    }
+  },
+  "tie_slice_stability": {
+    "one_percent_cut": 43,
+    "tie_size": 109,
+    "resamples": 1000,
+    "statistic": "share of the drawn subset whose opening range is below its own median percentile",
+    "median": 0.6977,
+    "p05": 0.6047,
+    "p95": 0.7907,
+    "whole_tie_value": 0.6972
+  },
+  "direction_split": {
+    "p_tail": 0.3486238532110092,
+    "p_tail_ci": [
+      0.26570209949491275,
+      0.4418521953152069
+    ],
+    "p_rest": 0.5072292012325196,
+    "p_rest_ci": [
+      0.49214370100993565,
+      0.5223015488519924
+    ],
+    "difference": -0.15860534802151038,
+    "cohens_h": -0.32203806203249186,
+    "z": -3.2698761022421348,
+    "p_value": 0.0010759459920956214,
+    "tail_long": 38,
+    "tail_short": 71
+  },
+  "clustering": {
+    "window_sessions": 10,
+    "tail_trades": 109,
+    "observed_neighbour_pairs": 70,
+    "expected_under_random": 50.4,
+    "ratio": 1.388,
+    "p_permutation": 0.033483258370814596,
+    "block_sessions": 60,
+    "index_of_dispersion": 1.568,
+    "blocks_with_no_tail_trade": 28,
+    "blocks": 78
+  },
+  "concentration_family": {
+    "tests": 6,
+    "members": [
+      "clustering_in_time",
+      "year",
+      "month",
+      "quarter",
+      "day_of_week",
+      "week_of_month"
+    ],
+    "raw_p": {
+      "clustering_in_time": 0.033483258370814596,
+      "year": 0.03349832508374581,
+      "month": 0.9209539523023849,
+      "quarter": 0.7647617619119044,
+      "day_of_week": 0.7428628568571571,
+      "week_of_month": 0.8062096895155242
+    },
+    "bonferroni_p": {
+      "clustering_in_time": 0.2008995502248876,
+      "year": 0.20098995050247487,
+      "month": 1.0,
+      "quarter": 1.0,
+      "day_of_week": 1.0,
+      "week_of_month": 1.0
+    },
+    "any_survives": false
+  },
+  "mechanical_decomposition": {
+    "identity": "log(mfe_r) = log(favourable travel / price) - log(stop distance / price). An exact identity, not an approximation: both terms are measured on the same trades and add to the whole gap by construction.",
+    "log_gap_total": 1.8541,
+    "from_a_bigger_day": 1.2127,
+    "from_a_smaller_opening_range": 0.6414,
+    "share_from_a_bigger_day": 0.6541,
+    "share_from_a_smaller_opening_range": 0.3459,
+    "note": "The larger share is the side of the ratio the tail is made of. This says how a target hit happens, not whether it was foreseeable: only the stop-distance term is knowable at 09:35."
+  },
+  "tail_vs_ordinary_winners": {
+    "or_pct": {
+      "tail_median": 0.00194,
+      "ordinary_winner_median": 0.0029,
+      "n_tail": 109,
+      "n_ordinary_winners": 870
+    },
+    "or_pctile_250": {
+      "tail_median": 0.296,
+      "ordinary_winner_median": 0.664,
+      "n_tail": 109,
+      "n_ordinary_winners": 870
+    },
+    "expansion_ratio": {
+      "tail_median": 8.4,
+      "ordinary_winner_median": 4.26316,
+      "n_tail": 109,
+      "n_ordinary_winners": 870
+    },
+    "mfe_r_session": {
+      "tail_median": 13.25,
+      "ordinary_winner_median": 4.22581,
+      "n_tail": 109,
+      "n_ordinary_winners": 870
+    },
+    "mae_r_session": {
+      "tail_median": -0.41667,
+      "ordinary_winner_median": -0.39815,
+      "n_tail": 109,
+      "n_ordinary_winners": 870
+    },
+    "bars_held": {
+      "tail_median": 19.0,
+      "ordinary_winner_median": 77.0,
+      "n_tail": 109,
+      "n_ordinary_winners": 870
+    },
+    "momentum_persistence": {
+      "tail_median": 0.66667,
+      "ordinary_winner_median": 0.51948,
+      "n_tail": 109,
+      "n_ordinary_winners": 870
+    },
+    "rvol_pctile_250": {
+      "tail_median": 0.476,
+      "ordinary_winner_median": 0.476,
+      "n_tail": 109,
+      "n_ordinary_winners": 870
+    },
+    "atr_pctile_250": {
+      "tail_median": 0.476,
+      "ordinary_winner_median": 0.448,
+      "n_tail": 109,
+      "n_ordinary_winners": 870
+    },
+    "day_range_pct": {
+      "tail_median": 0.01799,
+      "ordinary_winner_median": 0.01243,
+      "n_tail": 109,
+      "n_ordinary_winners": 870
+    }
+  }
+}

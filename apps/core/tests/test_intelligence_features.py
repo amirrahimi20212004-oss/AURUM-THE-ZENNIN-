@@ -189,3 +189,172 @@ def test_rolling_data_availability_rejects_nonpositive_lookback() -> None:
 
     with pytest.raises(ValueError, match="lookback must be positive"):
         features.rolling_data_availability(_series(1), lookback=0)
+
+
+# --- ATR / EMA numerical verification ---------------------------------------
+#
+# Added by the Phase-A execution audit. Until then `average_true_range` and
+# `ema_close` — the two features DOC-14's whole geometry rests on (S-01's stop
+# is `stop_buffer_atr x atr`; C-06's trend filter is `ema_close_1h`) — had no
+# direct numerical test of any kind, while every simpler feature above did.
+#
+# Every constant below was cross-validated during that audit against three
+# independent references outside this repository: an exact-`Decimal`
+# reimplementation written from the docstrings, pandas 3.0.5, and TA-Lib 0.7.1.
+# The references are deliberately *not* project dependencies — the verified
+# values are pinned here instead, so the check runs with no new imports.
+#
+# One divergence is by design and worth stating plainly: `average_true_range`
+# is a *simple* moving average of true range, not Wilder's exponentially
+# smoothed ATR. Its own docstring says so and gives the reason (P-01: no hidden
+# memory across evaluations). Against TA-Lib's Wilder ATR on a 200-candle
+# random-walk series the two differ by +4.61% at `period=14`. That is a
+# documented modelling choice, not an error — but any comparison with an
+# external ATR must account for it.
+
+_TR_BRANCH_SERIES = [
+    # Designed so each successive true range selects a *different* branch of
+    # TR's three-way max. pandas independently reproduces [3.0, 2.5, 8.0, 15.5].
+    ("100.00", "102.00", "99.00", "101.00"),  # no previous close
+    ("101.00", "103.00", "100.50", "102.00"),  # TR = high - low = 2.50
+    ("102.00", "110.00", "109.00", "109.50"),  # TR = |high - prev_close| = 8.00
+    ("109.50", "95.00", "94.00", "94.50"),  # TR = |low - prev_close| = 15.50
+]
+
+
+def _branch_series() -> list[ServedCandle]:
+    return [
+        _candle(
+            candle_id=f"tr{i}",
+            open_=o,
+            high=h,
+            low=low,
+            close=c,
+            close_time=_T0 + timedelta(minutes=5 * i),
+        )
+        for i, (o, h, low, c) in enumerate(_TR_BRANCH_SERIES)
+    ]
+
+
+def _ema_series() -> list[ServedCandle]:
+    """Closes 100, 102, ... 110 — chosen so the SMA-seeded recursion lands on
+    a whole number: seed = mean(100, 102, 104) = 102, k = 2/(3+1) = 0.5, then
+    104 -> 106 -> 108. TA-Lib EMA(period=3) returns 108.0 for the same input."""
+    return [
+        _candle(
+            candle_id=f"em{i}",
+            open_=f"{v}.00",
+            high=f"{v + 1}.00",
+            low=f"{v - 1}.00",
+            close=f"{v}.00",
+            close_time=_T0 + timedelta(minutes=5 * i),
+        )
+        for i, v in enumerate([100, 102, 104, 106, 108, 110])
+    ]
+
+
+def test_true_range_selects_each_branch_of_the_three_way_max() -> None:
+    series = _branch_series()
+    expected = [Decimal("2.50"), Decimal("8.00"), Decimal("15.50")]
+    for index, want in enumerate(expected, start=1):
+        result = features.true_range(series[: index + 1])
+        assert result.status == "OK"
+        assert _decimal(result.value) == want, f"candle {index}"
+
+
+def test_average_true_range_matches_hand_computed_sma_of_true_range() -> None:
+    result = features.average_true_range(_branch_series(), period=3)
+    assert result.status == "OK"
+    # (2.50 + 8.00 + 15.50) / 3, quantized to the engine's 6dp output scale.
+    assert _decimal(result.value) == Decimal("8.666667")
+
+
+def test_average_true_range_warmup_boundary_is_period_plus_one() -> None:
+    """`period` true ranges need `period + 1` candles — the extra one supplies
+    the first previous close. One short is WARMUP, never a partial average."""
+    series = _series(30)
+    assert features.average_true_range(series[:14], period=14).status == "WARMUP"
+    assert features.average_true_range(series[:15], period=14).status == "OK"
+    assert features.average_true_range([], period=14).status == "WARMUP"
+
+
+def test_average_true_range_rejects_a_nonpositive_period() -> None:
+    for bad in (0, -1):
+        try:
+            features.average_true_range(_series(30), period=bad)
+        except ValueError as exc:
+            assert "period must be positive" in str(exc)
+        else:  # pragma: no cover - the raise is the contract
+            raise AssertionError(f"period={bad} must raise")
+
+
+def test_average_true_range_is_bounded_by_its_own_window() -> None:
+    """P-01: no hidden memory. Extra history before the window cannot change
+    the value — this is what makes stateless recomputation at replay sound."""
+    series = _series(60)
+    assert (
+        features.average_true_range(series[40:], period=14).value
+        == features.average_true_range(series, period=14).value
+    )
+
+
+def test_average_true_range_source_candles_name_exactly_its_window() -> None:
+    series = _series(60)
+    result = features.average_true_range(series, period=14)
+    assert result.source_candle_ids == tuple(c.candle_id for c in series[-15:])
+
+
+def test_ema_close_matches_hand_computed_sma_seeded_recursion() -> None:
+    result = features.ema_close(_ema_series(), period=3, burn_in_multiple=2)
+    assert result.status == "OK"
+    assert _decimal(result.value) == Decimal("108.000000")
+
+
+def test_ema_close_warmup_boundary_is_period_times_burn_in_multiple() -> None:
+    series = _series(60)
+    assert features.ema_close(series[:49], period=10, burn_in_multiple=5).status == (
+        "WARMUP"
+    )
+    assert features.ema_close(series[:50], period=10, burn_in_multiple=5).status == "OK"
+    assert features.ema_close([], period=10, burn_in_multiple=5).status == "WARMUP"
+
+
+def test_ema_close_rejects_nonpositive_period_or_burn_in_multiple() -> None:
+    series = _series(60)
+    for period, multiple, fragment in ((0, 5, "period"), (10, 0, "burn_in_multiple")):
+        try:
+            features.ema_close(series, period=period, burn_in_multiple=multiple)
+        except ValueError as exc:
+            assert f"{fragment} must be positive" in str(exc)
+        else:  # pragma: no cover - the raise is the contract
+            raise AssertionError(f"period={period} multiple={multiple} must raise")
+
+
+def test_ema_close_is_bounded_by_its_own_burn_in_window() -> None:
+    series = _series(80)
+    assert (
+        features.ema_close(series[30:], period=10, burn_in_multiple=5).value
+        == features.ema_close(series, period=10, burn_in_multiple=5).value
+    )
+
+
+def test_ema_close_source_candles_name_exactly_its_window() -> None:
+    series = _series(80)
+    result = features.ema_close(series, period=10, burn_in_multiple=5)
+    assert result.source_candle_ids == tuple(c.candle_id for c in series[-50:])
+
+
+def test_atr_and_ema_are_deterministic_across_repeated_evaluation() -> None:
+    """T-REPLAY at the feature level: the same input must give one answer,
+    every time, with no accumulation between calls."""
+    series = _series(80)
+    atr = {
+        _decimal(features.average_true_range(series, period=14).value)
+        for _ in range(25)
+    }
+    ema = {
+        _decimal(features.ema_close(series, period=10, burn_in_multiple=5).value)
+        for _ in range(25)
+    }
+    assert len(atr) == 1, atr
+    assert len(ema) == 1, ema

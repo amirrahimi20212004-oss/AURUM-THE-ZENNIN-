@@ -1,0 +1,1391 @@
+{
+ "01_the_replication": {
+  "what": "the frozen rule on fifteen ETFs over 2008-2026, a sample no parameter was ever fitted to",
+  "why_it_is_a_replication": "P826 recorded that the 28-instrument panel carries no ETFs. The 30-minute range, the 1.5x stop, the 1R target, the close exit and the no-FX and no-FOMC rules were all chosen without any knowledge of these instruments, and their history begins eight years before the panel's",
+  "headline": {
+   "net": 0.005759231478092395,
+   "t": 1.0580517591135012,
+   "trades": 63274,
+   "days": 4584
+  },
+  "per_instrument": [
+   {
+    "sym": "SOXL",
+    "trades": 2470,
+    "net": 0.0498866391819571,
+    "t": 3.7640264241627372,
+    "days": 2470,
+    "or_bp": 360.1804306336422
+   },
+   {
+    "sym": "GDX",
+    "trades": 4344,
+    "net": 0.027623385095684204,
+    "t": 2.7662795265888014,
+    "days": 4344,
+    "or_bp": 138.07620984689893
+   },
+   {
+    "sym": "SMH",
+    "trades": 3403,
+    "net": 0.026710386204592734,
+    "t": 2.4175515260551035,
+    "days": 3403,
+    "or_bp": 100.83886401888103
+   },
+   {
+    "sym": "TLT",
+    "trades": 4571,
+    "net": 0.02511077625152826,
+    "t": 2.0098963245869097,
+    "days": 4571,
+    "or_bp": 33.160481261347115
+   },
+   {
+    "sym": "HYG",
+    "trades": 3976,
+    "net": 0.016704356408120336,
+    "t": 1.5307368922247757,
+    "days": 3976,
+    "or_bp": 37.806789328097445
+   },
+   {
+    "sym": "TQQQ",
+    "trades": 3745,
+    "net": 0.01353111870014415,
+    "t": 1.101735063348221,
+    "days": 3745,
+    "or_bp": 182.58567089047133
+   },
+   {
+    "sym": "EEM",
+    "trades": 4545,
+    "net": 0.01258626877589614,
+    "t": 1.126962975598055,
+    "days": 4545,
+    "or_bp": 56.48623269943858
+   },
+   {
+    "sym": "XLE",
+    "trades": 4477,
+    "net": 0.008722351200078558,
+    "t": 0.905148125695802,
+    "days": 4477,
+    "or_bp": 104.61675129210778
+   },
+   {
+    "sym": "GLD",
+    "trades": 4517,
+    "net": 0.005321117670651385,
+    "t": 0.4640508913661502,
+    "days": 4517,
+    "or_bp": 41.521682100451
+   },
+   {
+    "sym": "IWM",
+    "trades": 4545,
+    "net": 0.001292670693414427,
+    "t": 0.11886479917266617,
+    "days": 4545,
+    "or_bp": 81.31841868833168
+   },
+   {
+    "sym": "XLF",
+    "trades": 4504,
+    "net": -0.000607808315127802,
+    "t": -0.06087940599614329,
+    "days": 4504,
+    "or_bp": 85.0517837061746
+   },
+   {
+    "sym": "SLV",
+    "trades": 4504,
+    "net": -0.003375395455652915,
+    "t": -0.30098957045954056,
+    "days": 4504,
+    "or_bp": 78.86380503956728
+   },
+   {
+    "sym": "QQQ",
+    "trades": 4559,
+    "net": -0.0038823285598969122,
+    "t": -0.3462926234646421,
+    "days": 4559,
+    "or_bp": 65.57497080224324
+   },
+   {
+    "sym": "DIA",
+    "trades": 4549,
+    "net": -0.018066087071876555,
+    "t": -1.5803842694368735,
+    "days": 4549,
+    "or_bp": 46.8224046177667
+   },
+   {
+    "sym": "SPY",
+    "trades": 4565,
+    "net": -0.02825386998539397,
+    "t": -2.326867934218173,
+    "days": 4565,
+    "or_bp": 46.89206945982405
+   }
+  ],
+  "structural_filter_transfer": {
+   "net": 0.006067696639027808,
+   "t": 1.0773549557098918,
+   "days": 4584,
+   "trades": 52201
+  },
+  "summary": {
+   "instruments": 15,
+   "span": "2008-2026",
+   "trades": 63274,
+   "sessions": 4584,
+   "net_R": 0.00576,
+   "t": 1.06,
+   "ci_95": [
+    -0.00491,
+    0.01643
+   ],
+   "trade_sd": 0.7348,
+   "day_sd": 0.3685,
+   "share_of_the_audited_claim": 0.43,
+   "note": "the t is identical to the panel's +1.06 and the effect is 43% of the size, because the ETF sample has 1.7x the sessions"
+  },
+  "independence_caveat": {
+   "all_15": [
+    0.00576,
+    1.06,
+    4584
+   ],
+   "pre_2016_era_untouched": [
+    -0.00121,
+    -0.14,
+    1997
+   ],
+   "no_panel_analogue_11": [
+    0.01221,
+    2.21,
+    4584
+   ],
+   "no_analogue_and_pre_2016": [
+    0.00932,
+    1.02,
+    1997
+   ],
+   "has_a_panel_analogue_4": [
+    -0.00851,
+    -1.17,
+    4584
+   ],
+   "2016_onward": [
+    0.01114,
+    1.64,
+    2587
+   ],
+   "analogues": {
+    "SPY": "ES.F / SPX500",
+    "QQQ": "NQ.F / NAS100",
+    "GLD": "GC.F / XAU",
+    "SLV": "SI.F / XAG"
+   },
+   "the_uncomfortable_pattern": "the era no milestone has examined gives -0.00121 R at t -0.14; the era examined thirty times gives +0.01114 R at t +1.64. That is either a regime difference or a rule shaped by the data it was found in, and this audit cannot separate them"
+  }
+ },
+ "02_power": {
+  "what": "the design effect, current power, the minimum detectable effect and the sessions required",
+  "why_the_design_effect_governs": "a trade-level standard error would say the question is nearly settled. Sixteen instruments share a session and move together, so the effective sample is 29% of the trade count",
+  "measured": {
+   "ETF panel 2008-2026": {
+    "design": {
+     "n_trades": 63274,
+     "n_days": 4584,
+     "trade_sd": 0.7348117280860211,
+     "day_sd": 0.36853600624854327,
+     "se_naive": 0.002921214409565272,
+     "se_clustered": 0.005443241720913371,
+     "inflation": 1.8633489219722907,
+     "design_effect": 3.472069205015298,
+     "effective_n": 18223.715100091507,
+     "trades_per_day": 13.80322862129145
+    },
+    "summary": {
+     "label": "ETF panel 2008-2026",
+     "net": 0.005759231478092395,
+     "se": 0.005443241720913371,
+     "t": 1.0580517591135012,
+     "days": 4584,
+     "trades": 63274,
+     "ci_lo": -0.004909522294897813,
+     "ci_hi": 0.016427985251082602,
+     "day_sd": 0.36853600624854327
+    },
+    "power_at_0135": 0.7982216772882287,
+    "mde80": 0.01353448369880859
+   },
+   "CFD/futures panel 2016-2026": {
+    "design": {
+     "n_trades": 36840,
+     "n_days": 2654,
+     "trade_sd": 0.7571323177413293,
+     "day_sd": 0.3652571974969404,
+     "se_naive": 0.003944681773399023,
+     "se_clustered": 0.0070900340896471225,
+     "inflation": 1.7973652874761141,
+     "design_effect": 3.2305219766240945,
+     "effective_n": 11403.72988222105,
+     "trades_per_day": 13.880934438583271
+    },
+    "summary": {
+     "label": "CFD/futures panel 2016-2026",
+     "net": 0.011249455196674984,
+     "se": 0.0070900340896471225,
+     "t": 1.5866574200399761,
+     "days": 2654,
+     "trades": 36840,
+     "ci_lo": -0.002647011619033376,
+     "ci_hi": 0.025145922012383345,
+     "day_sd": 0.3652571974969404
+    },
+    "power_at_0135": 0.6022701374901898,
+    "mde80": 0.017629191524168468
+   }
+  },
+  "sessions_needed": [
+   {
+    "label": "+0.0135 (panel)",
+    "effect": 0.0135,
+    "day_sd": 0.36853600624854327,
+    "n80": 4607.448172210468,
+    "n90": 6382.065113537874,
+    "n95": 8065.045433205337,
+    "years80": 18.283524492898685
+   },
+   {
+    "label": "+0.0058 (ETF)",
+    "effect": 0.00576,
+    "day_sd": 0.36853600624854327,
+    "n80": 25309.46871941785,
+    "n90": 35057.730726221234,
+    "n95": 44302.61773611329,
+    "years80": 100.43439968022957
+   },
+   {
+    "label": "+0.0045 (ETF, recosted)",
+    "effect": 0.00445,
+    "day_sd": 0.36853600624854327,
+    "n80": 42404.11207601858,
+    "n90": 58736.59219503989,
+    "n95": 74225.70535041903,
+    "years80": 168.27028601594674
+   }
+  ],
+  "summary": {
+   "etf_design_effect": 3.47,
+   "etf_se_inflation": 1.86,
+   "etf_effective_n": 18224,
+   "etf_trades": 63274,
+   "panel_observed": [
+    0.01125,
+    1.59
+   ],
+   "power_to_detect_0135": 0.602,
+   "mde_at_80pct": 0.01763,
+   "mde_note": "the minimum detectable effect at 80% power is LARGER than the claim being audited",
+   "sessions_for_80pct": {
+    "0.0135": 4607,
+    "0.00576": 25309,
+    "0.00445": 42404
+   },
+   "years_for_80pct": {
+    "0.0135": 18,
+    "0.00576": 100,
+    "0.00445": 168
+   }
+  }
+ },
+ "03_stability": {
+  "what": "edge by era, by instrument, and leave-one-out",
+  "eras": [
+   {
+    "label": "2008-2011",
+    "net": 0.0042441877453894975,
+    "se": 0.013497988085449069,
+    "t": 0.3144311373311081,
+    "days": 1002,
+    "trades": 11904,
+    "ci_lo": -0.02221186890209068,
+    "ci_hi": 0.030700244392869672,
+    "day_sd": 0.4272704924513684
+   },
+   {
+    "label": "2012-2015",
+    "net": -0.0066940667920547675,
+    "se": 0.011568858919099305,
+    "t": -0.5786280945135716,
+    "days": 995,
+    "trades": 13784,
+    "ci_lo": -0.029369030273489406,
+    "ci_hi": 0.01598089668937987,
+    "day_sd": 0.3649236964168995
+   },
+   {
+    "label": "2016-2019",
+    "net": 0.006497379080968035,
+    "se": 0.011441255177394988,
+    "t": 0.567890408895451,
+    "days": 965,
+    "trades": 13810,
+    "ci_lo": -0.015927481066726142,
+    "ci_hi": 0.028922239228662213,
+    "day_sd": 0.35541628948750825
+   },
+   {
+    "label": "2020-2022",
+    "net": 0.015062755214222009,
+    "se": 0.013396121591076114,
+    "t": 1.1244116524185723,
+    "days": 724,
+    "trades": 10672,
+    "ci_lo": -0.011193643104287172,
+    "ci_hi": 0.04131915353273119,
+    "day_sd": 0.3604527671504499
+   },
+   {
+    "label": "2023-2026",
+    "net": 0.012954155728907372,
+    "se": 0.010650347234373459,
+    "t": 1.2163129937302408,
+    "days": 898,
+    "trades": 13104,
+    "ci_lo": -0.007920524850464608,
+    "ci_hi": 0.033828836308279354,
+    "day_sd": 0.3191552080086244
+   }
+  ],
+  "independence_splits": [
+   {
+    "label": "all 15 ETFs, 2008-2026",
+    "net": 0.005759231478092395,
+    "se": 0.005443241720913371,
+    "t": 1.0580517591135012,
+    "days": 4584,
+    "trades": 63274,
+    "ci_lo": -0.004909522294897813,
+    "ci_hi": 0.016427985251082602,
+    "day_sd": 0.36853600624854327
+   },
+   {
+    "label": "pre-2016 only (era untouched)",
+    "net": -0.0012057688218398692,
+    "se": 0.0088921128108029,
+    "t": -0.13559981159651935,
+    "days": 1997,
+    "trades": 25688,
+    "ci_lo": -0.018634309931013553,
+    "ci_hi": 0.016222772287333813,
+    "day_sd": 0.3973690117125013
+   },
+   {
+    "label": "no panel analogue (11 instruments)",
+    "net": 0.01220655372454793,
+    "se": 0.005527351848041223,
+    "t": 2.208390936588138,
+    "days": 4584,
+    "trades": 45129,
+    "ci_lo": 0.0013729441023871344,
+    "ci_hi": 0.023040163346708727,
+    "day_sd": 0.37423070288816895
+   },
+   {
+    "label": "no analogue AND pre-2016",
+    "net": 0.009316152267294263,
+    "se": 0.009175553894686252,
+    "t": 1.0153231482504217,
+    "days": 1997,
+    "trades": 17785,
+    "ci_lo": -0.00866793336629079,
+    "ci_hi": 0.027300237900879314,
+    "day_sd": 0.41003537186535655
+   },
+   {
+    "label": "has a panel analogue (4)",
+    "net": -0.008514373445849837,
+    "se": 0.007263953293982844,
+    "t": -1.1721404449148631,
+    "days": 4584,
+    "trades": 18145,
+    "ci_lo": -0.02275172190205621,
+    "ci_hi": 0.0057229750103565385,
+    "day_sd": 0.491807726681516
+   },
+   {
+    "label": "2016+ only (overlaps the panel era)",
+    "net": 0.01113577017115954,
+    "se": 0.006775428404007826,
+    "t": 1.643552186983847,
+    "days": 2587,
+    "trades": 37586,
+    "ci_lo": -0.0021440695006957992,
+    "ci_hi": 0.024415609843014878,
+    "day_sd": 0.3446156330749112
+   }
+  ],
+  "per_instrument": [
+   {
+    "label": "SOXL",
+    "net": 0.0498866391819571,
+    "se": 0.013253530544237288,
+    "t": 3.7640264241627372,
+    "days": 2470,
+    "trades": 2470,
+    "ci_lo": 0.023909719315252015,
+    "ci_hi": 0.07586355904866218,
+    "day_sd": 0.6586884677607208,
+    "analogue": null
+   },
+   {
+    "label": "GDX",
+    "net": 0.027623385095684204,
+    "se": 0.009985753366633774,
+    "t": 2.7662795265888014,
+    "days": 4344,
+    "trades": 4344,
+    "ci_lo": 0.008051308497082008,
+    "ci_hi": 0.0471954616942864,
+    "day_sd": 0.6581513003708864,
+    "analogue": null
+   },
+   {
+    "label": "SMH",
+    "net": 0.026710386204592734,
+    "se": 0.011048528197526377,
+    "t": 2.4175515260551035,
+    "days": 3403,
+    "trades": 3403,
+    "ci_lo": 0.005055270937441035,
+    "ci_hi": 0.04836550147174443,
+    "day_sd": 0.6445185226610755,
+    "analogue": null
+   },
+   {
+    "label": "TLT",
+    "net": 0.02511077625152826,
+    "se": 0.012493567924051622,
+    "t": 2.0098963245869097,
+    "days": 4571,
+    "trades": 4571,
+    "ci_lo": 0.0006233831203870839,
+    "ci_hi": 0.049598169382669435,
+    "day_sd": 0.8446797698717469,
+    "analogue": null
+   },
+   {
+    "label": "HYG",
+    "net": 0.016704356408120336,
+    "se": 0.010912624170076803,
+    "t": 1.5307368922247757,
+    "days": 3976,
+    "trades": 3976,
+    "ci_lo": -0.004684386965230197,
+    "ci_hi": 0.038093099781470866,
+    "day_sd": 0.6881013125396008,
+    "analogue": null
+   },
+   {
+    "label": "TQQQ",
+    "net": 0.01353111870014415,
+    "se": 0.01228164478946734,
+    "t": 1.101735063348221,
+    "days": 3745,
+    "trades": 3745,
+    "ci_lo": -0.010540905087211838,
+    "ci_hi": 0.03760314248750014,
+    "day_sd": 0.7515925101151988,
+    "analogue": null
+   },
+   {
+    "label": "EEM",
+    "net": 0.01258626877589614,
+    "se": 0.011168307254474688,
+    "t": 1.126962975598055,
+    "days": 4545,
+    "trades": 4545,
+    "ci_lo": -0.00930361344287425,
+    "ci_hi": 0.03447615099466653,
+    "day_sd": 0.7529294721940759,
+    "analogue": null
+   },
+   {
+    "label": "XLE",
+    "net": 0.008722351200078558,
+    "se": 0.009636379894587469,
+    "t": 0.905148125695802,
+    "days": 4477,
+    "trades": 4477,
+    "ci_lo": -0.01016495339331288,
+    "ci_hi": 0.027609655793469995,
+    "day_sd": 0.6447739160556734,
+    "analogue": null
+   },
+   {
+    "label": "GLD",
+    "net": 0.005321117670651385,
+    "se": 0.011466668353951857,
+    "t": 0.4640508913661502,
+    "days": 4517,
+    "trades": 4517,
+    "ci_lo": -0.017153552303094254,
+    "ci_hi": 0.027795787644397024,
+    "day_sd": 0.7706590752993286,
+    "analogue": "GC.F / XAU"
+   },
+   {
+    "label": "IWM",
+    "net": 0.001292670693414427,
+    "se": 0.010875134627003064,
+    "t": 0.11886479917266617,
+    "days": 4545,
+    "trades": 4545,
+    "ci_lo": -0.02002259317551158,
+    "ci_hi": 0.02260793456234043,
+    "day_sd": 0.7331647659915741,
+    "analogue": null
+   },
+   {
+    "label": "XLF",
+    "net": -0.000607808315127802,
+    "se": 0.009983808238311437,
+    "t": -0.06087940599614329,
+    "days": 4504,
+    "trades": 4504,
+    "ci_lo": -0.02017607246221822,
+    "ci_hi": 0.01896045583196261,
+    "day_sd": 0.6700318103903324,
+    "analogue": null
+   },
+   {
+    "label": "SLV",
+    "net": -0.003375395455652915,
+    "se": 0.011214326963221605,
+    "t": -0.30098957045954056,
+    "days": 4504,
+    "trades": 4504,
+    "ci_lo": -0.02535547630356726,
+    "ci_hi": 0.01860468539226143,
+    "day_sd": 0.7526141947160764,
+    "analogue": "SI.F / XAG"
+   },
+   {
+    "label": "QQQ",
+    "net": -0.0038823285598969122,
+    "se": 0.011211121164102167,
+    "t": -0.3462926234646421,
+    "days": 4559,
+    "trades": 4559,
+    "ci_lo": -0.02585612604153716,
+    "ci_hi": 0.018091468921743337,
+    "day_sd": 0.7569790188178418,
+    "analogue": "NQ.F / NAS100"
+   },
+   {
+    "label": "DIA",
+    "net": -0.018066087071876555,
+    "se": 0.011431452097605292,
+    "t": -1.5803842694368735,
+    "days": 4549,
+    "trades": 4549,
+    "ci_lo": -0.04047173318318292,
+    "ci_hi": 0.004339559039429817,
+    "day_sd": 0.7710088608603874,
+    "analogue": null
+   },
+   {
+    "label": "SPY",
+    "net": -0.02825386998539397,
+    "se": 0.01214244674994297,
+    "t": -2.326867934218173,
+    "days": 4565,
+    "trades": 4565,
+    "ci_lo": -0.05205306561528219,
+    "ci_hi": -0.004454674355505749,
+    "day_sd": 0.8204017885696562,
+    "analogue": "ES.F / SPX500"
+   }
+  ],
+  "leave_one_out": [
+   {
+    "sym": "DIA",
+    "net": 0.007680537715157779,
+    "t": 1.4309500490816662,
+    "change": 0.001921306237065384
+   },
+   {
+    "sym": "EEM",
+    "net": 0.005232447529981486,
+    "t": 0.9677453914103872,
+    "change": -0.0005267839481109086
+   },
+   {
+    "sym": "GDX",
+    "net": 0.003956716267283283,
+    "t": 0.6996359672442698,
+    "change": -0.0018025152108091117
+   },
+   {
+    "sym": "GLD",
+    "net": 0.005924998268336628,
+    "t": 1.0510298910787192,
+    "change": 0.00016576679024423325
+   },
+   {
+    "sym": "HYG",
+    "net": 0.004911969069786673,
+    "t": 0.8850649549672251,
+    "change": -0.0008472624083057214
+   },
+   {
+    "sym": "IWM",
+    "net": 0.006170242264020622,
+    "t": 1.1369321664798235,
+    "change": 0.00041101078592822686
+   },
+   {
+    "sym": "QQQ",
+    "net": 0.0065852065448322025,
+    "t": 1.2366942034260022,
+    "change": 0.0008259750667398078
+   },
+   {
+    "sym": "SLV",
+    "net": 0.006671569812682661,
+    "t": 1.1865688924364857,
+    "change": 0.0009123383345902665
+   },
+   {
+    "sym": "SMH",
+    "net": 0.004844452703804919,
+    "t": 0.8870843213037978,
+    "change": -0.0009147787742874759
+   },
+   {
+    "sym": "SOXL",
+    "net": 0.004459940257986989,
+    "t": 0.8192599161582224,
+    "change": -0.0012992912201054054
+   },
+   {
+    "sym": "SPY",
+    "net": 0.008624670155233124,
+    "t": 1.6432198739409392,
+    "change": 0.0028654386771407294
+   },
+   {
+    "sym": "TLT",
+    "net": 0.004247323891092378,
+    "t": 0.7484163276194173,
+    "change": -0.001511907587000017
+   },
+   {
+    "sym": "TQQQ",
+    "net": 0.005474643693353693,
+    "t": 1.0268920118551539,
+    "change": -0.0002845877847387013
+   },
+   {
+    "sym": "XLE",
+    "net": 0.005523419676720987,
+    "t": 0.9845410685112805,
+    "change": -0.00023581180137140743
+   },
+   {
+    "sym": "XLF",
+    "net": 0.006080334321112316,
+    "t": 1.094540676662705,
+    "change": 0.0003211028430199214
+   }
+  ],
+  "summary_eras": {
+   "2008-2011": [
+    0.00424,
+    0.31,
+    1002
+   ],
+   "2012-2015": [
+    -0.00669,
+    -0.58,
+    995
+   ],
+   "2016-2019": [
+    0.0065,
+    0.57,
+    965
+   ],
+   "2020-2022": [
+    0.01506,
+    1.12,
+    724
+   ],
+   "2023-2026": [
+    0.01295,
+    1.22,
+    898
+   ],
+   "positive": "4 of 5",
+   "clearing_t_2": "0 of 5"
+  },
+  "summary_instruments": {
+   "positive": "10 of 15",
+   "clearing_t_plus_2": 4,
+   "clearing_t_minus_2": 1,
+   "best": [
+    "SOXL",
+    0.04989,
+    3.76
+   ],
+   "worst": [
+    "SPY",
+    -0.02825,
+    -2.33
+   ],
+   "leave_one_out_range": [
+    0.00396,
+    0.00862
+   ],
+   "most_influential": [
+    "GDX",
+    0.00396,
+    0.7
+   ],
+   "the_awkward_detail": "SPY and QQQ are the only two ETFs whose spread P820 actually MEASURED on the one-second tape, and both are negative. The largest positive edges belong to instruments carrying an assumed 0.3312 bp"
+  }
+ },
+ "04_friction": {
+  "what": "the exact breakeven friction, Roll's estimator measured and then calibrated against one-second ground truth",
+  "why_calibration_was_needed": "Roll at five minutes returned 2.3 to 23.7 bp and killed every instrument. The estimator recovers the spread from quote bounce, which five minutes of real price movement swamps, so it inflates. Six instruments have one-second measurements, so the bias is measured at a geometric mean of 11.3x rather than assumed",
+  "raw_roll": {
+   "SPY": 3.7885828226358225,
+   "QQQ": 4.765593429206909,
+   "IWM": 5.717723305333249,
+   "DIA": 3.5642316030087677,
+   "GLD": 3.53262028721811,
+   "SLV": 6.911969632683015,
+   "TLT": 3.466355493982371,
+   "HYG": 2.296731909255854,
+   "EEM": 3.9860168959341578,
+   "XLF": 5.400044922303054,
+   "XLE": 6.540921379421445,
+   "SMH": 6.095587818052374,
+   "GDX": 8.863227883410325,
+   "SOXL": 23.653001605976964,
+   "TQQQ": 13.60854807089425
+  },
+  "sensitivity": [
+   {
+    "extra_bp": 0.0,
+    "net": 0.005759231478092395,
+    "t": 1.0580517591135012
+   },
+   {
+    "extra_bp": 0.25,
+    "net": 0.002215597343944654,
+    "t": 0.4070211435506354
+   },
+   {
+    "extra_bp": 0.5,
+    "net": -0.001328036790203087,
+    "t": -0.2439578038327243
+   },
+   {
+    "extra_bp": 1.0,
+    "net": -0.008415305058498553,
+    "t": -1.5456657611922868
+   },
+   {
+    "extra_bp": 2.0,
+    "net": -0.022589841595089543,
+    "t": -4.147418543416225
+   },
+   {
+    "extra_bp": 4.0,
+    "net": -0.050938914668271246,
+    "t": -9.338993240714164
+   },
+   {
+    "extra_bp": 8.0,
+    "net": -0.10763706081463531,
+    "t": -19.633000317007426
+   }
+  ],
+  "breakeven_extra_bp": 0.4063082742229476,
+  "per_instrument_breakeven": [
+   {
+    "sym": "SOXL",
+    "net_assumed": 0.0498866391819571,
+    "net_roll": -0.0026545863300367497,
+    "t": -0.2005165425823296,
+    "breakeven_bp": 19.382602760472317,
+    "roll_bp": 23.653001605976964,
+    "verdict": "dies"
+   },
+   {
+    "sym": "GDX",
+    "net_assumed": 0.027623385095684204,
+    "net_roll": -0.022766310358299777,
+    "t": -2.2813131556814743,
+    "breakeven_bp": 5.188693250103353,
+    "roll_bp": 8.863227883410325,
+    "verdict": "dies"
+   },
+   {
+    "sym": "SMH",
+    "net_assumed": 0.026710386204592734,
+    "net_roll": -0.02091003162948707,
+    "t": -1.8925094064200685,
+    "breakeven_bp": 3.695086703500614,
+    "roll_bp": 6.095587818052374,
+    "verdict": "dies"
+   },
+   {
+    "sym": "TLT",
+    "net_assumed": 0.02511077625152826,
+    "net_roll": -0.054260524191209906,
+    "t": -4.33600240942456,
+    "breakeven_bp": 1.6697905215055056,
+    "roll_bp": 3.466355493982371,
+    "verdict": "dies"
+   },
+   {
+    "sym": "HYG",
+    "net_assumed": 0.016704356408120336,
+    "net_roll": -0.04030441103375432,
+    "t": -3.6790032153493013,
+    "breakeven_bp": 1.4791819747145332,
+    "roll_bp": 2.296731909255854,
+    "verdict": "dies"
+   },
+   {
+    "sym": "TQQQ",
+    "net_assumed": 0.01353111870014415,
+    "net_roll": -0.049171687655709125,
+    "t": -3.999188319065702,
+    "breakeven_bp": 4.024432326340514,
+    "roll_bp": 13.60854807089425,
+    "verdict": "dies"
+   },
+   {
+    "sym": "EEM",
+    "net_assumed": 0.01258626877589614,
+    "net_roll": -0.0453432408854598,
+    "t": -4.057325247729607,
+    "breakeven_bp": 1.7554824079915128,
+    "roll_bp": 3.9860168959341578,
+    "verdict": "dies"
+   },
+   {
+    "sym": "XLE",
+    "net_assumed": 0.008722351200078558,
+    "net_roll": -0.042443188595311036,
+    "t": -4.404071168617379,
+    "breakeven_bp": 0.3827135125994561,
+    "roll_bp": 6.540921379421445,
+    "verdict": "dies"
+   },
+   {
+    "sym": "GLD",
+    "net_assumed": 0.005321117670651385,
+    "net_roll": -0.06349805326467972,
+    "t": -5.5390159587785055,
+    "breakeven_bp": 0.3386229193265513,
+    "roll_bp": 3.53262028721811,
+    "verdict": "dies"
+   },
+   {
+    "sym": "IWM",
+    "net_assumed": 0.001292670693414427,
+    "net_roll": -0.05613872805962111,
+    "t": -5.1592616323125,
+    "breakeven_bp": -0.26963366405384387,
+    "roll_bp": 5.717723305333249,
+    "verdict": "dies"
+   },
+   {
+    "sym": "XLF",
+    "net_assumed": -0.000607808315127802,
+    "net_roll": -0.054936062020066664,
+    "t": -5.493024021693424,
+    "breakeven_bp": 2.094512434400206,
+    "roll_bp": 5.400044922303054,
+    "verdict": "dies"
+   },
+   {
+    "sym": "SLV",
+    "net_assumed": -0.003375395455652915,
+    "net_roll": -0.07825530220203397,
+    "t": -6.968459148831462,
+    "breakeven_bp": -0.6949745456403594,
+    "roll_bp": 6.911969632683015,
+    "verdict": "dies"
+   },
+   {
+    "sym": "QQQ",
+    "net_assumed": -0.0038823285598969122,
+    "net_roll": -0.06327011851109197,
+    "t": -5.636977831589732,
+    "breakeven_bp": 0.21305598472578666,
+    "roll_bp": 4.765593429206909,
+    "verdict": "dies"
+   },
+   {
+    "sym": "DIA",
+    "net_assumed": -0.018066087071876555,
+    "net_roll": -0.0790019679017505,
+    "t": -6.902239826549066,
+    "breakeven_bp": -1.0668672932988663,
+    "roll_bp": 3.5642316030087677,
+    "verdict": "dies"
+   },
+   {
+    "sym": "SPY",
+    "net_assumed": -0.02825386998539397,
+    "net_roll": -0.10054672259131996,
+    "t": -8.274573848830746,
+    "breakeven_bp": -2.0830510239449356,
+    "roll_bp": 3.7885828226358225,
+    "verdict": "dies"
+   }
+  ],
+  "calibration": [
+   {
+    "sym": "SPY",
+    "roll5": 3.7885828226358225,
+    "truth": 0.1787320777479315,
+    "factor": 21.19699424061369
+   },
+   {
+    "sym": "QQQ",
+    "roll5": 4.765593429206909,
+    "truth": 0.3312063002276932,
+    "factor": 14.388595343538826
+   },
+   {
+    "sym": "ES.F",
+    "roll5": 3.4425177517389285,
+    "truth": 0.3209940113827572,
+    "factor": 10.724554445453588
+   },
+   {
+    "sym": "NQ.F",
+    "roll5": 4.639129516345708,
+    "truth": 0.2717770721927799,
+    "factor": 17.06961326397331
+   },
+   {
+    "sym": "GC.F",
+    "roll5": 3.2404087951274714,
+    "truth": 0.4691434397176017,
+    "factor": 6.9070747255424
+   },
+   {
+    "sym": "SI.F",
+    "roll5": 6.333637692255799,
+    "truth": 1.1962044374987812,
+    "factor": 5.294778629562016
+   }
+  ],
+  "calibrated_bp": {
+   "SPY": 0.33635962174152195,
+   "QQQ": 0.4231010059077181,
+   "IWM": 0.5076334181514724,
+   "DIA": 0.31644117336548677,
+   "GLD": 0.31363464366298976,
+   "SLV": 0.6136615193542589,
+   "TLT": 0.307751493727773,
+   "HYG": 0.20390945965951288,
+   "EEM": 0.3538883002269809,
+   "XLF": 0.47942915662310676,
+   "XLE": 0.5807189506002562,
+   "SMH": 0.5411811510420851,
+   "GDX": 0.7868989851457652,
+   "SOXL": 2.099971162225476,
+   "TQQQ": 1.208200083215472
+  },
+  "pooled_under_each_assumption": [
+   {
+    "source": "P820 default, 0.3312 bp (incumbent)",
+    "net": 0.005759231478092395,
+    "t": 1.0580517591135012
+   },
+   {
+    "source": "calibrated Roll per instrument",
+    "net": 0.0044540222922832325,
+    "t": 0.818288924339372
+   },
+   {
+    "source": "raw 5-minute Roll (biased high)",
+    "net": -0.05487382030691949,
+    "t": -10.062931328042156
+   },
+   {
+    "source": "a flat 1.0 bp everywhere",
+    "net": -0.003940039015985571,
+    "t": -0.7237466678937376
+   },
+   {
+    "source": "a flat 2.0 bp everywhere",
+    "net": -0.018114575552576503,
+    "t": -3.3262855843158787
+   }
+  ],
+  "summary": {
+   "breakeven_extra_bp": 0.406,
+   "assumed_bp": 0.3312,
+   "roll_5min_raw_range": [
+    2.3,
+    23.65
+   ],
+   "calibration_points": 6,
+   "calibration_factor_range": [
+    5.3,
+    21.2
+   ],
+   "calibration_geomean": 11.3,
+   "calibrated_bp_range": [
+    0.204,
+    2.1
+   ],
+   "instruments_above_their_own_breakeven": "9 of 15",
+   "pooled_under_each_assumption": {
+    "assumed_0.3312_bp": [
+     0.00576,
+     1.06
+    ],
+    "calibrated_per_instrument": [
+     0.00445,
+     0.82
+    ],
+    "raw_5min_roll": [
+     -0.05487,
+     -10.06
+    ],
+    "flat_1.0_bp": [
+     -0.00394,
+     -0.72
+    ],
+    "flat_2.0_bp": [
+     -0.01811,
+     -3.33
+    ]
+   },
+   "sensitivity": {
+    "0.0": 0.00576,
+    "0.25": 0.00222,
+    "0.5": -0.00133,
+    "1.0": -0.00842,
+    "2.0": -0.02259,
+    "4.0": -0.05094
+   },
+   "the_binding_constraint": "the friction uncertainty band is 0.00970 R, which is 1.2x the size of the pooled edge. Whether the edge exists is, almost exactly, the question of whether the average effective spread is below three quarters of a basis point -- and 13 of 15 ETFs and 22 of 28 panel instruments have never had theirs measured"
+  }
+ },
+ "05_posterior_and_randomisation": {
+  "what": "the pooled estimate, P(edge > threshold) under three stated priors, and four randomisation tests",
+  "pooled": {
+   "net": 0.007795205767106431,
+   "se": 0.004317570593393762,
+   "se_corr_allow": 0.0049227878867182705
+  },
+  "thresholds": [
+   {
+    "threshold": "zero -- does it exist",
+    "value": 0.0,
+    "p": [
+     0.8704198409340462,
+     0.9379269630641018,
+     0.9781483836210006
+    ]
+   },
+   {
+    "threshold": "the ETF replication's own estimate",
+    "value": 0.00576,
+    "p": [
+     0.30375806482988865,
+     0.6302856261949035,
+     0.7620043176966522
+    ]
+   },
+   {
+    "threshold": "the claim under audit, +0.0135",
+    "value": 0.0135,
+    "p": [
+     0.0032635031573375883,
+     0.09911730231143556,
+     0.14923917104446827
+    ]
+   },
+   {
+    "threshold": "survives a flat 1.0 bp spread",
+    "value": 0.009699270494077965,
+    "p": [
+     0.05085828767296885,
+     0.31154166438078346,
+     0.4289089072191953
+    ]
+   },
+   {
+    "threshold": "worth deploying, +0.0200",
+    "value": 0.02,
+    "p": [
+     2.403816507179357e-06,
+     0.0040677128778823235,
+     0.006012465064988648
+    ]
+   }
+  ],
+  "randomisation": {
+   "signflip_p": 0.14325,
+   "signflip_p95": 0.009033215979149788,
+   "boot_lo": -0.0052732589223682,
+   "boot_hi": 0.016810125548189628,
+   "boot_p_gt_0": 0.8505,
+   "placebo_net": -0.009619273555821857
+  },
+  "friction_band": 0.009699270494077965,
+  "friction_vs_edge": 1.2442609962916118,
+  "summary_pooled": {
+   "net_R": 0.0078,
+   "se": 0.00432,
+   "se_with_30pct_correlation_allowance": 0.00492,
+   "t": 1.58,
+   "panel": [
+    0.01125,
+    0.00709
+   ],
+   "etf": [
+    0.00576,
+    0.00544
+   ]
+  },
+  "summary_posterior": {
+   "priors": {
+    "sceptical": [
+     0.0,
+     0.005
+    ],
+    "neutral": [
+     0.0,
+     0.02
+    ],
+    "optimistic": [
+     0.0135,
+     0.01
+    ]
+   },
+   "P_gt_0": [
+    0.87,
+    0.938,
+    0.978
+   ],
+   "P_gt_00576_the_replication": [
+    0.304,
+    0.63,
+    0.762
+   ],
+   "P_gt_0135_the_claim": [
+    0.003,
+    0.099,
+    0.149
+   ],
+   "P_survives_flat_1bp": [
+    0.051,
+    0.312,
+    0.429
+   ],
+   "P_gt_0200_deployable": [
+    0.0,
+    0.004,
+    0.006
+   ]
+  },
+  "summary_randomisation": {
+   "sign_flip_p": 0.1432,
+   "sign_flip_p95": 0.00903,
+   "bootstrap_ci": [
+    -0.00527,
+    0.01681
+   ],
+   "bootstrap_P_gt_0": 0.85,
+   "placebo_direction_randomised": [
+    -0.00962,
+    -3.27
+   ],
+   "placebo_note": "randomising the direction leaves only the cost drag, at -0.00962 R and t -3.27, which is the measure of how much the rule has to overcome"
+  }
+ },
+ "06_economics_failure_verdict": {
+  "what": "what the edge would be worth if real, what best explains it if false, and the verdict",
+  "economics": [
+   {
+    "risk": 0.0025,
+    "annual_return": 0.06778737463262918,
+    "on_50k": 3389.368731631459,
+    "on_150k": 10168.106194894377
+   },
+   {
+    "risk": 0.005,
+    "annual_return": 0.13557474926525837,
+    "on_50k": 6778.737463262918,
+    "on_150k": 20336.212389788754
+   },
+   {
+    "risk": 0.0075,
+    "annual_return": 0.20336212389788752,
+    "on_50k": 10168.106194894375,
+    "on_150k": 30504.31858468313
+   },
+   {
+    "risk": 0.01,
+    "annual_return": 0.27114949853051673,
+    "on_50k": 13557.474926525836,
+    "on_150k": 40672.42477957751
+   }
+  ],
+  "payout": [
+   {
+    "risk": 0.0025,
+    "payout": 0.427,
+    "null": 0.352,
+    "ruin": 0.3983333333333333,
+    "lift": 0.07500000000000001,
+    "median_days": 56
+   },
+   {
+    "risk": 0.005,
+    "payout": 0.38533333333333336,
+    "null": 0.3446666666666667,
+    "ruin": 0.614,
+    "lift": 0.040666666666666684,
+    "median_days": 18
+   },
+   {
+    "risk": 0.01,
+    "payout": 0.23633333333333334,
+    "null": 0.22,
+    "ruin": 0.7636666666666667,
+    "lift": 0.01633333333333334,
+    "median_days": 6
+   }
+  ],
+  "failure_modes": [
+   {
+    "mode": "Spread understatement",
+    "explains_R": 0.009699270494077965,
+    "evidence": "13 of 15 ETFs and 22 of 28 panel instruments carry an ASSUMED 0.3312 bp. The pooled edge dies at 0.406 extra bp. A flat 1.0 bp gives -0.00394 R. The five-minute Roll estimator, calibrated against six one-second measurements, puts nine of fifteen above their own breakeven",
+    "rank": 1
+   },
+   {
+    "mode": "Era-specific effect, or thirty milestones of exposure",
+    "explains_R": 0.01234153899299941,
+    "evidence": "pre-2016, the era no milestone has examined, gives -0.00121 R at t -0.14. 2016 onward, the era examined thirty times, gives +0.01114 R at t +1.64. That is either a regime difference or the mark of a rule shaped by the data it was found in, and this audit cannot separate them",
+    "rank": 2
+   },
+   {
+    "mode": "Instrument composition",
+    "explains_R": 0.020720927170397765,
+    "evidence": "the four ETFs tracking markets the panel already trades give -0.00851 R; the eleven with no analogue give +0.01221 R. Dropping GDX alone moves the pooled edge to +0.00396 R",
+    "rank": 3
+   },
+   {
+    "mode": "Rule selection across P815 and P818",
+    "explains_R": null,
+    "evidence": "the 30-minute range, the 1.5x stop and the 1R target were chosen from a 9,450-cell grid. No out-of-sample test can undo that selection; only a sample chosen before the grid was run could, and none exists",
+    "rank": 4
+   },
+   {
+    "mode": "Intrabar resolution",
+    "explains_R": null,
+    "evidence": "five-minute bars cannot say whether the stop or the target came first. P828's conservative convention resolves ties against the trade and withholds the entry bar's favourable excursion, which costs the incumbent 0.00186 R. P809 studied the residual; it is bounded but not zero",
+    "rank": 5
+   }
+  ],
+  "summary_economics": {
+   "trades_per_session": 13.8,
+   "sessions_per_year": 252,
+   "annual_return_by_risk": {
+    "0.0025": 0.0678,
+    "0.005": 0.1356,
+    "0.0075": 0.2034,
+    "0.01": 0.2711
+   },
+   "on_50k_at_0.25pct": 3389,
+   "on_150k_at_0.25pct": 10168,
+   "payout_lift_by_risk": {
+    "0.0025": 0.075,
+    "0.005": 0.0407,
+    "0.01": 0.0163
+   },
+   "comparison": "the CFD panel's payout lift at the same risk was +23.00%; on the replication it is +7.50%, because the edge is 43% of the size"
+  },
+  "summary_failures": [
+   [
+    "Spread understatement",
+    0.0097,
+    "the leading candidate by a wide margin. The edge dies at 0.406 extra bp; a flat 1.0 bp gives -0.00394 R; 13 of 15 ETFs and 22 of 28 panel instruments carry an assumed 0.3312 bp"
+   ],
+   [
+    "Era-specific effect, or thirty milestones of exposure",
+    0.01234,
+    "pre-2016 gives -0.00121 R, 2016 onward +0.01114 R. A regime difference and an overfit leave the same fingerprint, and nothing here can separate them"
+   ],
+   [
+    "Instrument composition",
+    0.02072,
+    "the four ETFs duplicating panel markets give -0.00851 R, the eleven others +0.01221 R; dropping GDX alone takes the pooled edge to +0.00396 R"
+   ],
+   [
+    "Rule selection across P815 and P818",
+    null,
+    "the 30-minute range, the 1.5x stop and the 1R target came from a 9,450-cell grid. No out-of-sample test undoes that; only a sample chosen before the grid was run would, and none exists"
+   ],
+   [
+    "Intrabar resolution",
+    null,
+    "five-minute bars cannot order the stop and the target. P828's conservative convention costs the incumbent 0.00186 R; P809 bounded the residual but did not remove it"
+   ]
+  ],
+  "verdict": {
+   "choice": "B -- Evidence supports a possible edge but data is insufficient",
+   "confidence": {
+    "A_real_edge": 0.1,
+    "B_possible_insufficient": 0.7,
+    "C_favours_no_edge": 0.18,
+    "D_cannot_determine": 0.02
+   },
+   "why_not_A": "an edge of the audited size, +0.0135 R, has a posterior probability between 0.3% and 14.9%. The independent replication returns 43% of it, the minimum detectable effect at 80% power is LARGER than it, and no era or instrument cut reaches t = 2 except by multiplicity",
+   "why_not_C": "P(edge > 0) is 87% to 98% under every prior tried, the replication is positive, 10 of 15 instruments and 4 of 5 eras are positive, and the bootstrap puts P(>0) at 85%. The evidence does not favour zero",
+   "why_not_D": "a great deal can be determined. The sign is probably positive, the magnitude is probably half the claim, the binding uncertainty is friction rather than sampling, and the data required to settle it is quantified at a century of sessions. 'Cannot determine' would understate what was measured"
+  },
+  "answer": "Is the remaining +0.0135 R likely to be real? NOT AT THAT SIZE. A smaller positive edge probably is: the pooled estimate is +0.00780 R with a standard error of 0.00492, and P(edge > 0) runs 87% to 98%. But P(edge > 0.0135) is 0.3% to 14.9%, P(edge large enough to survive a one-basis-point spread) is 5% to 43%, and P(edge > 0.0200, the level worth deploying) is at most 0.6%. The binding uncertainty is not sampling -- it is friction. The edge dies at 0.406 extra basis points of spread, and the band of plausible spreads is 1.2 times the size of the edge itself.",
+  "next_experiment": {
+   "what": "measure the effective spread on the one-second tape for the instruments actually traded, not six of them",
+   "why": "the audit reduces to a single unmeasured quantity. Settling the edge statistically needs a century of sessions; settling the spread needs a data fetch. One of those is available this week",
+   "cost": "a fetch and a rerun of P823's estimator",
+   "decisiveness": "if the average effective spread is above about 0.74 bp the edge is gone and the programme has its answer. If it is below, the edge stands at roughly half the audited size and the question becomes whether half is worth deploying"
+  },
+  "rule_audited": {
+   "or_bars": 6,
+   "stop_mult": 1.5,
+   "target_r": 1.0,
+   "last_bar": 77,
+   "entry": "immediate",
+   "exclusions": [
+    "FX",
+    "FOMC days"
+   ]
+  },
+  "claim_audited": {
+   "edge_R": 0.0135,
+   "t": 1.06
+  }
+ }
+}

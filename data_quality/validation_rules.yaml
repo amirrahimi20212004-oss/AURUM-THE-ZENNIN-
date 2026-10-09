@@ -1,0 +1,143 @@
+# Machine-readable checks derived from the other catalogue files.
+# These belong at ingestion, not in research scripts: an artifact caught once
+# in a research script is caught once.
+version: 1
+updated: 2026-09-12
+
+rules:
+
+  - id: VR-001
+    name: tick_spread_pinned_fraction
+    derived_from: [VA-002, EC-001]
+    applies_to: {datasets: [commodity, index, fx], granularity: instrument-day}
+    check: >
+      Fraction of ticks inside a constant-spread run of >= 1000 consecutive
+      ticks.
+    thresholds:
+      warn: 0.05
+      reject_dynamic_statistics: 0.20
+    on_breach: >
+      Serve distributional statistics with a warning; REFUSE autocorrelation,
+      persistence, transition and dwell-time statistics for that instrument-day.
+    rationale: >
+      Observed values are bimodal in practice — pinned days read 100.00% and
+      live days 0.00%, with one transition day at 20.55%. Any threshold in
+      between separates them. 0.20 is set at the observed transition day so
+      that day is rejected too.
+
+  - id: VR-002
+    name: spread_density_gap
+    derived_from: [VA-001]
+    applies_to: {datasets: [commodity, index, fx], granularity: instrument-sample}
+    check: >
+      Longest run of empty bins in the spread histogram, binned at the
+      instrument's quote increment, between the 1st and 99th percentile.
+    thresholds:
+      reject: 10   # bins
+    on_breach: >
+      Quarantine the sample and locate the contiguous block responsible. A
+      continuously-quoted market has no zero-density band in its spread
+      distribution.
+    rationale: >
+      VA-001 produced a 90-bin empty run across 9.55M ticks. Ten bins is far
+      inside that and far outside anything a live quote process produces.
+
+  - id: VR-003
+    name: tick_duplicate_rows
+    derived_from: [VA-003]
+    applies_to: {datasets: all, granularity: export}
+    check: Row count minus count of distinct (ts, bid, ask).
+    thresholds:
+      warn: 0
+    on_breach: Deduplicate on (ts, bid, ask); record the count in the ingestion log.
+
+  - id: VR-004
+    name: export_truncation
+    derived_from: [KF-007]
+    applies_to: {datasets: all, granularity: export}
+    check: >
+      Returned row count == 2500000, OR max(ts) earlier than the requested end
+      by more than one bar.
+    thresholds:
+      reject: true
+    on_breach: >
+      Treat the export as partial. Re-request the remainder from max(ts)
+      forward; never record the requested range as covered.
+
+  - id: VR-005
+    name: coverage_holes
+    derived_from: [VA-004]
+    applies_to: {datasets: all, granularity: export}
+    check: Set difference between requested trading dates and dates returned.
+    thresholds:
+      warn: 1     # day
+      reject: 3   # consecutive days
+    on_breach: >
+      Record the hole. Every downstream series must be segmented at it, and no
+      difference, transition or forward value may be computed across it.
+
+  - id: VR-006
+    name: label_anchor_offset
+    derived_from: [KF-001]
+    applies_to: {granularity: corpus}
+    check: >
+      Every corpus must record its label_start_offset, and it must be >= 1 for
+      any corpus used in a correlational study.
+    thresholds:
+      reject: 0
+    on_breach: >
+      Refuse the corpus. An offset of 0 shares C_t between feature and label and
+      manufactures correlation from arithmetic.
+
+  - id: VR-007
+    name: cot_publication_date_join
+    derived_from: [KF-003]
+    applies_to: {granularity: corpus}
+    check: >
+      For every row carrying a COT attachment, assert
+      evaluation_time >= cot_release_date.
+    thresholds:
+      reject: 1   # any single violating row
+    on_breach: Refuse the corpus. Report the violating fraction.
+
+  - id: VR-008
+    name: orderflow_maker_side_semantics
+    derived_from: [SD-003]
+    applies_to: {venues: [coinbase], granularity: continuous}
+    check: >
+      Over a rolling window of trades, P(next price move is up | side == "sell")
+      must remain far above P(next price move is up | side == "buy").
+    thresholds:
+      expect_sell_uptick_rate_above: 0.80
+      expect_buy_uptick_rate_below: 0.20
+    on_breach: >
+      FAIL LOUDLY and halt order-flow ingestion. The venue has changed its
+      `side` semantics and every signed-volume quantity is now inverted.
+    rationale: >
+      Measured 94.3% and 7.5% respectively. The thresholds sit well inside those
+      margins but far outside the 50/50 a non-informative field would give.
+
+  - id: VR-009
+    name: magnitude_label_is_not_atr_normalised
+    derived_from: [KF-002]
+    applies_to: {granularity: study}
+    check: >
+      Any study reporting a relationship with the MAGNITUDE of a forward move
+      must use the raw move, not forward_return_atr.
+    thresholds:
+      reject: true
+    on_breach: >
+      Recompute against the raw move. Directional (signed) studies are exempt:
+      ATR is strictly positive and cannot flip a sign.
+
+  - id: VR-010
+    name: price_definition_declared
+    derived_from: [SD-001, SD-002]
+    applies_to: {granularity: series}
+    check: >
+      Every price series must declare whether it is bid, mid, ask or trade.
+    thresholds:
+      reject: undeclared
+    on_breach: >
+      Refuse the series. M83 spent a milestone attributing an effect to a
+      mechanism that a bid-only tape cannot produce.

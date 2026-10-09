@@ -1,0 +1,103 @@
+{
+ "preregistration": {
+  "hypothesis": "trailing 252d return sign predicts next 21d return sign",
+  "source": "Moskowitz/Ooi/Pedersen 2012; Hurst/Ooi/Pedersen 2017",
+  "lookback_days": 252,
+  "hold_days": 21,
+  "overlapping": false,
+  "rotations": 2000,
+  "alpha": 0.05,
+  "one_sided": true,
+  "multiplicity_correction": "none - a single pre-registered hypothesis",
+  "universe_source": "inherited from M105's census, not chosen here"
+ },
+ "instruments": 13,
+ "blocks": 2567,
+ "observed_mean_bps": 44.22,
+ "null_mean_bps": 27.58,
+ "null_sd_bps": 26.35,
+ "rotations_at_or_above": 461,
+ "empirical_p_one_sided": 0.2309,
+ "verdict": "NOT SUPPORTED",
+ "per_instrument": [
+  {
+   "symbol": "EUR/USD",
+   "blocks": 226,
+   "mean_bps": 8.4,
+   "long_share": 0.456
+  },
+  {
+   "symbol": "GBP/USD",
+   "blocks": 226,
+   "mean_bps": 0.9,
+   "long_share": 0.478
+  },
+  {
+   "symbol": "USD/JPY",
+   "blocks": 226,
+   "mean_bps": 7.8,
+   "long_share": 0.615
+  },
+  {
+   "symbol": "AUD/USD",
+   "blocks": 226,
+   "mean_bps": -15.9,
+   "long_share": 0.376
+  },
+  {
+   "symbol": "XAU/USD",
+   "blocks": 226,
+   "mean_bps": 46.8,
+   "long_share": 0.602
+  },
+  {
+   "symbol": "XAG/USD",
+   "blocks": 226,
+   "mean_bps": 1.9,
+   "long_share": 0.478
+  },
+  {
+   "symbol": "BTC/USD",
+   "blocks": 137,
+   "mean_bps": 301.4,
+   "long_share": 0.679
+  },
+  {
+   "symbol": "ETH/USD",
+   "blocks": 137,
+   "mean_bps": 143.0,
+   "long_share": 0.642
+  },
+  {
+   "symbol": "SPY",
+   "blocks": 187,
+   "mean_bps": 50.2,
+   "long_share": 0.877
+  },
+  {
+   "symbol": "QQQ",
+   "blocks": 188,
+   "mean_bps": 115.9,
+   "long_share": 0.894
+  },
+  {
+   "symbol": "TLT",
+   "blocks": 187,
+   "mean_bps": 21.2,
+   "long_share": 0.46
+  },
+  {
+   "symbol": "HYG",
+   "blocks": 188,
+   "mean_bps": 11.2,
+   "long_share": 0.564
+  },
+  {
+   "symbol": "GLD",
+   "blocks": 187,
+   "mean_bps": 21.9,
+   "long_share": 0.626
+  }
+ ],
+ "seconds": 10.7
+}

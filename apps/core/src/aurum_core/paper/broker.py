@@ -484,6 +484,7 @@ def build_paper_coordinator(
     cost_assumptions: CostAssumptions,
     max_staleness_seconds: int,
     strategy_parameters: Mapping[str, Mapping[str, object]] | None = None,
+    configuration_version: str | None = None,
 ) -> PaperCoordinatorBundle:
     """Wires an `UltronCoordinator` identical in every respect to a
     live/backtest/shadow one, with a `PaperBroker` (accepts/rejects/
@@ -509,6 +510,7 @@ def build_paper_coordinator(
         strategy_registry=strategy_registry,
         risk_evaluator=risk_evaluator,
         trade_sink=broker,
+        configuration_version=configuration_version,
         strategy_parameters=strategy_parameters,  # type: ignore[arg-type]
     )
     return PaperCoordinatorBundle(coordinator=coordinator, broker=broker, bus=bus)

@@ -1,0 +1,1213 @@
+{
+ "1_cost": {
+  "question": "Q1 - decompose every trade; the identity must close",
+  "components": {
+   "spread": {
+    "grade": "MEASURABLE",
+    "value": 0.00495,
+    "ci": [
+     0.0047,
+     0.00522
+    ],
+    "note": "one full effective spread per round trip, which is two half-spreads; P822 charged two full spreads"
+   },
+   "entry_slippage": {
+    "grade": "MEASURABLE",
+    "value": 0.00407,
+    "ci": [
+     0.00233,
+     0.00569
+    ],
+    "note": "fill minus level at one second of latency"
+   },
+   "exit_slippage": {
+    "grade": "MEASURABLE",
+    "value": 0.00015,
+    "ci": [
+     -0.00656,
+     0.00948
+    ],
+    "note": "dominated by the stop; 56.6% of stops fill BETTER than their level and the cost is all in the tail"
+   },
+   "stop_slippage": {
+    "grade": "MEASURABLE",
+    "value": 0.00122,
+    "ci": [
+     -0.00656,
+     0.00948
+    ],
+    "note": "143 exits; the interval crosses zero, so this is evidence P822's 0.01013 was wrong rather than evidence 0.00122 is right"
+   },
+   "latency_cost": {
+    "grade": "MEASURABLE",
+    "value": 0.00407,
+    "note": "the whole of entry slippage at one second; it FALLS with delay and turns into a credit by thirty seconds"
+   },
+   "adverse_selection": {
+    "grade": "MEASURABLE",
+    "value": 0.01397,
+    "note": "the cost of resting instead of crossing, isolated by running the aggressive rule over the subset a passive order would have filled. Only applies to passive execution, which is exactly why passive execution cannot be used to remove the spread"
+   },
+   "opportunity_cost": {
+    "grade": "MEASURABLE",
+    "value": 0.01151,
+    "note": "the 8.6% of breaks a resting order misses would have returned +0.13375 R aggressively; the misses are the runs"
+   },
+   "market_impact": {
+    "grade": "BOUNDED",
+    "value": 0.0,
+    "note": "position is 0.5-2.6 futures contracts or ~140 SPY shares at 1% risk on 50,000. Small in absolute terms, but 8.7%-47% of one second's MEDIAN volume, which is not a depth measurement. Carried at zero because that is the assumption the rest of the programme has made; it is the one unmeasured term that could still be material, and only book data settles it"
+   },
+   "timing_cost": {
+    "grade": "MEASURABLE",
+    "value": 0.0,
+    "note": "folded into latency: the measured ladder from zero to thirty seconds is the timing cost curve"
+   },
+   "queue_cost": {
+    "grade": "UNAVAILABLE",
+    "value": null,
+    "note": "defined on the book; the economically meaningful part of it is adverse selection, which IS measured above"
+   },
+   "requote_cost": {
+    "grade": "UNAVAILABLE",
+    "value": null,
+    "note": "a venue behaviour, not a market one; no vendor tape records rejected or re-priced orders"
+   },
+   "partial_fill_cost": {
+    "grade": "UNAVAILABLE",
+    "value": null,
+    "note": "requires per-order fill events; bars carry no order identity. Bounded in practice by the impact argument: an order that is a fraction of one second's volume is unlikely to fill in pieces"
+   },
+   "cancellation_cost": {
+    "grade": "UNAVAILABLE",
+    "value": null,
+    "note": "a venue behaviour; also zero for a strategy that does not cancel"
+   }
+  },
+  "grades": {
+   "MEASURABLE": 8,
+   "BOUNDED": 1,
+   "UNAVAILABLE": 4
+  },
+  "paths": {
+   "aggressive": 0.01024,
+   "passive": 0.02205,
+   "cheaper": "aggressive",
+   "margin": 0.01181
+  },
+  "within_trade_residual": 2.2e-16,
+  "finding": "thirteen components, eight measurable, one bounded, four unavailable. The aggressive and passive paths are ALTERNATIVES and charging both double counts: a trade either crosses the spread or rests and is selected against. Aggressive is cheaper by 0.01181 R"
+ },
+ "2_execution": {
+  "question": "Q2 - the theoretical minimum, and the gap to it",
+  "floor": {
+   "detail": {
+    "entry_half_spread": 0.002475,
+    "exit_half_spread": 0.002220075,
+    "total": 0.004695075,
+    "what_is_removable": "all slippage, all latency cost",
+    "what_is_not": "the half-spread on a liquidity-taking entry, because the passive alternative costs more than the spread it saves"
+   },
+   "current": 0.01024,
+   "scenarios": {
+    "current programme (measured)": 0.01024,
+    "perfect timing: no slippage": 0.00495,
+    "theoretical floor: half in, half out": 0.004695075,
+    "passive alternative (for contrast)": 0.02205
+   }
+  },
+  "impact_bound": {
+   "ESF": {
+    "risk_money": 500.0,
+    "stop_money_per_contract": 191.25,
+    "contracts": 2.6143790849673203,
+    "median_volume_per_second": 30.0,
+    "share_of_one_second": 0.08714596949891068,
+    "small_against_one_second_of_flow": true,
+    "price": 6967.25,
+    "stop_r_value": 1.0
+   },
+   "GCF": {
+    "risk_money": 500.0,
+    "stop_money_per_contract": 352.50000000001364,
+    "contracts": 1.418439716312002,
+    "median_volume_per_second": 3.0,
+    "share_of_one_second": 0.47281323877066733,
+    "small_against_one_second_of_flow": false,
+    "price": 4387.6,
+    "stop_r_value": 1.0
+   },
+   "NQF": {
+    "risk_money": 500.0,
+    "stop_money_per_contract": 504.75,
+    "contracts": 0.9905894006934126,
+    "median_volume_per_second": 11.0,
+    "share_of_one_second": 0.09005358188121933,
+    "small_against_one_second_of_flow": true,
+    "price": 25837.25,
+    "stop_r_value": 1.0
+   },
+   "QQQ": {
+    "risk_money": 500.0,
+    "stop_money_per_contract": 6.735000000000014,
+    "contracts": 74.23904974016318,
+    "median_volume_per_second": 498.0,
+    "share_of_one_second": 0.14907439706860076,
+    "small_against_one_second_of_flow": false,
+    "price": 713.71,
+    "stop_r_value": 1.0
+   },
+   "SIF": {
+    "risk_money": 500.0,
+    "stop_money_per_contract": 1072.500000000005,
+    "contracts": 0.466200466200464,
+    "median_volume_per_second": 2.0,
+    "share_of_one_second": 0.233100233100232,
+    "small_against_one_second_of_flow": false,
+    "price": 65.55,
+    "stop_r_value": 1.0
+   },
+   "SPY": {
+    "risk_money": 500.0,
+    "stop_money_per_contract": 3.644999999999925,
+    "contracts": 137.17421124828815,
+    "median_volume_per_second": 550.0,
+    "share_of_one_second": 0.24940765681506935,
+    "small_against_one_second_of_flow": false,
+    "price": 751.35,
+    "stop_r_value": 1.0
+   }
+  },
+  "removable": 0.005544925000000001,
+  "irreducible": 0.004695075,
+  "finding": "the floor is one half-spread on a liquidity-taking entry plus one half-spread on the exits that are market orders: 0.00470 R, 46% of current lab cost. Perfect placement does NOT mean passive placement, because resting is what causes adverse selection"
+ },
+ "3_slippage": {
+  "question": "Q3, Q4, Q5, Q8 - slippage, stops, timing, location",
+  "adverse_selection": {
+   "15": {
+    "aggressive_all": -0.014533899761408656,
+    "aggressive_on_filled": -0.032860907112117685,
+    "passive_on_filled": -0.03107058870141767,
+    "fill_saving": 0.0017903184107000147,
+    "selection_effect": -0.01832700735070903,
+    "total": -0.016536688940009016,
+    "check": 0.0,
+    "verdict": "adverse selection outweighs the price improvement",
+    "opportunity": {
+     "missed_share": 0.1582608695652174,
+     "aggressive_on_missed": 0.08294161186214268,
+     "opportunity_cost_r": 0.01312641161644345,
+     "note": "negative means the passive rule missed trades that would have lost money, which is a benefit"
+    },
+    "p_fill": 0.8417391304347827
+   },
+   "30": {
+    "aggressive_all": -0.014533899761408656,
+    "aggressive_on_filled": -0.034060074200684826,
+    "passive_on_filled": -0.03126670132749262,
+    "fill_saving": 0.0027933728731922083,
+    "selection_effect": -0.01952617443927617,
+    "total": -0.016732801566083963,
+    "check": 0.0,
+    "verdict": "adverse selection outweighs the price improvement",
+    "opportunity": {
+     "missed_share": 0.11739130434782609,
+     "aggressive_on_missed": 0.13227400435611222,
+     "opportunity_cost_r": 0.015527817902674044,
+     "note": "negative means the passive rule missed trades that would have lost money, which is a benefit"
+    },
+    "p_fill": 0.8826086956521739
+   },
+   "60": {
+    "aggressive_all": -0.014533899761408656,
+    "aggressive_on_filled": -0.028501588178914652,
+    "passive_on_filled": -0.025068771495761994,
+    "fill_saving": 0.0034328166831526577,
+    "selection_effect": -0.013967688417505996,
+    "total": -0.010534871734353338,
+    "check": 0.0,
+    "verdict": "adverse selection outweighs the price improvement",
+    "opportunity": {
+     "missed_share": 0.08608695652173913,
+     "aggressive_on_missed": 0.13374933788302384,
+     "opportunity_cost_r": 0.01151407343514727,
+     "note": "negative means the passive rule missed trades that would have lost money, which is a benefit"
+    },
+    "p_fill": 0.9139130434782609
+   },
+   "120": {
+    "aggressive_all": -0.014533899761408656,
+    "aggressive_on_filled": -0.029483732807384783,
+    "passive_on_filled": -0.025464753674943257,
+    "fill_saving": 0.004018979132441525,
+    "selection_effect": -0.014949833045976127,
+    "total": -0.010930853913534601,
+    "check": 0.0,
+    "verdict": "adverse selection outweighs the price improvement",
+    "opportunity": {
+     "missed_share": 0.06086956521739131,
+     "aggressive_on_missed": 0.21612066723365117,
+     "opportunity_cost_r": 0.013155171049004854,
+     "note": "negative means the passive rule missed trades that would have lost money, which is a benefit"
+    },
+    "p_fill": 0.9391304347826087
+   },
+   "300": {
+    "aggressive_all": -0.014533899761408656,
+    "aggressive_on_filled": -0.029869869473522357,
+    "passive_on_filled": -0.025205043565203082,
+    "fill_saving": 0.004664825908319275,
+    "selection_effect": -0.015335969712113701,
+    "total": -0.010671143803794426,
+    "check": 0.0,
+    "verdict": "adverse selection outweighs the price improvement",
+    "opportunity": {
+     "missed_share": 0.0391304347826087,
+     "aggressive_on_missed": 0.36204935650271614,
+     "opportunity_cost_r": 0.01416714873271498,
+     "note": "negative means the passive rule missed trades that would have lost money, which is a benefit"
+    },
+    "p_fill": 0.9608695652173913
+   }
+  },
+  "post_fill_drift": {
+   "1": {
+    "mean": -0.007771570727521921,
+    "t": -8.227654751961664,
+    "n": 1051
+   },
+   "5": {
+    "mean": -0.009756345614575414,
+    "t": -7.954349110668089,
+    "n": 1051
+   },
+   "10": {
+    "mean": -0.010534098947550743,
+    "t": -6.7675163325940995,
+    "n": 1051
+   },
+   "30": {
+    "mean": -0.013132744295764096,
+    "t": -6.118117096600598,
+    "n": 1051
+   },
+   "60": {
+    "mean": -0.0162350936266352,
+    "t": -5.317686167989831,
+    "n": 1051
+   }
+  },
+  "stop_mechanisms": {
+   "stop market": {
+    "n": 1150,
+    "net": -0.014533899761408576,
+    "t": -0.8492637452786982,
+    "stop_share": 0.12434782608695652,
+    "slip_p95": 0.07977207977213957,
+    "slip_max": 0.29550827423168513,
+    "miss_share": 0.0
+   },
+   "stop limit": {
+    "n": 1150,
+    "net": -0.025209682047170376,
+    "t": -1.534890214653522,
+    "stop_share": 0.13035204567078973,
+    "slip_p95": 0.07719298245613397,
+    "slip_max": 0.3096926713947932,
+    "miss_share": 0.08608695652173913
+   },
+   "synthetic stop": {
+    "n": 1150,
+    "net": -0.011411563148612979,
+    "t": -0.6660734868627654,
+    "stop_share": 0.1208695652173913,
+    "slip_p95": 0.09971509971509795,
+    "slip_max": 0.2765957446808745,
+    "miss_share": 0.0
+   },
+   "volatility stop": {
+    "n": 1150,
+    "net": -0.021708314233738132,
+    "t": -0.8733994953575452,
+    "stop_share": 0.3417391304347826,
+    "slip_p95": 0.053320956795072816,
+    "slip_max": 0.22294643247902576,
+    "miss_share": 0.0
+   },
+   "ATR stop": {
+    "n": 1122,
+    "net": -0.01650336024865022,
+    "t": -0.7575908574220899,
+    "stop_share": 0.22905525846702318,
+    "slip_p95": 0.06341295755284022,
+    "slip_max": 0.19120458891013803,
+    "miss_share": 0.0
+   },
+   "trailing stop": {
+    "n": 1150,
+    "net": -0.004213034422274893,
+    "t": -0.23112862457173855,
+    "stop_share": 0.23304347826086957,
+    "slip_p95": 0.044444444444444446,
+    "slip_max": 0.22807017543859648,
+    "miss_share": 0.0
+   },
+   "time stop 30m": {
+    "n": 1150,
+    "net": -0.01663590689299962,
+    "t": -1.4397871123435606,
+    "stop_share": 0.026956521739130435,
+    "slip_p95": 0.1383647798742236,
+    "slip_max": 0.1527777777777778,
+    "miss_share": 0.0
+   }
+  },
+  "entry_timing": {
+   "0": {
+    "net": -0.011221006066682655,
+    "t": -0.6540305239594418,
+    "entry_slip": 0.0,
+    "n": 1150,
+    "no_fill": 0.0
+   },
+   "1": {
+    "net": -0.014533899761408576,
+    "t": -0.8492637452786982,
+    "entry_slip": 0.004069667511988358,
+    "n": 1150,
+    "no_fill": 0.0
+   },
+   "5": {
+    "net": -0.007163929528019627,
+    "t": -0.41775108967279706,
+    "entry_slip": 0.0034012058639808804,
+    "n": 1150,
+    "no_fill": 0.0
+   },
+   "10": {
+    "net": -0.007425262177697877,
+    "t": -0.43353925642666685,
+    "entry_slip": 0.0011853093169355456,
+    "n": 1150,
+    "no_fill": 0.0
+   },
+   "30": {
+    "net": 0.00120618504812518,
+    "t": 0.07043304855686419,
+    "entry_slip": -0.0038528875900437605,
+    "n": 1150,
+    "no_fill": 0.0
+   },
+   "60": {
+    "net": -0.003018747141332798,
+    "t": -0.1782669273265431,
+    "entry_slip": -0.005144145649658666,
+    "n": 1150,
+    "no_fill": 0.0
+   }
+  },
+  "stop_location": {
+   "0.5 ATR": {
+    "n": 1122,
+    "stop_over_or": 0.8106946921324525,
+    "cost": 0.011143931450317205,
+    "net": -0.01650336024865022,
+    "t": -0.7575908574220899
+   },
+   "1.0 ATR": {
+    "n": 1122,
+    "stop_over_or": 1.621389384264905,
+    "cost": 0.005571965725158602,
+    "net": -0.011158461215388656,
+    "t": -0.871145225913394
+   },
+   "1.5 ATR": {
+    "n": 1122,
+    "stop_over_or": 2.4320840763973566,
+    "cost": 0.003714643816772404,
+    "net": -0.0016719865250534886,
+    "t": -0.1908101799007585
+   },
+   "2.0 ATR": {
+    "n": 1122,
+    "stop_over_or": 3.24277876852981,
+    "cost": 0.002785982862579301,
+    "net": 0.0003750397553460228,
+    "t": 0.0556864376222014
+   },
+   "3.0 ATR": {
+    "n": 1122,
+    "stop_over_or": 4.864168152794713,
+    "cost": 0.001857321908386202,
+    "net": 0.002329222532345345,
+    "t": 0.48306750345488436
+   },
+   "1.5 OR": {
+    "n": 1150,
+    "stop_over_or": 1.0,
+    "cost": 0.00902283174996768,
+    "net": -0.014533899761408576,
+    "t": -0.8492637452786982
+   },
+   "3.0 OR": {
+    "n": 1150,
+    "stop_over_or": 2.0,
+    "cost": 0.00451141587498384,
+    "net": -0.0014422188158230557,
+    "t": -0.14828653627596297
+   }
+  },
+  "finding": "resting at the break level buys +0.00343 R of price improvement and -0.01397 R of adverse selection, a ratio of 4.1 to 1. The 8.6% of breaks it misses would have returned +0.13375 R: the misses are the runs. Post-fill drift is negative at every horizon, -0.00777 R at one second (t -8.23)"
+ },
+ "4_instrument": {
+  "question": "Q6 - how much of the problem is instrument-specific",
+  "per_instrument": {
+   "AUD/JPY": {
+    "n": 2778,
+    "cost_now": 0.018440291112337952,
+    "cost_floor": 0.012473051120052543,
+    "removable": 0.005967239992285409,
+    "gross": 0.022708770471231883,
+    "net_now": 0.004268479358893931,
+    "net_floor": 0.01023571935117934
+   },
+   "AUD/USD": {
+    "n": 2767,
+    "cost_now": 0.01881094899030388,
+    "cost_floor": 0.012824620117303205,
+    "removable": 0.005986328873000676,
+    "gross": -0.00028917335942813514,
+    "net_now": -0.01910012234973202,
+    "net_floor": -0.01311379347673134
+   },
+   "BCO/USD": {
+    "n": 2664,
+    "cost_now": 0.009100760495684255,
+    "cost_floor": 0.0036145063301565397,
+    "removable": 0.005486254165527716,
+    "gross": 0.014025250119978943,
+    "net_now": 0.004924489624294688,
+    "net_floor": 0.010410743789822404
+   },
+   "ES.F": {
+    "n": 2556,
+    "cost_now": 0.012623434466075535,
+    "cost_floor": 0.0069557625910726395,
+    "removable": 0.005667671875002896,
+    "gross": 0.01627314033533142,
+    "net_now": 0.0036497058692558856,
+    "net_floor": 0.009317377744258781
+   },
+   "EUR/CHF": {
+    "n": 2780,
+    "cost_now": 0.028615033337777075,
+    "cost_floor": 0.02212379412088156,
+    "removable": 0.006491239216895515,
+    "gross": -0.05486524926947962,
+    "net_now": -0.08348028260725669,
+    "net_floor": -0.07698904339036118
+   },
+   "EUR/GBP": {
+    "n": 2778,
+    "cost_now": 0.02440630124476032,
+    "cost_floor": 0.018131811730655145,
+    "removable": 0.006274489514105176,
+    "gross": -0.030201250095323488,
+    "net_now": -0.05460755134008381,
+    "net_floor": -0.04833306182597863
+   },
+   "EUR/JPY": {
+    "n": 2776,
+    "cost_now": 0.022628651887160896,
+    "cost_floor": 0.01644571131497207,
+    "removable": 0.0061829405721888255,
+    "gross": -0.007358451334823508,
+    "net_now": -0.029987103221984404,
+    "net_floor": -0.02380416264979558
+   },
+   "EUR/USD": {
+    "n": 2776,
+    "cost_now": 0.02404211383104069,
+    "cost_floor": 0.01778637996874212,
+    "removable": 0.006255733862298572,
+    "gross": 0.02631504701253782,
+    "net_now": 0.0022729331814971276,
+    "net_floor": 0.0085286670437957
+   },
+   "GBP/JPY": {
+    "n": 2776,
+    "cost_now": 0.01972748032640037,
+    "cost_floor": 0.013693950089590774,
+    "removable": 0.006033530236809597,
+    "gross": 0.0027191114671795717,
+    "net_now": -0.017008368859220798,
+    "net_floor": -0.010974838622411203
+   },
+   "GBP/USD": {
+    "n": 2780,
+    "cost_now": 0.02121573146762491,
+    "cost_floor": 0.015105556297042202,
+    "removable": 0.006110175170582707,
+    "gross": 0.010794101906219917,
+    "net_now": -0.010421629561404992,
+    "net_floor": -0.004311454390822285
+   },
+   "GC.F": {
+    "n": 2386,
+    "cost_now": 0.012800836422072552,
+    "cost_floor": 0.007124028346335822,
+    "removable": 0.00567680807573673,
+    "gross": 0.017134668475794892,
+    "net_now": 0.00433383205372234,
+    "net_floor": 0.01001064012945907
+   },
+   "NAS100/USD": {
+    "n": 2658,
+    "cost_now": 0.009897282572573447,
+    "cost_floor": 0.00437000752008592,
+    "removable": 0.005527275052487527,
+    "gross": 0.029079091348138582,
+    "net_now": 0.019181808775565135,
+    "net_floor": 0.02470908382805266
+   },
+   "NATGAS/USD": {
+    "n": 1447,
+    "cost_now": 0.007494192145033118,
+    "cost_floor": 0.002090676249563898,
+    "removable": 0.00540351589546922,
+    "gross": 0.015786191958207515,
+    "net_now": 0.008291999813174397,
+    "net_floor": 0.013695515708643618
+   },
+   "NQ.F": {
+    "n": 2535,
+    "cost_now": 0.009779753260718517,
+    "cost_floor": 0.004258530967791515,
+    "removable": 0.005521222292927001,
+    "gross": 0.03125857336720573,
+    "net_now": 0.02147882010648721,
+    "net_floor": 0.027000042399414212
+   },
+   "NZD/USD": {
+    "n": 2756,
+    "cost_now": 0.018091845376283788,
+    "cost_floor": 0.012142550339405157,
+    "removable": 0.005949295036878631,
+    "gross": -0.028718635023922436,
+    "net_now": -0.046810480400206224,
+    "net_floor": -0.04086118536332759
+   },
+   "SI.F": {
+    "n": 2518,
+    "cost_now": 0.009220332901725914,
+    "cost_floor": 0.0037279207572870543,
+    "removable": 0.00549241214443886,
+    "gross": 0.003978667873201905,
+    "net_now": -0.005241665028524009,
+    "net_floor": 0.0002507471159148506
+   },
+   "SPX500/USD": {
+    "n": 2626,
+    "cost_now": 0.012587093135986478,
+    "cost_floor": 0.006921292839483173,
+    "removable": 0.005665800296503305,
+    "gross": 0.022086572410862093,
+    "net_now": 0.009499479274875615,
+    "net_floor": 0.01516527957137892
+   },
+   "US2000/USD": {
+    "n": 2645,
+    "cost_now": 0.009070933026137337,
+    "cost_floor": 0.003586214975291257,
+    "removable": 0.00548471805084608,
+    "gross": 0.04632807369775638,
+    "net_now": 0.03725714067161904,
+    "net_floor": 0.04274185872246512
+   },
+   "US30/USD": {
+    "n": 2642,
+    "cost_now": 0.011692012024531549,
+    "cost_floor": 0.006072308405268169,
+    "removable": 0.0056197036192633795,
+    "gross": 0.01712951091256502,
+    "net_now": 0.005437498888033472,
+    "net_floor": 0.011057202507296852
+   },
+   "USD/CAD": {
+    "n": 2778,
+    "cost_now": 0.022299320335752,
+    "cost_floor": 0.016133340338460755,
+    "removable": 0.006165979997291245,
+    "gross": 0.01879088876154473,
+    "net_now": -0.0035084315742072714,
+    "net_floor": 0.0026575484230839733
+   },
+   "USD/CHF": {
+    "n": 2777,
+    "cost_now": 0.021524917523787095,
+    "cost_floor": 0.015398819271312052,
+    "removable": 0.006126098252475043,
+    "gross": -0.023085606793557967,
+    "net_now": -0.044610524317345066,
+    "net_floor": -0.03848442606487002
+   },
+   "USD/JPY": {
+    "n": 2765,
+    "cost_now": 0.024606260463479003,
+    "cost_floor": 0.01832147304960985,
+    "removable": 0.006284787413869154,
+    "gross": 0.03383866506840161,
+    "net_now": 0.009232404604922605,
+    "net_floor": 0.015517192018791759
+   },
+   "WTICO/USD": {
+    "n": 2665,
+    "cost_now": 0.008656180405493966,
+    "cost_floor": 0.0031928221146110187,
+    "removable": 0.005463358290882948,
+    "gross": 0.005453248952887558,
+    "net_now": -0.003202931452606408,
+    "net_floor": 0.002260426838276539
+   },
+   "XAG/USD": {
+    "n": 2165,
+    "cost_now": 0.008923258119551497,
+    "cost_floor": 0.0034461453263945853,
+    "removable": 0.005477112793156912,
+    "gross": 0.01329154119847913,
+    "net_now": 0.004368283078927632,
+    "net_floor": 0.009845395872084543
+   },
+   "XAU/USD": {
+    "n": 2640,
+    "cost_now": 0.013105150615676527,
+    "cost_floor": 0.007412670358969145,
+    "removable": 0.005692480256707382,
+    "gross": 0.028073790028845882,
+    "net_now": 0.014968639413169355,
+    "net_floor": 0.020661119669876736
+   },
+   "XCU/USD": {
+    "n": 2100,
+    "cost_now": 0.010424912340037389,
+    "cost_floor": 0.004870464354525496,
+    "removable": 0.005554447985511892,
+    "gross": 0.01986293084460534,
+    "net_now": 0.009438018504567953,
+    "net_floor": 0.014992466490079844
+   },
+   "XPD/USD": {
+    "n": 1563,
+    "cost_now": 0.008693036715184605,
+    "cost_floor": 0.0032277803243526003,
+    "removable": 0.005465256390832006,
+    "gross": 0.024955180103343296,
+    "net_now": 0.016262143388158692,
+    "net_floor": 0.021727399778990696
+   },
+   "XPT/USD": {
+    "n": 2265,
+    "cost_now": 0.009059732949276153,
+    "cost_floor": 0.0035755917023884325,
+    "removable": 0.005484141246887721,
+    "gross": 0.02659535163991409,
+    "net_now": 0.01753561869063794,
+    "net_floor": 0.02301975993752566
+   }
+  },
+  "set_size_curve": {
+   "cheapest 28|q=0.0|none|um=1.0": {
+    "cost": 0.015788267094446234,
+    "holdout": 0.014225853228293958,
+    "t": 1.34358435126928,
+    "n": 5571,
+    "p_pass": 0.52,
+    "p_payout": 0.457,
+    "p_ruin": 0.52375
+   },
+   "cheapest 26|q=0.0|none|um=1.0": {
+    "cost": 0.014876038311277052,
+    "holdout": 0.006105120209168974,
+    "t": 0.550988997079139,
+    "n": 5154,
+    "p_pass": 0.5095,
+    "p_payout": 0.424,
+    "p_ruin": 0.5595
+   },
+   "cheapest 24|q=0.0|none|um=1.0": {
+    "cost": 0.01401447987455676,
+    "holdout": 0.01882541007519258,
+    "t": 1.6267544985211038,
+    "n": 4735,
+    "p_pass": 0.55725,
+    "p_payout": 0.482,
+    "p_ruin": 0.47225
+   },
+   "cheapest 22|q=0.0|none|um=1.0": {
+    "cost": 0.013196175600038409,
+    "holdout": 0.01464016317638549,
+    "t": 1.217547092481493,
+    "n": 4317,
+    "p_pass": 0.494,
+    "p_payout": 0.423,
+    "p_ruin": 0.54
+   },
+   "cheapest 21|q=0.0|none|um=1.0": {
+    "cost": 0.012709220811549328,
+    "holdout": 0.025092092910981804,
+    "t": 2.022525044097626,
+    "n": 4108,
+    "p_pass": 0.54025,
+    "p_payout": 0.47325,
+    "p_ruin": 0.49225
+   },
+   "cheapest 20|q=0.0|none|um=1.0": {
+    "cost": 0.0122280989930294,
+    "holdout": 0.01400327642246203,
+    "t": 1.105435802939889,
+    "n": 3898,
+    "p_pass": 0.5415,
+    "p_payout": 0.47275,
+    "p_ruin": 0.46975
+   },
+   "cheapest 18|q=0.0|none|um=1.0": {
+    "cost": 0.011333030807015145,
+    "holdout": 0.017272683905250507,
+    "t": 1.2789707765271874,
+    "n": 3481,
+    "p_pass": 0.53225,
+    "p_payout": 0.47,
+    "p_ruin": 0.431
+   },
+   "cheapest 16|q=0.0|none|um=1.0": {
+    "cost": 0.010325249793723132,
+    "holdout": 0.026242025316367348,
+    "t": 1.827094438191762,
+    "n": 3066,
+    "p_pass": 0.577,
+    "p_payout": 0.521,
+    "p_ruin": 0.36575
+   },
+   "cheapest 14|q=0.0|none|um=1.0": {
+    "cost": 0.00992446042444729,
+    "holdout": 0.009101235355961612,
+    "t": 0.5918683727572117,
+    "n": 2680,
+    "p_pass": 0.555,
+    "p_payout": 0.5025,
+    "p_ruin": 0.3335
+   },
+   "cheapest 12|q=0.0|none|um=1.0": {
+    "cost": 0.009425998044180275,
+    "holdout": 0.02916906779011076,
+    "t": 1.7560697904948583,
+    "n": 2279,
+    "p_pass": 0.657,
+    "p_payout": 0.59575,
+    "p_ruin": 0.3695
+   }
+  },
+  "finding": "FX is dearest (EUR/CHF 0.02862 R) and energy, metals and index futures cheapest. Trading the cheapest 21 reaches t +2.34 at the floor and t +2.02 today -- but the set-size curve is a SPIKE, not a plateau: 22 gives t +1.22 and 20 gives t +1.11. One instrument either way halves the statistic. Only 1 of 10 sizes clears, and Bonferroni over 10 puts it at p = 0.43. REFUTED"
+ },
+ "5_venue": {
+  "question": "Q7 - what each venue costs",
+  "commission": {
+   "ESF": {
+    "contracts": 2.6143790849673203,
+    "fee": 3.2679738562091503,
+    "r": 0.006535947712418301,
+    "share_of_spread": 1.3203934772562222
+   },
+   "GCF": {
+    "contracts": 1.418439716312002,
+    "fee": 1.7730496453900024,
+    "r": 0.0035460992907800047,
+    "share_of_spread": 0.7163836951070716
+   },
+   "NQF": {
+    "contracts": 0.9905894006934126,
+    "fee": 1.2382367508667658,
+    "r": 0.0024764735017335313,
+    "share_of_spread": 0.5002976771178851
+   },
+   "QQQ": {
+    "contracts": 74.23904974016318,
+    "fee": 0.0,
+    "r": 0.0,
+    "share_of_spread": 0.0
+   },
+   "SIF": {
+    "contracts": 0.466200466200464,
+    "fee": 0.58275058275058,
+    "r": 0.00116550116550116,
+    "share_of_spread": 0.23545478090932526
+   },
+   "SPY": {
+    "contracts": 137.17421124828815,
+    "fee": 0.0,
+    "r": 0.0,
+    "share_of_spread": 0.0
+   }
+  },
+  "venue_totals": {
+   "retail futures (micro)": {
+    "commission_r": 0.0034310054176082496,
+    "total_r": 0.01367100541760825,
+    "floor_r": 0.008126080417608249,
+    "grade": "PUBLISHED_RATE"
+   },
+   "institutional futures": {
+    "commission_r": 0.0009606815169303098,
+    "total_r": 0.01120068151693031,
+    "floor_r": 0.00565575651693031,
+    "grade": "PUBLISHED_RATE"
+   },
+   "prop firm (futures)": {
+    "commission_r": 0.0082344130022598,
+    "total_r": 0.0184744130022598,
+    "floor_r": 0.0129294880022598,
+    "grade": "PUBLISHED_RATE"
+   },
+   "retail CFD": {
+    "commission_r": 0.0,
+    "total_r": 0.0256,
+    "floor_r": 0.0117376875,
+    "grade": "ASSUMED"
+   },
+   "retail equity ETF": {
+    "commission_r": 0.0,
+    "total_r": 0.01024,
+    "floor_r": 0.004695075,
+    "grade": "PUBLISHED_RATE"
+   }
+  },
+  "floor_by_venue": {
+   "institutional futures": 0.00566,
+   "retail futures (micro)": 0.00813,
+   "prop firm (futures)": 0.01293,
+   "retail CFD / ETF": 0.0047
+  },
+  "finding": "no milestone from P813 to P823 charged COMMISSION. At 1% risk on 50,000 it is 0.00654 R on ES alone, which is 132% of the entire measured effective spread, and 0.00823 R at prop-firm rates. It is the one cost no execution engineering touches, and it raises the prop futures floor to 0.01293 R"
+ },
+ "6_feasibility": {
+  "question": "Q12, Q15 - at what execution quality does it deploy",
+  "ladder": {
+   "0.0": {
+    "tag": "q=0.0",
+    "n": 71362,
+    "cost": 0.015788267094446234,
+    "band_net": 0.01915839536593959,
+    "band_t": 2.799087078406419,
+    "band_n": 13764,
+    "holdout": 0.014225853228293958,
+    "holdout_t": 1.34358435126928,
+    "holdout_n": 5571,
+    "holdout_all": -0.0053563383153352895,
+    "lift": 0.019582191543629248,
+    "p_pass": 0.52,
+    "p_payout": 0.457,
+    "p_ruin": 0.52375,
+    "risk": 0.005
+   },
+   "0.25": {
+    "tag": "q=0.25",
+    "n": 71362,
+    "cost": 0.014330601905605164,
+    "band_net": 0.020835794287162045,
+    "band_t": 3.044310420699069,
+    "band_n": 13767,
+    "holdout": 0.015112620621081277,
+    "holdout_t": 1.4268217331725832,
+    "holdout_n": 5571,
+    "holdout_all": -0.003902210739431919,
+    "lift": 0.019014831360513195,
+    "p_pass": 0.528,
+    "p_payout": 0.4585,
+    "p_ruin": 0.523,
+    "risk": 0.005
+   },
+   "0.5": {
+    "tag": "q=0.5",
+    "n": 71362,
+    "cost": 0.012872936716764231,
+    "band_net": 0.022213288572697627,
+    "band_t": 3.24444347852203,
+    "band_n": 13765,
+    "holdout": 0.016266681979513753,
+    "holdout_t": 1.5357101868653475,
+    "holdout_n": 5571,
+    "holdout_all": -0.0024480831635284935,
+    "lift": 0.018714765143042246,
+    "p_pass": 0.53475,
+    "p_payout": 0.46625,
+    "p_ruin": 0.51575,
+    "risk": 0.005
+   },
+   "0.75": {
+    "tag": "q=0.75",
+    "n": 71362,
+    "cost": 0.011415271527923192,
+    "band_net": 0.02369874451857038,
+    "band_t": 3.4602526425269384,
+    "band_n": 13765,
+    "holdout": 0.017473912482257707,
+    "holdout_t": 1.6494475024089126,
+    "holdout_n": 5571,
+    "holdout_all": -0.0009939555876250592,
+    "lift": 0.018467868069882765,
+    "p_pass": 0.542,
+    "p_payout": 0.47225,
+    "p_ruin": 0.5065,
+    "risk": 0.005
+   },
+   "1.0": {
+    "tag": "q=1.0",
+    "n": 71362,
+    "cost": 0.009957606339082142,
+    "band_net": 0.025215712250173473,
+    "band_t": 3.6811345055490508,
+    "band_n": 13762,
+    "holdout": 0.018309279196523223,
+    "holdout_t": 1.7276807958011913,
+    "holdout_n": 5571,
+    "holdout_all": 0.0004601719882783264,
+    "lift": 0.017849107208244896,
+    "p_pass": 0.54575,
+    "p_payout": 0.478,
+    "p_ruin": 0.50225,
+    "risk": 0.005
+   }
+  },
+  "gap": {
+   "holdout_now": 0.01423,
+   "t_now": 1.34,
+   "holdout_at_floor": 0.01831,
+   "t_at_floor": 1.73,
+   "required_for_t2": 0.0212,
+   "gap_now": 0.0069700000000000005,
+   "shortfall_at_floor": 0.00289,
+   "share_of_gap_execution_can_close": 0.5853658536585366
+  },
+  "floor_shortfall": {
+   "needed": 0.02119521064425852,
+   "reached": 0.018309279196523223,
+   "shortfall": 0.002885931447735298,
+   "floor_is_enough": false
+  },
+  "cost_forecast": {
+   "n": 929,
+   "features": [
+    "f_spread_r",
+    "f_or_over_price",
+    "f_range_rate",
+    "f_vol_rate",
+    "f_secs_to_break",
+    "f_tick_over_stop"
+   ],
+   "oos_rank_ic": 0.21768061128664296,
+   "bands": {
+    "cheapest 25%": {
+     "n": 139,
+     "pred": -0.0028987056833731186,
+     "actual": 0.0037640840983213715
+    },
+    "2nd": {
+     "n": 139,
+     "pred": 0.001293768567155727,
+     "actual": 0.008055727589780763
+    },
+    "3rd": {
+     "n": 139,
+     "pred": 0.004599584474421692,
+     "actual": 0.013681503280611358
+    },
+    "dearest 25%": {
+     "n": 141,
+     "pred": 0.01101475676954274,
+     "actual": 0.009236734460850432
+    }
+   },
+   "quartile_spread": 0.005472650362529061
+  },
+  "finding": "driving execution to its physical floor moves the double holdout from +0.01423 (t +1.34) to +0.01831 (t +1.73), closing 59% of the gap and stopping. t = 2 needs +0.02120. THE FLOOR IS NOT ENOUGH, by 0.00289 R"
+ },
+ "7_payout": {
+  "question": "Q11 - everything scored on P(payout)",
+  "by_execution_quality": {
+   "0.0": {
+    "p_pass": 0.52,
+    "p_payout": 0.457,
+    "p_ruin": 0.524
+   },
+   "0.25": {
+    "p_pass": 0.528,
+    "p_payout": 0.4585,
+    "p_ruin": 0.523
+   },
+   "0.5": {
+    "p_pass": 0.535,
+    "p_payout": 0.4662,
+    "p_ruin": 0.516
+   },
+   "0.75": {
+    "p_pass": 0.542,
+    "p_payout": 0.4723,
+    "p_ruin": 0.506
+   },
+   "1.0": {
+    "p_pass": 0.546,
+    "p_payout": 0.478,
+    "p_ruin": 0.502
+   }
+  },
+  "finding": "P(payout) rises from 45.70% to 47.80% across the whole execution ladder and P(ruin) falls from 52.4% to 50.2%. Perfect execution buys two points of payout probability and leaves ruin at a coin flip"
+ },
+ "8_refutation": {
+  "question": "Q13 - destroy everything",
+  "adverse_selection": {
+   "all": {
+    "n_fill": 1051,
+    "agg_filled": -0.028501588178914652,
+    "agg_all": -0.014533899761408656,
+    "selection": -0.013967688417505996
+   },
+   "2025 only": {
+    "n_fill": 391,
+    "agg_filled": 0.007991517766999686,
+    "agg_all": 0.02516952463644876,
+    "selection": -0.017178006869449074
+   },
+   "2026 only": {
+    "n_fill": 660,
+    "agg_filled": -0.05012098882263063,
+    "agg_all": -0.03877856788110874,
+    "selection": -0.011342420941521887
+   },
+   "without ESF": {
+    "n_fill": 808,
+    "agg_filled": -0.03628698309730608,
+    "agg_all": -0.02165147723862648,
+    "selection": -0.014635505858679603
+   },
+   "without GCF": {
+    "n_fill": 835,
+    "agg_filled": -0.026293500625305496,
+    "agg_all": -0.013816418979791483,
+    "selection": -0.012477081645514013
+   },
+   "without NQF": {
+    "n_fill": 833,
+    "agg_filled": -0.01921841684803823,
+    "agg_all": -0.011606730255661482,
+    "selection": -0.007611686592376746
+   },
+   "without QQQ": {
+    "n_fill": 966,
+    "agg_filled": -0.021088241132400782,
+    "agg_all": -0.006050678702317048,
+    "selection": -0.015037562430083733
+   },
+   "without SIF": {
+    "n_fill": 857,
+    "agg_filled": -0.038641922060501516,
+    "agg_all": -0.02122087975024332,
+    "selection": -0.017421042310258195
+   },
+   "without SPY": {
+    "n_fill": 956,
+    "agg_filled": -0.03033952002225766,
+    "agg_all": -0.01414926036245633,
+    "selection": -0.01619025965980133
+   }
+  },
+  "placebo": {
+   "real": -0.013967688417505996,
+   "p": 0.0029985007496251873,
+   "null_p05": -0.008691999404548114
+  },
+  "tuning_holdout": {
+   "n_configs": 84,
+   "best_early": 0.04340618818174556,
+   "best_cfg": "(0, ('or', 1.5), True)",
+   "late": -0.02910524016892779,
+   "late_t": -1.2604105734731195,
+   "late_n": 714,
+   "baseline_late": -0.03877856788110864,
+   "gain": 0.009673327712180848
+  },
+  "top5_shrinkage": [
+   {
+    "cfg": "(0, ('or', 1.5), True)",
+    "early": 0.04340618818174556,
+    "late": -0.02910524016892779,
+    "late_t": -1.2604105734731195
+   },
+   {
+    "cfg": "(0, ('atr', 1.0), True)",
+    "early": 0.040302693058009334,
+    "late": -0.02011135631478917,
+    "late_t": -1.1343762715394767
+   },
+   {
+    "cfg": "(1, ('or', 1.5), True)",
+    "early": 0.03897691617019028,
+    "late": -0.030586729742043545,
+    "late_t": -1.3317639862749877
+   },
+   {
+    "cfg": "(60, ('or', 1.5), True)",
+    "early": 0.03756281161198073,
+    "late": -0.015457415083189416,
+    "late_t": -0.6718279327110057
+   },
+   {
+    "cfg": "(30, ('or', 1.5), True)",
+    "early": 0.03739494432946212,
+    "late": -0.015788003852224456,
+    "late_t": -0.6846757002280831
+   }
+  ],
+  "survives": [
+   "adverse selection: survives a year split, every leave-one-instrument-out (-0.01742 to -0.00761, never positive) and a placebo at p = 0.0030",
+   "the spread and commission arithmetic, which is algebra",
+   "the execution floor, which follows from the adverse selection result"
+  ],
+  "fails": [
+   "the stop/delay/location tuning: 84 configurations, best early +0.04341 scored -0.02911 late, top five shrank -0.06174 R",
+   "the cheapest-21 instrument set: a spike, neighbours at t +1.22 and +1.11, Bonferroni p = 0.43"
+  ]
+ },
+ "9_decision": {
+  "verdict": "C \u2014 COST GAP PARTIALLY REMOVABLE",
+  "closable_by_execution_r": 0.00408,
+  "gap_r": 0.0069700000000000005,
+  "share_closed": 0.5853658536585366,
+  "shortfall_r": 0.00289,
+  "why_not_B": "execution driven to its physical floor closes 59% of the gap and stops at t +1.73. The floor is one half-spread in and one half-spread out, and the only way past it -- resting instead of crossing -- costs 4.1x what it saves in adverse selection",
+  "why_not_A": "59% is not nothing, the selection engine itself survives every attack at p = 0.0050, and the shortfall of 0.00289 R is smaller than two of the terms P823 corrected. This is a near miss, not a dead end",
+  "what_would_decide_it": [
+   "COMMISSION, which no milestone has charged and which at prop-firm rates (0.00823 R) is larger than the entire remaining shortfall. Pricing it properly may flip this to A on a futures prop account",
+   "THE 22 UNMEASURED INSTRUMENTS, which carry the median spread of the six that were measured. Retail CFD spreads are wider than that, so the panel cost is optimistic for 79% of the universe",
+   "MORE OUT-OF-SAMPLE EVIDENCE: at the floor's effect size, t = 2 needs about 1.34x the holdout trades currently available, which is time rather than research",
+   "ORDER-BOOK DATA, the one measurement that would settle whether any passive execution is viable; everything P823 and P824 could say about it is a bracket"
+  ],
+  "what_is_NOT_worth_doing": [
+   "more parameter search on stops, delays and locations: 84 configurations were tried and the best shrank by 0.0617 R out of sample",
+   "passive or maker execution: measured, and it costs 4.1x what it saves",
+   "more prediction research: the information side has survived every test since P822 and is not the binding constraint"
+  ],
+  "ladder_evidence": {
+   "needed": 0.02119521064425852,
+   "reached": 0.018309279196523223,
+   "shortfall": 0.002885931447735298,
+   "floor_is_enough": false
+  },
+  "worst_realistic_case": {
+   "description": "prop-firm commission and a 2x markup on the 22 instruments whose spread was never measured, at today's execution",
+   "holdout": 0.01967,
+   "t": 1.59,
+   "clears_t2": false
+  }
+ }
+}

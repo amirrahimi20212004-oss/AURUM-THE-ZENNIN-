@@ -1,0 +1,151 @@
+# Defects in vendor-supplied data. See README.md for conventions.
+version: 1
+updated: 2026-09-12
+
+artifacts:
+
+  - id: VA-001
+    title: Pseudo-bimodal spread — a four-day block of foreign quotes
+    status: VERIFIED
+    vendor: London Strategic Edge
+    dataset: commodity
+    affected_instruments: [XAU/USD]
+    affected_period: {start: 2026-06-22, end: 2026-06-25}
+    description: >
+      Every tick in this window has a spread of 2.03-3.01; every tick outside it
+      has a spread of 0.17-1.12. Across 9,554,534 ticks the series crosses
+      between the two regimes exactly twice, and the histogram has zero density
+      across the 0.90-wide band between them. The window begins at exactly
+      00:00:00 on the first tick after a 10.25-day hole in the data. Intraday
+      structure vanishes inside it (CV of the hourly mean-spread profile 0.0127
+      inside vs 0.0346 outside). EUR/USD over the same days has an
+      inside/outside median spread ratio of exactly 1.0000.
+    impact: >
+      M90's "bimodal spread" finding, its p95=2.75 tail, its state_occupancy and
+      its trailing z-scores are all this artifact. M90's median (0.60) is not
+      affected, because the artifact sits entirely in the upper tail.
+    detection: >
+      Count ticks by spread bin over the whole sample and look for a contiguous
+      run of empty bins. A continuously-quoted market has no zero-density band.
+      Cross-check against a second instrument over the identical days.
+    mitigation: Exclude 2026-06-22 .. 2026-06-25 from all XAU/USD tick studies.
+    cause: UNKNOWN
+    evidence: docs/evidence/m91/01-section0-integrity.md
+    script: apps/core/scripts/research/m91/mode_separation.py
+
+  - id: VA-002
+    title: Hour-stamped spread — one value pinned across whole hours
+    status: VERIFIED
+    vendor: London Strategic Edge
+    dataset: [commodity, index]
+    affected_instruments: [XAU/USD, NAS100/USD]
+    affected_period:
+      XAU/USD: {start: 2026-05-19, end: 2026-07-17, note: "every day 100.00%"}
+      NAS100/USD: {start: 2026-06-10, end: open, note: "100.00% through 2026-06-23; later unverified"}
+    description: >
+      The spread field is held constant across stretches whose duration is an
+      exact integer number of hours. In the XAU/USD sample 531 such stretches
+      hold 71.45% of all ticks, and 465 of them are within SIX SECONDS of an
+      exact hour multiple (60.0 min x368, 120.0 x70, 180.0 x24, 240.0 x7,
+      300.0 x3). The 15 longest all begin exactly at HH:00:00.
+    impact: >
+      Within a pinned stretch the spread cannot change, so every DYNAMIC
+      statistic computed there — autocorrelation, persistence, transition rate,
+      dwell time — measures the encoding rather than the market. Distributional
+      statistics survive approximately, because the stamped value is a real
+      spread observation held constant.
+    detection: >
+      Per instrument-day, compute the fraction of ticks inside a constant-spread
+      run of >=1000 consecutive ticks, and check each such run's duration
+      against the nearest integer hour. Pinned days read 100%; live days read 0%.
+    mitigation: >
+      Refuse to serve dynamic spread statistics for any instrument-day above the
+      pinned-fraction threshold in validation_rules.yaml. EUR/USD (fx) is not
+      affected and can be used as a control.
+    cause: UNKNOWN
+    evidence: docs/evidence/m91/05-sample-scope.md
+    script: apps/core/scripts/research/m91/pinning_any.py
+
+  - id: VA-003
+    title: Duplicate tick rows in historical exports
+    status: VERIFIED
+    vendor: London Strategic Edge
+    dataset: commodity
+    affected_instruments: [XAU/USD]
+    affected_period: {start: 2026-05-19, end: 2026-08-07}
+    description: >
+      478 rows out of 9,554,537 (0.005%) are exact repeats of a tick already
+      present — identical timestamp, bid and ask.
+    impact: >
+      Small. It explains why M90 (which deduplicates on the (ts, bid, ask)
+      triple) reports 9,554,056 ticks while a naive read gives 9,554,534.
+      Neither count changes any reported figure.
+    detection: Count rows minus distinct (ts, bid, ask) triples.
+    mitigation: Deduplicate on (ts, bid, ask) at ingestion. M90 already does.
+    cause: UNKNOWN
+    evidence: docs/evidence/m91/01-section0-integrity.md
+
+  - id: VA-004
+    title: Incomplete day coverage in historical exports
+    status: VERIFIED
+    vendor: London Strategic Edge
+    dataset: [commodity, fx]
+    affected_instruments: [XAU/USD, EUR/USD]
+    affected_period: {start: 2026-05, end: 2026-08}
+    description: >
+      Exports return fewer days than requested, and the missing days differ by
+      instrument, so they are not market closures. XAU/USD has holes of 5.63,
+      10.25 and 4.65 days. EUR/USD requested over 2026-06-10..2026-06-24
+      returned 06-10, 06-11, 06-12, 06-14 .. 06-17, 06-22, 06-23 — missing
+      06-18, 06-19 and 06-21.
+    impact: >
+      Any study assuming contiguous tick coverage will silently compute across a
+      multi-day hole. In M91 this made two pre-registered tests (mid-price
+      continuity, bid/ask symmetry) structurally uninformative, because the
+      boundary they tested coincided with a 10.25-day gap.
+    detection: Compare the set of dates returned against the requested range.
+    mitigation: >
+      Segment every tick series at gaps and never compute a transition,
+      difference or forward value across one.
+    cause: UNKNOWN
+    evidence: docs/evidence/m91/01-section0-integrity.md
+
+  - id: VA-005
+    title: Crypto aggressor side is present in schema but never populated
+    status: VERIFIED
+    vendor: London Strategic Edge
+    dataset: crypto
+    affected_instruments: [BTC/USD]
+    affected_period: {start: 2026, end: open}
+    description: >
+      The crypto tick schema carries a `side` column, but it is 0 in 100.00% of
+      2,500,000 BTC ticks sampled. The WebSocket feed omits the field entirely.
+      Lee-Ready classification is also unavailable because `price` never equals
+      `ask`.
+    impact: >
+      Order-flow work (signed volume, delta, CVD) cannot be built on LSE crypto
+      data. This is why M92 Part 7 uses Coinbase instead.
+    detection: Count distinct values of `side`; count rows where price == ask.
+    mitigation: Use Coinbase for order flow. See schema_differences.yaml SD-003.
+    cause: UNKNOWN
+    evidence: docs/evidence/lse-audit/capability-audit.md
+
+  - id: VA-006
+    title: Volume field is a tick count, not a traded size
+    status: VERIFIED
+    vendor: London Strategic Edge
+    dataset: commodity
+    affected_instruments: [XAU/USD]
+    affected_period: {start: 2006, end: open}
+    description: >
+      The `volume` field on a candle equals the number of ticks in that candle,
+      verified directly: a 1-minute bar containing 224 ticks carries
+      volume = 224. At tick level `volume` is 1.0 for 100% of rows.
+    impact: >
+      `volume` measures quote-update frequency, not participation size. It is
+      still usable as an activity proxy — that is how M89 attaches it — but any
+      interpretation as traded size is wrong.
+    detection: Aggregate tick counts per bar and compare against the bar's volume.
+    mitigation: Name the feature `tick_activity`, never `volume`, in research.
+    cause: VERIFIED — vendor semantics, not a defect
+    evidence: docs/evidence/m86/volume-semantics.md

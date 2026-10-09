@@ -1,0 +1,220 @@
+{
+ "phase6_ranking": [
+  {
+   "rank": 1,
+   "strategy": "5-minute ORB on QQQ",
+   "evidence": "MODERATE",
+   "trades_per_year": 252.0,
+   "executable": true,
+   "venue": "CME_FUTURES",
+   "expectancy": "+0.1300 R",
+   "justification": "passes every screen"
+  },
+  {
+   "rank": 2,
+   "strategy": "Time-series momentum, 12-month",
+   "evidence": "STRONG",
+   "trades_per_year": 12.0,
+   "executable": true,
+   "venue": "CME_FUTURES",
+   "expectancy": "UNKNOWN",
+   "justification": "12 trades/yr below 53"
+  },
+  {
+   "rank": 3,
+   "strategy": "Currency carry, G10",
+   "evidence": "MODERATE",
+   "trades_per_year": 12.0,
+   "executable": true,
+   "venue": "CME_FUTURES",
+   "expectancy": "UNKNOWN",
+   "justification": "12 trades/yr below 53"
+  },
+  {
+   "rank": 4,
+   "strategy": "Betting against beta",
+   "evidence": "MODERATE",
+   "trades_per_year": 12.0,
+   "executable": true,
+   "venue": "CME_FUTURES",
+   "expectancy": "UNKNOWN",
+   "justification": "12 trades/yr below 53"
+  },
+  {
+   "rank": 5,
+   "strategy": "Pre-FOMC announcement drift",
+   "evidence": "DEAD",
+   "trades_per_year": 8.0,
+   "executable": true,
+   "venue": "CME_FUTURES",
+   "expectancy": "UNKNOWN",
+   "justification": "8 trades/yr below 53; published out-of-sample death"
+  },
+  {
+   "rank": 6,
+   "strategy": "Short-term reversal, weekly",
+   "evidence": "WEAK",
+   "trades_per_year": 52.0,
+   "executable": true,
+   "venue": "US_EQUITIES",
+   "expectancy": "UNKNOWN",
+   "justification": "venue US_EQUITIES not offered; 52 trades/yr below 53"
+  },
+  {
+   "rank": 7,
+   "strategy": "Cross-sectional momentum, 12-1",
+   "evidence": "STRONG",
+   "trades_per_year": 12.0,
+   "executable": true,
+   "venue": "US_EQUITIES",
+   "expectancy": "UNKNOWN",
+   "justification": "venue US_EQUITIES not offered; 12 trades/yr below 53"
+  },
+  {
+   "rank": 8,
+   "strategy": "Volatility risk premium, short variance",
+   "evidence": "MODERATE",
+   "trades_per_year": 12.0,
+   "executable": true,
+   "venue": "OPTIONS",
+   "expectancy": "UNKNOWN",
+   "justification": "venue OPTIONS not offered; 12 trades/yr below 53"
+  },
+  {
+   "rank": 9,
+   "strategy": "Market intraday momentum",
+   "evidence": "WEAK",
+   "trades_per_year": 252.0,
+   "executable": false,
+   "venue": "CME_FUTURES",
+   "expectancy": "UNKNOWN",
+   "justification": "not executable as written"
+  },
+  {
+   "rank": 10,
+   "strategy": "Scheduled macro release volatility expansion",
+   "evidence": "STRONG",
+   "trades_per_year": 85.0,
+   "executable": false,
+   "venue": "CME_FUTURES",
+   "expectancy": "+0.0000 R",
+   "justification": "not executable as written; expectancy is zero or negative"
+  },
+  {
+   "rank": 11,
+   "strategy": "Channel / Donchian breakout on futures",
+   "evidence": "WEAK",
+   "trades_per_year": 12.0,
+   "executable": false,
+   "venue": "CME_FUTURES",
+   "expectancy": "UNKNOWN",
+   "justification": "not executable as written; 12 trades/yr below 53"
+  },
+  {
+   "rank": 12,
+   "strategy": "5-minute ORB on Stocks in Play",
+   "evidence": "MODERATE",
+   "trades_per_year": 5040.0,
+   "executable": false,
+   "venue": "US_EQUITIES",
+   "expectancy": "UNKNOWN",
+   "justification": "not executable as written; venue US_EQUITIES not offered"
+  },
+  {
+   "rank": 13,
+   "strategy": "Overnight versus intraday decomposition",
+   "evidence": "MODERATE",
+   "trades_per_year": 252.0,
+   "executable": false,
+   "venue": "US_EQUITIES",
+   "expectancy": "UNKNOWN",
+   "justification": "not executable as written; venue US_EQUITIES not offered"
+  }
+ ],
+ "phase8_gaps": {
+  "orb_variance_r2": 4.0435,
+  "trades_for_80pc_power": 1480,
+  "tests": [
+   {
+    "test": "QQQ alone, held minute bars, 2 years",
+    "trades": 504,
+    "power_vs_paper_effect": 0.4233,
+    "powered": false
+   },
+   {
+    "test": "all 13 held instruments, effective N 9.25",
+    "trades": 4660,
+    "power_vs_paper_effect": 0.9972,
+    "powered": true
+   },
+   {
+    "test": "QQQ alone, 10 years (data NOT held)",
+    "trades": 2520,
+    "power_vs_paper_effect": 0.9453,
+    "powered": true
+   }
+  ],
+  "gaps": [
+   {
+    "rank": 1,
+    "name": "Measured round-trip cost on MNQ",
+    "state": "MISSING",
+    "why": "the ORB's stop is the opening range, so its width is given rather than chosen, and P802's cost sweep spans 0.6922 to 0.8057 in payout probability across stop widths"
+   },
+   {
+    "rank": 2,
+    "name": "Whether the ORB rule holds on the held universe",
+    "state": "TESTABLE NOW",
+    "why": "the paper-against-replication dispute is worth 0.2658 in payout probability -- the largest single uncertainty in this milestone, and now the cheapest to resolve"
+   },
+   {
+    "rank": 3,
+    "name": "CME futures bars for MNQ",
+    "state": "MISSING",
+    "why": "the rule would be validated on QQQ and traded on MNQ; they track the same index and are not the same instrument"
+   },
+   {
+    "rank": 4,
+    "name": "An independent peer-reviewed replication of the ORB",
+    "state": "MISSING",
+    "why": "the one replication located is non-peer-reviewed and fails to reproduce the paper IN-SAMPLE, so it settles nothing"
+   }
+  ]
+ },
+ "phase7_packet": {
+  "strategy": "5-minute Opening Range Breakout",
+  "evidence_packet": "Zarattini & Aziz (2023), SSRN 4416622: 24% win rate, +0.13 R per trade, ~1,795 trades on QQQ 2016-2023, Sharpe 1.13, max drawdown 22%. The ONLY strategy in a 13-strategy census with a fully specified rule set, a computable expectancy, daily frequency and an instrument a ranked firm offers. It assumes no bid-ask spread and no slippage, and its one located replication does not reproduce it in-sample",
+  "market": "CME equity index futures, US cash session",
+  "instrument": "MNQ (Micro E-mini Nasdaq-100), $2 per index point",
+  "timeframe": "5-minute bars; one trade per session",
+  "entry": "if MNQ rises (falls) in the first 5-minute bar of the US cash session, buy (sell) at the open of the second 5-minute bar",
+  "exit": "liquidate at the session close if neither the stop nor the target is reached",
+  "stop": "the low (high) of that first 5-minute bar",
+  "stop_width": "NOT A CHOICE. The stop IS the opening range, so the market sets its width every session -- typically 20 to 80 MNQ points on a 25,000 index. Across that range the cost runs from 0.1000 R at 10 points, 0.0500 R at 20 points, 0.0250 R at 40 points, 0.0125 R at 80 points. The sizing rule below absorbs the variation; the trader does not select it",
+  "stop_width_consequence": "payout probability runs from 0.6922 to 0.7990 across the plausible stop widths, which is why measuring the real round trip ranks first among the remaining gaps",
+  "risk_model": "0.75% of the starting balance per trade INTENDED; 0.64% realised at a typical opening-range width after contract rounding",
+  "position_sizing": "whole contracts only: floor(risk in dollars / (stop in points x $2)), never rounded up",
+  "prop_firm": "FundedNext Futures Rapid Pro 50K",
+  "capital": "$500 in evaluation fees, up to 6 attempts",
+  "p_payout_if_paper_is_right": 0.7577,
+  "p_payout_if_replication_is_right": 0.4919
+ },
+ "phase9_decision": {
+  "decision": "B",
+  "decision_text": "Validate the highest-ranked documented strategy first",
+  "why_not_a": "deploying untested accepts a 0.2658 swing that two days of compute resolves; A was right only while testing was unaffordable",
+  "why_not_c": "one strategy passes every screen; choosing novel discovery over an untested candidate is the error P800 and P801 exist to stop",
+  "preregistration": {
+   "rule": "exactly as published; no parameter search",
+   "universe": "the 13 held instruments, per instrument and pooled at effective N 9.25",
+   "costs": "subtracted at the measured MNQ round trip",
+   "go_condition": "pooled net expectancy above zero with the one-sided 0.05 bound clear of it",
+   "no_go_action": "deploy P800's zero-edge configuration",
+   "deadline": "2026-09-29"
+  },
+  "window": {
+   "today": "2026-09-26",
+   "deadline": "2026-12-25"
+  }
+ }
+}

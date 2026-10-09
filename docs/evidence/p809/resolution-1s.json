@@ -1,0 +1,39 @@
+{
+  "start": "2026-04-27",
+  "sessions": 91,
+  "wide": {
+    "five_minute_stop_first": 0.122518,
+    "five_minute_target_first": 0.122518,
+    "one_minute_stop_first": 0.122518,
+    "one_minute_target_first": 0.122518,
+    "one_second_stop_first": 0.12422,
+    "one_second_target_first": 0.12422,
+    "convention_width_5m": 0.0,
+    "convention_width_1m": 0.0,
+    "convention_width_1s": 0.0,
+    "ambiguous_trades": {
+      "m5": 0,
+      "m1": 0,
+      "s1": 0
+    }
+  },
+  "narrow": {
+    "five_minute_stop_first": 0.123804,
+    "five_minute_target_first": 1.816111,
+    "one_minute_stop_first": 0.123804,
+    "one_minute_target_first": 1.090837,
+    "one_second_stop_first": 0.381868,
+    "one_second_target_first": 0.381868,
+    "convention_width_5m": 1.692308,
+    "convention_width_1m": 0.967033,
+    "convention_width_1s": 0.0,
+    "ambiguous_trades": {
+      "m5": 14,
+      "m1": 8,
+      "s1": 0
+    }
+  },
+  "gap_five_minute": -0.001286,
+  "gap_one_minute": -0.001286,
+  "gap_one_second": -0.257648
+}

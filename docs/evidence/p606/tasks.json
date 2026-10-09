@@ -1,0 +1,219 @@
+{
+ "purpose": "task set and grader for the P606 routing pilot; measures correctness, not tokens",
+ "caveats": {
+  "scope": "discovery and code inspection only - the categories whose answers are computable from the tree",
+  "ground_truth": "derived by parsing the repository at HEAD; it moves when the tree moves, so the task set is regenerated per pilot run",
+  "not_run": "this builds the instrument; it does not run the pilot, which needs a worker"
+ },
+ "seed": 20260923,
+ "tasks": [
+  {
+   "task_id": "D-import-participants",
+   "kind": "discovery",
+   "question": "List every tracked Python file that imports anything from `aurum_core.participants`. Report repository-relative paths.",
+   "answer": [
+    "apps/core/src/aurum_core/participants/__init__.py",
+    "apps/core/src/aurum_core/participants/activity.py",
+    "apps/core/src/aurum_core/participants/cot.py",
+    "apps/core/tests/test_participants_feature_layer.py"
+   ],
+   "answer_size": 4,
+   "scope_hint": "apps/core/src and apps/core/tests"
+  },
+  {
+   "task_id": "D-import-information_registry",
+   "kind": "discovery",
+   "question": "List every tracked Python file that imports anything from `aurum_core.information_registry`. Report repository-relative paths.",
+   "answer": [
+    "apps/core/src/aurum_core/information_registry/__init__.py",
+    "apps/core/src/aurum_core/information_registry/governance.py",
+    "apps/core/src/aurum_core/information_registry/scoring.py",
+    "apps/core/tests/test_information_registry.py"
+   ],
+   "answer_size": 4,
+   "scope_hint": "apps/core/src and apps/core/tests"
+  },
+  {
+   "task_id": "D-import-monte_carlo_scenario_engine",
+   "kind": "discovery",
+   "question": "List every tracked Python file that imports anything from `aurum_core.monte_carlo_scenario_engine`. Report repository-relative paths.",
+   "answer": [
+    "apps/core/src/aurum_core/monte_carlo_scenario_engine/__init__.py",
+    "apps/core/src/aurum_core/monte_carlo_scenario_engine/events.py",
+    "apps/core/src/aurum_core/monte_carlo_scenario_engine/monitoring.py",
+    "apps/core/src/aurum_core/monte_carlo_scenario_engine/repository.py",
+    "apps/core/src/aurum_core/monte_carlo_scenario_engine/scenarios.py",
+    "apps/core/src/aurum_core/monte_carlo_scenario_engine/simulation.py",
+    "apps/core/tests/test_monte_carlo_scenario_engine_interfaces.py",
+    "apps/core/tests/test_monte_carlo_scenario_engine_lifecycle.py",
+    "apps/core/tests/test_monte_carlo_scenario_engine_monitoring.py",
+    "apps/core/tests/test_monte_carlo_scenario_engine_repository.py",
+    "apps/core/tests/test_monte_carlo_scenario_engine_scenarios.py",
+    "apps/core/tests/test_monte_carlo_scenario_engine_simulation.py",
+    "apps/core/tests/test_monte_carlo_scenario_engine_statistics.py"
+   ],
+   "answer_size": 13,
+   "scope_hint": "apps/core/src and apps/core/tests"
+  },
+  {
+   "task_id": "D-import-persistence",
+   "kind": "discovery",
+   "question": "List every tracked Python file that imports anything from `aurum_core.persistence`. Report repository-relative paths.",
+   "answer": [
+    "apps/core/src/aurum_core/persistence/__init__.py",
+    "apps/core/src/aurum_core/persistence/association.py",
+    "apps/core/src/aurum_core/persistence/curve.py",
+    "apps/core/src/aurum_core/persistence/efficiency.py",
+    "apps/core/src/aurum_core/persistence/governance.py",
+    "apps/core/src/aurum_core/persistence/regimes.py",
+    "apps/core/src/aurum_core/persistence/tiers.py",
+    "apps/core/tests/test_persistence_association.py",
+    "apps/core/tests/test_persistence_curve.py",
+    "apps/core/tests/test_persistence_regimes.py"
+   ],
+   "answer_size": 10,
+   "scope_hint": "apps/core/src and apps/core/tests"
+  },
+  {
+   "task_id": "D-import-relationship_discovery",
+   "kind": "discovery",
+   "question": "List every tracked Python file that imports anything from `aurum_core.relationship_discovery`. Report repository-relative paths.",
+   "answer": [
+    "apps/core/src/aurum_core/relationship_discovery/__init__.py",
+    "apps/core/src/aurum_core/relationship_discovery/discovery.py",
+    "apps/core/src/aurum_core/relationship_discovery/events.py",
+    "apps/core/src/aurum_core/relationship_discovery/monitoring.py",
+    "apps/core/src/aurum_core/relationship_discovery/repository.py",
+    "apps/core/src/aurum_core/relationship_discovery/scoring.py",
+    "apps/core/src/aurum_core/research_intelligence/relationship_discovery.py",
+    "apps/core/tests/test_relationship_discovery_discovery.py",
+    "apps/core/tests/test_relationship_discovery_lifecycle.py",
+    "apps/core/tests/test_relationship_discovery_monitoring.py",
+    "apps/core/tests/test_relationship_discovery_repository.py",
+    "apps/core/tests/test_relationship_discovery_scoring.py",
+    "apps/core/tests/test_relationship_discovery_statistics.py",
+    "apps/core/tests/test_relationship_discovery_validation.py",
+    "apps/core/tests/test_research_intelligence_boundaries.py"
+   ],
+   "answer_size": 15,
+   "scope_hint": "apps/core/src and apps/core/tests"
+  },
+  {
+   "task_id": "D-define-detect_selection_bias",
+   "kind": "discovery",
+   "question": "Which file defines the public top-level symbol `detect_selection_bias`? Report the repository-relative path.",
+   "answer": [
+    "apps/core/src/aurum_core/research/validation_science/bias.py"
+   ],
+   "answer_size": 1,
+   "scope_hint": "apps/core/src/aurum_core"
+  },
+  {
+   "task_id": "D-define-PublishedOpportunityView",
+   "kind": "discovery",
+   "question": "Which file defines the public top-level symbol `PublishedOpportunityView`? Report the repository-relative path.",
+   "answer": [
+    "apps/core/src/aurum_core/operator/operator_intelligence/opportunities.py"
+   ],
+   "answer_size": 1,
+   "scope_hint": "apps/core/src/aurum_core"
+  },
+  {
+   "task_id": "D-define-CandleBuildSummary",
+   "kind": "discovery",
+   "question": "Which file defines the public top-level symbol `CandleBuildSummary`? Report the repository-relative path.",
+   "answer": [
+    "apps/core/src/aurum_core/marketdata/candles.py"
+   ],
+   "answer_size": 1,
+   "scope_hint": "apps/core/src/aurum_core"
+  },
+  {
+   "task_id": "D-define-list_evidence_by_candidate",
+   "kind": "discovery",
+   "question": "Which file defines the public top-level symbol `list_evidence_by_candidate`? Report the repository-relative path.",
+   "answer": [
+    "apps/core/src/aurum_core/alpha_discovery/repository.py"
+   ],
+   "answer_size": 1,
+   "scope_hint": "apps/core/src/aurum_core"
+  },
+  {
+   "task_id": "D-define-Citation",
+   "kind": "discovery",
+   "question": "Which file defines the public top-level symbol `Citation`? Report the repository-relative path.",
+   "answer": [
+    "apps/core/src/aurum_core/knowledge_graph_engine/provenance.py"
+   ],
+   "answer_size": 1,
+   "scope_hint": "apps/core/src/aurum_core"
+  },
+  {
+   "task_id": "I-raise-CapitalError",
+   "kind": "code_inspection",
+   "question": "List every file under `apps/core/src/aurum_core` that raises `CapitalError`. Report repository-relative paths.",
+   "answer": [
+    "apps/core/src/aurum_core/capital/challenge.py",
+    "apps/core/src/aurum_core/capital/elce.py",
+    "apps/core/src/aurum_core/capital/models.py"
+   ],
+   "answer_size": 3,
+   "scope_hint": "apps/core/src/aurum_core"
+  },
+  {
+   "task_id": "I-raise-CausalDiscoveryError",
+   "kind": "code_inspection",
+   "question": "List every file under `apps/core/src/aurum_core` that raises `CausalDiscoveryError`. Report repository-relative paths.",
+   "answer": [
+    "apps/core/src/aurum_core/causal_discovery/cooccurrence.py",
+    "apps/core/src/aurum_core/causal_discovery/drivers.py",
+    "apps/core/src/aurum_core/causal_discovery/models.py"
+   ],
+   "answer_size": 3,
+   "scope_hint": "apps/core/src/aurum_core"
+  },
+  {
+   "task_id": "I-raise-CointegrationLifecycleError",
+   "kind": "code_inspection",
+   "question": "List every file under `apps/core/src/aurum_core` that raises `CointegrationLifecycleError`. Report repository-relative paths.",
+   "answer": [
+    "apps/core/src/aurum_core/analytics/cointegration/lifecycle.py",
+    "apps/core/src/aurum_core/analytics/cointegration/runner.py"
+   ],
+   "answer_size": 2,
+   "scope_hint": "apps/core/src/aurum_core"
+  },
+  {
+   "task_id": "I-raise-CorrelationLifecycleError",
+   "kind": "code_inspection",
+   "question": "List every file under `apps/core/src/aurum_core` that raises `CorrelationLifecycleError`. Report repository-relative paths.",
+   "answer": [
+    "apps/core/src/aurum_core/analytics/correlation/lifecycle.py",
+    "apps/core/src/aurum_core/analytics/correlation/runner.py"
+   ],
+   "answer_size": 2,
+   "scope_hint": "apps/core/src/aurum_core"
+  },
+  {
+   "task_id": "I-raise-DiffusionError",
+   "kind": "code_inspection",
+   "question": "List every file under `apps/core/src/aurum_core` that raises `DiffusionError`. Report repository-relative paths.",
+   "answer": [
+    "apps/core/src/aurum_core/diffusion/decay.py",
+    "apps/core/src/aurum_core/diffusion/governance.py",
+    "apps/core/src/aurum_core/diffusion/leadlag.py",
+    "apps/core/src/aurum_core/diffusion/models.py",
+    "apps/core/src/aurum_core/diffusion/reaction.py"
+   ],
+   "answer_size": 5,
+   "scope_hint": "apps/core/src/aurum_core"
+  }
+ ],
+ "summary": {
+  "task_count": 15,
+  "ground_truth_items": 66,
+  "min_answer_size": 1,
+  "max_answer_size": 15,
+  "grader_self_test": "PASS"
+ }
+}

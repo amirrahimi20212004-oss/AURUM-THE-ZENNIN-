@@ -1,0 +1,138 @@
+{
+ "caveats": {
+  "n": "9 resets, one session, one machine",
+  "normal_approximation": "sample sizes use the normal approximation and ignore the t-distribution's heavier tails; they are a LOWER bound",
+  "hypothetical_cvs": "CVs below the measured value are illustrative, not measured"
+ },
+ "ramps": [
+  {
+   "reset_index": 0,
+   "start_tokens": 55295,
+   "end_tokens": 101074,
+   "growth": 45779
+  },
+  {
+   "reset_index": 919,
+   "start_tokens": 63502,
+   "end_tokens": 92014,
+   "growth": 28512
+  },
+  {
+   "reset_index": 1840,
+   "start_tokens": 61783,
+   "end_tokens": 116645,
+   "growth": 54862
+  },
+  {
+   "reset_index": 2578,
+   "start_tokens": 61765,
+   "end_tokens": 93079,
+   "growth": 31314
+  },
+  {
+   "reset_index": 3173,
+   "start_tokens": 61489,
+   "end_tokens": 147400,
+   "growth": 85911
+  },
+  {
+   "reset_index": 3526,
+   "start_tokens": 62033,
+   "end_tokens": 88363,
+   "growth": 26330
+  },
+  {
+   "reset_index": 4255,
+   "start_tokens": 54820,
+   "end_tokens": 104921,
+   "growth": 50101
+  },
+  {
+   "reset_index": 4970,
+   "start_tokens": 66095,
+   "end_tokens": 104401,
+   "growth": 38306
+  },
+  {
+   "reset_index": 5743,
+   "start_tokens": 58616,
+   "end_tokens": 73535,
+   "growth": 14919
+  }
+ ],
+ "summary": {
+  "n": 9,
+  "mean": 41782,
+  "median": 38306,
+  "sd": 20802,
+  "cv": 0.4979
+ },
+ "sample_size_ladder": [
+  {
+   "reduction": 0.75,
+   "effect_tokens": 31336,
+   "resets_per_arm": 7,
+   "resets_total": 14,
+   "sessions_equivalent": 1.6
+  },
+  {
+   "reduction": 0.5,
+   "effect_tokens": 20891,
+   "resets_per_arm": 16,
+   "resets_total": 32,
+   "sessions_equivalent": 3.6
+  },
+  {
+   "reduction": 0.33,
+   "effect_tokens": 13788,
+   "resets_per_arm": 36,
+   "resets_total": 72,
+   "sessions_equivalent": 8.0
+  },
+  {
+   "reduction": 0.25,
+   "effect_tokens": 10445,
+   "resets_per_arm": 63,
+   "resets_total": 126,
+   "sessions_equivalent": 14.0
+  },
+  {
+   "reduction": 0.1,
+   "effect_tokens": 4178,
+   "resets_per_arm": 390,
+   "resets_total": 780,
+   "sessions_equivalent": 86.7
+  }
+ ],
+ "cv_sensitivity": [
+  {
+   "cv": 0.498,
+   "sd": 20802,
+   "resets_per_arm": 16,
+   "total": 32
+  },
+  {
+   "cv": 0.35,
+   "sd": 14624,
+   "resets_per_arm": 8,
+   "total": 16
+  },
+  {
+   "cv": 0.25,
+   "sd": 10445,
+   "resets_per_arm": 4,
+   "total": 8
+  },
+  {
+   "cv": 0.15,
+   "sd": 6267,
+   "resets_per_arm": 2,
+   "total": 4
+  }
+ ],
+ "assumptions": {
+  "alpha": 0.05,
+  "power": 0.8,
+  "ramp_turns": 40
+ }
+}

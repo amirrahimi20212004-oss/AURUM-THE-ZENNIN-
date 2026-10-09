@@ -1,0 +1,203 @@
+{
+ "comparison_to_memory_proposals": {
+  "rivals": [
+   {
+    "proposal": "P602 global state file (best case)",
+    "tokens_per_reset": 11593,
+    "token_turns": 72295107.3,
+    "share_of_total": 0.03247207344405934
+   },
+   {
+    "proposal": "P602 global state file (worst)",
+    "tokens_per_reset": 7271,
+    "token_turns": 45342683.099999994,
+    "share_of_total": 0.02036612145361472
+   },
+   {
+    "proposal": "P603 task state file",
+    "tokens_per_reset": 1479,
+    "token_turns": 9223191.9,
+    "share_of_total": 0.004142689262810642
+   }
+  ],
+  "p605_routing_share_range": [
+   0.1445,
+   0.281
+  ]
+ },
+ "caveats": {
+  "worker_baseline": "UNKNOWN - no sub-agent has ever run in this repository's sessions (P602), so it is swept rather than measured",
+  "compression": "summary is 10% of read volume with a 300-token floor; a DESIGN PARAMETER, not a measurement",
+  "worker_turns": "modelled as 0.6 turns per delegated call, minimum 3",
+  "pricing": "model table current at 2026-06-24; ratios carry the argument",
+  "scope": "one session, one machine"
+ },
+ "delegatable": {
+  "share_of_spend": 0.4946,
+  "token_turns": 1101137811,
+  "raw_tokens": 3239885,
+  "calls": 2529,
+  "mean_result_per_call": 1281,
+  "mean_turns_remaining": 346
+ },
+ "session_bill_usd": {
+  "opus-5": 1888,
+  "sonnet-5": 755,
+  "haiku-4.5": 378
+ },
+ "batching": {
+  "runs": 1678,
+  "mean_calls_per_run": 1.49,
+  "median_calls_per_run": 1.0,
+  "max_calls_per_run": 9
+ },
+ "literal_share_measured": 0.234,
+ "sensitivity": [
+  {
+   "compression": 0.05,
+   "worker_turns_per_call": 2.5,
+   "routed_token_turns": 217964699.83385155,
+   "saving_token_turns": 625506863.3921485,
+   "saving_share": 0.2809526891432256
+  },
+  {
+   "compression": 0.05,
+   "worker_turns_per_call": 6.0,
+   "routed_token_turns": 270561627.6504499,
+   "saving_token_turns": 572909935.5755502,
+   "saving_share": 0.25732825082674127
+  },
+  {
+   "compression": 0.1,
+   "worker_turns_per_call": 2.5,
+   "routed_token_turns": 220994926.87871742,
+   "saving_token_turns": 622476636.3472826,
+   "saving_share": 0.27959163223594774
+  },
+  {
+   "compression": 0.1,
+   "worker_turns_per_call": 6.0,
+   "routed_token_turns": 273591854.6953145,
+   "saving_token_turns": 569879708.5306855,
+   "saving_share": 0.25596719391946393
+  },
+  {
+   "compression": 0.25,
+   "worker_turns_per_call": 2.5,
+   "routed_token_turns": 277326763.79023093,
+   "saving_token_turns": 566144799.4357691,
+   "saving_share": 0.254289621992864
+  },
+  {
+   "compression": 0.25,
+   "worker_turns_per_call": 6.0,
+   "routed_token_turns": 329923691.6068254,
+   "saving_token_turns": 513547871.61917466,
+   "saving_share": 0.23066518367638134
+  },
+  {
+   "compression": 0.5,
+   "worker_turns_per_call": 2.5,
+   "routed_token_turns": 469270348.3454782,
+   "saving_token_turns": 374201214.8805219,
+   "saving_share": 0.16807623345842296
+  },
+  {
+   "compression": 0.5,
+   "worker_turns_per_call": 6.0,
+   "routed_token_turns": 521867276.162079,
+   "saving_token_turns": 321604287.0639211,
+   "saving_share": 0.14445179514193748
+  }
+ ],
+ "breakeven_sweep": [
+  {
+   "worker": "haiku-4.5",
+   "price_ratio": 0.2,
+   "worker_baseline": 5000,
+   "breakeven_calls": 1,
+   "breakeven_tokens": 1281
+  },
+  {
+   "worker": "haiku-4.5",
+   "price_ratio": 0.2,
+   "worker_baseline": 15000,
+   "breakeven_calls": 1,
+   "breakeven_tokens": 1281
+  },
+  {
+   "worker": "haiku-4.5",
+   "price_ratio": 0.2,
+   "worker_baseline": 30000,
+   "breakeven_calls": 1,
+   "breakeven_tokens": 1281
+  },
+  {
+   "worker": "haiku-4.5",
+   "price_ratio": 0.2,
+   "worker_baseline": 55000,
+   "breakeven_calls": 1,
+   "breakeven_tokens": 1281
+  },
+  {
+   "worker": "sonnet-5",
+   "price_ratio": 0.4,
+   "worker_baseline": 5000,
+   "breakeven_calls": 1,
+   "breakeven_tokens": 1281
+  },
+  {
+   "worker": "sonnet-5",
+   "price_ratio": 0.4,
+   "worker_baseline": 15000,
+   "breakeven_calls": 1,
+   "breakeven_tokens": 1281
+  },
+  {
+   "worker": "sonnet-5",
+   "price_ratio": 0.4,
+   "worker_baseline": 30000,
+   "breakeven_calls": 1,
+   "breakeven_tokens": 1281
+  },
+  {
+   "worker": "sonnet-5",
+   "price_ratio": 0.4,
+   "worker_baseline": 55000,
+   "breakeven_calls": 1,
+   "breakeven_tokens": 1281
+  }
+ ],
+ "coverage": [
+  {
+   "threshold_calls": 1,
+   "runs": 1678,
+   "share_of_delegatable_calls": 1.0,
+   "addressable_share_of_total": 0.4946
+  },
+  {
+   "threshold_calls": 3,
+   "runs": 160,
+   "share_of_delegatable_calls": 0.2299,
+   "addressable_share_of_total": 0.1137
+  },
+  {
+   "threshold_calls": 5,
+   "runs": 22,
+   "share_of_delegatable_calls": 0.0487,
+   "addressable_share_of_total": 0.0241
+  },
+  {
+   "threshold_calls": 10,
+   "runs": 0,
+   "share_of_delegatable_calls": 0.0,
+   "addressable_share_of_total": 0.0
+  },
+  {
+   "threshold_calls": 20,
+   "runs": 0,
+   "share_of_delegatable_calls": 0.0,
+   "addressable_share_of_total": 0.0
+  }
+ ]
+}

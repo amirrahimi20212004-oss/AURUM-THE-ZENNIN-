@@ -1,0 +1,50 @@
+{
+  "early_to_late": {
+    "trained_on": "early",
+    "applied_to": "late",
+    "sessions_trained": 2000,
+    "sessions_applied": 2000,
+    "drift_level_bps_from_the_other_half": 7.7681,
+    "share_first_hour_from_the_other_half": 0.5005,
+    "observed_gap": 0.233516,
+    "flat drift": {
+      "gap": 0.18108,
+      "share_of_observed": 0.7754,
+      "seconds": 20.6
+    },
+    "measured ramp": {
+      "gap": 0.273297,
+      "share_of_observed": 1.1704,
+      "seconds": 23.9
+    },
+    "front-loaded, two segments": {
+      "gap": 0.264081,
+      "share_of_observed": 1.1309,
+      "seconds": 22.7
+    }
+  },
+  "late_to_early": {
+    "trained_on": "late",
+    "applied_to": "early",
+    "sessions_trained": 2000,
+    "sessions_applied": 2000,
+    "drift_level_bps_from_the_other_half": 2.8236,
+    "share_first_hour_from_the_other_half": 0.6983,
+    "observed_gap": 0.237174,
+    "flat drift": {
+      "gap": 0.063168,
+      "share_of_observed": 0.2663,
+      "seconds": 18.3
+    },
+    "measured ramp": {
+      "gap": 0.145333,
+      "share_of_observed": 0.6128,
+      "seconds": 21.3
+    },
+    "front-loaded, two segments": {
+      "gap": 0.122843,
+      "share_of_observed": 0.5179,
+      "seconds": 20.5
+    }
+  }
+}

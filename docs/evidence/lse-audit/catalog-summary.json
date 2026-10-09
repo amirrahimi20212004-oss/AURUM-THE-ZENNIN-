@@ -1,0 +1,92 @@
+{
+ "crypto": {
+  "symbols": 58,
+  "ticks": 16928096877,
+  "max_years": 9.1
+ },
+ "options": {
+  "symbols": 3186,
+  "ticks": 9410217560,
+  "max_years": 12.3
+ },
+ "fx": {
+  "symbols": 62,
+  "ticks": 36520742979,
+  "max_years": 17
+ },
+ "stocks": {
+  "symbols": 3982,
+  "ticks": 71412419600,
+  "max_years": 23
+ },
+ "etf": {
+  "symbols": 25,
+  "ticks": 280550652,
+  "max_years": 0.4
+ },
+ "futures": {
+  "symbols": 68,
+  "ticks": 230175741,
+  "max_years": 10.5
+ },
+ "index": {
+  "symbols": 19,
+  "ticks": 237776226,
+  "max_years": 3.6
+ },
+ "commodity": {
+  "symbols": 23,
+  "ticks": 65287270,
+  "max_years": 0.4
+ },
+ "currency_index": {
+  "symbols": 1,
+  "ticks": 1050803,
+  "max_years": 0.2
+ },
+ "interest_rates": {
+  "symbols": 4,
+  "ticks": 1303371,
+  "max_years": 0.2
+ },
+ "volatility": {
+  "symbols": 1,
+  "ticks": 268695,
+  "max_years": 0.2
+ },
+ "sovereign_yields": {
+  "symbols": 88,
+  "ticks": 11118494,
+  "max_years": 16.7
+ },
+ "credit_indices": {
+  "symbols": 79,
+  "ticks": 5244909,
+  "max_years": 16.7
+ },
+ "bond_futures": {
+  "symbols": 2,
+  "ticks": 144569,
+  "max_years": 16.7
+ },
+ "fx_derivatives": {
+  "symbols": 63,
+  "ticks": 2240555,
+  "max_years": 11.7
+ },
+ "corporate_bonds": {
+  "symbols": 192,
+  "ticks": 3258949,
+  "max_years": 6.7
+ },
+ "bonds": {
+  "symbols": 202,
+  "ticks": 716820,
+  "max_years": 36.7
+ },
+ "economics": {
+  "symbols": 14911,
+  "ticks": 3436384,
+  "max_years": 126.6
+ }
+}

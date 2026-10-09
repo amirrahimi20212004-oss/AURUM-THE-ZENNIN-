@@ -54,6 +54,13 @@ ignore = ["E501"]
 [tool.ruff.lint.isort]
 known-first-party = ["aurum_core"]
 
+[tool.ruff.lint.per-file-ignores]
+# Statistical analysis scripts: single capitals are the conventional notation
+# for a data matrix (X), an outcome vector (Y) and a corpus (C). Renaming them
+# to snake_case would make the code harder to check against the formulas it
+# implements, which is the property that matters most in evidence code.
+"scripts/research/**/*.py" = ["N803", "N806"]
+
 [tool.black]
 target-version = ["py312"]
 line-length = 88
@@ -78,6 +85,118 @@ addopts = "-ra --strict-markers"
 # itself use.
 [tool.importlinter]
 root_packages = ["aurum_core"]
+
+[[tool.importlinter.contracts]]
+name = "forecast is a leaf — it imports nothing from aurum_core"
+type = "forbidden"
+source_modules = ["aurum_core.forecast"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+    "aurum_core.common", "aurum_core.edge", "aurum_core.probability",
+    "aurum_core.portfolio", "aurum_core.execution_analysis", "aurum_core.orderflow",
+    "aurum_core.participants", "aurum_core.decision_engine", "aurum_core.domain_models",
+]
+
+[[tool.importlinter.contracts]]
+name = "feature is a leaf — it imports nothing from aurum_core"
+type = "forbidden"
+source_modules = ["aurum_core.feature"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+    "aurum_core.common", "aurum_core.edge", "aurum_core.probability",
+    "aurum_core.portfolio", "aurum_core.execution_analysis", "aurum_core.orderflow",
+    "aurum_core.participants", "aurum_core.decision_engine", "aurum_core.domain_models",
+    "aurum_core.forecast", "aurum_core.causal_discovery", "aurum_core.feature_mining",
+    "aurum_core.information_registry", "aurum_core.discovery",
+]
+
+[[tool.importlinter.contracts]]
+name = "capital is a leaf — it imports nothing from aurum_core"
+type = "forbidden"
+source_modules = ["aurum_core.capital"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+    "aurum_core.common", "aurum_core.edge", "aurum_core.probability",
+    "aurum_core.portfolio", "aurum_core.execution_analysis", "aurum_core.orderflow",
+    "aurum_core.participants", "aurum_core.decision_engine", "aurum_core.domain_models",
+    "aurum_core.forecast", "aurum_core.causal_discovery", "aurum_core.feature_mining",
+    "aurum_core.information_registry", "aurum_core.discovery", "aurum_core.feature",
+    "aurum_core.diffusion", "aurum_core.persistence",
+]
+
+[[tool.importlinter.contracts]]
+name = "persistence is a leaf — it imports nothing from aurum_core"
+type = "forbidden"
+source_modules = ["aurum_core.persistence"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+    "aurum_core.common", "aurum_core.edge", "aurum_core.probability",
+    "aurum_core.portfolio", "aurum_core.execution_analysis", "aurum_core.orderflow",
+    "aurum_core.participants", "aurum_core.decision_engine", "aurum_core.domain_models",
+    "aurum_core.forecast", "aurum_core.causal_discovery", "aurum_core.feature_mining",
+    "aurum_core.information_registry", "aurum_core.discovery", "aurum_core.feature",
+    "aurum_core.diffusion",
+]
+
+[[tool.importlinter.contracts]]
+name = "diffusion is a leaf — it imports nothing from aurum_core"
+type = "forbidden"
+source_modules = ["aurum_core.diffusion"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+    "aurum_core.common", "aurum_core.edge", "aurum_core.probability",
+    "aurum_core.portfolio", "aurum_core.execution_analysis", "aurum_core.orderflow",
+    "aurum_core.participants", "aurum_core.decision_engine", "aurum_core.domain_models",
+    "aurum_core.forecast", "aurum_core.causal_discovery", "aurum_core.feature_mining",
+    "aurum_core.information_registry", "aurum_core.discovery", "aurum_core.feature",
+]
+
+[[tool.importlinter.contracts]]
+name = "information_registry is a leaf — it imports nothing from aurum_core"
+type = "forbidden"
+source_modules = ["aurum_core.information_registry"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+    "aurum_core.common", "aurum_core.edge", "aurum_core.probability",
+    "aurum_core.portfolio", "aurum_core.execution_analysis", "aurum_core.orderflow",
+    "aurum_core.participants", "aurum_core.decision_engine", "aurum_core.domain_models",
+    "aurum_core.forecast", "aurum_core.causal_discovery", "aurum_core.discovery",
+]
+
+[[tool.importlinter.contracts]]
+name = "causal_discovery is a leaf — it imports nothing from aurum_core"
+type = "forbidden"
+source_modules = ["aurum_core.causal_discovery"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+    "aurum_core.common", "aurum_core.edge", "aurum_core.probability",
+    "aurum_core.portfolio", "aurum_core.execution_analysis", "aurum_core.orderflow",
+    "aurum_core.participants", "aurum_core.decision_engine", "aurum_core.domain_models",
+    "aurum_core.forecast", "aurum_core.discovery", "aurum_core.alpha_discovery",
+    "aurum_core.causal_reasoning", "aurum_core.hypothesis_engine",
+    "aurum_core.relationship_discovery", "aurum_core.knowledge_graph_engine",
+]
 
 [[tool.importlinter.contracts]]
 name = "common is stdlib-only"
@@ -134,6 +253,33 @@ name = "learning may not reach ai_gateway internals (public interface only)"
 type = "forbidden"
 source_modules = ["aurum_core.learning"]
 forbidden_modules = ["aurum_core.ai_gateway.internal"]
+
+[[tool.importlinter.contracts]]
+# M92 Parts 7-9. Recorders capture data that cannot be reconstructed later, so
+# they stay independent of the rest of the platform: nothing they import can
+# make a recording fail for a reason unrelated to recording.
+name = "orderflow and options are standalone recorders"
+type = "forbidden"
+source_modules = ["aurum_core.orderflow", "aurum_core.options"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.ai_gateway", "aurum_core.strategies",
+    "aurum_core.risk", "aurum_core.pipeline", "aurum_core.intelligence",
+    "aurum_core.marketdata", "aurum_core.research_runner",
+]
+
+[[tool.importlinter.contracts]]
+# M92 Part 6. The participant feature layer is pure: it takes data and returns
+# features, with no database, network or configuration. That is what makes its
+# leakage guarantee testable in isolation, so it is enforced rather than
+# documented.
+name = "participants is a pure feature layer (stdlib + itself only)"
+type = "forbidden"
+source_modules = ["aurum_core.participants"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.ai_gateway", "aurum_core.marketdata",
+    "aurum_core.intelligence", "aurum_core.strategies", "aurum_core.risk",
+    "aurum_core.pipeline", "aurum_core.research_runner",
+]
 
 [[tool.importlinter.contracts]]
 name = "research may not reach api/ai_gateway"
@@ -1352,3 +1498,75 @@ forbidden_modules = [
     "aurum_core.ai_gateway", "aurum_core.pipeline", "aurum_core.api",
 ]
 allow_indirect_imports = "True"
+
+[[tool.importlinter.contracts]]
+# geometry prices edge and capital as one problem, so it reuses capital's
+# barrier simulator rather than duplicating it -- the two packages price
+# one instrument between them. Every OTHER aurum_core package stays
+# forbidden, which keeps the leaf property that matters: a firm's ELCE
+# can never come to depend on a database, a data feed or a research
+# pipeline, and stays reproducible from published rules alone.
+name = "geometry may not directly import anything beyond capital"
+type = "forbidden"
+source_modules = ["aurum_core.geometry"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+    "aurum_core.common", "aurum_core.edge", "aurum_core.probability",
+    "aurum_core.portfolio", "aurum_core.execution_analysis", "aurum_core.orderflow",
+    "aurum_core.participants", "aurum_core.decision_engine", "aurum_core.domain_models",
+    "aurum_core.forecast", "aurum_core.causal_discovery", "aurum_core.feature_mining",
+    "aurum_core.information_registry", "aurum_core.discovery", "aurum_core.feature",
+    "aurum_core.diffusion", "aurum_core.persistence", "aurum_core.research_runner",
+]
+
+[[tool.importlinter.contracts]]
+# execution is a leaf. An order record must be constructible, replayable
+# and auditable without a database, a data feed or a research pipeline --
+# the same property that lets the state machine be tested against venue
+# faults with no broker account and no fixtures. When a real venue adapter
+# is written it lives behind `VenueAdapter` and brings its own network
+# dependency; nothing in this package acquires one.
+name = "execution is a leaf -- it imports nothing from aurum_core"
+type = "forbidden"
+source_modules = ["aurum_core.execution"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+    "aurum_core.common", "aurum_core.edge", "aurum_core.probability",
+    "aurum_core.portfolio", "aurum_core.execution_analysis", "aurum_core.orderflow",
+    "aurum_core.participants", "aurum_core.decision_engine", "aurum_core.domain_models",
+    "aurum_core.forecast", "aurum_core.causal_discovery", "aurum_core.feature_mining",
+    "aurum_core.information_registry", "aurum_core.discovery", "aurum_core.feature",
+    "aurum_core.diffusion", "aurum_core.persistence", "aurum_core.capital",
+    "aurum_core.geometry", "aurum_core.paper", "aurum_core.research_runner",
+]
+
+[[tool.importlinter.contracts]]
+# routing is a leaf. The benchmark it runs must be executable with no
+# database, no data feed and no model: its worker is a Protocol, its
+# grader is set arithmetic over ground truth computed by P606, and its
+# go/no-go thresholds are constants transcribed before any data existed.
+# When a real LLM-backed worker is written it lives behind `Worker` and
+# brings its own network dependency; nothing in this package acquires one.
+name = "routing is a leaf -- it imports nothing from aurum_core"
+type = "forbidden"
+source_modules = ["aurum_core.routing"]
+forbidden_modules = [
+    "aurum_core.api", "aurum_core.marketdata", "aurum_core.intelligence",
+    "aurum_core.strategies", "aurum_core.risk", "aurum_core.pipeline",
+    "aurum_core.signals", "aurum_core.learning", "aurum_core.research",
+    "aurum_core.registry", "aurum_core.audit", "aurum_core.ai_gateway",
+    "aurum_core.common", "aurum_core.edge", "aurum_core.probability",
+    "aurum_core.portfolio", "aurum_core.execution_analysis", "aurum_core.orderflow",
+    "aurum_core.participants", "aurum_core.decision_engine", "aurum_core.domain_models",
+    "aurum_core.forecast", "aurum_core.causal_discovery", "aurum_core.feature_mining",
+    "aurum_core.information_registry", "aurum_core.discovery", "aurum_core.feature",
+    "aurum_core.diffusion", "aurum_core.persistence", "aurum_core.capital",
+    "aurum_core.geometry", "aurum_core.paper", "aurum_core.research_runner",
+    "aurum_core.execution",
+]

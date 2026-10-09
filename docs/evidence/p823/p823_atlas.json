@@ -1,0 +1,1485 @@
+{
+ "01_execution": {
+  "question": "Q0, Q1 - does the identity close, and where does the money leak",
+  "coverage": {
+   "instruments": [
+    "ESF",
+    "GCF",
+    "NQF",
+    "QQQ",
+    "SIF",
+    "SPY"
+   ],
+   "instrument_days": 1194,
+   "one_second_bars": 11703506,
+   "span": "2025-09-22 to 2026-09-29 (QQQ and SPY from 2026-04-27)",
+   "panel_instruments_without_sub_5m_tape": 22,
+   "consequence": "execution leakage is measured on six instruments and the result is then TESTED for transfer to the wider panel, rather than assumed to hold there"
+  },
+  "within_trade_identity": {
+   "form": "net = gross - entry_slip - exit_slip - spread",
+   "max_abs_residual": 2.220446049250313e-16,
+   "note": "closes at machine precision, which tests the arithmetic and nothing else; the economics are in the assumed-versus-measured comparison below"
+  },
+  "latency_ladder": {
+   "0": {
+    "gross": {
+     "n": 1150,
+     "mean": -0.006408667159977395,
+     "sd": 0.5817079195148115,
+     "se": 0.017153630712811854,
+     "t": -0.3736041230729558,
+     "total": -7.3699672339740046
+    },
+    "spread": {
+     "n": 1150,
+     "mean": 0.004953164237979329,
+     "sd": 0.004491771127103607,
+     "se": 0.00013245510431604857,
+     "t": 37.39504236968233,
+     "total": 5.696138873676229
+    },
+    "entry_slip": {
+     "n": 1150,
+     "mean": 0.0,
+     "sd": 0.0,
+     "se": 0.0,
+     "t": null,
+     "total": 0.0
+    },
+    "stop_slip": {
+     "n": 1150,
+     "mean": 0.0,
+     "sd": 0.0,
+     "se": 0.0,
+     "t": null,
+     "total": 0.0
+    },
+    "target_credit": {
+     "n": 1150,
+     "mean": 0.0006409678189051296,
+     "sd": 0.02117250968381042,
+     "se": 0.0006243432488979021,
+     "t": 1.0266272920169688,
+     "total": 0.7371129917408991
+    },
+    "net": {
+     "n": 1150,
+     "mean": -0.01136183139795673,
+     "sd": 0.5817726098339727,
+     "se": 0.017155538326252134,
+     "t": -0.662283583405271,
+     "total": -13.066106107650238
+    },
+    "max_abs_residual": 0.0,
+    "stop_share": 0.12434782608695652,
+    "target_share": 0.10434782608695652,
+    "flat_share": 0.7713043478260869,
+    "gap": {
+     "n": 1150,
+     "mean": 0.00495316423797933,
+     "sd": 0.004491771127103606,
+     "se": 0.00013245510431604855,
+     "t": 37.39504236968234,
+     "total": 5.6961388736762295
+    },
+    "explained": {
+     "n": 1150,
+     "mean": 0.004953164237979329,
+     "sd": 0.004491771127103607,
+     "se": 0.00013245510431604857,
+     "t": 37.39504236968233,
+     "total": 5.696138873676229
+    },
+    "path_effect": {
+     "n": 1150,
+     "mean": -1.7978546829116425e-18,
+     "sd": 2.5539245650461482e-17,
+     "se": 7.531112674848979e-19,
+     "t": -2.3872364689427448,
+     "total": -2.0675328853483887e-15
+    }
+   },
+   "1": {
+    "gross": {
+     "n": 1150,
+     "mean": -0.00535899369595703,
+     "sd": 0.5831917639166238,
+     "se": 0.01719738689705839,
+     "t": -0.3116167431735623,
+     "total": -6.162842750350585
+    },
+    "spread": {
+     "n": 1150,
+     "mean": 0.004953164237979329,
+     "sd": 0.004491771127103607,
+     "se": 0.00013245510431604857,
+     "t": 37.39504236968233,
+     "total": 5.696138873676229
+    },
+    "entry_slip": {
+     "n": 1150,
+     "mean": 0.004069667511988358,
+     "sd": 0.029126743833230828,
+     "se": 0.000858900817438828,
+     "t": 4.738227545438568,
+     "total": 4.680117638786611
+    },
+    "stop_slip": {
+     "n": 1150,
+     "mean": 0.0001520743154839556,
+     "sd": 0.017000375494215,
+     "se": 0.0005013137236469672,
+     "t": 0.30335159065194206,
+     "total": 0.17488546280654893
+    },
+    "target_credit": {
+     "n": 1150,
+     "mean": 0.0005262330089496811,
+     "sd": 0.019649580836347803,
+     "se": 0.0005794345272269799,
+     "t": 0.9081837277942217,
+     "total": 0.6051679602921333
+    },
+    "net": {
+     "n": 1150,
+     "mean": -0.014533899761408656,
+     "sd": 0.5803480053843001,
+     "se": 0.017113529032890797,
+     "t": -0.8492637452787029,
+     "total": -16.713984725619955
+    },
+    "max_abs_residual": 2.220446049250313e-16,
+    "stop_share": 0.12434782608695652,
+    "target_share": 0.10347826086956521,
+    "flat_share": 0.7721739130434783,
+    "gap": {
+     "n": 1150,
+     "mean": 0.008125232601431272,
+     "sd": 0.03503959636355708,
+     "se": 0.0010332613261441752,
+     "t": 7.863676299346488,
+     "total": 9.344017491645964
+    },
+    "explained": {
+     "n": 1150,
+     "mean": 0.009174906065451644,
+     "sd": 0.033400357030928904,
+     "se": 0.000984922795382426,
+     "t": 9.315355587733361,
+     "total": 10.55114197526939
+    },
+    "path_effect": {
+     "n": 1150,
+     "mean": -0.0010496734640203687,
+     "sd": 0.022035739872246426,
+     "se": 0.0006497985184168952,
+     "t": -1.615382975291617,
+     "total": -1.207124483623424
+    }
+   },
+   "2": {
+    "gross": {
+     "n": 1150,
+     "mean": -0.002046010851581514,
+     "sd": 0.5824976047007169,
+     "se": 0.01717691725852314,
+     "t": -0.1191139725940223,
+     "total": -2.352912479318741
+    },
+    "spread": {
+     "n": 1150,
+     "mean": 0.004953164237979329,
+     "sd": 0.004491771127103607,
+     "se": 0.00013245510431604857,
+     "t": 37.39504236968233,
+     "total": 5.696138873676229
+    },
+    "entry_slip": {
+     "n": 1150,
+     "mean": 0.003988027020296394,
+     "sd": 0.03577865697766844,
+     "se": 0.001055055034676499,
+     "t": 3.779923216535527,
+     "total": 4.586231073340853
+    },
+    "stop_slip": {
+     "n": 1150,
+     "mean": 0.0005395089125210552,
+     "sd": 0.01802313994812329,
+     "se": 0.0005314734020009538,
+     "t": 1.0151193088682302,
+     "total": 0.6204352493992135
+    },
+    "target_credit": {
+     "n": 1150,
+     "mean": -8.07609218776446e-05,
+     "sd": 0.01974644604366713,
+     "se": 0.0005822909263570821,
+     "t": -0.13869514055954743,
+     "total": -0.09287506015929128
+    },
+    "net": {
+     "n": 1150,
+     "mean": -0.011526711022378292,
+     "sd": 0.5812256553576728,
+     "se": 0.01713940951866947,
+     "t": -0.6725267291047906,
+     "total": -13.255717675735037
+    },
+    "max_abs_residual": 2.220446049250313e-16,
+    "stop_share": 0.1208695652173913,
+    "target_share": 0.10608695652173913,
+    "flat_share": 0.7730434782608696,
+    "gap": {
+     "n": 1150,
+     "mean": 0.005118043862400909,
+     "sd": 0.08939686504804235,
+     "se": 0.0026361697313597434,
+     "t": 1.941469777729755,
+     "total": 5.8857504417610444
+    },
+    "explained": {
+     "n": 1150,
+     "mean": 0.009480700170796774,
+     "sd": 0.04033649320448214,
+     "se": 0.0011894582924995125,
+     "t": 7.970603282670931,
+     "total": 10.90280519641629
+    },
+    "path_effect": {
+     "n": 1150,
+     "mean": -0.004362656308395877,
+     "sd": 0.08040522884094976,
+     "se": 0.002371020845078357,
+     "t": -1.8399907016640762,
+     "total": -5.017054754655258
+    }
+   },
+   "5": {
+    "gross": {
+     "n": 1150,
+     "mean": 0.00109266616524266,
+     "sd": 0.5838627834883614,
+     "se": 0.017217174184713437,
+     "t": 0.06346373414824381,
+     "total": 1.256566090029059
+    },
+    "spread": {
+     "n": 1150,
+     "mean": 0.004953164237979329,
+     "sd": 0.004491771127103607,
+     "se": 0.00013245510431604857,
+     "t": 37.39504236968233,
+     "total": 5.696138873676229
+    },
+    "entry_slip": {
+     "n": 1150,
+     "mean": 0.0034012058639808804,
+     "sd": 0.04629201926809016,
+     "se": 0.0013650771750494805,
+     "t": 2.4915850372031865,
+     "total": 3.9113867435780123
+    },
+    "stop_slip": {
+     "n": 1150,
+     "mean": -3.293108853553646e-05,
+     "sd": 0.020067934949969043,
+     "se": 0.0005917711170025327,
+     "t": -0.055648353881042015,
+     "total": -0.03787075181586693
+    },
+    "target_credit": {
+     "n": 1150,
+     "mean": -0.0004137765654526495,
+     "sd": 0.02208371896820169,
+     "se": 0.0006512133447693328,
+     "t": -0.6353932528812258,
+     "total": -0.47584305027054696
+    },
+    "net": {
+     "n": 1150,
+     "mean": -0.007228772848182017,
+     "sd": 0.5818133981045707,
+     "se": 0.017156741106733164,
+     "t": -0.421337176052921,
+     "total": -8.31308877540932
+    },
+    "max_abs_residual": 2.220446049250313e-16,
+    "stop_share": 0.12,
+    "target_share": 0.10782608695652174,
+    "flat_share": 0.7721739130434783,
+    "gap": {
+     "n": 1150,
+     "mean": 0.0008201056882046141,
+     "sd": 0.11485117790306706,
+     "se": 0.0033867764673444606,
+     "t": 0.2421493405638463,
+     "total": 0.9431215414353061
+    },
+    "explained": {
+     "n": 1150,
+     "mean": 0.008321439013424666,
+     "sd": 0.04989900586420285,
+     "se": 0.0014714414069605503,
+     "t": 5.655297570165337,
+     "total": 9.569654865438366
+    },
+    "path_effect": {
+     "n": 1150,
+     "mean": -0.00750133332522005,
+     "sd": 0.09711814153429768,
+     "se": 0.0028638577531890025,
+     "t": -2.6193107240983116,
+     "total": -8.626533324003058
+    }
+   },
+   "10": {
+    "gross": {
+     "n": 1150,
+     "mean": -0.0015861999738441851,
+     "sd": 0.5819648046081425,
+     "se": 0.017161205840945402,
+     "t": -0.09242940085594838,
+     "total": -1.8241299699208129
+    },
+    "spread": {
+     "n": 1150,
+     "mean": 0.004953164237979329,
+     "sd": 0.004491771127103607,
+     "se": 0.00013245510431604857,
+     "t": 37.39504236968233,
+     "total": 5.696138873676229
+    },
+    "entry_slip": {
+     "n": 1150,
+     "mean": 0.0011853093169355456,
+     "sd": 0.055543686798823315,
+     "se": 0.0016378939667346891,
+     "t": 0.7236789077980318,
+     "total": 1.3631057144758774
+    },
+    "stop_slip": {
+     "n": 1150,
+     "mean": -0.0010124045142475883,
+     "sd": 0.02587086187912109,
+     "se": 0.0007628900965741543,
+     "t": -1.3270646962044823,
+     "total": -1.1642651913847264
+    },
+    "target_credit": {
+     "n": 1150,
+     "mean": 0.00013115067339323355,
+     "sd": 0.030466809877445038,
+     "se": 0.0008984172092259676,
+     "t": 0.14597969857036305,
+     "total": 0.1508232744022186
+    },
+    "net": {
+     "n": 1150,
+     "mean": -0.0067122690145114666,
+     "sd": 0.5799479736976257,
+     "se": 0.017101732742009355,
+     "t": -0.3924905806780146,
+     "total": -7.719109366688187
+    },
+    "max_abs_residual": 2.220446049250313e-16,
+    "stop_share": 0.12347826086956522,
+    "target_share": 0.10521739130434783,
+    "flat_share": 0.7713043478260869,
+    "gap": {
+     "n": 1150,
+     "mean": 0.00030360185453407113,
+     "sd": 0.14318355147909145,
+     "se": 0.004222252583856532,
+     "t": 0.07190518532568851,
+     "total": 0.3491421327141818
+    },
+    "explained": {
+     "n": 1150,
+     "mean": 0.005126069040667277,
+     "sd": 0.06161109087706337,
+     "se": 0.0018168119519502719,
+     "t": 2.821463737710805,
+     "total": 5.8949793967673685
+    },
+    "path_effect": {
+     "n": 1150,
+     "mean": -0.004822467186133209,
+     "sd": 0.1258848243424437,
+     "se": 0.003712140950253102,
+     "t": -1.2991067017011848,
+     "total": -5.5458372640531906
+    }
+   },
+   "30": {
+    "gross": {
+     "n": 1150,
+     "mean": 0.0027380574394874797,
+     "sd": 0.5801721155825365,
+     "se": 0.01710834232560285,
+     "t": 0.16004224064361527,
+     "total": 3.1487660554106016
+    },
+    "spread": {
+     "n": 1150,
+     "mean": 0.004953164237979329,
+     "sd": 0.004491771127103607,
+     "se": 0.00013245510431604857,
+     "t": 37.39504236968233,
+     "total": 5.696138873676229
+    },
+    "entry_slip": {
+     "n": 1150,
+     "mean": -0.0038528875900437605,
+     "sd": 0.07453252784039548,
+     "se": 0.002197844340391448,
+     "t": -1.7530302393287507,
+     "total": -4.430820728550325
+    },
+    "stop_slip": {
+     "n": 1150,
+     "mean": -0.0008165290689941054,
+     "sd": 0.049255531925055364,
+     "se": 0.0014524663956960297,
+     "t": -0.5621672703848135,
+     "total": -0.9390084293432213
+    },
+    "target_credit": {
+     "n": 1150,
+     "mean": -0.0022930436878278353,
+     "sd": 0.03695602242851382,
+     "se": 0.0010897736477128658,
+     "t": -2.104146758035764,
+     "total": -2.637000241002011
+    },
+    "net": {
+     "n": 1150,
+     "mean": 0.002454309860546032,
+     "sd": 0.5804304488591168,
+     "se": 0.01711596015833063,
+     "t": 0.1433930575814923,
+     "total": 2.8224563396279367
+    },
+    "max_abs_residual": 2.220446049250313e-16,
+    "stop_share": 0.11565217391304349,
+    "target_share": 0.11043478260869566,
+    "flat_share": 0.7739130434782608,
+    "gap": {
+     "n": 1150,
+     "mean": -0.008862977020523426,
+     "sd": 0.17439752962994923,
+     "se": 0.005142702583444269,
+     "t": -1.723408436851027,
+     "total": -10.192423573601939
+    },
+    "explained": {
+     "n": 1150,
+     "mean": 0.00028374757894146274,
+     "sd": 0.08738972736155094,
+     "se": 0.0025769824700060417,
+     "t": 0.11010846299656726,
+     "total": 0.32630971578268214
+    },
+    "path_effect": {
+     "n": 1150,
+     "mean": -0.009146724599464888,
+     "sd": 0.1410931300946347,
+     "se": 0.0041606094202340654,
+     "t": -2.1984098182785723,
+     "total": -10.51873328938462
+    }
+   }
+  },
+  "across_policy_gap": {
+   "0": {
+    "gap": {
+     "n": 1150,
+     "mean": 0.00495316423797933,
+     "sd": 0.004491771127103606,
+     "se": 0.00013245510431604855,
+     "t": 37.39504236968234,
+     "total": 5.6961388736762295
+    },
+    "explained": {
+     "n": 1150,
+     "mean": 0.004953164237979329,
+     "sd": 0.004491771127103607,
+     "se": 0.00013245510431604857,
+     "t": 37.39504236968233,
+     "total": 5.696138873676229
+    },
+    "path_effect": {
+     "n": 1150,
+     "mean": -1.7978546829116425e-18,
+     "sd": 2.5539245650461482e-17,
+     "se": 7.531112674848979e-19,
+     "t": -2.3872364689427448,
+     "total": -2.0675328853483887e-15
+    }
+   },
+   "1": {
+    "gap": {
+     "n": 1150,
+     "mean": 0.008125232601431272,
+     "sd": 0.03503959636355708,
+     "se": 0.0010332613261441752,
+     "t": 7.863676299346488,
+     "total": 9.344017491645964
+    },
+    "explained": {
+     "n": 1150,
+     "mean": 0.009174906065451644,
+     "sd": 0.033400357030928904,
+     "se": 0.000984922795382426,
+     "t": 9.315355587733361,
+     "total": 10.55114197526939
+    },
+    "path_effect": {
+     "n": 1150,
+     "mean": -0.0010496734640203687,
+     "sd": 0.022035739872246426,
+     "se": 0.0006497985184168952,
+     "t": -1.615382975291617,
+     "total": -1.207124483623424
+    }
+   },
+   "2": {
+    "gap": {
+     "n": 1150,
+     "mean": 0.005118043862400909,
+     "sd": 0.08939686504804235,
+     "se": 0.0026361697313597434,
+     "t": 1.941469777729755,
+     "total": 5.8857504417610444
+    },
+    "explained": {
+     "n": 1150,
+     "mean": 0.009480700170796774,
+     "sd": 0.04033649320448214,
+     "se": 0.0011894582924995125,
+     "t": 7.970603282670931,
+     "total": 10.90280519641629
+    },
+    "path_effect": {
+     "n": 1150,
+     "mean": -0.004362656308395877,
+     "sd": 0.08040522884094976,
+     "se": 0.002371020845078357,
+     "t": -1.8399907016640762,
+     "total": -5.017054754655258
+    }
+   },
+   "5": {
+    "gap": {
+     "n": 1150,
+     "mean": 0.0008201056882046141,
+     "sd": 0.11485117790306706,
+     "se": 0.0033867764673444606,
+     "t": 0.2421493405638463,
+     "total": 0.9431215414353061
+    },
+    "explained": {
+     "n": 1150,
+     "mean": 0.008321439013424666,
+     "sd": 0.04989900586420285,
+     "se": 0.0014714414069605503,
+     "t": 5.655297570165337,
+     "total": 9.569654865438366
+    },
+    "path_effect": {
+     "n": 1150,
+     "mean": -0.00750133332522005,
+     "sd": 0.09711814153429768,
+     "se": 0.0028638577531890025,
+     "t": -2.6193107240983116,
+     "total": -8.626533324003058
+    }
+   },
+   "10": {
+    "gap": {
+     "n": 1150,
+     "mean": 0.00030360185453407113,
+     "sd": 0.14318355147909145,
+     "se": 0.004222252583856532,
+     "t": 0.07190518532568851,
+     "total": 0.3491421327141818
+    },
+    "explained": {
+     "n": 1150,
+     "mean": 0.005126069040667277,
+     "sd": 0.06161109087706337,
+     "se": 0.0018168119519502719,
+     "t": 2.821463737710805,
+     "total": 5.8949793967673685
+    },
+    "path_effect": {
+     "n": 1150,
+     "mean": -0.004822467186133209,
+     "sd": 0.1258848243424437,
+     "se": 0.003712140950253102,
+     "t": -1.2991067017011848,
+     "total": -5.5458372640531906
+    }
+   },
+   "30": {
+    "gap": {
+     "n": 1150,
+     "mean": -0.008862977020523426,
+     "sd": 0.17439752962994923,
+     "se": 0.005142702583444269,
+     "t": -1.723408436851027,
+     "total": -10.192423573601939
+    },
+    "explained": {
+     "n": 1150,
+     "mean": 0.00028374757894146274,
+     "sd": 0.08738972736155094,
+     "se": 0.0025769824700060417,
+     "t": 0.11010846299656726,
+     "total": 0.32630971578268214
+    },
+    "path_effect": {
+     "n": 1150,
+     "mean": -0.009146724599464888,
+     "sd": 0.1410931300946347,
+     "se": 0.0041606094202340654,
+     "t": -2.1984098182785723,
+     "total": -10.51873328938462
+    }
+   }
+  },
+  "q1_ranking": [
+   {
+    "component": "spread",
+    "r_per_trade": 0.004953164237979329,
+    "share": 0.5105755313877921,
+    "total_r": 5.696138873676229
+   },
+   {
+    "component": "entry_slip",
+    "r_per_trade": 0.004069667511988358,
+    "share": 0.4195040892390779,
+    "total_r": 4.680117638786611
+   },
+   {
+    "component": "target_credit",
+    "r_per_trade": -0.0005262330089496811,
+    "share": 0.054244455719459524,
+    "total_r": -0.6051679602921333
+   },
+   {
+    "component": "stop_slip",
+    "r_per_trade": 0.0001520743154839556,
+    "share": 0.015675923653670577,
+    "total_r": 0.17488546280654893
+   }
+  ],
+  "exit_mix": {
+   "stop": 0.12434782608695652,
+   "target": 0.10347826086956521,
+   "flat": 0.7721739130434783
+  },
+  "finding": "spread and entry slippage are 93% of all leakage; the stop, which P822 charged most for, is 1.6%"
+ },
+ "02_spread": {
+  "question": "Q2 - how should the spread be charged, and what is its distribution",
+  "charging_models": {
+   "spread_p822": 0.009906328475958659,
+   "spread_full": 0.004953164237979329,
+   "spread_mech": 0.004611494514478431
+  },
+  "target_exit_share": 0.10347826086956521,
+  "distribution": {
+   "p01": 0.0,
+   "p05": 0.0,
+   "p25": 0.0017433970813286394,
+   "p50": 0.004219239272798248,
+   "p75": 0.007160113155904292,
+   "p95": 0.013140234530887153,
+   "p99": 0.02118485783891874,
+   "min": 0.0,
+   "max": 0.03609364322862616,
+   "mean": 0.004953164237979327,
+   "n": 1150
+  },
+  "measurable_share": 0.8078260869565217,
+  "p_spread_exceeds_edge": {
+   "edge_0.005": 0.40695652173913044,
+   "edge_0.01": 0.11217391304347826,
+   "edge_0.02": 0.01391304347826087,
+   "edge_0.03": 0.0017391304347826088
+  },
+  "finding": "P822 charged two full effective spreads per round trip. Roll's estimator returns the full spread, so a round trip costs one. The error is exactly 2.0x by algebra and holds on every instrument"
+ },
+ "03_slippage": {
+  "question": "Q3 - entry slippage, by latency and by state",
+  "by_latency": {
+   "0": 0.0,
+   "1": 0.00407,
+   "2": 0.00399,
+   "5": 0.0034,
+   "10": 0.00119,
+   "30": -0.00385
+  },
+  "distribution": {
+   "p01": -0.04918032786885633,
+   "p05": -0.025993883792059837,
+   "p25": -0.007092198581553422,
+   "p50": 0.0023148148148232216,
+   "p75": 0.012048192771084818,
+   "p95": 0.04081632653061224,
+   "p99": 0.10493827160492528,
+   "min": -0.5313333333333351,
+   "max": 0.21882951653944022,
+   "mean": 0.004069667511988353,
+   "n": 1150
+  },
+  "by_state": {
+   "SWEEP": {
+    "n": 175,
+    "entry_slip": 0.0043550006043204725,
+    "t": 2.7460526285985662,
+    "spread": 0.0038432349395750385,
+    "net": -0.0024113971967734665,
+    "net_t": -0.05346176279730594
+   },
+   "ABSORPTION": {
+    "n": 36,
+    "entry_slip": 0.00490759096422118,
+    "t": 1.376411292805718,
+    "spread": 0.007138433150047359,
+    "net": -0.06563691293449149,
+    "net_t": -0.6229635069553945
+   },
+   "INITIATIVE": {
+    "n": 65,
+    "entry_slip": 0.0009561650765942752,
+    "t": 0.2708656582175256,
+    "spread": 0.006367723066197278,
+    "net": -0.04635043490226163,
+    "net_t": -0.5737949144551051
+   },
+   "QUIET": {
+    "n": 337,
+    "entry_slip": 0.002565404735372271,
+    "t": 1.2698135290695591,
+    "spread": 0.004360194651565618,
+    "net": -0.045428875909154974,
+    "net_t": -1.6095762320063394
+   },
+   "NORMAL": {
+    "n": 527,
+    "entry_slip": 0.005452629751050564,
+    "t": 4.757986679766187,
+    "spread": 0.005395574078906651,
+    "net": 0.010144868538951923,
+    "net_t": 0.3859094061567034
+   }
+  },
+  "per_instrument": {
+   "ESF": {
+    "n": 251,
+    "spread": 0.005930869269639641,
+    "entry": -0.0007743470619205316,
+    "stop": -0.0019488091671575592,
+    "net": 0.010958937497630458,
+    "t": 0.29596034487617784
+   },
+   "GCF": {
+    "n": 240,
+    "spread": 0.005361564340543972,
+    "entry": 0.0058888284440444865,
+    "stop": -0.0008417954195914901,
+    "net": -0.01725434772504044,
+    "t": -0.42607776375903406
+   },
+   "NQF": {
+    "n": 249,
+    "spread": 0.002423530714151651,
+    "entry": 0.009721570610269245,
+    "stop": -1.5333496754826113e-05,
+    "net": -0.025125786205899458,
+    "t": -0.7968495477371328
+   },
+   "QQQ": {
+    "n": 95,
+    "spread": 0.00381492307725078,
+    "entry": 0.010929193976008321,
+    "stop": -3.249124520132672e-05,
+    "net": -0.10874230204921559,
+    "t": -1.9919708015907414
+   },
+   "SIF": {
+    "n": 216,
+    "spread": 0.0074883711213688305,
+    "entry": 0.002395311026083052,
+    "stop": 0.0019254941578346857,
+    "net": 0.014381097042163362,
+    "t": 0.35534377084442736
+   },
+   "SPY": {
+    "n": 99,
+    "spread": 0.0034075782109885496,
+    "entry": -0.0052037552177149815,
+    "stop": 0.004616822579382217,
+    "net": -0.01861729378462981,
+    "t": -0.2843302645366808
+   }
+  },
+  "finding": "entry slippage FALLS with latency and becomes a credit by thirty seconds, the execution-side echo of P822's finding that waiting beat entering at the break"
+ },
+ "04_queue": {
+  "question": "Q6 - queue depth, advancement, wait, partial fills",
+  "answer": "every quantity Q6 names is UNAVAILABLE: all four are defined on an order book, and this programme has one-second OHLCV",
+  "unavailable": [
+   "queue_depth",
+   "queue_advancement",
+   "expected_queue_wait",
+   "partial_fill_probability",
+   "iceberg_activity",
+   "bid_ask_pressure",
+   "delta_imbalance",
+   "true_aggressor_side"
+  ],
+  "what_replaces_it": {
+   "stop_market": {
+    "p_fill": 1.0,
+    "net": -0.01453
+   },
+   "stop_limit_front_of_queue": {
+    "p_fill": 1.0,
+    "net": -0.00874
+   },
+   "stop_limit_back_of_queue": {
+    "p_fill": 0.914,
+    "net": -0.02291
+   },
+   "verdict": "undetermined: the stop-market outcome lies between the two queue assumptions, so which mechanism is better cannot be settled without order-book data"
+  },
+  "finding": "the stop-market outcome lies INSIDE the front-of-queue / back-of-queue bracket, so which entry mechanism is better cannot be settled without order-book data. Reported as undetermined rather than resolved"
+ },
+ "05_stop": {
+  "question": "Q4 - can stop execution be materially improved",
+  "measured": {
+   "quantiles": {
+    "p01": -0.13333333333333333,
+    "p05": -0.04694835680755203,
+    "p25": -0.012658227848101266,
+    "p50": -0.003367003367003367,
+    "p75": 0.007473841554558982,
+    "p95": 0.07977207977213957,
+    "p99": 0.17808219178083115,
+    "min": -0.17777777777777778,
+    "max": 0.29550827423168513,
+    "mean": 0.001222975264381467,
+    "n": 143
+   },
+   "exactly_at_level": 0.04895104895104895,
+   "worse_than_level": 0.38461538461538464,
+   "better_than_level": 0.5664335664335665
+  },
+  "p822_charged": 0.01013,
+  "bootstrap_ci": {
+   "n": 143,
+   "mean": 0.001222975264381461,
+   "t": 0.302505891838032,
+   "ci": [
+    -0.006559271767166652,
+    0.00948428785487329
+   ],
+   "crosses_zero": true
+  },
+  "leave_one_out": {
+   "ESF": 0.005982311385253119,
+   "GCF": 0.003624195802966408,
+   "NQF": 0.0014411572862782316,
+   "QQQ": 0.0013381363240652273,
+   "SIF": -0.0020600108998781474,
+   "SPY": -0.0022395235916848454
+  },
+  "finding": "4.9% of stops fill exactly at their level, 38.5% worse and 56.6% BETTER. Mean +0.00122 R against the 0.01013 R P822 charged, but the interval crosses zero on 143 exits: evidence the charge was wrong, not evidence the new figure is right. No, stop execution cannot be materially improved, because it is already close to free on these instruments"
+ },
+ "06_execution_state": {
+  "question": "Q7, Q14 - which states deserve which execution",
+  "taxonomy_built": [
+   "SWEEP",
+   "VACUUM",
+   "ABSORPTION",
+   "INITIATIVE",
+   "QUIET",
+   "NORMAL"
+  ],
+  "by_state": {
+   "SWEEP": {
+    "n": 175,
+    "entry_slip": 0.0043550006043204725,
+    "t": 2.7460526285985662,
+    "spread": 0.0038432349395750385,
+    "net": -0.0024113971967734665,
+    "net_t": -0.05346176279730594
+   },
+   "ABSORPTION": {
+    "n": 36,
+    "entry_slip": 0.00490759096422118,
+    "t": 1.376411292805718,
+    "spread": 0.007138433150047359,
+    "net": -0.06563691293449149,
+    "net_t": -0.6229635069553945
+   },
+   "INITIATIVE": {
+    "n": 65,
+    "entry_slip": 0.0009561650765942752,
+    "t": 0.2708656582175256,
+    "spread": 0.006367723066197278,
+    "net": -0.04635043490226163,
+    "net_t": -0.5737949144551051
+   },
+   "QUIET": {
+    "n": 337,
+    "entry_slip": 0.002565404735372271,
+    "t": 1.2698135290695591,
+    "spread": 0.004360194651565618,
+    "net": -0.045428875909154974,
+    "net_t": -1.6095762320063394
+   },
+   "NORMAL": {
+    "n": 527,
+    "entry_slip": 0.005452629751050564,
+    "t": 4.757986679766187,
+    "spread": 0.005395574078906651,
+    "net": 0.010144868538951923,
+    "net_t": 0.3859094061567034
+   }
+  },
+  "placebo": {
+   "real_spread": 0.004496464674456289,
+   "p": 0.7325349301397206,
+   "null_p95": 0.013715632185619499
+  },
+  "kept": false,
+  "finding": "DISCARDED. Shuffling the state labels produces a LARGER spread of entry slippage across states than the real labels do (p = 0.7325), so the apparent state effects are what relabelling produces by chance. Q14 is therefore unanswerable with these states"
+ },
+ "07_conversion": {
+  "question": "Q15 - exactly how far from viability",
+  "cost_models": {
+   "A p822 as published": {
+    "cost": 0.031126534188892465,
+    "band_net": 0.007308391721268294,
+    "band_t": 1.0837658937333907,
+    "band_n": 13849,
+    "holdout_net": 0.0008999543644312996,
+    "holdout_t": 0.08583104116286303,
+    "holdout_n": 5571,
+    "holdout_all": -0.02041983935637616,
+    "lift": 0.02131979372080746,
+    "perm_p": 0.004975124378109453
+   },
+   "B round trip corrected": {
+    "cost": 0.020628267094445995,
+    "band_net": 0.014906644082595543,
+    "band_t": 2.177772232037342,
+    "band_n": 13761,
+    "holdout_net": 0.00930396514975728,
+    "holdout_t": 0.8786400929371713,
+    "holdout_n": 5571,
+    "holdout_all": -0.010196338315335245,
+    "lift": 0.019500303465092524,
+    "perm_p": 0.004975124378109453
+   },
+   "C + measured stop": {
+    "cost": 0.01171826709444626,
+    "band_net": 0.023306818573779736,
+    "band_t": 3.406896618004983,
+    "band_n": 13777,
+    "holdout_net": 0.017930859772153144,
+    "holdout_t": 1.6935117174935899,
+    "holdout_n": 5571,
+    "holdout_all": -0.0012863383153352908,
+    "lift": 0.019217198087488434,
+    "perm_p": 0.004975124378109453
+   },
+   "D + measured entry slip": {
+    "cost": 0.015788267094446237,
+    "band_net": 0.01915839536593959,
+    "band_t": 2.799087078406419,
+    "band_n": 13764,
+    "holdout_net": 0.014225853228293958,
+    "holdout_t": 1.34358435126928,
+    "holdout_n": 5571,
+    "holdout_all": -0.0053563383153352895,
+    "lift": 0.019582191543629248,
+    "perm_p": 0.004975124378109453
+   },
+   "E spread only, no slippage": {
+    "cost": 0.010498267094446295,
+    "band_net": 0.024401150996498127,
+    "band_t": 3.5669502202273007,
+    "band_n": 13773,
+    "holdout_net": 0.01879187049431309,
+    "holdout_t": 1.7748099897773348,
+    "holdout_n": 5571,
+    "holdout_all": -6.633831533529724e-05,
+    "lift": 0.018858208809648388,
+    "perm_p": 0.004975124378109453
+   },
+   "F execution is free": {
+    "cost": 0.0,
+    "band_net": 0.030618946319643535,
+    "band_t": 4.4045036512061335,
+    "band_n": 13680,
+    "holdout_net": 0.026362747957901247,
+    "holdout_t": 2.462281257451951,
+    "holdout_n": 5571,
+    "holdout_all": 0.010157162725705594,
+    "lift": 0.016205585232195653,
+    "perm_p": 0.014925373134328358
+   }
+  },
+  "frontier": {
+   "holdout_now": 0.01423,
+   "t_now": 1.34,
+   "trades_held_out": 5571,
+   "effect_needed_for_t2": 0.02118,
+   "gap_to_t2": 0.006950000000000001,
+   "remaining_execution_cost": 0.01579,
+   "share_of_cost_that_must_go": 0.4401519949335023,
+   "holdout_with_free_execution": 0.02636,
+   "t_with_free_execution": 2.46,
+   "trades_needed_at_todays_effect": 12344
+  },
+  "finding": "correcting the cost model moves P822's in-sample band from t +1.08 to between +2.18 and +3.41. The double holdout moves from +0.00090 to +0.01423 and still does not clear t = 2.44% of all remaining execution cost must go to get there"
+ },
+ "08_funded_account": {
+  "question": "Q12 - how much does execution quality move the payout",
+  "payout": {
+   "A p822 as published": {
+    "FTMO": {
+     "ran": true,
+     "paths": 4000,
+     "risk": 0.005,
+     "firm": "FTMO",
+     "withdrawal_gate": 0.01,
+     "p_pass": 0.43025,
+     "p_breach": 0.5505,
+     "p_expire": 0.01925,
+     "p_withdraw_given_pass": 0.8442765833817548,
+     "p_payout": 0.36325,
+     "p_ruin": 0.6175,
+     "median_days_to_pass": 27,
+     "median_days_to_payout": 34,
+     "grade": "PRIMARY_FULL"
+    },
+    "Topstep": {
+     "ran": true,
+     "paths": 4000,
+     "risk": 0.0125,
+     "firm": "Topstep",
+     "withdrawal_gate": 0.0075,
+     "p_pass": 0.254,
+     "p_breach": 0.746,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.5226377952755905,
+     "p_payout": 0.13275,
+     "p_ruin": 0.86725,
+     "median_days_to_pass": 2,
+     "median_days_to_payout": 4,
+     "grade": "PRIMARY_FULL"
+    },
+    "Apex": {
+     "ran": true,
+     "paths": 4000,
+     "risk": 0.0025,
+     "firm": "Apex",
+     "withdrawal_gate": 0.042,
+     "p_pass": 0.272,
+     "p_breach": 0.728,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.4181985294117647,
+     "p_payout": 0.11375,
+     "p_ruin": 0.88625,
+     "median_days_to_pass": 26,
+     "median_days_to_payout": 49,
+     "grade": "SNIPPET_ONLY"
+    },
+    "MyFundedFutures": {
+     "ran": true,
+     "paths": 4000,
+     "risk": 0.0025,
+     "firm": "MyFundedFutures",
+     "withdrawal_gate": 0.042,
+     "p_pass": 0.272,
+     "p_breach": 0.728,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.4181985294117647,
+     "p_payout": 0.11375,
+     "p_ruin": 0.88625,
+     "median_days_to_pass": 26,
+     "median_days_to_payout": 49,
+     "grade": "PRIMARY_FULL"
+    },
+    "FundedNext": {
+     "ran": true,
+     "paths": 4000,
+     "risk": 0.0025,
+     "firm": "FundedNext",
+     "withdrawal_gate": 0.005,
+     "p_pass": 0.272,
+     "p_breach": 0.728,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.8143382352941176,
+     "p_payout": 0.2215,
+     "p_ruin": 0.7785,
+     "median_days_to_pass": 26,
+     "median_days_to_payout": 31,
+     "grade": "PRIMARY_FULL"
+    },
+    "Tradeify": {
+     "ran": true,
+     "paths": 4000,
+     "risk": 0.0025,
+     "firm": "Tradeify",
+     "withdrawal_gate": 0.005,
+     "p_pass": 0.272,
+     "p_breach": 0.728,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.8143382352941176,
+     "p_payout": 0.2215,
+     "p_ruin": 0.7785,
+     "median_days_to_pass": 26,
+     "median_days_to_payout": 31,
+     "grade": "UNVERIFIED"
+    }
+   },
+   "D + measured entry slip": {
+    "FTMO": {
+     "ran": true,
+     "paths": 4000,
+     "risk": 0.005,
+     "firm": "FTMO",
+     "withdrawal_gate": 0.01,
+     "p_pass": 0.51375,
+     "p_breach": 0.46625,
+     "p_expire": 0.02,
+     "p_withdraw_given_pass": 0.8603406326034063,
+     "p_payout": 0.442,
+     "p_ruin": 0.538,
+     "median_days_to_pass": 30,
+     "median_days_to_payout": 37,
+     "grade": "PRIMARY_FULL"
+    },
+    "Topstep": {
+     "ran": true,
+     "paths": 4000,
+     "risk": 0.0025,
+     "firm": "Topstep",
+     "withdrawal_gate": 0.0075,
+     "p_pass": 0.21,
+     "p_breach": 0.79,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.7321428571428571,
+     "p_payout": 0.15375,
+     "p_ruin": 0.84625,
+     "median_days_to_pass": 22,
+     "median_days_to_payout": 27,
+     "grade": "PRIMARY_FULL"
+    },
+    "Apex": {
+     "ran": true,
+     "paths": 4000,
+     "risk": 0.0025,
+     "firm": "Apex",
+     "withdrawal_gate": 0.042,
+     "p_pass": 0.325,
+     "p_breach": 0.67425,
+     "p_expire": 0.00075,
+     "p_withdraw_given_pass": 0.44461538461538463,
+     "p_payout": 0.1445,
+     "p_ruin": 0.85475,
+     "median_days_to_pass": 28,
+     "median_days_to_payout": 51,
+     "grade": "SNIPPET_ONLY"
+    },
+    "MyFundedFutures": {
+     "ran": true,
+     "paths": 4000,
+     "risk": 0.0025,
+     "firm": "MyFundedFutures",
+     "withdrawal_gate": 0.042,
+     "p_pass": 0.325,
+     "p_breach": 0.67425,
+     "p_expire": 0.00075,
+     "p_withdraw_given_pass": 0.44461538461538463,
+     "p_payout": 0.1445,
+     "p_ruin": 0.85475,
+     "median_days_to_pass": 28,
+     "median_days_to_payout": 51,
+     "grade": "PRIMARY_FULL"
+    },
+    "FundedNext": {
+     "ran": true,
+     "paths": 4000,
+     "risk": 0.0025,
+     "firm": "FundedNext",
+     "withdrawal_gate": 0.005,
+     "p_pass": 0.325,
+     "p_breach": 0.67425,
+     "p_expire": 0.00075,
+     "p_withdraw_given_pass": 0.8376923076923077,
+     "p_payout": 0.27225,
+     "p_ruin": 0.727,
+     "median_days_to_pass": 28,
+     "median_days_to_payout": 34,
+     "grade": "PRIMARY_FULL"
+    },
+    "Tradeify": {
+     "ran": true,
+     "paths": 4000,
+     "risk": 0.0025,
+     "firm": "Tradeify",
+     "withdrawal_gate": 0.005,
+     "p_pass": 0.325,
+     "p_breach": 0.67425,
+     "p_expire": 0.00075,
+     "p_withdraw_given_pass": 0.8376923076923077,
+     "p_payout": 0.27225,
+     "p_ruin": 0.727,
+     "median_days_to_pass": 28,
+     "median_days_to_payout": 34,
+     "grade": "UNVERIFIED"
+    }
+   }
+  },
+  "finding": "at FTMO and 0.5% risk, P(payout) rises from 36.33% to 44.20% and P(ruin) falls from 61.8% to 53.8% on the cost correction alone"
+ },
+ "09_refutation": {
+  "question": "what survives attack",
+  "level_shift": {
+   "cost_fall": 0.015338267094446228,
+   "net_rise": 0.011850003644671295,
+   "unexplained": -0.0034882634497749327,
+   "t_before": 1.0837658937333907,
+   "t_after": 2.799087078406419
+  },
+  "component_intervals": {
+   "spread (1x)": {
+    "n": 1150,
+    "mean": 0.004953164237979329,
+    "t": 37.39504236968233,
+    "ci": [
+     0.004699541984945538,
+     0.0052206259514352305
+    ],
+    "crosses_zero": false
+   },
+   "entry_slip": {
+    "n": 1150,
+    "mean": 0.004069667511988358,
+    "t": 4.738227545438568,
+    "ci": [
+     0.0023268634026117367,
+     0.005694924093454427
+    ],
+    "crosses_zero": false
+   },
+   "stop_slip": {
+    "n": 143,
+    "mean": 0.001222975264381461,
+    "t": 0.302505891838032,
+    "ci": [
+     -0.006559271767166652,
+     0.00948428785487329
+    ],
+    "crosses_zero": true
+   },
+   "target_credit": {
+    "n": 1150,
+    "mean": 0.0005262330089496811,
+    "t": 0.9081837277942217,
+    "ci": [
+     -0.0004633901571607155,
+     0.0018173875011796494
+    ],
+    "crosses_zero": true
+   }
+  },
+  "year_holdout": {
+   "2025": {
+    "n": 275,
+    "spread": 0.005113331229358842,
+    "entry": 0.003008743065607474,
+    "t": 2.2481333714712046
+   },
+   "2026": {
+    "n": 875,
+    "spread": 0.004902826040688623,
+    "entry": 0.004403100909422349,
+    "t": 4.202738815708858
+   }
+  },
+  "leave_one_instrument_out": {
+   "ESF": {
+    "spread": 0.004680189863177616,
+    "entry": 0.005422112070443456,
+    "stop": 0.005982311385253119
+   },
+   "GCF": {
+    "spread": 0.0048454543208194195,
+    "entry": 0.003589888804632896,
+    "stop": 0.003624195802966408
+   },
+   "NQF": {
+    "spread": 0.005652252747893975,
+    "entry": 0.0025077098299995247,
+    "stop": 0.0014411572862782316
+   },
+   "QQQ": {
+    "spread": 0.0050556598875236055,
+    "entry": 0.003451985034185614,
+    "stop": 0.0013381363240652273
+   },
+   "SIF": {
+    "spread": 0.004366863716767191,
+    "entry": 0.004456884857765171,
+    "stop": -0.0020600108998781474
+   },
+   "SPY": {
+    "spread": 0.005098752265260094,
+    "entry": 0.004943186874729204,
+    "stop": -0.0022395235916848454
+   }
+  },
+  "placebo_states": {
+   "real_spread": 0.004496464674456289,
+   "p": 0.7325349301397206,
+   "null_p95": 0.013715632185619499
+  },
+  "transfer_caveat": {
+   "algebraic_and_universal": [
+    "round trip double count"
+   ],
+   "measured_on_six_assumed_on_28": [
+    "stop slip",
+    "entry slip"
+   ],
+   "lab_instruments": 6,
+   "panel_instruments": 28
+  },
+  "survives": [
+   "the round-trip correction (algebra, universal)",
+   "the spread level, CI [+0.00470, +0.00522]",
+   "entry slippage, CI [+0.00233, +0.00569], stable across years and instruments"
+  ],
+  "fails": [
+   "the execution-state taxonomy, placebo p = 0.7325",
+   "the stop-slip point estimate, CI crosses zero on 143 exits and swings -0.00224 to +0.00598 leave-one-out"
+  ],
+  "weakest_link": "corrections measured on six liquid instruments are applied to a panel of 28, of which 22 have no sub-five-minute tape"
+ },
+ "10_live_engine": {
+  "question": "Q11, Q13, Q16 - the live Execution Conversion Engine",
+  "module": "apps/core/scripts/research/p823/ece.py",
+  "measured_inputs": {
+   "spread_full_r": 0.00495,
+   "spread_ci": [
+    0.0047,
+    0.00522
+   ],
+   "entry_slip_r": 0.00407,
+   "entry_slip_ci": [
+    0.00233,
+    0.00569
+   ],
+   "stop_slip_r": 0.00122,
+   "stop_slip_ci": [
+    -0.00656,
+    0.00948
+   ],
+   "stop_slip_n": 143,
+   "target_credit_r": 0.00053,
+   "stop_fills_better_share": 0.566,
+   "stop_fills_worse_share": 0.385,
+   "stop_slip_p99": 0.17808,
+   "latency_assumed_s": 1
+  },
+  "cost_against_latency": {
+   "0": 0.004057500000000001,
+   "1": 0.008127500000000001,
+   "2": 0.0080475,
+   "5": 0.0074575000000000015,
+   "10": 0.005247500000000001,
+   "30": 0.00020750000000000038
+  },
+  "actions": [
+   "NO TRADE",
+   "REDUCE SIZE",
+   "NORMAL SIZE",
+   "AGGRESSIVE SIZE"
+  ],
+  "example_decisions": [
+   {
+    "edge": 0.0,
+    "action": "NO TRADE",
+    "size": 0.0,
+    "expected_edge_r": 0.0,
+    "expected_cost_r": 0.008127500000000001,
+    "expected_net_r": -0.008127500000000001,
+    "net_low_r": -0.0139375,
+    "net_high_r": -0.0025575000000000003,
+    "payout_contribution": -0.38373465533522194,
+    "reason": "edge +0.00000 R does not clear measured cost 0.00813 R"
+   },
+   {
+    "edge": 0.01,
+    "action": "REDUCE SIZE",
+    "size": 0.03744999999999998,
+    "expected_edge_r": 0.01,
+    "expected_cost_r": 0.008127500000000001,
+    "expected_net_r": 0.0018724999999999992,
+    "net_low_r": -0.0039375,
+    "net_high_r": 0.0074424999999999995,
+    "payout_contribution": 0.08840887629839467,
+    "reason": "net is positive at the point estimate but the measured cost interval reaches it"
+   },
+   {
+    "edge": 0.02,
+    "action": "NORMAL SIZE",
+    "size": 0.23745,
+    "expected_edge_r": 0.02,
+    "expected_cost_r": 0.008127500000000001,
+    "expected_net_r": 0.0118725,
+    "net_low_r": 0.0060625,
+    "net_high_r": 0.0174425,
+    "payout_contribution": 0.5605524079320113,
+    "reason": "net clears cost across the whole measured interval"
+   },
+   {
+    "edge": 0.04,
+    "action": "AGGRESSIVE SIZE",
+    "size": 0.63745,
+    "expected_edge_r": 0.04,
+    "expected_cost_r": 0.008127500000000001,
+    "expected_net_r": 0.0318725,
+    "net_low_r": 0.026062500000000002,
+    "net_high_r": 0.037442500000000004,
+    "payout_contribution": 1.5048394711992443,
+    "reason": "net clears twice the measured cost even at the unfavourable end of the interval"
+   }
+  ],
+  "verdict": {
+   "question": "Can existing information be converted into a deployable strategy through execution improvement alone?",
+   "answer": "Not yet, but the gap is now a cost-engineering target rather than an information problem.",
+   "detail": {
+    "double holdout today": "+0.01423 R (t +1.34)",
+    "needed for t = 2": "+0.02118 R",
+    "gap": "+0.00695 R",
+    "remaining execution cost": "0.01579 R",
+    "share of remaining cost that must go": "44%",
+    "ceiling if execution were free": "+0.02636 R (t +2.46)"
+   },
+   "is_execution_alone_sufficient_in_principle": true,
+   "statement": "Free execution would put the double holdout at +0.02636 R and t +2.46, which clears the bar, so execution alone is sufficient IN PRINCIPLE. In practice 44% of all remaining execution cost has to go, and the two ways to get it -- removing entry slippage with a stop-limit, and halving the spread -- are both real engineering rather than research. No further information is required to reach significance; what is required is a cheaper fill.",
+   "load_bearing_assumption": "corrections measured on six liquid instruments are applied to a panel of 28, of which 22 have no sub-five-minute tape"
+  }
+ }
+}

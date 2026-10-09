@@ -1,0 +1,207 @@
+{
+ "edge_audit": {
+  "status_counts": {
+   "CANDIDATE": 9,
+   "DEAD": 333,
+   "INSUFFICIENT": 18,
+   "COINCIDENT": 10,
+   "UNDETERMINED": 4,
+   "AVAILABLE_BUT_OUT_OF_WINDOW": 1,
+   "DECAYING": 54,
+   "ABSORBED": 6,
+   "PERSISTING": 3,
+   "AVAILABLE": 12,
+   "PARTIAL": 1,
+   "MISSING": 3,
+   "UNOBSERVABLE": 1,
+   "SUPPORTED": 2,
+   "REJECTED": 9
+  },
+  "headline_verdicts": [
+   "m105: No measurable edge currently exists."
+  ]
+ },
+ "validated_edges": 0,
+ "elce_ladder": [
+  {
+   "net_expectancy_r": "-0.10",
+   "phase1_pass": "0.1335",
+   "phase2_pass": "0.2508",
+   "combined_pass": "0.0335",
+   "expected_attempts": "30.08",
+   "expected_fee_cost": "15041",
+   "expected_payout_value": "917",
+   "elce": "-14124"
+  },
+  {
+   "net_expectancy_r": "-0.05",
+   "phase1_pass": "0.2692",
+   "phase2_pass": "0.4025",
+   "combined_pass": "0.1083",
+   "expected_attempts": "9.04",
+   "expected_fee_cost": "4520",
+   "expected_payout_value": "2109",
+   "elce": "-2411"
+  },
+  {
+   "net_expectancy_r": "-0.03",
+   "phase1_pass": "0.3422",
+   "phase2_pass": "0.4738",
+   "combined_pass": "0.1621",
+   "expected_attempts": "6.02",
+   "expected_fee_cost": "3012",
+   "expected_payout_value": "2907",
+   "elce": "-105"
+  },
+  {
+   "net_expectancy_r": "0.00",
+   "phase1_pass": "0.4627",
+   "phase2_pass": "0.5857",
+   "combined_pass": "0.2710",
+   "expected_attempts": "3.58",
+   "expected_fee_cost": "1790",
+   "expected_payout_value": "4802",
+   "elce": "3012"
+  },
+  {
+   "net_expectancy_r": "0.05",
+   "phase1_pass": "0.6778",
+   "phase2_pass": "0.7578",
+   "combined_pass": "0.5137",
+   "expected_attempts": "1.91",
+   "expected_fee_cost": "954",
+   "expected_payout_value": "10644",
+   "elce": "9690"
+  },
+  {
+   "net_expectancy_r": "0.10",
+   "phase1_pass": "0.8415",
+   "phase2_pass": "0.8760",
+   "combined_pass": "0.7372",
+   "expected_attempts": "1.34",
+   "expected_fee_cost": "668",
+   "expected_payout_value": "23230",
+   "elce": "22561"
+  },
+  {
+   "net_expectancy_r": "0.20",
+   "phase1_pass": "0.9777",
+   "phase2_pass": "0.9795",
+   "combined_pass": "0.9576",
+   "expected_attempts": "1.04",
+   "expected_fee_cost": "521",
+   "expected_payout_value": "84735",
+   "elce": "84214"
+  }
+ ],
+ "minimum_viable_edge_r": "-0.02711664504011927669982463324",
+ "elce_curve": [
+  [
+   "-0.15",
+   "-69041.90583578988760555972278"
+  ],
+  [
+   "-0.125",
+   "-29748.56373184748725875018658"
+  ],
+  [
+   "-0.10",
+   "-15170.38123085416453444082958"
+  ],
+  [
+   "-0.075",
+   "-6877.886765336695871276614924"
+  ],
+  [
+   "-0.05",
+   "-2676.228361601684490760491646"
+  ],
+  [
+   "-0.025",
+   "247.543487296421756427181376"
+  ],
+  [
+   "0.00",
+   "3060.569063625201955809084481"
+  ],
+  [
+   "0.025",
+   "6089.582489729927249017562151"
+  ],
+  [
+   "0.05",
+   "9881.905399603345635485906780"
+  ],
+  [
+   "0.075",
+   "15344.46498151843871371917874"
+  ],
+  [
+   "0.10",
+   "22619.52215112376422418989431"
+  ],
+  [
+   "0.125",
+   "33788.10928560424604483918493"
+  ],
+  [
+   "0.15",
+   "46647.05322435299110744897647"
+  ],
+  [
+   "0.175",
+   "67557.34101272914639759921778"
+  ],
+  [
+   "0.20",
+   "81582.34540349899945813967696"
+  ],
+  [
+   "0.225",
+   "98666.36042889829603600263162"
+  ],
+  [
+   "0.25",
+   "110556.8561005800443137667332"
+  ]
+ ],
+ "cost_sensitivity": [
+  {
+   "cost_r": "0.00",
+   "net_expectancy_r": "-0.0000",
+   "combined_pass": "0.2710",
+   "elce": "3012"
+  },
+  {
+   "cost_r": "0.02",
+   "net_expectancy_r": "-0.0200",
+   "combined_pass": "0.2126",
+   "elce": "1457"
+  },
+  {
+   "cost_r": "0.03",
+   "net_expectancy_r": "-0.0300",
+   "combined_pass": "0.1810",
+   "elce": "479"
+  },
+  {
+   "cost_r": "0.05",
+   "net_expectancy_r": "-0.0500",
+   "combined_pass": "0.1234",
+   "elce": "-1547"
+  },
+  {
+   "cost_r": "0.10",
+   "net_expectancy_r": "-0.1000",
+   "combined_pass": "0.0414",
+   "elce": "-10719"
+  }
+ ],
+ "assumptions": [
+  "All rule structures are ASSUMED representative shapes, not a named firm's verified terms.",
+  "Trades are independent draws at fixed fractional risk. Real traders are not: oversizing after losses, correlated positions and rule violations under stress are unmodelled and all push the same way.",
+  "Slippage beyond the stated cost_r is unmodelled.",
+  "COUNTERPARTY RISK IS UNMODELLED AND MAY DOMINATE. This prices the stated rules; it does not price the firm's willingness to honour a payout, its solvency, or its right to change terms."
+ ],
+ "seconds": 21.6
+}

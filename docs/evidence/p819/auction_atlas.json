@@ -1,0 +1,3519 @@
+{
+ "milestone": "P819",
+ "title": "Auction intelligence and edge discovery",
+ "question": "Is the opening-range breakout the surface expression of a deeper auction process that has not been measured?",
+ "generated": "2026-09-30",
+ "inventory": {
+  "milestone": "P819",
+  "phase": "1 - auction inventory",
+  "purpose": "catalogue every auction variable the brief names and record, before any analysis, whether this data source can measure it",
+  "api_surface": {
+   "served": {
+    "/candles": "OHLCV at 1s, 5s, 15s, 30s, 1m, 3m, 5m, 15m, 30m, 1h, 4h, 1d, 1w, 1mo",
+    "/options/flow": "per-print options flow with full greeks, underlying price, premium, volume; supports a server-side min_premium filter",
+    "/options/chain": "option chain snapshots with greeks",
+    "/catalog": "22,966 instruments with first and last tick",
+    "/reference": "an index of reference datasets and their row counts",
+    "/meta": "datasets, timeframes and access rights"
+   },
+   "absent": {
+    "/quotes, /nbbo": "no quote data, so no spread and no trade classification",
+    "/trades, /ticks, /tape": "no per-trade prints with direction",
+    "/book, /depth, /level2, /orderbook": "no book at any depth",
+    "/auction, /imbalance, /opening_auction": "no exchange opening-auction imbalance"
+   },
+   "listed_but_no_reachable_data_endpoint": {
+    "cot": "34,427 rows, 2015-01-06 to 2026-09-22, listed by /reference; no path found that returns the rows",
+    "economic_calendar": "140,896 rows, 2015-01-01 to 2026-12-29; same"
+   }
+  },
+  "coverage": {
+   "candles_5m": {
+    "first": "2016-01",
+    "last": "2026-09",
+    "sessions_per_instrument": "~2,700"
+   },
+   "candles_1s_futures": {
+    "first": "2025-09-19",
+    "last": "2026-09-29",
+    "sessions_per_instrument": "~250"
+   },
+   "candles_1s_etf": {
+    "first": "2026-04-27",
+    "last": "2026-09-29",
+    "sessions_per_instrument": "~105"
+   },
+   "options_flow": {
+    "first": "2026-06-26",
+    "last": "2026-09-29",
+    "sessions": "~65"
+   },
+   "options_flow_1m": {
+    "first": "2026-01-02",
+    "last": "2026-09-29",
+    "note": "listed by /reference; no reachable endpoint, so the per-print feed is used instead"
+   }
+  },
+  "verdict_meanings": {
+   "MEASURED": "the variable's definition is satisfied by data in hand",
+   "PROXY": "something related is computable; the entry says what the proxy measures and how it differs. A proxy is never reported under the name of the thing it proxies",
+   "UNAVAILABLE": "the required data does not exist here; no number is produced"
+  },
+  "counts": {
+   "MEASURED": 31,
+   "PROXY": 2,
+   "UNAVAILABLE": 10
+  },
+  "variables": [
+   {
+    "name": "Overnight return",
+    "phase": "pre_open",
+    "verdict": "MEASURED",
+    "requires": "overnight bars",
+    "note": "close of the last overnight bar against the prior session close"
+   },
+   {
+    "name": "Overnight inventory",
+    "phase": "pre_open",
+    "verdict": "MEASURED",
+    "requires": "overnight bars",
+    "note": "where the regular open sits inside the overnight range"
+   },
+   {
+    "name": "Overnight imbalance",
+    "phase": "pre_open",
+    "verdict": "PROXY",
+    "requires": "signed overnight volume",
+    "note": "PROXY: overnight volume signed by each bar's own direction. The named variable is an order imbalance; this is a candle-direction sum and cannot distinguish an aggressive buyer from a passive one"
+   },
+   {
+    "name": "Overnight trend persistence",
+    "phase": "pre_open",
+    "verdict": "MEASURED",
+    "requires": "overnight bars",
+    "note": "lag-1 autocorrelation of overnight bar returns"
+   },
+   {
+    "name": "Gap magnitude",
+    "phase": "pre_open",
+    "verdict": "MEASURED",
+    "requires": "prior close, session open",
+    "note": ""
+   },
+   {
+    "name": "Gap efficiency",
+    "phase": "pre_open",
+    "verdict": "MEASURED",
+    "requires": "overnight bars",
+    "note": "net gap over the overnight path length"
+   },
+   {
+    "name": "Gap fill tendency",
+    "phase": "pre_open",
+    "verdict": "MEASURED",
+    "requires": "prior sessions",
+    "note": "empirical prior from same-signed gaps of similar size, backward-looking only"
+   },
+   {
+    "name": "Prior-day profile shape",
+    "phase": "pre_open",
+    "verdict": "MEASURED",
+    "requires": "prior session 1m bars",
+    "note": "volume-at-price profile; a volume profile, not a TPO profile, because the vendor gives volume and not time-at-price ticks"
+   },
+   {
+    "name": "Prior-day value migration",
+    "phase": "pre_open",
+    "verdict": "MEASURED",
+    "requires": "two prior sessions",
+    "note": "shift in the volume-weighted value area between sessions"
+   },
+   {
+    "name": "Prior-day auction efficiency",
+    "phase": "pre_open",
+    "verdict": "MEASURED",
+    "requires": "prior session bars",
+    "note": "net travel over gross travel"
+   },
+   {
+    "name": "Prior-day directional efficiency",
+    "phase": "pre_open",
+    "verdict": "MEASURED",
+    "requires": "prior session bars",
+    "note": "signed version of the same"
+   },
+   {
+    "name": "Overnight volatility",
+    "phase": "pre_open",
+    "verdict": "MEASURED",
+    "requires": "overnight bars",
+    "note": ""
+   },
+   {
+    "name": "Overnight volume",
+    "phase": "pre_open",
+    "verdict": "MEASURED",
+    "requires": "overnight bars",
+    "note": ""
+   },
+   {
+    "name": "Overnight range location",
+    "phase": "pre_open",
+    "verdict": "MEASURED",
+    "requires": "overnight bars",
+    "note": ""
+   },
+   {
+    "name": "Opening auction volume",
+    "phase": "open",
+    "verdict": "UNAVAILABLE",
+    "requires": "exchange opening cross feed",
+    "note": "the opening auction is a single cross print on the primary exchange. The vendor's first bar is consolidated trading after the cross, which is a different quantity. Not proxied"
+   },
+   {
+    "name": "Opening auction imbalance",
+    "phase": "open",
+    "verdict": "UNAVAILABLE",
+    "requires": "exchange imbalance feed",
+    "note": "published pre-open by the primary exchange; absent here"
+   },
+   {
+    "name": "Opening drive",
+    "phase": "open",
+    "verdict": "MEASURED",
+    "requires": "1s bars",
+    "note": "sustained directional travel from the open with little retracement"
+   },
+   {
+    "name": "Opening test-drive",
+    "phase": "open",
+    "verdict": "MEASURED",
+    "requires": "1s bars",
+    "note": "a probe against the open's direction that fails, then the drive"
+   },
+   {
+    "name": "Opening rejection",
+    "phase": "open",
+    "verdict": "MEASURED",
+    "requires": "1s bars",
+    "note": "excursion that returns through its origin inside the range"
+   },
+   {
+    "name": "Opening rotation",
+    "phase": "open",
+    "verdict": "MEASURED",
+    "requires": "1s bars",
+    "note": "count of direction changes, normalised by the bar count"
+   },
+   {
+    "name": "Opening trend",
+    "phase": "open",
+    "verdict": "MEASURED",
+    "requires": "1s bars",
+    "note": ""
+   },
+   {
+    "name": "Opening gap-and-go",
+    "phase": "open",
+    "verdict": "MEASURED",
+    "requires": "gap plus 1s bars",
+    "note": "gap continued rather than retraced inside the range"
+   },
+   {
+    "name": "Opening gap-and-fade",
+    "phase": "open",
+    "verdict": "MEASURED",
+    "requires": "gap plus 1s bars",
+    "note": ""
+   },
+   {
+    "name": "Opening range expansion rate",
+    "phase": "open",
+    "verdict": "MEASURED",
+    "requires": "1s bars",
+    "note": "how fast the range reached its final width"
+   },
+   {
+    "name": "Opening delta behaviour",
+    "phase": "open",
+    "verdict": "UNAVAILABLE",
+    "requires": "signed trades",
+    "note": "delta is the running sum of buyer-initiated minus seller-initiated volume. Without quotes no print can be classified. A tick-rule proxy is computed in Phase 2 and is reported as a tick-rule proxy, never as delta"
+   },
+   {
+    "name": "First pullback behaviour",
+    "phase": "post_open",
+    "verdict": "MEASURED",
+    "requires": "1s bars",
+    "note": "depth and duration of the first counter-move after the range"
+   },
+   {
+    "name": "First retest behaviour",
+    "phase": "post_open",
+    "verdict": "MEASURED",
+    "requires": "1s bars",
+    "note": ""
+   },
+   {
+    "name": "First VWAP interaction",
+    "phase": "post_open",
+    "verdict": "MEASURED",
+    "requires": "1s bars",
+    "note": "session VWAP from the open, which one-second bars support properly and five-minute bars do not"
+   },
+   {
+    "name": "First liquidity sweep",
+    "phase": "post_open",
+    "verdict": "MEASURED",
+    "requires": "1s bars plus prior levels",
+    "note": ""
+   },
+   {
+    "name": "First value-area interaction",
+    "phase": "post_open",
+    "verdict": "MEASURED",
+    "requires": "prior-session profile plus 1s bars",
+    "note": ""
+   },
+   {
+    "name": "Order-flow imbalance",
+    "phase": "microstructure",
+    "verdict": "UNAVAILABLE",
+    "requires": "signed trades or quotes",
+    "note": "undefined without trade classification"
+   },
+   {
+    "name": "Aggressive/passive ratio",
+    "phase": "microstructure",
+    "verdict": "UNAVAILABLE",
+    "requires": "quotes",
+    "note": "requires knowing whether a print crossed the spread"
+   },
+   {
+    "name": "Delta acceleration",
+    "phase": "microstructure",
+    "verdict": "UNAVAILABLE",
+    "requires": "signed trades",
+    "note": "second derivative of a quantity that cannot be computed"
+   },
+   {
+    "name": "Delta exhaustion",
+    "phase": "microstructure",
+    "verdict": "UNAVAILABLE",
+    "requires": "signed trades",
+    "note": ""
+   },
+   {
+    "name": "Volume concentration",
+    "phase": "microstructure",
+    "verdict": "MEASURED",
+    "requires": "1s bars",
+    "note": "share of the range's volume in its busiest seconds"
+   },
+   {
+    "name": "Volume clustering",
+    "phase": "microstructure",
+    "verdict": "MEASURED",
+    "requires": "1s bars",
+    "note": "autocorrelation and burstiness of one-second volume"
+   },
+   {
+    "name": "Absorption",
+    "phase": "microstructure",
+    "verdict": "PROXY",
+    "requires": "book or signed trades",
+    "note": "PROXY: high volume with small net price change over a one-second window. Real absorption is size resting at a level being consumed without the level breaking, which needs the book. The proxy cannot distinguish absorption from two-sided churn"
+   },
+   {
+    "name": "Iceberg behaviour",
+    "phase": "microstructure",
+    "verdict": "UNAVAILABLE",
+    "requires": "order book",
+    "note": "a hidden-size order is invisible in candles by construction"
+   },
+   {
+    "name": "Queue depletion",
+    "phase": "microstructure",
+    "verdict": "UNAVAILABLE",
+    "requires": "order book",
+    "note": ""
+   },
+   {
+    "name": "Bid-ask imbalance",
+    "phase": "microstructure",
+    "verdict": "UNAVAILABLE",
+    "requires": "quotes",
+    "note": ""
+   },
+   {
+    "name": "VWAP interaction",
+    "phase": "microstructure",
+    "verdict": "MEASURED",
+    "requires": "1s bars",
+    "note": ""
+   },
+   {
+    "name": "Price acceptance",
+    "phase": "microstructure",
+    "verdict": "MEASURED",
+    "requires": "1s bars",
+    "note": "volume-at-price dwell inside the range"
+   },
+   {
+    "name": "Price rejection",
+    "phase": "microstructure",
+    "verdict": "MEASURED",
+    "requires": "1s bars",
+    "note": "price levels visited with little volume and not revisited"
+   }
+  ]
+ },
+ "leak": {
+  "what": "tape.py bucketed bars by Eastern date and put everything outside 09:30-16:00 on that date into the overnight pile, so the overnight window for a 24-hour instrument contained that session's own post-close bars",
+  "in_place_since": "P816",
+  "surfaced_by": "the upstream-information test returning an out-of-sample IC of +0.70 on directional prediction",
+  "why_p818_gate_missed_it": "P818's leakage gate corrupted s.o/s.h/s.l/s.c/s.v, the regular-hours arrays. The overnight bars live in s.on_*, a separate set of columns the gate never touched.",
+  "worked_example": {
+   "instrument": "NQ.F",
+   "session": "2018-06-07",
+   "overnight_bars": 195,
+   "of_those_at_or_after_1600": 81,
+   "overnight_low_all": 7142.25,
+   "overnight_low_preopen_only": 7205.75,
+   "session_close": 7154.5
+  },
+  "correction": {
+   "published": {
+    "liqd_on_high": {
+     "t": 18.81,
+     "contrast": 0.2837,
+     "control_p": 0.0013,
+     "verdict": "survives"
+    },
+    "liqd_on_low": {
+     "t": -15.12,
+     "contrast": -0.2326,
+     "control_p": 0.0013,
+     "verdict": "survives"
+    },
+    "liq_n_untouched": {
+     "t": 10.14,
+     "contrast": 0.1376,
+     "control_p": 0.0013,
+     "verdict": "survives"
+    },
+    "on_alignment": {
+     "t": 14.98,
+     "contrast": 0.1545,
+     "control_p": 0.0824,
+     "verdict": "fails"
+    }
+   },
+   "corrected": {
+    "liqd_on_high": {
+     "t": -0.557,
+     "contrast": -0.00824,
+     "control_p": 0.09238,
+     "survives": false,
+     "splits_same_sign": false
+    },
+    "liqd_on_low": {
+     "t": -0.932,
+     "contrast": -0.01402,
+     "control_p": 0.6829,
+     "survives": false,
+     "splits_same_sign": true
+    },
+    "liq_n_untouched": {
+     "t": 3.688,
+     "contrast": 0.04936,
+     "control_p": 0.00125,
+     "survives": true,
+     "splits_same_sign": true
+    },
+    "on_alignment": {
+     "t": 0.359,
+     "contrast": 0.00342,
+     "control_p": 0.8764,
+     "survives": false,
+     "splits_same_sign": false
+    }
+   },
+   "rest_of_session_correlation_after_fix": {
+    "on_inventory": -0.0049,
+    "on_asia_return": 0.0055,
+    "liqd_on_high": 0.0174,
+    "liqd_on_low": -0.0085,
+    "on_return": -0.008,
+    "on_london_return": -0.0139,
+    "on_gap": -0.0076
+   },
+   "before_fix_for_comparison": {
+    "on_inventory": -0.5287,
+    "on_asia_return": 0.4407,
+    "liqd_on_high": 0.3575,
+    "liqd_on_low": 0.3213
+   },
+   "attribution_corrected": {
+    "holdout_n": 24465,
+    "holdout_mean": -0.00112,
+    "groups": {
+     "microstructure": {
+      "variables": 11,
+      "holdout_scored": 24465,
+      "top_quintile_mean": -0.00054,
+      "bottom_quintile_mean": -0.03073,
+      "spread": 0.03019,
+      "correlation": 0.01284
+     },
+     "overnight": {
+      "variables": 10,
+      "holdout_scored": 24465,
+      "top_quintile_mean": 0.03452,
+      "bottom_quintile_mean": 0.00121,
+      "spread": 0.03331,
+      "correlation": 0.01057
+     },
+     "liquidity": {
+      "variables": 30,
+      "holdout_scored": 24465,
+      "top_quintile_mean": 0.00579,
+      "bottom_quintile_mean": -0.015,
+      "spread": 0.02079,
+      "correlation": 0.00159
+     },
+     "volatility": {
+      "variables": 10,
+      "holdout_scored": 24465,
+      "top_quintile_mean": 0.03062,
+      "bottom_quintile_mean": -0.04061,
+      "spread": 0.07122,
+      "correlation": 0.02869
+     },
+     "calendar": {
+      "variables": 16,
+      "holdout_scored": 24465,
+      "top_quintile_mean": -0.00901,
+      "bottom_quintile_mean": -0.04922,
+      "spread": 0.04021,
+      "correlation": 0.01059
+     }
+    },
+    "ranking": [
+     "volatility",
+     "calendar",
+     "overnight",
+     "microstructure",
+     "liquidity"
+    ]
+   },
+   "attribution_published": {
+    "liquidity": 0.4243,
+    "overnight": 0.2728,
+    "volatility": 0.0712,
+    "calendar": 0.0402,
+    "microstructure": 0.0302
+   }
+  }
+ },
+ "hypotheses": {
+  "definitions": {
+   "A_institutional_repositioning": {
+    "claim": "ORB works because institutions reposition at the open",
+    "prediction": "the opening move should CONTINUE rather than revert, and continuation should be stronger when opening participation is higher",
+    "refuted_if": "continuation is absent, or is not stronger when opening volume is elevated"
+   },
+   "B_overnight_inventory": {
+    "claim": "ORB works because overnight inventory must rebalance",
+    "prediction": "the regular session should move AGAINST the overnight move: a negative relation between the overnight return and the rest-of-session move",
+    "refuted_if": "the relation is positive, which would be continuation rather than rebalancing"
+   },
+   "C_dealer_hedging": {
+    "claim": "ORB works because of dealer hedging",
+    "prediction": "gamma notional traded at the open should relate to the magnitude of the session's subsequent move",
+    "refuted_if": "no relation, on the sixty-five sessions of options flow that exist"
+   },
+   "D_liquidity_migration": {
+    "claim": "ORB works because of liquidity migration",
+    "prediction": "the post-range excursion should be LARGER when the opening range leaves reference levels untouched, because untouched levels are what price runs to",
+    "refuted_if": "excursion is unrelated to, or smaller with, untouched levels"
+   },
+   "E_volatility_clustering": {
+    "claim": "ORB works because volatility clusters at the open",
+    "prediction": "two things, and the second is the real test: opening volatility predicts session volatility, AND the ORB edge is larger in high-opening-volatility sessions",
+    "refuted_if": "volatility clusters but the edge does not concentrate in the volatile sessions, which would make clustering real and irrelevant"
+   },
+   "F_opening_volume_information": {
+    "claim": "ORB works because opening volume contains information",
+    "prediction": "adding volume features to a price-only model should raise the out-of-sample information coefficient",
+    "refuted_if": "the gain is not distinguishable from the gain obtained by shuffling the same volume columns"
+   }
+  },
+  "results": {
+   "A_institutional_repositioning": {
+    "continuation_relation": {
+     "ran": true,
+     "n": 67814,
+     "rho": 0.02266,
+     "expected": "positive",
+     "sign_agrees": true,
+     "approx_se": 0.00384,
+     "approx_t": 5.9
+    },
+    "by_opening_participation": {
+     "ran": true,
+     "expected": "increasing",
+     "bin_means": {
+      "0": 0.00687,
+      "1": 0.02912,
+      "2": 0.03205,
+      "3": 0.05767
+     },
+     "bin_counts": {
+      "0": 8245,
+      "1": 8249,
+      "2": 8246,
+      "3": 8248
+     },
+     "monotone_increasing": true,
+     "monotone_decreasing": false,
+     "ordering_agrees": true,
+     "top_minus_bottom": 0.05081
+    },
+    "verdict": "supported"
+   },
+   "B_overnight_inventory": {
+    "overnight_return_vs_session": {
+     "ran": true,
+     "n": 58080,
+     "rho": -0.00078,
+     "expected": "negative",
+     "sign_agrees": true,
+     "approx_se": 0.00415,
+     "approx_t": -0.19
+    },
+    "gap_vs_session": {
+     "ran": true,
+     "n": 67789,
+     "rho": -0.00079,
+     "expected": "negative",
+     "sign_agrees": true,
+     "approx_se": 0.00384,
+     "approx_t": -0.2
+    },
+    "note": "both relations are indistinguishable from zero; the predicted sign is met by accident, not by evidence",
+    "verdict": "no evidence either way"
+   },
+   "D_liquidity_migration": {
+    "untouched_vs_excursion": {
+     "ran": true,
+     "n": 67814,
+     "rho": 0.12979,
+     "expected": "positive",
+     "sign_agrees": true,
+     "approx_se": 0.00384,
+     "approx_t": 33.8
+    },
+    "by_bin": {
+     "ran": true,
+     "expected": "increasing",
+     "bin_means": {
+      "0": 1.88815,
+      "1": 2.18062,
+      "2": 2.25749,
+      "3": 2.29531
+     },
+     "bin_counts": {
+      "0": 16601,
+      "1": 17219,
+      "2": 16692,
+      "3": 17302
+     },
+     "monotone_increasing": true,
+     "monotone_decreasing": false,
+     "ordering_agrees": true,
+     "top_minus_bottom": 0.40716
+    },
+    "verdict": "supported"
+   },
+   "E_volatility_clustering": {
+    "opening_vol_predicts_session_vol": {
+     "ran": true,
+     "n": 67681,
+     "rho": 0.11021,
+     "expected": "positive",
+     "sign_agrees": true,
+     "approx_se": 0.00384,
+     "approx_t": 28.67
+    },
+    "same_test_on_a_range_normalised_target": {
+     "ran": true,
+     "n": 67681,
+     "rho": -0.23221,
+     "expected": "positive",
+     "sign_agrees": false,
+     "approx_se": 0.00384,
+     "approx_t": -60.41,
+     "why_excluded": "y_abs divides by the opening range and vol_expansion multiplies by it, so this correlation is arithmetic. Kept visible because it was the first version of the test"
+    },
+    "orb_edge_by_opening_vol": {
+     "ran": true,
+     "expected": "increasing",
+     "bin_means": {
+      "0": 0.01053,
+      "1": 0.00686,
+      "2": -0.00613,
+      "3": 0.01397
+     },
+     "bin_counts": {
+      "0": 16914,
+      "1": 16926,
+      "2": 16920,
+      "3": 16921
+     },
+     "monotone_increasing": false,
+     "monotone_decreasing": false,
+     "ordering_agrees": false,
+     "top_minus_bottom": 0.00344
+    },
+    "verdict": "partially"
+   },
+   "F_opening_volume_information": {
+    "sessions_with_volume": 32988,
+    "on_direction": {
+     "ran": true,
+     "base_ic": 0.02631,
+     "full_ic": 0.02233,
+     "gain": -0.00398,
+     "n": 28988,
+     "base_features": 6,
+     "extra_features": 3,
+     "null_gain_p95": 0.00156,
+     "p": 0.9512,
+     "clears": false
+    },
+    "on_magnitude": {
+     "ran": true,
+     "base_ic": 0.05541,
+     "full_ic": 0.06156,
+     "gain": 0.00615,
+     "n": 28988,
+     "base_features": 6,
+     "extra_features": 3,
+     "null_gain_p95": 0.00116,
+     "p": 0.0244,
+     "clears": true
+    },
+    "verdict": "supported on magnitude, refuted on direction"
+   },
+   "C_dealer_hedging": {
+    "sessions": 124,
+    "coverage_limit": "options flow begins 2026-06-26; this is a directional probe, not a validated finding",
+    "gamma_vs_magnitude": {
+     "ran": true,
+     "n": 124,
+     "rho": -0.22756,
+     "expected": "positive",
+     "sign_agrees": false,
+     "approx_se": 0.09091,
+     "approx_t": -2.5
+    },
+    "call_minus_put_vs_direction": {
+     "ran": true,
+     "n": 124,
+     "rho": 0.05003,
+     "expected": "positive",
+     "sign_agrees": true,
+     "approx_se": 0.09091,
+     "approx_t": 0.55
+    },
+    "magnitude_bootstrap": {
+     "ran": false
+    },
+    "verdict": "refuted"
+   }
+  },
+  "ranking": [
+   [
+    "A_institutional_repositioning",
+    "supported"
+   ],
+   [
+    "B_overnight_inventory",
+    "no evidence either way"
+   ],
+   [
+    "D_liquidity_migration",
+    "supported"
+   ],
+   [
+    "E_volatility_clustering",
+    "partially"
+   ],
+   [
+    "F_opening_volume_information",
+    "supported on magnitude, refuted on direction"
+   ],
+   [
+    "C_dealer_hedging",
+    "refuted"
+   ]
+  ]
+ },
+ "one_second": {
+  "meta": {
+   "ESF": {
+    "sessions": 257,
+    "ambiguous_seconds": 0,
+    "median_or_width": 10.0,
+    "median_price": 6966.5
+   },
+   "GCF": {
+    "sessions": 247,
+    "ambiguous_seconds": 0,
+    "median_or_width": 17.299999999999272,
+    "median_price": 4401.6
+   },
+   "NQF": {
+    "sessions": 257,
+    "ambiguous_seconds": 0,
+    "median_or_width": 54.5,
+    "median_price": 25812.0
+   },
+   "QQQ": {
+    "sessions": 100,
+    "ambiguous_seconds": 0,
+    "median_or_width": 1.6399999999999864,
+    "median_price": 715.35
+   },
+   "SIF": {
+    "sessions": 225,
+    "ambiguous_seconds": 0,
+    "median_or_width": 0.5849999999999937,
+    "median_price": 65.28
+   },
+   "SPY": {
+    "sessions": 100,
+    "ambiguous_seconds": 0,
+    "median_or_width": 1.0199999999999818,
+    "median_price": 752.04
+   }
+  },
+  "n": 1186,
+  "univariate": {
+   "sec_vol_top1pct": {
+    "y_orb": {
+     "rho": -0.0018634985427854046,
+     "t": -0.06412179373442696,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": 0.024407172288573933,
+     "t": 0.8400840000211394,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": 0.031642414209790866,
+     "t": 1.089338839747385,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.04318689559767045,
+     "t": 1.4874186383604042,
+     "n": 1186
+    }
+   },
+   "sec_vol_top10pct": {
+    "y_orb": {
+     "rho": 0.00431709659220427,
+     "t": 0.1485496606719823,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": -0.012733693018392028,
+     "t": -0.4381930040466347,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": 0.017351024540896202,
+     "t": 0.597126518908547,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.03240388032009822,
+     "t": 1.1155807138032299,
+     "n": 1186
+    }
+   },
+   "sec_vol_burstiness": {
+    "y_orb": {
+     "rho": 0.01541629430721132,
+     "t": 0.5305269590021345,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": 0.019697369682772154,
+     "t": 0.6779042452284195,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": 0.02050283432551244,
+     "t": 0.7056365275253406,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.033638238943073155,
+     "t": 1.158123703157495,
+     "n": 1186
+    }
+   },
+   "sec_vol_clustering": {
+    "y_orb": {
+     "rho": -0.08485067756854532,
+     "t": -2.930219825106106,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": 0.048748770426236446,
+     "t": 1.679407813413402,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": 0.03344500238156606,
+     "t": 1.1514633314858869,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.01625968433523672,
+     "t": 0.559558345726061,
+     "n": 1186
+    }
+   },
+   "sec_expansion_q1": {
+    "y_orb": {
+     "rho": -0.021752200506346474,
+     "t": -0.7486551532464613,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": -0.047363426571944124,
+     "t": -1.631573481667031,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": 0.0067592520168410185,
+     "t": 0.23258645084912974,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": -0.009849937023512938,
+     "t": -0.33894589142203435,
+     "n": 1186
+    }
+   },
+   "sec_expansion_q2": {
+    "y_orb": {
+     "rho": 0.04202223883289106,
+     "t": 1.4472342448939612,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": -0.0536894438928368,
+     "t": -1.850084650101284,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": -0.01878671498320604,
+     "t": -0.646551839224595,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": -0.03276198771909572,
+     "t": -1.1279225881732702,
+     "n": 1186
+    }
+   },
+   "sec_expansion_q3": {
+    "y_orb": {
+     "rho": 0.04911014184185657,
+     "t": 1.691887139599756,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": -0.06737453576536537,
+     "t": -2.3235904536278134,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": 0.009604168760403299,
+     "t": 0.33048797685274156,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.00484525241715303,
+     "t": 0.1667237062267117,
+     "n": 1186
+    }
+   },
+   "sec_rotation": {
+    "y_orb": {
+     "rho": -0.09201358711419878,
+     "t": -3.1796119251126145,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": 0.14723335294962583,
+     "t": 5.122017621588155,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": 0.04816440763110688,
+     "t": 1.659229268851982,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.04076425140585657,
+     "t": 1.4038362787556435,
+     "n": 1186
+    }
+   },
+   "sec_drive": {
+    "y_orb": {
+     "rho": 0.01835396884377218,
+     "t": 0.6316536407064491,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": -0.024596417302752645,
+     "t": -0.8466016570332145,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": 0.03548516178755364,
+     "t": 1.2217890941102698,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.22809031921998307,
+     "t": 8.060914346277603,
+     "n": 1186
+    }
+   },
+   "sec_close_location": {
+    "y_orb": {
+     "rho": 0.02005629321262713,
+     "t": 0.6902618760389967,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": -0.019999732984594298,
+     "t": -0.6883145065437559,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": 0.010285043130516598,
+     "t": 0.35391986526757785,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.23562078368278422,
+     "t": 8.342426902459787,
+     "n": 1186
+    }
+   },
+   "sec_value_width": {
+    "y_orb": {
+     "rho": 0.006851004745913041,
+     "t": 0.23574381745377196,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": -0.009115227784917966,
+     "t": -0.3136616480887695,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": 0.0049995161158769615,
+     "t": 0.1720320052236834,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.02914705848645232,
+     "t": 1.0033562024120815,
+     "n": 1186
+    }
+   },
+   "sec_poc_location": {
+    "y_orb": {
+     "rho": 0.03120852846259773,
+     "t": 1.0743869907813037,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": 0.018860691424540953,
+     "t": 0.6490986703831808,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": -0.006250304647383561,
+     "t": -0.21507281547108265,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.06834535655718761,
+     "t": 2.357227803482831,
+     "n": 1186
+    }
+   },
+   "sec_thin_share": {
+    "y_orb": {
+     "rho": -0.01606363070359725,
+     "t": -0.5528096332925087,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": -0.029848661499122336,
+     "t": -1.027529416866196,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": 0.006689070610962657,
+     "t": 0.2301713939324117,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.011881219213789011,
+     "t": 0.408853307558044,
+     "n": 1186
+    }
+   },
+   "sec_vwap_position": {
+    "y_orb": {
+     "rho": 0.008700806588351054,
+     "t": 0.2994000065433178,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": -0.023582812561873646,
+     "t": -0.8116938402451586,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": 0.0015560073325955907,
+     "t": 0.05354118958746351,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.21627044802215015,
+     "t": 7.622103509533485,
+     "n": 1186
+    }
+   },
+   "sec_vwap_share_above": {
+    "y_orb": {
+     "rho": -0.03228393507738702,
+     "t": -1.1114469969266483,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": -0.011846307368397738,
+     "t": -0.40765176169352235,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": 0.08531271731906785,
+     "t": 2.9462924967902864,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.04724683802221439,
+     "t": 1.6275482473567047,
+     "n": 1186
+    }
+   },
+   "sec_trade_density": {
+    "y_orb": {
+     "rho": -0.11502672243630778,
+     "t": -3.9844362263335915,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": 0.13539507330746955,
+     "t": 4.702148680569251,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": 0.010020773973081995,
+     "t": 0.3448251419758986,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.0022861442268982666,
+     "t": 0.07866483055798622,
+     "n": 1186
+    }
+   },
+   "proxy_tick_signed_ratio": {
+    "y_orb": {
+     "rho": 0.0295657126132217,
+     "t": 1.01778044075895,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": 0.0025957411826106488,
+     "t": 0.08931794075444452,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": -0.02244802602117792,
+     "t": -0.7726155761320872,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.10136989414688022,
+     "t": 3.5061279561850998,
+     "n": 1186
+    }
+   },
+   "proxy_absorption_share": {
+    "y_orb": {
+     "rho": 0.06626050198893692,
+     "t": 2.2849991717337472,
+     "n": 1186
+    },
+    "y_abs": {
+     "rho": -0.09030120039650057,
+     "t": -3.1199477347598052,
+     "n": 1186
+    },
+    "y_dir": {
+     "rho": -0.006548767143909312,
+     "t": -0.22534333240856372,
+     "n": 1186
+    },
+    "y_dir_midanchored": {
+     "rho": 0.011775848232756844,
+     "t": 0.405226804670516,
+     "n": 1186
+    }
+   }
+  },
+  "incremental": {
+   "y_abs": {
+    "ran": true,
+    "base_ic": 0.03708,
+    "full_ic": 0.08548,
+    "gain": 0.0484,
+    "n": 786,
+    "base_features": 10,
+    "extra_features": 18,
+    "null_gain_p95": 0.02503,
+    "p": 0.01,
+    "clears": true
+   },
+   "y_dir": {
+    "ran": true,
+    "base_ic": 0.06512,
+    "full_ic": 0.019,
+    "gain": -0.04612,
+    "n": 786,
+    "base_features": 10,
+    "extra_features": 18,
+    "null_gain_p95": 0.01908,
+    "p": 0.9254,
+    "clears": false
+   },
+   "y_orb": {
+    "ran": true,
+    "base_ic": -0.0228,
+    "full_ic": 0.08059,
+    "gain": 0.10339,
+    "n": 786,
+    "base_features": 10,
+    "extra_features": 18,
+    "null_gain_p95": 0.06204,
+    "p": 0.005,
+    "clears": true
+   },
+   "y_dir_midanchored": {
+    "ran": true,
+    "base_ic": 0.26334,
+    "full_ic": 0.20072,
+    "gain": -0.06262,
+    "n": 786,
+    "base_features": 10,
+    "extra_features": 18,
+    "null_gain_p95": -0.01071,
+    "p": 0.99,
+    "clears": false
+   }
+  },
+  "orb_model": {
+   "ran": true,
+   "n": 786,
+   "blocks": 8,
+   "ic": 0.08059,
+   "train": 400,
+   "step": 100,
+   "lam": 10.0,
+   "quartile_low": -0.10846874682123138,
+   "quartile_high": 0.10397441773828038,
+   "quartile_spread": 0.21244316455951176,
+   "all_mean": -0.008207266951457922,
+   "spread_t": 1.8546428241033124,
+   "top_quartile_t": 1.2524734584012898,
+   "quartile_n": 196,
+   "burden_per_bp": {
+    "ESF": 0.06966499999999999,
+    "GCF": 0.02544277456647506,
+    "NQF": 0.047361467889908256,
+    "QQQ": 0.043618902439024755,
+    "SIF": 0.011158974358974479,
+    "SPY": 0.0737294117647072
+   },
+   "breakeven_bp": 2.3022160040336983,
+   "leave_one_instrument_out": {
+    "ESF": {
+     "ic": 0.10523,
+     "top": 0.2538962352847024,
+     "spread": 0.2893717827598556,
+     "n": 529
+    },
+    "GCF": {
+     "ic": 0.05256,
+     "top": 0.21789067692312974,
+     "spread": 0.20206707707791477,
+     "n": 539
+    },
+    "NQF": {
+     "ic": 0.10403,
+     "top": 0.18646784682415582,
+     "spread": 0.39008712061113515,
+     "n": 529
+    },
+    "QQQ": {
+     "ic": 0.08777,
+     "top": 0.08304162320402776,
+     "spread": 0.2606676934876553,
+     "n": 686
+    },
+    "SIF": {
+     "ic": 0.04265,
+     "top": 0.03666633581521783,
+     "spread": 0.09412852506394107,
+     "n": 561
+    },
+    "SPY": {
+     "ic": 0.06571,
+     "top": 0.06259102600164251,
+     "spread": 0.1823433002427445,
+     "n": 686
+    }
+   }
+  }
+ },
+ "upstream_information": {
+  "sessions": 71802,
+  "features": 91,
+  "rows_modelled": 60609,
+  "train": 6000,
+  "step": 1500,
+  "information_coefficients": {
+   "y_dir": {
+    "real": {
+     "ran": true,
+     "n": 54609,
+     "blocks": 37,
+     "ic": 0.00609,
+     "train": 6000,
+     "step": 1500,
+     "lam": 10.0
+    },
+    "ran": true,
+    "shuffled_target": {
+     "draws": 10,
+     "null_p95": 0.0041,
+     "p": 0.0909,
+     "clears": false
+    },
+    "shuffled_features": {
+     "draws": 10,
+     "null_p95": 0.01038,
+     "p": 0.3636,
+     "clears": false
+    }
+   },
+   "y_abs": {
+    "real": {
+     "ran": true,
+     "n": 54609,
+     "blocks": 37,
+     "ic": 0.25766,
+     "train": 6000,
+     "step": 1500,
+     "lam": 10.0
+    },
+    "controls": "see y_dir; the null width is target-independent"
+   },
+   "y_mfe": {
+    "real": {
+     "ran": true,
+     "n": 54609,
+     "blocks": 37,
+     "ic": 0.48261,
+     "train": 6000,
+     "step": 1500,
+     "lam": 10.0
+    },
+    "controls": "see y_dir; the null width is target-independent"
+   },
+   "y_orb": {
+    "real": {
+     "ran": true,
+     "n": 54609,
+     "blocks": 37,
+     "ic": 0.03259,
+     "train": 6000,
+     "step": 1500,
+     "lam": 10.0
+    },
+    "controls": "see y_dir; the null width is target-independent"
+   }
+  },
+  "decile_spreads": {
+   "y_dir": {
+    "n_scored": 54609,
+    "decile_n": 5460,
+    "top": -0.03875137987311809,
+    "bottom": -0.03226693367776063,
+    "spread": -0.006484446195357457,
+    "orb_top": -0.028497810681595504,
+    "orb_bottom": 0.02022458925471649
+   },
+   "y_abs": {
+    "n_scored": 54609,
+    "decile_n": 5460,
+    "top": 2.1629426209846208,
+    "bottom": 0.8152759977472557,
+    "spread": 1.347666623237365,
+    "orb_top": -0.06243108883242673,
+    "orb_bottom": 0.01456680354857628
+   },
+   "y_mfe": {
+    "n_scored": 54609,
+    "decile_n": 5460,
+    "top": 3.6096099686519336,
+    "bottom": 1.287991276439123,
+    "spread": 2.3216186922128106,
+    "orb_top": -0.04545312484152729,
+    "orb_bottom": 0.026397816049633892
+   },
+   "y_orb": {
+    "n_scored": 54609,
+    "decile_n": 5460,
+    "top": 0.05448903866717919,
+    "bottom": -0.07647570200938361,
+    "spread": 0.1309647406765628,
+    "orb_top": 0.05448903866717919,
+    "orb_bottom": -0.07647570200938361
+   }
+  },
+  "orb_baseline": {
+   "n": 60609,
+   "gross": 0.0005561230508745094,
+   "t": 0.11801313456212324,
+   "net": -0.05442536807592813
+  },
+  "ridge_sensitivity": {
+   "1.0": {
+    "y_dir": 0.00604,
+    "y_abs": 0.25759
+   },
+   "3.0": {
+    "y_dir": 0.00603,
+    "y_abs": 0.25761
+   },
+   "10.0": {
+    "y_dir": 0.00609,
+    "y_abs": 0.25766
+   },
+   "30.0": {
+    "y_dir": 0.0064,
+    "y_abs": 0.25735
+   },
+   "100.0": {
+    "y_dir": 0.00722,
+    "y_abs": 0.25469
+   },
+   "300.0": {
+    "y_dir": 0.00816,
+    "y_abs": 0.24701
+   }
+  }
+ },
+ "denominator_decomposition": {
+  "n": 60609,
+  "width_like": [
+   "mic_range_efficiency",
+   "vol_expansion"
+  ],
+  "1. y_abs   = |move| / THIS session's range   (as published)": {
+   "ran": true,
+   "n": 52609,
+   "blocks": 14,
+   "ic": 0.257,
+   "train": 8000,
+   "step": 4000,
+   "lam": 10.0
+  },
+  "2. y_abs   over a TRAILING median instead     (causal constant)": {
+   "ran": true,
+   "n": 52609,
+   "blocks": 14,
+   "ic": 0.20312,
+   "train": 8000,
+   "step": 4000,
+   "lam": 10.0
+  },
+  "3. log of this session's range over that median (denominator alone)": {
+   "ran": true,
+   "n": 52609,
+   "blocks": 14,
+   "ic": 0.99631,
+   "train": 8000,
+   "step": 4000,
+   "lam": 10.0
+  },
+  "4. y_abs   again, width-derived inputs removed": {
+   "ran": true,
+   "n": 52609,
+   "blocks": 14,
+   "ic": 0.17789,
+   "train": 8000,
+   "step": 4000,
+   "lam": 10.0
+  },
+  "5. trailing-normalised, width-derived inputs removed": {
+   "ran": true,
+   "n": 52609,
+   "blocks": 14,
+   "ic": 0.12516,
+   "train": 8000,
+   "step": 4000,
+   "lam": 10.0
+  },
+  "6. y_mfe   as published, for comparison": {
+   "ran": true,
+   "n": 52609,
+   "blocks": 14,
+   "ic": 0.48106,
+   "train": 8000,
+   "step": 4000,
+   "lam": 10.0
+  },
+  "7. y_mfe   over the trailing median, inputs removed": {
+   "ran": true,
+   "n": 52609,
+   "blocks": 14,
+   "ic": 0.24126,
+   "train": 8000,
+   "step": 4000,
+   "lam": 10.0
+  }
+ },
+ "meta_labelling": {
+  "n_usable": 60609,
+  "n_traded": 60609,
+  "features": 91,
+  "meta_model": {
+   "ran": true,
+   "n": 48609,
+   "blocks": 13,
+   "ic": 0.12964,
+   "train": 12000,
+   "step": 4000,
+   "lam": 10.0
+  },
+  "phase4_arms": {
+   "top 75%": {
+    "selected": {
+     "trades": 33917,
+     "days": 1943,
+     "mean_net_r": -0.021462280288300085,
+     "t": -3.475459918694573
+    },
+    "random_same_size": {
+     "trades": 33917,
+     "days": 1963,
+     "mean_net_r": -0.047057655539100456,
+     "t": -7.570493906870018
+    }
+   },
+   "top 50%": {
+    "selected": {
+     "trades": 23128,
+     "days": 1895,
+     "mean_net_r": -0.004502827371837678,
+     "t": -0.6068003086555679
+    },
+    "random_same_size": {
+     "trades": 23128,
+     "days": 1958,
+     "mean_net_r": -0.04507607128688004,
+     "t": -5.990053993618447
+    }
+   },
+   "top 25%": {
+    "selected": {
+     "trades": 11966,
+     "days": 1691,
+     "mean_net_r": 0.021379412321320637,
+     "t": 2.088350397900285
+    },
+    "random_same_size": {
+     "trades": 11966,
+     "days": 1943,
+     "mean_net_r": -0.0450403542337047,
+     "t": -4.294234148105204
+    }
+   },
+   "top 10%": {
+    "selected": {
+     "trades": 4997,
+     "days": 1257,
+     "mean_net_r": 0.050325556101920875,
+     "t": 3.219221240111332
+    },
+    "random_same_size": {
+     "trades": 4997,
+     "days": 1752,
+     "mean_net_r": -0.04608395588530934,
+     "t": -2.8206368994118027
+    }
+   },
+   "unfiltered": {
+    "selected": {
+     "trades": 48609,
+     "days": 2160,
+     "mean_net_r": -0.05035256895111726,
+     "t": -9.637062915663837
+    },
+    "random_same_size": null
+   }
+  },
+  "phase4_payout": {
+   "unfiltered": [
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "FTMO-style",
+     "p_pass": 0.2285,
+     "p_breach": 0.7715,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.3588621444201313,
+     "p_payout": 0.082
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.01,
+     "firm": "FTMO-style",
+     "p_pass": 0.289,
+     "p_breach": 0.711,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.39100346020761245,
+     "p_payout": 0.113
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "Topstep-style",
+     "p_pass": 0.191,
+     "p_breach": 0.809,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.17801047120418848,
+     "p_payout": 0.034
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.01,
+     "firm": "Topstep-style",
+     "p_pass": 0.138,
+     "p_breach": 0.862,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.12681159420289856,
+     "p_payout": 0.0175
+    }
+   ],
+   "top 75%": [
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "FTMO-style",
+     "p_pass": 0.276,
+     "p_breach": 0.724,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.45471014492753625,
+     "p_payout": 0.1255
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.01,
+     "firm": "FTMO-style",
+     "p_pass": 0.3265,
+     "p_breach": 0.6735,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.45329249617151607,
+     "p_payout": 0.148
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "Topstep-style",
+     "p_pass": 0.2035,
+     "p_breach": 0.7965,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.23587223587223588,
+     "p_payout": 0.048
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.01,
+     "firm": "Topstep-style",
+     "p_pass": 0.1565,
+     "p_breach": 0.8435,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.1597444089456869,
+     "p_payout": 0.025
+    }
+   ],
+   "top 50%": [
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "FTMO-style",
+     "p_pass": 0.328,
+     "p_breach": 0.672,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.5091463414634146,
+     "p_payout": 0.167
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.01,
+     "firm": "FTMO-style",
+     "p_pass": 0.319,
+     "p_breach": 0.681,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.44043887147335425,
+     "p_payout": 0.1405
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "Topstep-style",
+     "p_pass": 0.2305,
+     "p_breach": 0.7695,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.279826464208243,
+     "p_payout": 0.0645
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.01,
+     "firm": "Topstep-style",
+     "p_pass": 0.2055,
+     "p_breach": 0.7945,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.22384428223844283,
+     "p_payout": 0.046
+    }
+   ],
+   "top 25%": [
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "FTMO-style",
+     "p_pass": 0.4495,
+     "p_breach": 0.5495,
+     "p_expire": 0.001,
+     "p_withdraw_given_pass": 0.6206896551724138,
+     "p_payout": 0.279
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.01,
+     "firm": "FTMO-style",
+     "p_pass": 0.3485,
+     "p_breach": 0.6515,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.4935437589670014,
+     "p_payout": 0.172
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "Topstep-style",
+     "p_pass": 0.212,
+     "p_breach": 0.788,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.2665094339622642,
+     "p_payout": 0.0565
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.01,
+     "firm": "Topstep-style",
+     "p_pass": 0.214,
+     "p_breach": 0.786,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.1985981308411215,
+     "p_payout": 0.0425
+    }
+   ]
+  },
+  "phase5_portfolio": {
+   "1 instrument (deepest)": {
+    "stats": {
+     "trades": 2688,
+     "days": 2688,
+     "mean_net_r": -0.19244167759359912,
+     "t": -8.81647392668744
+    },
+    "payout": [
+     {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.01,
+      "firm": "FTMO-style",
+      "p_pass": 0.0505,
+      "p_breach": 0.9055,
+      "p_expire": 0.044,
+      "p_withdraw_given_pass": 0.26732673267326734,
+      "p_payout": 0.0135
+     },
+     {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.01,
+      "firm": "Topstep-style",
+      "p_pass": 0.0665,
+      "p_breach": 0.9335,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.10526315789473684,
+      "p_payout": 0.007
+     }
+    ],
+    "symbols": [
+     "EUR/GBP"
+    ]
+   },
+   "4 instruments": {
+    "stats": {
+     "trades": 10721,
+     "days": 2781,
+     "mean_net_r": -0.18001197637300292,
+     "t": -16.370174700620552
+    },
+    "payout": [
+     {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.01,
+      "firm": "FTMO-style",
+      "p_pass": 0.071,
+      "p_breach": 0.929,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.22535211267605634,
+      "p_payout": 0.016
+     },
+     {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.01,
+      "firm": "Topstep-style",
+      "p_pass": 0.066,
+      "p_breach": 0.934,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.09090909090909091,
+      "p_payout": 0.006
+     }
+    ],
+    "symbols": [
+     "EUR/GBP",
+     "USD/CHF",
+     "EUR/JPY",
+     "EUR/CHF"
+    ]
+   },
+   "10 instruments": {
+    "stats": {
+     "trades": 26717,
+     "days": 2781,
+     "mean_net_r": -0.11334861170008877,
+     "t": -15.932307865824544
+    },
+    "payout": [
+     {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.01,
+      "firm": "FTMO-style",
+      "p_pass": 0.1805,
+      "p_breach": 0.8195,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.29916897506925205,
+      "p_payout": 0.054
+     },
+     {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.01,
+      "firm": "Topstep-style",
+      "p_pass": 0.15,
+      "p_breach": 0.85,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.16666666666666666,
+      "p_payout": 0.025
+     }
+    ],
+    "symbols": [
+     "EUR/GBP",
+     "USD/CHF",
+     "EUR/JPY",
+     "EUR/CHF",
+     "AUD/USD",
+     "GBP/USD",
+     "USD/CAD",
+     "EUR/USD",
+     "AUD/JPY",
+     "GBP/JPY"
+    ]
+   },
+   "4, daily risk held equal": {
+    "stats": {
+     "trades": 10721,
+     "days": 2781,
+     "mean_net_r": -0.046765543761928305,
+     "t": -16.277175837756516
+    },
+    "payout": [
+     {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.01,
+      "firm": "FTMO-style",
+      "p_pass": 0.0005,
+      "p_breach": 0.973,
+      "p_expire": 0.0265,
+      "p_withdraw_given_pass": 0.0,
+      "p_payout": 0.0
+     },
+     {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.01,
+      "firm": "Topstep-style",
+      "p_pass": 0.0045,
+      "p_breach": 0.9955,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.0,
+      "p_payout": 0.0
+     }
+    ],
+    "symbols": [
+     "EUR/GBP",
+     "USD/CHF",
+     "EUR/JPY",
+     "EUR/CHF"
+    ]
+   },
+   "10, daily risk held equal": {
+    "stats": {
+     "trades": 26717,
+     "days": 2781,
+     "mean_net_r": -0.011979858429828676,
+     "t": -15.92296171908592
+    },
+    "payout": [
+     {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.01,
+      "firm": "FTMO-style",
+      "p_pass": 0.0025,
+      "p_breach": 0.805,
+      "p_expire": 0.1925,
+      "p_withdraw_given_pass": 0.0,
+      "p_payout": 0.0
+     },
+     {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.01,
+      "firm": "Topstep-style",
+      "p_pass": 0.011,
+      "p_breach": 0.989,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.045454545454545456,
+      "p_payout": 0.0005
+     }
+    ],
+    "symbols": [
+     "EUR/GBP",
+     "USD/CHF",
+     "EUR/JPY",
+     "EUR/CHF",
+     "AUD/USD",
+     "GBP/USD",
+     "USD/CAD",
+     "EUR/USD",
+     "AUD/JPY",
+     "GBP/JPY"
+    ]
+   }
+  }
+ },
+ "cost_vs_edge": {
+  "n": 60609,
+  "arms": {
+   "1. model on NET (Phase 4) @ top 25%": {
+    "gross": {
+     "n": 11966,
+     "mean": 0.06009759131793349,
+     "t": 5.873250143638338
+    },
+    "net": {
+     "n": 11966,
+     "mean": 0.021379412321320637,
+     "t": 2.088350397900285
+    },
+    "cost": {
+     "n": 11966,
+     "mean": 0.03871817899661301,
+     "t": 140.19507070001416
+    }
+   },
+   "1. model on NET (Phase 4) @ top 10%": {
+    "gross": {
+     "n": 4997,
+     "mean": 0.0856316236866475,
+     "t": 5.478431766286308
+    },
+    "net": {
+     "n": 4997,
+     "mean": 0.050325556101920875,
+     "t": 3.219221240111332
+    },
+    "cost": {
+     "n": 4997,
+     "mean": 0.035306067584726736,
+     "t": 90.2069693439819
+    }
+   },
+   "2. model on GROSS @ top 25%": {
+    "gross": {
+     "n": 11666,
+     "mean": 0.06697853144727663,
+     "t": 6.232425552651665
+    },
+    "net": {
+     "n": 11666,
+     "mean": 0.020910180669196688,
+     "t": 1.9441882785928957
+    },
+    "cost": {
+     "n": 11666,
+     "mean": 0.04606835077808009,
+     "t": 137.8313659550095
+    }
+   },
+   "2. model on GROSS @ top 10%": {
+    "gross": {
+     "n": 4837,
+     "mean": 0.09205079935356483,
+     "t": 5.46597040317875
+    },
+    "net": {
+     "n": 4837,
+     "mean": 0.04695539007718497,
+     "t": 2.7856844115478934
+    },
+    "cost": {
+     "n": 4837,
+     "mean": 0.04509540927637981,
+     "t": 85.12676341718954
+    }
+   },
+   "3. no model: keep the cheapest @ top 25%": {
+    "gross": {
+     "n": 14552,
+     "mean": 0.025149954752047194,
+     "t": 2.891371426910362
+    },
+    "net": {
+     "n": 14552,
+     "mean": 0.0052002549712963,
+     "t": 0.597858522376725
+    },
+    "cost": {
+     "n": 14552,
+     "mean": 0.01994969978075096,
+     "t": 314.97400535192116
+    }
+   },
+   "3. no model: keep the cheapest @ top 10%": {
+    "gross": {
+     "n": 6497,
+     "mean": 0.015120572675242092,
+     "t": 1.197302247648358
+    },
+    "net": {
+     "n": 6497,
+     "mean": 0.0010258039592149523,
+     "t": 0.08122327907924234
+    },
+    "cost": {
+     "n": 6497,
+     "mean": 0.014094768716027075,
+     "t": 232.44876887117687
+    }
+   },
+   "unfiltered": {
+    "gross": {
+     "n": 60609,
+     "mean": 0.0005561230508745094,
+     "t": 0.11801313456212324
+    },
+    "net": {
+     "n": 60609,
+     "mean": -0.05442536807592813,
+     "t": -11.532183580306294
+    },
+    "cost": {
+     "n": 60609,
+     "mean": 0.054981491126803686,
+     "t": 319.95023569239856
+    }
+   }
+  },
+  "payout": {
+   "1. model on NET (Phase 4)": [
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "FTMO-style",
+     "p_pass": 0.4495,
+     "p_breach": 0.5495,
+     "p_expire": 0.001,
+     "p_withdraw_given_pass": 0.6206896551724138,
+     "p_payout": 0.279
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "Topstep-style",
+     "p_pass": 0.212,
+     "p_breach": 0.788,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.2665094339622642,
+     "p_payout": 0.0565
+    }
+   ],
+   "2. model on GROSS": [
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "FTMO-style",
+     "p_pass": 0.445,
+     "p_breach": 0.555,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.597752808988764,
+     "p_payout": 0.266
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "Topstep-style",
+     "p_pass": 0.2365,
+     "p_breach": 0.7635,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.24312896405919662,
+     "p_payout": 0.0575
+    }
+   ],
+   "3. no model: keep the cheapest": [
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "FTMO-style",
+     "p_pass": 0.4365,
+     "p_breach": 0.5525,
+     "p_expire": 0.011,
+     "p_withdraw_given_pass": 0.5967926689576174,
+     "p_payout": 0.2605
+    },
+    {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "Topstep-style",
+     "p_pass": 0.2165,
+     "p_breach": 0.7835,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.2540415704387991,
+     "p_payout": 0.055
+    }
+   ]
+  }
+ },
+ "portfolio_depth_ordered": {
+  "n_traded": 67814,
+  "instruments": 28,
+  "books": {
+   "1 instrument": {
+    "symbols": [
+     "EUR/GBP"
+    ],
+    "stats": {
+     "days": 2709,
+     "mean_daily_r": -0.18977886651010728,
+     "sd_daily_r": 1.1327145487912922,
+     "t": -8.720308959666665,
+     "trades_per_day": 1.0
+    },
+    "sweeps": {
+     "FTMO-style": {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.04,
+      "firm": "FTMO-style",
+      "p_pass": 0.28,
+      "p_breach": 0.72,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.4517857142857143,
+      "p_payout": 0.1265
+     },
+     "Topstep-style": {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.04,
+      "firm": "Topstep-style",
+      "p_pass": 0.239,
+      "p_breach": 0.761,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.2405857740585774,
+      "p_payout": 0.0575
+     }
+    }
+   },
+   "2 instruments": {
+    "symbols": [
+     "EUR/GBP",
+     "USD/CHF"
+    ],
+    "stats": {
+     "days": 2792,
+     "mean_daily_r": -0.32828029958506694,
+     "sd_daily_r": 1.6259651501735013,
+     "t": -10.668203589543438,
+     "trades_per_day": 1.9369627507163323
+    },
+    "sweeps": {
+     "FTMO-style": {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.04,
+      "firm": "FTMO-style",
+      "p_pass": 0.1985,
+      "p_breach": 0.8015,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.2972292191435768,
+      "p_payout": 0.059
+     },
+     "Topstep-style": {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.02,
+      "firm": "Topstep-style",
+      "p_pass": 0.1335,
+      "p_breach": 0.8665,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.17228464419475656,
+      "p_payout": 0.023
+     }
+    }
+   },
+   "4 instruments": {
+    "symbols": [
+     "EUR/GBP",
+     "USD/CHF",
+     "EUR/JPY",
+     "EUR/CHF"
+    ],
+    "stats": {
+     "days": 2802,
+     "mean_daily_r": -0.6904621018912092,
+     "sd_daily_r": 2.444283827789732,
+     "t": -14.952791483874524,
+     "trades_per_day": 3.855460385438972
+    },
+    "sweeps": {
+     "FTMO-style": {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.04,
+      "firm": "FTMO-style",
+      "p_pass": 0.2175,
+      "p_breach": 0.7825,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.31494252873563217,
+      "p_payout": 0.0685
+     },
+     "Topstep-style": {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.02,
+      "firm": "Topstep-style",
+      "p_pass": 0.121,
+      "p_breach": 0.879,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.16115702479338842,
+      "p_payout": 0.0195
+     }
+    }
+   },
+   "8 instruments": {
+    "symbols": [
+     "EUR/GBP",
+     "USD/CHF",
+     "EUR/JPY",
+     "EUR/CHF",
+     "AUD/USD",
+     "GBP/USD",
+     "USD/CAD",
+     "EUR/USD"
+    ],
+    "stats": {
+     "days": 2802,
+     "mean_daily_r": -0.9265811572518076,
+     "sd_daily_r": 4.369450305865771,
+     "t": -11.225113094530261,
+     "trades_per_day": 7.696288365453247
+    },
+    "sweeps": {
+     "FTMO-style": {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.04,
+      "firm": "FTMO-style",
+      "p_pass": 0.279,
+      "p_breach": 0.721,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.3333333333333333,
+      "p_payout": 0.093
+     },
+     "Topstep-style": {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.01,
+      "firm": "Topstep-style",
+      "p_pass": 0.1305,
+      "p_breach": 0.8695,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.1724137931034483,
+      "p_payout": 0.0225
+     }
+    }
+   },
+   "16 instruments": {
+    "symbols": [
+     "EUR/GBP",
+     "USD/CHF",
+     "EUR/JPY",
+     "EUR/CHF",
+     "AUD/USD",
+     "GBP/USD",
+     "USD/CAD",
+     "EUR/USD",
+     "AUD/JPY",
+     "GBP/JPY",
+     "NZD/USD",
+     "USD/JPY",
+     "WTICO/USD",
+     "BCO/USD",
+     "SPX500/USD",
+     "NAS100/USD"
+    ],
+    "stats": {
+     "days": 2802,
+     "mean_daily_r": -1.218210706896172,
+     "sd_daily_r": 7.296196105250697,
+     "t": -8.838121738647931,
+     "trades_per_day": 15.09243397573162
+    },
+    "sweeps": {
+     "FTMO-style": {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.02,
+      "firm": "FTMO-style",
+      "p_pass": 0.3045,
+      "p_breach": 0.6955,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.3793103448275862,
+      "p_payout": 0.1155
+     },
+     "Topstep-style": {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.005,
+      "firm": "Topstep-style",
+      "p_pass": 0.145,
+      "p_breach": 0.855,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.2,
+      "p_payout": 0.029
+     }
+    }
+   },
+   "all instruments": {
+    "symbols": [
+     "EUR/GBP",
+     "USD/CHF",
+     "EUR/JPY",
+     "EUR/CHF",
+     "AUD/USD",
+     "GBP/USD",
+     "USD/CAD",
+     "EUR/USD",
+     "AUD/JPY",
+     "GBP/JPY",
+     "NZD/USD",
+     "USD/JPY",
+     "WTICO/USD",
+     "BCO/USD",
+     "SPX500/USD",
+     "NAS100/USD",
+     "XAU/USD",
+     "ES.F",
+     "US2000/USD",
+     "NQ.F",
+     "US30/USD",
+     "SI.F",
+     "GC.F",
+     "XPT/USD",
+     "XAG/USD",
+     "XCU/USD",
+     "XPD/USD",
+     "NATGAS/USD"
+    ],
+    "stats": {
+     "days": 2802,
+     "mean_daily_r": -1.140812835626394,
+     "sd_daily_r": 10.926903202492452,
+     "t": -5.526515196417793,
+     "trades_per_day": 24.20199857244825
+    },
+    "sweeps": {
+     "FTMO-style": {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.02,
+      "firm": "FTMO-style",
+      "p_pass": 0.321,
+      "p_breach": 0.679,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.3582554517133956,
+      "p_payout": 0.115
+     },
+     "Topstep-style": {
+      "ran": true,
+      "paths": 2000,
+      "risk": 0.005,
+      "firm": "Topstep-style",
+      "p_pass": 0.193,
+      "p_breach": 0.807,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.24093264248704663,
+      "p_payout": 0.0465
+     }
+    }
+   }
+  }
+ },
+ "portfolio_outcome_ordered": {
+  "n_selected": 11666,
+  "n_control": 11666,
+  "meta_ic": 0.03903,
+  "control": {
+   "meta-filtered top 25%": {
+    "stats": {
+     "days": 1683,
+     "mean_daily_r": 0.14494246446039635,
+     "sd_daily_r": 4.858622794497225,
+     "trades_per_day": 6.93166963755199
+    },
+    "firms": {
+     "FTMO-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.0025,
+      "firm": "FTMO-style",
+      "p_pass": 0.49333333333333335,
+      "p_breach": 0.30666666666666664,
+      "p_expire": 0.2,
+      "p_withdraw_given_pass": 0.702027027027027,
+      "p_payout": 0.3463333333333333
+     },
+     "Topstep-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.0025,
+      "firm": "Topstep-style",
+      "p_pass": 0.218,
+      "p_breach": 0.782,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.29357798165137616,
+      "p_payout": 0.064
+     }
+    }
+   },
+   "random, same size": {
+    "stats": {
+     "days": 1933,
+     "mean_daily_r": -0.31482001954962197,
+     "sd_daily_r": 3.647359058206388,
+     "trades_per_day": 6.0351784790481116
+    },
+    "firms": {
+     "FTMO-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.04,
+      "firm": "FTMO-style",
+      "p_pass": 0.31233333333333335,
+      "p_breach": 0.6876666666666666,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.37246531483457845,
+      "p_payout": 0.11633333333333333
+     },
+     "Topstep-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.02,
+      "firm": "Topstep-style",
+      "p_pass": 0.162,
+      "p_breach": 0.838,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.21193415637860083,
+      "p_payout": 0.034333333333333334
+     }
+    }
+   },
+   "unfiltered": {
+    "stats": {
+     "days": 2160,
+     "mean_daily_r": -1.1331426037707664,
+     "sd_daily_r": 10.217940604735395,
+     "trades_per_day": 22.504166666666666
+    },
+    "firms": {
+     "FTMO-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.02,
+      "firm": "FTMO-style",
+      "p_pass": 0.325,
+      "p_breach": 0.675,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.38666666666666666,
+      "p_payout": 0.12566666666666668
+     },
+     "Topstep-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.005,
+      "firm": "Topstep-style",
+      "p_pass": 0.18333333333333332,
+      "p_breach": 0.8166666666666667,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.19272727272727272,
+      "p_payout": 0.035333333333333335
+     }
+    }
+   }
+  },
+  "books": {
+   "1 instrument": {
+    "symbols": [
+     "US2000/USD"
+    ],
+    "stats": {
+     "days": 334,
+     "mean_daily_r": 0.24818048783715907,
+     "sd_daily_r": 1.1648418679289088,
+     "trades_per_day": 1.0
+    },
+    "firms": {
+     "FTMO-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.01,
+      "firm": "FTMO-style",
+      "p_pass": 0.9663333333333334,
+      "p_breach": 0.012,
+      "p_expire": 0.021666666666666667,
+      "p_withdraw_given_pass": 0.985857192135219,
+      "p_payout": 0.9526666666666667
+     },
+     "Topstep-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.0025,
+      "firm": "Topstep-style",
+      "p_pass": 0.74,
+      "p_breach": 0.029,
+      "p_expire": 0.231,
+      "p_withdraw_given_pass": 0.8450450450450451,
+      "p_payout": 0.6253333333333333
+     }
+    }
+   },
+   "2 instruments": {
+    "symbols": [
+     "US2000/USD",
+     "NQ.F"
+    ],
+    "stats": {
+     "days": 800,
+     "mean_daily_r": 0.23078922969340218,
+     "sd_daily_r": 1.2999595772080303,
+     "trades_per_day": 1.22625
+    },
+    "firms": {
+     "FTMO-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.01,
+      "firm": "FTMO-style",
+      "p_pass": 0.9403333333333334,
+      "p_breach": 0.034,
+      "p_expire": 0.025666666666666667,
+      "p_withdraw_given_pass": 0.9691598723856788,
+      "p_payout": 0.9113333333333333
+     },
+     "Topstep-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.0025,
+      "firm": "Topstep-style",
+      "p_pass": 0.6826666666666666,
+      "p_breach": 0.08733333333333333,
+      "p_expire": 0.23,
+      "p_withdraw_given_pass": 0.76171875,
+      "p_payout": 0.52
+     }
+    }
+   },
+   "4 instruments": {
+    "symbols": [
+     "US2000/USD",
+     "NQ.F",
+     "NAS100/USD",
+     "SI.F"
+    ],
+    "stats": {
+     "days": 1069,
+     "mean_daily_r": 0.27094418020799826,
+     "sd_daily_r": 1.8721165557445338,
+     "trades_per_day": 1.9101964452759588
+    },
+    "firms": {
+     "FTMO-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.005,
+      "firm": "FTMO-style",
+      "p_pass": 0.823,
+      "p_breach": 0.020666666666666667,
+      "p_expire": 0.15633333333333332,
+      "p_withdraw_given_pass": 0.9445119481571487,
+      "p_payout": 0.7773333333333333
+     },
+     "Topstep-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.0025,
+      "firm": "Topstep-style",
+      "p_pass": 0.599,
+      "p_breach": 0.36466666666666664,
+      "p_expire": 0.036333333333333336,
+      "p_withdraw_given_pass": 0.6616583194212576,
+      "p_payout": 0.3963333333333333
+     }
+    }
+   },
+   "8 instruments": {
+    "symbols": [
+     "US2000/USD",
+     "NQ.F",
+     "NAS100/USD",
+     "SI.F",
+     "XPT/USD",
+     "SPX500/USD",
+     "NATGAS/USD",
+     "ES.F"
+    ],
+    "stats": {
+     "days": 1321,
+     "mean_daily_r": 0.3053452515235078,
+     "sd_daily_r": 2.9118980701807327,
+     "trades_per_day": 3.056775170325511
+    },
+    "firms": {
+     "FTMO-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.005,
+      "firm": "FTMO-style",
+      "p_pass": 0.779,
+      "p_breach": 0.15966666666666668,
+      "p_expire": 0.06133333333333333,
+      "p_withdraw_given_pass": 0.8600770218228498,
+      "p_payout": 0.67
+     },
+     "Topstep-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.0025,
+      "firm": "Topstep-style",
+      "p_pass": 0.3566666666666667,
+      "p_breach": 0.6433333333333333,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.4485981308411215,
+      "p_payout": 0.16
+     }
+    }
+   },
+   "28 instruments": {
+    "symbols": [
+     "US2000/USD",
+     "NQ.F",
+     "NAS100/USD",
+     "SI.F",
+     "XPT/USD",
+     "SPX500/USD",
+     "NATGAS/USD",
+     "ES.F",
+     "US30/USD",
+     "XPD/USD",
+     "XAU/USD",
+     "USD/JPY",
+     "GC.F",
+     "GBP/JPY",
+     "XAG/USD",
+     "GBP/USD",
+     "AUD/USD",
+     "EUR/GBP",
+     "USD/CAD",
+     "BCO/USD",
+     "WTICO/USD",
+     "XCU/USD",
+     "USD/CHF",
+     "EUR/JPY",
+     "EUR/USD",
+     "AUD/JPY",
+     "NZD/USD",
+     "EUR/CHF"
+    ],
+    "stats": {
+     "days": 1683,
+     "mean_daily_r": 0.1449424644603963,
+     "sd_daily_r": 4.858622794497225,
+     "trades_per_day": 6.93166963755199
+    },
+    "firms": {
+     "FTMO-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.0025,
+      "firm": "FTMO-style",
+      "p_pass": 0.49466666666666664,
+      "p_breach": 0.306,
+      "p_expire": 0.19933333333333333,
+      "p_withdraw_given_pass": 0.704177897574124,
+      "p_payout": 0.34833333333333333
+     },
+     "Topstep-style": {
+      "ran": true,
+      "paths": 3000,
+      "risk": 0.0025,
+      "firm": "Topstep-style",
+      "p_pass": 0.213,
+      "p_breach": 0.787,
+      "p_expire": 0.0,
+      "p_withdraw_given_pass": 0.2863849765258216,
+      "p_payout": 0.061
+     }
+    }
+   }
+  }
+ },
+ "destruction": {
+  "n": 60609,
+  "baseline": {
+   "ic": 0.03903,
+   "gross": {
+    "n": 11666,
+    "mean": 0.06697853144727663,
+    "t": 6.232425552651665
+   },
+   "net": {
+    "n": 11666,
+    "mean": 0.020910180669196688,
+    "t": 1.9441882785928957
+   }
+  },
+  "leave_one_year_out": {
+   "2016": {
+    "gross": {
+     "n": 10657,
+     "mean": 0.0522983970774515,
+     "t": 4.74649905812628
+    },
+    "net": {
+     "n": 10657,
+     "mean": 0.009746685363627747,
+     "t": 0.8838920752022121
+    }
+   },
+   "2017": {
+    "gross": {
+     "n": 10068,
+     "mean": 0.050463815556220086,
+     "t": 4.38546603050164
+    },
+    "net": {
+     "n": 10068,
+     "mean": 0.007026461052808166,
+     "t": 0.6101399146071319
+    }
+   },
+   "2018": {
+    "gross": {
+     "n": 10419,
+     "mean": 0.06317743411955178,
+     "t": 5.598998744095064
+    },
+    "net": {
+     "n": 10419,
+     "mean": 0.02020863679047529,
+     "t": 1.7893097592148062
+    }
+   },
+   "2019": {
+    "gross": {
+     "n": 10323,
+     "mean": 0.060883327244666836,
+     "t": 5.3775091556195065
+    },
+    "net": {
+     "n": 10323,
+     "mean": 0.018289855182651096,
+     "t": 1.6140986962228736
+    }
+   },
+   "2020": {
+    "gross": {
+     "n": 10287,
+     "mean": 0.07434909715914807,
+     "t": 6.489073211475935
+    },
+    "net": {
+     "n": 10287,
+     "mean": 0.028829333533540086,
+     "t": 2.5140471801090434
+    }
+   },
+   "2021": {
+    "gross": {
+     "n": 10288,
+     "mean": 0.061009749071522304,
+     "t": 5.31046024420143
+    },
+    "net": {
+     "n": 10288,
+     "mean": 0.01460350025133225,
+     "t": 1.2701803946657562
+    }
+   },
+   "2022": {
+    "gross": {
+     "n": 10240,
+     "mean": 0.060940512707293316,
+     "t": 5.349506528918387
+    },
+    "net": {
+     "n": 10240,
+     "mean": 0.012683701217962032,
+     "t": 1.1124528250621148
+    }
+   },
+   "2023": {
+    "gross": {
+     "n": 10119,
+     "mean": 0.04853604977231086,
+     "t": 4.251678624239894
+    },
+    "net": {
+     "n": 10119,
+     "mean": 0.0012610746992149724,
+     "t": 0.11037159289858045
+    }
+   },
+   "2024": {
+    "gross": {
+     "n": 10090,
+     "mean": 0.053159606873413916,
+     "t": 4.609350400290135
+    },
+    "net": {
+     "n": 10090,
+     "mean": 0.006641205838888335,
+     "t": 0.5753369448867768
+    }
+   },
+   "2025": {
+    "gross": {
+     "n": 10036,
+     "mean": 0.05207984390635972,
+     "t": 4.507982480524814
+    },
+    "net": {
+     "n": 10036,
+     "mean": 0.0049400904365886015,
+     "t": 0.42715168457648905
+    }
+   },
+   "2026": {
+    "gross": {
+     "n": 10402,
+     "mean": 0.06918451744908355,
+     "t": 6.063642909034221
+    },
+    "net": {
+     "n": 10402,
+     "mean": 0.02249744167228163,
+     "t": 1.9702421407496942
+    }
+   }
+  },
+  "leave_one_instrument_out": {
+   "EUR/GBP": {
+    "gross": {
+     "n": 11009,
+     "mean": 0.05419992557057514,
+     "t": 4.928482572830959
+    },
+    "net": {
+     "n": 11009,
+     "mean": 0.008723865696752011,
+     "t": 0.7923311815610732
+    }
+   },
+   "USD/CHF": {
+    "gross": {
+     "n": 10914,
+     "mean": 0.0533258649990766,
+     "t": 4.839659116514745
+    },
+    "net": {
+     "n": 10914,
+     "mean": 0.008274408744281422,
+     "t": 0.7500845605261145
+    }
+   },
+   "EUR/JPY": {
+    "gross": {
+     "n": 10947,
+     "mean": 0.056067410311632565,
+     "t": 5.07779633455763
+    },
+    "net": {
+     "n": 10947,
+     "mean": 0.012070645789531974,
+     "t": 1.0922618808631102
+    }
+   },
+   "EUR/CHF": {
+    "gross": {
+     "n": 10907,
+     "mean": 0.06759542609384614,
+     "t": 6.060955967854593
+    },
+    "net": {
+     "n": 10907,
+     "mean": 0.02327171736963138,
+     "t": 2.085617198643881
+    }
+   },
+   "AUD/USD": {
+    "gross": {
+     "n": 11012,
+     "mean": 0.05195371844077507,
+     "t": 4.7324662998200555
+    },
+    "net": {
+     "n": 11012,
+     "mean": 0.0074205598512247705,
+     "t": 0.675434668615364
+    }
+   },
+   "GBP/USD": {
+    "gross": {
+     "n": 10897,
+     "mean": 0.05580120068781103,
+     "t": 5.053633619496355
+    },
+    "net": {
+     "n": 10897,
+     "mean": 0.010456579313764485,
+     "t": 0.9460922774646241
+    }
+   },
+   "USD/CAD": {
+    "gross": {
+     "n": 11002,
+     "mean": 0.056258068030312164,
+     "t": 5.121547427550249
+    },
+    "net": {
+     "n": 11002,
+     "mean": 0.012692281766117986,
+     "t": 1.1547986474254128
+    }
+   },
+   "EUR/USD": {
+    "gross": {
+     "n": 10938,
+     "mean": 0.06103674732848352,
+     "t": 5.517094501894842
+    },
+    "net": {
+     "n": 10938,
+     "mean": 0.015553421280314146,
+     "t": 1.4047417456504523
+    }
+   },
+   "AUD/JPY": {
+    "gross": {
+     "n": 10953,
+     "mean": 0.05835538368872601,
+     "t": 5.294264039073354
+    },
+    "net": {
+     "n": 10953,
+     "mean": 0.014248713466970665,
+     "t": 1.2915421621115346
+    }
+   },
+   "GBP/JPY": {
+    "gross": {
+     "n": 10973,
+     "mean": 0.05169785262239869,
+     "t": 4.699367603346608
+    },
+    "net": {
+     "n": 10973,
+     "mean": 0.007916942117936391,
+     "t": 0.7190421484671796
+    }
+   }
+  },
+  "per_year": {
+   "2019": {
+    "gross": {
+     "n": 908,
+     "mean": 0.08522759271460859,
+     "t": 2.0931119191611884
+    },
+    "net": {
+     "n": 908,
+     "mean": 0.007191492275477971,
+     "t": 0.17611991505976032
+    }
+   },
+   "2020": {
+    "gross": {
+     "n": 1607,
+     "mean": 0.03337341217164259,
+     "t": 1.1229488528906266
+    },
+    "net": {
+     "n": 1607,
+     "mean": -0.02387222275351984,
+     "t": -0.8024880031583657
+    }
+   },
+   "2021": {
+    "gross": {
+     "n": 1044,
+     "mean": 0.020030963768819736,
+     "t": 0.595913236989545
+    },
+    "net": {
+     "n": 1044,
+     "mean": -0.026103047783838224,
+     "t": -0.7761349539525969
+    }
+   },
+   "2022": {
+    "gross": {
+     "n": 1431,
+     "mean": 0.05735391669608429,
+     "t": 1.8672815612419758
+    },
+    "net": {
+     "n": 1431,
+     "mean": 0.02263758810303535,
+     "t": 0.73618030920044
+    }
+   },
+   "2023": {
+    "gross": {
+     "n": 1895,
+     "mean": 0.09616393882907023,
+     "t": 3.5803295146749408
+    },
+    "net": {
+     "n": 1895,
+     "mean": 0.05562386639670608,
+     "t": 2.0693117958964615
+    }
+   },
+   "2024": {
+    "gross": {
+     "n": 1831,
+     "mean": 0.07148292195427995,
+     "t": 2.6666494942296177
+    },
+    "net": {
+     "n": 1831,
+     "mean": 0.027923255287564324,
+     "t": 1.0413328491135696
+    }
+   },
+   "2025": {
+    "gross": {
+     "n": 1686,
+     "mean": 0.10233567486035179,
+     "t": 3.617514991107118
+    },
+    "net": {
+     "n": 1686,
+     "mean": 0.061787462225053706,
+     "t": 2.1861348227744997
+    }
+   },
+   "2026": {
+    "gross": {
+     "n": 1264,
+     "mean": 0.04882452322671148,
+     "t": 1.5271508998540173
+    },
+    "net": {
+     "n": 1264,
+     "mean": 0.007847926749821422,
+     "t": 0.2452474559336015
+    }
+   }
+  },
+  "years_net_positive": [
+   6,
+   8
+  ],
+  "placebo": [
+   {
+    "gross": {
+     "n": 10362,
+     "mean": 0.016470878765285173,
+     "t": 1.4907766533410791
+    },
+    "net": {
+     "n": 10362,
+     "mean": -0.03496510433352682,
+     "t": -3.1573990575459243
+    }
+   },
+   {
+    "gross": {
+     "n": 10769,
+     "mean": -0.015049463509737139,
+     "t": -1.3199145490980095
+    },
+    "net": {
+     "n": 10769,
+     "mean": -0.07740337193598384,
+     "t": -6.7719166720350445
+    }
+   },
+   {
+    "gross": {
+     "n": 10435,
+     "mean": 0.028034557713318,
+     "t": 2.5323973660881283
+    },
+    "net": {
+     "n": 10435,
+     "mean": -0.020492864280292875,
+     "t": -1.8488919992395152
+    }
+   },
+   {
+    "gross": {
+     "n": 10777,
+     "mean": -0.00794566371839256,
+     "t": -0.72066417930757
+    },
+    "net": {
+     "n": 10777,
+     "mean": -0.059305755296481216,
+     "t": -5.3706834831834955
+    }
+   },
+   {
+    "gross": {
+     "n": 10726,
+     "mean": -0.00024138614821039947,
+     "t": -0.022377038356460432
+    },
+    "net": {
+     "n": 10726,
+     "mean": -0.047667507610699295,
+     "t": -4.412974670504212
+    }
+   },
+   {
+    "gross": {
+     "n": 10753,
+     "mean": -0.001445723555134144,
+     "t": -0.13224899693141434
+    },
+    "net": {
+     "n": 10753,
+     "mean": -0.05205441667386661,
+     "t": -4.752693671685541
+    }
+   }
+  ],
+  "cost": {
+   "burden": {
+    "n": 11666,
+    "mean": 0.04606835077808009,
+    "t": 137.8313659550095
+   },
+   "breakeven_multiple": 1.453894708971129
+  },
+  "breadth_unbiased": {
+   "1": {
+    "mean_daily_r": -0.03442733241930656,
+    "payout": {
+     "FTMO-style": 0.32783333333333337,
+     "Topstep-style": 0.12650000000000003
+    },
+    "draws": 8
+   },
+   "2": {
+    "mean_daily_r": 0.011120383780984826,
+    "payout": {
+     "FTMO-style": 0.3869166666666667,
+     "Topstep-style": 0.10008333333333333
+    },
+    "draws": 8
+   },
+   "4": {
+    "mean_daily_r": 0.04086522263376323,
+    "payout": {
+     "FTMO-style": 0.3789166666666667,
+     "Topstep-style": 0.09183333333333335
+    },
+    "draws": 8
+   },
+   "8": {
+    "mean_daily_r": 0.09531817754131781,
+    "payout": {
+     "FTMO-style": 0.37958333333333333,
+     "Topstep-style": 0.07791666666666666
+    },
+    "draws": 8
+   },
+   "16": {
+    "mean_daily_r": 0.07398493154136355,
+    "payout": {
+     "FTMO-style": 0.33975,
+     "Topstep-style": 0.062333333333333345
+    },
+    "draws": 8
+   },
+   "28": {
+    "mean_daily_r": 0.14494246446039635,
+    "payout": {
+     "FTMO-style": 0.354,
+     "Topstep-style": 0.074
+    },
+    "draws": 1
+   }
+  }
+ },
+ "kill_orb": {
+  "n": 60609,
+  "magnitude_quartiles": {
+   "0": {
+    "abs": {
+     "n": 11371,
+     "mean": 0.8884785207018202,
+     "t": 114.86808589115917
+    },
+    "gross": {
+     "n": 11371,
+     "mean": 0.017891937504812855,
+     "t": 2.0045371378283376
+    },
+    "net": {
+     "n": 11371,
+     "mean": -0.012252999870487663,
+     "t": -1.372146524668396
+    }
+   },
+   "1": {
+    "abs": {
+     "n": 11317,
+     "mean": 1.1055905512680209,
+     "t": 118.34764798390714
+    },
+    "gross": {
+     "n": 11317,
+     "mean": 0.0018324846935324996,
+     "t": 0.1788771624427895
+    },
+    "net": {
+     "n": 11317,
+     "mean": -0.0435173150678928,
+     "t": -4.243478099390848
+    }
+   },
+   "2": {
+    "abs": {
+     "n": 10924,
+     "mean": 1.3490290538380243,
+     "t": 115.1522136175778
+    },
+    "gross": {
+     "n": 10924,
+     "mean": -0.004317925499367332,
+     "t": -0.3739696675579527
+    },
+    "net": {
+     "n": 10924,
+     "mean": -0.061791316932322614,
+     "t": -5.345709007814917
+    }
+   },
+   "3": {
+    "abs": {
+     "n": 10997,
+     "mean": 1.7738092773565635,
+     "t": 105.96575336474025
+    },
+    "gross": {
+     "n": 10997,
+     "mean": 0.0047093792415301705,
+     "t": 0.37851255586629284
+    },
+    "net": {
+     "n": 10997,
+     "mean": -0.07111126416840156,
+     "t": -5.701631405376374
+    }
+   }
+  },
+  "filter_vs_magnitude": {
+   "0": 0.2288277196376748,
+   "1": 0.25563311831757535,
+   "2": 0.2680336872940315,
+   "3": 0.2948986087114668
+  },
+  "alternative_rules": {
+   "reference ORB, every signal": {
+    "gross": {
+     "n": 48609,
+     "mean": 0.0029932149031790503,
+     "t": 0.5737533483832714
+    },
+    "net": {
+     "n": 48609,
+     "mean": -0.05035256895111726,
+     "t": -9.637062915663837
+    },
+    "payout": {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.02,
+     "firm": "FTMO-style",
+     "p_pass": 0.3265,
+     "p_breach": 0.6735,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.3782542113323124,
+     "p_payout": 0.1235
+    }
+   },
+   "FADE: the opposite side": {
+    "gross": {
+     "n": 48609,
+     "mean": -0.0029932149031790503,
+     "t": -0.5737533483832714
+    },
+    "net": {
+     "n": 48609,
+     "mean": -0.056338998757474994,
+     "t": -10.801180083809978
+    },
+    "payout": {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.02,
+     "firm": "FTMO-style",
+     "p_pass": 0.4155,
+     "p_breach": 0.5845,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.4969915764139591,
+     "p_payout": 0.2065
+    }
+   },
+   "ORB, lowest magnitude quartile": {
+    "gross": {
+     "n": 11371,
+     "mean": 0.017891937504812855,
+     "t": 2.0045371378283376
+    },
+    "net": {
+     "n": 11371,
+     "mean": -0.012252999870487663,
+     "t": -1.372146524668396
+    },
+    "payout": {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.005,
+     "firm": "FTMO-style",
+     "p_pass": 0.378,
+     "p_breach": 0.6185,
+     "p_expire": 0.0035,
+     "p_withdraw_given_pass": 0.5436507936507936,
+     "p_payout": 0.2055
+    }
+   },
+   "FADE, highest magnitude quartile": {
+    "gross": {
+     "n": 10997,
+     "mean": -0.0047093792415301705,
+     "t": -0.37851255586629284
+    },
+    "net": {
+     "n": 10997,
+     "mean": -0.08053002265146209,
+     "t": -6.474143503974792
+    },
+    "payout": {
+     "ran": true,
+     "paths": 2000,
+     "risk": 0.04,
+     "firm": "FTMO-style",
+     "p_pass": 0.3465,
+     "p_breach": 0.6535,
+     "p_expire": 0.0,
+     "p_withdraw_given_pass": 0.43867243867243866,
+     "p_payout": 0.152
+    }
+   }
+  }
+ },
+ "edge_decomposition": {
+  "identity": "net = gross_base + selection - cost",
+  "note": "Each term is measured on the same rows over the same rolling origin, so the three add to the net outcome exactly rather than approximately.",
+  "gross_base_all_signals": 0.0005561230508745094,
+  "gross_base_t": 0.11801313456212324,
+  "selection_contribution": 0.06642240839640212,
+  "cost_on_selected": -0.04606835077808009,
+  "net_selected": 0.020910180669196688,
+  "net_selected_t": 1.9441882785928957,
+  "reading": "The breakout itself contributes nothing: unfiltered gross is +0.00056 R at t = 0.12. The entire measured edge is selection, and cost removes roughly two thirds of what selection produces."
+ },
+ "governance": {
+  "principle": "Every rule below monitors a quantity that this milestone measured and found fragile. None is a generic risk limit.",
+  "monitor": [
+   {
+    "quantity": "gross R of the selected quartile",
+    "why": "the selection is the entire edge; the breakout contributes +0.00056 R at t = 0.12",
+    "baseline": 0.06697853144727663,
+    "kill_if": "a trailing 250-trade mean below zero"
+   },
+   {
+    "quantity": "realised round-trip cost in R",
+    "why": "cost removes about two thirds of the selected gross outcome, and the implied burden varies sixfold across the panel",
+    "kill_if": "realised cost exceeds the assumed burden by 1.5x"
+   },
+   {
+    "quantity": "out-of-sample IC of the meta-model on gross R",
+    "why": "the filter is the deployable object, not the rule",
+    "baseline": 0.03903,
+    "kill_if": "a trailing 2,000-trade IC below zero"
+   },
+   {
+    "quantity": "share of years with a positive net outcome",
+    "why": "measured directly in the destruction battery",
+    "baseline": [
+     6,
+     8
+    ],
+    "kill_if": "two consecutive calendar years net negative"
+   }
+  ],
+  "do_not_monitor": [
+   {
+    "quantity": "directional hit rate",
+    "why": "the full causal feature set predicts direction at an IC of +0.0061 and fails both of its controls; there is no directional signal to degrade"
+   }
+  ]
+ },
+ "report": "https://claude.ai/artifact/Mn1FMyv6DNDMxJGSLdNf9S",
+ "verdict": {
+  "letter": "C",
+  "statement": "The auction contains information, but the information is not economically tradeable.",
+  "why_not_A": "the best object is a filter on the existing rule, net +0.0209 R at t = 1.94, clearing t = 2 in 2 of 21 leave-one-out refits",
+  "why_not_B": "ORB captures approximately none of the information, not nearly all: gross +0.00056 R at t = 0.12 across 60,609 trades, against a magnitude IC of +0.1252",
+  "why_not_D": "the gross selection survives all 21 leave-one-out refits with t never below +4.25, the first finding in the programme that no leave-one-out breaks",
+  "binding_constraint": "friction, not signal. Net reaches zero at 1.45x the assumed cost, and the assumed cost is the one quantity here never measured from fills."
+ }
+}

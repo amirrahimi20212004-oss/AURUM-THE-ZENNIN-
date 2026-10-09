@@ -1,0 +1,609 @@
+{
+ "regime_evidence": {
+  "source": "docs/evidence/m109/persistence_result.json, phase2_regimes",
+  "cells": [
+   {
+    "instrument": "EUR/USD",
+    "kind": "VOLATILITY",
+    "alive_side": "HIGH",
+    "sides": {
+     "HIGH": "DECAYING",
+     "LOW": "DEAD"
+    },
+    "events_alive": 43
+   },
+   {
+    "instrument": "EUR/USD",
+    "kind": "TREND",
+    "alive_side": "MEAN_REVERTING",
+    "sides": {
+     "MEAN_REVERTING": "DECAYING",
+     "TRENDING": "DEAD"
+    },
+    "events_alive": 44
+   },
+   {
+    "instrument": "EUR/USD",
+    "kind": "CROSS_ASSET",
+    "alive_side": "ON",
+    "sides": {
+     "OFF": "DEAD",
+     "ON": "DECAYING"
+    },
+    "events_alive": 43
+   },
+   {
+    "instrument": "USD/JPY",
+    "kind": "VOLATILITY",
+    "alive_side": "HIGH",
+    "sides": {
+     "HIGH": "DECAYING",
+     "LOW": "DEAD"
+    },
+    "events_alive": 43
+   },
+   {
+    "instrument": "USD/JPY",
+    "kind": "TREND",
+    "alive_side": "TRENDING",
+    "sides": {
+     "MEAN_REVERTING": "DEAD",
+     "TRENDING": "DECAYING"
+    },
+    "events_alive": 43
+   },
+   {
+    "instrument": "USD/JPY",
+    "kind": "CROSS_ASSET",
+    "alive_side": "OFF",
+    "sides": {
+     "OFF": "DECAYING"
+    },
+    "events_alive": 87
+   },
+   {
+    "instrument": "XAU/USD",
+    "kind": "VOLATILITY",
+    "alive_side": "HIGH",
+    "sides": {
+     "HIGH": "DECAYING",
+     "LOW": "DEAD"
+    },
+    "events_alive": 42
+   },
+   {
+    "instrument": "XAU/USD",
+    "kind": "TREND",
+    "alive_side": "TRENDING",
+    "sides": {
+     "MEAN_REVERTING": "DEAD",
+     "TRENDING": "PERSISTING"
+    },
+    "events_alive": 43
+   },
+   {
+    "instrument": "XAU/USD",
+    "kind": "CROSS_ASSET",
+    "alive_side": "OFF",
+    "sides": {
+     "OFF": "DECAYING",
+     "ON": "DEAD"
+    },
+    "events_alive": 44
+   },
+   {
+    "instrument": "BTC/USD",
+    "kind": "VOLATILITY",
+    "alive_side": "HIGH",
+    "sides": {
+     "HIGH": "DECAYING",
+     "LOW": "DEAD"
+    },
+    "events_alive": 43
+   },
+   {
+    "instrument": "BTC/USD",
+    "kind": "TREND",
+    "alive_side": "MEAN_REVERTING",
+    "sides": {
+     "MEAN_REVERTING": "DECAYING",
+     "TRENDING": "DEAD"
+    },
+    "events_alive": 45
+   },
+   {
+    "instrument": "BTC/USD",
+    "kind": "CROSS_ASSET",
+    "alive_side": "OFF",
+    "sides": {
+     "OFF": "DECAYING",
+     "ON": "DEAD"
+    },
+    "events_alive": 44
+   }
+  ],
+  "tests": [
+   {
+    "kind": "VOLATILITY",
+    "informative_cells": 4,
+    "winner": "HIGH",
+    "agree": 4,
+    "p_two_sided": 0.125,
+    "family_bar": 0.0167,
+    "clears": false
+   },
+   {
+    "kind": "TREND",
+    "informative_cells": 4,
+    "winner": "MEAN_REVERTING",
+    "agree": 2,
+    "p_two_sided": 1.0,
+    "family_bar": 0.0167,
+    "clears": false
+   },
+   {
+    "kind": "CROSS_ASSET",
+    "informative_cells": 4,
+    "winner": "OFF",
+    "agree": 3,
+    "p_two_sided": 0.625,
+    "family_bar": 0.0167,
+    "clears": false
+   }
+  ],
+  "p_floor_of_design": 0.125,
+  "family_bar": 0.0167,
+  "any_kind_certified": false
+ },
+ "cell_level_check": {
+  "statuses": {
+   "DECAYING": 19,
+   "ABSORBED": 3,
+   "DEAD": 1,
+   "PERSISTING": 1
+  },
+  "alive": 20,
+  "total": 24,
+  "usable_for_regime_discrimination": false,
+  "why": "the outcome is nearly constant across cells"
+ },
+ "filter_frontier": {
+  "64 firings, +0.02 R": [
+   {
+    "base_firings": 64,
+    "selectivity": 1.0,
+    "firings_kept": 64,
+    "expectancy_in_regime": 0.02,
+    "best_risk": "0.0075",
+    "pass_probability": 0.32635,
+    "unfiltered_pass": 0.32635,
+    "delta": 0.0,
+    "expired_share": 0.00145,
+    "resolvable": false
+   },
+   {
+    "base_firings": 64,
+    "selectivity": 0.75,
+    "firings_kept": 48,
+    "expectancy_in_regime": 0.02666666666666667,
+    "best_risk": "0.0075",
+    "pass_probability": 0.33015,
+    "unfiltered_pass": 0.32635,
+    "delta": 0.0038000000000000256,
+    "expired_share": 0.01145,
+    "resolvable": false
+   },
+   {
+    "base_firings": 64,
+    "selectivity": 0.5,
+    "firings_kept": 32,
+    "expectancy_in_regime": 0.04,
+    "best_risk": "0.0075",
+    "pass_probability": 0.3165,
+    "unfiltered_pass": 0.32635,
+    "delta": -0.00984999999999997,
+    "expired_share": 0.07865,
+    "resolvable": true
+   },
+   {
+    "base_firings": 64,
+    "selectivity": 0.3,
+    "firings_kept": 19,
+    "expectancy_in_regime": 0.06666666666666667,
+    "best_risk": "0.01",
+    "pass_probability": 0.3203,
+    "unfiltered_pass": 0.32635,
+    "delta": -0.00605,
+    "expired_share": 0.04525,
+    "resolvable": false
+   },
+   {
+    "base_firings": 64,
+    "selectivity": 0.2,
+    "firings_kept": 13,
+    "expectancy_in_regime": 0.09999999999999999,
+    "best_risk": "0.01",
+    "pass_probability": 0.2951,
+    "unfiltered_pass": 0.32635,
+    "delta": -0.03125,
+    "expired_share": 0.16045,
+    "resolvable": true
+   },
+   {
+    "base_firings": 64,
+    "selectivity": 0.1,
+    "firings_kept": 6,
+    "expectancy_in_regime": 0.19999999999999998,
+    "best_risk": "0.01",
+    "pass_probability": 0.1938,
+    "unfiltered_pass": 0.32635,
+    "delta": -0.13254999999999997,
+    "expired_share": 0.57345,
+    "resolvable": true
+   },
+   {
+    "base_firings": 64,
+    "selectivity": 0.05,
+    "firings_kept": 3,
+    "expectancy_in_regime": 0.39999999999999997,
+    "best_risk": "0.01",
+    "pass_probability": 0.10465,
+    "unfiltered_pass": 0.32635,
+    "delta": -0.22169999999999995,
+    "expired_share": 0.89535,
+    "resolvable": true
+   }
+  ],
+  "64 firings, +0.05 R": [
+   {
+    "base_firings": 64,
+    "selectivity": 1.0,
+    "firings_kept": 64,
+    "expectancy_in_regime": 0.05,
+    "best_risk": "0.0075",
+    "pass_probability": 0.36485,
+    "unfiltered_pass": 0.36485,
+    "delta": 0.0,
+    "expired_share": 0.0011,
+    "resolvable": false
+   },
+   {
+    "base_firings": 64,
+    "selectivity": 0.75,
+    "firings_kept": 48,
+    "expectancy_in_regime": 0.06666666666666667,
+    "best_risk": "0.0075",
+    "pass_probability": 0.3808,
+    "unfiltered_pass": 0.36485,
+    "delta": 0.01595000000000002,
+    "expired_share": 0.01065,
+    "resolvable": true
+   },
+   {
+    "base_firings": 64,
+    "selectivity": 0.5,
+    "firings_kept": 32,
+    "expectancy_in_regime": 0.1,
+    "best_risk": "0.0075",
+    "pass_probability": 0.39035,
+    "unfiltered_pass": 0.36485,
+    "delta": 0.025499999999999967,
+    "expired_share": 0.08015,
+    "resolvable": true
+   },
+   {
+    "base_firings": 64,
+    "selectivity": 0.3,
+    "firings_kept": 19,
+    "expectancy_in_regime": 0.16666666666666669,
+    "best_risk": "0.01",
+    "pass_probability": 0.4098,
+    "unfiltered_pass": 0.36485,
+    "delta": 0.04494999999999999,
+    "expired_share": 0.04925,
+    "resolvable": true
+   },
+   {
+    "base_firings": 64,
+    "selectivity": 0.2,
+    "firings_kept": 13,
+    "expectancy_in_regime": 0.25,
+    "best_risk": "0.01",
+    "pass_probability": 0.41565,
+    "unfiltered_pass": 0.36485,
+    "delta": 0.05080000000000001,
+    "expired_share": 0.16415,
+    "resolvable": true
+   },
+   {
+    "base_firings": 64,
+    "selectivity": 0.1,
+    "firings_kept": 6,
+    "expectancy_in_regime": 0.5,
+    "best_risk": "0.01",
+    "pass_probability": 0.35835,
+    "unfiltered_pass": 0.36485,
+    "delta": -0.006500000000000006,
+    "expired_share": 0.5218,
+    "resolvable": false
+   },
+   {
+    "base_firings": 64,
+    "selectivity": 0.05,
+    "firings_kept": 3,
+    "expectancy_in_regime": 1.0,
+    "best_risk": "0.01",
+    "pass_probability": 0.2979,
+    "unfiltered_pass": 0.36485,
+    "delta": -0.06695000000000001,
+    "expired_share": 0.7021,
+    "resolvable": true
+   }
+  ],
+  "21 firings, +0.05 R": [
+   {
+    "base_firings": 21,
+    "selectivity": 1.0,
+    "firings_kept": 21,
+    "expectancy_in_regime": 0.05,
+    "best_risk": "0.01",
+    "pass_probability": 0.3144,
+    "unfiltered_pass": 0.3144,
+    "delta": 0.0,
+    "expired_share": 0.02715,
+    "resolvable": false
+   },
+   {
+    "base_firings": 21,
+    "selectivity": 0.75,
+    "firings_kept": 16,
+    "expectancy_in_regime": 0.06666666666666667,
+    "best_risk": "0.01",
+    "pass_probability": 0.302,
+    "unfiltered_pass": 0.3144,
+    "delta": -0.012400000000000022,
+    "expired_share": 0.0845,
+    "resolvable": true
+   },
+   {
+    "base_firings": 21,
+    "selectivity": 0.5,
+    "firings_kept": 10,
+    "expectancy_in_regime": 0.1,
+    "best_risk": "0.01",
+    "pass_probability": 0.23595,
+    "unfiltered_pass": 0.3144,
+    "delta": -0.07845000000000002,
+    "expired_share": 0.2923,
+    "resolvable": true
+   },
+   {
+    "base_firings": 21,
+    "selectivity": 0.3,
+    "firings_kept": 6,
+    "expectancy_in_regime": 0.16666666666666669,
+    "best_risk": "0.01",
+    "pass_probability": 0.178,
+    "unfiltered_pass": 0.3144,
+    "delta": -0.13640000000000002,
+    "expired_share": 0.5753,
+    "resolvable": true
+   },
+   {
+    "base_firings": 21,
+    "selectivity": 0.2,
+    "firings_kept": 4,
+    "expectancy_in_regime": 0.25,
+    "best_risk": "0.01",
+    "pass_probability": 0.0738,
+    "unfiltered_pass": 0.3144,
+    "delta": -0.2406,
+    "expired_share": 0.8125,
+    "resolvable": true
+   },
+   {
+    "base_firings": 21,
+    "selectivity": 0.1,
+    "firings_kept": 2,
+    "expectancy_in_regime": 0.5,
+    "best_risk": "0.0025",
+    "pass_probability": 0.0,
+    "unfiltered_pass": 0.3144,
+    "delta": -0.3144,
+    "expired_share": 1.0,
+    "resolvable": true
+   },
+   {
+    "base_firings": 21,
+    "selectivity": 0.05,
+    "firings_kept": 1,
+    "expectancy_in_regime": 1.0,
+    "best_risk": "0.0025",
+    "pass_probability": 0.0,
+    "unfiltered_pass": 0.3144,
+    "delta": -0.3144,
+    "expired_share": 1.0,
+    "resolvable": true
+   }
+  ]
+ },
+ "accuracy_requirement": {
+  "64 firings, +0.05 R, keep 30%": {
+   "selectivity": 0.3,
+   "perfect_concentration": 3.3333333333333335,
+   "breakeven_concentration": 3.3333,
+   "fraction_of_perfect_required": 0.9999899999999999,
+   "cells": [
+    {
+     "concentration_ratio": 1.0,
+     "in_regime_expectancy_r": 0.05,
+     "best_risk": "0.01",
+     "pass_probability": 0.3053,
+     "unfiltered_pass": 0.3649,
+     "delta": -0.0596,
+     "resolvable": true
+    },
+    {
+     "concentration_ratio": 1.25,
+     "in_regime_expectancy_r": 0.0625,
+     "best_risk": "0.01",
+     "pass_probability": 0.3164,
+     "unfiltered_pass": 0.3649,
+     "delta": -0.0485,
+     "resolvable": true
+    },
+    {
+     "concentration_ratio": 1.5,
+     "in_regime_expectancy_r": 0.075,
+     "best_risk": "0.01",
+     "pass_probability": 0.3279,
+     "unfiltered_pass": 0.3649,
+     "delta": -0.0369,
+     "resolvable": true
+    },
+    {
+     "concentration_ratio": 2.0,
+     "in_regime_expectancy_r": 0.1,
+     "best_risk": "0.01",
+     "pass_probability": 0.3513,
+     "unfiltered_pass": 0.3649,
+     "delta": -0.0136,
+     "resolvable": true
+    },
+    {
+     "concentration_ratio": 2.5,
+     "in_regime_expectancy_r": 0.125,
+     "best_risk": "0.01",
+     "pass_probability": 0.3725,
+     "unfiltered_pass": 0.3649,
+     "delta": 0.0076,
+     "resolvable": false
+    },
+    {
+     "concentration_ratio": 3.3333,
+     "in_regime_expectancy_r": 0.16667,
+     "best_risk": "0.01",
+     "pass_probability": 0.4098,
+     "unfiltered_pass": 0.3649,
+     "delta": 0.0449,
+     "resolvable": true
+    }
+   ]
+  },
+  "64 firings, +0.05 R, keep 50%": {
+   "selectivity": 0.5,
+   "perfect_concentration": 2.0,
+   "breakeven_concentration": 2.0,
+   "fraction_of_perfect_required": 1.0,
+   "cells": [
+    {
+     "concentration_ratio": 1.0,
+     "in_regime_expectancy_r": 0.05,
+     "best_risk": "0.0075",
+     "pass_probability": 0.3298,
+     "unfiltered_pass": 0.3649,
+     "delta": -0.035,
+     "resolvable": true
+    },
+    {
+     "concentration_ratio": 1.25,
+     "in_regime_expectancy_r": 0.0625,
+     "best_risk": "0.0075",
+     "pass_probability": 0.3426,
+     "unfiltered_pass": 0.3649,
+     "delta": -0.0223,
+     "resolvable": true
+    },
+    {
+     "concentration_ratio": 1.5,
+     "in_regime_expectancy_r": 0.075,
+     "best_risk": "0.0075",
+     "pass_probability": 0.3586,
+     "unfiltered_pass": 0.3649,
+     "delta": -0.0063,
+     "resolvable": false
+    },
+    {
+     "concentration_ratio": 2.0,
+     "in_regime_expectancy_r": 0.1,
+     "best_risk": "0.0075",
+     "pass_probability": 0.3903,
+     "unfiltered_pass": 0.3649,
+     "delta": 0.0255,
+     "resolvable": true
+    },
+    {
+     "concentration_ratio": 2.5,
+     "in_regime_expectancy_r": 0.125,
+     "best_risk": "0.0075",
+     "pass_probability": 0.4214,
+     "unfiltered_pass": 0.3649,
+     "delta": 0.0566,
+     "resolvable": true
+    }
+   ]
+  },
+  "64 firings, +0.02 R, keep 30%": {
+   "selectivity": 0.3,
+   "perfect_concentration": 3.3333333333333335,
+   "breakeven_concentration": null,
+   "fraction_of_perfect_required": null,
+   "cells": [
+    {
+     "concentration_ratio": 1.0,
+     "in_regime_expectancy_r": 0.02,
+     "best_risk": "0.01",
+     "pass_probability": 0.2792,
+     "unfiltered_pass": 0.3263,
+     "delta": -0.0472,
+     "resolvable": true
+    },
+    {
+     "concentration_ratio": 1.25,
+     "in_regime_expectancy_r": 0.025,
+     "best_risk": "0.01",
+     "pass_probability": 0.2839,
+     "unfiltered_pass": 0.3263,
+     "delta": -0.0424,
+     "resolvable": true
+    },
+    {
+     "concentration_ratio": 1.5,
+     "in_regime_expectancy_r": 0.03,
+     "best_risk": "0.01",
+     "pass_probability": 0.2875,
+     "unfiltered_pass": 0.3263,
+     "delta": -0.0388,
+     "resolvable": true
+    },
+    {
+     "concentration_ratio": 2.0,
+     "in_regime_expectancy_r": 0.04,
+     "best_risk": "0.01",
+     "pass_probability": 0.2961,
+     "unfiltered_pass": 0.3263,
+     "delta": -0.0302,
+     "resolvable": true
+    },
+    {
+     "concentration_ratio": 2.5,
+     "in_regime_expectancy_r": 0.05,
+     "best_risk": "0.01",
+     "pass_probability": 0.3053,
+     "unfiltered_pass": 0.3263,
+     "delta": -0.0211,
+     "resolvable": true
+    },
+    {
+     "concentration_ratio": 3.3333,
+     "in_regime_expectancy_r": 0.06667,
+     "best_risk": "0.01",
+     "pass_probability": 0.3203,
+     "unfiltered_pass": 0.3263,
+     "delta": -0.006,
+     "resolvable": false
+    }
+   ]
+  }
+ }
+}

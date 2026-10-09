@@ -1,0 +1,21 @@
+{
+ "worlds": {
+  "base": 0.6,
+  "markup_half": 0.3,
+  "markup_zero": 0.1
+ },
+ "p_targets": {
+  "+0.01R": 0.36730999999999997,
+  "+0.02R": 0.08519499999999999,
+  "+0.03R": 0.006965,
+  "+0.05R": 0.0
+ },
+ "p_net_positive": 0.8069799999999999,
+ "median_net_sharpe_by_world": {
+  "base": 0.04789715669797928,
+  "markup_half": 0.1871722124023248,
+  "markup_zero": 0.3266105022351977
+ },
+ "p_trend_viable(+0.01R)": 0.36730999999999997,
+ "p_capital_engine(+0.02R and survives FTMO)": 0.068156
+}
