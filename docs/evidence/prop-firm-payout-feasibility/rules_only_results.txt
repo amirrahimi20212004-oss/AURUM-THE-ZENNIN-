@@ -1,0 +1,102 @@
+Rules: plan_rules.json (checked 2026-10-12); pricing=full
+51 plan(s) simulable, 46 refused for unknown rules.
+
+REFUSED TFY-SELECT-FLEX-300K: UNKNOWN/UNVERIFIED -> payout.min_amount
+REFUSED TFY-SELECT-DAILY-300K: UNKNOWN/UNVERIFIED -> payout.min_amount
+REFUSED LUCID-LUCIDFLEX-25K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDFLEX-50K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDFLEX-100K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDFLEX-150K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDFLEX-DLL-ON-25K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full, evaluation.daily_loss_limit, funded.daily_loss_limit
+REFUSED LUCID-LUCIDFLEX-DLL-ON-50K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full, evaluation.daily_loss_limit, funded.daily_loss_limit
+REFUSED LUCID-LUCIDFLEX-DLL-ON-100K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full, evaluation.daily_loss_limit, funded.daily_loss_limit
+REFUSED LUCID-LUCIDFLEX-DLL-ON-150K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full, evaluation.daily_loss_limit, funded.daily_loss_limit
+REFUSED LUCID-LUCIDDAILY-25K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-50K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-100K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-150K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-EOD-EVAL-DLL-ON-25K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-EOD-EVAL-DLL-ON-50K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-EOD-EVAL-DLL-ON-100K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-EOD-EVAL-DLL-ON-150K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-INTRADAY-EVAL-DLL-OFF-25K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-INTRADAY-EVAL-DLL-OFF-50K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-INTRADAY-EVAL-DLL-OFF-100K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-INTRADAY-EVAL-DLL-OFF-150K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-INTRADAY-EVAL-DLL-ON-25K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-INTRADAY-EVAL-DLL-ON-50K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-INTRADAY-EVAL-DLL-ON-100K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-INTRADAY-EVAL-DLL-ON-150K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED TPT-TRADING-TEST-EVALUATION-PRO-SIMULATED-FUNDED-25K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full, payout.min_amount
+REFUSED TPT-TRADING-TEST-EVALUATION-PRO-SIMULATED-FUNDED-50K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full, payout.min_amount
+REFUSED TPT-TRADING-TEST-EVALUATION-PRO-SIMULATED-FUNDED-75K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full, payout.min_amount
+REFUSED TPT-TRADING-TEST-EVALUATION-PRO-SIMULATED-FUNDED-100K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full, payout.min_amount
+REFUSED TPT-TRADING-TEST-EVALUATION-PRO-SIMULATED-FUNDED-150K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full, payout.min_amount
+REFUSED TPT-PRO-LIVE-MARKET-FUNDED-STAGE-BY-INVITATION-25K: UNKNOWN/UNVERIFIED -> costs.activation_fee, costs.billing, costs.eval_fee_full, costs.funded_monthly_fee, funded.consistency_max_day_share, payout.max_first_amount, payout.min_amount, payout.processing_business_days, payout.qualifying_day_min_profit
+REFUSED TPT-PRO-LIVE-MARKET-FUNDED-STAGE-BY-INVITATION-50K: UNKNOWN/UNVERIFIED -> costs.activation_fee, costs.billing, costs.eval_fee_full, costs.funded_monthly_fee, funded.consistency_max_day_share, payout.max_first_amount, payout.min_amount, payout.processing_business_days, payout.qualifying_day_min_profit
+REFUSED TPT-PRO-LIVE-MARKET-FUNDED-STAGE-BY-INVITATION-75K: UNKNOWN/UNVERIFIED -> costs.activation_fee, costs.billing, costs.eval_fee_full, costs.funded_monthly_fee, funded.consistency_max_day_share, payout.max_first_amount, payout.min_amount, payout.processing_business_days, payout.qualifying_day_min_profit
+REFUSED TPT-PRO-LIVE-MARKET-FUNDED-STAGE-BY-INVITATION-100K: UNKNOWN/UNVERIFIED -> costs.activation_fee, costs.billing, costs.eval_fee_full, costs.funded_monthly_fee, funded.consistency_max_day_share, payout.max_first_amount, payout.min_amount, payout.processing_business_days, payout.qualifying_day_min_profit
+REFUSED TPT-PRO-LIVE-MARKET-FUNDED-STAGE-BY-INVITATION-150K: UNKNOWN/UNVERIFIED -> costs.activation_fee, costs.billing, costs.eval_fee_full, costs.funded_monthly_fee, funded.consistency_max_day_share, payout.max_first_amount, payout.min_amount, payout.processing_business_days, payout.qualifying_day_min_profit
+REFUSED TPT-PRO-DEVELOPMENT-RESTRICTED-LIVE-MARKET-FUNDED-STAGE-25K: UNKNOWN/UNVERIFIED -> costs.activation_fee, costs.billing, costs.eval_fee_full, costs.funded_monthly_fee, funded.consistency_max_day_share, funded.drawdown_lock_offset, payout.buffer, payout.max_first_amount, payout.max_pct_of_profit, payout.min_amount, payout.post_payout_threshold, payout.processing_business_days, payout.qualifying_day_min_profit
+REFUSED TPT-PRO-DEVELOPMENT-RESTRICTED-LIVE-MARKET-FUNDED-STAGE-50K: UNKNOWN/UNVERIFIED -> costs.activation_fee, costs.billing, costs.eval_fee_full, costs.funded_monthly_fee, funded.consistency_max_day_share, funded.drawdown_lock_offset, payout.buffer, payout.max_first_amount, payout.max_pct_of_profit, payout.min_amount, payout.post_payout_threshold, payout.processing_business_days, payout.qualifying_day_min_profit
+REFUSED TPT-PRO-DEVELOPMENT-RESTRICTED-LIVE-MARKET-FUNDED-STAGE-75K: UNKNOWN/UNVERIFIED -> costs.activation_fee, costs.billing, costs.eval_fee_full, costs.funded_monthly_fee, funded.consistency_max_day_share, funded.drawdown_lock_offset, payout.buffer, payout.max_first_amount, payout.max_pct_of_profit, payout.min_amount, payout.post_payout_threshold, payout.processing_business_days, payout.qualifying_day_min_profit
+REFUSED TPT-PRO-DEVELOPMENT-RESTRICTED-LIVE-MARKET-FUNDED-STAGE-100K: UNKNOWN/UNVERIFIED -> costs.activation_fee, costs.billing, costs.eval_fee_full, costs.funded_monthly_fee, funded.consistency_max_day_share, funded.drawdown_lock_offset, payout.buffer, payout.max_first_amount, payout.max_pct_of_profit, payout.min_amount, payout.post_payout_threshold, payout.processing_business_days, payout.qualifying_day_min_profit
+REFUSED TPT-PRO-DEVELOPMENT-RESTRICTED-LIVE-MARKET-FUNDED-STAGE-150K: UNKNOWN/UNVERIFIED -> costs.activation_fee, costs.billing, costs.eval_fee_full, costs.funded_monthly_fee, funded.consistency_max_day_share, funded.drawdown_lock_offset, payout.buffer, payout.max_first_amount, payout.max_pct_of_profit, payout.min_amount, payout.post_payout_threshold, payout.processing_business_days, payout.qualifying_day_min_profit
+REFUSED PURDIA-INSTANT-FUNDING-EOD-INSTANT-FUNDED-ACCOUNT-25K: UNKNOWN/UNVERIFIED -> evaluation.consistency_max_day_share, evaluation.drawdown_lock_offset, evaluation.max_trading_days, funded.consistency_max_day_share, funded.max_drawdown, payout.buffer, payout.max_first_amount, payout.max_pct_of_profit, payout.min_amount, payout.min_cycle_days, payout.post_payout_threshold
+REFUSED PURDIA-INSTANT-FUNDING-EOD-INSTANT-FUNDED-ACCOUNT-50K: UNKNOWN/UNVERIFIED -> evaluation.consistency_max_day_share, evaluation.drawdown_lock_offset, evaluation.max_trading_days, funded.consistency_max_day_share, funded.max_drawdown, payout.buffer, payout.max_first_amount, payout.max_pct_of_profit, payout.min_amount, payout.min_cycle_days, payout.post_payout_threshold
+REFUSED PURDIA-INSTANT-FUNDING-PILOT-001-100K-PIONEER-100K: UNKNOWN/UNVERIFIED -> evaluation.consistency_max_day_share, evaluation.drawdown_lock_offset, evaluation.max_trading_days, funded.consistency_max_day_share, funded.daily_loss_limit, funded.daily_loss_type, funded.max_drawdown, payout.buffer, payout.max_pct_of_profit, payout.min_cycle_days, payout.post_payout_threshold
+REFUSED PURDIA-STATIC-INSTANT-FUNDING-STATIC-INSTANT-FUNDED-ACCOUNT-100K: UNKNOWN/UNVERIFIED -> evaluation.consistency_max_day_share, evaluation.max_trading_days, funded.consistency_max_day_share, funded.max_drawdown, payout.buffer, payout.max_first_amount, payout.max_pct_of_profit, payout.min_amount, payout.min_cycle_days, payout.post_payout_threshold
+REFUSED PURDIA-STATIC-INSTANT-FUNDING-STATIC-INSTANT-FUNDED-ACCOUNT-150K: UNKNOWN/UNVERIFIED -> evaluation.consistency_max_day_share, evaluation.max_trading_days, funded.consistency_max_day_share, funded.max_drawdown, payout.buffer, payout.max_first_amount, payout.max_pct_of_profit, payout.min_amount, payout.min_cycle_days, payout.post_payout_threshold, payout.qualifying_day_min_profit
+
+plan                               cash->funded     bill min days +proc evalDD/tgt  funded DD              type 1st req min split
+TFY-GROWTH-25K                               99 one_time        6     3       0.67      1,000      eod_trailing       1,750  0.90
+TD-QUICK-PAY-INTRADAY-25K                   100  monthly        6     1       0.67      1,000 intraday_trailing         250  0.50
+MFF-BUILDER-25K                             105 one_time        3     1       0.67      1,000      eod_trailing       1,350  0.80
+TFY-SELECT-FLEX-25K                         109 one_time        8     3       0.67      1,000      eod_trailing         500  0.90
+TFY-SELECT-DAILY-25K                        109 one_time        4     3       0.67      1,000      eod_trailing       1,350  0.90
+TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-25K          120  monthly        6     1       0.67      1,000 intraday_trailing         250  0.50
+TD-FAST-PASS-END-OF-DAY-25K                 130  monthly        8     1       0.67      1,000      eod_trailing         500  0.80
+TD-QUICK-PAY-INTRADAY-50K                   131  monthly        6     1       0.67      2,000 intraday_trailing         250  0.50
+FN-FLEX-50K                                 134 one_time        6     1       0.60      1,500      eod_trailing       1,000  0.95
+MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-25K          145 one_time        3     1       0.67      1,000 intraday_trailing       1,600  0.90
+MFF-RAPID-EOD-DRAWDOWN-VARIANT-25K          145 one_time        5     1       0.67      1,000      eod_trailing       1,600  0.90
+TFY-GROWTH-50K                              145 one_time        6     3       0.67      2,000      eod_trailing       3,500  0.90
+MFF-BUILDER-50K                             153 one_time        3     1       0.67      2,000      eod_trailing       2,600  0.80
+FN-RAPID-PRO-25K                            160 one_time        4     1       0.67      1,000      eod_trailing         500  0.90
+FN-RAPID-DAILY-25K                          160 one_time        2     1       0.67      1,000      eod_trailing       1,350  0.90
+TFY-SELECT-FLEX-50K                         165 one_time        8     3       0.67      2,000      eod_trailing         750  0.90
+TFY-SELECT-DAILY-50K                        165 one_time        4     3       0.67      2,000      eod_trailing       2,350  0.90
+TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-50K          175  monthly        6     1       0.67      2,000 intraday_trailing         250  0.50
+TD-FAST-PASS-END-OF-DAY-50K                 189  monthly        8     1       0.67      2,000      eod_trailing         750  0.80
+MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-50K          209 one_time        3     1       0.67      2,000 intraday_trailing       2,600  0.90
+MFF-RAPID-EOD-DRAWDOWN-VARIANT-50K          225 one_time        5     1       0.67      2,000      eod_trailing       2,600  0.90
+TD-QUICK-PAY-INTRADAY-100K                  240  monthly        6     1       0.50      3,000 intraday_trailing         250  0.50
+TFY-GROWTH-100K                             255 one_time        6     3       0.58      3,500      eod_trailing       5,500  0.90
+FN-FLEX-100K                                265 one_time        6     1       0.50      2,500      eod_trailing       1,000  0.95
+MFF-PRO-50K                                 265 one_time       12     1       0.67      2,000      eod_trailing       3,100  0.80
+TFY-SELECT-FLEX-100K                        265 one_time        8     3       0.50      3,000      eod_trailing       1,000  0.90
+TFY-SELECT-DAILY-100K                       265 one_time        4     3       0.50      2,500      eod_trailing       2,850  0.90
+MFF-BUILDER-100K                            282 one_time        3     1       0.50      3,000      eod_trailing       4,100  0.80
+FN-DIRECT-50K                               284 one_time        5     1        n/a      2,000      eod_trailing       2,900  0.90
+TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-100K          285  monthly        6     1       0.50      3,000 intraday_trailing         250  0.50
+FN-RAPID-PRO-50K                            300 one_time        4     1       0.67      2,000      eod_trailing         500  0.90
+FN-RAPID-DAILY-50K                          300 one_time        2     1       0.67      2,000      eod_trailing       2,350  0.90
+TD-FAST-PASS-END-OF-DAY-100K                330  monthly        8     1       0.50      3,000      eod_trailing       1,000  0.80
+TFY-LIGHTNING-25K                           345 one_time        5     3        n/a      1,000      eod_trailing       1,500  0.90
+MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-100K          356 one_time        3     1       0.50      3,000 intraday_trailing       3,600  0.90
+TD-QUICK-PAY-INTRADAY-150K                  360  monthly        6     1       0.50      4,500 intraday_trailing         250  0.50
+TFY-GROWTH-150K                             369 one_time        6     3       0.56      5,000      eod_trailing       8,000  0.90
+TFY-SELECT-FLEX-150K                        369 one_time        8     3       0.50      4,500      eod_trailing       1,250  0.90
+TFY-SELECT-DAILY-150K                       369 one_time        4     3       0.50      3,500      eod_trailing       3,850  0.90
+MFF-BUILDER-150K                            398 one_time        3     1       0.50      4,500      eod_trailing       6,100  0.80
+TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-150K          400  monthly        6     1       0.50      4,500 intraday_trailing         250  0.50
+MFF-PRO-100K                                401 one_time       12     1       0.50      3,000      eod_trailing       4,100  0.80
+MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-150K          463 one_time        3     1       0.50      4,500 intraday_trailing       5,100  0.90
+FN-FLEX-150K                                484 one_time        6     1       0.50      4,000      eod_trailing       1,250  0.95
+TFY-LIGHTNING-50K                           492 one_time        5     3        n/a      2,000      eod_trailing       3,000  0.90
+FN-RAPID-PRO-100K                           500 one_time        4     1       0.50      2,500      eod_trailing         500  0.90
+FN-RAPID-DAILY-100K                         500 one_time        2     1       0.50      2,500      eod_trailing       2,850  0.90
+TD-FAST-PASS-END-OF-DAY-150K                500  monthly        8     1       0.50      4,500      eod_trailing       1,250  0.80
+MFF-PRO-150K                                557 one_time       12     1       0.50      4,500      eod_trailing       5,600  0.80
+TFY-LIGHTNING-100K                          660 one_time        5     3        n/a      4,000      eod_trailing       6,000  0.90
+TFY-LIGHTNING-150K                          796 one_time        5     3        n/a      5,250      eod_trailing       9,000  0.90

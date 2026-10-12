@@ -1,0 +1,112 @@
+Rules: plan_rules.json (checked 2026-10-12); pricing=full
+15 plan(s) simulable, 10 refused for unknown rules.
+
+REFUSED LUCID-LUCIDFLEX-50K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDFLEX-DLL-ON-50K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full, evaluation.daily_loss_limit, funded.daily_loss_limit
+REFUSED LUCID-LUCIDDAILY-50K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-EOD-EVAL-DLL-ON-50K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-INTRADAY-EVAL-DLL-OFF-50K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED LUCID-LUCIDDAILY-INTRADAY-EVAL-DLL-ON-50K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full
+REFUSED TPT-TRADING-TEST-EVALUATION-PRO-SIMULATED-FUNDED-50K: UNKNOWN/UNVERIFIED -> costs.eval_fee_full, payout.min_amount
+REFUSED TPT-PRO-LIVE-MARKET-FUNDED-STAGE-BY-INVITATION-50K: UNKNOWN/UNVERIFIED -> costs.activation_fee, costs.billing, costs.eval_fee_full, costs.funded_monthly_fee, funded.consistency_max_day_share, payout.max_first_amount, payout.min_amount, payout.processing_business_days, payout.qualifying_day_min_profit
+REFUSED TPT-PRO-DEVELOPMENT-RESTRICTED-LIVE-MARKET-FUNDED-STAGE-50K: UNKNOWN/UNVERIFIED -> costs.activation_fee, costs.billing, costs.eval_fee_full, costs.funded_monthly_fee, funded.consistency_max_day_share, funded.drawdown_lock_offset, payout.buffer, payout.max_first_amount, payout.max_pct_of_profit, payout.min_amount, payout.post_payout_threshold, payout.processing_business_days, payout.qualifying_day_min_profit
+REFUSED PURDIA-INSTANT-FUNDING-EOD-INSTANT-FUNDED-ACCOUNT-50K: UNKNOWN/UNVERIFIED -> evaluation.consistency_max_day_share, evaluation.drawdown_lock_offset, evaluation.max_trading_days, funded.consistency_max_day_share, funded.max_drawdown, payout.buffer, payout.max_first_amount, payout.max_pct_of_profit, payout.min_amount, payout.min_cycle_days, payout.post_payout_threshold
+
+honour_rate=1.0 (ASSUMPTION), max_attempts=3, horizon=126 trading days, sims=2000
+Columns: pass/att = evaluation pass rate per attempt; elig/req/paid = share of campaigns reaching first-payout
+eligibility / request / PAID (paid = survived processing); net = trader cash x honour - all fees (USD).
+
+== negative_edge_after_costs(sd=400): ILLUSTRATIVE t daily P&L mean=-20 sd=400 USD
+plan                               pass/att   elig    req   paid   ±se  days      fees  mean net       p10       p50       p90     ROI  tags
+MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-50K    14.3%  36.6%   6.6%   6.6%   0.6    74       602      -557      -627      -627      -627  -92.5%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=4,FORCED_LIVE=0.1%
+MFF-RAPID-EOD-DRAWDOWN-VARIANT-50K     9.5%  23.7%   3.6%   3.6%   0.4    86       641      -612      -675      -675      -450  -95.5%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=3,FORCED_LIVE=0.0%
+MFF-PRO-50K                           13.9%  29.6%   5.5%   5.5%   0.5    78       766      -703      -795      -795      -795  -91.8%  ILLUSTRATIVE,UNMODELLED_RULES=11,CONSERVATIVE_ASSUMPTIONS=4
+MFF-BUILDER-50K                       15.4%  13.7%   6.8%   6.8%   0.6    79       440      -394      -459      -459      -306  -89.4%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=2
+FN-FLEX-50K                           12.6%  12.3%  11.1%  11.1%   0.7    53       280      -207      -290      -290        71  -74.0%  ILLUSTRATIVE,UNMODELLED_RULES=16,CONSERVATIVE_ASSUMPTIONS=2
+FN-RAPID-PRO-50K                      16.5%  10.4%  10.3%  10.3%   0.7    66       623      -515      -650      -650       189  -82.7%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=3
+FN-RAPID-DAILY-50K                    15.5%  39.1%   9.9%   9.9%   0.7    77       653      -607      -680      -680      -452  -92.9%  ILLUSTRATIVE,UNMODELLED_RULES=6,CONSERVATIVE_ASSUMPTIONS=2
+FN-DIRECT-50K                           n/a   9.3%   8.9%   8.9%   0.6    73       770      -675      -852      -852      -284  -87.6%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=2
+TFY-GROWTH-50K                        10.8%   4.2%   1.8%   1.8%   0.3    91       329      -317      -335      -335      -335  -96.4%  ILLUSTRATIVE,UNMODELLED_RULES=13,CONSERVATIVE_ASSUMPTIONS=3
+TFY-SELECT-FLEX-50K                   10.8%  18.1%  14.5%  14.5%   0.8    69       365      -287      -383      -383        86  -78.7%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=2
+TFY-SELECT-DAILY-50K                  12.0%  31.5%   7.1%   7.1%   0.6    82       372      -339      -383      -383      -383  -91.2%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=2
+TFY-LIGHTNING-50K                       n/a   9.7%   9.3%   9.3%   0.6    79     1,332    -1,178    -1,476    -1,476      -492  -88.4%  ILLUSTRATIVE,UNMODELLED_RULES=10,CONSERVATIVE_ASSUMPTIONS=4
+TD-QUICK-PAY-INTRADAY-50K              8.7%  22.8%  16.4%  16.4%   0.8    60       467      -447      -773      -380      -249  -95.6%  ILLUSTRATIVE,UNMODELLED_RULES=13,CONSERVATIVE_ASSUMPTIONS=3
+TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-50K    10.1%  25.6%  17.8%  17.8%   0.9    64       705      -683    -1,050      -683      -333  -96.9%  ILLUSTRATIVE,UNMODELLED_RULES=8,CONSERVATIVE_ASSUMPTIONS=3
+TD-FAST-PASS-END-OF-DAY-50K           13.7%   8.3%   8.3%   8.3%   0.6    72       744      -676    -1,135      -757      -379  -91.0%  ILLUSTRATIVE,UNMODELLED_RULES=10,CONSERVATIVE_ASSUMPTIONS=2
+
+== zero_edge_WARNING(sd=400): ILLUSTRATIVE t daily P&L mean=+0 sd=400 USD
+plan                               pass/att   elig    req   paid   ±se  days      fees  mean net       p10       p50       p90     ROI  tags
+MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-50K    23.6%  54.2%  13.5%  13.5%   0.8    80       578      -479      -627      -627       114  -82.8%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=4,FORCED_LIVE=0.0%
+MFF-RAPID-EOD-DRAWDOWN-VARIANT-50K    18.1%  41.4%  11.7%  11.7%   0.7    86       608      -520      -675      -675        28  -85.5%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=3,FORCED_LIVE=0.0%
+MFF-PRO-50K                           24.0%  47.8%  13.4%  13.4%   0.8    84       731      -586      -795      -795       367  -80.2%  ILLUSTRATIVE,UNMODELLED_RULES=11,CONSERVATIVE_ASSUMPTIONS=4
+MFF-BUILDER-50K                       26.7%  29.0%  16.3%  16.3%   0.8    80       415      -302      -459      -459       285  -73.0%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=2
+FN-FLEX-50K                           20.1%  24.3%  22.8%  22.8%   0.9    55       269      -111      -290      -290       523  -41.4%  ILLUSTRATIVE,UNMODELLED_RULES=16,CONSERVATIVE_ASSUMPTIONS=2
+FN-RAPID-PRO-50K                      24.7%  19.2%  19.2%  19.2%   0.9    72       600      -398      -650      -650       605  -66.4%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=3
+FN-RAPID-DAILY-50K                    28.0%  59.6%  20.6%  20.6%   0.9    77       615      -520      -680      -680       -10  -84.5%  ILLUSTRATIVE,UNMODELLED_RULES=6,CONSERVATIVE_ASSUMPTIONS=2
+FN-DIRECT-50K                           n/a  24.1%  23.6%  23.6%   1.0    75       680      -428      -852      -852       711  -63.0%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=2
+TFY-GROWTH-50K                        17.8%  11.8%   6.3%   6.3%   0.5    92       318      -268      -335      -335      -240  -84.4%  ILLUSTRATIVE,UNMODELLED_RULES=13,CONSERVATIVE_ASSUMPTIONS=3
+TFY-SELECT-FLEX-50K                   20.6%  33.6%  28.7%  28.7%   1.0    70       343      -179      -383      -383       372  -52.1%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=2
+TFY-SELECT-DAILY-50K                  21.4%  50.2%  16.1%  16.1%   0.8    76       356      -282      -383      -383       106  -79.1%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=2
+TFY-LIGHTNING-50K                       n/a  20.2%  19.6%  19.6%   0.9    78     1,210      -879    -1,476    -1,476       816  -72.6%  ILLUSTRATIVE,UNMODELLED_RULES=10,CONSERVATIVE_ASSUMPTIONS=4
+TD-QUICK-PAY-INTRADAY-50K             17.9%  41.2%  31.3%  31.3%   1.0    59       501      -462      -786      -386      -196  -92.2%  ILLUSTRATIVE,UNMODELLED_RULES=13,CONSERVATIVE_ASSUMPTIONS=3
+TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-50K    18.7%  41.8%  33.1%  33.1%   1.1    63       719      -678    -1,050      -683      -304  -94.2%  ILLUSTRATIVE,UNMODELLED_RULES=8,CONSERVATIVE_ASSUMPTIONS=3
+TD-FAST-PASS-END-OF-DAY-50K           23.3%  18.8%  18.8%  18.8%   0.9    75       761      -614    -1,135      -757       184  -80.7%  ILLUSTRATIVE,UNMODELLED_RULES=10,CONSERVATIVE_ASSUMPTIONS=2
+
+== small_edge(sd=400): ILLUSTRATIVE t daily P&L mean=+20 sd=400 USD
+plan                               pass/att   elig    req   paid   ±se  days      fees  mean net       p10       p50       p90     ROI  tags
+MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-50K    36.4%  71.8%  27.8%  27.8%   1.0    78       536      -340      -627      -627       370  -63.3%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=4,FORCED_LIVE=0.0%
+MFF-RAPID-EOD-DRAWDOWN-VARIANT-50K    31.6%  62.6%  25.8%  25.8%   1.0    86       556      -374      -675      -675       356  -67.2%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=3,FORCED_LIVE=0.0%
+MFF-PRO-50K                           36.3%  64.6%  24.9%  24.9%   1.0    80       666      -406      -795      -795       644  -61.0%  ILLUSTRATIVE,UNMODELLED_RULES=11,CONSERVATIVE_ASSUMPTIONS=4
+MFF-BUILDER-50K                       39.9%  47.9%  32.2%  32.2%   1.0    79       372      -148      -459      -459       476  -39.8%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=2
+FN-FLEX-50K                           30.6%  39.2%  37.3%  37.3%   1.1    56       254        13      -290      -290       720    5.2%  ILLUSTRATIVE,UNMODELLED_RULES=16,CONSERVATIVE_ASSUMPTIONS=2
+FN-RAPID-PRO-50K                      36.7%  35.8%  35.6%  35.6%   1.1    68       556      -183      -650      -650       780  -33.0%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=3
+FN-RAPID-DAILY-50K                    39.9%  77.0%  35.8%  35.8%   1.1    74       575      -407      -680      -680       155  -70.7%  ILLUSTRATIVE,UNMODELLED_RULES=6,CONSERVATIVE_ASSUMPTIONS=2
+FN-DIRECT-50K                           n/a  40.0%  39.3%  39.3%   1.1    74       594      -175      -852      -284       796  -29.4%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=2
+TFY-GROWTH-50K                        30.8%  24.8%  16.4%  16.4%   0.8    88       297      -168      -335      -335       392  -56.4%  ILLUSTRATIVE,UNMODELLED_RULES=13,CONSERVATIVE_ASSUMPTIONS=3
+TFY-SELECT-FLEX-50K                   30.5%  50.6%  46.7%  46.7%   1.1    67       316       -57      -383      -383       534  -18.0%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=2
+TFY-SELECT-DAILY-50K                  31.6%  65.8%  30.6%  30.6%   1.0    79       334      -191      -383      -383       265  -57.1%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=2
+TFY-LIGHTNING-50K                       n/a  35.5%  34.9%  34.9%   1.1    72     1,048      -459    -1,476      -984     1,308  -43.8%  ILLUSTRATIVE,UNMODELLED_RULES=10,CONSERVATIVE_ASSUMPTIONS=4
+TD-QUICK-PAY-INTRADAY-50K             28.8%  59.0%  49.5%  49.5%   1.1    58       484      -422      -773      -380      -137  -87.2%  ILLUSTRATIVE,UNMODELLED_RULES=13,CONSERVATIVE_ASSUMPTIONS=3
+TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-50K    33.0%  62.5%  54.4%  54.4%   1.1    61       690      -622    -1,129      -575      -225  -90.2%  ILLUSTRATIVE,UNMODELLED_RULES=8,CONSERVATIVE_ASSUMPTIONS=3
+TD-FAST-PASS-END-OF-DAY-50K           34.9%  35.5%  35.5%  35.5%   1.1    71       727      -442    -1,135      -568       476  -60.9%  ILLUSTRATIVE,UNMODELLED_RULES=10,CONSERVATIVE_ASSUMPTIONS=2
+
+== moderate_edge(sd=400): ILLUSTRATIVE t daily P&L mean=+40 sd=400 USD
+plan                               pass/att   elig    req   paid   ±se  days      fees  mean net       p10       p50       p90     ROI  tags
+MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-50K    49.3%  85.0%  45.0%  45.0%   1.1    74       476      -157      -627      -418       526  -33.0%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=4,FORCED_LIVE=0.0%
+MFF-RAPID-EOD-DRAWDOWN-VARIANT-50K    45.4%  78.8%  41.4%  41.4%   1.1    81       498      -209      -675      -450       446  -42.0%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=3,FORCED_LIVE=0.0%
+MFF-PRO-50K                           48.1%  78.5%  41.5%  41.5%   1.1    79       607      -175      -795      -530       750  -28.8%  ILLUSTRATIVE,UNMODELLED_RULES=11,CONSERVATIVE_ASSUMPTIONS=4
+MFF-BUILDER-50K                       53.3%  67.1%  50.2%  50.2%   1.1    74       330        15      -459       -50       638    4.4%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=2
+FN-FLEX-50K                           41.4%  55.8%  53.8%  53.8%   1.1    54       238       156      -290       105       864   65.7%  ILLUSTRATIVE,UNMODELLED_RULES=16,CONSERVATIVE_ASSUMPTIONS=2
+FN-RAPID-PRO-50K                      51.0%  59.8%  59.7%  59.7%   1.1    67       495       130      -650       430       780   26.3%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=3
+FN-RAPID-DAILY-50K                    53.7%  89.4%  57.7%  57.7%   1.1    70       512      -245      -680      -226       252  -47.9%  ILLUSTRATIVE,UNMODELLED_RULES=6,CONSERVATIVE_ASSUMPTIONS=2
+FN-DIRECT-50K                           n/a  59.4%  59.1%  59.1%   1.1    69       494       136      -852       512       796   27.5%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=2
+TFY-GROWTH-50K                        43.7%  44.5%  33.6%  33.6%   1.1    89       270        -4      -335      -240       705   -1.4%  ILLUSTRATIVE,UNMODELLED_RULES=13,CONSERVATIVE_ASSUMPTIONS=3
+TFY-SELECT-FLEX-50K                   44.0%  69.3%  65.9%  65.9%   1.1    64       286       102      -383       105       663   35.9%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=2
+TFY-SELECT-DAILY-50K                  44.7%  81.0%  51.1%  51.1%   1.1    73       300       -57      -383      -120       411  -19.1%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=2
+TFY-LIGHTNING-50K                       n/a  58.6%  57.9%  57.9%   1.1    69       863       119    -1,476       450     1,308   13.8%  ILLUSTRATIVE,UNMODELLED_RULES=10,CONSERVATIVE_ASSUMPTIONS=4
+TD-QUICK-PAY-INTRADAY-50K             41.4%  74.9%  67.2%  67.2%   1.0    54       454      -370      -773      -327      -137  -81.5%  ILLUSTRATIVE,UNMODELLED_RULES=13,CONSERVATIVE_ASSUMPTIONS=3
+TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-50K    45.8%  76.6%  69.3%  69.3%   1.0    56       633      -546    -1,050      -479      -225  -86.3%  ILLUSTRATIVE,UNMODELLED_RULES=8,CONSERVATIVE_ASSUMPTIONS=3
+TD-FAST-PASS-END-OF-DAY-50K           50.0%  57.4%  57.4%  57.4%   1.1    67       651      -193    -1,040      -110       633  -29.7%  ILLUSTRATIVE,UNMODELLED_RULES=10,CONSERVATIVE_ASSUMPTIONS=2
+
+== strong_edge(sd=400): ILLUSTRATIVE t daily P&L mean=+80 sd=400 USD
+plan                               pass/att   elig    req   paid   ±se  days      fees  mean net       p10       p50       p90     ROI  tags
+MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-50K    72.0%  97.4%  80.0%  80.0%   0.9    61       364       215      -627       295       689   59.0%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=4,FORCED_LIVE=0.0%
+MFF-RAPID-EOD-DRAWDOWN-VARIANT-50K    72.3%  95.8%  78.0%  78.0%   0.9    67       369       166      -675       278       620   45.0%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=3,FORCED_LIVE=0.0%
+MFF-PRO-50K                           73.0%  96.2%  81.0%  81.0%   0.9    65       440       403      -795       580       948   91.7%  ILLUSTRATIVE,UNMODELLED_RULES=11,CONSERVATIVE_ASSUMPTIONS=4
+MFF-BUILDER-50K                       76.4%  92.5%  85.0%  85.0%   0.8    62       240       338      -459       339       839  140.8%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=2
+FN-FLEX-50K                           62.0%  83.7%  82.8%  82.8%   0.8    44       198       451      -290       491     1,059  227.5%  ILLUSTRATIVE,UNMODELLED_RULES=16,CONSERVATIVE_ASSUMPTIONS=2
+FN-RAPID-PRO-50K                      73.1%  87.8%  87.8%  87.8%   0.7    54       403       522      -475       780       780  129.7%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=3
+FN-RAPID-DAILY-50K                    77.2%  98.6%  89.5%  89.5%   0.7    58       394        24      -490        18       432    6.2%  ILLUSTRATIVE,UNMODELLED_RULES=6,CONSERVATIVE_ASSUMPTIONS=2
+FN-DIRECT-50K                           n/a  89.5%  89.3%  89.3%   0.7    53       371       580      -284       796       796  156.1%  ILLUSTRATIVE,UNMODELLED_RULES=9,CONSERVATIVE_ASSUMPTIONS=2
+TFY-GROWTH-50K                        69.0%  81.0%  71.6%  71.6%   1.0    77       214       361      -335       397     1,110  169.0%  ILLUSTRATIVE,UNMODELLED_RULES=13,CONSERVATIVE_ASSUMPTIONS=3
+TFY-SELECT-FLEX-50K                   68.7%  92.7%  91.0%  91.0%   0.6    50       229       342      -115       315       825  149.5%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=2
+TFY-SELECT-DAILY-50K                  67.5%  96.0%  83.8%  83.8%   0.8    62       237       157      -383       155       553   66.3%  ILLUSTRATIVE,UNMODELLED_RULES=12,CONSERVATIVE_ASSUMPTIONS=2
+TFY-LIGHTNING-50K                       n/a  88.6%  88.3%  88.3%   0.7    55       651       843      -492     1,308     1,308  129.5%  ILLUSTRATIVE,UNMODELLED_RULES=10,CONSERVATIVE_ASSUMPTIONS=4
+TD-QUICK-PAY-INTRADAY-50K             69.0%  95.9%  94.0%  94.0%   0.5    41       334      -217      -458      -137        -6  -64.9%  ILLUSTRATIVE,UNMODELLED_RULES=13,CONSERVATIVE_ASSUMPTIONS=3
+TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-50K    71.9%  96.3%  93.7%  93.7%   0.5    43       470      -353      -733      -225       -50  -75.1%  ILLUSTRATIVE,UNMODELLED_RULES=8,CONSERVATIVE_ASSUMPTIONS=3
+TD-FAST-PASS-END-OF-DAY-50K           73.4%  89.0%  89.0%  89.0%   0.7    55       480       242      -568       320       820   50.5%  ILLUSTRATIVE,UNMODELLED_RULES=10,CONSERVATIVE_ASSUMPTIONS=2
+
+SINGLE-ACCOUNT RESULTS ONLY: do not multiply by the number of copied accounts. Copies share
+the same daily losses, and firm account caps, copier rules and payout limits apply.
+These are conditional simulations, not payout probabilities. Unmodelled rules and discretionary
+payout reviews can only lower the paid rate. Replace illustrative scenarios with real net daily P&L.

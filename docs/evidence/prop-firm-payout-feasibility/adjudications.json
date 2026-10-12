@@ -1,0 +1,909 @@
+{
+ "_note": "Manual, quote-backed adjudications (2026-10-12) applied over the automatic mapping by build_outputs.py. Each entry: value, basis, url, verbatim quote (from research_evidence.json or the firm's own page), confidence, assumption. Conflicts between a firm's own pages are resolved to the value worse for the trader. null = deliberately left unknown (plan refused).",
+ "MFF-*": {
+  "evaluation.max_trading_days": {
+   "value": "none",
+   "basis": "embedded catalogue max_trading_days null for every MFF evaluation (Pro re-checked 2026-10-12)",
+   "url": "https://myfundedfutures.com/",
+   "quote": "\"min_trading_days\":2,\"max_trading_days\":null",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "evaluation.drawdown_enforcement": {
+   "value": "realtime",
+   "basis": "EOD trailing threshold, but open-equity losses breach intraday",
+   "url": "https://help.myfundedfutures.com/en/articles/8348565-end-of-day-eod-drawdown-explained",
+   "quote": "open equity losses are taken into consideration when calculating whether or not the account failed on this rule",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "funded.drawdown_enforcement": {
+   "value": "realtime",
+   "basis": "sim-funded MLL enforced on equity (intraday trailing variants trail unrealized highs; EOD variants still breach on open equity)",
+   "url": "https://help.myfundedfutures.com/en/articles/8348565-end-of-day-eod-drawdown-explained",
+   "quote": "open equity losses are taken into consideration when calculating whether or not the account failed on this rule",
+   "confidence": "MEDIUM",
+   "assumption": "EOD-funded variants assumed to breach on intraday equity like the evaluation (stricter)"
+  },
+  "payout.post_payout_threshold": {
+   "value": 100,
+   "basis": "MLL moves to the +$100 lock on the first payout (verifier: start + $100, not start)",
+   "url": "https://myfundedfutures.com/plans/rapid",
+   "quote": "\"fundedMaxDrawdownLimit\":100,\"moveMllToLockOnFirstPayout\":true",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.processing_business_days": {
+   "value": 1,
+   "basis": "'mostly instant; manual review 6-12 (up to 24) business hours' rounded up to 1 business day",
+   "url": "https://help.myfundedfutures.com/en/articles/11542406-guide-to-your-first-payout-quick-and-easy-process",
+   "quote": "All payouts are processed in 6-12 business hours excluding holidays",
+   "confidence": "MEDIUM",
+   "assumption": "24 business-hour worst case on the Rapid plan page rounded to 1 day"
+  }
+ },
+ "MFF-RAPID-*": {
+  "funded.consistency_max_day_share": {
+   "value": "none",
+   "basis": "no consistency rule in sim funded",
+   "url": "https://help.myfundedfutures.com/en/articles/13134709-rapid-plan-50k-a-comprehensive-look",
+   "quote": "Drawdown Type: Intra-day trailing - Consistency Rule: None in Sim Funded",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.qualifying_day_min_profit": {
+   "value": "none",
+   "basis": "no qualifying-day or per-day profit requirement",
+   "url": "https://myfundedfutures.com/",
+   "quote": "\"performance_based_requirements\":false,\"minimum_payout_trading_days\":0,\"minimum_payout_profit_per_day\":0",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.min_qualifying_days": {
+   "value": 0,
+   "basis": "no qualifying-day count",
+   "url": "https://myfundedfutures.com/",
+   "quote": "\"minimum_payout_trading_days\":0",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.min_cycle_days": {
+   "value": 1,
+   "basis": "first payout 24 hours after the first sim-funded trade",
+   "url": "https://help.myfundedfutures.com/en/articles/13134709-rapid-plan-50k-a-comprehensive-look",
+   "quote": "Your first payout becomes available exactly 24 hours after your first trade on the Sim Funded account",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.max_pct_of_profit": {
+   "value": "none",
+   "basis": "whole amount above the buffer requestable",
+   "url": "https://myfundedfutures.com/",
+   "quote": "\"requestable_pct\":1",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "funded.forced_transition_day_profit": {
+   "value": 10000,
+   "basis": "a $10,000 single-session sim profit triggers an automatic live transition (excess forfeited)",
+   "url": "https://help.myfundedfutures.com/en/articles/16158363-rapid-eod-50k-a-comprehensive-look",
+   "quote": "Live transition on Rapid EOD 50k follows the same rules as standard Rapid 50k.",
+   "confidence": "MEDIUM",
+   "assumption": "$10K trigger taken from the Rapid live-transition rules referenced by the plan article"
+  }
+ },
+ "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-*": {
+  "payout.max_first_amount": {
+   "value": "none",
+   "basis": "no published per-payout cap; embedded capped_withdrawals=false",
+   "url": "https://myfundedfutures.com/",
+   "quote": "\"requestable_pct\":1,\"capped_withdrawal",
+   "confidence": "MEDIUM",
+   "assumption": "INFERRED from embedded config; no help-centre sentence states 'no cap' for intraday Rapid"
+  }
+ },
+ "MFF-RAPID-EOD-DRAWDOWN-VARIANT-*": {
+  "payout.max_first_amount": {
+   "value": "none",
+   "basis": "no cap per payout cycle",
+   "url": "https://help.myfundedfutures.com/en/articles/16158363-rapid-eod-50k-a-comprehensive-look",
+   "quote": "There is no cap on how much you can request per payout cycle.",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "funded.consistency_max_day_share": {
+   "value": "none",
+   "basis": "no funded consistency (eval only 30%)",
+   "url": "https://help.myfundedfutures.com/en/articles/11802636-traders-evaluation-simplified",
+   "quote": "Consistency | 30% (Eval Only) | 30% (Eval Only)",
+   "confidence": "HIGH",
+   "assumption": ""
+  }
+ },
+ "MFF-PRO-*": {
+  "funded.consistency_max_day_share": {
+   "value": "none",
+   "basis": "no numeric funded consistency; a discretionary Consistent Trading Policy applies (listed as unmodelled)",
+   "url": "https://myfundedfutures.com/plans/pro",
+   "quote": "Violations can result in restrictions or account termination.",
+   "confidence": "MEDIUM",
+   "assumption": "discretionary consistency policy not modelled"
+  },
+  "payout.qualifying_day_min_profit": {
+   "value": "none",
+   "basis": "Pro first payout gated by 14-day window and buffer, not qualifying days",
+   "url": "https://myfundedfutures.com/plans/pro",
+   "quote": "so the practical unlock is whichever comes later: 14 calendar days or buffer cleared.",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.min_qualifying_days": {
+   "value": 0,
+   "basis": "no qualifying-day count",
+   "url": "https://myfundedfutures.com/plans/pro",
+   "quote": "so the practical unlock is whichever comes later: 14 calendar days or buffer cleared.",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.min_cycle_days": {
+   "value": 10,
+   "basis": "14 calendar days from the first sim-funded trade = 10 trading days",
+   "url": "https://myfundedfutures.com/plans/pro",
+   "quote": "so the practical unlock is whichever comes later: 14 calendar days or buffer cleared.",
+   "confidence": "HIGH",
+   "assumption": "14 calendar days converted to 10 trading days"
+  },
+  "payout.max_pct_of_profit": {
+   "value": "none",
+   "basis": "up to $100,000 subject to equity above the buffer",
+   "url": "https://myfundedfutures.com/plans/pro",
+   "quote": "Up to $100,000 per cycle, subject to your live equity above the required buffer at the time of request.",
+   "confidence": "HIGH",
+   "assumption": ""
+  }
+ },
+ "MFF-BUILDER-*": {
+  "evaluation.consistency_max_day_share": {
+   "value": "none",
+   "basis": "Builder consistency applies only in sim funded",
+   "url": "https://help.myfundedfutures.com/en/articles/11994562-consistency-rule-at-my-fundedfutures",
+   "quote": "*** Builder plans have a 50% consistency rule in the simulated funded stage. ***",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  },
+  "payout.max_pct_of_profit": {
+   "value": "none",
+   "basis": "caps stated as fixed dollar amounts above the buffer; worked example: balance must reach buffer + minimum",
+   "url": "https://help.myfundedfutures.com/en/articles/14290805-builder-plan-50k-a-comprehensive-guide",
+   "quote": "Maximum payout per cycle is $2,000. You keep 80% of what you withdraw.",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  }
+ },
+ "MFF-BUILDER-150K": {
+  "payout.max_first_amount": {
+   "value": 3500,
+   "basis": "conflict: plan page $3,500 vs help/embedded $4,500; stricter $3,500 used",
+   "url": "https://myfundedfutures.com/plans/builder",
+   "quote": "[\"$$1,000\",\"$$2,000\",\"$$3,000\",\"$$3,500\"]",
+   "confidence": "MEDIUM",
+   "assumption": "conflict: plan page $3,500 vs help 17035331 $4,500; stricter value"
+  }
+ },
+ "FN-*": {
+  "evaluation.max_trading_days": {
+   "value": "none",
+   "basis": "no time limit (30-day inactivity rule listed as unmodelled)",
+   "url": "https://helpfutures.fundednext.com/en/articles/17229677-fundednext-futures-rapid-pro-challenge-all-rules",
+   "quote": "No time limit",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "evaluation.drawdown_enforcement": {
+   "value": "realtime",
+   "basis": "threshold trails highest EOD balance; a floating loss reaching it breaches intraday",
+   "url": "https://fundednext.com/futures-challenge-terms",
+   "quote": "an intraday floating loss reaching the threshold is an instant breach",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  },
+  "funded.drawdown_enforcement": {
+   "value": "realtime",
+   "basis": "same MLL mechanics in the FundedNext account",
+   "url": "https://fundednext.com/futures-challenge-terms",
+   "quote": "an intraday floating loss reaching the threshold is an instant breach",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  },
+  "payout.post_payout_threshold": {
+   "value": 100,
+   "basis": "first withdrawal resets the MLL to initial balance + $100",
+   "url": "https://helpfutures.fundednext.com/en/articles/17242064-how-can-i-withdraw-my-performance-reward",
+   "quote": "MLL set to start + $100 after the first withdrawal",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.processing_business_days": {
+   "value": 1,
+   "basis": "rewards within 24 hours (Brand Promise; bank transfer excluded)",
+   "url": "https://helpfutures.fundednext.com/en/articles/17242434-what-is-fundednext-futures-brand-promise",
+   "quote": "Within 24 hours",
+   "confidence": "MEDIUM",
+   "assumption": "ToS 1.6 makes processing subject to compliance checks; 24h not guaranteed"
+  }
+ },
+ "FN-FLEX-*": {
+  "evaluation.min_days": {
+   "value": 1,
+   "basis": "no explicit minimum; the 40% consistency rule (modelled) implies >= 3 days",
+   "url": "https://fundednext.com/futures",
+   "quote": "as little as 3 days",
+   "confidence": "MEDIUM",
+   "assumption": "no explicit minimum stated; consistency rule enforces the practical minimum in the model"
+  },
+  "funded.consistency_max_day_share": {
+   "value": "none",
+   "basis": "no consistency rule in the Flex FundedNext account",
+   "url": "https://helpfutures.fundednext.com/en/articles/17229848-fundednext-futures-flex-fundednext-account-all-rules",
+   "quote": "none",
+   "confidence": "HIGH",
+   "assumption": ""
+  }
+ },
+ "FN-RAPID-*": {
+  "evaluation.consistency_max_day_share": {
+   "value": "none",
+   "basis": "Rapid challenge has no consistency rule (help + Futures Challenge Terms); site comparison table says '40% - Challenge only'",
+   "url": "https://helpfutures.fundednext.com/en/articles/17229677-fundednext-futures-rapid-pro-challenge-all-rules",
+   "quote": "none",
+   "confidence": "MEDIUM",
+   "assumption": "conflict with a site comparison table resolved by the firm's own precedence clause (ToS 1.6: ToS/terms prevail over website content)"
+  },
+  "payout.qualifying_day_min_profit": {
+   "value": "none",
+   "basis": "no Benchmark Days for Rapid",
+   "url": "https://helpfutures.fundednext.com/en/articles/17230209-what-are-benchmark-days-at-fundednext-futures",
+   "quote": "None (no benchmark days for Rapid)",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.min_qualifying_days": {
+   "value": 0,
+   "basis": "no Benchmark Days for Rapid",
+   "url": "https://helpfutures.fundednext.com/en/articles/17230209-what-are-benchmark-days-at-fundednext-futures",
+   "quote": "None (no benchmark days for Rapid)",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.max_pct_of_profit": {
+   "value": "none",
+   "basis": "caps are fixed dollar amounts per request",
+   "url": "https://fundednext.com/futures",
+   "quote": "$800 / $1,200 / $2,500 per request",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  }
+ },
+ "FN-RAPID-PRO-*": {
+  "payout.min_amount": {
+   "value": 500,
+   "basis": "$250 minimum request but >= $500 profit in the current cycle; with no buffer, modelled as a $500 minimum requestable profit",
+   "url": "https://helpfutures.fundednext.com/en/articles/17229713-fundednext-futures-rapid-pro-fundednext-account-all-rules",
+   "quote": "$250; >= $500 cycle profit",
+   "confidence": "HIGH",
+   "assumption": "$500 cycle-profit gate expressed as min_amount (equivalent for a first payout with no buffer)"
+  }
+ },
+ "FN-RAPID-DAILY-*": {
+  "funded.consistency_max_day_share": {
+   "value": "none",
+   "basis": "no consistency rule in the Rapid Daily FundedNext account",
+   "url": "https://helpfutures.fundednext.com/en/articles/17229779-fundednext-futures-rapid-daily-fundednext-account-all-rules",
+   "quote": "none",
+   "confidence": "HIGH",
+   "assumption": ""
+  }
+ },
+ "FN-DIRECT-*": {
+  "payout.qualifying_day_min_profit": {
+   "value": "none",
+   "basis": "Direct payouts gated by buffer + 20% perpetual consistency, not qualifying days",
+   "url": "https://helpfutures.fundednext.com/en/articles/17430065-fundednext-futures-direct-account-all-rules",
+   "quote": "20% perpetual (all-time best day vs current cycle profit)",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  },
+  "payout.min_qualifying_days": {
+   "value": 0,
+   "basis": "no qualifying-day count",
+   "url": "https://helpfutures.fundednext.com/en/articles/17430065-fundednext-futures-direct-account-all-rules",
+   "quote": "20% perpetual (all-time best day vs current cycle profit)",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  },
+  "payout.max_pct_of_profit": {
+   "value": "none",
+   "basis": "cap is a fixed $1,200 per cycle",
+   "url": "https://fundednext.com/futures",
+   "quote": "$1,200 per cycle",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  },
+  "payout.min_cycle_days": {
+   "value": 5,
+   "basis": "site 'Get Rewards In 5 Days'; the 20% consistency rule also needs >= 5 days",
+   "url": "https://fundednext.com/futures",
+   "quote": "Get Rewards In 5 Days",
+   "confidence": "MEDIUM",
+   "assumption": "marketing label; consistency rule binds anyway"
+  }
+ },
+ "TFY-*": {
+  "evaluation.max_trading_days": {
+   "value": "none",
+   "basis": "no time limit (1 trade/week activity rule unmodelled; accounts can 'expire' per FAQ, unquantified)",
+   "url": "https://help.tradeify.co/en/articles/12268494-common-faqs",
+   "quote": "No time limit",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  },
+  "evaluation.drawdown_lock_offset": {
+   "value": "none",
+   "basis": "evaluation trailing lock not documented; modelled as never locking",
+   "url": "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts",
+   "quote": "Level updates at session close; enforced in real time",
+   "confidence": "MEDIUM",
+   "assumption": "eval lock level undocumented -> never-lock (stricter)"
+  },
+  "evaluation.drawdown_enforcement": {
+   "value": "realtime",
+   "basis": "floor trails EOD highs but is enforced in real time on net liquidation value",
+   "url": "https://help.tradeify.co/en/articles/10495897-rules-trailing-max-drawdowns",
+   "quote": "Floor trails the highest EOD balance (only moves up) but is enforced in real time on net liquidation value",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "funded.drawdown_enforcement": {
+   "value": "realtime",
+   "basis": "floor trails EOD highs but is enforced in real time on net liquidation value",
+   "url": "https://help.tradeify.co/en/articles/10495897-rules-trailing-max-drawdowns",
+   "quote": "Floor trails the highest EOD balance (only moves up) but is enforced in real time on net liquidation value",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.post_payout_threshold": {
+   "value": 100,
+   "basis": "floor locked permanently at start + $100 (also on payout request)",
+   "url": "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies",
+   "quote": "Floor locked at start + $100 permanently",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.processing_business_days": {
+   "value": 3,
+   "basis": "24-48h after approval, up to 72h outside business hours",
+   "url": "https://help.tradeify.co/en/articles/10495932-lightning-funded-account-payout-policy",
+   "quote": "Within 24 hours after approval (up to 72h outside business hours)",
+   "confidence": "MEDIUM",
+   "assumption": "worst stated case (72h) used"
+  }
+ },
+ "TFY-GROWTH-*": {
+  "evaluation.consistency_max_day_share": {
+   "value": 0.35,
+   "basis": "conflict: Pricing Reference '35% consistency rule' vs Growth article/homepage 'None'; stricter 35% used",
+   "url": "https://help.tradeify.co/en/articles/10495915-growth-evaluation-accounts",
+   "quote": "None",
+   "confidence": "MEDIUM",
+   "assumption": "conflict resolved to the stricter 35%"
+  },
+  "payout.max_pct_of_profit": {
+   "value": "none",
+   "basis": "caps are fixed dollar amounts by payout number",
+   "url": "https://help.tradeify.co/en/articles/11083796-growth-funded-account-payout-policy",
+   "quote": "Hard caps by payout number",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  }
+ },
+ "TFY-GROWTH-100K": {
+  "costs.reset_fee": {
+   "value": 169,
+   "basis": "conflict: Pricing Reference $155 vs homepage embedded $169; higher $169 used",
+   "url": "https://tradeify.co/",
+   "quote": "homepage GrowthData reset 169",
+   "confidence": "MEDIUM",
+   "assumption": "conflict: higher reset fee used"
+  }
+ },
+ "TFY-GROWTH-150K": {
+  "costs.reset_fee": {
+   "value": 229,
+   "basis": "conflict: Pricing Reference $215 vs homepage embedded $229; higher $229 used",
+   "url": "https://tradeify.co/",
+   "quote": "homepage GrowthData reset 229",
+   "confidence": "MEDIUM",
+   "assumption": "conflict: higher reset fee used"
+  }
+ },
+ "TFY-SELECT-*": {
+  "funded.consistency_max_day_share": {
+   "value": "none",
+   "basis": "no consistency in Select funded accounts",
+   "url": "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies",
+   "quote": "None in funded",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  }
+ },
+ "TFY-SELECT-*-300K": {
+  "payout.min_amount": {
+   "value": null,
+   "basis": "300K minimum payout not published; V1/V2 figures conflict",
+   "url": "https://help.tradeify.co/en/articles/16497699-300k-select-account",
+   "quote": "(not stated)",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  },
+  "evaluation.daily_loss_type": {
+   "value": "soft_day_stop",
+   "basis": "all Tradeify DLLs are soft (pause until next session)",
+   "url": "https://help.tradeify.co/en/articles/10468321-rules-daily-loss-limit",
+   "quote": "Soft DLL: pauses trading until next session, account survives",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  },
+  "funded.daily_loss_type": {
+   "value": "soft_day_stop",
+   "basis": "all Tradeify DLLs are soft",
+   "url": "https://help.tradeify.co/en/articles/10468321-rules-daily-loss-limit",
+   "quote": "Soft DLL: pauses trading until next session, account survives",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  }
+ },
+ "TFY-SELECT-DAILY-*": {
+  "payout.max_pct_of_profit": {
+   "value": "none",
+   "basis": "first payout: profits above buffer up to the cap",
+   "url": "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies",
+   "quote": "First payout: profits above buffer up to cap",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.qualifying_day_min_profit": {
+   "value": "none",
+   "basis": "daily eligibility, no minimum trading days",
+   "url": "https://help.tradeify.co/en/articles/12268167-essential-trading-rules-overview",
+   "quote": "Daily eligibility; no minimum trading days between requests",
+   "confidence": "HIGH",
+   "assumption": ""
+  }
+ },
+ "TFY-LIGHTNING-*": {
+  "payout.qualifying_day_min_profit": {
+   "value": "none",
+   "basis": "no minimum trading-day count",
+   "url": "https://help.tradeify.co/en/articles/10495932-lightning-funded-account-payout-policy",
+   "quote": "No minimum trading-day count",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.max_pct_of_profit": {
+   "value": "none",
+   "basis": "caps are fixed dollar amounts by payout number",
+   "url": "https://help.tradeify.co/en/articles/10495932-lightning-funded-account-payout-policy",
+   "quote": "Caps by payout number",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  },
+  "payout.min_cycle_days": {
+   "value": 5,
+   "basis": "conflict: homepage cards '5 Days' vs help 'no minimum'; stricter 5 used",
+   "url": "https://tradeify.co/",
+   "quote": "5 Days",
+   "confidence": "MEDIUM",
+   "assumption": "conflict resolved to the stricter 5 days"
+  }
+ },
+ "TFY-LIGHTNING-25K": {
+  "funded.daily_loss_limit": {
+   "value": "none",
+   "basis": "25K Lightning has no DLL",
+   "url": "https://help.tradeify.co/en/articles/10468321-rules-daily-loss-limit",
+   "quote": "25K has no DLL",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.buffer": {
+   "value": 500,
+   "basis": "P1 profit goal $1,500 with $1,000 min/cap: modelled as buffer = goal - minimum so a request needs >= $1,500 profit",
+   "url": "https://help.tradeify.co/en/articles/10495932-lightning-funded-account-payout-policy",
+   "quote": "Profit goal per payout: P1 $1,500/$3,000/$6,000/$9,000",
+   "confidence": "MEDIUM",
+   "assumption": "profit goal encoded as buffer = goal - min payout (request sized at the minimum; stricter)"
+  }
+ },
+ "TFY-LIGHTNING-50K": {
+  "payout.buffer": {
+   "value": 2000,
+   "basis": "P1 goal $3,000 - $1,000 minimum",
+   "url": "https://help.tradeify.co/en/articles/10495932-lightning-funded-account-payout-policy",
+   "quote": "P1 $1,500/$3,000/$6,000/$9,000",
+   "confidence": "MEDIUM",
+   "assumption": "profit goal encoded as buffer = goal - min payout (stricter)"
+  }
+ },
+ "TFY-LIGHTNING-100K": {
+  "payout.buffer": {
+   "value": 5000,
+   "basis": "P1 goal $6,000 - $1,000 minimum",
+   "url": "https://help.tradeify.co/en/articles/10495932-lightning-funded-account-payout-policy",
+   "quote": "P1 $1,500/$3,000/$6,000/$9,000",
+   "confidence": "MEDIUM",
+   "assumption": "profit goal encoded as buffer = goal - min payout (stricter)"
+  }
+ },
+ "TFY-LIGHTNING-150K": {
+  "payout.buffer": {
+   "value": 8000,
+   "basis": "P1 goal $9,000 - $1,000 minimum",
+   "url": "https://help.tradeify.co/en/articles/10495932-lightning-funded-account-payout-policy",
+   "quote": "P1 $1,500/$3,000/$6,000/$9,000",
+   "confidence": "MEDIUM",
+   "assumption": "profit goal encoded as buffer = goal - min payout (stricter)"
+  }
+ },
+ "LUCID-*": {
+  "evaluation.max_trading_days": {
+   "value": "none",
+   "basis": "no time limit (30-day inactivity deletion unmodelled)",
+   "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account",
+   "quote": "One-time fee, no monthly rebilling, take as long as you need to pass",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "evaluation.min_days": {
+   "value": 1,
+   "basis": "no explicit minimum; 50% consistency (modelled) makes two days the practical minimum",
+   "url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account",
+   "quote": "The LucidFlex evaluation 50% consistency has cushion built in, so you can pass in two days",
+   "confidence": "MEDIUM",
+   "assumption": "no explicit minimum; consistency rule enforces it in the model"
+  },
+  "payout.post_payout_threshold": {
+   "value": 100,
+   "basis": "MLL moves to the Locked MLL Balance (start + $100) once a payout is requested",
+   "url": "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown",
+   "quote": "MLL moves to the Locked MLL Balance (start + $100: 25,100 / 50,100 / 100,100 / 150,100) once a payout is requested.",
+   "confidence": "MEDIUM",
+   "assumption": "LucidDaily: derived (buffer equals the trail balance, so the lock is already reached)"
+  },
+  "payout.processing_business_days": {
+   "value": 2,
+   "basis": "disbursed within 2 business days after approval",
+   "url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts",
+   "quote": "Disbursed within 2 business days via Plaid, WorkMarket or crypto.",
+   "confidence": "HIGH",
+   "assumption": ""
+  }
+ },
+ "LUCID-LUCIDFLEX-*": {
+  "funded.consistency_max_day_share": {
+   "value": "none",
+   "basis": "no consistency in the LucidFlex funded account",
+   "url": "https://support.lucidtrading.com/en/articles/12945795-lucidflex-funded-account",
+   "quote": "None",
+   "confidence": "HIGH",
+   "assumption": ""
+  }
+ },
+ "LUCID-LUCIDDAILY-*": {
+  "evaluation.min_days": {
+   "value": 1,
+   "basis": "no explicit minimum; two days possible",
+   "url": "https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation",
+   "quote": "The LucidDaily evaluation 50% consistency has cushion built in, so you can pass in two days",
+   "confidence": "MEDIUM",
+   "assumption": "no explicit minimum; consistency rule enforces it in the model"
+  },
+  "funded.drawdown_enforcement": {
+   "value": "realtime",
+   "basis": "funded intraday trailing on real-time P&L",
+   "url": "https://support.lucidtrading.com/en/articles/15998425-luciddaily-drawdown",
+   "quote": "Intraday trailing (real-time P&L) MLL",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "funded.consistency_max_day_share": {
+   "value": "none",
+   "basis": "no consistency in the LucidDaily funded account",
+   "url": "https://support.lucidtrading.com/en/articles/15997244-luciddaily-funded-account",
+   "quote": "None",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.max_first_amount": {
+   "value": "none",
+   "basis": "all sim profit above the buffer; no per-request cap",
+   "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts",
+   "quote": "As long as you have profit above the buffer and have positive net profit since your last payout, you are eligible for payout.",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.qualifying_day_min_profit": {
+   "value": "none",
+   "basis": "no minimum-days or per-day profit rule",
+   "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts",
+   "quote": "As long as you have profit above the buffer and have positive net profit since your last payout, you are eligible for payout.",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.min_qualifying_days": {
+   "value": 0,
+   "basis": "no minimum-days rule",
+   "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts",
+   "quote": "As long as you have profit above the buffer and have positive net profit since your last payout, you are eligible for payout.",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.min_cycle_days": {
+   "value": 1,
+   "basis": "daily when eligible",
+   "url": "https://support.lucidtrading.com/en/articles/15997244-luciddaily-funded-account",
+   "quote": "Daily when eligible; no fixed window",
+   "confidence": "HIGH",
+   "assumption": ""
+  }
+ },
+ "LUCID-LUCIDDAILY-*25K": {
+  "funded.forced_transition_day_profit": {
+   "value": 6000,
+   "basis": "Maximum Daily Profit triggers an automatic move to live",
+   "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts",
+   "quote": "If you meet or exceed the daily amount you are automatically moved live.",
+   "confidence": "HIGH",
+   "assumption": ""
+  }
+ },
+ "LUCID-LUCIDDAILY-*50K": {
+  "funded.forced_transition_day_profit": {
+   "value": 8000,
+   "basis": "Maximum Daily Profit triggers an automatic move to live",
+   "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts",
+   "quote": "If you meet or exceed the daily amount you are automatically moved live.",
+   "confidence": "HIGH",
+   "assumption": ""
+  }
+ },
+ "LUCID-LUCIDDAILY-*100K": {
+  "funded.forced_transition_day_profit": {
+   "value": 10000,
+   "basis": "Maximum Daily Profit triggers an automatic move to live",
+   "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts",
+   "quote": "If you meet or exceed the daily amount you are automatically moved live.",
+   "confidence": "HIGH",
+   "assumption": ""
+  }
+ },
+ "LUCID-LUCIDDAILY-*150K": {
+  "funded.forced_transition_day_profit": {
+   "value": 12000,
+   "basis": "Maximum Daily Profit triggers an automatic move to live",
+   "url": "https://support.lucidtrading.com/en/articles/15997266-luciddaily-payouts",
+   "quote": "If you meet or exceed the daily amount you are automatically moved live.",
+   "confidence": "HIGH",
+   "assumption": ""
+  }
+ },
+ "TPT-TRADING-TEST-*": {
+  "evaluation.max_trading_days": {
+   "value": "none",
+   "basis": "no time limit; subscription renews monthly until passed or cancelled",
+   "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+   "quote": "No time limit",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "evaluation.drawdown_enforcement": {
+   "value": "realtime",
+   "basis": "EOD-computed trailing drawdown; an intraday breach (realized or unrealized) liquidates",
+   "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Do-Not-Hit-End-Of-Day-EOD-Maximum-Trailing-Drawdown",
+   "quote": "breach intraday (realized or unrealized) liquidates",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "funded.drawdown_enforcement": {
+   "value": "realtime",
+   "basis": "PRO drawdown is intraday trailing including unrealized gains",
+   "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules",
+   "quote": "intraday trailing incl. unrealized gains",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "funded.consistency_max_day_share": {
+   "value": "none",
+   "basis": "no consistency rule in PRO",
+   "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/29660646764445-NOFEE40-PROMO-FAQS",
+   "quote": "none in PRO/PRO+",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.qualifying_day_min_profit": {
+   "value": "none",
+   "basis": "payouts from day one, no minimum days",
+   "url": "https://takeprofittrader.com/",
+   "quote": "Day one and daily; no payout windows",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.max_first_amount": {
+   "value": "none",
+   "basis": "no maximum withdrawal amount",
+   "url": "https://takeprofittrader.com/",
+   "quote": "No maximum withdrawal amount",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.post_payout_threshold": {
+   "value": "locks_at_start_balance",
+   "basis": "PRO trailing stops at the starting balance, reached before any payout is possible",
+   "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules",
+   "quote": "continues to trail profits until it reaches your starting balance; once it reaches that level, it no longer moves",
+   "confidence": "MEDIUM",
+   "assumption": "post-payout behaviour derived, not stated"
+  },
+  "payout.processing_business_days": {
+   "value": 2,
+   "basis": "wallet review up to 12 business hours, bank 0-2 business days",
+   "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/37697356049949-Speed-of-Payouts-Update-Q-A",
+   "quote": "wallet payout review up to 12 business hours; Plaid typically real-time, sometimes 1-2 business days",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  },
+  "payout.min_amount": {
+   "value": null,
+   "basis": "minimum withdrawal not published (dashboard enforces an undisclosed minimum); left unknown",
+   "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172354954525-Withdrawal-Fees",
+   "quote": "$50 fee applies to wallet withdrawals of $250 or less",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  }
+ },
+ "TD-*": {
+  "evaluation.max_trading_days": {
+   "value": "none",
+   "basis": "no upper time limit (monthly fee continues)",
+   "url": "https://tradeday.freshdesk.com/en/support/solutions/articles/103000008850-what-is-the-trade-for-a-minimum-number-of-days-objective-",
+   "quote": "No upper time limit",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "evaluation.drawdown_enforcement": {
+   "value": "realtime",
+   "basis": "TMD enforced in real time (EOD variants trail closing highs but are enforced intraday)",
+   "url": "https://tradeday.freshdesk.com/en/support/solutions/articles/103000008855-what-is-the-maximum-drawdown-rule-",
+   "quote": "EOD trailing in eval: trails closing-balance high but enforced intraday",
+   "confidence": "MEDIUM",
+   "assumption": "where a plan's enforcement is not separately stated, real-time enforcement is assumed (stricter)"
+  },
+  "funded.drawdown_enforcement": {
+   "value": "realtime",
+   "basis": "Funded Sim drawdown intraday / real time",
+   "url": "https://tradeday.freshdesk.com/en/support/solutions/articles/103000008889-what-are-the-rules-for-funded-funded-sim-and-funded-live-traders-",
+   "quote": "Funded Sim intraday regardless of eval drawdown",
+   "confidence": "MEDIUM",
+   "assumption": "EOD-type funded drawdowns assumed enforced on intraday equity (stricter)"
+  },
+  "payout.processing_business_days": {
+   "value": 1,
+   "basis": "requests before 5:30pm CT paid within 24h on business days",
+   "url": "https://tradeday.freshdesk.com/en/support/solutions/articles/103000262630-how-do-i-request-a-payout-withdrawal-and-how-long-does-it-take-",
+   "quote": "Within 24h business days if before 5:30pm CT",
+   "confidence": "HIGH",
+   "assumption": ""
+  }
+ },
+ "TD-QUICK-PAY-*": {
+  "funded.consistency_max_day_share": {
+   "value": "none",
+   "basis": "no Quick Pay funded consistency",
+   "url": "https://tradeday.freshdesk.com/en/support/solutions/articles/103000405228-what-is-quick-pay-",
+   "quote": "None",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.qualifying_day_min_profit": {
+   "value": "none",
+   "basis": "payout any time while balance positive",
+   "url": "https://tradeday.freshdesk.com/en/support/solutions/articles/103000353468-quick-pay-funded-sim-path-to-live-trading",
+   "quote": "Any time while balance positive (no cycle requirement)",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.min_qualifying_days": {
+   "value": 0,
+   "basis": "no qualifying-day requirement",
+   "url": "https://tradeday.freshdesk.com/en/support/solutions/articles/103000353468-quick-pay-funded-sim-path-to-live-trading",
+   "quote": "Any time while balance positive (no cycle requirement)",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.max_first_amount": {
+   "value": 250,
+   "basis": "no per-request cap published; the first request is modelled at the $250 minimum",
+   "url": "https://tradeday.freshdesk.com/en/support/solutions/articles/103000335937-quick-pay-funded-sim-payout-policy",
+   "quote": "$250",
+   "confidence": "MEDIUM",
+   "assumption": "no published cap: request sized at the guaranteed $250 minimum (stricter; understates payout size)"
+  },
+  "payout.max_pct_of_profit": {
+   "value": "none",
+   "basis": "request sized at the minimum (see max_first_amount)",
+   "url": "https://tradeday.freshdesk.com/en/support/solutions/articles/103000335937-quick-pay-funded-sim-payout-policy",
+   "quote": "$250",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  },
+  "payout.trader_split_first": {
+   "value": 0.5,
+   "basis": "50/50 below $4,000 current profit (first payouts fall in the lowest tier)",
+   "url": "https://tradeday.freshdesk.com/en/support/solutions/articles/103000335937-quick-pay-funded-sim-payout-policy",
+   "quote": "50/50 below $4,000 current profit; 80/20 above",
+   "confidence": "HIGH",
+   "assumption": ""
+  },
+  "payout.post_payout_threshold": {
+   "value": "unchanged",
+   "basis": "TMD on gross profits continues to trail after payouts",
+   "url": "https://tradeday.freshdesk.com/en/support/solutions/articles/103000405228-what-is-quick-pay-",
+   "quote": "TMD continues on gross profits after payouts",
+   "confidence": "HIGH",
+   "assumption": ""
+  }
+ },
+ "TD-FAST-PASS-END-OF-DAY-100K": {
+  "payout.max_first_amount": {
+   "value": 1850,
+   "basis": "conflict: payout policy $1,875 vs 'What is Fast Pass?' $1,850; stricter $1,850",
+   "url": "https://tradeday.freshdesk.com/en/support/solutions/articles/103000405229-what-is-fast-pass-",
+   "quote": "'What is Fast Pass?' gives $1,850 for 100K",
+   "confidence": "MEDIUM",
+   "assumption": "conflict resolved to the stricter $1,850"
+  }
+ },
+ "PURDIA-*": {
+  "evaluation.present": {
+   "value": true,
+   "basis": "'Instant' accounts start in a Sim Funded Account (SFA) that must hit a profit target over >= 10 days and is not payout-eligible; modelled as an evaluation stage with no separate fee",
+   "url": "https://purdia.com/knowledgebase/general/payouts-global/payout-eligibility",
+   "quote": "SFA must be passed first (10 trading days); the SFA itself is not payout-eligible",
+   "confidence": "HIGH",
+   "assumption": "SFA qualification stage modelled as an evaluation"
+  },
+  "evaluation.max_trading_days": {
+   "value": null,
+   "basis": "inactivity rules conflict (14-day closure vs 30-day notice); no time limit published",
+   "url": "https://purdia.com/knowledgebase/general/account-types/eod-instant-funded-accounts",
+   "quote": "(not stated)",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  },
+  "funded.max_drawdown": {
+   "value": null,
+   "basis": "Temp SFA (payout stage) uses a static drawdown whose dollar level is not published",
+   "url": "https://purdia.com/knowledgebase/general/funding-process/temp-sim-funded-account",
+   "quote": "Temp SFA uses a static drawdown; dollar threshold not published",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  },
+  "payout.buffer": {
+   "value": null,
+   "basis": "Protected Buffer applies to new customers from 2026-10-12; amount not published for these products",
+   "url": "https://purdia.com/knowledgebase/general/rules-and-risk-management/protected-buffer",
+   "quote": "no amount published",
+   "confidence": "MEDIUM",
+   "assumption": ""
+  }
+ }
+}
