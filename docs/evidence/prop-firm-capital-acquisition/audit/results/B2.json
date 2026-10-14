@@ -1,0 +1,356 @@
+[
+ {
+  "n": 20000,
+  "net_mean": 303.04265025,
+  "net_se": 7.796711092884919,
+  "net_median": -0.6449999999997544,
+  "net_p10": -820.53,
+  "p_net_pos": 0.49975,
+  "first_payout_k": 19045,
+  "p_first_payout": 0.95225,
+  "exhausted_k": 510,
+  "p_exhausted": 0.0255,
+  "p_exhausted_ci95": [
+   0.023359480613523165,
+   0.027779916349267852
+  ],
+  "p_first_ci95": [
+   0.03646532166061128,
+   0.03657117094995638
+  ],
+  "median_first_day": 32,
+  "mean_fees": 1083.785181,
+  "mean_recv": 1386.8278312500001,
+  "mean_paid": 6.4243,
+  "checkpoints": {
+   "63": {
+    "mean": -148.129826625,
+    "se": 2.569134371671
+   },
+   "126": {
+    "mean": -4.293403874999976,
+    "se": 4.79474079525772
+   },
+   "252": {
+    "mean": 303.04265025,
+    "se": 7.7967110928849195
+   }
+  },
+  "first_payout_amount": {
+   "p10": 150.75000000000009,
+   "median": 166.50000000000003,
+   "p90": 223.875,
+   "min": 131.625
+  },
+  "p_first_payout_but_net_negative": 0.4525,
+  "args": {
+   "tag": "B2|shared|original",
+   "legs": [
+    [
+     "1S10K",
+     500,
+     null
+    ],
+    [
+     "IN4K",
+     500,
+     null
+    ]
+   ],
+   "trades": {
+    "kind": "binary",
+    "p": 0.5,
+    "cost": 0.025,
+    "gap_prob": 0.0,
+    "gap_r": 2.0,
+    "trade_prob": 1.0
+   },
+   "shared": true,
+   "withdraw": "engine",
+   "fx_adj": 0.0
+  },
+  "seconds": 23.3
+ },
+ {
+  "n": 20000,
+  "net_mean": 203.45808214687514,
+  "net_se": 7.4237651596197,
+  "net_median": -98.44799999999987,
+  "net_p10": -828.5400000000001,
+  "p_net_pos": 0.4639,
+  "first_payout_k": 18872,
+  "p_first_payout": 0.9436,
+  "exhausted_k": 640,
+  "p_exhausted": 0.032,
+  "p_exhausted_ci95": [
+   0.029604038731261217,
+   0.03453323679624826
+  ],
+  "p_first_ci95": [
+   0.03646532166061128,
+   0.03657117094995638
+  ],
+  "median_first_day": 35,
+  "mean_fees": 1098.407889,
+  "mean_recv": 1301.8659711468752,
+  "mean_paid": 6.0829,
+  "checkpoints": {
+   "63": {
+    "mean": -165.04519501874998,
+    "se": 2.5197212061965812
+   },
+   "126": {
+    "mean": -46.86730050937493,
+    "se": 4.628849059134374
+   },
+   "252": {
+    "mean": 203.45808214687514,
+    "se": 7.423765159619702
+   }
+  },
+  "first_payout_amount": {
+   "p10": 149.08725000000024,
+   "median": 165.6315,
+   "p90": 255.64725,
+   "min": 145.47150000000002
+  },
+  "p_first_payout_but_net_negative": 0.4797,
+  "args": {
+   "tag": "B2|shared|corrected",
+   "legs": [
+    [
+     "1S10K",
+     500,
+     null
+    ],
+    [
+     "IN4K",
+     500,
+     null
+    ]
+   ],
+   "trades": {
+    "kind": "binary",
+    "p": 0.5,
+    "cost": 0.025,
+    "gap_prob": 0.0,
+    "gap_r": 2.0,
+    "trade_prob": 1.0
+   },
+   "shared": true,
+   "withdraw": "full",
+   "fx_adj": 0.007
+  },
+  "seconds": 22.6
+ },
+ {
+  "n": 20000,
+  "net_mean": 319.37738512500005,
+  "net_se": 6.086200148349795,
+  "net_median": 160.38750000000027,
+  "net_p10": -673.53,
+  "p_net_pos": 0.58415,
+  "first_payout_k": 19323,
+  "p_first_payout": 0.96615,
+  "exhausted_k": 117,
+  "p_exhausted": 0.00585,
+  "p_exhausted_ci95": [
+   0.004840440502526466,
+   0.007006997063152609
+  ],
+  "p_first_ci95": [
+   0.03646532166061128,
+   0.03657117094995638
+  ],
+  "median_first_day": 32,
+  "mean_fees": 1083.7980180000002,
+  "mean_recv": 1403.1754031250002,
+  "mean_paid": 6.49855,
+  "checkpoints": {
+   "63": {
+    "mean": -141.5536245,
+    "se": 2.0419863758320624
+   },
+   "126": {
+    "mean": 2.412957750000021,
+    "se": 3.7152305809740183
+   },
+   "252": {
+    "mean": 319.37738512500005,
+    "se": 6.086200148349796
+   }
+  },
+  "first_payout_amount": {
+   "p10": 153.00000000000003,
+   "median": 167.62500000000014,
+   "p90": 270.0,
+   "min": 131.625
+  },
+  "p_first_payout_but_net_negative": 0.382,
+  "args": {
+   "tag": "B2|independent|original",
+   "legs": [
+    [
+     "1S10K",
+     500,
+     null
+    ],
+    [
+     "IN4K",
+     500,
+     null
+    ]
+   ],
+   "trades": {
+    "kind": "binary",
+    "p": 0.5,
+    "cost": 0.025,
+    "gap_prob": 0.0,
+    "gap_r": 2.0,
+    "trade_prob": 1.0
+   },
+   "shared": false,
+   "withdraw": "engine",
+   "fx_adj": 0.0
+  },
+  "seconds": 25.6
+ },
+ {
+  "n": 20000,
+  "net_mean": 217.41501596250012,
+  "net_se": 5.831736968198776,
+  "net_median": 63.528375000000324,
+  "net_p10": -715.8225,
+  "p_net_pos": 0.53245,
+  "first_payout_k": 19179,
+  "p_first_payout": 0.95895,
+  "exhausted_k": 165,
+  "p_exhausted": 0.00825,
+  "p_exhausted_ci95": [
+   0.007043291653962502,
+   0.009602747905739506
+  ],
+  "p_first_ci95": [
+   0.03646532166061128,
+   0.03657117094995638
+  ],
+  "median_first_day": 35,
+  "mean_fees": 1096.2538260000001,
+  "mean_recv": 1313.6688419625002,
+  "mean_paid": 6.1334,
+  "checkpoints": {
+   "63": {
+    "mean": -158.012933540625,
+    "se": 2.0152344902016646
+   },
+   "126": {
+    "mean": -40.10196260624993,
+    "se": 3.618894627442577
+   },
+   "252": {
+    "mean": 217.41501596250012,
+    "se": 5.831736968198776
+   }
+  },
+  "first_payout_amount": {
+   "p10": 151.23150000000004,
+   "median": 165.63150000000002,
+   "p90": 269.15906249999995,
+   "min": 145.47150000000002
+  },
+  "p_first_payout_but_net_negative": 0.4265,
+  "args": {
+   "tag": "B2|independent|corrected",
+   "legs": [
+    [
+     "1S10K",
+     500,
+     null
+    ],
+    [
+     "IN4K",
+     500,
+     null
+    ]
+   ],
+   "trades": {
+    "kind": "binary",
+    "p": 0.5,
+    "cost": 0.025,
+    "gap_prob": 0.0,
+    "gap_r": 2.0,
+    "trade_prob": 1.0
+   },
+   "shared": false,
+   "withdraw": "full",
+   "fx_adj": 0.007
+  },
+  "seconds": 26.5
+ },
+ {
+  "n": 20000,
+  "net_mean": 69.06968775000007,
+  "net_se": 3.0288543828600756,
+  "net_median": 14.579999999999927,
+  "net_p10": -428.22,
+  "p_net_pos": 0.50725,
+  "first_payout_k": 18479,
+  "p_first_payout": 0.92395,
+  "exhausted_k": 4401,
+  "p_exhausted": 0.22005,
+  "p_exhausted_ci95": [
+   0.03646532166061128,
+   0.03657117094995638
+  ],
+  "p_first_ci95": [
+   0.03646532166061128,
+   0.03657117094995638
+  ],
+  "median_first_day": 32,
+  "mean_fees": 777.312081,
+  "mean_recv": 846.3817687500002,
+  "mean_paid": 4.86315,
+  "checkpoints": {
+   "63": {
+    "mean": -79.64679374999999,
+    "se": 1.500154722361201
+   },
+   "126": {
+    "mean": -23.78641274999996,
+    "se": 2.1559332939568874
+   },
+   "252": {
+    "mean": 69.06968775000007,
+    "se": 3.028854382860076
+   }
+  },
+  "first_payout_amount": {
+   "p10": 150.75000000000009,
+   "median": 166.5,
+   "p90": 187.87500000000006,
+   "min": 131.625
+  },
+  "p_first_payout_but_net_negative": 0.4167,
+  "args": {
+   "tag": "B2|IN4K_only|original",
+   "legs": [
+    [
+     "IN4K",
+     500,
+     null
+    ]
+   ],
+   "trades": {
+    "kind": "binary",
+    "p": 0.5,
+    "cost": 0.025,
+    "gap_prob": 0.0,
+    "gap_r": 2.0,
+    "trade_prob": 1.0
+   },
+   "withdraw": "engine",
+   "fx_adj": 0.0
+  },
+  "seconds": 13.9
+ }
+]

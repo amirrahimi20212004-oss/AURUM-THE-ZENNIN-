@@ -1,0 +1,67 @@
+{
+ "id": "FTMO-INSTANT-GBP-35K",
+ "firm": "FTMO",
+ "name": "FTMO Instant Account (GBP account)",
+ "size": 35000,
+ "currency": "GBP",
+ "fee": 1266.06,
+ "category": "instant",
+ "evaluation": [],
+ "funded": {
+  "target": null,
+  "dd": 3500.0,
+  "dd_type": "closed_trailing",
+  "dd_lock": null,
+  "enforcement": "realtime",
+  "dll": 1050.0,
+  "dll_type": "hard_breach",
+  "consistency": null,
+  "min_days": 0,
+  "max_days": null
+ },
+ "payout": {
+  "first_min_days": 10,
+  "cycle_days": 10,
+  "min_amount": 15.0,
+  "splits": [
+   0.9
+  ],
+  "post_payout": "unchanged",
+  "processing_days": 2,
+  "consistency": 0.3,
+  "refund_fee_on_first": false
+ },
+ "rule_status": {
+  "price_eur": "VERIFIED",
+  "price_gbp": "ASSUMED",
+  "targets": "VERIFIED",
+  "daily_loss": "VERIFIED",
+  "max_loss": "VERIFIED",
+  "min_days": "VERIFIED",
+  "split": "VERIFIED",
+  "first_payout": "VERIFIED",
+  "payout_cycle": "VERIFIED",
+  "payout_processing_days": "ASSUMED",
+  "reset_fee": "UNKNOWN",
+  "consistency": "VERIFIED",
+  "refund": "VERIFIED",
+  "kyc": "VERIFIED"
+ },
+ "sources": [
+  "https://ftmo.com/en/trading-objectives/",
+  "https://ftmo.com/en/faq/",
+  "https://ftmo.com/en/1-step-challenge/",
+  "https://ftmo.com/en/instant-account/",
+  "https://ftmo.com/en/forbidden-trading-practices/"
+ ],
+ "checked_on": "2026-10-14",
+ "notes": [
+  "EUR list fee 1499",
+  "max loss trails the highest CLOSED balance in real time and does not reset on withdrawal",
+  "only one active Instant account per trader"
+ ],
+ "unmodelled": [
+  "news 2-min rule and weekend close",
+  "forbidden practices / discretionary review"
+ ]
+}

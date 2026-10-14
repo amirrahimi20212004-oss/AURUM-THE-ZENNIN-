@@ -1,0 +1,7662 @@
+{
+ "E17_strategy_degradation": [
+  {
+   "product": "FTMO-1STEP-GBP-140K",
+   "trades": "S1_ORB30_EOD_full",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": 2781.451852557353,
+    "se": 89.233068862228
+   },
+   "net_median": -843.76,
+   "net_p10": -843.76,
+   "net_p90": 14711.029459595216,
+   "p_net_positive": {
+    "p": 0.2122,
+    "se": 0.004088656992216393
+   },
+   "fees": {
+    "mean": 1195.6922960000002,
+    "se": 8.3366955735412
+   },
+   "received": {
+    "mean": 3977.144148557353,
+    "se": 93.37098785922015
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.4171,
+    "se": 0.0098804109859927
+   },
+   "p_first_payout": {
+    "p": 0.2126,
+    "se": 0.004091469662602914
+   },
+   "payouts_received": {
+    "mean": 0.4639,
+    "se": 0.010743426879823412
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.4163,
+    "se": 0.004929445303479895
+   },
+   "days_to_first_payout_mean": 81.75305738476011,
+   "days_to_first_payout_median": 73.0,
+   "p_exhausted": {
+    "p": 0.7861,
+    "se": 0.004100570570054855
+   },
+   "active_end": {
+    "mean": 0.2114,
+    "se": 0.0040832182487746975
+   },
+   "cost_per_paid_payout": 2577.4785427893944,
+   "checkpoints": {
+    "63": {
+     "net_mean": -58.52126628252941,
+     "net_se": 28.198109062106997,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.0835,
+     "p_first_payout": 0.0835
+    },
+    "126": {
+     "net_mean": 1401.2577475320215,
+     "net_se": 55.92555774097995,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.1824,
+     "p_first_payout": 0.1824
+    },
+    "252": {
+     "net_mean": 2781.451852557353,
+     "net_se": 89.233068862228,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.2122,
+     "p_first_payout": 0.2126
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.37781384517676947
+   ],
+   "p_eval_pass_per_attempt": 0.37781384517676947,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-140K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 140000.0,
+    "fee": 843.76,
+    "trades": "S1_ORB30_EOD_full",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-140K",
+   "trades": "S1_full_minus_0.02R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.007940946858064778,
+   "net": {
+    "mean": 1595.5246072332225,
+    "se": 71.51196767713388
+   },
+   "net_median": -843.76,
+   "net_p10": -843.76,
+   "net_p90": 6918.72,
+   "p_net_positive": {
+    "p": 0.1626,
+    "se": 0.0036900032520310873
+   },
+   "fees": {
+    "mean": 1152.744912,
+    "se": 8.304906583550435
+   },
+   "received": {
+    "mean": 2748.269519233222,
+    "se": 75.94516567248621
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.3662,
+    "se": 0.009842735592526828
+   },
+   "p_first_payout": {
+    "p": 0.1631,
+    "se": 0.0036945688517065153
+   },
+   "payouts_received": {
+    "mean": 0.3216,
+    "se": 0.008759281734346154
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.3578,
+    "se": 0.004793528554207224
+   },
+   "days_to_first_payout_mean": 80.408951563458,
+   "days_to_first_payout_median": 72.0,
+   "p_exhausted": {
+    "p": 0.8361,
+    "se": 0.0037018480519870074
+   },
+   "active_end": {
+    "mean": 0.1619,
+    "se": 0.0036837746971824918
+   },
+   "cost_per_paid_payout": 3584.4058208955225,
+   "checkpoints": {
+    "63": {
+     "net_mean": -246.44091341730655,
+     "net_se": 24.542853370038703,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.0642,
+     "p_first_payout": 0.0642
+    },
+    "126": {
+     "net_mean": 807.6831470295401,
+     "net_se": 47.470020897221346,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.1418,
+     "p_first_payout": 0.1418
+    },
+    "252": {
+     "net_mean": 1595.5246072332225,
+     "net_se": 71.51196767713388,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.1626,
+     "p_first_payout": 0.1631
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.33011272141706927
+   ],
+   "p_eval_pass_per_attempt": 0.33011272141706927,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-140K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 140000.0,
+    "fee": 843.76,
+    "trades": "S1_full_minus_0.02R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-140K",
+   "trades": "S1_full_minus_0.05R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.02205905314193523,
+   "net": {
+    "mean": 416.5192916038441,
+    "se": 47.02303612553473
+   },
+   "net_median": -843.76,
+   "net_p10": -843.76,
+   "net_p90": 517.1829682748311,
+   "p_net_positive": {
+    "p": 0.1007,
+    "se": 0.003009310718420416
+   },
+   "fees": {
+    "mean": 1074.022104,
+    "se": 7.777758265858456
+   },
+   "received": {
+    "mean": 1490.5413956038442,
+    "se": 51.82111216694677
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.2729,
+    "se": 0.009217974620577482
+   },
+   "p_first_payout": {
+    "p": 0.1018,
+    "se": 0.0030238511868145895
+   },
+   "payouts_received": {
+    "mean": 0.1748,
+    "se": 0.006015655808927331
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.2664,
+    "se": 0.004420758305992311
+   },
+   "days_to_first_payout_mean": 77.60117878192534,
+   "days_to_first_payout_median": 71.0,
+   "p_exhausted": {
+    "p": 0.8978,
+    "se": 0.0030291114208625598
+   },
+   "active_end": {
+    "mean": 0.1008,
+    "se": 0.0030107876850167343
+   },
+   "cost_per_paid_payout": 6144.2912128146445,
+   "checkpoints": {
+    "63": {
+     "net_mean": -442.55128669183233,
+     "net_se": 20.108540841005286,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.0438,
+     "p_first_payout": 0.0438
+    },
+    "126": {
+     "net_mean": 145.11327405974873,
+     "net_se": 36.29366120132106,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.0909,
+     "p_first_payout": 0.0909
+    },
+    "252": {
+     "net_mean": 416.5192916038441,
+     "net_se": 47.02303612553473,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.1007,
+     "p_first_payout": 0.1018
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.2539083981459659
+   ],
+   "p_eval_pass_per_attempt": 0.2539083981459659,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-140K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 140000.0,
+    "fee": 843.76,
+    "trades": "S1_full_minus_0.05R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-140K",
+   "trades": "S1_full_without_best_5pct",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.1275584459037357,
+   "net": {
+    "mean": -777.373315178824,
+    "se": 7.7188199076915724
+   },
+   "net_median": -843.76,
+   "net_p10": -843.76,
+   "net_p90": -843.76,
+   "p_net_positive": {
+    "p": 0.0114,
+    "se": 0.001061604446109755
+   },
+   "fees": {
+    "mean": 878.6916640000001,
+    "se": 3.442940841724568
+   },
+   "received": {
+    "mean": 101.31834882117596,
+    "se": 10.241928808607149
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.0414,
+    "se": 0.0040804741179062375
+   },
+   "p_first_payout": {
+    "p": 0.012,
+    "se": 0.001088852607105296
+   },
+   "payouts_received": {
+    "mean": 0.0163,
+    "se": 0.0016259444546284335
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.0513,
+    "se": 0.0022060895267418316
+   },
+   "days_to_first_payout_mean": 75.75,
+   "days_to_first_payout_median": 65.5,
+   "p_exhausted": {
+    "p": 0.9879,
+    "se": 0.001093324745901235
+   },
+   "active_end": {
+    "mean": 0.0118,
+    "se": 0.0010799039861311404
+   },
+   "cost_per_paid_payout": 53907.46404907976,
+   "checkpoints": {
+    "63": {
+     "net_mean": -807.0574148698925,
+     "net_se": 5.313176602023808,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.0054,
+     "p_first_payout": 0.0054
+    },
+    "126": {
+     "net_mean": -768.8385185861302,
+     "net_se": 8.274141569206044,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.0106,
+     "p_first_payout": 0.0106
+    },
+    "252": {
+     "net_mean": -777.373315178824,
+     "net_se": 7.7188199076915724,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.0114,
+     "p_first_payout": 0.012
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.051085077779911656
+   ],
+   "p_eval_pass_per_attempt": 0.051085077779911656,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-140K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 140000.0,
+    "fee": 843.76,
+    "trades": "S1_full_without_best_5pct",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-140K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.012867707195213372,
+   "net": {
+    "mean": 580.2041450291218,
+    "se": 51.47820502232692
+   },
+   "net_median": -843.76,
+   "net_p10": -843.76,
+   "net_p90": 3232.526710860987,
+   "p_net_positive": {
+    "p": 0.1093,
+    "se": 0.003120152400124071
+   },
+   "fees": {
+    "mean": 1066.343888,
+    "se": 7.437002537273891
+   },
+   "received": {
+    "mean": 1646.5480330291218,
+    "se": 55.755089922643904
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.2638,
+    "se": 0.008814120765708129
+   },
+   "p_first_payout": {
+    "p": 0.1097,
+    "se": 0.0031251545561779824
+   },
+   "payouts_received": {
+    "mean": 0.1942,
+    "se": 0.006481731040681059
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.2819,
+    "se": 0.004499248715063438
+   },
+   "days_to_first_payout_mean": 81.37556973564266,
+   "days_to_first_payout_median": 73.0,
+   "p_exhausted": {
+    "p": 0.8896,
+    "se": 0.0031338768322957435
+   },
+   "active_end": {
+    "mean": 0.1091,
+    "se": 0.0031178022819138024
+   },
+   "cost_per_paid_payout": 5490.957198764161,
+   "checkpoints": {
+    "63": {
+     "net_mean": -463.286056497708,
+     "net_se": 19.553003925464886,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.0421,
+     "p_first_payout": 0.0421
+    },
+    "126": {
+     "net_mean": 182.6289656253495,
+     "net_se": 36.84007600538929,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.0943,
+     "p_first_payout": 0.0943
+    },
+    "252": {
+     "net_mean": 580.2041450291218,
+     "net_se": 51.47820502232692,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.1093,
+     "p_first_payout": 0.1097
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.2635701851558791
+   ],
+   "p_eval_pass_per_attempt": 0.2635701851558791,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-140K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 140000.0,
+    "fee": 843.76,
+    "trades": "S1_ORB30_EOD_discovery",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-140K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.07552424167936019,
+   "net": {
+    "mean": 6739.466828306883,
+    "se": 135.83664752464466
+   },
+   "net_median": -843.76,
+   "net_p10": -843.76,
+   "net_p90": 26662.48,
+   "p_net_positive": {
+    "p": 0.3343,
+    "se": 0.004717451748560869
+   },
+   "fees": {
+    "mean": 1265.8931280000002,
+    "se": 8.085544501518877
+   },
+   "received": {
+    "mean": 8005.359956306884,
+    "se": 139.03430687873922
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.5003,
+    "se": 0.009582753983975158
+   },
+   "p_first_payout": {
+    "p": 0.3346,
+    "se": 0.004718504424073374
+   },
+   "payouts_received": {
+    "mean": 0.9135,
+    "se": 0.015692877417483514
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.5457,
+    "se": 0.0049790712989472245
+   },
+   "days_to_first_payout_mean": 80.94500896592947,
+   "days_to_first_payout_median": 74.0,
+   "p_exhausted": {
+    "p": 0.6641,
+    "se": 0.004723041287136923
+   },
+   "active_end": {
+    "mean": 0.3324,
+    "se": 0.004710970528917839
+   },
+   "cost_per_paid_payout": 1385.7614975369459,
+   "checkpoints": {
+    "63": {
+     "net_mean": 423.54080262470876,
+     "net_se": 35.94969689424361,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.131,
+     "p_first_payout": 0.131
+    },
+    "126": {
+     "net_mean": 3142.4101005661214,
+     "net_se": 75.23358256170792,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.2902,
+     "p_first_payout": 0.2902
+    },
+    "252": {
+     "net_mean": 6739.466828306883,
+     "net_se": 135.83664752464466,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.3343,
+     "p_first_payout": 0.3346
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.4954342464840365
+   ],
+   "p_eval_pass_per_attempt": 0.4954342464840365,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-140K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 140000.0,
+    "fee": 843.76,
+    "trades": "S1_ORB30_EOD_holdout",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-140K",
+   "trades": "S1_full_half_opportunities",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": 1345.4430947309409,
+    "se": 56.38014946888616
+   },
+   "net_median": -843.76,
+   "net_p10": -843.76,
+   "net_p90": 8606.24,
+   "p_net_positive": {
+    "p": 0.1752,
+    "se": 0.003801380801761381
+   },
+   "fees": {
+    "mean": 928.5578800000001,
+    "se": 3.148182326091421
+   },
+   "received": {
+    "mean": 2274.000974730941,
+    "se": 57.58261678616458
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.1005,
+    "se": 0.0037311348322881166
+   },
+   "p_first_payout": {
+    "p": 0.1752,
+    "se": 0.003801380801761381
+   },
+   "payouts_received": {
+    "mean": 0.2686,
+    "se": 0.006752033989569338
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.3975,
+    "se": 0.0048938098655342144
+   },
+   "days_to_first_payout_mean": 135.95776255707761,
+   "days_to_first_payout_median": 132.0,
+   "p_exhausted": {
+    "p": 0.748,
+    "se": 0.00434161260363013
+   },
+   "active_end": {
+    "mean": 0.251,
+    "se": 0.004336101956598554
+   },
+   "cost_per_paid_payout": 3457.028592702904,
+   "checkpoints": {
+    "63": {
+     "net_mean": -727.7933632490325,
+     "net_se": 9.928560553060352,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.0143,
+     "p_first_payout": 0.0143
+    },
+    "126": {
+     "net_mean": -81.65218014860004,
+     "net_se": 27.770435867943956,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.0812,
+     "p_first_payout": 0.0812
+    },
+    "252": {
+     "net_mean": 1345.4430947309409,
+     "net_se": 56.38014946888616,
+     "net_median": -843.76,
+     "net_p10": -843.76,
+     "p_positive": 0.1752,
+     "p_first_payout": 0.1752
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.37337573830077236
+   ],
+   "p_eval_pass_per_attempt": 0.37337573830077236,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-140K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 140000.0,
+    "fee": 843.76,
+    "trades": "S1_full_half_opportunities",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-2STEP-GBP-140K",
+   "trades": "S1_ORB30_EOD_full",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": 3876.791666267811,
+    "se": 102.47912641040111
+   },
+   "net_median": -912.17,
+   "net_p10": -912.17,
+   "net_p90": 17793.953916601073,
+   "p_net_positive": {
+    "p": 0.2851,
+    "se": 0.004514620582064455
+   },
+   "fees": {
+    "mean": 1222.946319,
+    "se": 6.594653352194305
+   },
+   "received": {
+    "mean": 5099.73798526781,
+    "se": 104.68271965084018
+   },
+   "refunds": {
+    "mean": 317.252726,
+    "se": 5.049714185998938
+   },
+   "purchases": {
+    "mean": 1.3407,
+    "se": 0.007229631924086853
+   },
+   "p_first_payout": {
+    "p": 0.3086,
+    "se": 0.0046191562000001685
+   },
+   "payouts_received": {
+    "mean": 1.5125,
+    "se": 0.028744860439740703
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.3735,
+    "se": 0.00483733139241049
+   },
+   "days_to_first_payout_mean": 101.41931302657161,
+   "days_to_first_payout_median": 93.0,
+   "p_exhausted": {
+    "p": 0.6836,
+    "se": 0.00465071005331444
+   },
+   "active_end": {
+    "mean": 0.3149,
+    "se": 0.004644992636771297
+   },
+   "cost_per_paid_payout": 808.5595497520661,
+   "checkpoints": {
+    "63": {
+     "net_mean": -467.17642530238845,
+     "net_se": 20.75113292971326,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.0737,
+     "p_first_payout": 0.0744
+    },
+    "126": {
+     "net_mean": 1177.5278798175834,
+     "net_se": 53.344608462628564,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.2191,
+     "p_first_payout": 0.2268
+    },
+    "252": {
+     "net_mean": 3876.791666267811,
+     "net_se": 102.47912641040111,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.2851,
+     "p_first_payout": 0.3086
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.5035429253375102,
+    0.6424233446896757
+   ],
+   "p_eval_pass_per_attempt": 0.32348773029014694,
+   "scenario": {
+    "product": "FTMO-2STEP-GBP-140K",
+    "category": "two_step",
+    "firm": "FTMO",
+    "size": 140000.0,
+    "fee": 912.17,
+    "trades": "S1_ORB30_EOD_full",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-2STEP-GBP-140K",
+   "trades": "S1_full_minus_0.02R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.007940946858064778,
+   "net": {
+    "mean": 2396.8727624534013,
+    "se": 84.05591657088536
+   },
+   "net_median": -912.17,
+   "net_p10": -912.17,
+   "net_p90": 12307.957333325743,
+   "p_net_positive": {
+    "p": 0.218,
+    "se": 0.0041288739384970335
+   },
+   "fees": {
+    "mean": 1188.1926419999998,
+    "se": 6.524945321635041
+   },
+   "received": {
+    "mean": 3585.0654044534012,
+    "se": 86.48997250839282
+   },
+   "refunds": {
+    "mean": 247.65415499999997,
+    "se": 4.602737974944608
+   },
+   "purchases": {
+    "mean": 1.3026,
+    "se": 0.007153211925008542
+   },
+   "p_first_payout": {
+    "p": 0.2436,
+    "se": 0.0042925405065066076
+   },
+   "payouts_received": {
+    "mean": 1.0762,
+    "se": 0.023989516578926073
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.305,
+    "se": 0.004604074282632721
+   },
+   "days_to_first_payout_mean": 99.74343185550082,
+   "days_to_first_payout_median": 91.0,
+   "p_exhausted": {
+    "p": 0.7518,
+    "se": 0.004319684710716744
+   },
+   "active_end": {
+    "mean": 0.2461,
+    "se": 0.004307590339557994
+   },
+   "cost_per_paid_payout": 1104.063038468686,
+   "checkpoints": {
+    "63": {
+     "net_mean": -558.7084107784068,
+     "net_se": 18.44420513473206,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.0596,
+     "p_first_payout": 0.0603
+    },
+    "126": {
+     "net_mean": 625.1316252410287,
+     "net_se": 45.36670886699127,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.1715,
+     "p_first_payout": 0.1818
+    },
+    "252": {
+     "net_mean": 2396.8727624534013,
+     "net_se": 84.05591657088536,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.218,
+     "p_first_payout": 0.2436
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.4464916321203746,
+    0.5974896836313618
+   ],
+   "p_eval_pass_per_attempt": 0.266774144019653,
+   "scenario": {
+    "product": "FTMO-2STEP-GBP-140K",
+    "category": "two_step",
+    "firm": "FTMO",
+    "size": 140000.0,
+    "fee": 912.17,
+    "trades": "S1_full_minus_0.02R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-2STEP-GBP-140K",
+   "trades": "S1_full_minus_0.05R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.02205905314193523,
+   "net": {
+    "mean": 844.1377174692826,
+    "se": 58.85121161374022
+   },
+   "net_median": -912.17,
+   "net_p10": -912.17,
+   "net_p90": 4231.553688431017,
+   "p_net_positive": {
+    "p": 0.1395,
+    "se": 0.0034646753094626347
+   },
+   "fees": {
+    "mean": 1129.904979,
+    "se": 6.249324847493439
+   },
+   "received": {
+    "mean": 1974.0426964692826,
+    "se": 61.614772540322484
+   },
+   "refunds": {
+    "mean": 161.18043899999998,
+    "se": 3.8343137232861615
+   },
+   "purchases": {
+    "mean": 1.2387,
+    "se": 0.006851052816353794
+   },
+   "p_first_payout": {
+    "p": 0.1611,
+    "se": 0.0036762316303519285
+   },
+   "payouts_received": {
+    "mean": 0.609,
+    "se": 0.017678890075890838
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.2154,
+    "se": 0.004110995499875912
+   },
+   "days_to_first_payout_mean": 97.59466170080695,
+   "days_to_first_payout_median": 88.0,
+   "p_exhausted": {
+    "p": 0.8396,
+    "se": 0.0036697662050871847
+   },
+   "active_end": {
+    "mean": 0.1584,
+    "se": 0.0036513391006208627
+   },
+   "cost_per_paid_payout": 1855.3447931034482,
+   "checkpoints": {
+    "63": {
+     "net_mean": -675.5495194981312,
+     "net_se": 14.961243531929425,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.041,
+     "p_first_payout": 0.0414
+    },
+    "126": {
+     "net_mean": 38.358828952800124,
+     "net_se": 35.17354748539168,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.114,
+     "p_first_payout": 0.1223
+    },
+    "252": {
+     "net_mean": 844.1377174692826,
+     "net_se": 58.85121161374022,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.1395,
+     "p_first_payout": 0.1611
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.36506014369903933,
+    0.5320654577620522
+   ],
+   "p_eval_pass_per_attempt": 0.1942358924679099,
+   "scenario": {
+    "product": "FTMO-2STEP-GBP-140K",
+    "category": "two_step",
+    "firm": "FTMO",
+    "size": 140000.0,
+    "fee": 912.17,
+    "trades": "S1_full_minus_0.05R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-2STEP-GBP-140K",
+   "trades": "S1_full_without_best_5pct",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.1275584459037357,
+   "net": {
+    "mean": -895.5033898876231,
+    "se": 3.06531603419819
+   },
+   "net_median": -912.17,
+   "net_p10": -912.17,
+   "net_p90": -912.17,
+   "p_net_positive": {
+    "p": 0.0037,
+    "se": 0.0006071498991188255
+   },
+   "fees": {
+    "mean": 924.393078,
+    "se": 1.6626475272367784
+   },
+   "received": {
+    "mean": 28.889688112376817,
+    "se": 4.268125530458076
+   },
+   "refunds": {
+    "mean": 6.38519,
+    "se": 0.7605383967701341
+   },
+   "purchases": {
+    "mean": 1.0134,
+    "se": 0.0018227386641051322
+   },
+   "p_first_payout": {
+    "p": 0.007,
+    "se": 0.0008337265738837884
+   },
+   "payouts_received": {
+    "mean": 0.0145,
+    "se": 0.001977211657004292
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.0131,
+    "se": 0.0011370307823449636
+   },
+   "days_to_first_payout_mean": 97.3,
+   "days_to_first_payout_median": 85.5,
+   "p_exhausted": {
+    "p": 0.9915,
+    "se": 0.0009180277773575238
+   },
+   "active_end": {
+    "mean": 0.0084,
+    "se": 0.0009127032939188251
+   },
+   "cost_per_paid_payout": 63751.246758620684,
+   "checkpoints": {
+    "63": {
+     "net_mean": -907.0336337816369,
+     "net_se": 1.4441738479244344,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.0018,
+     "p_first_payout": 0.0018
+    },
+    "126": {
+     "net_mean": -894.2988831702141,
+     "net_se": 3.2233916103782536,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.0042,
+     "p_first_payout": 0.0053
+    },
+    "252": {
+     "net_mean": -895.5033898876231,
+     "net_se": 3.06531603419819,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.0037,
+     "p_first_payout": 0.007
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.056838365896980464,
+    0.22916666666666666
+   ],
+   "p_eval_pass_per_attempt": 0.013025458851391355,
+   "scenario": {
+    "product": "FTMO-2STEP-GBP-140K",
+    "category": "two_step",
+    "firm": "FTMO",
+    "size": 140000.0,
+    "fee": 912.17,
+    "trades": "S1_full_without_best_5pct",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-2STEP-GBP-140K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.012867707195213372,
+   "net": {
+    "mean": 1261.0744587447612,
+    "se": 65.48111780132534
+   },
+   "net_median": -912.17,
+   "net_p10": -912.17,
+   "net_p90": 6512.012950318202,
+   "p_net_positive": {
+    "p": 0.1643,
+    "se": 0.0037054758129017656
+   },
+   "fees": {
+    "mean": 1136.5638199999999,
+    "se": 6.1239772788049995
+   },
+   "received": {
+    "mean": 2397.638278744761,
+    "se": 68.05623585833544
+   },
+   "refunds": {
+    "mean": 182.34278299999997,
+    "se": 3.963049204239586
+   },
+   "purchases": {
+    "mean": 1.246,
+    "se": 0.0067136359218183
+   },
+   "p_first_payout": {
+    "p": 0.1856,
+    "se": 0.0038878353874617685
+   },
+   "payouts_received": {
+    "mean": 0.7351,
+    "se": 0.01948976100619009
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.2448,
+    "se": 0.0042996855698992685
+   },
+   "days_to_first_payout_mean": 102.39116379310344,
+   "days_to_first_payout_median": 90.0,
+   "p_exhausted": {
+    "p": 0.8082,
+    "se": 0.003937165985832956
+   },
+   "active_end": {
+    "mean": 0.1898,
+    "se": 0.003921623887293546
+   },
+   "cost_per_paid_payout": 1546.134974833356,
+   "checkpoints": {
+    "63": {
+     "net_mean": -644.4509170782309,
+     "net_se": 15.714785691530086,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.0488,
+     "p_first_payout": 0.049
+    },
+    "126": {
+     "net_mean": 179.19701380155493,
+     "net_se": 38.02144792911926,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.1253,
+     "p_first_payout": 0.1334
+    },
+    "252": {
+     "net_mean": 1261.0744587447612,
+     "net_se": 65.48111780132534,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.1643,
+     "p_first_payout": 0.1856
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.3906099518459069,
+    0.5559893158002877
+   ],
+   "p_eval_pass_per_attempt": 0.21717495987158908,
+   "scenario": {
+    "product": "FTMO-2STEP-GBP-140K",
+    "category": "two_step",
+    "firm": "FTMO",
+    "size": 140000.0,
+    "fee": 912.17,
+    "trades": "S1_ORB30_EOD_discovery",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-2STEP-GBP-140K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.07552424167936019,
+   "net": {
+    "mean": 9986.975472481268,
+    "se": 154.56657447597848
+   },
+   "net_median": -912.17,
+   "net_p10": -912.17,
+   "net_p90": 33915.563883514915,
+   "p_net_positive": {
+    "p": 0.4781,
+    "se": 0.004995201597533377
+   },
+   "fees": {
+    "mean": 1291.1766349999998,
+    "se": 6.495716610040685
+   },
+   "received": {
+    "mean": 11278.152107481268,
+    "se": 155.96027415986416
+   },
+   "refunds": {
+    "mean": 525.2274859999999,
+    "se": 5.811424614576281
+   },
+   "purchases": {
+    "mean": 1.4155,
+    "se": 0.007121168872075038
+   },
+   "p_first_payout": {
+    "p": 0.4953,
+    "se": 0.004999779095120103
+   },
+   "payouts_received": {
+    "mean": 3.1416,
+    "se": 0.04037992072552619
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.5629,
+    "se": 0.004960278117202704
+   },
+   "days_to_first_payout_mean": 96.8471633353523,
+   "days_to_first_payout_median": 87.0,
+   "p_exhausted": {
+    "p": 0.4971,
+    "se": 0.004999915899292707
+   },
+   "active_end": {
+    "mean": 0.4998,
+    "se": 0.005000249618731545
+   },
+   "cost_per_paid_payout": 410.9933266488413,
+   "checkpoints": {
+    "63": {
+     "net_mean": -18.99660056747881,
+     "net_se": 29.139251398607826,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.1359,
+     "p_first_payout": 0.1368
+    },
+    "126": {
+     "net_mean": 3406.3256724934436,
+     "net_se": 77.7469608905881,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.3668,
+     "p_first_payout": 0.3753
+    },
+    "252": {
+     "net_mean": 9986.975472481268,
+     "net_se": 154.56657447597848,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.4781,
+     "p_first_payout": 0.4953
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.6442953020134228,
+    0.7370614035087719
+   ],
+   "p_eval_pass_per_attempt": 0.4748851995761215,
+   "scenario": {
+    "product": "FTMO-2STEP-GBP-140K",
+    "category": "two_step",
+    "firm": "FTMO",
+    "size": 140000.0,
+    "fee": 912.17,
+    "trades": "S1_ORB30_EOD_holdout",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-2STEP-GBP-140K",
+   "trades": "S1_full_half_opportunities",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": 1343.1241563234698,
+    "se": 56.8162860408319
+   },
+   "net_median": -912.17,
+   "net_p10": -912.17,
+   "net_p90": 8160.536540817257,
+   "p_net_positive": {
+    "p": 0.2178,
+    "se": 0.004127507238031207
+   },
+   "fees": {
+    "mean": 980.5827499999998,
+    "se": 2.6591515374396506
+   },
+   "received": {
+    "mean": 2323.7069063234694,
+    "se": 57.40080001157783
+   },
+   "refunds": {
+    "mean": 210.07275099999998,
+    "se": 3.8644139698261126
+   },
+   "purchases": {
+    "mean": 1.075,
+    "se": 0.002915192932720491
+   },
+   "p_first_payout": {
+    "p": 0.2292,
+    "se": 0.004203181652034563
+   },
+   "payouts_received": {
+    "mean": 0.6571,
+    "se": 0.014599084640046197
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.3047,
+    "se": 0.004602802515859225
+   },
+   "days_to_first_payout_mean": 149.9847294938918,
+   "days_to_first_payout_median": 148.0,
+   "p_exhausted": {
+    "p": 0.5549,
+    "se": 0.004969768505675088
+   },
+   "active_end": {
+    "mean": 0.4441,
+    "se": 0.0049689020918911135
+   },
+   "cost_per_paid_payout": 1492.2884644650735,
+   "checkpoints": {
+    "63": {
+     "net_mean": -875.397734221844,
+     "net_se": 5.152472144742002,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.0085,
+     "p_first_payout": 0.0085
+    },
+    "126": {
+     "net_mean": -370.1379836807739,
+     "net_se": 22.95363091158155,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.0861,
+     "p_first_payout": 0.087
+    },
+    "252": {
+     "net_mean": 1343.1241563234698,
+     "net_se": 56.8162860408319,
+     "net_median": -912.17,
+     "net_p10": -912.17,
+     "p_positive": 0.2178,
+     "p_first_payout": 0.2292
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.48772093023255814,
+    0.5870684722487126
+   ],
+   "p_eval_pass_per_attempt": 0.28632558139534886,
+   "scenario": {
+    "product": "FTMO-2STEP-GBP-140K",
+    "category": "two_step",
+    "firm": "FTMO",
+    "size": 140000.0,
+    "fee": 912.17,
+    "trades": "S1_full_half_opportunities",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-20K",
+   "trades": "S1_ORB30_EOD_full",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": -386.5846609161167,
+    "se": 7.012209518702885
+   },
+   "net_median": -632.61,
+   "net_p10": -632.61,
+   "net_p90": 169.55999999999995,
+   "p_net_positive": {
+    "p": 0.13,
+    "se": 0.0033630343441600472
+   },
+   "fees": {
+    "mean": 1092.8970359999998,
+    "se": 8.178953494917836
+   },
+   "received": {
+    "mean": 706.3123750838832,
+    "se": 13.279590843295107
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.7276,
+    "se": 0.012928903265705309
+   },
+   "p_first_payout": {
+    "p": 0.2833,
+    "se": 0.004506008322229332
+   },
+   "payouts_received": {
+    "mean": 0.5283,
+    "se": 0.009949362290167048
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 1.0,
+    "se": 0.0
+   },
+   "days_to_first_payout_mean": 60.027532650900106,
+   "days_to_first_payout_median": 51.0,
+   "p_exhausted": {
+    "p": 0.8243,
+    "se": 0.0038056472511256213
+   },
+   "active_end": {
+    "mean": 0.1736,
+    "se": 0.0037878409119018438
+   },
+   "cost_per_paid_payout": 2068.70534923339,
+   "checkpoints": {
+    "63": {
+     "net_mean": -461.89558430411694,
+     "net_se": 4.350830930961985,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.1556,
+     "p_first_payout": 0.1737
+    },
+    "126": {
+     "net_mean": -388.3668024153651,
+     "net_se": 5.849895437832868,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.1829,
+     "p_first_payout": 0.263
+    },
+    "252": {
+     "net_mean": -386.5846609161167,
+     "net_se": 7.012209518702885,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.13,
+     "p_first_payout": 0.2833
+    }
+   },
+   "scenario": {
+    "product": "FTMO-INSTANT-GBP-20K",
+    "category": "instant",
+    "firm": "FTMO",
+    "size": 20000.0,
+    "fee": 632.61,
+    "trades": "S1_ORB30_EOD_full",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-20K",
+   "trades": "S1_full_minus_0.02R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.007940946858064778,
+   "net": {
+    "mean": -474.3290482207912,
+    "se": 5.492391717623446
+   },
+   "net_median": -632.61,
+   "net_p10": -632.61,
+   "net_p90": -463.0500000000002,
+   "p_net_positive": {
+    "p": 0.0838,
+    "se": 0.002770876395655353
+   },
+   "fees": {
+    "mean": 1010.4679530000001,
+    "se": 7.538616496223938
+   },
+   "received": {
+    "mean": 536.1389047792088,
+    "se": 11.360879863271455
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.5973,
+    "se": 0.01191668879123621
+   },
+   "p_first_payout": {
+    "p": 0.2342,
+    "se": 0.004234977685891627
+   },
+   "payouts_received": {
+    "mean": 0.4012,
+    "se": 0.008514170841045594
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 1.0,
+    "se": 0.0
+   },
+   "days_to_first_payout_mean": 59.14987190435525,
+   "days_to_first_payout_median": 51.0,
+   "p_exhausted": {
+    "p": 0.8759,
+    "se": 0.0032969560203314815
+   },
+   "active_end": {
+    "mean": 0.1218,
+    "se": 0.003270710282885884
+   },
+   "cost_per_paid_payout": 2518.6140403788636,
+   "checkpoints": {
+    "63": {
+     "net_mean": -493.514160063765,
+     "net_se": 3.971001439525713,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.1279,
+     "p_first_payout": 0.1446
+    },
+    "126": {
+     "net_mean": -452.6885946097063,
+     "net_se": 4.981759750906548,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.141,
+     "p_first_payout": 0.219
+    },
+    "252": {
+     "net_mean": -474.3290482207912,
+     "net_se": 5.492391717623446,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.0838,
+     "p_first_payout": 0.2342
+    }
+   },
+   "scenario": {
+    "product": "FTMO-INSTANT-GBP-20K",
+    "category": "instant",
+    "firm": "FTMO",
+    "size": 20000.0,
+    "fee": 632.61,
+    "trades": "S1_full_minus_0.02R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-20K",
+   "trades": "S1_full_minus_0.05R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.02205905314193523,
+   "net": {
+    "mean": -558.2270358657344,
+    "se": 3.5481146025592407
+   },
+   "net_median": -632.61,
+   "net_p10": -632.61,
+   "net_p90": -547.8299999999999,
+   "p_net_positive": {
+    "p": 0.0403,
+    "se": 0.0019666191802176648
+   },
+   "fees": {
+    "mean": 894.2574960000001,
+    "se": 6.410427021852073
+   },
+   "received": {
+    "mean": 336.03046013426564,
+    "se": 8.665310316048618
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.4136,
+    "se": 0.010133300172068215
+   },
+   "p_first_payout": {
+    "p": 0.1649,
+    "se": 0.003710902720363335
+   },
+   "payouts_received": {
+    "mean": 0.2516,
+    "se": 0.006492608058087258
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 1.0,
+    "se": 0.0
+   },
+   "days_to_first_payout_mean": 55.856276531231046,
+   "days_to_first_payout_median": 48.0,
+   "p_exhausted": {
+    "p": 0.9361,
+    "se": 0.002445747125113305
+   },
+   "active_end": {
+    "mean": 0.0637,
+    "se": 0.0024422996300102646
+   },
+   "cost_per_paid_payout": 3554.2825755166937,
+   "checkpoints": {
+    "63": {
+     "net_mean": -535.1454663098073,
+     "net_se": 3.275775223816776,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.0916,
+     "p_first_payout": 0.1089
+    },
+    "126": {
+     "net_mean": -524.5774981018435,
+     "net_se": 3.79878213782647,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.0874,
+     "p_first_payout": 0.1563
+    },
+    "252": {
+     "net_mean": -558.2270358657344,
+     "net_se": 3.5481146025592407,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.0403,
+     "p_first_payout": 0.1649
+    }
+   },
+   "scenario": {
+    "product": "FTMO-INSTANT-GBP-20K",
+    "category": "instant",
+    "firm": "FTMO",
+    "size": 20000.0,
+    "fee": 632.61,
+    "trades": "S1_full_minus_0.05R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-20K",
+   "trades": "S1_full_without_best_5pct",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.1275584459037357,
+   "net": {
+    "mean": -609.7911086458441,
+    "se": 1.7921539155576847
+   },
+   "net_median": -632.61,
+   "net_p10": -632.61,
+   "net_p90": -632.61,
+   "p_net_positive": {
+    "p": 0.0121,
+    "se": 0.001093324745901235
+   },
+   "fees": {
+    "mean": 834.539112,
+    "se": 5.997467237821481
+   },
+   "received": {
+    "mean": 224.74800335415583,
+    "se": 6.967613563427991
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.3192,
+    "se": 0.009480512855979957
+   },
+   "p_first_payout": {
+    "p": 0.1205,
+    "se": 0.003255453117463067
+   },
+   "payouts_received": {
+    "mean": 0.1735,
+    "se": 0.00537239809267022
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 1.0,
+    "se": 0.0
+   },
+   "days_to_first_payout_mean": 37.542738589211616,
+   "days_to_first_payout_median": 29.0,
+   "p_exhausted": {
+    "p": 0.9773,
+    "se": 0.0014894532553927314
+   },
+   "active_end": {
+    "mean": 0.0225,
+    "se": 0.0014831031520079613
+   },
+   "cost_per_paid_payout": 4810.023700288185,
+   "checkpoints": {
+    "63": {
+     "net_mean": -553.0455290142473,
+     "net_se": 2.99542882413199,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.0705,
+     "p_first_payout": 0.1026
+    },
+    "126": {
+     "net_mean": -582.421535390039,
+     "net_se": 2.58484365939492,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.0375,
+     "p_first_payout": 0.1191
+    },
+    "252": {
+     "net_mean": -609.7911086458441,
+     "net_se": 1.7921539155576847,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.0121,
+     "p_first_payout": 0.1205
+    }
+   },
+   "scenario": {
+    "product": "FTMO-INSTANT-GBP-20K",
+    "category": "instant",
+    "firm": "FTMO",
+    "size": 20000.0,
+    "fee": 632.61,
+    "trades": "S1_full_without_best_5pct",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-20K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.012867707195213372,
+   "net": {
+    "mean": -544.5027385491613,
+    "se": 3.7695749647536423
+   },
+   "net_median": -632.61,
+   "net_p10": -632.61,
+   "net_p90": -547.8299999999999,
+   "p_net_positive": {
+    "p": 0.0508,
+    "se": 0.0021958907076628383
+   },
+   "fees": {
+    "mean": 926.963433,
+    "se": 6.77723062158595
+   },
+   "received": {
+    "mean": 382.4606944508386,
+    "se": 9.205551546716213
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.4653,
+    "se": 0.010713125972693995
+   },
+   "p_first_payout": {
+    "p": 0.1857,
+    "se": 0.003888643851010272
+   },
+   "payouts_received": {
+    "mean": 0.2874,
+    "se": 0.006927115019418201
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 1.0,
+    "se": 0.0
+   },
+   "days_to_first_payout_mean": 53.38287560581583,
+   "days_to_first_payout_median": 43.0,
+   "p_exhausted": {
+    "p": 0.9199,
+    "se": 0.0027144795081193735
+   },
+   "active_end": {
+    "mean": 0.0789,
+    "se": 0.0026959610198558246
+   },
+   "cost_per_paid_payout": 3225.3424947807935,
+   "checkpoints": {
+    "63": {
+     "net_mean": -514.1034551512389,
+     "net_se": 3.607130927267747,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.11,
+     "p_first_payout": 0.1307
+    },
+    "126": {
+     "net_mean": -509.419846343988,
+     "net_se": 4.083620166494286,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.0984,
+     "p_first_payout": 0.1746
+    },
+    "252": {
+     "net_mean": -544.5027385491613,
+     "net_se": 3.7695749647536423,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.0508,
+     "p_first_payout": 0.1857
+    }
+   },
+   "scenario": {
+    "product": "FTMO-INSTANT-GBP-20K",
+    "category": "instant",
+    "firm": "FTMO",
+    "size": 20000.0,
+    "fee": 632.61,
+    "trades": "S1_ORB30_EOD_discovery",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-20K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.07552424167936019,
+   "net": {
+    "mean": -83.95935299608394,
+    "se": 10.87544482972408
+   },
+   "net_median": -632.61,
+   "net_p10": -632.61,
+   "net_p90": 1519.56,
+   "p_net_positive": {
+    "p": 0.2582,
+    "se": 0.004376445589745176
+   },
+   "fees": {
+    "mean": 1260.15912,
+    "se": 8.746796234669905
+   },
+   "received": {
+    "mean": 1176.1997670039161,
+    "se": 17.00809219421278
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.992,
+    "se": 0.013826522240669459
+   },
+   "p_first_payout": {
+    "p": 0.4057,
+    "se": 0.004910269951845825
+   },
+   "payouts_received": {
+    "mean": 0.8795,
+    "se": 0.012744968357035735
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 1.0,
+    "se": 0.0
+   },
+   "days_to_first_payout_mean": 63.7384767069263,
+   "days_to_first_payout_median": 55.0,
+   "p_exhausted": {
+    "p": 0.687,
+    "se": 0.004637143517295965
+   },
+   "active_end": {
+    "mean": 0.3088,
+    "se": 0.004620215432105294
+   },
+   "cost_per_paid_payout": 1432.813098351336,
+   "checkpoints": {
+    "63": {
+     "net_mean": -379.23144643378856,
+     "net_se": 5.3641440254528945,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.217,
+     "p_first_payout": 0.233
+    },
+    "126": {
+     "net_mean": -217.64978189158217,
+     "net_se": 7.603411685356104,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.2936,
+     "p_first_payout": 0.3725
+    },
+    "252": {
+     "net_mean": -83.95935299608394,
+     "net_se": 10.87544482972408,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.2582,
+     "p_first_payout": 0.4057
+    }
+   },
+   "scenario": {
+    "product": "FTMO-INSTANT-GBP-20K",
+    "category": "instant",
+    "firm": "FTMO",
+    "size": 20000.0,
+    "fee": 632.61,
+    "trades": "S1_ORB30_EOD_holdout",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-20K",
+   "trades": "S1_full_half_opportunities",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": -385.08029356795305,
+    "se": 5.973518395255033
+   },
+   "net_median": -632.61,
+   "net_p10": -632.61,
+   "net_p90": 169.55999999999995,
+   "p_net_positive": {
+    "p": 0.1846,
+    "se": 0.003879727310005176
+   },
+   "fees": {
+    "mean": 872.812017,
+    "se": 4.7575656530146215
+   },
+   "received": {
+    "mean": 487.7317234320469,
+    "se": 9.041110855585346
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.3797,
+    "se": 0.007520535010535119
+   },
+   "p_first_payout": {
+    "p": 0.2697,
+    "se": 0.004438039094014383
+   },
+   "payouts_received": {
+    "mean": 0.365,
+    "se": 0.00677510813264415
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 1.0,
+    "se": 0.0
+   },
+   "days_to_first_payout_mean": 101.58991472005933,
+   "days_to_first_payout_median": 92.0,
+   "p_exhausted": {
+    "p": 0.7009,
+    "se": 0.004578637242673851
+   },
+   "active_end": {
+    "mean": 0.2973,
+    "se": 0.0045709255447921706
+   },
+   "cost_per_paid_payout": 2391.2658,
+   "checkpoints": {
+    "63": {
+     "net_mean": -535.9053999840977,
+     "net_se": 3.2682482779928814,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.0863,
+     "p_first_payout": 0.0917
+    },
+    "126": {
+     "net_mean": -446.3211830578027,
+     "net_se": 4.646472505300298,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.1622,
+     "p_first_payout": 0.1852
+    },
+    "252": {
+     "net_mean": -385.08029356795305,
+     "net_se": 5.973518395255033,
+     "net_median": -632.61,
+     "net_p10": -632.61,
+     "p_positive": 0.1846,
+     "p_first_payout": 0.2697
+    }
+   },
+   "scenario": {
+    "product": "FTMO-INSTANT-GBP-20K",
+    "category": "instant",
+    "firm": "FTMO",
+    "size": 20000.0,
+    "fee": 632.61,
+    "trades": "S1_full_half_opportunities",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-70K",
+   "trades": "S1_ORB30_EOD_full",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": 2160.102740505466,
+    "se": 52.85718547114875
+   },
+   "net_median": -842.92,
+   "net_p10": -842.92,
+   "net_p90": 9028.54,
+   "p_net_positive": {
+    "p": 0.3572,
+    "se": 0.004791744567482704
+   },
+   "fees": {
+    "mean": 1009.2281159999998,
+    "se": 3.7766464489370826
+   },
+   "received": {
+    "mean": 3169.3308565054663,
+    "se": 53.79250993322534
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 2.3946,
+    "se": 0.00896086567868145
+   },
+   "p_first_payout": {
+    "p": 0.3582,
+    "se": 0.004794713338667912
+   },
+   "payouts_received": {
+    "mean": 0.7402,
+    "se": 0.012376013597732393
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.6455,
+    "se": 0.00478361526462988
+   },
+   "days_to_first_payout_mean": 102.68285873813512,
+   "days_to_first_payout_median": 95.0,
+   "p_exhausted": {
+    "p": 0.6205,
+    "se": 0.004852625577973228
+   },
+   "active_end": {
+    "mean": 0.3758,
+    "se": 0.004843529908878217
+   },
+   "cost_per_paid_payout": 1363.4532774925694,
+   "checkpoints": {
+    "63": {
+     "net_mean": -213.69945667495793,
+     "net_se": 15.073524832190005,
+     "net_median": -421.46,
+     "net_p10": -842.92,
+     "p_positive": 0.0907,
+     "p_first_payout": 0.0907
+    },
+    "126": {
+     "net_mean": 758.4542569828935,
+     "net_se": 31.466046300623574,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.2533,
+     "p_first_payout": 0.2533
+    },
+    "252": {
+     "net_mean": 2160.102740505466,
+     "net_se": 52.85718547114875,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.3572,
+     "p_first_payout": 0.3582
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.3712937442579136
+   ],
+   "p_eval_pass_per_attempt": 0.3712937442579136,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-70K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 70000.0,
+    "fee": 421.46,
+    "trades": "S1_ORB30_EOD_full",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-70K",
+   "trades": "S1_full_minus_0.02R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.007940946858064778,
+   "net": {
+    "mean": 1295.1820109214125,
+    "se": 44.15263804248919
+   },
+   "net_median": -842.92,
+   "net_p10": -842.92,
+   "net_p90": 7623.996673088163,
+   "p_net_positive": {
+    "p": 0.284,
+    "se": 0.004509368026675135
+   },
+   "fees": {
+    "mean": 1006.6150640000001,
+    "se": 3.8637320684728236
+   },
+   "received": {
+    "mean": 2301.797074921413,
+    "se": 45.472861215569154
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 2.3884,
+    "se": 0.009167494112069529
+   },
+   "p_first_payout": {
+    "p": 0.285,
+    "se": 0.004514144437210666
+   },
+   "payouts_received": {
+    "mean": 0.5389,
+    "se": 0.01046611833314034
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.5754,
+    "se": 0.004942821461473194
+   },
+   "days_to_first_payout_mean": 101.5578947368421,
+   "days_to_first_payout_median": 94.0,
+   "p_exhausted": {
+    "p": 0.6993,
+    "se": 0.004585624384966566
+   },
+   "active_end": {
+    "mean": 0.2973,
+    "se": 0.0045709255447921706
+   },
+   "cost_per_paid_payout": 1867.9069660419375,
+   "checkpoints": {
+    "63": {
+     "net_mean": -329.6684857987809,
+     "net_se": 13.311144017281825,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.0713,
+     "p_first_payout": 0.0713
+    },
+    "126": {
+     "net_mean": 378.93189013021373,
+     "net_se": 27.296115195906836,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.2034,
+     "p_first_payout": 0.2034
+    },
+    "252": {
+     "net_mean": 1295.1820109214125,
+     "net_se": 44.15263804248919,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.284,
+     "p_first_payout": 0.285
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.3212610952939206
+   ],
+   "p_eval_pass_per_attempt": 0.3212610952939206,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-70K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 70000.0,
+    "fee": 421.46,
+    "trades": "S1_full_minus_0.02R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-70K",
+   "trades": "S1_full_minus_0.05R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.02205905314193523,
+   "net": {
+    "mean": 411.41246964271113,
+    "se": 32.733748909933595
+   },
+   "net_median": -842.92,
+   "net_p10": -842.92,
+   "net_p90": 3460.62,
+   "p_net_positive": {
+    "p": 0.1881,
+    "se": 0.003907920035005835
+   },
+   "fees": {
+    "mean": 980.4002520000001,
+    "se": 3.755189554535522
+   },
+   "received": {
+    "mean": 1391.812721642711,
+    "se": 34.504064650966505
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 2.3262,
+    "se": 0.008909954810742474
+   },
+   "p_first_payout": {
+    "p": 0.1896,
+    "se": 0.003919844894890613
+   },
+   "payouts_received": {
+    "mean": 0.3267,
+    "se": 0.007987683726158098
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.4643,
+    "se": 0.004987238815216292
+   },
+   "days_to_first_payout_mean": 99.57753164556962,
+   "days_to_first_payout_median": 91.0,
+   "p_exhausted": {
+    "p": 0.8003,
+    "se": 0.003997748241197787
+   },
+   "active_end": {
+    "mean": 0.1968,
+    "se": 0.003975997592515062
+   },
+   "cost_per_paid_payout": 3000.919044995409,
+   "checkpoints": {
+    "63": {
+     "net_mean": -468.13530210034924,
+     "net_se": 11.148766914294042,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.0497,
+     "p_first_payout": 0.0497
+    },
+    "126": {
+     "net_mean": -40.118963147595196,
+     "net_se": 22.215271548291142,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.1392,
+     "p_first_payout": 0.1392
+    },
+    "252": {
+     "net_mean": 411.41246964271113,
+     "net_se": 32.733748909933595,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.1881,
+     "p_first_payout": 0.1896
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.25423437365660734
+   ],
+   "p_eval_pass_per_attempt": 0.25423437365660734,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-70K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 70000.0,
+    "fee": 421.46,
+    "trades": "S1_full_minus_0.05R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-70K",
+   "trades": "S1_full_without_best_5pct",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.1275584459037357,
+   "net": {
+    "mean": -750.3764586321672,
+    "se": 7.107012039487058
+   },
+   "net_median": -842.92,
+   "net_p10": -842.92,
+   "net_p90": -842.92,
+   "p_net_positive": {
+    "p": 0.0254,
+    "se": 0.0015733670900333462
+   },
+   "fees": {
+    "mean": 871.9164480000001,
+    "se": 2.0242791321363787
+   },
+   "received": {
+    "mean": 121.53998936783266,
+    "se": 8.25668159531306
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 2.0688,
+    "se": 0.004803016020823753
+   },
+   "p_first_payout": {
+    "p": 0.0279,
+    "se": 0.0016468633823119633
+   },
+   "payouts_received": {
+    "mean": 0.04,
+    "se": 0.002683415747141542
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.1043,
+    "se": 0.00305649325207827
+   },
+   "days_to_first_payout_mean": 95.97849462365592,
+   "days_to_first_payout_median": 87.0,
+   "p_exhausted": {
+    "p": 0.9689,
+    "se": 0.0017358798921584414
+   },
+   "active_end": {
+    "mean": 0.0306,
+    "se": 0.0017223996824391853
+   },
+   "cost_per_paid_payout": 21797.911200000002,
+   "checkpoints": {
+    "63": {
+     "net_mean": -728.7763882533445,
+     "net_se": 3.350174663830891,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.007,
+     "p_first_payout": 0.007
+    },
+    "126": {
+     "net_mean": -752.9753127867283,
+     "net_se": 6.225911509030595,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.0214,
+     "p_first_payout": 0.0215
+    },
+    "252": {
+     "net_mean": -750.3764586321672,
+     "net_se": 7.107012039487058,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.0254,
+     "p_first_payout": 0.0279
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.052880897138437744
+   ],
+   "p_eval_pass_per_attempt": 0.052880897138437744,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-70K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 70000.0,
+    "fee": 421.46,
+    "trades": "S1_full_without_best_5pct",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-70K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.012867707195213372,
+   "net": {
+    "mean": 487.1547028730442,
+    "se": 33.248461917599435
+   },
+   "net_median": -842.92,
+   "net_p10": -842.92,
+   "net_p90": 3882.08,
+   "p_net_positive": {
+    "p": 0.2011,
+    "se": 0.004008226415760467
+   },
+   "fees": {
+    "mean": 972.181782,
+    "se": 3.6081219912653766
+   },
+   "received": {
+    "mean": 1459.3364848730441,
+    "se": 34.798572337276184
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 2.3067,
+    "se": 0.008561006955026283
+   },
+   "p_first_payout": {
+    "p": 0.2023,
+    "se": 0.004017147122025779
+   },
+   "payouts_received": {
+    "mean": 0.3449,
+    "se": 0.00810931409537883
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.4836,
+    "se": 0.0049973096762157936
+   },
+   "days_to_first_payout_mean": 104.14236282748394,
+   "days_to_first_payout_median": 98.0,
+   "p_exhausted": {
+    "p": 0.7825,
+    "se": 0.004125454520413478
+   },
+   "active_end": {
+    "mean": 0.214,
+    "se": 0.004101473175362826
+   },
+   "cost_per_paid_payout": 2818.735233400986,
+   "checkpoints": {
+    "63": {
+     "net_mean": -473.1385760867706,
+     "net_se": 10.70785835175818,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.0459,
+     "p_first_payout": 0.0459
+    },
+    "126": {
+     "net_mean": -29.383966530236847,
+     "net_se": 22.196664906849463,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.1407,
+     "p_first_payout": 0.1407
+    },
+    "252": {
+     "net_mean": 487.1547028730442,
+     "net_se": 33.248461917599435,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.2011,
+     "p_first_payout": 0.2023
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.2638401179173711
+   ],
+   "p_eval_pass_per_attempt": 0.2638401179173711,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-70K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 70000.0,
+    "fee": 421.46,
+    "trades": "S1_ORB30_EOD_discovery",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-70K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.07552424167936019,
+   "net": {
+    "mean": 5044.642989861699,
+    "se": 73.45142395266403
+   },
+   "net_median": 2617.7000000000003,
+   "net_p10": -842.92,
+   "net_p90": 16299.55610954381,
+   "p_net_positive": {
+    "p": 0.5481,
+    "se": 0.004976810122960289
+   },
+   "fees": {
+    "mean": 999.576682,
+    "se": 3.692566588470425
+   },
+   "received": {
+    "mean": 6044.219671861699,
+    "se": 73.4816377926278
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 2.3717,
+    "se": 0.008761369023087422
+   },
+   "p_first_payout": {
+    "p": 0.5484,
+    "se": 0.004976519265510785
+   },
+   "payouts_received": {
+    "mean": 1.3814,
+    "se": 0.016547531117318014
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.7959,
+    "se": 0.004030424171225654
+   },
+   "days_to_first_payout_mean": 103.11779722830052,
+   "days_to_first_payout_median": 94.0,
+   "p_exhausted": {
+    "p": 0.4286,
+    "se": 0.004948757823939256
+   },
+   "active_end": {
+    "mean": 0.5664,
+    "se": 0.004955962081777421
+   },
+   "cost_per_paid_payout": 723.5968452294774,
+   "checkpoints": {
+    "63": {
+     "net_mean": 76.81114144338915,
+     "net_se": 18.91823602991652,
+     "net_median": -421.46,
+     "net_p10": -842.92,
+     "p_positive": 0.1401,
+     "p_first_payout": 0.1401
+    },
+    "126": {
+     "net_mean": 1866.970941200518,
+     "net_se": 40.62404469120303,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.3883,
+     "p_first_payout": 0.3884
+    },
+    "252": {
+     "net_mean": 5044.642989861699,
+     "net_se": 73.45142395266403,
+     "net_median": 2617.7000000000003,
+     "net_p10": -842.92,
+     "p_positive": 0.5481,
+     "p_first_payout": 0.5484
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.49264240839903867
+   ],
+   "p_eval_pass_per_attempt": 0.49264240839903867,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-70K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 70000.0,
+    "fee": 421.46,
+    "trades": "S1_ORB30_EOD_holdout",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-70K",
+   "trades": "S1_full_half_opportunities",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": 781.9988973591509,
+    "se": 32.21475482938194
+   },
+   "net_median": -842.92,
+   "net_p10": -842.92,
+   "net_p90": 4303.54,
+   "p_net_positive": {
+    "p": 0.2536,
+    "se": 0.00435071304500768
+   },
+   "fees": {
+    "mean": 786.612944,
+    "se": 1.9146147909992433
+   },
+   "received": {
+    "mean": 1568.611841359151,
+    "se": 31.775635648118364
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.8664,
+    "se": 0.004542814955154092
+   },
+   "p_first_payout": {
+    "p": 0.2536,
+    "se": 0.00435071304500768
+   },
+   "payouts_received": {
+    "mean": 0.3729,
+    "se": 0.007465261684174328
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.5862,
+    "se": 0.0049251351250498695
+   },
+   "days_to_first_payout_mean": 151.87066246056781,
+   "days_to_first_payout_median": 152.0,
+   "p_exhausted": {
+    "p": 0.3953,
+    "se": 0.00488915033518095
+   },
+   "active_end": {
+    "mean": 0.6023,
+    "se": 0.004894473065270527
+   },
+   "cost_per_paid_payout": 2109.447422901582,
+   "checkpoints": {
+    "63": {
+     "net_mean": -456.00568711333705,
+     "net_se": 5.379631181958899,
+     "net_median": -421.46,
+     "net_p10": -842.92,
+     "p_positive": 0.0144,
+     "p_first_payout": 0.0144
+    },
+    "126": {
+     "net_mean": -222.2783904729438,
+     "net_se": 15.00374871643348,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.089,
+     "p_first_payout": 0.089
+    },
+    "252": {
+     "net_mean": 781.9988973591509,
+     "net_se": 32.21475482938194,
+     "net_median": -842.92,
+     "net_p10": -842.92,
+     "p_positive": 0.2536,
+     "p_first_payout": 0.2536
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.3437633947706815
+   ],
+   "p_eval_pass_per_attempt": 0.3437633947706815,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-70K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 70000.0,
+    "fee": 421.46,
+    "trades": "S1_full_half_opportunities",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-35K",
+   "trades": "S1_ORB30_EOD_full",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": 1112.7167748854679,
+    "se": 27.950050360684564
+   },
+   "net_median": -808.29,
+   "net_p10": -808.29,
+   "net_p90": 5252.312085394874,
+   "p_net_positive": {
+    "p": 0.4574,
+    "se": 0.004981819346383407
+   },
+   "fees": {
+    "mean": 833.562534,
+    "se": 2.2248291301989336
+   },
+   "received": {
+    "mean": 1946.2793088854678,
+    "se": 27.63773519862241
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 3.0938,
+    "se": 0.008257540475073056
+   },
+   "p_first_payout": {
+    "p": 0.4618,
+    "se": 0.004985386243813011
+   },
+   "payouts_received": {
+    "mean": 0.9093,
+    "se": 0.012703680149820165
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.7871,
+    "se": 0.00409357533215159
+   },
+   "days_to_first_payout_mean": 119.03876136855781,
+   "days_to_first_payout_median": 112.0,
+   "p_exhausted": {
+    "p": 0.4436,
+    "se": 0.004968088566038251
+   },
+   "active_end": {
+    "mean": 0.5503,
+    "se": 0.004974883510856778
+   },
+   "cost_per_paid_payout": 916.7079445727483,
+   "checkpoints": {
+    "63": {
+     "net_mean": -219.43876033747895,
+     "net_se": 7.792940773631635,
+     "net_median": -269.43,
+     "net_p10": -538.86,
+     "p_positive": 0.0907,
+     "p_first_payout": 0.0907
+    },
+    "126": {
+     "net_mean": 195.5231265232365,
+     "net_se": 16.485868395631215,
+     "net_median": -538.86,
+     "net_p10": -808.29,
+     "p_positive": 0.2671,
+     "p_first_payout": 0.2672
+    },
+    "252": {
+     "net_mean": 1112.7167748854679,
+     "net_se": 27.950050360684564,
+     "net_median": -808.29,
+     "net_p10": -808.29,
+     "p_positive": 0.4574,
+     "p_first_payout": 0.4618
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.3691576701790678
+   ],
+   "p_eval_pass_per_attempt": 0.3691576701790678,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-35K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 35000.0,
+    "fee": 269.43,
+    "trades": "S1_ORB30_EOD_full",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-35K",
+   "trades": "S1_full_minus_0.02R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.007940946858064778,
+   "net": {
+    "mean": 601.61110552928,
+    "se": 23.927749472022143
+   },
+   "net_median": -808.29,
+   "net_p10": -808.29,
+   "net_p90": 3916.71,
+   "p_net_positive": {
+    "p": 0.3697,
+    "se": 0.004827234301336533
+   },
+   "fees": {
+    "mean": 854.6050169999999,
+    "se": 2.1712369429604452
+   },
+   "received": {
+    "mean": 1456.21612252928,
+    "se": 23.924522050312888
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 3.1719,
+    "se": 0.008058630972647607
+   },
+   "p_first_payout": {
+    "p": 0.3758,
+    "se": 0.0048432877263280575
+   },
+   "payouts_received": {
+    "mean": 0.6836,
+    "se": 0.011028203213879071
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.7197,
+    "se": 0.004491457558521509
+   },
+   "days_to_first_payout_mean": 118.39302820649282,
+   "days_to_first_payout_median": 112.0,
+   "p_exhausted": {
+    "p": 0.5408,
+    "se": 0.004983325797095751
+   },
+   "active_end": {
+    "mean": 0.4542,
+    "se": 0.004979228381137699
+   },
+   "cost_per_paid_payout": 1250.1536234640137,
+   "checkpoints": {
+    "63": {
+     "net_mean": -287.84044689939043,
+     "net_se": 6.951235089859349,
+     "net_median": -538.86,
+     "net_p10": -808.29,
+     "p_positive": 0.0713,
+     "p_first_payout": 0.0713
+    },
+    "126": {
+     "net_mean": -12.979718910871538,
+     "net_se": 14.482038389001326,
+     "net_median": -538.86,
+     "net_p10": -808.29,
+     "p_positive": 0.2191,
+     "p_first_payout": 0.2193
+    },
+    "252": {
+     "net_mean": 601.61110552928,
+     "net_se": 23.927749472022143,
+     "net_median": -808.29,
+     "net_p10": -808.29,
+     "p_positive": 0.3697,
+     "p_first_payout": 0.3758
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.32015511207793435
+   ],
+   "p_eval_pass_per_attempt": 0.32015511207793435,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-35K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 35000.0,
+    "fee": 269.43,
+    "trades": "S1_full_minus_0.02R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-35K",
+   "trades": "S1_full_minus_0.05R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.02205905314193523,
+   "net": {
+    "mean": 38.6090403803384,
+    "se": 18.22408116306718
+   },
+   "net_median": -808.29,
+   "net_p10": -808.29,
+   "net_p90": 2488.6769529568514,
+   "p_net_positive": {
+    "p": 0.2492,
+    "se": 0.0043254983527912716
+   },
+   "fees": {
+    "mean": 864.520041,
+    "se": 2.0691860728149187
+   },
+   "received": {
+    "mean": 903.1290813803386,
+    "se": 18.642197356370513
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 3.2087,
+    "se": 0.007679865170229442
+   },
+   "p_first_payout": {
+    "p": 0.2563,
+    "se": 0.0043658940665114625
+   },
+   "payouts_received": {
+    "mean": 0.4254,
+    "se": 0.008634288569066324
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.6047,
+    "se": 0.00488915033518095
+   },
+   "days_to_first_payout_mean": 116.42021069059696,
+   "days_to_first_payout_median": 110.0,
+   "p_exhausted": {
+    "p": 0.681,
+    "se": 0.004660890472860309
+   },
+   "active_end": {
+    "mean": 0.3149,
+    "se": 0.004644992636771297
+   },
+   "cost_per_paid_payout": 2032.2520944992948,
+   "checkpoints": {
+    "63": {
+     "net_mean": -375.7109550501746,
+     "net_se": 5.9323227592126955,
+     "net_median": -538.86,
+     "net_p10": -808.29,
+     "p_positive": 0.0497,
+     "p_first_payout": 0.0497
+    },
+    "126": {
+     "net_mean": -261.81777515269465,
+     "net_se": 12.003012270425952,
+     "net_median": -808.29,
+     "net_p10": -808.29,
+     "p_positive": 0.1529,
+     "p_first_payout": 0.1531
+    },
+    "252": {
+     "net_mean": 38.6090403803384,
+     "net_se": 18.22408116306718,
+     "net_median": -808.29,
+     "net_p10": -808.29,
+     "p_positive": 0.2492,
+     "p_first_payout": 0.2563
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.2509115841306448
+   ],
+   "p_eval_pass_per_attempt": 0.2509115841306448,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-35K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 35000.0,
+    "fee": 269.43,
+    "trades": "S1_full_minus_0.05R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-35K",
+   "trades": "S1_full_without_best_5pct",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.1275584459037357,
+   "net": {
+    "mean": -743.4899584290963,
+    "se": 4.012249599668603
+   },
+   "net_median": -808.29,
+   "net_p10": -808.29,
+   "net_p90": -808.29,
+   "p_net_positive": {
+    "p": 0.0309,
+    "se": 0.0017304678558124102
+   },
+   "fees": {
+    "mean": 823.1625359999999,
+    "se": 1.1244317423459684
+   },
+   "received": {
+    "mean": 79.67257757090377,
+    "se": 4.480484138804141
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 3.0552,
+    "se": 0.004173372461663394
+   },
+   "p_first_payout": {
+    "p": 0.0394,
+    "se": 0.0019454469923387786
+   },
+   "payouts_received": {
+    "mean": 0.053,
+    "se": 0.0029359771791006174
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.1527,
+    "se": 0.0035969808172966393
+   },
+   "days_to_first_payout_mean": 117.64213197969544,
+   "days_to_first_payout_median": 110.0,
+   "p_exhausted": {
+    "p": 0.9365,
+    "se": 0.0024386010333795893
+   },
+   "active_end": {
+    "mean": 0.0632,
+    "se": 0.002433345046805258
+   },
+   "cost_per_paid_payout": 15531.368603773584,
+   "checkpoints": {
+    "63": {
+     "net_mean": -540.2872911266722,
+     "net_se": 2.402847925583521,
+     "net_median": -538.86,
+     "net_p10": -808.29,
+     "p_positive": 0.007,
+     "p_first_payout": 0.007
+    },
+    "126": {
+     "net_mean": -710.6218087734932,
+     "net_se": 3.36975868798078,
+     "net_median": -808.29,
+     "net_p10": -808.29,
+     "p_positive": 0.0229,
+     "p_first_payout": 0.0232
+    },
+    "252": {
+     "net_mean": -743.4899584290963,
+     "net_se": 4.012249599668603,
+     "net_median": -808.29,
+     "net_p10": -808.29,
+     "p_positive": 0.0309,
+     "p_first_payout": 0.0394
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.05358078030898141
+   ],
+   "p_eval_pass_per_attempt": 0.05358078030898141,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-35K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 35000.0,
+    "fee": 269.43,
+    "trades": "S1_full_without_best_5pct",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-35K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.012867707195213372,
+   "net": {
+    "mean": 85.86255132646316,
+    "se": 18.476318906719396
+   },
+   "net_median": -808.29,
+   "net_p10": -808.29,
+   "net_p90": 2700.434505111218,
+   "p_net_positive": {
+    "p": 0.2635,
+    "se": 0.0044053121342306715
+   },
+   "fees": {
+    "mean": 851.8298879999999,
+    "se": 2.004567880551198
+   },
+   "received": {
+    "mean": 937.6924393264633,
+    "se": 18.7224848762797
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 3.1616,
+    "se": 0.007440032218205831
+   },
+   "p_first_payout": {
+    "p": 0.2707,
+    "se": 0.004443214039408861
+   },
+   "payouts_received": {
+    "mean": 0.4444,
+    "se": 0.00872688259620724
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.6193,
+    "se": 0.004855589665529821
+   },
+   "days_to_first_payout_mean": 120.57443664573329,
+   "days_to_first_payout_median": 116.0,
+   "p_exhausted": {
+    "p": 0.6466,
+    "se": 0.004780255641699511
+   },
+   "active_end": {
+    "mean": 0.3488,
+    "se": 0.0047661438934175375
+   },
+   "cost_per_paid_payout": 1916.808928892889,
+   "checkpoints": {
+    "63": {
+     "net_mean": -367.78783694635473,
+     "net_se": 5.682001331972149,
+     "net_median": -538.86,
+     "net_p10": -808.29,
+     "p_positive": 0.046,
+     "p_first_payout": 0.046
+    },
+    "126": {
+     "net_mean": -246.48708533659126,
+     "net_se": 11.88823003963873,
+     "net_median": -808.29,
+     "net_p10": -808.29,
+     "p_positive": 0.1528,
+     "p_first_payout": 0.1528
+    },
+    "252": {
+     "net_mean": 85.86255132646316,
+     "net_se": 18.476318906719396,
+     "net_median": -808.29,
+     "net_p10": -808.29,
+     "p_positive": 0.2635,
+     "p_first_payout": 0.2707
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.2600265688259109
+   ],
+   "p_eval_pass_per_attempt": 0.2600265688259109,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-35K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 35000.0,
+    "fee": 269.43,
+    "trades": "S1_ORB30_EOD_discovery",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-35K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.07552424167936019,
+   "net": {
+    "mean": 2715.9292885666905,
+    "se": 36.97339375981348
+   },
+   "net_median": 1554.21,
+   "net_p10": -808.29,
+   "net_p90": 8216.66191851391,
+   "p_net_positive": {
+    "p": 0.6614,
+    "se": 0.004732335998214835
+   },
+   "fees": {
+    "mean": 772.967727,
+    "se": 2.448102346072164
+   },
+   "received": {
+    "mean": 3488.8970155666902,
+    "se": 36.079649039227334
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 2.8689,
+    "se": 0.009086227762580869
+   },
+   "p_first_payout": {
+    "p": 0.6651,
+    "se": 0.004719554957832359
+   },
+   "payouts_received": {
+    "mean": 1.5992,
+    "se": 0.016226591331102866
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.9075,
+    "se": 0.0028973047820345034
+   },
+   "days_to_first_payout_mean": 115.70455570590889,
+   "days_to_first_payout_median": 108.0,
+   "p_exhausted": {
+    "p": 0.2494,
+    "se": 0.004326657370303315
+   },
+   "active_end": {
+    "mean": 0.7443,
+    "se": 0.004362757656051565
+   },
+   "cost_per_paid_payout": 483.3465026263131,
+   "checkpoints": {
+    "63": {
+     "net_mean": -59.14134414289475,
+     "net_se": 9.653192025543625,
+     "net_median": -269.43,
+     "net_p10": -538.86,
+     "p_positive": 0.1401,
+     "p_first_payout": 0.1402
+    },
+    "126": {
+     "net_mean": 798.1805771262394,
+     "net_se": 20.913395738426985,
+     "net_median": -538.86,
+     "net_p10": -808.29,
+     "p_positive": 0.4035,
+     "p_first_payout": 0.4039
+    },
+    "252": {
+     "net_mean": 2715.9292885666905,
+     "net_se": 36.97339375981348,
+     "net_median": 1554.21,
+     "net_p10": -808.29,
+     "p_positive": 0.6614,
+     "p_first_payout": 0.6651
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.4905015859737181
+   ],
+   "p_eval_pass_per_attempt": 0.4905015859737181,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-35K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 35000.0,
+    "fee": 269.43,
+    "trades": "S1_ORB30_EOD_holdout",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-35K",
+   "trades": "S1_full_half_opportunities",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": 217.92399921568804,
+    "se": 16.856244427559083
+   },
+   "net_median": -538.86,
+   "net_p10": -808.29,
+   "net_p90": 2093.07,
+   "p_net_positive": {
+    "p": 0.2716,
+    "se": 0.004447847119674866
+   },
+   "fees": {
+    "mean": 609.612318,
+    "se": 2.010996623379714
+   },
+   "received": {
+    "mean": 827.536317215688,
+    "se": 16.049910089103054
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 2.2626,
+    "se": 0.007463892749061776
+   },
+   "p_first_payout": {
+    "p": 0.272,
+    "se": 0.004449898875255482
+   },
+   "payouts_received": {
+    "mean": 0.3946,
+    "se": 0.0075521379409242695
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.6485,
+    "se": 0.00477438739525816
+   },
+   "days_to_first_payout_mean": 155.90110294117648,
+   "days_to_first_payout_median": 158.0,
+   "p_exhausted": {
+    "p": 0.1283,
+    "se": 0.0033442354881198185
+   },
+   "active_end": {
+    "mean": 0.8675,
+    "se": 0.0033905050586092987
+   },
+   "cost_per_paid_payout": 1544.8867663456665,
+   "checkpoints": {
+    "63": {
+     "net_mean": -300.64895455666857,
+     "net_se": 2.8048669873840772,
+     "net_median": -269.43,
+     "net_p10": -538.86,
+     "p_positive": 0.0144,
+     "p_first_payout": 0.0144
+    },
+    "126": {
+     "net_mean": -225.20810423647194,
+     "net_se": 7.755106693853931,
+     "net_median": -538.86,
+     "net_p10": -538.86,
+     "p_positive": 0.089,
+     "p_first_payout": 0.089
+    },
+    "252": {
+     "net_mean": 217.92399921568804,
+     "net_se": 16.856244427559083,
+     "net_median": -538.86,
+     "net_p10": -808.29,
+     "p_positive": 0.2716,
+     "p_first_payout": 0.272
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.319499690621409
+   ],
+   "p_eval_pass_per_attempt": 0.319499690621409,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-35K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 35000.0,
+    "fee": 269.43,
+    "trades": "S1_full_half_opportunities",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-2STEP-GBP-70K",
+   "trades": "S1_ORB30_EOD_full",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": 2710.074782632913,
+    "se": 57.347561213999214
+   },
+   "net_median": -912.16,
+   "net_p10": -912.16,
+   "net_p90": 10962.06130794763,
+   "p_net_positive": {
+    "p": 0.438,
+    "se": 0.00496141108959941
+   },
+   "fees": {
+    "mean": 977.1514,
+    "se": 3.132844474371184
+   },
+   "received": {
+    "mean": 3687.2261826329127,
+    "se": 57.12888221956321
+   },
+   "refunds": {
+    "mean": 241.768008,
+    "se": 2.6886631361993243
+   },
+   "purchases": {
+    "mean": 2.1425,
+    "se": 0.006869067870485844
+   },
+   "p_first_payout": {
+    "p": 0.4815,
+    "se": 0.004996576327846899
+   },
+   "payouts_received": {
+    "mean": 2.1721,
+    "se": 0.03078153520035882
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.5766,
+    "se": 0.004940976016942401
+   },
+   "days_to_first_payout_mean": 121.11692627206646,
+   "days_to_first_payout_median": 113.0,
+   "p_exhausted": {
+    "p": 0.4135,
+    "se": 0.004924609121544572
+   },
+   "active_end": {
+    "mean": 0.5836,
+    "se": 0.004929861494345997
+   },
+   "cost_per_paid_payout": 449.86483126927857,
+   "checkpoints": {
+    "63": {
+     "net_mean": -370.31412717072925,
+     "net_se": 11.110546316112307,
+     "net_median": -456.08,
+     "net_p10": -912.16,
+     "p_positive": 0.0769,
+     "p_first_payout": 0.0776
+    },
+    "126": {
+     "net_mean": 545.2313456390424,
+     "net_se": 29.230423915879392,
+     "net_median": -912.16,
+     "net_p10": -912.16,
+     "p_positive": 0.2648,
+     "p_first_payout": 0.2791
+    },
+    "252": {
+     "net_mean": 2710.074782632913,
+     "net_se": 57.347561213999214,
+     "net_median": -912.16,
+     "net_p10": -912.16,
+     "p_positive": 0.438,
+     "p_first_payout": 0.4815
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.4926487747957993,
+    0.6358124111795358
+   ],
+   "p_eval_pass_per_attempt": 0.31323220536756124,
+   "scenario": {
+    "product": "FTMO-2STEP-GBP-70K",
+    "category": "two_step",
+    "firm": "FTMO",
+    "size": 70000.0,
+    "fee": 456.08,
+    "trades": "S1_ORB30_EOD_full",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-2STEP-GBP-70K",
+   "trades": "S1_full_minus_0.02R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.007940946858064778,
+   "net": {
+    "mean": 1714.618453523622,
+    "se": 49.01245975014881
+   },
+   "net_median": -912.16,
+   "net_p10": -912.16,
+   "net_p90": 8607.492419755168,
+   "p_net_positive": {
+    "p": 0.3484,
+    "se": 0.004764634718422809
+   },
+   "fees": {
+    "mean": 991.198664,
+    "se": 3.063935260750416
+   },
+   "received": {
+    "mean": 2705.817117523622,
+    "se": 49.05266959060262
+   },
+   "refunds": {
+    "mean": 196.79852000000002,
+    "se": 2.581347465223266
+   },
+   "purchases": {
+    "mean": 2.1733,
+    "se": 0.006717977680999858
+   },
+   "p_first_payout": {
+    "p": 0.3945,
+    "se": 0.0048874303064084705
+   },
+   "payouts_received": {
+    "mean": 1.6143,
+    "se": 0.02673920435437357
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.4921,
+    "se": 0.004999375861045057
+   },
+   "days_to_first_payout_mean": 120.59974651457541,
+   "days_to_first_payout_median": 113.0,
+   "p_exhausted": {
+    "p": 0.5035,
+    "se": 0.004999877498499338
+   },
+   "active_end": {
+    "mean": 0.4933,
+    "se": 0.004999801076150941
+   },
+   "cost_per_paid_payout": 614.011437774887,
+   "checkpoints": {
+    "63": {
+     "net_mean": -438.38451793198584,
+     "net_se": 9.985408630685011,
+     "net_median": -456.08,
+     "net_p10": -912.16,
+     "p_positive": 0.0629,
+     "p_first_payout": 0.0639
+    },
+    "126": {
+     "net_mean": 207.40269407144189,
+     "net_se": 25.327501147063764,
+     "net_median": -912.16,
+     "net_p10": -912.16,
+     "p_positive": 0.213,
+     "p_first_payout": 0.2297
+    },
+    "252": {
+     "net_mean": 1714.618453523622,
+     "net_se": 49.01245975014881,
+     "net_median": -912.16,
+     "net_p10": -912.16,
+     "p_positive": 0.3484,
+     "p_first_payout": 0.3945
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.43910182671513365,
+    0.5907995389290579
+   ],
+   "p_eval_pass_per_attempt": 0.2594211567662081,
+   "scenario": {
+    "product": "FTMO-2STEP-GBP-70K",
+    "category": "two_step",
+    "firm": "FTMO",
+    "size": 70000.0,
+    "fee": 456.08,
+    "trades": "S1_full_minus_0.02R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-2STEP-GBP-70K",
+   "trades": "S1_full_minus_0.05R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.02205905314193523,
+   "net": {
+    "mean": 633.6660308717421,
+    "se": 36.82792717023591
+   },
+   "net_median": -912.16,
+   "net_p10": -912.16,
+   "net_p90": 4994.628023237133,
+   "p_net_positive": {
+    "p": 0.2373,
+    "se": 0.004254276789302736
+   },
+   "fees": {
+    "mean": 999.636144,
+    "se": 2.9650638272818197
+   },
+   "received": {
+    "mean": 1633.3021748717422,
+    "se": 37.32649775339096
+   },
+   "refunds": {
+    "mean": 136.68717600000002,
+    "se": 2.29633114378103
+   },
+   "purchases": {
+    "mean": 2.1918,
+    "se": 0.006501192394496183
+   },
+   "p_first_payout": {
+    "p": 0.2779,
+    "se": 0.004479638266646092
+   },
+   "payouts_received": {
+    "mean": 0.9936,
+    "se": 0.020974267472062023
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.3644,
+    "se": 0.004812615089532925
+   },
+   "days_to_first_payout_mean": 119.73803526448363,
+   "days_to_first_payout_median": 112.0,
+   "p_exhausted": {
+    "p": 0.6475,
+    "se": 0.0047774862637165166
+   },
+   "active_end": {
+    "mean": 0.3486,
+    "se": 0.004765508892815199
+   },
+   "cost_per_paid_payout": 1006.0750241545893,
+   "checkpoints": {
+    "63": {
+     "net_mean": -532.5527691825367,
+     "net_se": 8.325738875659061,
+     "net_median": -456.08,
+     "net_p10": -912.16,
+     "p_positive": 0.0433,
+     "p_first_payout": 0.0443
+    },
+    "126": {
+     "net_mean": -166.81254612991745,
+     "net_se": 20.27420382188528,
+     "net_median": -912.16,
+     "net_p10": -912.16,
+     "p_positive": 0.1474,
+     "p_first_payout": 0.1628
+    },
+    "252": {
+     "net_mean": 633.6660308717421,
+     "net_se": 36.82792717023591,
+     "net_median": -912.16,
+     "net_p10": -912.16,
+     "p_positive": 0.2373,
+     "p_first_payout": 0.2779
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.35856373756729626,
+    0.5241124825041353
+   ],
+   "p_eval_pass_per_attempt": 0.18792773063235696,
+   "scenario": {
+    "product": "FTMO-2STEP-GBP-70K",
+    "category": "two_step",
+    "firm": "FTMO",
+    "size": 70000.0,
+    "fee": 456.08,
+    "trades": "S1_full_minus_0.05R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-2STEP-GBP-70K",
+   "trades": "S1_full_without_best_5pct",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.1275584459037357,
+   "net": {
+    "mean": -883.8321663862267,
+    "se": 3.329742093809264
+   },
+   "net_median": -912.16,
+   "net_p10": -912.16,
+   "net_p90": -912.16,
+   "p_net_positive": {
+    "p": 0.0077,
+    "se": 0.0008741115489455566
+   },
+   "fees": {
+    "mean": 918.043432,
+    "se": 0.9450642743339734
+   },
+   "received": {
+    "mean": 34.21126561377332,
+    "se": 3.719237830296383
+   },
+   "refunds": {
+    "mean": 7.023632000000001,
+    "se": 0.565325398525026
+   },
+   "purchases": {
+    "mean": 2.0129,
+    "se": 0.0020721458391816643
+   },
+   "p_first_payout": {
+    "p": 0.0153,
+    "se": 0.0012274326865453764
+   },
+   "payouts_received": {
+    "mean": 0.0303,
+    "se": 0.003019785242412286
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.0265,
+    "se": 0.0016061677994530959
+   },
+   "days_to_first_payout_mean": 129.33986928104576,
+   "days_to_first_payout_median": 123.0,
+   "p_exhausted": {
+    "p": 0.9439,
+    "se": 0.002301147322532828
+   },
+   "active_end": {
+    "mean": 0.0559,
+    "se": 0.0022974000097241375
+   },
+   "cost_per_paid_payout": 30298.463102310234,
+   "checkpoints": {
+    "63": {
+     "net_mean": -741.3439138908185,
+     "net_se": 2.3478631629399995,
+     "net_median": -912.16,
+     "net_p10": -912.16,
+     "p_positive": 0.0018,
+     "p_first_payout": 0.0018
+    },
+    "126": {
+     "net_mean": -854.7641679907408,
+     "net_se": 2.6914431093540987,
+     "net_median": -912.16,
+     "net_p10": -912.16,
+     "p_positive": 0.0064,
+     "p_first_payout": 0.0084
+    },
+    "252": {
+     "net_mean": -883.8321663862267,
+     "net_se": 3.329742093809264,
+     "net_median": -912.16,
+     "net_p10": -912.16,
+     "p_positive": 0.0077,
+     "p_first_payout": 0.0153
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.05891996621789458,
+    0.2251264755480607
+   ],
+   "p_eval_pass_per_attempt": 0.013264444334045408,
+   "scenario": {
+    "product": "FTMO-2STEP-GBP-70K",
+    "category": "two_step",
+    "firm": "FTMO",
+    "size": 70000.0,
+    "fee": 456.08,
+    "trades": "S1_full_without_best_5pct",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-2STEP-GBP-70K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.012867707195213372,
+   "net": {
+    "mean": 848.8260388360992,
+    "se": 39.00106886476158
+   },
+   "net_median": -912.16,
+   "net_p10": -912.16,
+   "net_p90": 5954.3412736711225,
+   "p_net_positive": {
+    "p": 0.2625,
+    "se": 0.00439992897669951
+   },
+   "fees": {
+    "mean": 988.0973200000001,
+    "se": 2.9353245444679357
+   },
+   "received": {
+    "mean": 1836.9233588360992,
+    "se": 39.31484986464094
+   },
+   "refunds": {
+    "mean": 148.499648,
+    "se": 2.320235095361973
+   },
+   "purchases": {
+    "mean": 2.1665,
+    "se": 0.006435986108726398
+   },
+   "p_first_payout": {
+    "p": 0.3061,
+    "se": 0.004608717717543568
+   },
+   "payouts_received": {
+    "mean": 1.1197,
+    "se": 0.022100815270110746
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.4066,
+    "se": 0.004911989820836358
+   },
+   "days_to_first_payout_mean": 121.68311009474029,
+   "days_to_first_payout_median": 114.0,
+   "p_exhausted": {
+    "p": 0.5946,
+    "se": 0.004909692862084145
+   },
+   "active_end": {
+    "mean": 0.402,
+    "se": 0.004903264647193749
+   },
+   "cost_per_paid_payout": 882.466124854872,
+   "checkpoints": {
+    "63": {
+     "net_mean": -500.0901614948524,
+     "net_se": 8.604150349562797,
+     "net_median": -456.08,
+     "net_p10": -912.16,
+     "p_positive": 0.0512,
+     "p_first_payout": 0.052
+    },
+    "126": {
+     "net_mean": -80.94771182613448,
+     "net_se": 21.480487954759493,
+     "net_median": -912.16,
+     "net_p10": -912.16,
+     "p_positive": 0.159,
+     "p_first_payout": 0.1759
+    },
+    "252": {
+     "net_mean": 848.8260388360992,
+     "net_se": 39.00106886476158,
+     "net_median": -912.16,
+     "net_p10": -912.16,
+     "p_positive": 0.2625,
+     "p_first_payout": 0.3061
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.3840756981306254,
+    0.543564475423627
+   ],
+   "p_eval_pass_per_attempt": 0.20876990537733672,
+   "scenario": {
+    "product": "FTMO-2STEP-GBP-70K",
+    "category": "two_step",
+    "firm": "FTMO",
+    "size": 70000.0,
+    "fee": 456.08,
+    "trades": "S1_ORB30_EOD_discovery",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-2STEP-GBP-70K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.07552424167936019,
+   "net": {
+    "mean": 6387.446264555648,
+    "se": 78.5397168377926
+   },
+   "net_median": 4183.157620325652,
+   "net_p10": -912.16,
+   "net_p90": 17865.07097818661,
+   "p_net_positive": {
+    "p": 0.6647,
+    "se": 0.0047209523403652365
+   },
+   "fees": {
+    "mean": 921.50964,
+    "se": 3.3150854371947385
+   },
+   "received": {
+    "mean": 7308.955904555649,
+    "se": 77.63808060920269
+   },
+   "refunds": {
+    "mean": 360.75928,
+    "se": 2.7210613276232913
+   },
+   "purchases": {
+    "mean": 2.0205,
+    "se": 0.007268649002794988
+   },
+   "p_first_payout": {
+    "p": 0.696,
+    "se": 0.004599826083668816
+   },
+   "payouts_received": {
+    "mean": 4.056,
+    "se": 0.03933905382842363
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.7765,
+    "se": 0.004165906263947858
+   },
+   "days_to_first_payout_mean": 112.95014367816091,
+   "days_to_first_payout_median": 104.0,
+   "p_exhausted": {
+    "p": 0.234,
+    "se": 0.00423372176695635
+   },
+   "active_end": {
+    "mean": 0.7619,
+    "se": 0.004259419357767739
+   },
+   "cost_per_paid_payout": 227.19665680473375,
+   "checkpoints": {
+    "63": {
+     "net_mean": -103.27497540866366,
+     "net_se": 15.130809459773722,
+     "net_median": -456.08,
+     "net_p10": -912.16,
+     "p_positive": 0.1396,
+     "p_first_payout": 0.1413
+    },
+    "126": {
+     "net_mean": 1790.6582583169823,
+     "net_se": 40.52872602548169,
+     "net_median": -456.08,
+     "net_p10": -912.16,
+     "p_positive": 0.4251,
+     "p_first_payout": 0.4422
+    },
+    "252": {
+     "net_mean": 6387.446264555648,
+     "net_se": 78.5397168377926,
+     "net_median": 4183.157620325652,
+     "net_p10": -912.16,
+     "p_positive": 0.6647,
+     "p_first_payout": 0.696
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.6332096015837664,
+    0.7320619040175083
+   ],
+   "p_eval_pass_per_attempt": 0.4635486265775798,
+   "scenario": {
+    "product": "FTMO-2STEP-GBP-70K",
+    "category": "two_step",
+    "firm": "FTMO",
+    "size": 70000.0,
+    "fee": 456.08,
+    "trades": "S1_ORB30_EOD_holdout",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-2STEP-GBP-70K",
+   "trades": "S1_full_half_opportunities",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": 654.9836031382572,
+    "se": 31.490234814342205
+   },
+   "net_median": -890.59750973068,
+   "net_p10": -912.16,
+   "net_p90": 4699.377828242664,
+   "p_net_positive": {
+    "p": 0.2704,
+    "se": 0.0044416645528450255
+   },
+   "fees": {
+    "mean": 748.8833599999999,
+    "se": 2.3648655581283773
+   },
+   "received": {
+    "mean": 1403.8669631382572,
+    "se": 30.87493740379387
+   },
+   "refunds": {
+    "mean": 132.810496,
+    "se": 2.0871503602697232
+   },
+   "purchases": {
+    "mean": 1.642,
+    "se": 0.0051851989960716915
+   },
+   "p_first_payout": {
+    "p": 0.2897,
+    "se": 0.004536230924456999
+   },
+   "payouts_received": {
+    "mean": 0.7799,
+    "se": 0.01512773888750017
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.3965,
+    "se": 0.0048917047130831596
+   },
+   "days_to_first_payout_mean": 158.6465308940283,
+   "days_to_first_payout_median": 160.0,
+   "p_exhausted": {
+    "p": 0.1867,
+    "se": 0.0038967051466591617
+   },
+   "active_end": {
+    "mean": 0.8109,
+    "se": 0.0039160761694911565
+   },
+   "cost_per_paid_payout": 960.2299782023335,
+   "checkpoints": {
+    "63": {
+     "net_mean": -500.98151647308674,
+     "net_se": 3.0170552043008656,
+     "net_median": -456.08,
+     "net_p10": -912.16,
+     "p_positive": 0.0082,
+     "p_first_payout": 0.0082
+    },
+    "126": {
+     "net_mean": -336.0188667585366,
+     "net_se": 11.827109946605031,
+     "net_median": -456.08,
+     "net_p10": -912.16,
+     "p_positive": 0.0889,
+     "p_first_payout": 0.0911
+    },
+    "252": {
+     "net_mean": 654.9836031382572,
+     "net_se": 31.490234814342205,
+     "net_median": -890.59750973068,
+     "net_p10": -912.16,
+     "p_positive": 0.2704,
+     "p_first_payout": 0.2897
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.4392813641900122,
+    0.5605157354776099
+   ],
+   "p_eval_pass_per_attempt": 0.24622411693057247,
+   "scenario": {
+    "product": "FTMO-2STEP-GBP-70K",
+    "category": "two_step",
+    "firm": "FTMO",
+    "size": 70000.0,
+    "fee": 456.08,
+    "trades": "S1_full_half_opportunities",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-20K",
+   "trades": "S1_ORB30_EOD_full",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": 597.6933734468828,
+    "se": 16.754594258986582
+   },
+   "net_median": 202.13312419027028,
+   "net_p10": -840.4000000000001,
+   "net_p90": 3055.451413457003,
+   "p_net_positive": {
+    "p": 0.5234,
+    "se": 0.004994521398492552
+   },
+   "fees": {
+    "mean": 642.906,
+    "se": 1.951834998391538
+   },
+   "received": {
+    "mean": 1240.5993734468827,
+    "se": 15.771950528995529
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 3.825,
+    "se": 0.011612535687717385
+   },
+   "p_first_payout": {
+    "p": 0.5351,
+    "se": 0.004987664683997913
+   },
+   "payouts_received": {
+    "mean": 1.0159,
+    "se": 0.012675203551758362
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.8926,
+    "se": 0.0030962112331040987
+   },
+   "days_to_first_payout_mean": 130.60493365726032,
+   "days_to_first_payout_median": 126.0,
+   "p_exhausted": {
+    "p": 0.1144,
+    "se": 0.0031829646557886876
+   },
+   "active_end": {
+    "mean": 0.8755,
+    "se": 0.0033016761056334177
+   },
+   "cost_per_paid_payout": 632.8437838369919,
+   "checkpoints": {
+    "63": {
+     "net_mean": -148.65056533570225,
+     "net_se": 4.4997456031569545,
+     "net_median": -168.08,
+     "net_p10": -336.16,
+     "p_positive": 0.0907,
+     "p_first_payout": 0.0907
+    },
+    "126": {
+     "net_mean": 58.23680046363486,
+     "net_se": 9.648214674625574,
+     "net_median": -336.16,
+     "net_p10": -672.32,
+     "p_positive": 0.2686,
+     "p_first_payout": 0.2693
+    },
+    "252": {
+     "net_mean": 597.6933734468828,
+     "net_se": 16.754594258986582,
+     "net_median": 202.13312419027028,
+     "net_p10": -840.4000000000001,
+     "p_positive": 0.5234,
+     "p_first_payout": 0.5351
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.3542222222222222
+   ],
+   "p_eval_pass_per_attempt": 0.3542222222222222,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-20K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 20000.0,
+    "fee": 168.08,
+    "trades": "S1_ORB30_EOD_full",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-20K",
+   "trades": "S1_full_minus_0.02R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.007940946858064778,
+   "net": {
+    "mean": 270.35136255030204,
+    "se": 14.716327728500866
+   },
+   "net_median": -504.24,
+   "net_p10": -840.4000000000001,
+   "net_p90": 2195.76,
+   "p_net_positive": {
+    "p": 0.4367,
+    "se": 0.0049597692486647
+   },
+   "fees": {
+    "mean": 688.1531359999999,
+    "se": 1.8446324797604237
+   },
+   "received": {
+    "mean": 958.5044985503022,
+    "se": 13.84703542134729
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 4.0942,
+    "se": 0.010974729175157207
+   },
+   "p_first_payout": {
+    "p": 0.4512,
+    "se": 0.004976128615701165
+   },
+   "payouts_received": {
+    "mean": 0.7887,
+    "se": 0.011164125347266438
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.8477,
+    "se": 0.003593114387269072
+   },
+   "days_to_first_payout_mean": 132.29255319148936,
+   "days_to_first_payout_median": 128.0,
+   "p_exhausted": {
+    "p": 0.1781,
+    "se": 0.00382596902757981
+   },
+   "active_end": {
+    "mean": 0.8121,
+    "se": 0.003906518282116295
+   },
+   "cost_per_paid_payout": 872.5157043235704,
+   "checkpoints": {
+    "63": {
+     "net_mean": -189.37518337108028,
+     "net_se": 4.027750965517966,
+     "net_median": -336.16,
+     "net_p10": -504.24,
+     "p_positive": 0.0713,
+     "p_first_payout": 0.0713
+    },
+    "126": {
+     "net_mean": -72.98956891570978,
+     "net_se": 8.5544764679562,
+     "net_median": -336.16,
+     "net_p10": -672.32,
+     "p_positive": 0.2209,
+     "p_first_payout": 0.2213
+    },
+    "252": {
+     "net_mean": 270.35136255030204,
+     "net_se": 14.716327728500866,
+     "net_median": -504.24,
+     "net_p10": -840.4000000000001,
+     "p_positive": 0.4367,
+     "p_first_payout": 0.4512
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.30594499535928876
+   ],
+   "p_eval_pass_per_attempt": 0.30594499535928876,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-20K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 20000.0,
+    "fee": 168.08,
+    "trades": "S1_full_minus_0.02R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-20K",
+   "trades": "S1_full_minus_0.05R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.02205905314193523,
+   "net": {
+    "mean": -111.78524128734655,
+    "se": 11.819013089153902
+   },
+   "net_median": -672.32,
+   "net_p10": -840.4000000000001,
+   "net_p90": 1630.9085674671956,
+   "p_net_positive": {
+    "p": 0.3112,
+    "se": 0.004629844057849033
+   },
+   "fees": {
+    "mean": 747.3509119999999,
+    "se": 1.6525125236199876
+   },
+   "received": {
+    "mean": 635.5656707126535,
+    "se": 11.164341502927593
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 4.4464,
+    "se": 0.009831702306163655
+   },
+   "p_first_payout": {
+    "p": 0.3295,
+    "se": 0.004700316478706514
+   },
+   "payouts_received": {
+    "mean": 0.5256,
+    "se": 0.0090610526026189
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.7577,
+    "se": 0.00428474865073787
+   },
+   "days_to_first_payout_mean": 133.7514415781487,
+   "days_to_first_payout_median": 131.0,
+   "p_exhausted": {
+    "p": 0.3032,
+    "se": 0.004596409033147507
+   },
+   "active_end": {
+    "mean": 0.6892,
+    "se": 0.004628442313330132
+   },
+   "cost_per_paid_payout": 1421.900517503805,
+   "checkpoints": {
+    "63": {
+     "net_mean": -242.4430943143855,
+     "net_se": 3.4602853813794816,
+     "net_median": -336.16,
+     "net_p10": -504.24,
+     "p_positive": 0.0497,
+     "p_first_payout": 0.0497
+    },
+    "126": {
+     "net_mean": -234.36174896351287,
+     "net_se": 7.2443334206745735,
+     "net_median": -504.24,
+     "net_p10": -672.32,
+     "p_positive": 0.1563,
+     "p_first_payout": 0.1569
+    },
+    "252": {
+     "net_mean": -111.78524128734655,
+     "net_se": 11.819013089153902,
+     "net_median": -672.32,
+     "net_p10": -840.4000000000001,
+     "p_positive": 0.3112,
+     "p_first_payout": 0.3295
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.24143127024109393
+   ],
+   "p_eval_pass_per_attempt": 0.24143127024109393,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-20K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 20000.0,
+    "fee": 168.08,
+    "trades": "S1_full_minus_0.05R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-20K",
+   "trades": "S1_full_without_best_5pct",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.1275584459037357,
+   "net": {
+    "mean": -751.6110826918006,
+    "se": 3.1112286875572335
+   },
+   "net_median": -840.4000000000001,
+   "net_p10": -840.4000000000001,
+   "net_p90": -672.32,
+   "p_net_positive": {
+    "p": 0.0376,
+    "se": 0.0019022681199031856
+   },
+   "fees": {
+    "mean": 815.5409679999999,
+    "se": 0.9163910819556281
+   },
+   "received": {
+    "mean": 63.92988530819934,
+    "se": 2.9368249252604226
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 4.8521,
+    "se": 0.005452112577080128
+   },
+   "p_first_payout": {
+    "p": 0.0566,
+    "se": 0.0023107669722410348
+   },
+   "payouts_received": {
+    "mean": 0.0736,
+    "se": 0.0033405717986587564
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.2235,
+    "se": 0.004165906263947858
+   },
+   "days_to_first_payout_mean": 140.3339222614841,
+   "days_to_first_payout_median": 142.5,
+   "p_exhausted": {
+    "p": 0.6551,
+    "se": 0.004753356603496102
+   },
+   "active_end": {
+    "mean": 0.3409,
+    "se": 0.004740355060183748
+   },
+   "cost_per_paid_payout": 11080.719673913041,
+   "checkpoints": {
+    "63": {
+     "net_mean": -341.485306929527,
+     "net_se": 1.5209325936738083,
+     "net_median": -336.16,
+     "net_p10": -504.24,
+     "p_positive": 0.0069,
+     "p_first_payout": 0.007
+    },
+    "126": {
+     "net_mean": -548.210711695369,
+     "net_se": 2.572044181203909,
+     "net_median": -504.24,
+     "net_p10": -840.4000000000001,
+     "p_positive": 0.0234,
+     "p_first_payout": 0.0241
+    },
+    "252": {
+     "net_mean": -751.6110826918006,
+     "net_se": 3.1112286875572335,
+     "net_median": -840.4000000000001,
+     "net_p10": -840.4000000000001,
+     "p_positive": 0.0376,
+     "p_first_payout": 0.0566
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.04997835988541044
+   ],
+   "p_eval_pass_per_attempt": 0.04997835988541044,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-20K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 20000.0,
+    "fee": 168.08,
+    "trades": "S1_full_without_best_5pct",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-20K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.012867707195213372,
+   "net": {
+    "mean": -85.9666578552107,
+    "se": 11.740713156252701
+   },
+   "net_median": -672.32,
+   "net_p10": -840.4000000000001,
+   "net_p90": 1687.4151797021032,
+   "p_net_positive": {
+    "p": 0.3196,
+    "se": 0.0046632160576151735
+   },
+   "fees": {
+    "mean": 722.004448,
+    "se": 1.7310826052248758
+   },
+   "received": {
+    "mean": 636.0377901447893,
+    "se": 11.005136528704424
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 4.2956,
+    "se": 0.010299158765021865
+   },
+   "p_first_payout": {
+    "p": 0.3382,
+    "se": 0.0047309698794221885
+   },
+   "payouts_received": {
+    "mean": 0.5307,
+    "se": 0.008998547015204092
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.7601,
+    "se": 0.0042702223595499095
+   },
+   "days_to_first_payout_mean": 136.65464222353637,
+   "days_to_first_payout_median": 134.0,
+   "p_exhausted": {
+    "p": 0.247,
+    "se": 0.004312667388055796
+   },
+   "active_end": {
+    "mean": 0.7435,
+    "se": 0.004367228213435476
+   },
+   "cost_per_paid_payout": 1360.4756887130206,
+   "checkpoints": {
+    "63": {
+     "net_mean": -236.33536225505983,
+     "net_se": 3.3094691673917676,
+     "net_median": -336.16,
+     "net_p10": -504.24,
+     "p_positive": 0.046,
+     "p_first_payout": 0.046
+    },
+    "126": {
+     "net_mean": -215.97428420209383,
+     "net_se": 7.100001790359373,
+     "net_median": -504.24,
+     "net_p10": -672.32,
+     "p_positive": 0.1544,
+     "p_first_payout": 0.1548
+    },
+    "252": {
+     "net_mean": -85.9666578552107,
+     "net_se": 11.740713156252701,
+     "net_median": -672.32,
+     "net_p10": -840.4000000000001,
+     "p_positive": 0.3196,
+     "p_first_payout": 0.3382
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.24697364745320793
+   ],
+   "p_eval_pass_per_attempt": 0.24697364745320793,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-20K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 20000.0,
+    "fee": 168.08,
+    "trades": "S1_ORB30_EOD_discovery",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-20K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.07552424167936019,
+   "net": {
+    "mean": 1559.7153279280149,
+    "se": 21.311057921725787
+   },
+   "net_median": 1013.8399999999999,
+   "net_p10": -672.32,
+   "net_p90": 4688.875648045559,
+   "p_net_positive": {
+    "p": 0.7146,
+    "se": 0.004516047386819585
+   },
+   "fees": {
+    "mean": 545.722144,
+    "se": 2.008842632083552
+   },
+   "received": {
+    "mean": 2105.437471928015,
+    "se": 20.20370776918579
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 3.2468,
+    "se": 0.011951705331291957
+   },
+   "p_first_payout": {
+    "p": 0.7243,
+    "se": 0.004468663222933677
+   },
+   "payouts_received": {
+    "mean": 1.6913,
+    "se": 0.015878464773533885
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.9619,
+    "se": 0.0019143769221341973
+   },
+   "days_to_first_payout_mean": 122.96893552395416,
+   "days_to_first_payout_median": 115.0,
+   "p_exhausted": {
+    "p": 0.0369,
+    "se": 0.0018851628576863062
+   },
+   "active_end": {
+    "mean": 0.9534,
+    "se": 0.002107910892052338
+   },
+   "cost_per_paid_payout": 322.66430792881215,
+   "checkpoints": {
+    "63": {
+     "net_mean": -54.69142979593986,
+     "net_se": 5.550049304338358,
+     "net_median": -168.08,
+     "net_p10": -336.16,
+     "p_positive": 0.1401,
+     "p_first_payout": 0.1402
+    },
+    "126": {
+     "net_mean": 418.16332818956573,
+     "net_se": 12.093461609786896,
+     "net_median": -336.16,
+     "net_p10": -504.24,
+     "p_positive": 0.4046,
+     "p_first_payout": 0.4051
+    },
+    "252": {
+     "net_mean": 1559.7153279280149,
+     "net_se": 21.311057921725787,
+     "net_median": 1013.8399999999999,
+     "net_p10": -672.32,
+     "p_positive": 0.7146,
+     "p_first_payout": 0.7243
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.47810151533817913
+   ],
+   "p_eval_pass_per_attempt": 0.47810151533817913,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-20K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 20000.0,
+    "fee": 168.08,
+    "trades": "S1_ORB30_EOD_holdout",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-20K",
+   "trades": "S1_full_half_opportunities",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": 71.22508516359478,
+    "se": 9.853603125745316
+   },
+   "net_median": -336.16,
+   "net_p10": -672.32,
+   "net_p90": 1181.92,
+   "p_net_positive": {
+    "p": 0.2737,
+    "se": 0.00445856826795329
+   },
+   "fees": {
+    "mean": 404.854296,
+    "se": 1.6269571040271078
+   },
+   "received": {
+    "mean": 476.07938116359486,
+    "se": 9.18118866141951
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 2.4087,
+    "se": 0.009679659114868561
+   },
+   "p_first_payout": {
+    "p": 0.2747,
+    "se": 0.004463629800957961
+   },
+   "payouts_received": {
+    "mean": 0.3975,
+    "se": 0.007560098577998233
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.6613,
+    "se": 0.004732676938055248
+   },
+   "days_to_first_payout_mean": 156.62322533673097,
+   "days_to_first_payout_median": 159.0,
+   "p_exhausted": {
+    "p": 0.0017,
+    "se": 0.00041195994950965806
+   },
+   "active_end": {
+    "mean": 0.9918,
+    "se": 0.0009018632577800105
+   },
+   "cost_per_paid_payout": 1018.5013735849057,
+   "checkpoints": {
+    "63": {
+     "net_mean": -189.0865186038106,
+     "net_se": 1.6314451607147071,
+     "net_median": -168.08,
+     "net_p10": -336.16,
+     "p_positive": 0.0144,
+     "p_first_payout": 0.0144
+    },
+    "126": {
+     "net_mean": -152.12269327798396,
+     "net_se": 4.476527580789628,
+     "net_median": -336.16,
+     "net_p10": -336.16,
+     "p_positive": 0.089,
+     "p_first_payout": 0.089
+    },
+    "252": {
+     "net_mean": 71.22508516359478,
+     "net_se": 9.853603125745316,
+     "net_median": -336.16,
+     "net_p10": -672.32,
+     "p_positive": 0.2737,
+     "p_first_payout": 0.2747
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.306762984182339
+   ],
+   "p_eval_pass_per_attempt": 0.306762984182339,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-20K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 20000.0,
+    "fee": 168.08,
+    "trades": "S1_full_half_opportunities",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-10K",
+   "trades": "S1_ORB30_EOD_full",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": 358.6963870345549,
+    "se": 8.345961982275085
+   },
+   "net_median": 194.75994861103246,
+   "net_p10": -400.32000000000005,
+   "net_p90": 1582.4420927254976,
+   "p_net_positive": {
+    "p": 0.5367,
+    "se": 0.004986512909839902
+   },
+   "fees": {
+    "mean": 266.03265600000003,
+    "se": 0.9405242309805065
+   },
+   "received": {
+    "mean": 624.729043034555,
+    "se": 7.872943355075896
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 3.9873,
+    "se": 0.014096586195750993
+   },
+   "p_first_payout": {
+    "p": 0.5415,
+    "se": 0.004982747735938475
+   },
+   "payouts_received": {
+    "mean": 1.0237,
+    "se": 0.012654242133940636
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.9052,
+    "se": 0.0029293849183745038
+   },
+   "days_to_first_payout_mean": 131.72927054478302,
+   "days_to_first_payout_median": 127.0,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9873,
+    "se": 0.001119819806772484
+   },
+   "cost_per_paid_payout": 259.87365048354013,
+   "checkpoints": {
+    "63": {
+     "net_mean": -46.59076666785114,
+     "net_se": 2.2014465499010245,
+     "net_median": -66.72,
+     "net_p10": -133.44,
+     "p_positive": 0.0907,
+     "p_first_payout": 0.0907
+    },
+    "126": {
+     "net_mean": 70.48072823181741,
+     "net_se": 4.741391393871882,
+     "net_median": -133.44,
+     "net_p10": -266.88,
+     "p_positive": 0.2692,
+     "p_first_payout": 0.2693
+    },
+    "252": {
+     "net_mean": 358.6963870345549,
+     "net_se": 8.345961982275085,
+     "net_median": 194.75994861103246,
+     "net_p10": -400.32000000000005,
+     "p_positive": 0.5367,
+     "p_first_payout": 0.5415
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.3467007749604996
+   ],
+   "p_eval_pass_per_attempt": 0.3467007749604996,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-10K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 10000.0,
+    "fee": 66.72,
+    "trades": "S1_ORB30_EOD_full",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-10K",
+   "trades": "S1_full_minus_0.02R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.007940946858064778,
+   "net": {
+    "mean": 194.64740837834097,
+    "se": 7.388669725717139
+   },
+   "net_median": -200.16,
+   "net_p10": -400.32000000000005,
+   "net_p90": 1149.84,
+   "p_net_positive": {
+    "p": 0.4556,
+    "se": 0.0049802473834138
+   },
+   "fees": {
+    "mean": 291.03264,
+    "se": 0.9730532035344888
+   },
+   "received": {
+    "mean": 485.6800483783409,
+    "se": 6.9173773455159235
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 4.362,
+    "se": 0.014584130748418593
+   },
+   "p_first_payout": {
+    "p": 0.4605,
+    "se": 0.004984373079936935
+   },
+   "payouts_received": {
+    "mean": 0.7999,
+    "se": 0.011154301450296403
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.8694,
+    "se": 0.0033696237178652464
+   },
+   "days_to_first_payout_mean": 134.13116178067318,
+   "days_to_first_payout_median": 130.0,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.986,
+    "se": 0.0011749630010367902
+   },
+   "cost_per_paid_payout": 363.8362795349419,
+   "checkpoints": {
+    "63": {
+     "net_mean": -65.52937168554014,
+     "net_se": 1.9603284785987154,
+     "net_median": -133.44,
+     "net_p10": -200.16,
+     "p_positive": 0.0713,
+     "p_first_payout": 0.0713
+    },
+    "126": {
+     "net_mean": 7.836115542145101,
+     "net_se": 4.191923277352129,
+     "net_median": -133.44,
+     "net_p10": -266.88,
+     "p_positive": 0.2213,
+     "p_first_payout": 0.2213
+    },
+    "252": {
+     "net_mean": 194.64740837834097,
+     "net_se": 7.388669725717139,
+     "net_median": -200.16,
+     "net_p10": -400.32000000000005,
+     "p_positive": 0.4556,
+     "p_first_payout": 0.4605
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.2969509399358093
+   ],
+   "p_eval_pass_per_attempt": 0.2969509399358093,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-10K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 10000.0,
+    "fee": 66.72,
+    "trades": "S1_full_minus_0.02R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-10K",
+   "trades": "S1_full_minus_0.05R",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.02205905314193523,
+   "net": {
+    "mean": -4.444935669498826,
+    "se": 6.0602401720908965
+   },
+   "net_median": -266.88,
+   "net_p10": -467.0400000000001,
+   "net_p90": 891.1198746825993,
+   "p_net_positive": {
+    "p": 0.3326,
+    "se": 0.004711446062516263
+   },
+   "fees": {
+    "mean": 330.03048,
+    "se": 1.0153436659638755
+   },
+   "received": {
+    "mean": 325.5855443305012,
+    "se": 5.594355253290677
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 4.9465,
+    "se": 0.015217980604974146
+   },
+   "p_first_payout": {
+    "p": 0.3409,
+    "se": 0.0047401180365049984
+   },
+   "payouts_received": {
+    "mean": 0.5391,
+    "se": 0.009080493628457302
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.7991,
+    "se": 0.004006734206308174
+   },
+   "days_to_first_payout_mean": 136.77852742739807,
+   "days_to_first_payout_median": 135.0,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9848,
+    "se": 0.0012235381908916685
+   },
+   "cost_per_paid_payout": 612.1878686700056,
+   "checkpoints": {
+    "63": {
+     "net_mean": -89.57963915719276,
+     "net_se": 1.66888729325858,
+     "net_median": -133.44,
+     "net_p10": -200.16,
+     "p_positive": 0.0497,
+     "p_first_payout": 0.0497
+    },
+    "126": {
+     "net_mean": -68.09289448175642,
+     "net_se": 3.5357003132138174,
+     "net_median": -200.16,
+     "net_p10": -266.88,
+     "p_positive": 0.1569,
+     "p_first_payout": 0.1569
+    },
+    "252": {
+     "net_mean": -4.444935669498826,
+     "net_se": 6.0602401720908965,
+     "net_median": -266.88,
+     "net_p10": -467.0400000000001,
+     "p_positive": 0.3326,
+     "p_first_payout": 0.3409
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.23105225917315272
+   ],
+   "p_eval_pass_per_attempt": 0.23105225917315272,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-10K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 10000.0,
+    "fee": 66.72,
+    "trades": "S1_full_minus_0.05R",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-10K",
+   "trades": "S1_full_without_best_5pct",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.1275584459037357,
+   "net": {
+    "mean": -376.128169623597,
+    "se": 1.9703590296225653
+   },
+   "net_median": -400.32000000000005,
+   "net_p10": -533.7600000000001,
+   "net_p90": -266.88,
+   "p_net_positive": {
+    "p": 0.0515,
+    "se": 0.0022101527096560544
+   },
+   "fees": {
+    "mean": 410.24793600000004,
+    "se": 1.0067617446998323
+   },
+   "received": {
+    "mean": 34.1197663764031,
+    "se": 1.4973683094862957
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 6.1488,
+    "se": 0.01508935468674808
+   },
+   "p_first_payout": {
+    "p": 0.0615,
+    "se": 0.002402451872566857
+   },
+   "payouts_received": {
+    "mean": 0.0788,
+    "se": 0.0033970884623456747
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.2538,
+    "se": 0.004351845125920729
+   },
+   "days_to_first_payout_mean": 145.13170731707316,
+   "days_to_first_payout_median": 151.0,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9801,
+    "se": 0.0013966366955675844
+   },
+   "cost_per_paid_payout": 5206.192081218274,
+   "checkpoints": {
+    "63": {
+     "net_mean": -134.9145014647635,
+     "net_se": 0.6524346823702255,
+     "net_median": -133.44,
+     "net_p10": -200.16,
+     "p_positive": 0.007,
+     "p_first_payout": 0.007
+    },
+    "126": {
+     "net_mean": -216.69271184768454,
+     "net_se": 1.179978716968982,
+     "net_median": -200.16,
+     "net_p10": -333.6,
+     "p_positive": 0.0239,
+     "p_first_payout": 0.0241
+    },
+    "252": {
+     "net_mean": -376.128169623597,
+     "net_se": 1.9703590296225653,
+     "net_median": -400.32000000000005,
+     "net_p10": -533.7600000000001,
+     "p_positive": 0.0515,
+     "p_first_payout": 0.0615
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.044626593806921674
+   ],
+   "p_eval_pass_per_attempt": 0.044626593806921674,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-10K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 10000.0,
+    "fee": 66.72,
+    "trades": "S1_full_without_best_5pct",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-10K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": -0.012867707195213372,
+   "net": {
+    "mean": 12.298964712651818,
+    "se": 5.9650783707961725
+   },
+   "net_median": -266.88,
+   "net_p10": -400.32000000000005,
+   "net_p90": 911.1316535164269,
+   "p_net_positive": {
+    "p": 0.3403,
+    "se": 0.004738099935628205
+   },
+   "fees": {
+    "mean": 312.34968000000003,
+    "se": 0.9946159612236235
+   },
+   "received": {
+    "mean": 324.64864471265184,
+    "se": 5.512835515948557
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 4.6815,
+    "se": 0.014907313567500349
+   },
+   "p_first_payout": {
+    "p": 0.3476,
+    "se": 0.004762081897657788
+   },
+   "payouts_received": {
+    "mean": 0.5419,
+    "se": 0.009016239141506045
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.7916,
+    "se": 0.0040616430173022345
+   },
+   "days_to_first_payout_mean": 139.1006904487917,
+   "days_to_first_payout_median": 135.5,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.984,
+    "se": 0.0012548137135629236
+   },
+   "cost_per_paid_payout": 576.397268868795,
+   "checkpoints": {
+    "63": {
+     "net_mean": -87.70872912752993,
+     "net_se": 1.596558505064668,
+     "net_median": -133.44,
+     "net_p10": -200.16,
+     "p_positive": 0.046,
+     "p_first_payout": 0.046
+    },
+    "126": {
+     "net_mean": -61.23144210104691,
+     "net_se": 3.4652526939296173,
+     "net_median": -200.16,
+     "net_p10": -266.88,
+     "p_positive": 0.1548,
+     "p_first_payout": 0.1548
+    },
+    "252": {
+     "net_mean": 12.298964712651818,
+     "net_se": 5.9650783707961725,
+     "net_median": -266.88,
+     "net_p10": -400.32000000000005,
+     "p_positive": 0.3403,
+     "p_first_payout": 0.3476
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.2371248531453594
+   ],
+   "p_eval_pass_per_attempt": 0.2371248531453594,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-10K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 10000.0,
+    "fee": 66.72,
+    "trades": "S1_ORB30_EOD_discovery",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-10K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.07552424167936019,
+   "net": {
+    "mean": 834.8057362353104,
+    "se": 10.560184002351413
+   },
+   "net_median": 541.56,
+   "net_p10": -266.88,
+   "net_p90": 2385.279829165181,
+   "p_net_positive": {
+    "p": 0.7237,
+    "se": 0.004471669822337065
+   },
+   "fees": {
+    "mean": 219.829056,
+    "se": 0.8623311586377952
+   },
+   "received": {
+    "mean": 1054.6347922353104,
+    "se": 10.092041972834247
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 3.2948,
+    "se": 0.012924627677424987
+   },
+   "p_first_payout": {
+    "p": 0.7265,
+    "se": 0.004457552579611372
+   },
+   "payouts_received": {
+    "mean": 1.6945,
+    "se": 0.01586197135331928
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.9659,
+    "se": 0.0018148606007073937
+   },
+   "days_to_first_payout_mean": 123.26565726083965,
+   "days_to_first_payout_median": 115.0,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9897,
+    "se": 0.001009699435126577
+   },
+   "cost_per_paid_payout": 129.7309271171437,
+   "checkpoints": {
+    "63": {
+     "net_mean": -1.88358289796994,
+     "net_se": 2.7359485440062663,
+     "net_median": -66.72,
+     "net_p10": -133.44,
+     "p_positive": 0.1402,
+     "p_first_payout": 0.1402
+    },
+    "126": {
+     "net_mean": 245.06845209478286,
+     "net_se": 5.970803973933052,
+     "net_median": -133.44,
+     "net_p10": -200.16,
+     "p_positive": 0.4049,
+     "p_first_payout": 0.4051
+    },
+    "252": {
+     "net_mean": 834.8057362353104,
+     "net_se": 10.560184002351413,
+     "net_median": 541.56,
+     "net_p10": -266.88,
+     "p_positive": 0.7237,
+     "p_first_payout": 0.7265
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.4742928250576666
+   ],
+   "p_eval_pass_per_attempt": 0.4742928250576666,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-10K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 10000.0,
+    "fee": 66.72,
+    "trades": "S1_ORB30_EOD_holdout",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  },
+  {
+   "product": "FTMO-1STEP-GBP-10K",
+   "trades": "S1_full_half_opportunities",
+   "risk": "eval1.25%_funded1.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "GBP",
+   "expectancy_r": 0.027940946858064787,
+   "net": {
+    "mean": 77.21780258179737,
+    "se": 4.849310183898627
+   },
+   "net_median": -133.44,
+   "net_p10": -266.88,
+   "net_p90": 608.28,
+   "p_net_positive": {
+    "p": 0.2745,
+    "se": 0.00446261974629253
+   },
+   "fees": {
+    "mean": 160.82188800000003,
+    "se": 0.6495069855882832
+   },
+   "received": {
+    "mean": 238.03969058179743,
+    "se": 4.590594330709755
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 2.4104,
+    "se": 0.009734816930280023
+   },
+   "p_first_payout": {
+    "p": 0.2747,
+    "se": 0.004463629800957961
+   },
+   "payouts_received": {
+    "mean": 0.3975,
+    "se": 0.007560098577998233
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.6614,
+    "se": 0.004732335998214835
+   },
+   "days_to_first_payout_mean": 156.62322533673097,
+   "days_to_first_payout_median": 159.0,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9934,
+    "se": 0.0008097589585531583
+   },
+   "cost_per_paid_payout": 404.5833660377359,
+   "checkpoints": {
+    "63": {
+     "net_mean": -73.33838330190531,
+     "net_se": 0.7821567013734162,
+     "net_median": -66.72,
+     "net_p10": -133.44,
+     "p_positive": 0.0144,
+     "p_first_payout": 0.0144
+    },
+    "126": {
+     "net_mean": -48.07395863899199,
+     "net_se": 2.1914673096463524,
+     "net_median": -133.44,
+     "net_p10": -133.44,
+     "p_positive": 0.089,
+     "p_first_payout": 0.089
+    },
+    "252": {
+     "net_mean": 77.21780258179737,
+     "net_se": 4.849310183898627,
+     "net_median": -133.44,
+     "net_p10": -266.88,
+     "p_positive": 0.2745,
+     "p_first_payout": 0.2747
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.30658811815466314
+   ],
+   "p_eval_pass_per_attempt": 0.30658811815466314,
+   "scenario": {
+    "product": "FTMO-1STEP-GBP-10K",
+    "category": "one_step",
+    "firm": "FTMO",
+    "size": 10000.0,
+    "fee": 66.72,
+    "trades": "S1_full_half_opportunities",
+    "trade_evidence": "EMPIRICAL-UNVALIDATED",
+    "risk": {
+     "name": "eval1.25%_funded1.25%",
+     "eval_risk": 0.0125,
+     "funded_risk": 0.0125,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1000,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   }
+  }
+ ]
+}

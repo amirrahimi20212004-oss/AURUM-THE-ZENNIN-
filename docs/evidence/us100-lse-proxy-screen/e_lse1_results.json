@@ -1,0 +1,136 @@
+{
+ "experiment": "E-LSE-1",
+ "instrument": "NAS100/USD (vendor CFD-style index quote)",
+ "label": "as declared",
+ "audit": {
+  "files": [
+   {
+    "tag": "L1a",
+    "rows": 1493719,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1b",
+    "rows": 2500000,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": true
+   },
+   {
+    "tag": "L1w00",
+    "rows": 493750,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w01",
+    "rows": 1782883,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w02",
+    "rows": 2102365,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w03",
+    "rows": 729427,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w04",
+    "rows": 400764,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w05",
+    "rows": 2193345,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w06",
+    "rows": 2183911,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w07",
+    "rows": 2190775,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w08",
+    "rows": 2197853,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w09",
+    "rows": 2194152,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w10",
+    "rows": 2192671,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w11",
+    "rows": 2197834,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w12",
+    "rows": 2199723,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w13",
+    "rows": 371688,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   }
+  ],
+  "rows": 27424277,
+  "out_of_order": 0,
+  "invalid": 9,
+  "ask_below_bid": 0,
+  "bid_equals_ask": 0,
+  "exact_duplicates": 1418,
+  "overlap_rows_dropped": 583,
+  "exact_duplicates_removed": 0,
+  "gaps_over_60s": 280,
+  "problems": [
+   "9 invalid quotes",
+   "1,418 exact duplicate rows"
+  ],
+  "passed": false
+ },
+ "costs": "OBSERVED vendor bid/ask (not FTMO)"
+}

@@ -1,0 +1,2381 @@
+{
+ "E19_overfitting": [
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-25K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -151.09,
+   "net_seed_B": -152.1485,
+   "net_seed_B_se": 0.31393152131477253,
+   "inflation": 1.0585000000000093
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-25K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -537.8495691645109,
+   "net_seed_B": -531.1923330825008,
+   "net_seed_B_se": 11.635963563606342,
+   "inflation": -6.6572360820100585
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-25K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -537.8495691645109,
+   "net_seed_B": -857.9530682114955,
+   "net_seed_B_se": 8.13084167467534,
+   "inflation": 320.10349904698467
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-25K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -537.8495691645109,
+   "net_seed_B": 52.21776876172302,
+   "net_seed_B_se": 16.523076060526392,
+   "inflation": -590.0673379262339
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -217.778,
+   "net_seed_B": -219.3037,
+   "net_seed_B_se": 0.4524943996881894,
+   "inflation": 1.5257000000000005
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -235.15478230172357,
+   "net_seed_B": -267.2906185643091,
+   "net_seed_B_se": 13.98055655668236,
+   "inflation": 32.13583626258554
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -235.15478230172357,
+   "net_seed_B": -692.7295367643884,
+   "net_seed_B_se": 9.006036428692575,
+   "inflation": 457.5747544626648
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -235.15478230172357,
+   "net_seed_B": 632.9838833815784,
+   "net_seed_B_se": 21.643406884176173,
+   "inflation": -868.138665683302
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-100K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -421.2192,
+   "net_seed_B": -425.2064,
+   "net_seed_B_se": 1.425888584612968,
+   "inflation": 3.987199999999973
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-100K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -416.8480959703427,
+   "net_seed_B": -371.77095863937086,
+   "net_seed_B_se": 21.552057450891034,
+   "inflation": -45.07713733097182
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-100K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -416.8480959703427,
+   "net_seed_B": -790.240238468402,
+   "net_seed_B_se": 13.100476161219753,
+   "inflation": 373.39214249805934
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-100K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -416.8480959703427,
+   "net_seed_B": 555.5990814307306,
+   "net_seed_B_se": 33.64345458717061,
+   "inflation": -972.4471774010733
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-150K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -547.0808,
+   "net_seed_B": -552.0812,
+   "net_seed_B_se": 1.8251703113196127,
+   "inflation": 5.000400000000013
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-150K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -146.92856242740643,
+   "net_seed_B": -216.1955903036961,
+   "net_seed_B_se": 26.19926092453316,
+   "inflation": 69.26702787628966
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-150K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -146.92856242740643,
+   "net_seed_B": -652.88669649112,
+   "net_seed_B_se": 16.212819984362824,
+   "inflation": 505.9581340637136
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-150K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -146.92856242740643,
+   "net_seed_B": 974.5790988757122,
+   "net_seed_B_se": 47.102833671156084,
+   "inflation": -1121.5076613031188
+  },
+  {
+   "product": "MFF-RAPID-EOD-DRAWDOWN-VARIANT-25K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -151.09,
+   "net_seed_B": -152.1485,
+   "net_seed_B_se": 0.31393152131477253,
+   "inflation": 1.0585000000000093
+  },
+  {
+   "product": "MFF-RAPID-EOD-DRAWDOWN-VARIANT-25K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -489.77941204076234,
+   "net_seed_B": -476.3983850464587,
+   "net_seed_B_se": 10.40244063026827,
+   "inflation": -13.381026994303625
+  },
+  {
+   "product": "MFF-RAPID-EOD-DRAWDOWN-VARIANT-25K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -489.77941204076234,
+   "net_seed_B": -801.747499675354,
+   "net_seed_B_se": 7.0682358999866155,
+   "inflation": 311.96808763459165
+  },
+  {
+   "product": "MFF-RAPID-EOD-DRAWDOWN-VARIANT-25K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -489.77941204076234,
+   "net_seed_B": 31.949785438921232,
+   "net_seed_B_se": 14.272873718970429,
+   "inflation": -521.7291974796835
+  },
+  {
+   "product": "MFF-RAPID-EOD-DRAWDOWN-VARIANT-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -234.45,
+   "net_seed_B": -236.0925,
+   "net_seed_B_se": 0.4871351192815436,
+   "inflation": 1.6425000000000125
+  },
+  {
+   "product": "MFF-RAPID-EOD-DRAWDOWN-VARIANT-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -279.3540403387687,
+   "net_seed_B": -287.36637889264335,
+   "net_seed_B_se": 18.583636348980985,
+   "inflation": 8.012338553874656
+  },
+  {
+   "product": "MFF-RAPID-EOD-DRAWDOWN-VARIANT-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -279.3540403387687,
+   "net_seed_B": -742.2025851130003,
+   "net_seed_B_se": 11.53531275981471,
+   "inflation": 462.8485447742316
+  },
+  {
+   "product": "MFF-RAPID-EOD-DRAWDOWN-VARIANT-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -279.3540403387687,
+   "net_seed_B": 579.8223147036584,
+   "net_seed_B_se": 27.060009249628337,
+   "inflation": -859.1763550424271
+  },
+  {
+   "product": "MFF-PRO-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -276.13,
+   "net_seed_B": -278.0645,
+   "net_seed_B_se": 0.5737369182649292,
+   "inflation": 1.934500000000014
+  },
+  {
+   "product": "MFF-PRO-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -211.1929841814529,
+   "net_seed_B": -249.92394587608828,
+   "net_seed_B_se": 18.84454570364599,
+   "inflation": 38.73096169463537
+  },
+  {
+   "product": "MFF-PRO-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -211.1929841814529,
+   "net_seed_B": -730.3931796081769,
+   "net_seed_B_se": 11.264740970674456,
+   "inflation": 519.2001954267239
+  },
+  {
+   "product": "MFF-PRO-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -211.1929841814529,
+   "net_seed_B": 857.8605726911243,
+   "net_seed_B_se": 30.178955089485427,
+   "inflation": -1069.0535568725772
+  },
+  {
+   "product": "MFF-PRO-100K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -474.4632,
+   "net_seed_B": -478.9544,
+   "net_seed_B_se": 1.6061273101960678,
+   "inflation": 4.491200000000049
+  },
+  {
+   "product": "MFF-PRO-100K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -473.7156227778528,
+   "net_seed_B": -426.4137947608198,
+   "net_seed_B_se": 21.42618771670054,
+   "inflation": -47.30182801703296
+  },
+  {
+   "product": "MFF-PRO-100K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -473.7156227778528,
+   "net_seed_B": -911.0321818867621,
+   "net_seed_B_se": 12.28266241932103,
+   "inflation": 437.31655910890936
+  },
+  {
+   "product": "MFF-PRO-100K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -473.7156227778528,
+   "net_seed_B": 764.0881351714181,
+   "net_seed_B_se": 35.659072668288346,
+   "inflation": -1237.803757949271
+  },
+  {
+   "product": "MFF-PRO-150K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -658.1512,
+   "net_seed_B": -664.1668,
+   "net_seed_B_se": 2.195723247095085,
+   "inflation": 6.015599999999949
+  },
+  {
+   "product": "MFF-PRO-150K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -345.481130660081,
+   "net_seed_B": -290.6499222253902,
+   "net_seed_B_se": 28.442858593809678,
+   "inflation": -54.831208434690836
+  },
+  {
+   "product": "MFF-PRO-150K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -345.481130660081,
+   "net_seed_B": -813.2938657217715,
+   "net_seed_B_se": 16.628010346655955,
+   "inflation": 467.81273506169043
+  },
+  {
+   "product": "MFF-PRO-150K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -345.481130660081,
+   "net_seed_B": 1133.9310366716563,
+   "net_seed_B_se": 49.00022250910634,
+   "inflation": -1479.4121673317372
+  },
+  {
+   "product": "MFF-BUILDER-25K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -109.41,
+   "net_seed_B": -110.1765,
+   "net_seed_B_se": 0.22732972233138704,
+   "inflation": 0.7665000000000077
+  },
+  {
+   "product": "MFF-BUILDER-25K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -245.3406779440206,
+   "net_seed_B": -254.1969431370702,
+   "net_seed_B_se": 9.54487395594494,
+   "inflation": 8.856265193049609
+  },
+  {
+   "product": "MFF-BUILDER-25K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -245.3406779440206,
+   "net_seed_B": -595.5990910991848,
+   "net_seed_B_se": 6.91336913941571,
+   "inflation": 350.25841315516413
+  },
+  {
+   "product": "MFF-BUILDER-25K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -245.3406779440206,
+   "net_seed_B": 344.61923262274144,
+   "net_seed_B_se": 13.38870106947367,
+   "inflation": -589.959910566762
+  },
+  {
+   "product": "MFF-BUILDER-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -159.426,
+   "net_seed_B": -160.5429,
+   "net_seed_B_se": 0.33125188111144965,
+   "inflation": 1.1169000000000153
+  },
+  {
+   "product": "MFF-BUILDER-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -5.017988007800031,
+   "net_seed_B": -15.06218241979123,
+   "net_seed_B_se": 17.94986144967349,
+   "inflation": 10.0441944119912
+  },
+  {
+   "product": "MFF-BUILDER-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -5.017988007800031,
+   "net_seed_B": -607.7781977196254,
+   "net_seed_B_se": 12.040286268933526,
+   "inflation": 602.7602097118254
+  },
+  {
+   "product": "MFF-BUILDER-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -5.017988007800031,
+   "net_seed_B": 1145.9248643061612,
+   "net_seed_B_se": 25.836115957893504,
+   "inflation": -1150.9428523139613
+  },
+  {
+   "product": "MFF-BUILDER-100K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -333.6624,
+   "net_seed_B": -336.8208,
+   "net_seed_B_se": 1.1294960136540926,
+   "inflation": 3.1584000000000287
+  },
+  {
+   "product": "MFF-BUILDER-100K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -335.55032286673065,
+   "net_seed_B": -330.06632001465823,
+   "net_seed_B_se": 18.905121920055677,
+   "inflation": -5.484002852072422
+  },
+  {
+   "product": "MFF-BUILDER-100K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -335.55032286673065,
+   "net_seed_B": -790.1106351445894,
+   "net_seed_B_se": 11.574831751928382,
+   "inflation": 454.56031227785877
+  },
+  {
+   "product": "MFF-BUILDER-100K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -335.55032286673065,
+   "net_seed_B": 839.7512307055846,
+   "net_seed_B_se": 31.421142482922743,
+   "inflation": -1175.3015535723152
+  },
+  {
+   "product": "MFF-BUILDER-150K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -470.9136,
+   "net_seed_B": -475.3314,
+   "net_seed_B_se": 1.5938076168960817,
+   "inflation": 4.4178
+  },
+  {
+   "product": "MFF-BUILDER-150K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -334.6351620101176,
+   "net_seed_B": -322.03231200691846,
+   "net_seed_B_se": 23.28868330565319,
+   "inflation": -12.602850003199137
+  },
+  {
+   "product": "MFF-BUILDER-150K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -334.6351620101176,
+   "net_seed_B": -850.7095877360553,
+   "net_seed_B_se": 13.764245415303288,
+   "inflation": 516.0744257259377
+  },
+  {
+   "product": "MFF-BUILDER-150K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -334.6351620101176,
+   "net_seed_B": 1052.8948408648732,
+   "net_seed_B_se": 39.37141352161096,
+   "inflation": -1387.5300028749907
+  },
+  {
+   "product": "FN-FLEX-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -157.21036600000002,
+   "net_seed_B": -158.123256,
+   "net_seed_B_se": 0.3324002630253658,
+   "inflation": 0.912889999999976
+  },
+  {
+   "product": "FN-FLEX-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 71.30702578784575,
+   "net_seed_B": 87.6558305417582,
+   "net_seed_B_se": 11.63930458211674,
+   "inflation": -16.34880475391246
+  },
+  {
+   "product": "FN-FLEX-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 71.30702578784575,
+   "net_seed_B": -259.20429927916155,
+   "net_seed_B_se": 8.236167839020638,
+   "inflation": 330.5113250670073
+  },
+  {
+   "product": "FN-FLEX-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 71.30702578784575,
+   "net_seed_B": 764.8502063598629,
+   "net_seed_B_se": 18.295154798177744,
+   "inflation": -693.5431805720171
+  },
+  {
+   "product": "FN-FLEX-100K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -325.49474,
+   "net_seed_B": -326.979846,
+   "net_seed_B_se": 0.7911055045400454,
+   "inflation": 1.4851060000000302
+  },
+  {
+   "product": "FN-FLEX-100K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -26.105332731736468,
+   "net_seed_B": -27.66216833291931,
+   "net_seed_B_se": 21.06325071855062,
+   "inflation": 1.5568356011828435
+  },
+  {
+   "product": "FN-FLEX-100K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -26.105332731736468,
+   "net_seed_B": -562.3006360066659,
+   "net_seed_B_se": 15.073145681541964,
+   "inflation": 536.1953032749294
+  },
+  {
+   "product": "FN-FLEX-100K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -26.105332731736468,
+   "net_seed_B": 1066.197853846765,
+   "net_seed_B_se": 31.173524226117905,
+   "inflation": -1092.3031865785015
+  },
+  {
+   "product": "FN-FLEX-150K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -568.108294,
+   "net_seed_B": -570.9581939999999,
+   "net_seed_B_se": 1.3223203359568076,
+   "inflation": 2.849899999999934
+  },
+  {
+   "product": "FN-FLEX-150K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -232.2011607843563,
+   "net_seed_B": -212.5047272406377,
+   "net_seed_B_se": 26.00551127359196,
+   "inflation": -19.696433543718598
+  },
+  {
+   "product": "FN-FLEX-150K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -232.2011607843563,
+   "net_seed_B": -706.0536506043794,
+   "net_seed_B_se": 15.327528517732432,
+   "inflation": 473.85248982002315
+  },
+  {
+   "product": "FN-FLEX-150K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -232.2011607843563,
+   "net_seed_B": 1015.6285702067044,
+   "net_seed_B_se": 42.58526298050436,
+   "inflation": -1247.8297309910606
+  },
+  {
+   "product": "FN-RAPID-PRO-25K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -163.54958,
+   "net_seed_B": -164.170007,
+   "net_seed_B_se": 0.18400717238994838,
+   "inflation": 0.6204270000000065
+  },
+  {
+   "product": "FN-RAPID-PRO-25K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -180.37832535992047,
+   "net_seed_B": -182.1153853559896,
+   "net_seed_B_se": 7.939635661532735,
+   "inflation": 1.7370599960691209
+  },
+  {
+   "product": "FN-RAPID-PRO-25K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -180.37832535992047,
+   "net_seed_B": -474.9333245059883,
+   "net_seed_B_se": 6.060200248403164,
+   "inflation": 294.55499914606787
+  },
+  {
+   "product": "FN-RAPID-PRO-25K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -180.37832535992047,
+   "net_seed_B": 275.8884625617147,
+   "net_seed_B_se": 10.05779749512511,
+   "inflation": -456.2667879216351
+  },
+  {
+   "product": "FN-RAPID-PRO-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -307.32958,
+   "net_seed_B": -308.607007,
+   "net_seed_B_se": 0.37886122010256584,
+   "inflation": 1.2774269999999888
+  },
+  {
+   "product": "FN-RAPID-PRO-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -295.88268966532456,
+   "net_seed_B": -308.95731005753356,
+   "net_seed_B_se": 9.341927501105571,
+   "inflation": 13.074620392208999
+  },
+  {
+   "product": "FN-RAPID-PRO-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -295.88268966532456,
+   "net_seed_B": -652.9499926979487,
+   "net_seed_B_se": 6.5878556873464325,
+   "inflation": 357.0673030326241
+  },
+  {
+   "product": "FN-RAPID-PRO-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -295.88268966532456,
+   "net_seed_B": 231.5676235546753,
+   "net_seed_B_se": 12.537744915911121,
+   "inflation": -527.4503132199999
+  },
+  {
+   "product": "FN-RAPID-PRO-100K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -597.716742,
+   "net_seed_B": -601.806204,
+   "net_seed_B_se": 1.5052126258007292,
+   "inflation": 4.089462000000026
+  },
+  {
+   "product": "FN-RAPID-PRO-100K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -590.4211170014671,
+   "net_seed_B": -582.881831730548,
+   "net_seed_B_se": 14.703885338184989,
+   "inflation": -7.539285270919095
+  },
+  {
+   "product": "FN-RAPID-PRO-100K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -590.4211170014671,
+   "net_seed_B": -899.4882627963856,
+   "net_seed_B_se": 8.652532244010548,
+   "inflation": 309.0671457949185
+  },
+  {
+   "product": "FN-RAPID-PRO-100K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -590.4211170014671,
+   "net_seed_B": 185.28372890423455,
+   "net_seed_B_se": 24.423045867990265,
+   "inflation": -775.7048459057016
+  },
+  {
+   "product": "FN-RAPID-DAILY-25K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -163.75958,
+   "net_seed_B": -164.416507,
+   "net_seed_B_se": 0.19483239726287155,
+   "inflation": 0.656926999999996
+  },
+  {
+   "product": "FN-RAPID-DAILY-25K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 51.012715673874695,
+   "net_seed_B": 21.531969388327642,
+   "net_seed_B_se": 12.729099869782067,
+   "inflation": 29.480746285547053
+  },
+  {
+   "product": "FN-RAPID-DAILY-25K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 51.012715673874695,
+   "net_seed_B": -397.7803167581114,
+   "net_seed_B_se": 9.33333101851048,
+   "inflation": 448.7930324319861
+  },
+  {
+   "product": "FN-RAPID-DAILY-25K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 51.012715673874695,
+   "net_seed_B": 732.0490424894033,
+   "net_seed_B_se": 17.016129913143107,
+   "inflation": -681.0363268155286
+  },
+  {
+   "product": "FN-RAPID-DAILY-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -307.95958,
+   "net_seed_B": -309.34650700000003,
+   "net_seed_B_se": 0.41133689472133544,
+   "inflation": 1.3869270000000142
+  },
+  {
+   "product": "FN-RAPID-DAILY-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 199.2469215324706,
+   "net_seed_B": 175.81959317751756,
+   "net_seed_B_se": 23.713823199494776,
+   "inflation": 23.427328354953033
+  },
+  {
+   "product": "FN-RAPID-DAILY-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 199.2469215324706,
+   "net_seed_B": -529.0121513142709,
+   "net_seed_B_se": 16.47076072268319,
+   "inflation": 728.2590728467414
+  },
+  {
+   "product": "FN-RAPID-DAILY-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 199.2469215324706,
+   "net_seed_B": 1498.8006981566773,
+   "net_seed_B_se": 32.71388624083257,
+   "inflation": -1299.5537766242066
+  },
+  {
+   "product": "FN-RAPID-DAILY-100K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -597.716742,
+   "net_seed_B": -600.5966459999999,
+   "net_seed_B_se": 1.5021440616935768,
+   "inflation": 2.8799039999998968
+  },
+  {
+   "product": "FN-RAPID-DAILY-100K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -350.7081703512984,
+   "net_seed_B": -306.55738589277956,
+   "net_seed_B_se": 22.780388431185656,
+   "inflation": -44.15078445851884
+  },
+  {
+   "product": "FN-RAPID-DAILY-100K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -350.7081703512984,
+   "net_seed_B": -797.2554977335228,
+   "net_seed_B_se": 12.800939055901619,
+   "inflation": 446.5473273822244
+  },
+  {
+   "product": "FN-RAPID-DAILY-100K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -350.7081703512984,
+   "net_seed_B": 702.3360067615395,
+   "net_seed_B_se": 34.85050823207929,
+   "inflation": -1053.0441771128378
+  },
+  {
+   "product": "FN-DIRECT-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 190.1824700000001,
+   "net_seed_B": 124.44246600000011,
+   "net_seed_B_se": 17.924823765157623,
+   "inflation": 65.740004
+  },
+  {
+   "product": "FN-DIRECT-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -377.46311437821436,
+   "net_seed_B": -385.10964756532775,
+   "net_seed_B_se": 7.850660287757539,
+   "inflation": 7.646533187113391
+  },
+  {
+   "product": "FN-DIRECT-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -377.46311437821436,
+   "net_seed_B": -697.1774065444118,
+   "net_seed_B_se": 6.215789879853369,
+   "inflation": 319.7142921661975
+  },
+  {
+   "product": "FN-DIRECT-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -377.46311437821436,
+   "net_seed_B": 65.71575681682737,
+   "net_seed_B_se": 8.778894751912746,
+   "inflation": -443.1788711950417
+  },
+  {
+   "product": "TFY-GROWTH-25K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -101.52,
+   "net_seed_B": -101.958,
+   "net_seed_B_se": 0.12990269847507832,
+   "inflation": 0.4380000000000024
+  },
+  {
+   "product": "TFY-GROWTH-25K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -274.6589734749777,
+   "net_seed_B": -262.75808789783906,
+   "net_seed_B_se": 5.867718803579204,
+   "inflation": -11.900885577138638
+  },
+  {
+   "product": "TFY-GROWTH-25K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -274.6589734749777,
+   "net_seed_B": -465.0223429533075,
+   "net_seed_B_se": 3.5242040292388053,
+   "inflation": 190.3633694783298
+  },
+  {
+   "product": "TFY-GROWTH-25K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -274.6589734749777,
+   "net_seed_B": 39.760449235885254,
+   "net_seed_B_se": 8.31782376822485,
+   "inflation": -314.41942271086293
+  },
+  {
+   "product": "TFY-GROWTH-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -148.99,
+   "net_seed_B": -149.6835,
+   "net_seed_B_se": 0.2056792725855406,
+   "inflation": 0.6935000000000002
+  },
+  {
+   "product": "TFY-GROWTH-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -249.6981555015131,
+   "net_seed_B": -252.31701741671748,
+   "net_seed_B_se": 6.035850497269166,
+   "inflation": 2.618861915204377
+  },
+  {
+   "product": "TFY-GROWTH-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -249.6981555015131,
+   "net_seed_B": -430.94477215313054,
+   "net_seed_B_se": 3.549918164706395,
+   "inflation": 181.24661665161744
+  },
+  {
+   "product": "TFY-GROWTH-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -249.6981555015131,
+   "net_seed_B": 122.47000632063974,
+   "net_seed_B_se": 9.62351886377137,
+   "inflation": -372.16816182215285
+  },
+  {
+   "product": "TFY-GROWTH-100K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -269.9058,
+   "net_seed_B": -272.2549,
+   "net_seed_B_se": 0.5122812858289683,
+   "inflation": 2.3491000000000213
+  },
+  {
+   "product": "TFY-GROWTH-100K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -379.05402680087883,
+   "net_seed_B": -388.0588994496489,
+   "net_seed_B_se": 2.327761099029578,
+   "inflation": 9.00487264877006
+  },
+  {
+   "product": "TFY-GROWTH-100K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -379.05402680087883,
+   "net_seed_B": -464.29608856550885,
+   "net_seed_B_se": 1.73365999259953,
+   "inflation": 85.24206176463002
+  },
+  {
+   "product": "TFY-GROWTH-100K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -379.05402680087883,
+   "net_seed_B": -225.21941111306512,
+   "net_seed_B_se": 5.2457285697613365,
+   "inflation": -153.8346156878137
+  },
+  {
+   "product": "TFY-GROWTH-150K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -394.3732,
+   "net_seed_B": -398.5868,
+   "net_seed_B_se": 0.7701984336122177,
+   "inflation": 4.213599999999985
+  },
+  {
+   "product": "TFY-GROWTH-150K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -563.7900379555106,
+   "net_seed_B": -561.6720794385832,
+   "net_seed_B_se": 3.784810514752497,
+   "inflation": -2.117958516927388
+  },
+  {
+   "product": "TFY-GROWTH-150K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -563.7900379555106,
+   "net_seed_B": -679.6244297917608,
+   "net_seed_B_se": 2.4368492231231302,
+   "inflation": 115.83439183625023
+  },
+  {
+   "product": "TFY-GROWTH-150K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -563.7900379555106,
+   "net_seed_B": -334.05805154014695,
+   "net_seed_B_se": 7.128409891954463,
+   "inflation": -229.73198641536362
+  },
+  {
+   "product": "TFY-SELECT-FLEX-25K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -112.15,
+   "net_seed_B": -112.6975,
+   "net_seed_B_se": 0.16237837309384784,
+   "inflation": 0.5474999999999994
+  },
+  {
+   "product": "TFY-SELECT-FLEX-25K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -114.9233651314537,
+   "net_seed_B": -97.68070976538519,
+   "net_seed_B_se": 8.652176088000374,
+   "inflation": -17.24265536606852
+  },
+  {
+   "product": "TFY-SELECT-FLEX-25K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -114.9233651314537,
+   "net_seed_B": -392.9124441043127,
+   "net_seed_B_se": 6.357141749901291,
+   "inflation": 277.98907897285903
+  },
+  {
+   "product": "TFY-SELECT-FLEX-25K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -114.9233651314537,
+   "net_seed_B": 310.94290888929396,
+   "net_seed_B_se": 11.678590750700462,
+   "inflation": -425.86627402074765
+  },
+  {
+   "product": "TFY-SELECT-FLEX-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -169.578,
+   "net_seed_B": -170.3737,
+   "net_seed_B_se": 0.23598990222972557,
+   "inflation": 0.7957000000000107
+  },
+  {
+   "product": "TFY-SELECT-FLEX-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 77.53860921952594,
+   "net_seed_B": 63.082728988085336,
+   "net_seed_B_se": 16.18996745884551,
+   "inflation": 14.455880231440602
+  },
+  {
+   "product": "TFY-SELECT-FLEX-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 77.53860921952594,
+   "net_seed_B": -408.6871598403445,
+   "net_seed_B_se": 12.205211294963426,
+   "inflation": 486.22576905987046
+  },
+  {
+   "product": "TFY-SELECT-FLEX-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 77.53860921952594,
+   "net_seed_B": 826.1210833631037,
+   "net_seed_B_se": 22.449971472056074,
+   "inflation": -748.5824741435778
+  },
+  {
+   "product": "TFY-SELECT-FLEX-100K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -296.0622,
+   "net_seed_B": -297.8705,
+   "net_seed_B_se": 0.6770254716950703,
+   "inflation": 1.8082999999999743
+  },
+  {
+   "product": "TFY-SELECT-FLEX-100K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -300.4648505290549,
+   "net_seed_B": -297.83396996602465,
+   "net_seed_B_se": 18.625078682991326,
+   "inflation": -2.630880563030246
+  },
+  {
+   "product": "TFY-SELECT-FLEX-100K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -300.4648505290549,
+   "net_seed_B": -773.7170293509491,
+   "net_seed_B_se": 12.147146763861771,
+   "inflation": 473.25217882189423
+  },
+  {
+   "product": "TFY-SELECT-FLEX-100K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -300.4648505290549,
+   "net_seed_B": 578.4698276142474,
+   "net_seed_B_se": 26.69883137534009,
+   "inflation": -878.9346781433023
+  },
+  {
+   "product": "TFY-SELECT-FLEX-150K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -412.9282,
+   "net_seed_B": -415.4855,
+   "net_seed_B_se": 0.9574502232847445,
+   "inflation": 2.557299999999998
+  },
+  {
+   "product": "TFY-SELECT-FLEX-150K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -201.37533545664556,
+   "net_seed_B": -243.81607762878443,
+   "net_seed_B_se": 23.335883989121204,
+   "inflation": 42.44074217213887
+  },
+  {
+   "product": "TFY-SELECT-FLEX-150K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -201.37533545664556,
+   "net_seed_B": -732.4361465402619,
+   "net_seed_B_se": 14.303496140860105,
+   "inflation": 531.0608110836164
+  },
+  {
+   "product": "TFY-SELECT-FLEX-150K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -201.37533545664556,
+   "net_seed_B": 904.7888318898782,
+   "net_seed_B_se": 37.94489371522266,
+   "inflation": -1106.1641673465238
+  },
+  {
+   "product": "TFY-SELECT-DAILY-25K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -112.15,
+   "net_seed_B": -112.6975,
+   "net_seed_B_se": 0.16237837309384784,
+   "inflation": 0.5474999999999994
+  },
+  {
+   "product": "TFY-SELECT-DAILY-25K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -29.549484345954586,
+   "net_seed_B": -45.41091850262086,
+   "net_seed_B_se": 10.77430479997093,
+   "inflation": 15.861434156666274
+  },
+  {
+   "product": "TFY-SELECT-DAILY-25K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -29.549484345954586,
+   "net_seed_B": -387.0445566447002,
+   "net_seed_B_se": 7.819100518147442,
+   "inflation": 357.49507229874564
+  },
+  {
+   "product": "TFY-SELECT-DAILY-25K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -29.549484345954586,
+   "net_seed_B": 476.7210848911769,
+   "net_seed_B_se": 14.315151078790807,
+   "inflation": -506.27056923713144
+  },
+  {
+   "product": "TFY-SELECT-DAILY-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -169.578,
+   "net_seed_B": -170.3737,
+   "net_seed_B_se": 0.23598990222972557,
+   "inflation": 0.7957000000000107
+  },
+  {
+   "product": "TFY-SELECT-DAILY-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 280.2750105237032,
+   "net_seed_B": 255.31374854427233,
+   "net_seed_B_se": 20.561032456523535,
+   "inflation": 24.961261979430873
+  },
+  {
+   "product": "TFY-SELECT-DAILY-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 280.2750105237032,
+   "net_seed_B": -369.21215337684436,
+   "net_seed_B_se": 15.051939601179058,
+   "inflation": 649.4871639005476
+  },
+  {
+   "product": "TFY-SELECT-DAILY-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 280.2750105237032,
+   "net_seed_B": 1242.7684726972561,
+   "net_seed_B_se": 27.17919266691448,
+   "inflation": -962.4934621735529
+  },
+  {
+   "product": "TFY-SELECT-DAILY-100K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -296.0622,
+   "net_seed_B": -297.8705,
+   "net_seed_B_se": 0.6770254716950703,
+   "inflation": 1.8082999999999743
+  },
+  {
+   "product": "TFY-SELECT-DAILY-100K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -192.5592241230397,
+   "net_seed_B": -244.2141943872657,
+   "net_seed_B_se": 20.692955398882983,
+   "inflation": 51.654970264225994
+  },
+  {
+   "product": "TFY-SELECT-DAILY-100K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -192.5592241230397,
+   "net_seed_B": -791.8245169201891,
+   "net_seed_B_se": 13.401696307632232,
+   "inflation": 599.2652927971494
+  },
+  {
+   "product": "TFY-SELECT-DAILY-100K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -192.5592241230397,
+   "net_seed_B": 878.3520742983438,
+   "net_seed_B_se": 30.66700501481426,
+   "inflation": -1070.9112984213834
+  },
+  {
+   "product": "TFY-SELECT-DAILY-150K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -412.9282,
+   "net_seed_B": -415.4855,
+   "net_seed_B_se": 0.9574502232847445,
+   "inflation": 2.557299999999998
+  },
+  {
+   "product": "TFY-SELECT-DAILY-150K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -506.63104364599707,
+   "net_seed_B": -496.23131557319743,
+   "net_seed_B_se": 9.224275896208747,
+   "inflation": -10.399728072799633
+  },
+  {
+   "product": "TFY-SELECT-DAILY-150K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -506.63104364599707,
+   "net_seed_B": -727.6464102335542,
+   "net_seed_B_se": 4.734918182267041,
+   "inflation": 221.01536658755714
+  },
+  {
+   "product": "TFY-SELECT-DAILY-150K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -506.63104364599707,
+   "net_seed_B": -0.66039233514716,
+   "net_seed_B_se": 15.879156452870138,
+   "inflation": -505.9706513108499
+  },
+  {
+   "product": "TFY-LIGHTNING-25K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -359.49,
+   "net_seed_B": -361.7805,
+   "net_seed_B_se": 0.7496865578149956,
+   "inflation": 2.2905000000000086
+  },
+  {
+   "product": "TFY-LIGHTNING-25K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -626.988,
+   "net_seed_B": -636.678,
+   "net_seed_B_se": 6.353476969231875,
+   "inflation": 9.68999999999994
+  },
+  {
+   "product": "TFY-LIGHTNING-25K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -626.988,
+   "net_seed_B": -853.833,
+   "net_seed_B_se": 4.332800263907014,
+   "inflation": 226.8449999999999
+  },
+  {
+   "product": "TFY-LIGHTNING-25K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -626.988,
+   "net_seed_B": -289.3575,
+   "net_seed_B_se": 7.870847253823714,
+   "inflation": -337.63050000000004
+  },
+  {
+   "product": "TFY-LIGHTNING-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -185.13611249999997,
+   "net_seed_B": -267.14881875,
+   "net_seed_B_se": 18.47689945975781,
+   "inflation": 82.01270625000001
+  },
+  {
+   "product": "TFY-LIGHTNING-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -407.7367855527475,
+   "net_seed_B": -420.89258307237077,
+   "net_seed_B_se": 9.702159035856205,
+   "inflation": 13.155797519623263
+  },
+  {
+   "product": "TFY-LIGHTNING-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -407.7367855527475,
+   "net_seed_B": -749.8986268245682,
+   "net_seed_B_se": 6.28325195401503,
+   "inflation": 342.16184127182066
+  },
+  {
+   "product": "TFY-LIGHTNING-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -407.7367855527475,
+   "net_seed_B": 129.57137795011514,
+   "net_seed_B_se": 12.552078667728347,
+   "inflation": -537.3081635028626
+  },
+  {
+   "product": "TFY-LIGHTNING-100K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -102.60149999999989,
+   "net_seed_B": -209.05443749999992,
+   "net_seed_B_se": 25.80563460517731,
+   "inflation": 106.45293750000003
+  },
+  {
+   "product": "TFY-LIGHTNING-100K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -566.0428067849828,
+   "net_seed_B": -578.8880187191301,
+   "net_seed_B_se": 12.45670369484071,
+   "inflation": 12.8452119341473
+  },
+  {
+   "product": "TFY-LIGHTNING-100K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -566.0428067849828,
+   "net_seed_B": -1000.6166316856744,
+   "net_seed_B_se": 8.270877191636504,
+   "inflation": 434.57382490069165
+  },
+  {
+   "product": "TFY-LIGHTNING-100K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -566.0428067849828,
+   "net_seed_B": 108.58489067040468,
+   "net_seed_B_se": 15.8487172488354,
+   "inflation": -674.6276974553874
+  },
+  {
+   "product": "TFY-LIGHTNING-150K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -192.76177499999994,
+   "net_seed_B": -293.2815375,
+   "net_seed_B_se": 18.7115857946685,
+   "inflation": 100.51976250000007
+  },
+  {
+   "product": "TFY-LIGHTNING-150K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -405.6980926699055,
+   "net_seed_B": -405.25593932274137,
+   "net_seed_B_se": 10.675329518780028,
+   "inflation": -0.442153347164151
+  },
+  {
+   "product": "TFY-LIGHTNING-150K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -405.6980926699055,
+   "net_seed_B": -655.6327315752986,
+   "net_seed_B_se": 6.402354562869871,
+   "inflation": 249.93463890539311
+  },
+  {
+   "product": "TFY-LIGHTNING-150K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -405.6980926699055,
+   "net_seed_B": 97.42819329577098,
+   "net_seed_B_se": 15.455249120592313,
+   "inflation": -503.1262859656765
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-25K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -570.274,
+   "net_seed_B": -555.1855,
+   "net_seed_B_se": 6.061062403301971,
+   "inflation": -15.088499999999954
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-25K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -814.965,
+   "net_seed_B": -810.4335,
+   "net_seed_B_se": 4.822243809816249,
+   "inflation": -4.531500000000051
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-25K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -814.965,
+   "net_seed_B": -957.233,
+   "net_seed_B_se": 3.647569443805661,
+   "inflation": 142.26799999999992
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-25K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -814.965,
+   "net_seed_B": -672.3445,
+   "net_seed_B_se": 5.56055397941885,
+   "inflation": -142.6205
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -460.5568,
+   "net_seed_B": -468.3608,
+   "net_seed_B_se": 9.423827682802541,
+   "inflation": 7.803999999999974
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -863.0106,
+   "net_seed_B": -859.9338,
+   "net_seed_B_se": 8.394097060929354,
+   "inflation": -3.0767999999999347
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -863.0106,
+   "net_seed_B": -1100.5752,
+   "net_seed_B_se": 5.792674401532354,
+   "inflation": 237.56460000000004
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -863.0106,
+   "net_seed_B": -595.7949,
+   "net_seed_B_se": 10.664047101989858,
+   "inflation": -267.21569999999997
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-100K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1384.3372,
+   "net_seed_B": -1380.6488,
+   "net_seed_B_se": 6.300471125201349,
+   "inflation": -3.6884000000000015
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-100K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1395.6326,
+   "net_seed_B": -1411.8943,
+   "net_seed_B_se": 8.88502301832441,
+   "inflation": 16.26170000000002
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-100K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1395.6326,
+   "net_seed_B": -1549.8934,
+   "net_seed_B_se": 6.434702072568727,
+   "inflation": 154.26080000000002
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-100K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1395.6326,
+   "net_seed_B": -1132.0273,
+   "net_seed_B_se": 12.146965036231483,
+   "inflation": -263.60529999999994
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-150K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1567.233,
+   "net_seed_B": -1560.1404,
+   "net_seed_B_se": 6.7091415342647736,
+   "inflation": -7.092599999999948
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-150K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1649.1894,
+   "net_seed_B": -1644.463,
+   "net_seed_B_se": 10.363795063967292,
+   "inflation": -4.726400000000012
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-150K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1649.1894,
+   "net_seed_B": -1714.6577,
+   "net_seed_B_se": 8.643809013189536,
+   "inflation": 65.4683
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-150K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1649.1894,
+   "net_seed_B": -1395.6692,
+   "net_seed_B_se": 13.212879007782652,
+   "inflation": -253.52019999999993
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-25K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -764.8284,
+   "net_seed_B": -753.8365,
+   "net_seed_B_se": 6.075491596289855,
+   "inflation": -10.991899999999987
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-25K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1036.2756,
+   "net_seed_B": -1032.2891,
+   "net_seed_B_se": 4.789390808709481,
+   "inflation": -3.986499999999978
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-25K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1036.2756,
+   "net_seed_B": -1169.2013,
+   "net_seed_B_se": 3.5321385106018717,
+   "inflation": 132.9257
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-25K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1036.2756,
+   "net_seed_B": -886.3814,
+   "net_seed_B_se": 5.633947592048669,
+   "inflation": -149.89419999999996
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -767.0064,
+   "net_seed_B": -787.228,
+   "net_seed_B_se": 8.753600460022229,
+   "inflation": 20.221599999999967
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1196.4778,
+   "net_seed_B": -1190.0339,
+   "net_seed_B_se": 8.051447041061905,
+   "inflation": -6.443899999999985
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1196.4778,
+   "net_seed_B": -1370.0125,
+   "net_seed_B_se": 5.386382467480712,
+   "inflation": 173.53470000000016
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1196.4778,
+   "net_seed_B": -949.5483,
+   "net_seed_B_se": 10.564507738133655,
+   "inflation": -246.92949999999985
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-100K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1501.4888,
+   "net_seed_B": -1492.6028,
+   "net_seed_B_se": 6.143939609290465,
+   "inflation": -8.886000000000195
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-100K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1594.9054,
+   "net_seed_B": -1608.0433,
+   "net_seed_B_se": 9.265182878059527,
+   "inflation": 13.137899999999945
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-100K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1594.9054,
+   "net_seed_B": -1721.6226,
+   "net_seed_B_se": 7.426392135279331,
+   "inflation": 126.71719999999982
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-100K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1594.9054,
+   "net_seed_B": -1351.7102,
+   "net_seed_B_se": 12.295061224518056,
+   "inflation": -243.1952000000001
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-150K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1610.336,
+   "net_seed_B": -1604.6715,
+   "net_seed_B_se": 6.858521006005157,
+   "inflation": -5.664500000000089
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-150K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1788.932,
+   "net_seed_B": -1781.1065,
+   "net_seed_B_se": 11.287394510836384,
+   "inflation": -7.82549999999992
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-150K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1788.932,
+   "net_seed_B": -1850.7235,
+   "net_seed_B_se": 9.968822931913266,
+   "inflation": 61.79150000000004
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-150K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1788.932,
+   "net_seed_B": -1560.377,
+   "net_seed_B_se": 13.739694254492008,
+   "inflation": -228.55500000000006
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-25K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -980.4477749023438,
+   "net_seed_B": -980.0690139160156,
+   "net_seed_B_se": 5.829768637315296,
+   "inflation": -0.37876098632818866
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-25K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -783.1690765819799,
+   "net_seed_B": -777.3658910247188,
+   "net_seed_B_se": 8.256237001097452,
+   "inflation": -5.803185557261031
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-25K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -783.1690765819799,
+   "net_seed_B": -1070.1520197766117,
+   "net_seed_B_se": 5.711518716788814,
+   "inflation": 286.98294319463184
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-25K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -783.1690765819799,
+   "net_seed_B": -322.4162009305773,
+   "net_seed_B_se": 10.840074931446829,
+   "inflation": -460.7528756514026
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-50K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1004.3779696289063,
+   "net_seed_B": -1003.775684375,
+   "net_seed_B_se": 9.029387974938668,
+   "inflation": -0.6022852539063024
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-50K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -711.3306105019294,
+   "net_seed_B": -703.4238523381532,
+   "net_seed_B_se": 13.50879982895815,
+   "inflation": -7.906758163776203
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-50K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -711.3306105019294,
+   "net_seed_B": -1110.2455488897388,
+   "net_seed_B_se": 8.755940835336844,
+   "inflation": 398.91493838780934
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-50K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -711.3306105019294,
+   "net_seed_B": 0.48552332849361773,
+   "net_seed_B_se": 18.900440050120913,
+   "inflation": -711.816133830423
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-100K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1590.967744140625,
+   "net_seed_B": -1582.491978515625,
+   "net_seed_B_se": 6.527680874830189,
+   "inflation": -8.475765624999894
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-100K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1398.6306516405743,
+   "net_seed_B": -1404.1796729165078,
+   "net_seed_B_se": 12.232754406977335,
+   "inflation": 5.549021275933455
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-100K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1398.6306516405743,
+   "net_seed_B": -1614.714494474179,
+   "net_seed_B_se": 8.328817316061432,
+   "inflation": 216.08384283360465
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-100K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1398.6306516405743,
+   "net_seed_B": -831.062953707279,
+   "net_seed_B_se": 19.002816153293814,
+   "inflation": -567.5676979332953
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-150K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1941.1335546875,
+   "net_seed_B": -1916.9935244140624,
+   "net_seed_B_se": 9.193654826109482,
+   "inflation": -24.14003027343756
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-150K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -1788.5406034765679,
+   "net_seed_B": -1793.973346964566,
+   "net_seed_B_se": 14.76515631754898,
+   "inflation": 5.432743487998096
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-150K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1788.5406034765679,
+   "net_seed_B": -1977.190828801337,
+   "net_seed_B_se": 11.415532240917276,
+   "inflation": 188.65022532476905
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-150K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -1788.5406034765679,
+   "net_seed_B": -1168.9193145586264,
+   "net_seed_B_se": 22.314950797756296,
+   "inflation": -619.6212889179415
+  },
+  {
+   "product": "FTMO-1STEP-GBP-10K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 387.5040839999999,
+   "net_seed_B": 396.08951849999994,
+   "net_seed_B_se": 9.20797195597941,
+   "inflation": -8.58543450000002
+  },
+  {
+   "product": "FTMO-1STEP-GBP-10K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 339.823658376588,
+   "net_seed_B": 345.1846841413493,
+   "net_seed_B_se": 8.772369851966241,
+   "inflation": -5.36102576476128
+  },
+  {
+   "product": "FTMO-1STEP-GBP-10K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 339.823658376588,
+   "net_seed_B": -7.664209197652436,
+   "net_seed_B_se": 6.636408764296518,
+   "inflation": 347.48786757424045
+  },
+  {
+   "product": "FTMO-1STEP-GBP-10K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 339.823658376588,
+   "net_seed_B": 782.6166273870623,
+   "net_seed_B_se": 10.575325476105416,
+   "inflation": -442.7929690104743
+  },
+  {
+   "product": "FTMO-1STEP-GBP-140K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 1987.7002439999997,
+   "net_seed_B": 2224.482625,
+   "net_seed_B_se": 87.51739403117134,
+   "inflation": -236.78238100000044
+  },
+  {
+   "product": "FTMO-1STEP-GBP-140K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 3093.6836059909365,
+   "net_seed_B": 2816.1335331854025,
+   "net_seed_B_se": 81.58362949547815,
+   "inflation": 277.550072805534
+  },
+  {
+   "product": "FTMO-1STEP-GBP-140K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 3093.6836059909365,
+   "net_seed_B": 606.4148267719395,
+   "net_seed_B_se": 48.24368341204889,
+   "inflation": 2487.268779218997
+  },
+  {
+   "product": "FTMO-1STEP-GBP-140K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 3093.6836059909365,
+   "net_seed_B": 7683.8305083445075,
+   "net_seed_B_se": 128.86772509303316,
+   "inflation": -4590.146902353571
+  },
+  {
+   "product": "FTMO-1STEP-GBP-20K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 578.7523719999999,
+   "net_seed_B": 604.822964,
+   "net_seed_B_se": 17.990672729181203,
+   "inflation": -26.070592000000033
+  },
+  {
+   "product": "FTMO-1STEP-GBP-20K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 536.4224370058362,
+   "net_seed_B": 545.554662692767,
+   "net_seed_B_se": 17.21958314344287,
+   "inflation": -9.132225686930838
+  },
+  {
+   "product": "FTMO-1STEP-GBP-20K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 536.4224370058362,
+   "net_seed_B": -103.68800281811586,
+   "net_seed_B_se": 12.360414325609279,
+   "inflation": 640.110439823952
+  },
+  {
+   "product": "FTMO-1STEP-GBP-20K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 536.4224370058362,
+   "net_seed_B": 1410.4470643157576,
+   "net_seed_B_se": 21.285772792322376,
+   "inflation": -874.0246273099215
+  },
+  {
+   "product": "FTMO-1STEP-GBP-35K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 934.7075535,
+   "net_seed_B": 973.4408145,
+   "net_seed_B_se": 29.330285531350896,
+   "inflation": -38.73326099999997
+  },
+  {
+   "product": "FTMO-1STEP-GBP-35K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 975.9704391432442,
+   "net_seed_B": 930.8576097976726,
+   "net_seed_B_se": 24.192851615058295,
+   "inflation": 45.11282934557164
+  },
+  {
+   "product": "FTMO-1STEP-GBP-35K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 975.9704391432442,
+   "net_seed_B": 10.30209801814088,
+   "net_seed_B_se": 16.30814214478069,
+   "inflation": 965.6683411251033
+  },
+  {
+   "product": "FTMO-1STEP-GBP-35K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 975.9704391432442,
+   "net_seed_B": 2559.4058186982847,
+   "net_seed_B_se": 33.303297758364266,
+   "inflation": -1583.4353795550405
+  },
+  {
+   "product": "FTMO-1STEP-GBP-70K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 1728.5943380000003,
+   "net_seed_B": 1958.4738855000005,
+   "net_seed_B_se": 54.86284043550374,
+   "inflation": -229.87954750000017
+  },
+  {
+   "product": "FTMO-1STEP-GBP-70K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 2138.826390285401,
+   "net_seed_B": 2030.3971922255184,
+   "net_seed_B_se": 46.34101011101556,
+   "inflation": 108.42919805988254
+  },
+  {
+   "product": "FTMO-1STEP-GBP-70K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 2138.826390285401,
+   "net_seed_B": 419.6177321649981,
+   "net_seed_B_se": 29.958711985475155,
+   "inflation": 1719.208658120403
+  },
+  {
+   "product": "FTMO-1STEP-GBP-70K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 2138.826390285401,
+   "net_seed_B": 5120.981972642929,
+   "net_seed_B_se": 66.33576357375541,
+   "inflation": -2982.1555823575277
+  },
+  {
+   "product": "FTMO-2STEP-GBP-10K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 85.630672,
+   "net_seed_B": 90.299067,
+   "net_seed_B_se": 6.869950845614987,
+   "inflation": -4.66839499999999
+  },
+  {
+   "product": "FTMO-2STEP-GBP-10K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 609.9250509996856,
+   "net_seed_B": 587.7426641375722,
+   "net_seed_B_se": 10.79999976156548,
+   "inflation": 22.18238686211339
+  },
+  {
+   "product": "FTMO-2STEP-GBP-10K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 609.9250509996856,
+   "net_seed_B": 159.53347753049883,
+   "net_seed_B_se": 7.973850841903703,
+   "inflation": 450.39157346918677
+  },
+  {
+   "product": "FTMO-2STEP-GBP-10K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 609.9250509996856,
+   "net_seed_B": 1250.8432595338193,
+   "net_seed_B_se": 13.636205046114723,
+   "inflation": -640.9182085341337
+  },
+  {
+   "product": "FTMO-2STEP-GBP-140K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 1012.0273100000002,
+   "net_seed_B": 1130.5283080000002,
+   "net_seed_B_se": 63.870203379011585,
+   "inflation": -118.50099799999998
+  },
+  {
+   "product": "FTMO-2STEP-GBP-140K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 4898.035541047196,
+   "net_seed_B": 4582.72923205033,
+   "net_seed_B_se": 121.44538879680994,
+   "inflation": 315.3063089968655
+  },
+  {
+   "product": "FTMO-2STEP-GBP-140K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 4898.035541047196,
+   "net_seed_B": 1406.329795515833,
+   "net_seed_B_se": 74.93813908538294,
+   "inflation": 3491.7057455313625
+  },
+  {
+   "product": "FTMO-2STEP-GBP-140K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 4898.035541047196,
+   "net_seed_B": 10988.924146653273,
+   "net_seed_B_se": 183.92565334940133,
+   "inflation": -6090.888605606077
+  },
+  {
+   "product": "FTMO-2STEP-GBP-20K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 15.315789999999991,
+   "net_seed_B": 35.76027999999998,
+   "net_seed_B_se": 13.606615683917111,
+   "inflation": -20.444489999999988
+  },
+  {
+   "product": "FTMO-2STEP-GBP-20K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 1056.466207553384,
+   "net_seed_B": 1009.0364363498754,
+   "net_seed_B_se": 21.83233556242968,
+   "inflation": 47.42977120350861
+  },
+  {
+   "product": "FTMO-2STEP-GBP-20K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 1056.466207553384,
+   "net_seed_B": 157.49303142005567,
+   "net_seed_B_se": 15.720160687086802,
+   "inflation": 898.9731761333284
+  },
+  {
+   "product": "FTMO-2STEP-GBP-20K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 1056.466207553384,
+   "net_seed_B": 2366.347096726086,
+   "net_seed_B_se": 27.862082449219464,
+   "inflation": -1309.880889172702
+  },
+  {
+   "product": "FTMO-2STEP-GBP-35K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 296.90557199999995,
+   "net_seed_B": 339.38950499999993,
+   "net_seed_B_se": 22.14771905688734,
+   "inflation": -42.48393299999998
+  },
+  {
+   "product": "FTMO-2STEP-GBP-35K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 1984.886314212913,
+   "net_seed_B": 1896.906129019398,
+   "net_seed_B_se": 37.00993026656552,
+   "inflation": 87.98018519351513
+  },
+  {
+   "product": "FTMO-2STEP-GBP-35K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 1984.886314212913,
+   "net_seed_B": 536.4224258819536,
+   "net_seed_B_se": 25.90636261917786,
+   "inflation": 1448.4638883309594
+  },
+  {
+   "product": "FTMO-2STEP-GBP-35K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 1984.886314212913,
+   "net_seed_B": 4177.762697927986,
+   "net_seed_B_se": 48.252296533662886,
+   "inflation": -2192.8763837150727
+  },
+  {
+   "product": "FTMO-2STEP-GBP-70K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 798.8719360000001,
+   "net_seed_B": 875.970568,
+   "net_seed_B_se": 39.72232251951734,
+   "inflation": -77.09863199999984
+  },
+  {
+   "product": "FTMO-2STEP-GBP-70K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 3696.4723509916535,
+   "net_seed_B": 3526.142742902002,
+   "net_seed_B_se": 70.55549662379514,
+   "inflation": 170.32960808965163
+  },
+  {
+   "product": "FTMO-2STEP-GBP-70K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 3696.4723509916535,
+   "net_seed_B": 1206.8311439338806,
+   "net_seed_B_se": 47.443566128160285,
+   "inflation": 2489.6412070577726
+  },
+  {
+   "product": "FTMO-2STEP-GBP-70K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 3696.4723509916535,
+   "net_seed_B": 7723.644046104891,
+   "net_seed_B_se": 96.60483211820377,
+   "inflation": -4027.171695113237
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-20K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 479.9076119999999,
+   "net_seed_B": 487.08485999999994,
+   "net_seed_B_se": 20.02082350553583,
+   "inflation": -7.17724800000002
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-20K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -57.66778931853017,
+   "net_seed_B": -54.56629845494904,
+   "net_seed_B_se": 8.355560692146495,
+   "inflation": -3.1014908635811267
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-20K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -57.66778931853017,
+   "net_seed_B": -374.9478461273077,
+   "net_seed_B_se": 5.647767939596365,
+   "inflation": 317.28005680877754
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-20K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -57.66778931853017,
+   "net_seed_B": 520.9431074937452,
+   "net_seed_B_se": 11.226333542469101,
+   "inflation": -578.6108968122753
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-35K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 0.0,
+   "net_seed_B": 0.0,
+   "net_seed_B_se": 0.0,
+   "inflation": 0.0
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-35K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 0.0,
+   "net_seed_B": 0.0,
+   "net_seed_B_se": 0.0,
+   "inflation": 0.0
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-35K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 0.0,
+   "net_seed_B": 0.0,
+   "net_seed_B_se": 0.0,
+   "inflation": 0.0
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-35K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 0.0,
+   "net_seed_B": 0.0,
+   "net_seed_B_se": 0.0,
+   "inflation": 0.0
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-4K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 46.67949000000007,
+   "net_seed_B": 39.17247300000007,
+   "net_seed_B_se": 5.329402861262901,
+   "inflation": 7.507017000000005
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-4K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -57.478797277655524,
+   "net_seed_B": -55.987011918005535,
+   "net_seed_B_se": 1.9390070187891877,
+   "inflation": -1.4917853596499882
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-4K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -57.478797277655524,
+   "net_seed_B": -150.83510500012443,
+   "net_seed_B_se": 1.6015175204029048,
+   "inflation": 93.3563077224689
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-4K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -57.478797277655524,
+   "net_seed_B": 75.92185061092829,
+   "net_seed_B_se": 2.3417901139542896,
+   "inflation": -133.40064788858382
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-70K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 0.0,
+   "net_seed_B": 0.0,
+   "net_seed_B_se": 0.0,
+   "inflation": 0.0
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-70K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 0.0,
+   "net_seed_B": 0.0,
+   "net_seed_B_se": 0.0,
+   "inflation": 0.0
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-70K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": 0.0,
+   "net_seed_B": 0.0,
+   "net_seed_B_se": 0.0,
+   "inflation": 0.0
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-70K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": 0.0,
+   "net_seed_B": 0.0,
+   "net_seed_B_se": 0.0,
+   "inflation": 0.0
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-8K",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "check": "fresh_seed",
+   "selected_net_seed_A": 95.66118000000029,
+   "net_seed_B": 100.08416400000029,
+   "net_seed_B_se": 9.605112523529389,
+   "inflation": -4.422984
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-8K",
+   "trades": "S1_ORB30_EOD_full",
+   "check": "fresh_seed",
+   "selected_net_seed_A": -116.22887455531102,
+   "net_seed_B": -113.22515583601106,
+   "net_seed_B_se": 3.877115593350039,
+   "inflation": -3.003718719299968
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-8K",
+   "trades": "S1_ORB30_EOD_discovery",
+   "check": "trade_subset",
+   "selected_net_seed_A": -116.22887455531102,
+   "net_seed_B": -302.7943768541153,
+   "net_seed_B_se": 3.198298350141229,
+   "inflation": 186.56550229880426
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-8K",
+   "trades": "S1_ORB30_EOD_holdout",
+   "check": "trade_subset",
+   "selected_net_seed_A": -116.22887455531102,
+   "net_seed_B": 150.57110122185662,
+   "net_seed_B_se": 4.683944018199407,
+   "inflation": -266.7999757771677
+  }
+ ],
+ "configurations_searched_E4": 924
+}

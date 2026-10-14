@@ -1,0 +1,91 @@
+{
+ "id": "FTMO-2STEP-GBP-10K",
+ "firm": "FTMO",
+ "name": "FTMO Challenge 2-Step (GBP account)",
+ "size": 10000,
+ "currency": "GBP",
+ "fee": 75.17,
+ "category": "two_step",
+ "evaluation": [
+  {
+   "target": 1000.0,
+   "dd": 1000.0,
+   "dd_type": "static",
+   "dd_lock": null,
+   "enforcement": "realtime",
+   "dll": 500.0,
+   "dll_type": "hard_breach",
+   "consistency": null,
+   "min_days": 4,
+   "max_days": null
+  },
+  {
+   "target": 500.0,
+   "dd": 1000.0,
+   "dd_type": "static",
+   "dd_lock": null,
+   "enforcement": "realtime",
+   "dll": 500.0,
+   "dll_type": "hard_breach",
+   "consistency": null,
+   "min_days": 4,
+   "max_days": null
+  }
+ ],
+ "funded": {
+  "target": null,
+  "dd": 1000.0,
+  "dd_type": "static",
+  "dd_lock": null,
+  "enforcement": "realtime",
+  "dll": 500.0,
+  "dll_type": "hard_breach",
+  "consistency": null,
+  "min_days": 0,
+  "max_days": null
+ },
+ "payout": {
+  "first_min_days": 10,
+  "cycle_days": 10,
+  "min_amount": 15.0,
+  "splits": [
+   0.8
+  ],
+  "post_payout": "unchanged",
+  "processing_days": 2,
+  "refund_fee_on_first": true
+ },
+ "rule_status": {
+  "price_eur": "VERIFIED",
+  "price_gbp": "ASSUMED",
+  "targets": "VERIFIED",
+  "daily_loss": "VERIFIED",
+  "max_loss": "VERIFIED",
+  "min_days": "VERIFIED",
+  "split": "VERIFIED",
+  "first_payout": "VERIFIED",
+  "payout_cycle": "VERIFIED",
+  "payout_processing_days": "ASSUMED",
+  "reset_fee": "UNKNOWN",
+  "refund": "VERIFIED"
+ },
+ "sources": [
+  "https://ftmo.com/en/trading-objectives/",
+  "https://ftmo.com/en/faq/",
+  "https://ftmo.com/en/1-step-challenge/",
+  "https://ftmo.com/en/instant-account/",
+  "https://ftmo.com/en/forbidden-trading-practices/"
+ ],
+ "checked_on": "2026-10-14",
+ "notes": [
+  "EUR list fee 89",
+  "a new FTMO Account is issued after each Reward (balance back to start, static floor kept)",
+  "split 90% only via Scaling Plan (not modelled: upside only)"
+ ],
+ "unmodelled": [
+  "Scaling Plan (+25% every 4 months)",
+  "news 2-min rule and weekend close on the Standard funded account",
+  "forbidden practices / discretionary review",
+  "$400k total-allocation cap across accounts"
+ ]
+}

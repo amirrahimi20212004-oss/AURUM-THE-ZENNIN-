@@ -1,0 +1,50 @@
+[
+ {
+  "product": "FTMO-1STEP-GBP-10K",
+  "fee": 66.72,
+  "p_star": 0.4609435379505158,
+  "break_even_net_edge_R": -0.07811292409896842,
+  "E_net_at_zero_alpha": 228.36731645978975,
+  "p_funded_zero_alpha": 0.38972396359000594
+ },
+ {
+  "product": "FTMO-1STEP-GBP-70K",
+  "fee": 421.46,
+  "p_star": 0.45846106410026555,
+  "break_even_net_edge_R": -0.0830778717994689,
+  "E_net_at_zero_alpha": 1644.1512152185283,
+  "p_funded_zero_alpha": 0.38972396359000594
+ },
+ {
+  "product": "FTMO-2STEP-GBP-10K",
+  "fee": 75.17,
+  "p_star": 0.47434665560722356,
+  "break_even_net_edge_R": -0.05130668878555289,
+  "E_net_at_zero_alpha": 162.00384249886122,
+  "p_funded_zero_alpha": 0.3267303266609762
+ },
+ {
+  "product": "FTMO-2STEP-GBP-70K",
+  "fee": 456.08,
+  "p_star": 0.47175611853599553,
+  "break_even_net_edge_R": -0.056487762928008944,
+  "E_net_at_zero_alpha": 1186.121392682098,
+  "p_funded_zero_alpha": 0.3267303266609762
+ },
+ {
+  "product": "FTMO-INSTANT-GBP-4K",
+  "fee": 142.74,
+  "p_star": 0.47855271697044377,
+  "break_even_net_edge_R": -0.04289456605911246,
+  "E_net_at_zero_alpha": 55.692391101584974,
+  "p_funded_zero_alpha": 1.0
+ },
+ {
+  "product": "FTMO-INSTANT-GBP-20K",
+  "fee": 632.61,
+  "p_star": 0.4711255013942719,
+  "break_even_net_edge_R": -0.05774899721145621,
+  "E_net_at_zero_alpha": 359.55195550792496,
+  "p_funded_zero_alpha": 1.0
+ }
+]

@@ -1,0 +1,4359 @@
+{
+ "independent": [
+  {
+   "paths": 3000,
+   "paths_with_errors": 0,
+   "errors": [],
+   "examples": {
+    "repeated_withdrawals": {
+     "path": 0,
+     "net": 1041.08,
+     "fees": 266.88,
+     "received": 1307.96,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 55,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -724.09,
+       "limit": -869.96
+      },
+      {
+       "day": 56,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 84,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 94,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 710.13,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 96,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 639.12,
+       "fees_cum": 133.44,
+       "recv_cum": 639.12,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 710.13
+      },
+      {
+       "day": 119,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 283.07,
+       "fees_cum": 133.44,
+       "recv_cum": 639.12,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 121,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 254.76,
+       "fees_cum": 133.44,
+       "recv_cum": 893.88,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 283.07
+      },
+      {
+       "day": 140,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 893.88,
+       "balance": -951.15,
+       "limit": -886.98
+      },
+      {
+       "day": 141,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 893.88,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 165,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 893.88,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 175,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 460.09,
+       "fees_cum": 200.16,
+       "recv_cum": 893.88,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 177,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 414.08,
+       "fees_cum": 200.16,
+       "recv_cum": 1307.96,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 460.09
+      },
+      {
+       "day": 229,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 1307.96,
+       "balance": -708.09,
+       "limit": -652.93
+      },
+      {
+       "day": 230,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 1307.96,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "replacement_after_failure": {
+     "path": 1,
+     "net": -266.88,
+     "fees": 266.88,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 76,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -683.07,
+       "limit": -594.89
+      },
+      {
+       "day": 77,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 169,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": -747.07,
+       "limit": -651.91
+      },
+      {
+       "day": 170,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 246,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": -433.02,
+       "limit": -385.87
+      },
+      {
+       "day": 247,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "single_reward": {
+     "path": 3,
+     "net": 346.28,
+     "fees": 200.16,
+     "received": 546.44,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 33,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 87,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 284.09,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 89,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 255.68,
+       "fees_cum": 66.72,
+       "recv_cum": 255.68,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 284.09
+      },
+      {
+       "day": 99,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 255.68,
+       "balance": -1040.17,
+       "limit": -1000.0
+      },
+      {
+       "day": 100,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 255.68,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 147,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 255.68,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 160,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 323.07,
+       "fees_cum": 133.44,
+       "recv_cum": 255.68,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 162,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 290.76,
+       "fees_cum": 133.44,
+       "recv_cum": 546.44,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 323.07
+      },
+      {
+       "day": 201,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 546.44,
+       "balance": -1031.15,
+       "limit": -1000.0
+      },
+      {
+       "day": 202,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 546.44,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "funded_no_payout_alive": {
+     "path": 4,
+     "net": -400.32,
+     "fees": 400.32,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 19,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -830.13,
+       "limit": -757.96
+      },
+      {
+       "day": 20,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 77,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": -732.09,
+       "limit": -893.96
+      },
+      {
+       "day": 78,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 103,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": -1104.17,
+       "limit": -1000.0
+      },
+      {
+       "day": 104,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 123,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": -830.13,
+       "limit": -757.96
+      },
+      {
+       "day": 124,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 149,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": -354.04,
+       "limit": -515.91
+      },
+      {
+       "day": 150,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 400.32,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 251,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 400.32,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "funded_terminated_early": {
+     "path": 5,
+     "net": -400.32,
+     "fees": 400.32,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 39,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -410.04,
+       "limit": -337.87
+      },
+      {
+       "day": 40,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 97,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 118,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": -959.15,
+       "limit": -878.98
+      },
+      {
+       "day": 119,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 145,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 175,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": -620.09,
+       "limit": -765.96
+      },
+      {
+       "day": 176,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 222,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": -313.02,
+       "limit": -184.85
+      },
+      {
+       "day": 223,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 230,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": -1032.17,
+       "limit": -1000.0
+      },
+      {
+       "day": 231,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 400.32,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "failed_evaluation_only": {
+     "path": 2347,
+     "net": -133.44,
+     "fees": 133.44,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 115,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -714.04,
+       "limit": -641.87
+      },
+      {
+       "day": 116,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    }
+   },
+   "event_totals": {
+    "purchases": 14042,
+    "eval_fail": 8553,
+    "funded": 3424,
+    "funded_breach_before_payout": 1112,
+    "funded_breach_after_payout": 1425,
+    "rewards": 4485,
+    "accounts_with_2plus_rewards": 1117,
+    "denied": 0
+   },
+   "tag": "1S10K_gbp1000_corrected"
+  },
+  {
+   "paths": 3000,
+   "paths_with_errors": 0,
+   "errors": [],
+   "examples": {
+    "repeated_withdrawals": {
+     "path": 0,
+     "net": 1074.68,
+     "fees": 266.88,
+     "received": 1341.56,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 55,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -675.0,
+       "limit": -843.75
+      },
+      {
+       "day": 56,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 84,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 94,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 615.62,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 103.12,
+       "limit": -896.88
+      },
+      {
+       "day": 96,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 554.06,
+       "fees_cum": 133.44,
+       "recv_cum": 554.06,
+       "balance": 103.12,
+       "limit": -896.88,
+       "gross": 615.62
+      },
+      {
+       "day": 119,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 406.25,
+       "fees_cum": 133.44,
+       "recv_cum": 554.06,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 121,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 365.62,
+       "fees_cum": 133.44,
+       "recv_cum": 919.69,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 406.25
+      },
+      {
+       "day": 140,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 919.69,
+       "balance": -934.38,
+       "limit": -884.38
+      },
+      {
+       "day": 141,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 919.69,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 165,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 919.69,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 175,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 468.75,
+       "fees_cum": 200.16,
+       "recv_cum": 919.69,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 177,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 421.88,
+       "fees_cum": 200.16,
+       "recv_cum": 1341.56,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 468.75
+      },
+      {
+       "day": 229,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 1341.56,
+       "balance": -662.5,
+       "limit": -646.88
+      },
+      {
+       "day": 230,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 1341.56,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "replacement_after_failure": {
+     "path": 1,
+     "net": -266.88,
+     "fees": 266.88,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 76,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -615.62,
+       "limit": -546.88
+      },
+      {
+       "day": 77,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 169,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": -665.62,
+       "limit": -618.75
+      },
+      {
+       "day": 170,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 246,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": -365.62,
+       "limit": -356.25
+      },
+      {
+       "day": 247,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "single_reward": {
+     "path": 2,
+     "net": 221.72,
+     "fees": 200.16,
+     "received": 421.88,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 54,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -546.88,
+       "limit": -459.38
+      },
+      {
+       "day": 55,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 121,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": -334.38,
+       "limit": -215.62
+      },
+      {
+       "day": 122,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 160,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 170,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 468.75,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 172,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 421.88,
+       "fees_cum": 200.16,
+       "recv_cum": 421.88,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 468.75
+      }
+     ]
+    },
+    "funded_no_payout_alive": {
+     "path": 4,
+     "net": -400.32,
+     "fees": 400.32,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 19,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -812.5,
+       "limit": -756.25
+      },
+      {
+       "day": 20,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 79,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": -937.5,
+       "limit": -862.5
+      },
+      {
+       "day": 80,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 103,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": -825.0,
+       "limit": -756.25
+      },
+      {
+       "day": 104,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 123,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": -812.5,
+       "limit": -756.25
+      },
+      {
+       "day": 124,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 149,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": -331.25,
+       "limit": -512.5
+      },
+      {
+       "day": 150,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 400.32,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 246,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 400.32,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "funded_terminated_early": {
+     "path": 5,
+     "net": -333.6,
+     "fees": 333.6,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 39,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -375.0,
+       "limit": -318.75
+      },
+      {
+       "day": 40,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 97,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 118,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": -940.62,
+       "limit": -878.12
+      },
+      {
+       "day": 119,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 145,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 222,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": -865.62,
+       "limit": -762.5
+      },
+      {
+       "day": 223,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 230,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": -1025.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 231,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "failed_evaluation_only": {
+     "path": 1668,
+     "net": -133.44,
+     "fees": 133.44,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 56,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -803.12,
+       "limit": -734.38
+      },
+      {
+       "day": 57,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    }
+   },
+   "event_totals": {
+    "purchases": 13545,
+    "eval_fail": 7980,
+    "funded": 3559,
+    "funded_breach_before_payout": 1126,
+    "funded_breach_after_payout": 1479,
+    "rewards": 4886,
+    "accounts_with_2plus_rewards": 1215,
+    "denied": 0
+   },
+   "tag": "1S10K_gbp1000_original"
+  },
+  {
+   "paths": 3000,
+   "paths_with_errors": 0,
+   "errors": [],
+   "examples": {
+    "repeated_withdrawals": {
+     "path": 0,
+     "net": 1037.08,
+     "fees": 225.51,
+     "received": 1262.59,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 75.17,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 58,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 75.17,
+       "recv_cum": 0.0,
+       "balance": -1111.15,
+       "limit": -1000.0
+      },
+      {
+       "day": 59,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 150.34,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 81,
+       "leg": 0,
+       "event": "PHASE_1_PASSED",
+       "amount": 0.0,
+       "fees_cum": 150.34,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 86,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 150.34,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 96,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 710.13,
+       "fees_cum": 150.34,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 98,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 643.27,
+       "fees_cum": 150.34,
+       "recv_cum": 643.27,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 710.13
+      },
+      {
+       "day": 119,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 41.02,
+       "fees_cum": 150.34,
+       "recv_cum": 643.27,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 121,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 32.82,
+       "fees_cum": 150.34,
+       "recv_cum": 676.09,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 41.02
+      },
+      {
+       "day": 141,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 150.34,
+       "recv_cum": 676.09,
+       "balance": -1080.17,
+       "limit": -1000.0
+      },
+      {
+       "day": 142,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 225.51,
+       "recv_cum": 676.09,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 162,
+       "leg": 0,
+       "event": "PHASE_1_PASSED",
+       "amount": 0.0,
+       "fees_cum": 225.51,
+       "recv_cum": 676.09,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 171,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 225.51,
+       "recv_cum": 676.09,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 207,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 106.04,
+       "fees_cum": 225.51,
+       "recv_cum": 676.09,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 209,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 160.0,
+       "fees_cum": 225.51,
+       "recv_cum": 836.1,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 106.04
+      },
+      {
+       "day": 219,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 460.09,
+       "fees_cum": 225.51,
+       "recv_cum": 836.1,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 221,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 368.07,
+       "fees_cum": 225.51,
+       "recv_cum": 1204.17,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 460.09
+      },
+      {
+       "day": 234,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 73.02,
+       "fees_cum": 225.51,
+       "recv_cum": 1204.17,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 236,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 58.42,
+       "fees_cum": 225.51,
+       "recv_cum": 1262.59,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 73.02
+      },
+      {
+       "day": 251,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 65.02,
+       "fees_cum": 225.51,
+       "recv_cum": 1262.59,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "replacement_after_failure": {
+     "path": 1,
+     "net": -225.51,
+     "fees": 225.51,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 75.17,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 79,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 75.17,
+       "recv_cum": 0.0,
+       "balance": -1070.13,
+       "limit": -1000.0
+      },
+      {
+       "day": 80,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 150.34,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 250,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 150.34,
+       "recv_cum": 0.0,
+       "balance": -1059.07,
+       "limit": -1000.0
+      },
+      {
+       "day": 251,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 225.51,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "failed_evaluation_only": {
+     "path": 5,
+     "net": -150.34,
+     "fees": 150.34,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 75.17,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 228,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 75.17,
+       "recv_cum": 0.0,
+       "balance": -1041.02,
+       "limit": -1000.0
+      },
+      {
+       "day": 229,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 150.34,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "funded_terminated_early": {
+     "path": 14,
+     "net": -526.19,
+     "fees": 526.19,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 75.17,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 34,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 75.17,
+       "recv_cum": 0.0,
+       "balance": -1015.15,
+       "limit": -1000.0
+      },
+      {
+       "day": 35,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 150.34,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 44,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 150.34,
+       "recv_cum": 0.0,
+       "balance": -1040.17,
+       "limit": -1000.0
+      },
+      {
+       "day": 45,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 225.51,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 75,
+       "leg": 0,
+       "event": "PHASE_1_PASSED",
+       "amount": 0.0,
+       "fees_cum": 225.51,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 90,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 225.51,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 104,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 225.51,
+       "recv_cum": 0.0,
+       "balance": -1056.17,
+       "limit": -1000.0
+      },
+      {
+       "day": 105,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 300.68,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 139,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 300.68,
+       "recv_cum": 0.0,
+       "balance": -1015.15,
+       "limit": -1000.0
+      },
+      {
+       "day": 140,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 375.85,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 161,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 375.85,
+       "recv_cum": 0.0,
+       "balance": -1088.18,
+       "limit": -1000.0
+      },
+      {
+       "day": 162,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 451.02,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 222,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 451.02,
+       "recv_cum": 0.0,
+       "balance": -1119.15,
+       "limit": -1000.0
+      },
+      {
+       "day": 223,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 526.19,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "single_reward": {
+     "path": 32,
+     "net": -207.82,
+     "fees": 451.02,
+     "received": 243.2,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 75.17,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 50,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 75.17,
+       "recv_cum": 0.0,
+       "balance": -1079.15,
+       "limit": -1000.0
+      },
+      {
+       "day": 51,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 150.34,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 76,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 150.34,
+       "recv_cum": 0.0,
+       "balance": -1104.17,
+       "limit": -1000.0
+      },
+      {
+       "day": 77,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 225.51,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 113,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 225.51,
+       "recv_cum": 0.0,
+       "balance": -1023.15,
+       "limit": -1000.0
+      },
+      {
+       "day": 114,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 300.68,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 154,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 300.68,
+       "recv_cum": 0.0,
+       "balance": -1039.15,
+       "limit": -1000.0
+      },
+      {
+       "day": 155,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 375.85,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 184,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 375.85,
+       "recv_cum": 0.0,
+       "balance": -1120.17,
+       "limit": -1000.0
+      },
+      {
+       "day": 185,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 451.02,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 226,
+       "leg": 0,
+       "event": "PHASE_1_PASSED",
+       "amount": 0.0,
+       "fees_cum": 451.02,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 233,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 451.02,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 243,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 210.04,
+       "fees_cum": 451.02,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 245,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 243.2,
+       "fees_cum": 451.02,
+       "recv_cum": 243.2,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 210.04
+      }
+     ]
+    },
+    "funded_no_payout_alive": {
+     "path": 83,
+     "net": -150.34,
+     "fees": 150.34,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 75.17,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 86,
+       "leg": 0,
+       "event": "PHASE_1_PASSED",
+       "amount": 0.0,
+       "fees_cum": 75.17,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 147,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 75.17,
+       "recv_cum": 0.0,
+       "balance": -1119.15,
+       "limit": -1000.0
+      },
+      {
+       "day": 148,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 75.17,
+       "fees_cum": 150.34,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 238,
+       "leg": 0,
+       "event": "PHASE_1_PASSED",
+       "amount": 0.0,
+       "fees_cum": 150.34,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 249,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 150.34,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    }
+   },
+   "event_totals": {
+    "purchases": 10146,
+    "eval_fail": 6219,
+    "funded": 1474,
+    "funded_breach_before_payout": 324,
+    "funded_breach_after_payout": 631,
+    "rewards": 3294,
+    "accounts_with_2plus_rewards": 711,
+    "denied": 0
+   },
+   "tag": "2S10K_gbp1000_corrected_refund"
+  },
+  {
+   "paths": 3000,
+   "paths_with_errors": 0,
+   "errors": [],
+   "examples": {
+    "repeated_withdrawals": {
+     "path": 0,
+     "net": 46.07,
+     "fees": 713.7,
+     "received": 759.77,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 142.74,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 55,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 142.74,
+       "recv_cum": 0.0,
+       "balance": -289.63,
+       "limit": -347.98
+      },
+      {
+       "day": 56,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 285.48,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 79,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 161.64,
+       "fees_cum": 285.48,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -238.36
+      },
+      {
+       "day": 81,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 145.47,
+       "fees_cum": 285.48,
+       "recv_cum": 145.47,
+       "balance": 0.0,
+       "limit": -238.36,
+       "gross": 161.64
+      },
+      {
+       "day": 130,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 171.64,
+       "fees_cum": 285.48,
+       "recv_cum": 145.47,
+       "balance": 0.0,
+       "limit": -228.36
+      },
+      {
+       "day": 132,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 154.48,
+       "fees_cum": 285.48,
+       "recv_cum": 299.95,
+       "balance": 0.0,
+       "limit": -228.36,
+       "gross": 171.64
+      },
+      {
+       "day": 139,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 285.48,
+       "recv_cum": 299.95,
+       "balance": -261.24,
+       "limit": -228.36
+      },
+      {
+       "day": 140,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 428.22,
+       "recv_cum": 299.95,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 157,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 171.24,
+       "fees_cum": 428.22,
+       "recv_cum": 299.95,
+       "balance": 0.0,
+       "limit": -228.76
+      },
+      {
+       "day": 159,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 154.11,
+       "fees_cum": 428.22,
+       "recv_cum": 454.06,
+       "balance": 0.0,
+       "limit": -228.76,
+       "gross": 171.24
+      },
+      {
+       "day": 168,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 428.22,
+       "recv_cum": 454.06,
+       "balance": -264.44,
+       "limit": -228.76
+      },
+      {
+       "day": 169,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 570.96,
+       "recv_cum": 454.06,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 184,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 174.44,
+       "fees_cum": 570.96,
+       "recv_cum": 454.06,
+       "balance": 0.0,
+       "limit": -225.56
+      },
+      {
+       "day": 186,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 156.99,
+       "fees_cum": 570.96,
+       "recv_cum": 611.05,
+       "balance": 0.0,
+       "limit": -225.56,
+       "gross": 174.44
+      },
+      {
+       "day": 191,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 570.96,
+       "recv_cum": 611.05,
+       "balance": -258.04,
+       "limit": -225.56
+      },
+      {
+       "day": 192,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 713.7,
+       "recv_cum": 611.05,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 244,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 165.24,
+       "fees_cum": 713.7,
+       "recv_cum": 611.05,
+       "balance": 0.0,
+       "limit": -234.76
+      },
+      {
+       "day": 246,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 148.72,
+       "fees_cum": 713.7,
+       "recv_cum": 759.77,
+       "balance": 0.0,
+       "limit": -234.76,
+       "gross": 165.24
+      }
+     ]
+    },
+    "funded_terminated_early": {
+     "path": 4,
+     "net": -428.22,
+     "fees": 428.22,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 142.74,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 19,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 142.74,
+       "recv_cum": 0.0,
+       "balance": -332.05,
+       "limit": -303.18
+      },
+      {
+       "day": 20,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 285.48,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 77,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 285.48,
+       "recv_cum": 0.0,
+       "balance": -292.83,
+       "limit": -357.58
+      },
+      {
+       "day": 78,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 428.22,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 103,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 428.22,
+       "recv_cum": 0.0,
+       "balance": -441.67,
+       "limit": -400.0
+      }
+     ]
+    },
+    "replacement_after_failure": {
+     "path": 6,
+     "net": -208.46,
+     "fees": 999.18,
+     "received": 790.72,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 142.74,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 9,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 184.04,
+       "fees_cum": 142.74,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -164.36
+      },
+      {
+       "day": 11,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 165.63,
+       "fees_cum": 142.74,
+       "recv_cum": 165.63,
+       "balance": 0.0,
+       "limit": -164.36,
+       "gross": 184.04
+      },
+      {
+       "day": 40,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 142.74,
+       "recv_cum": 165.63,
+       "balance": -196.43,
+       "limit": -164.36
+      },
+      {
+       "day": 41,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 285.48,
+       "recv_cum": 165.63,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 56,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 174.44,
+       "fees_cum": 285.48,
+       "recv_cum": 165.63,
+       "balance": 0.0,
+       "limit": -225.56
+      },
+      {
+       "day": 58,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 156.99,
+       "fees_cum": 285.48,
+       "recv_cum": 322.62,
+       "balance": 0.0,
+       "limit": -225.56,
+       "gross": 174.44
+      },
+      {
+       "day": 82,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 285.48,
+       "recv_cum": 322.62,
+       "balance": -238.43,
+       "limit": -225.56
+      },
+      {
+       "day": 83,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 428.22,
+       "recv_cum": 322.62,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 112,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 428.22,
+       "recv_cum": 322.62,
+       "balance": -248.03,
+       "limit": -212.76
+      },
+      {
+       "day": 113,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 570.96,
+       "recv_cum": 322.62,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 124,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 180.84,
+       "fees_cum": 570.96,
+       "recv_cum": 322.62,
+       "balance": 0.0,
+       "limit": -219.16
+      },
+      {
+       "day": 126,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 162.75,
+       "fees_cum": 570.96,
+       "recv_cum": 485.37,
+       "balance": 0.0,
+       "limit": -219.16,
+       "gross": 180.84
+      },
+      {
+       "day": 137,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 570.96,
+       "recv_cum": 485.37,
+       "balance": -167.63,
+       "limit": -219.16
+      },
+      {
+       "day": 138,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 713.7,
+       "recv_cum": 485.37,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 168,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 713.7,
+       "recv_cum": 485.37,
+       "balance": -399.66,
+       "limit": -351.59
+      },
+      {
+       "day": 169,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 856.44,
+       "recv_cum": 485.37,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 186,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 171.24,
+       "fees_cum": 856.44,
+       "recv_cum": 485.37,
+       "balance": 0.0,
+       "limit": -228.76
+      },
+      {
+       "day": 188,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 154.11,
+       "fees_cum": 856.44,
+       "recv_cum": 639.49,
+       "balance": 0.0,
+       "limit": -228.76,
+       "gross": 171.24
+      },
+      {
+       "day": 214,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 856.44,
+       "recv_cum": 639.49,
+       "balance": -241.63,
+       "limit": -209.56
+      },
+      {
+       "day": 215,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 999.18,
+       "recv_cum": 639.49,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 234,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 168.04,
+       "fees_cum": 999.18,
+       "recv_cum": 639.49,
+       "balance": 0.0,
+       "limit": -231.96
+      },
+      {
+       "day": 236,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 151.23,
+       "fees_cum": 999.18,
+       "recv_cum": 790.72,
+       "balance": 0.0,
+       "limit": -231.96,
+       "gross": 168.04
+      }
+     ]
+    }
+   },
+   "event_totals": {
+    "purchases": 16339,
+    "eval_fail": 0,
+    "funded": 0,
+    "funded_breach_before_payout": 6581,
+    "funded_breach_after_payout": 7542,
+    "rewards": 13935,
+    "accounts_with_2plus_rewards": 3475,
+    "denied": 0
+   },
+   "tag": "IN4K_gbp500_corrected"
+  },
+  {
+   "paths": 3000,
+   "paths_with_errors": 0,
+   "errors": [],
+   "examples": {
+    "single_reward": {
+     "path": 0,
+     "net": 742.03,
+     "fees": 200.16,
+     "received": 942.19,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 55,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -675.0,
+       "limit": -843.75
+      },
+      {
+       "day": 56,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 84,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 94,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 718.75,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 101,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 646.88,
+       "fees_cum": 133.44,
+       "recv_cum": 646.88,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 718.75
+      },
+      {
+       "day": 120,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 315.62,
+       "fees_cum": 133.44,
+       "recv_cum": 646.88,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 127,
+       "leg": 0,
+       "event": "REWARD_DENIED_ACCOUNT_CLOSED",
+       "amount": 315.62,
+       "fees_cum": 133.44,
+       "recv_cum": 646.88,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 128,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 646.88,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 207,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 646.88,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 222,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 328.12,
+       "fees_cum": 200.16,
+       "recv_cum": 646.88,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 229,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 295.31,
+       "fees_cum": 200.16,
+       "recv_cum": 942.19,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 328.12
+      }
+     ]
+    },
+    "replacement_after_failure": {
+     "path": 1,
+     "net": -266.88,
+     "fees": 266.88,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 76,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -615.62,
+       "limit": -546.88
+      },
+      {
+       "day": 77,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 169,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": -665.62,
+       "limit": -618.75
+      },
+      {
+       "day": 170,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 246,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": -365.62,
+       "limit": -356.25
+      },
+      {
+       "day": 247,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "funded_no_payout_alive": {
+     "path": 2,
+     "net": -266.88,
+     "fees": 266.88,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 54,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -546.88,
+       "limit": -459.38
+      },
+      {
+       "day": 55,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 121,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": -334.38,
+       "limit": -215.62
+      },
+      {
+       "day": 122,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 160,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 170,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 468.75,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 177,
+       "leg": 0,
+       "event": "REWARD_DENIED_ACCOUNT_CLOSED",
+       "amount": 468.75,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 178,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "repeated_withdrawals": {
+     "path": 3,
+     "net": 342.65,
+     "fees": 200.16,
+     "received": 542.81,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 32,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 86,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 331.25,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 93,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 298.12,
+       "fees_cum": 66.72,
+       "recv_cum": 298.12,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 331.25
+      },
+      {
+       "day": 126,
+       "leg": 0,
+       "event": "REWARD_REQUESTED",
+       "amount": 271.88,
+       "fees_cum": 66.72,
+       "recv_cum": 298.12,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 133,
+       "leg": 0,
+       "event": "REWARD_RECEIVED",
+       "amount": 244.69,
+       "fees_cum": 66.72,
+       "recv_cum": 542.81,
+       "balance": 0.0,
+       "limit": -1000.0,
+       "gross": 271.88
+      },
+      {
+       "day": 159,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 542.81,
+       "balance": -831.25,
+       "limit": -768.75
+      },
+      {
+       "day": 160,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 542.81,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 194,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 542.81,
+       "balance": -984.38,
+       "limit": -878.12
+      },
+      {
+       "day": 195,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 542.81,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "funded_terminated_early": {
+     "path": 5,
+     "net": -333.6,
+     "fees": 333.6,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 39,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -375.0,
+       "limit": -318.75
+      },
+      {
+       "day": 40,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 97,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 118,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": -940.62,
+       "limit": -878.12
+      },
+      {
+       "day": 119,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 145,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 222,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": -865.62,
+       "limit": -762.5
+      },
+      {
+       "day": 223,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 230,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": -1025.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 231,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "failed_evaluation_only": {
+     "path": 1668,
+     "net": -133.44,
+     "fees": 133.44,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 56,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -803.12,
+       "limit": -734.38
+      },
+      {
+       "day": 57,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    }
+   },
+   "event_totals": {
+    "purchases": 14244,
+    "eval_fail": 8374,
+    "funded": 3720,
+    "funded_breach_before_payout": 1165,
+    "funded_breach_after_payout": 853,
+    "rewards": 2765,
+    "accounts_with_2plus_rewards": 698,
+    "denied": 888
+   },
+   "tag": "1S10K_deny25_delay5"
+  },
+  {
+   "paths": 3000,
+   "paths_with_errors": 0,
+   "errors": [],
+   "examples": {
+    "repeated_withdrawals": {
+     "path": 0,
+     "net": -170.58,
+     "fees": 980.58,
+     "received": 810.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 0,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 142.74,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 55,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -675.0,
+       "limit": -843.75
+      },
+      {
+       "day": 55,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 142.74,
+       "recv_cum": 0.0,
+       "balance": -270.0,
+       "limit": -337.5
+      },
+      {
+       "day": 56,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 56,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 285.48,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 79,
+       "leg": 1,
+       "event": "REWARD_REQUESTED",
+       "amount": 170.0,
+       "fees_cum": 285.48,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -230.0
+      },
+      {
+       "day": 81,
+       "leg": 1,
+       "event": "REWARD_RECEIVED",
+       "amount": 153.0,
+       "fees_cum": 285.48,
+       "recv_cum": 153.0,
+       "balance": 0.0,
+       "limit": -230.0,
+       "gross": 170.0
+      },
+      {
+       "day": 123,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 130,
+       "leg": 1,
+       "event": "REWARD_REQUESTED",
+       "amount": 188.75,
+       "fees_cum": 285.48,
+       "recv_cum": 153.0,
+       "balance": 0.0,
+       "limit": -211.25
+      },
+      {
+       "day": 132,
+       "leg": 1,
+       "event": "REWARD_RECEIVED",
+       "amount": 169.88,
+       "fees_cum": 285.48,
+       "recv_cum": 322.88,
+       "balance": 0.0,
+       "limit": -211.25,
+       "gross": 188.75
+      },
+      {
+       "day": 139,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 285.48,
+       "recv_cum": 322.88,
+       "balance": -258.75,
+       "limit": -211.25
+      },
+      {
+       "day": 140,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 428.22,
+       "recv_cum": 322.88,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 140,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": -928.12,
+       "limit": -896.88
+      },
+      {
+       "day": 141,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 157,
+       "leg": 1,
+       "event": "REWARD_REQUESTED",
+       "amount": 177.5,
+       "fees_cum": 428.22,
+       "recv_cum": 322.88,
+       "balance": 0.0,
+       "limit": -222.5
+      },
+      {
+       "day": 159,
+       "leg": 1,
+       "event": "REWARD_RECEIVED",
+       "amount": 159.75,
+       "fees_cum": 428.22,
+       "recv_cum": 482.63,
+       "balance": 0.0,
+       "limit": -222.5,
+       "gross": 177.5
+      },
+      {
+       "day": 168,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 428.22,
+       "recv_cum": 482.63,
+       "balance": -261.25,
+       "limit": -222.5
+      },
+      {
+       "day": 169,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 570.96,
+       "recv_cum": 482.63,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 184,
+       "leg": 1,
+       "event": "REWARD_REQUESTED",
+       "amount": 180.0,
+       "fees_cum": 570.96,
+       "recv_cum": 482.63,
+       "balance": 0.0,
+       "limit": -220.0
+      },
+      {
+       "day": 186,
+       "leg": 1,
+       "event": "REWARD_RECEIVED",
+       "amount": 162.0,
+       "fees_cum": 570.96,
+       "recv_cum": 644.63,
+       "balance": 0.0,
+       "limit": -220.0,
+       "gross": 180.0
+      },
+      {
+       "day": 191,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": -534.38,
+       "limit": -428.12
+      },
+      {
+       "day": 191,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 570.96,
+       "recv_cum": 644.63,
+       "balance": -256.25,
+       "limit": -220.0
+      },
+      {
+       "day": 192,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 192,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 713.7,
+       "recv_cum": 644.63,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 244,
+       "leg": 1,
+       "event": "REWARD_REQUESTED",
+       "amount": 183.75,
+       "fees_cum": 713.7,
+       "recv_cum": 644.63,
+       "balance": 0.0,
+       "limit": -216.25
+      },
+      {
+       "day": 246,
+       "leg": 1,
+       "event": "REWARD_RECEIVED",
+       "amount": 165.38,
+       "fees_cum": 713.7,
+       "recv_cum": 810.0,
+       "balance": 0.0,
+       "limit": -216.25,
+       "gross": 183.75
+      }
+     ]
+    },
+    "funded_terminated_early": {
+     "path": 4,
+     "net": -828.54,
+     "fees": 828.54,
+     "received": 0.0,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 0,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 142.74,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 19,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -812.5,
+       "limit": -756.25
+      },
+      {
+       "day": 19,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 142.74,
+       "recv_cum": 0.0,
+       "balance": -325.0,
+       "limit": -302.5
+      },
+      {
+       "day": 20,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 20,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 285.48,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 79,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": -937.5,
+       "limit": -862.5
+      },
+      {
+       "day": 79,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 285.48,
+       "recv_cum": 0.0,
+       "balance": -375.0,
+       "limit": -345.0
+      },
+      {
+       "day": 80,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 80,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 428.22,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 103,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": -825.0,
+       "limit": -756.25
+      },
+      {
+       "day": 103,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 428.22,
+       "recv_cum": 0.0,
+       "balance": -330.0,
+       "limit": -302.5
+      },
+      {
+       "day": 104,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 123,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": -812.5,
+       "limit": -756.25
+      },
+      {
+       "day": 124,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 149,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": -331.25,
+       "limit": -512.5
+      },
+      {
+       "day": 150,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 400.32,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 246,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 400.32,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    },
+    "single_reward": {
+     "path": 6,
+     "net": -585.0,
+     "fees": 1399.5,
+     "received": 814.5,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 0,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 142.74,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 9,
+       "leg": 1,
+       "event": "REWARD_REQUESTED",
+       "amount": 187.5,
+       "fees_cum": 142.74,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -161.25
+      },
+      {
+       "day": 11,
+       "leg": 1,
+       "event": "REWARD_RECEIVED",
+       "amount": 168.75,
+       "fees_cum": 142.74,
+       "recv_cum": 168.75,
+       "balance": 0.0,
+       "limit": -161.25,
+       "gross": 187.5
+      },
+      {
+       "day": 40,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 142.74,
+       "recv_cum": 168.75,
+       "balance": -186.25,
+       "limit": -161.25
+      },
+      {
+       "day": 41,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 285.48,
+       "recv_cum": 168.75,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 48,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -278.12,
+       "limit": -403.12
+      },
+      {
+       "day": 49,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 56,
+       "leg": 1,
+       "event": "REWARD_REQUESTED",
+       "amount": 180.0,
+       "fees_cum": 285.48,
+       "recv_cum": 168.75,
+       "balance": 0.0,
+       "limit": -220.0
+      },
+      {
+       "day": 58,
+       "leg": 1,
+       "event": "REWARD_RECEIVED",
+       "amount": 162.0,
+       "fees_cum": 285.48,
+       "recv_cum": 330.75,
+       "balance": 0.0,
+       "limit": -220.0,
+       "gross": 180.0
+      },
+      {
+       "day": 82,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 285.48,
+       "recv_cum": 330.75,
+       "balance": -230.0,
+       "limit": -220.0
+      },
+      {
+       "day": 83,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 428.22,
+       "recv_cum": 330.75,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 108,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": -437.5,
+       "limit": -403.12
+      },
+      {
+       "day": 109,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 112,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 428.22,
+       "recv_cum": 330.75,
+       "balance": -237.5,
+       "limit": -210.0
+      },
+      {
+       "day": 113,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 570.96,
+       "recv_cum": 330.75,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 124,
+       "leg": 1,
+       "event": "REWARD_REQUESTED",
+       "amount": 185.0,
+       "fees_cum": 570.96,
+       "recv_cum": 330.75,
+       "balance": 0.0,
+       "limit": -215.0
+      },
+      {
+       "day": 126,
+       "leg": 1,
+       "event": "REWARD_RECEIVED",
+       "amount": 166.5,
+       "fees_cum": 570.96,
+       "recv_cum": 497.25,
+       "balance": 0.0,
+       "limit": -215.0,
+       "gross": 185.0
+      },
+      {
+       "day": 137,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 570.96,
+       "recv_cum": 497.25,
+       "balance": -163.75,
+       "limit": -215.0
+      },
+      {
+       "day": 138,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 713.7,
+       "recv_cum": 497.25,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 144,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": -862.5,
+       "limit": -800.0
+      },
+      {
+       "day": 145,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 168,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 713.7,
+       "recv_cum": 497.25,
+       "balance": -388.75,
+       "limit": -351.25
+      },
+      {
+       "day": 169,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 856.44,
+       "recv_cum": 497.25,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 182,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": -618.75,
+       "limit": -787.5
+      },
+      {
+       "day": 183,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 186,
+       "leg": 1,
+       "event": "REWARD_REQUESTED",
+       "amount": 177.5,
+       "fees_cum": 856.44,
+       "recv_cum": 497.25,
+       "balance": 0.0,
+       "limit": -222.5
+      },
+      {
+       "day": 188,
+       "leg": 1,
+       "event": "REWARD_RECEIVED",
+       "amount": 159.75,
+       "fees_cum": 856.44,
+       "recv_cum": 657.0,
+       "balance": 0.0,
+       "limit": -222.5,
+       "gross": 177.5
+      },
+      {
+       "day": 191,
+       "leg": 0,
+       "event": "FUNDED",
+       "amount": 0.0,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 214,
+       "leg": 0,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": -946.88,
+       "limit": -884.38
+      },
+      {
+       "day": 214,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 856.44,
+       "recv_cum": 657.0,
+       "balance": -232.5,
+       "limit": -207.5
+      },
+      {
+       "day": 215,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 400.32,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 215,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 999.18,
+       "recv_cum": 657.0,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 234,
+       "leg": 1,
+       "event": "REWARD_REQUESTED",
+       "amount": 175.0,
+       "fees_cum": 999.18,
+       "recv_cum": 657.0,
+       "balance": 0.0,
+       "limit": -225.0
+      },
+      {
+       "day": 236,
+       "leg": 1,
+       "event": "REWARD_RECEIVED",
+       "amount": 157.5,
+       "fees_cum": 999.18,
+       "recv_cum": 814.5,
+       "balance": 0.0,
+       "limit": -225.0,
+       "gross": 175.0
+      }
+     ]
+    },
+    "replacement_after_failure": {
+     "path": 22,
+     "net": -649.12,
+     "fees": 1399.5,
+     "received": 750.38,
+     "ledger": [
+      {
+       "day": 0,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 0,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 142.74,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 9,
+       "leg": 1,
+       "event": "REWARD_REQUESTED",
+       "amount": 187.5,
+       "fees_cum": 142.74,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -210.0
+      },
+      {
+       "day": 11,
+       "leg": 1,
+       "event": "REWARD_RECEIVED",
+       "amount": 168.75,
+       "fees_cum": 142.74,
+       "recv_cum": 168.75,
+       "balance": 0.0,
+       "limit": -210.0,
+       "gross": 187.5
+      },
+      {
+       "day": 16,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 142.74,
+       "recv_cum": 168.75,
+       "balance": -256.25,
+       "limit": -210.0
+      },
+      {
+       "day": 17,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 285.48,
+       "recv_cum": 168.75,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 26,
+       "leg": 1,
+       "event": "REWARD_REQUESTED",
+       "amount": 287.5,
+       "fees_cum": 285.48,
+       "recv_cum": 168.75,
+       "balance": 0.0,
+       "limit": -112.5
+      },
+      {
+       "day": 28,
+       "leg": 1,
+       "event": "REWARD_RECEIVED",
+       "amount": 258.75,
+       "fees_cum": 285.48,
+       "recv_cum": 427.5,
+       "balance": 0.0,
+       "limit": -112.5,
+       "gross": 287.5
+      },
+      {
+       "day": 44,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 285.48,
+       "recv_cum": 427.5,
+       "balance": -120.0,
+       "limit": -112.5
+      },
+      {
+       "day": 45,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 428.22,
+       "recv_cum": 427.5,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 59,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 66.72,
+       "recv_cum": 0.0,
+       "balance": -187.5,
+       "limit": -343.75
+      },
+      {
+       "day": 60,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 81,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 133.44,
+       "recv_cum": 0.0,
+       "balance": -568.75,
+       "limit": -525.0
+      },
+      {
+       "day": 81,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 428.22,
+       "recv_cum": 427.5,
+       "balance": -396.25,
+       "limit": -351.25
+      },
+      {
+       "day": 82,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 82,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 570.96,
+       "recv_cum": 427.5,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 99,
+       "leg": 1,
+       "event": "REWARD_REQUESTED",
+       "amount": 177.5,
+       "fees_cum": 570.96,
+       "recv_cum": 427.5,
+       "balance": 0.0,
+       "limit": -222.5
+      },
+      {
+       "day": 101,
+       "leg": 1,
+       "event": "REWARD_RECEIVED",
+       "amount": 159.75,
+       "fees_cum": 570.96,
+       "recv_cum": 587.25,
+       "balance": 0.0,
+       "limit": -222.5,
+       "gross": 177.5
+      },
+      {
+       "day": 129,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 570.96,
+       "recv_cum": 587.25,
+       "balance": -235.0,
+       "limit": -222.5
+      },
+      {
+       "day": 130,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 713.7,
+       "recv_cum": 587.25,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 130,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 200.16,
+       "recv_cum": 0.0,
+       "balance": -278.12,
+       "limit": -203.12
+      },
+      {
+       "day": 131,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 166,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 266.88,
+       "recv_cum": 0.0,
+       "balance": -612.5,
+       "limit": -768.75
+      },
+      {
+       "day": 166,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 713.7,
+       "recv_cum": 587.25,
+       "balance": -296.25,
+       "limit": -358.75
+      },
+      {
+       "day": 167,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      },
+      {
+       "day": 167,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 856.44,
+       "recv_cum": 587.25,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 221,
+       "leg": 1,
+       "event": "REWARD_REQUESTED",
+       "amount": 181.25,
+       "fees_cum": 856.44,
+       "recv_cum": 587.25,
+       "balance": 0.0,
+       "limit": -218.75
+      },
+      {
+       "day": 223,
+       "leg": 1,
+       "event": "REWARD_RECEIVED",
+       "amount": 163.13,
+       "fees_cum": 856.44,
+       "recv_cum": 750.38,
+       "balance": 0.0,
+       "limit": -218.75,
+       "gross": 181.25
+      },
+      {
+       "day": 236,
+       "leg": 1,
+       "event": "BREACH_FUNDED",
+       "amount": 0.0,
+       "fees_cum": 856.44,
+       "recv_cum": 750.38,
+       "balance": -266.25,
+       "limit": -218.75
+      },
+      {
+       "day": 237,
+       "leg": 1,
+       "event": "PURCHASE",
+       "amount": 142.74,
+       "fees_cum": 999.18,
+       "recv_cum": 750.38,
+       "balance": 0.0,
+       "limit": -400.0
+      },
+      {
+       "day": 244,
+       "leg": 0,
+       "event": "BREACH_EVAL",
+       "amount": 0.0,
+       "fees_cum": 333.6,
+       "recv_cum": 0.0,
+       "balance": -243.75,
+       "limit": -425.0
+      },
+      {
+       "day": 245,
+       "leg": 0,
+       "event": "PURCHASE",
+       "amount": 66.72,
+       "fees_cum": 400.32,
+       "recv_cum": 0.0,
+       "balance": 0.0,
+       "limit": -1000.0
+      }
+     ]
+    }
+   },
+   "event_totals": {
+    "purchases": 29808,
+    "eval_fail": 8140,
+    "funded": 3482,
+    "funded_breach_before_payout": 7358,
+    "funded_breach_after_payout": 9114,
+    "rewards": 19104,
+    "accounts_with_2plus_rewards": 4792,
+    "denied": 0
+   },
+   "tag": "portfolio_1S10K+IN4K_shared"
+  }
+ ],
+ "engine": [
+  {
+   "product": "FTMO-1STEP-GBP-10K",
+   "paths": 400,
+   "engine_reconcile_max_abs": 1.1368683772161603e-13,
+   "paths_with_errors": 0,
+   "errors": [],
+   "events": 5028
+  },
+  {
+   "product": "FTMO-2STEP-GBP-10K",
+   "paths": 400,
+   "engine_reconcile_max_abs": 2.2737367544323206e-13,
+   "paths_with_errors": 0,
+   "errors": [],
+   "events": 4026
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-4K",
+   "paths": 400,
+   "engine_reconcile_max_abs": 2.2737367544323206e-13,
+   "paths_with_errors": 0,
+   "errors": [],
+   "events": 9061
+  }
+ ]
+}

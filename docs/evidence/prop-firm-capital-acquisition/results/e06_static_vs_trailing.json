@@ -1,0 +1,4144 @@
+{
+ "E6_static_vs_trailing": [
+  {
+   "product": "SYN-static",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval0.25%_funded0.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": -118.23,
+    "se": 3.3505076928996926
+   },
+   "net_median": -150.0,
+   "net_p10": -300.0,
+   "net_p90": -75.0,
+   "p_net_positive": {
+    "p": 0.0985,
+    "se": 0.002979895132383017
+   },
+   "fees": {
+    "mean": 204.27,
+    "se": 0.8558329013279985
+   },
+   "received": {
+    "mean": 86.04,
+    "se": 3.145308194178058
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.3618,
+    "se": 0.005705552675519989
+   },
+   "p_first_payout": {
+    "p": 0.1045,
+    "se": 0.003059080744275966
+   },
+   "payouts_received": {
+    "mean": 0.3251,
+    "se": 0.011700200360200969
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.1439,
+    "se": 0.0035098830464845975
+   },
+   "days_to_first_payout_mean": 175.61052631578949,
+   "days_to_first_payout_median": 181.0,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9973,
+    "se": 0.0005189392351643681
+   },
+   "cost_per_paid_payout": 628.3297446939404,
+   "checkpoints": {
+    "63": {
+     "net_mean": -155.41125,
+     "net_se": 0.29535613819351525,
+     "net_median": -150.0,
+     "net_p10": -150.0,
+     "p_positive": 0.0005,
+     "p_first_payout": 0.0005
+    },
+    "126": {
+     "net_mean": -162.49875,
+     "net_se": 1.069954925545006,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0197,
+     "p_first_payout": 0.02
+    },
+    "252": {
+     "net_mean": -118.23,
+     "net_se": 3.3505076928996926,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0985,
+     "p_first_payout": 0.1045
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.10574239976501688
+   ],
+   "p_eval_pass_per_attempt": 0.10574239976501688,
+   "scenario": {
+    "product": "SYN-static",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.25%_funded0.25%",
+     "eval_risk": 0.0025,
+     "funded_risk": 0.0025,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "static"
+  },
+  {
+   "product": "SYN-static",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval0.25%_funded0.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": -195.8551875,
+    "se": 2.276304344941558
+   },
+   "net_median": -150.0,
+   "net_p10": -300.0,
+   "net_p90": -150.0,
+   "p_net_positive": {
+    "p": 0.0442,
+    "se": 0.002055391933427783
+   },
+   "fees": {
+    "mean": 230.67,
+    "se": 0.9997424960987957
+   },
+   "received": {
+    "mean": 34.8148125,
+    "se": 1.9473915093393004
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.5378,
+    "se": 0.006664949973991971
+   },
+   "p_first_payout": {
+    "p": 0.0455,
+    "se": 0.002083980566128197
+   },
+   "payouts_received": {
+    "mean": 0.1112,
+    "se": 0.006145505082844885
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.0707,
+    "se": 0.002563230578781394
+   },
+   "days_to_first_payout_mean": 175.9758241758242,
+   "days_to_first_payout_median": 182.0,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9971,
+    "se": 0.0005377619536485257
+   },
+   "cost_per_paid_payout": 2074.3705035971225,
+   "checkpoints": {
+    "63": {
+     "net_mean": -157.86103125,
+     "net_se": 0.3450309063416971,
+     "net_median": -150.0,
+     "net_p10": -150.0,
+     "p_positive": 0.0003,
+     "p_first_payout": 0.0003
+    },
+    "126": {
+     "net_mean": -178.8069375,
+     "net_se": 0.8716667077825274,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0085,
+     "p_first_payout": 0.0085
+    },
+    "252": {
+     "net_mean": -195.8551875,
+     "net_se": 2.276304344941558,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0442,
+     "p_first_payout": 0.0455
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.04597476915073482
+   ],
+   "p_eval_pass_per_attempt": 0.04597476915073482,
+   "scenario": {
+    "product": "SYN-static",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.25%_funded0.25%",
+     "eval_risk": 0.0025,
+     "funded_risk": 0.0025,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "static"
+  },
+  {
+   "product": "SYN-static",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval0.50%_funded0.50%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": 540.5025,
+    "se": 13.949523555308872
+   },
+   "net_median": -150.0,
+   "net_p10": -600.0,
+   "net_p90": 2475.0,
+   "p_net_positive": {
+    "p": 0.4558,
+    "se": 0.004980425283045616
+   },
+   "fees": {
+    "mean": 408.12,
+    "se": 1.769228525928094
+   },
+   "received": {
+    "mean": 948.6225,
+    "se": 13.46560289201711
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 2.7208,
+    "se": 0.011794856839520626
+   },
+   "p_first_payout": {
+    "p": 0.5519,
+    "se": 0.004972990951127902
+   },
+   "payouts_received": {
+    "mean": 2.7649,
+    "se": 0.03737569388318195
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.6567,
+    "se": 0.004748106043466174
+   },
+   "days_to_first_payout_mean": 132.5379597753216,
+   "days_to_first_payout_median": 127.0,
+   "p_exhausted": {
+    "p": 0.0002,
+    "se": 0.00014140721339450828
+   },
+   "active_end": {
+    "mean": 0.9889,
+    "se": 0.0010477541595612437
+   },
+   "cost_per_paid_payout": 147.60750840898405,
+   "checkpoints": {
+    "63": {
+     "net_mean": -146.055,
+     "net_se": 2.678278087662199,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0847,
+     "p_first_payout": 0.0896
+    },
+    "126": {
+     "net_mean": 39.3525,
+     "net_se": 7.1586743875017556,
+     "net_median": -150.0,
+     "net_p10": -450.0,
+     "p_positive": 0.2364,
+     "p_first_payout": 0.2731
+    },
+    "252": {
+     "net_mean": 540.5025,
+     "net_se": 13.949523555308872,
+     "net_median": -150.0,
+     "net_p10": -600.0,
+     "p_positive": 0.4558,
+     "p_first_payout": 0.5519
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.28013819464863277
+   ],
+   "p_eval_pass_per_attempt": 0.28013819464863277,
+   "scenario": {
+    "product": "SYN-static",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.50%_funded0.50%",
+     "eval_risk": 0.005,
+     "funded_risk": 0.005,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "static"
+  },
+  {
+   "product": "SYN-static",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval0.50%_funded0.50%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": 130.637625,
+    "se": 11.058651072708448
+   },
+   "net_median": -300.0,
+   "net_p10": -600.0,
+   "net_p90": 1640.625,
+   "p_net_positive": {
+    "p": 0.3112,
+    "se": 0.004629844057849033
+   },
+   "fees": {
+    "mean": 446.385,
+    "se": 1.883008961682067
+   },
+   "received": {
+    "mean": 577.022625,
+    "se": 10.558408857479241
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 2.9759,
+    "se": 0.01255339307788045
+   },
+   "p_first_payout": {
+    "p": 0.3725,
+    "se": 0.004834705265060115
+   },
+   "payouts_received": {
+    "mean": 1.2454,
+    "se": 0.022260445564805623
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.5006,
+    "se": 0.004999996399998704
+   },
+   "days_to_first_payout_mean": 140.92724832214765,
+   "days_to_first_payout_median": 138.0,
+   "p_exhausted": {
+    "p": 0.0002,
+    "se": 0.00014140721339450828
+   },
+   "active_end": {
+    "mean": 0.991,
+    "se": 0.00094445179809236
+   },
+   "cost_per_paid_payout": 358.4270114019592,
+   "checkpoints": {
+    "63": {
+     "net_mean": -178.193625,
+     "net_se": 2.213555308891442,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0439,
+     "p_first_payout": 0.0439
+    },
+    "126": {
+     "net_mean": -105.2030625,
+     "net_se": 5.703536474130504,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.154,
+     "p_first_payout": 0.1637
+    },
+    "252": {
+     "net_mean": 130.637625,
+     "net_se": 11.058651072708448,
+     "net_median": -300.0,
+     "net_p10": -600.0,
+     "p_positive": 0.3112,
+     "p_first_payout": 0.3725
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.18750630061494003
+   ],
+   "p_eval_pass_per_attempt": 0.18750630061494003,
+   "scenario": {
+    "product": "SYN-static",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.50%_funded0.50%",
+     "eval_risk": 0.005,
+     "funded_risk": 0.005,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "static"
+  },
+  {
+   "product": "SYN-static",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval1.00%_funded1.00%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": 3264.555,
+    "se": 33.831359657677496
+   },
+   "net_median": 2700.0,
+   "net_p10": -900.0,
+   "net_p90": 7800.0,
+   "p_net_positive": {
+    "p": 0.809,
+    "se": 0.00393089048435593
+   },
+   "fees": {
+    "mean": 1146.75,
+    "se": 3.14600277866189
+   },
+   "received": {
+    "mean": 4411.305,
+    "se": 32.673633121029454
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 7.645,
+    "se": 0.020973351857745938
+   },
+   "p_first_payout": {
+    "p": 0.9214,
+    "se": 0.0026911343333248902
+   },
+   "payouts_received": {
+    "mean": 6.0729,
+    "se": 0.041342102945394484
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.9817,
+    "se": 0.0013403398822686723
+   },
+   "days_to_first_payout_mean": 79.26524853483829,
+   "days_to_first_payout_median": 65.0,
+   "p_exhausted": {
+    "p": 0.0626,
+    "se": 0.002422421102946389
+   },
+   "active_end": {
+    "mean": 0.9117,
+    "se": 0.0028374488738321197
+   },
+   "cost_per_paid_payout": 188.83070691103097,
+   "checkpoints": {
+    "63": {
+     "net_mean": 376.365,
+     "net_se": 12.79615128959808,
+     "net_median": -150.0,
+     "net_p10": -600.0,
+     "p_positive": 0.3877,
+     "p_first_payout": 0.4534
+    },
+    "126": {
+     "net_mean": 1348.485,
+     "net_se": 21.945743483491377,
+     "net_median": 750.0,
+     "net_p10": -750.0,
+     "p_positive": 0.6162,
+     "p_first_payout": 0.747
+    },
+    "252": {
+     "net_mean": 3264.555,
+     "net_se": 33.831359657677496,
+     "net_median": 2700.0,
+     "net_p10": -900.0,
+     "p_positive": 0.809,
+     "p_first_payout": 0.9214
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.365833878351864
+   ],
+   "p_eval_pass_per_attempt": 0.365833878351864,
+   "scenario": {
+    "product": "SYN-static",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval1.00%_funded1.00%",
+     "eval_risk": 0.01,
+     "funded_risk": 0.01,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "static"
+  },
+  {
+   "product": "SYN-static",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval1.00%_funded1.00%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": 2097.9135,
+    "se": 29.56506359255038
+   },
+   "net_median": 1500.0,
+   "net_p10": -1200.0,
+   "net_p90": 6165.0,
+   "p_net_positive": {
+    "p": 0.7028,
+    "se": 0.004570253384660417
+   },
+   "fees": {
+    "mean": 1120.275,
+    "se": 3.0493273483225316
+   },
+   "received": {
+    "mean": 3218.1885,
+    "se": 28.532354243067466
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 7.4685,
+    "se": 0.02032884898881688
+   },
+   "p_first_payout": {
+    "p": 0.8601,
+    "se": 0.0034688325125321346
+   },
+   "payouts_received": {
+    "mean": 4.8889,
+    "se": 0.039540258246529195
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.9522,
+    "se": 0.0021334282270561613
+   },
+   "days_to_first_payout_mean": 92.34530868503663,
+   "days_to_first_payout_median": 79.0,
+   "p_exhausted": {
+    "p": 0.0928,
+    "se": 0.0029015196018638235
+   },
+   "active_end": {
+    "mean": 0.8829,
+    "se": 0.00321555484781366
+   },
+   "cost_per_paid_payout": 229.14663830309476,
+   "checkpoints": {
+    "63": {
+     "net_mean": 133.4235,
+     "net_se": 10.786159452956342,
+     "net_median": -300.0,
+     "net_p10": -600.0,
+     "p_positive": 0.2947,
+     "p_first_payout": 0.3431
+    },
+    "126": {
+     "net_mean": 792.666375,
+     "net_se": 19.08995335178188,
+     "net_median": 37.5,
+     "net_p10": -900.0,
+     "p_positive": 0.5074,
+     "p_first_payout": 0.6327
+    },
+    "252": {
+     "net_mean": 2097.9135,
+     "net_se": 29.56506359255038,
+     "net_median": 1500.0,
+     "net_p10": -1200.0,
+     "p_positive": 0.7028,
+     "p_first_payout": 0.8601
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.29861417955412733
+   ],
+   "p_eval_pass_per_attempt": 0.29861417955412733,
+   "scenario": {
+    "product": "SYN-static",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval1.00%_funded1.00%",
+     "eval_risk": 0.01,
+     "funded_risk": 0.01,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "static"
+  },
+  {
+   "product": "SYN-eod_trailing_lock_at_start+100",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval0.25%_funded0.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": -171.345,
+    "se": 3.535386947504737
+   },
+   "net_median": -300.0,
+   "net_p10": -450.0,
+   "net_p90": -75.0,
+   "p_net_positive": {
+    "p": 0.0989,
+    "se": 0.0029852770390702437
+   },
+   "fees": {
+    "mean": 259.77,
+    "se": 1.095228132612675
+   },
+   "received": {
+    "mean": 88.425,
+    "se": 3.178877056199853
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.7318,
+    "se": 0.007301520884084498
+   },
+   "p_first_payout": {
+    "p": 0.1078,
+    "se": 0.0031012765113739857
+   },
+   "payouts_received": {
+    "mean": 0.3334,
+    "se": 0.011815176843381738
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.1509,
+    "se": 0.003579513793799376
+   },
+   "days_to_first_payout_mean": 176.19851576994435,
+   "days_to_first_payout_median": 181.0,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9955,
+    "se": 0.0006693428134970884
+   },
+   "cost_per_paid_payout": 779.1541691661668,
+   "checkpoints": {
+    "63": {
+     "net_mean": -160.10625,
+     "net_se": 0.38779001625031595,
+     "net_median": -150.0,
+     "net_p10": -150.0,
+     "p_positive": 0.0005,
+     "p_first_payout": 0.0005
+    },
+    "126": {
+     "net_mean": -182.27625,
+     "net_se": 1.1776004120102823,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0196,
+     "p_first_payout": 0.0201
+    },
+    "252": {
+     "net_mean": -171.345,
+     "net_se": 3.535386947504737,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0989,
+     "p_first_payout": 0.1078
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.0871925164568657
+   ],
+   "p_eval_pass_per_attempt": 0.0871925164568657,
+   "scenario": {
+    "product": "SYN-eod_trailing_lock_at_start+100",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.25%_funded0.25%",
+     "eval_risk": 0.0025,
+     "funded_risk": 0.0025,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "eod_trailing_lock_at_start+100"
+  },
+  {
+   "product": "SYN-eod_trailing_lock_at_start+100",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval0.25%_funded0.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": -257.8989375,
+    "se": 2.434495170300566
+   },
+   "net_median": -300.0,
+   "net_p10": -450.0,
+   "net_p90": -150.0,
+   "p_net_positive": {
+    "p": 0.0462,
+    "se": 0.002099179839842218
+   },
+   "fees": {
+    "mean": 294.12,
+    "se": 1.1893838839509892
+   },
+   "received": {
+    "mean": 36.2210625,
+    "se": 1.9617235223040874
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.9608,
+    "se": 0.007929225893006596
+   },
+   "p_first_payout": {
+    "p": 0.0487,
+    "se": 0.002152401217245521
+   },
+   "payouts_received": {
+    "mean": 0.1158,
+    "se": 0.006201845071285547
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.075,
+    "se": 0.002633913438213185
+   },
+   "days_to_first_payout_mean": 178.86652977412732,
+   "days_to_first_payout_median": 185.0,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9956,
+    "se": 0.000661897130059557
+   },
+   "cost_per_paid_payout": 2539.896373056995,
+   "checkpoints": {
+    "63": {
+     "net_mean": -163.71103125,
+     "net_se": 0.44066334491785825,
+     "net_median": -150.0,
+     "net_p10": -150.0,
+     "p_positive": 0.0003,
+     "p_first_payout": 0.0003
+    },
+    "126": {
+     "net_mean": -202.0419375,
+     "net_se": 0.9838338851250938,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0085,
+     "p_first_payout": 0.0085
+    },
+    "252": {
+     "net_mean": -257.8989375,
+     "net_se": 2.434495170300566,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0462,
+     "p_first_payout": 0.0487
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.03824969400244798
+   ],
+   "p_eval_pass_per_attempt": 0.03824969400244798,
+   "scenario": {
+    "product": "SYN-eod_trailing_lock_at_start+100",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.25%_funded0.25%",
+     "eval_risk": 0.0025,
+     "funded_risk": 0.0025,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "eod_trailing_lock_at_start+100"
+  },
+  {
+   "product": "SYN-eod_trailing_lock_at_start+100",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval0.50%_funded0.50%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": 226.635,
+    "se": 12.425030012622965
+   },
+   "net_median": -225.0,
+   "net_p10": -900.0,
+   "net_p90": 2025.0,
+   "p_net_positive": {
+    "p": 0.421,
+    "se": 0.004937195560234575
+   },
+   "fees": {
+    "mean": 654.375,
+    "se": 2.1171228491553915
+   },
+   "received": {
+    "mean": 881.01,
+    "se": 11.626459282410297
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 4.3625,
+    "se": 0.01411415232770261
+   },
+   "p_first_payout": {
+    "p": 0.5931,
+    "se": 0.004912559312619034
+   },
+   "payouts_received": {
+    "mean": 2.5102,
+    "se": 0.03174382401407089
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.7018,
+    "se": 0.0045746776935648705
+   },
+   "days_to_first_payout_mean": 132.18883830719946,
+   "days_to_first_payout_median": 127.0,
+   "p_exhausted": {
+    "p": 0.0034,
+    "se": 0.0005821030836544331
+   },
+   "active_end": {
+    "mean": 0.9825,
+    "se": 0.00131131497158214
+   },
+   "cost_per_paid_payout": 260.6863994900805,
+   "checkpoints": {
+    "63": {
+     "net_mean": -193.44,
+     "net_se": 2.772515162092428,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0816,
+     "p_first_payout": 0.0911
+    },
+    "126": {
+     "net_mean": -74.355,
+     "net_se": 7.092822196430064,
+     "net_median": -300.0,
+     "net_p10": -600.0,
+     "p_positive": 0.2336,
+     "p_first_payout": 0.2949
+    },
+    "252": {
+     "net_mean": 226.635,
+     "net_se": 12.425030012622965,
+     "net_median": -225.0,
+     "net_p10": -900.0,
+     "p_positive": 0.421,
+     "p_first_payout": 0.5931
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.20018338108882522
+   ],
+   "p_eval_pass_per_attempt": 0.20018338108882522,
+   "scenario": {
+    "product": "SYN-eod_trailing_lock_at_start+100",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.50%_funded0.50%",
+     "eval_risk": 0.005,
+     "funded_risk": 0.005,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "eod_trailing_lock_at_start+100"
+  },
+  {
+   "product": "SYN-eod_trailing_lock_at_start+100",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval0.50%_funded0.50%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": -143.82375,
+    "se": 10.360475712047046
+   },
+   "net_median": -600.0,
+   "net_p10": -900.0,
+   "net_p90": 1260.0,
+   "p_net_positive": {
+    "p": 0.2857,
+    "se": 0.004517471748666504
+   },
+   "fees": {
+    "mean": 694.995,
+    "se": 2.158873796938374
+   },
+   "received": {
+    "mean": 551.17125,
+    "se": 9.540717733087748
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 4.6333,
+    "se": 0.01439249197958916
+   },
+   "p_first_payout": {
+    "p": 0.3982,
+    "se": 0.004895270779027449
+   },
+   "payouts_received": {
+    "mean": 1.1622,
+    "se": 0.019693346561462807
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.5463,
+    "se": 0.004978516947847019
+   },
+   "days_to_first_payout_mean": 141.56102461074838,
+   "days_to_first_payout_median": 140.0,
+   "p_exhausted": {
+    "p": 0.0065,
+    "se": 0.0008036012692872006
+   },
+   "active_end": {
+    "mean": 0.9778,
+    "se": 0.0014734086647326774
+   },
+   "cost_per_paid_payout": 597.9994837377387,
+   "checkpoints": {
+    "63": {
+     "net_mean": -225.86175,
+     "net_se": 2.3243882278880705,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0449,
+     "p_first_payout": 0.0451
+    },
+    "126": {
+     "net_mean": -219.273,
+     "net_se": 5.801601489332199,
+     "net_median": -300.0,
+     "net_p10": -600.0,
+     "p_positive": 0.1508,
+     "p_first_payout": 0.1702
+    },
+    "252": {
+     "net_mean": -143.82375,
+     "net_se": 10.360475712047046,
+     "net_median": -600.0,
+     "net_p10": -900.0,
+     "p_positive": 0.2857,
+     "p_first_payout": 0.3982
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.1359506183497723
+   ],
+   "p_eval_pass_per_attempt": 0.1359506183497723,
+   "scenario": {
+    "product": "SYN-eod_trailing_lock_at_start+100",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.50%_funded0.50%",
+     "eval_risk": 0.005,
+     "funded_risk": 0.005,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "eod_trailing_lock_at_start+100"
+  },
+  {
+   "product": "SYN-eod_trailing_lock_at_start+100",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval1.00%_funded1.00%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": 1038.459,
+    "se": 22.372413549295526
+   },
+   "net_median": 600.0,
+   "net_p10": -1200.0,
+   "net_p90": 4200.0,
+   "p_net_positive": {
+    "p": 0.5783,
+    "se": 0.004938310541065638
+   },
+   "fees": {
+    "mean": 1819.95,
+    "se": 4.398600290825691
+   },
+   "received": {
+    "mean": 2858.409,
+    "se": 23.49828676350644
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 12.133,
+    "se": 0.029324001938837933
+   },
+   "p_first_payout": {
+    "p": 0.8113,
+    "se": 0.003912701240830942
+   },
+   "payouts_received": {
+    "mean": 3.8566,
+    "se": 0.0296366576581725
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.9259,
+    "se": 0.002619335602781744
+   },
+   "days_to_first_payout_mean": 63.534697399235796,
+   "days_to_first_payout_median": 55.0,
+   "p_exhausted": {
+    "p": 0.2685,
+    "se": 0.0044317913985204675
+   },
+   "active_end": {
+    "mean": 0.6933,
+    "se": 0.004611468048653961
+   },
+   "cost_per_paid_payout": 471.905305191101,
+   "checkpoints": {
+    "63": {
+     "net_mean": 27.015,
+     "net_se": 10.07948786323286,
+     "net_median": -450.0,
+     "net_p10": -900.0,
+     "p_positive": 0.3407,
+     "p_first_payout": 0.4668
+    },
+    "126": {
+     "net_mean": 417.45,
+     "net_se": 15.421888120892374,
+     "net_median": 150.0,
+     "net_p10": -1200.0,
+     "p_positive": 0.5077,
+     "p_first_payout": 0.7525
+    },
+    "252": {
+     "net_mean": 1038.459,
+     "net_se": 22.372413549295526,
+     "net_median": 600.0,
+     "net_p10": -1200.0,
+     "p_positive": 0.5783,
+     "p_first_payout": 0.8113
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.25902085222121485
+   ],
+   "p_eval_pass_per_attempt": 0.25902085222121485,
+   "scenario": {
+    "product": "SYN-eod_trailing_lock_at_start+100",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval1.00%_funded1.00%",
+     "eval_risk": 0.01,
+     "funded_risk": 0.01,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "eod_trailing_lock_at_start+100"
+  },
+  {
+   "product": "SYN-eod_trailing_lock_at_start+100",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval1.00%_funded1.00%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": 238.800375,
+    "se": 17.977065979206202
+   },
+   "net_median": -435.0,
+   "net_p10": -1211.25,
+   "net_p90": 2812.5,
+   "p_net_positive": {
+    "p": 0.4273,
+    "se": 0.004946864764676714
+   },
+   "fees": {
+    "mean": 1697.85,
+    "se": 4.195020568454578
+   },
+   "received": {
+    "mean": 1936.650375,
+    "se": 19.29848637327526
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 11.319,
+    "se": 0.02796680378969719
+   },
+   "p_first_payout": {
+    "p": 0.7259,
+    "se": 0.004460596260591178
+   },
+   "payouts_received": {
+    "mean": 2.8851,
+    "se": 0.026536771073774258
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.865,
+    "se": 0.003417235724968355
+   },
+   "days_to_first_payout_mean": 72.73233227717317,
+   "days_to_first_payout_median": 65.0,
+   "p_exhausted": {
+    "p": 0.371,
+    "se": 0.004830724583331159
+   },
+   "active_end": {
+    "mean": 0.5991,
+    "se": 0.004901053053385895
+   },
+   "cost_per_paid_payout": 588.4891338255173,
+   "checkpoints": {
+    "63": {
+     "net_mean": -174.28425,
+     "net_se": 8.308281306866128,
+     "net_median": -450.0,
+     "net_p10": -900.0,
+     "p_positive": 0.2554,
+     "p_first_payout": 0.3558
+    },
+    "126": {
+     "net_mean": -15.0555,
+     "net_se": 12.861305842702091,
+     "net_median": -412.5,
+     "net_p10": -1200.0,
+     "p_positive": 0.3983,
+     "p_first_payout": 0.6392
+    },
+    "252": {
+     "net_mean": 238.800375,
+     "net_se": 17.977065979206202,
+     "net_median": -435.0,
+     "net_p10": -1211.25,
+     "p_positive": 0.4273,
+     "p_first_payout": 0.7259
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.2055923668168566
+   ],
+   "p_eval_pass_per_attempt": 0.2055923668168566,
+   "scenario": {
+    "product": "SYN-eod_trailing_lock_at_start+100",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval1.00%_funded1.00%",
+     "eval_risk": 0.01,
+     "funded_risk": 0.01,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "eod_trailing_lock_at_start+100"
+  },
+  {
+   "product": "SYN-eod_trailing_no_lock",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval0.25%_funded0.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": -174.45375,
+    "se": 3.544005886192331
+   },
+   "net_median": -300.0,
+   "net_p10": -450.0,
+   "net_p90": -75.0,
+   "p_net_positive": {
+    "p": 0.0987,
+    "se": 0.0029825879702030586
+   },
+   "fees": {
+    "mean": 262.845,
+    "se": 1.095306152204353
+   },
+   "received": {
+    "mean": 88.39125,
+    "se": 3.1807024682706357
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.7523,
+    "se": 0.007302041014695687
+   },
+   "p_first_payout": {
+    "p": 0.1075,
+    "se": 0.0030974788134868654
+   },
+   "payouts_received": {
+    "mean": 0.3331,
+    "se": 0.011814753397332676
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.1501,
+    "se": 0.0035716941358408614
+   },
+   "days_to_first_payout_mean": 176.09302325581396,
+   "days_to_first_payout_median": 181.0,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9962,
+    "se": 0.000615299812600279
+   },
+   "cost_per_paid_payout": 789.0873611528069,
+   "checkpoints": {
+    "63": {
+     "net_mean": -160.10625,
+     "net_se": 0.38779001625031595,
+     "net_median": -150.0,
+     "net_p10": -150.0,
+     "p_positive": 0.0005,
+     "p_first_payout": 0.0005
+    },
+    "126": {
+     "net_mean": -182.60625,
+     "net_se": 1.1787925554492735,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0196,
+     "p_first_payout": 0.0201
+    },
+    "252": {
+     "net_mean": -174.45375,
+     "net_se": 3.544005886192331,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0987,
+     "p_first_payout": 0.1075
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.0857159162243908
+   ],
+   "p_eval_pass_per_attempt": 0.0857159162243908,
+   "scenario": {
+    "product": "SYN-eod_trailing_no_lock",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.25%_funded0.25%",
+     "eval_risk": 0.0025,
+     "funded_risk": 0.0025,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "eod_trailing_no_lock"
+  },
+  {
+   "product": "SYN-eod_trailing_no_lock",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval0.25%_funded0.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": -260.13984375,
+    "se": 2.434320231278223
+   },
+   "net_median": -300.0,
+   "net_p10": -450.0,
+   "net_p90": -150.0,
+   "p_net_positive": {
+    "p": 0.0459,
+    "se": 0.0020926822501278115
+   },
+   "fees": {
+    "mean": 296.265,
+    "se": 1.1846604237214786
+   },
+   "received": {
+    "mean": 36.12515625,
+    "se": 1.9611187042827367
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.9751,
+    "se": 0.00789773615814319
+   },
+   "p_first_payout": {
+    "p": 0.0484,
+    "se": 0.002146099718093267
+   },
+   "payouts_received": {
+    "mean": 0.1155,
+    "se": 0.006199985401748796
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.0745,
+    "se": 0.0026258284407020957
+   },
+   "days_to_first_payout_mean": 178.54338842975207,
+   "days_to_first_payout_median": 184.5,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9948,
+    "se": 0.0007192688890626907
+   },
+   "cost_per_paid_payout": 2565.064935064935,
+   "checkpoints": {
+    "63": {
+     "net_mean": -163.71103125,
+     "net_se": 0.44066334491785825,
+     "net_median": -150.0,
+     "net_p10": -150.0,
+     "p_positive": 0.0003,
+     "p_first_payout": 0.0003
+    },
+    "126": {
+     "net_mean": -202.3719375,
+     "net_se": 0.9845981952525577,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0085,
+     "p_first_payout": 0.0085
+    },
+    "252": {
+     "net_mean": -260.13984375,
+     "net_se": 2.434320231278223,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0459,
+     "p_first_payout": 0.0484
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.03771960913371475
+   ],
+   "p_eval_pass_per_attempt": 0.03771960913371475,
+   "scenario": {
+    "product": "SYN-eod_trailing_no_lock",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.25%_funded0.25%",
+     "eval_risk": 0.0025,
+     "funded_risk": 0.0025,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "eod_trailing_no_lock"
+  },
+  {
+   "product": "SYN-eod_trailing_no_lock",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval0.50%_funded0.50%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": 187.11,
+    "se": 12.455423961014128
+   },
+   "net_median": -300.0,
+   "net_p10": -900.0,
+   "net_p90": 1950.0,
+   "p_net_positive": {
+    "p": 0.4078,
+    "se": 0.004914256403567075
+   },
+   "fees": {
+    "mean": 675.18,
+    "se": 2.1006399093616404
+   },
+   "received": {
+    "mean": 862.29,
+    "se": 11.606853794008932
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 4.5012,
+    "se": 0.014004266062410935
+   },
+   "p_first_payout": {
+    "p": 0.5809,
+    "se": 0.004934117854287634
+   },
+   "payouts_received": {
+    "mean": 2.456,
+    "se": 0.031684172526339836
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.6879,
+    "se": 0.004633503965682991
+   },
+   "days_to_first_payout_mean": 131.89550697194008,
+   "days_to_first_payout_median": 126.0,
+   "p_exhausted": {
+    "p": 0.0042,
+    "se": 0.0006467116822819887
+   },
+   "active_end": {
+    "mean": 0.9809,
+    "se": 0.0013688339456037258
+   },
+   "cost_per_paid_payout": 274.9104234527687,
+   "checkpoints": {
+    "63": {
+     "net_mean": -195.8475,
+     "net_se": 2.7770853686355177,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0814,
+     "p_first_payout": 0.0908
+    },
+    "126": {
+     "net_mean": -87.3675,
+     "net_se": 7.086433870352202,
+     "net_median": -300.0,
+     "net_p10": -600.0,
+     "p_positive": 0.2296,
+     "p_first_payout": 0.2913
+    },
+    "252": {
+     "net_mean": 187.11,
+     "net_se": 12.455423961014128,
+     "net_median": -300.0,
+     "net_p10": -900.0,
+     "p_positive": 0.4078,
+     "p_first_payout": 0.5809
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.18972718386208123
+   ],
+   "p_eval_pass_per_attempt": 0.18972718386208123,
+   "scenario": {
+    "product": "SYN-eod_trailing_no_lock",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.50%_funded0.50%",
+     "eval_risk": 0.005,
+     "funded_risk": 0.005,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "eod_trailing_no_lock"
+  },
+  {
+   "product": "SYN-eod_trailing_no_lock",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval0.50%_funded0.50%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": -173.235375,
+    "se": 10.346352806919521
+   },
+   "net_median": -600.0,
+   "net_p10": -900.0,
+   "net_p90": 1220.625,
+   "p_net_positive": {
+    "p": 0.2765,
+    "se": 0.004472669784368169
+   },
+   "fees": {
+    "mean": 713.79,
+    "se": 2.1228716985312235
+   },
+   "received": {
+    "mean": 540.554625,
+    "se": 9.502811856296987
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 4.7586,
+    "se": 0.014152477990208157
+   },
+   "p_first_payout": {
+    "p": 0.3884,
+    "se": 0.004873863354670502
+   },
+   "payouts_received": {
+    "mean": 1.1399,
+    "se": 0.019620685414368504
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.5353,
+    "se": 0.004987523533779064
+   },
+   "days_to_first_payout_mean": 140.75231719876416,
+   "days_to_first_payout_median": 139.0,
+   "p_exhausted": {
+    "p": 0.0071,
+    "se": 0.0008396183656876498
+   },
+   "active_end": {
+    "mean": 0.976,
+    "se": 0.0015305666478224146
+   },
+   "cost_per_paid_payout": 626.186507588385,
+   "checkpoints": {
+    "63": {
+     "net_mean": -228.18675,
+     "net_se": 2.3269917422904878,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0449,
+     "p_first_payout": 0.0451
+    },
+    "126": {
+     "net_mean": -228.93225,
+     "net_se": 5.80012230474981,
+     "net_median": -450.0,
+     "net_p10": -600.0,
+     "p_positive": 0.1476,
+     "p_first_payout": 0.1676
+    },
+    "252": {
+     "net_mean": -173.235375,
+     "net_se": 10.346352806919521,
+     "net_median": -600.0,
+     "net_p10": -900.0,
+     "p_positive": 0.2765,
+     "p_first_payout": 0.3884
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.12949186735594503
+   ],
+   "p_eval_pass_per_attempt": 0.12949186735594503,
+   "scenario": {
+    "product": "SYN-eod_trailing_no_lock",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.50%_funded0.50%",
+     "eval_risk": 0.005,
+     "funded_risk": 0.005,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "eod_trailing_no_lock"
+  },
+  {
+   "product": "SYN-eod_trailing_no_lock",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval1.00%_funded1.00%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": 858.915,
+    "se": 21.116542522731116
+   },
+   "net_median": 450.0,
+   "net_p10": -1200.0,
+   "net_p90": 3900.0,
+   "p_net_positive": {
+    "p": 0.5533,
+    "se": 0.004971509931600258
+   },
+   "fees": {
+    "mean": 1841.13,
+    "se": 4.5474828498881665
+   },
+   "received": {
+    "mean": 2700.045,
+    "se": 22.433204177345385
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 12.2742,
+    "se": 0.030316552332587777
+   },
+   "p_first_payout": {
+    "p": 0.7967,
+    "se": 0.0040245386070952285
+   },
+   "payouts_received": {
+    "mean": 3.7732,
+    "se": 0.029767176293334374
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.918,
+    "se": 0.0027436472076416817
+   },
+   "days_to_first_payout_mean": 62.88264089368646,
+   "days_to_first_payout_median": 55.0,
+   "p_exhausted": {
+    "p": 0.2894,
+    "se": 0.004534838916654041
+   },
+   "active_end": {
+    "mean": 0.673,
+    "se": 0.004691407137532726
+   },
+   "cost_per_paid_payout": 487.9492208205237,
+   "checkpoints": {
+    "63": {
+     "net_mean": -10.635,
+     "net_se": 9.641862435682377,
+     "net_median": -450.0,
+     "net_p10": -900.0,
+     "p_positive": 0.3327,
+     "p_first_payout": 0.4607
+    },
+    "126": {
+     "net_mean": 333.27,
+     "net_se": 14.6793667809926,
+     "net_median": 0.0,
+     "net_p10": -1200.0,
+     "p_positive": 0.4917,
+     "p_first_payout": 0.7443
+    },
+    "252": {
+     "net_mean": 858.915,
+     "net_se": 21.116542522731116,
+     "net_median": 450.0,
+     "net_p10": -1200.0,
+     "p_positive": 0.5533,
+     "p_first_payout": 0.7967
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.24915676785452412
+   ],
+   "p_eval_pass_per_attempt": 0.24915676785452412,
+   "scenario": {
+    "product": "SYN-eod_trailing_no_lock",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval1.00%_funded1.00%",
+     "eval_risk": 0.01,
+     "funded_risk": 0.01,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "eod_trailing_no_lock"
+  },
+  {
+   "product": "SYN-eod_trailing_no_lock",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval1.00%_funded1.00%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": 87.4185,
+    "se": 16.830986794746273
+   },
+   "net_median": -656.25,
+   "net_p10": -1230.0,
+   "net_p90": 2490.0,
+   "p_net_positive": {
+    "p": 0.3947,
+    "se": 0.004887861597876928
+   },
+   "fees": {
+    "mean": 1717.005,
+    "se": 4.409393640028895
+   },
+   "received": {
+    "mean": 1804.4235,
+    "se": 18.41677384093495
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 11.4467,
+    "se": 0.029395957600192632
+   },
+   "p_first_payout": {
+    "p": 0.7019,
+    "se": 0.0045742364390136195
+   },
+   "payouts_received": {
+    "mean": 2.7659,
+    "se": 0.02649716832027338
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.8431,
+    "se": 0.003637064613118662
+   },
+   "days_to_first_payout_mean": 71.37868642256731,
+   "days_to_first_payout_median": 64.0,
+   "p_exhausted": {
+    "p": 0.4068,
+    "se": 0.004912369692928251
+   },
+   "active_end": {
+    "mean": 0.562,
+    "se": 0.004961659178760732
+   },
+   "cost_per_paid_payout": 620.7762391988141,
+   "checkpoints": {
+    "63": {
+     "net_mean": -207.940875,
+     "net_se": 8.017352863367186,
+     "net_median": -450.0,
+     "net_p10": -900.0,
+     "p_positive": 0.2485,
+     "p_first_payout": 0.3502
+    },
+    "126": {
+     "net_mean": -94.807875,
+     "net_se": 12.190465725358221,
+     "net_median": -506.25,
+     "net_p10": -1200.0,
+     "p_positive": 0.3773,
+     "p_first_payout": 0.6269
+    },
+    "252": {
+     "net_mean": 87.4185,
+     "net_se": 16.830986794746273,
+     "net_median": -656.25,
+     "net_p10": -1230.0,
+     "p_positive": 0.3947,
+     "p_first_payout": 0.7019
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.19426559619803088
+   ],
+   "p_eval_pass_per_attempt": 0.19426559619803088,
+   "scenario": {
+    "product": "SYN-eod_trailing_no_lock",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval1.00%_funded1.00%",
+     "eval_risk": 0.01,
+     "funded_risk": 0.01,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "eod_trailing_no_lock"
+  },
+  {
+   "product": "SYN-intraday_trailing_lock+100",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval0.25%_funded0.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": -172.98,
+    "se": 3.546259410361932
+   },
+   "net_median": -300.0,
+   "net_p10": -450.0,
+   "net_p90": -75.0,
+   "p_net_positive": {
+    "p": 0.0992,
+    "se": 0.0029893035978301036
+   },
+   "fees": {
+    "mean": 261.63,
+    "se": 1.1043306862649713
+   },
+   "received": {
+    "mean": 88.65,
+    "se": 3.183463121153498
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.7442,
+    "se": 0.007362204575099809
+   },
+   "p_first_payout": {
+    "p": 0.108,
+    "se": 0.003103804117530615
+   },
+   "payouts_received": {
+    "mean": 0.3343,
+    "se": 0.011835047859463162
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.1515,
+    "se": 0.003585355630896327
+   },
+   "days_to_first_payout_mean": 176.24537037037038,
+   "days_to_first_payout_median": 181.5,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9956,
+    "se": 0.000661897130059557
+   },
+   "cost_per_paid_payout": 782.6204008375711,
+   "checkpoints": {
+    "63": {
+     "net_mean": -160.42125,
+     "net_se": 0.39358599230293206,
+     "net_median": -150.0,
+     "net_p10": -150.0,
+     "p_positive": 0.0005,
+     "p_first_payout": 0.0005
+    },
+    "126": {
+     "net_mean": -183.23625,
+     "net_se": 1.1831334821470516,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0196,
+     "p_first_payout": 0.0201
+    },
+    "252": {
+     "net_mean": -172.98,
+     "net_se": 3.546259410361932,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0992,
+     "p_first_payout": 0.108
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.08691663800022933
+   ],
+   "p_eval_pass_per_attempt": 0.08691663800022933,
+   "scenario": {
+    "product": "SYN-intraday_trailing_lock+100",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.25%_funded0.25%",
+     "eval_risk": 0.0025,
+     "funded_risk": 0.0025,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "intraday_trailing_lock+100"
+  },
+  {
+   "product": "SYN-intraday_trailing_lock+100",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval0.25%_funded0.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": -263.4585,
+    "se": 2.4514880708353486
+   },
+   "net_median": -300.0,
+   "net_p10": -450.0,
+   "net_p90": -150.0,
+   "p_net_positive": {
+    "p": 0.0456,
+    "se": 0.0020861601089082306
+   },
+   "fees": {
+    "mean": 299.58,
+    "se": 1.2119939162080362
+   },
+   "received": {
+    "mean": 36.1215,
+    "se": 1.959502926316697
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.9972,
+    "se": 0.008079959441386907
+   },
+   "p_first_payout": {
+    "p": 0.0486,
+    "se": 0.002150303234429972
+   },
+   "payouts_received": {
+    "mean": 0.1156,
+    "se": 0.006197378861298949
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.0756,
+    "se": 0.0026435703130425715
+   },
+   "days_to_first_payout_mean": 178.68312757201647,
+   "days_to_first_payout_median": 184.5,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9962,
+    "se": 0.0006152998126002791
+   },
+   "cost_per_paid_payout": 2591.522491349481,
+   "checkpoints": {
+    "63": {
+     "net_mean": -165.06103125,
+     "net_se": 0.4588590108710144,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0003,
+     "p_first_payout": 0.0003
+    },
+    "126": {
+     "net_mean": -204.6969375,
+     "net_se": 0.9998340442833977,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0085,
+     "p_first_payout": 0.0085
+    },
+    "252": {
+     "net_mean": -263.4585,
+     "net_se": 2.4514880708353486,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0456,
+     "p_first_payout": 0.0486
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.03785299419186862
+   ],
+   "p_eval_pass_per_attempt": 0.03785299419186862,
+   "scenario": {
+    "product": "SYN-intraday_trailing_lock+100",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.25%_funded0.25%",
+     "eval_risk": 0.0025,
+     "funded_risk": 0.0025,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "intraday_trailing_lock+100"
+  },
+  {
+   "product": "SYN-intraday_trailing_lock+100",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval0.50%_funded0.50%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": 207.4425,
+    "se": 12.370146794704874
+   },
+   "net_median": -300.0,
+   "net_p10": -900.0,
+   "net_p90": 1950.0,
+   "p_net_positive": {
+    "p": 0.4178,
+    "se": 0.004931968775245845
+   },
+   "fees": {
+    "mean": 667.155,
+    "se": 2.141624209081811
+   },
+   "received": {
+    "mean": 874.5975,
+    "se": 11.555582771920026
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 4.4477,
+    "se": 0.014277494727212075
+   },
+   "p_first_payout": {
+    "p": 0.5931,
+    "se": 0.004912559312619034
+   },
+   "payouts_received": {
+    "mean": 2.4911,
+    "se": 0.03152414084706536
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.7027,
+    "se": 0.004570696992800989
+   },
+   "days_to_first_payout_mean": 132.19052436351373,
+   "days_to_first_payout_median": 127.0,
+   "p_exhausted": {
+    "p": 0.0046,
+    "se": 0.0006766712643521964
+   },
+   "active_end": {
+    "mean": 0.9809,
+    "se": 0.0013688339456037258
+   },
+   "cost_per_paid_payout": 267.81542290554376,
+   "checkpoints": {
+    "63": {
+     "net_mean": -196.3575,
+     "net_se": 2.783119480866655,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0813,
+     "p_first_payout": 0.0914
+    },
+    "126": {
+     "net_mean": -80.79,
+     "net_se": 7.09790889072705,
+     "net_median": -300.0,
+     "net_p10": -600.0,
+     "p_positive": 0.2324,
+     "p_first_payout": 0.2946
+    },
+    "252": {
+     "net_mean": 207.4425,
+     "net_se": 12.370146794704874,
+     "net_median": -300.0,
+     "net_p10": -900.0,
+     "p_positive": 0.4178,
+     "p_first_payout": 0.5931
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.1973604334824741
+   ],
+   "p_eval_pass_per_attempt": 0.1973604334824741,
+   "scenario": {
+    "product": "SYN-intraday_trailing_lock+100",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.50%_funded0.50%",
+     "eval_risk": 0.005,
+     "funded_risk": 0.005,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "intraday_trailing_lock+100"
+  },
+  {
+   "product": "SYN-intraday_trailing_lock+100",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval0.50%_funded0.50%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": -185.8340625,
+    "se": 10.421129411582612
+   },
+   "net_median": -600.0,
+   "net_p10": -1050.0,
+   "net_p90": 1216.875,
+   "p_net_positive": {
+    "p": 0.2787,
+    "se": 0.004483595766792542
+   },
+   "fees": {
+    "mean": 738.105,
+    "se": 2.257107740236408
+   },
+   "received": {
+    "mean": 552.2709375,
+    "se": 9.526206865466849
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 4.9207,
+    "se": 0.015047384934909385
+   },
+   "p_first_payout": {
+    "p": 0.4009,
+    "se": 0.004900807994606604
+   },
+   "payouts_received": {
+    "mean": 1.1572,
+    "se": 0.019565967870511056
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.552,
+    "se": 0.004972886485734416
+   },
+   "days_to_first_payout_mean": 140.99825392866052,
+   "days_to_first_payout_median": 139.0,
+   "p_exhausted": {
+    "p": 0.0133,
+    "se": 0.0011455614344067278
+   },
+   "active_end": {
+    "mean": 0.972,
+    "se": 0.0016498097427336046
+   },
+   "cost_per_paid_payout": 637.8370203940547,
+   "checkpoints": {
+    "63": {
+     "net_mean": -237.8660625,
+     "net_se": 2.3653828025551427,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0454,
+     "p_first_payout": 0.0456
+    },
+    "126": {
+     "net_mean": -240.420375,
+     "net_se": 5.869078826617576,
+     "net_median": -450.0,
+     "net_p10": -600.0,
+     "p_positive": 0.1521,
+     "p_first_payout": 0.1741
+    },
+    "252": {
+     "net_mean": -185.8340625,
+     "net_se": 10.421129411582612,
+     "net_median": -600.0,
+     "net_p10": -1050.0,
+     "p_positive": 0.2787,
+     "p_first_payout": 0.4009
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.13018472981486373
+   ],
+   "p_eval_pass_per_attempt": 0.13018472981486373,
+   "scenario": {
+    "product": "SYN-intraday_trailing_lock+100",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.50%_funded0.50%",
+     "eval_risk": 0.005,
+     "funded_risk": 0.005,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "intraday_trailing_lock+100"
+  },
+  {
+   "product": "SYN-intraday_trailing_lock+100",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval1.00%_funded1.00%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": 825.1738078461728,
+    "se": 21.31823708304988
+   },
+   "net_median": 300.0,
+   "net_p10": -1200.0,
+   "net_p90": 3860.2582462897044,
+   "p_net_positive": {
+    "p": 0.5461,
+    "se": 0.004978702541827539
+   },
+   "fees": {
+    "mean": 1852.455,
+    "se": 4.612336681386805
+   },
+   "received": {
+    "mean": 2677.628807846173,
+    "se": 22.703129457655088
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 12.3497,
+    "se": 0.030748911209245368
+   },
+   "p_first_payout": {
+    "p": 0.7973,
+    "se": 0.004020108331873657
+   },
+   "payouts_received": {
+    "mean": 3.6969,
+    "se": 0.029185753713446953
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.9182,
+    "se": 0.0027405977450184107
+   },
+   "days_to_first_payout_mean": 63.47522889752916,
+   "days_to_first_payout_median": 56.0,
+   "p_exhausted": {
+    "p": 0.2977,
+    "se": 0.004572468807985463
+   },
+   "active_end": {
+    "mean": 0.666,
+    "se": 0.004716632767395215
+   },
+   "cost_per_paid_payout": 501.0833400957559,
+   "checkpoints": {
+    "63": {
+     "net_mean": -35.18894061719851,
+     "net_se": 9.678826545826896,
+     "net_median": -450.0,
+     "net_p10": -900.0,
+     "p_positive": 0.3217,
+     "p_first_payout": 0.4561
+    },
+    "126": {
+     "net_mean": 309.26108274797275,
+     "net_se": 14.719950419338238,
+     "net_median": 0.0,
+     "net_p10": -1200.0,
+     "p_positive": 0.4837,
+     "p_first_payout": 0.7458
+    },
+    "252": {
+     "net_mean": 825.1738078461728,
+     "net_se": 21.31823708304988,
+     "net_median": 300.0,
+     "net_p10": -1200.0,
+     "p_positive": 0.5461,
+     "p_first_payout": 0.7973
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.2503218701668866
+   ],
+   "p_eval_pass_per_attempt": 0.2503218701668866,
+   "scenario": {
+    "product": "SYN-intraday_trailing_lock+100",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval1.00%_funded1.00%",
+     "eval_risk": 0.01,
+     "funded_risk": 0.01,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "intraday_trailing_lock+100"
+  },
+  {
+   "product": "SYN-intraday_trailing_lock+100",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval1.00%_funded1.00%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": 2.4015606035895645,
+    "se": 16.917727651397158
+   },
+   "net_median": -910.9204708122139,
+   "net_p10": -1256.25,
+   "net_p90": 2422.2293154732693,
+   "p_net_positive": {
+    "p": 0.3661,
+    "se": 0.004817372624159356
+   },
+   "fees": {
+    "mean": 1748.88,
+    "se": 4.761894803984274
+   },
+   "received": {
+    "mean": 1751.2815606035895,
+    "se": 18.873157870507544
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 11.6592,
+    "se": 0.03174596535989515
+   },
+   "p_first_payout": {
+    "p": 0.6825,
+    "se": 0.004655037593833158
+   },
+   "payouts_received": {
+    "mean": 2.619,
+    "se": 0.026051329470426605
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.8405,
+    "se": 0.0036614170753958087
+   },
+   "days_to_first_payout_mean": 69.70241758241758,
+   "days_to_first_payout_median": 63.0,
+   "p_exhausted": {
+    "p": 0.4469,
+    "se": 0.004971723946479731
+   },
+   "active_end": {
+    "mean": 0.5256,
+    "se": 0.004993691790225902
+   },
+   "cost_per_paid_payout": 667.7663230240549,
+   "checkpoints": {
+    "63": {
+     "net_mean": -239.15054082534016,
+     "net_se": 8.213359140556108,
+     "net_median": -600.0,
+     "net_p10": -900.0,
+     "p_positive": 0.2386,
+     "p_first_payout": 0.346
+    },
+    "126": {
+     "net_mean": -141.91817442850498,
+     "net_se": 12.484937153704402,
+     "net_median": -573.75,
+     "net_p10": -1200.0,
+     "p_positive": 0.3577,
+     "p_first_payout": 0.6192
+    },
+    "252": {
+     "net_mean": 2.4015606035895645,
+     "net_se": 16.917727651397158,
+     "net_median": -910.9204708122139,
+     "net_p10": -1256.25,
+     "p_positive": 0.3661,
+     "p_first_payout": 0.6825
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.19077638259914917
+   ],
+   "p_eval_pass_per_attempt": 0.19077638259914917,
+   "scenario": {
+    "product": "SYN-intraday_trailing_lock+100",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval1.00%_funded1.00%",
+     "eval_risk": 0.01,
+     "funded_risk": 0.01,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "intraday_trailing_lock+100"
+  },
+  {
+   "product": "SYN-intraday_trailing_no_lock",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval0.25%_funded0.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": -176.32875,
+    "se": 3.5553548957434926
+   },
+   "net_median": -300.0,
+   "net_p10": -450.0,
+   "net_p90": -75.0,
+   "p_net_positive": {
+    "p": 0.099,
+    "se": 0.0029866201633284403
+   },
+   "fees": {
+    "mean": 264.945,
+    "se": 1.1040432911162796
+   },
+   "received": {
+    "mean": 88.61625,
+    "se": 3.1852861434846536
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 1.7663,
+    "se": 0.007360288607441864
+   },
+   "p_first_payout": {
+    "p": 0.1077,
+    "se": 0.003100011451591752
+   },
+   "payouts_received": {
+    "mean": 0.334,
+    "se": 0.011834627406073418
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.1506,
+    "se": 0.003576585522534027
+   },
+   "days_to_first_payout_mean": 176.14020427112348,
+   "days_to_first_payout_median": 181.0,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9962,
+    "se": 0.000615299812600279
+   },
+   "cost_per_paid_payout": 793.248502994012,
+   "checkpoints": {
+    "63": {
+     "net_mean": -160.42125,
+     "net_se": 0.39358599230293206,
+     "net_median": -150.0,
+     "net_p10": -150.0,
+     "p_positive": 0.0005,
+     "p_first_payout": 0.0005
+    },
+    "126": {
+     "net_mean": -183.58125,
+     "net_se": 1.1843457771426948,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0196,
+     "p_first_payout": 0.0201
+    },
+    "252": {
+     "net_mean": -176.32875,
+     "net_se": 3.5553548957434926,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.099,
+     "p_first_payout": 0.1077
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.08531959463284833
+   ],
+   "p_eval_pass_per_attempt": 0.08531959463284833,
+   "scenario": {
+    "product": "SYN-intraday_trailing_no_lock",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.25%_funded0.25%",
+     "eval_risk": 0.0025,
+     "funded_risk": 0.0025,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "intraday_trailing_no_lock"
+  },
+  {
+   "product": "SYN-intraday_trailing_no_lock",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval0.25%_funded0.25%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": -266.10440625,
+    "se": 2.451139976435779
+   },
+   "net_median": -300.0,
+   "net_p10": -450.0,
+   "net_p90": -150.0,
+   "p_net_positive": {
+    "p": 0.0453,
+    "se": 0.0020796131851861296
+   },
+   "fees": {
+    "mean": 302.13,
+    "se": 1.205857254890444
+   },
+   "received": {
+    "mean": 36.02559375,
+    "se": 1.9588969351770262
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 2.0142,
+    "se": 0.008039048365936295
+   },
+   "p_first_payout": {
+    "p": 0.0483,
+    "se": 0.0021439941697681923
+   },
+   "payouts_received": {
+    "mean": 0.1153,
+    "se": 0.00619551688262927
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.0752,
+    "se": 0.002637137842434483
+   },
+   "days_to_first_payout_mean": 178.35817805383022,
+   "days_to_first_payout_median": 184.0,
+   "p_exhausted": {
+    "p": 0.0,
+    "se": 0.0
+   },
+   "active_end": {
+    "mean": 0.9954,
+    "se": 0.0006767051004531425
+   },
+   "cost_per_paid_payout": 2620.381613183001,
+   "checkpoints": {
+    "63": {
+     "net_mean": -165.06103125,
+     "net_se": 0.4588590108710144,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0003,
+     "p_first_payout": 0.0003
+    },
+    "126": {
+     "net_mean": -205.1169375,
+     "net_se": 1.0006778213574536,
+     "net_median": -150.0,
+     "net_p10": -300.0,
+     "p_positive": 0.0085,
+     "p_first_payout": 0.0085
+    },
+    "252": {
+     "net_mean": -266.10440625,
+     "net_se": 2.451139976435779,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0453,
+     "p_first_payout": 0.0483
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.03733492205342071
+   ],
+   "p_eval_pass_per_attempt": 0.03733492205342071,
+   "scenario": {
+    "product": "SYN-intraday_trailing_no_lock",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.25%_funded0.25%",
+     "eval_risk": 0.0025,
+     "funded_risk": 0.0025,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "intraday_trailing_no_lock"
+  },
+  {
+   "product": "SYN-intraday_trailing_no_lock",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval0.50%_funded0.50%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": 162.6375,
+    "se": 12.395215800737384
+   },
+   "net_median": -300.0,
+   "net_p10": -900.0,
+   "net_p90": 1950.0,
+   "p_net_positive": {
+    "p": 0.4025,
+    "se": 0.004904016211229323
+   },
+   "fees": {
+    "mean": 690.225,
+    "se": 2.121584325334478
+   },
+   "received": {
+    "mean": 852.8625,
+    "se": 11.528881271385874
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 4.6015,
+    "se": 0.014143895502229852
+   },
+   "p_first_payout": {
+    "p": 0.5793,
+    "se": 0.004936714595761031
+   },
+   "payouts_received": {
+    "mean": 2.4281,
+    "se": 0.03144235839103229
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.6855,
+    "se": 0.004643164330497037
+   },
+   "days_to_first_payout_mean": 131.95149318142586,
+   "days_to_first_payout_median": 126.0,
+   "p_exhausted": {
+    "p": 0.0057,
+    "se": 0.0007528286657666537
+   },
+   "active_end": {
+    "mean": 0.9791,
+    "se": 0.0014305675979712515
+   },
+   "cost_per_paid_payout": 284.26547506280633,
+   "checkpoints": {
+    "63": {
+     "net_mean": -199.095,
+     "net_se": 2.7880518145816584,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0811,
+     "p_first_payout": 0.0911
+    },
+    "126": {
+     "net_mean": -95.46,
+     "net_se": 7.092094621521351,
+     "net_median": -300.0,
+     "net_p10": -600.0,
+     "p_positive": 0.2276,
+     "p_first_payout": 0.2902
+    },
+    "252": {
+     "net_mean": 162.6375,
+     "net_se": 12.395215800737384,
+     "net_median": -300.0,
+     "net_p10": -900.0,
+     "p_positive": 0.4025,
+     "p_first_payout": 0.5793
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.1855916548951429
+   ],
+   "p_eval_pass_per_attempt": 0.1855916548951429,
+   "scenario": {
+    "product": "SYN-intraday_trailing_no_lock",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.50%_funded0.50%",
+     "eval_risk": 0.005,
+     "funded_risk": 0.005,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "intraday_trailing_no_lock"
+  },
+  {
+   "product": "SYN-intraday_trailing_no_lock",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval0.50%_funded0.50%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": -226.4915625,
+    "se": 10.383748664610248
+   },
+   "net_median": -600.0,
+   "net_p10": -1050.0,
+   "net_p90": 1173.75,
+   "p_net_positive": {
+    "p": 0.2661,
+    "se": 0.004419171754978527
+   },
+   "fees": {
+    "mean": 763.62,
+    "se": 2.2010529351658814
+   },
+   "received": {
+    "mean": 537.1284375,
+    "se": 9.4580589139767
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 5.0908,
+    "se": 0.014673686234439208
+   },
+   "p_first_payout": {
+    "p": 0.3878,
+    "se": 0.00487248560798285
+   },
+   "payouts_received": {
+    "mean": 1.1252,
+    "se": 0.01943837135739779
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.5362,
+    "se": 0.0049868783823149325
+   },
+   "days_to_first_payout_mean": 140.06240330067044,
+   "days_to_first_payout_median": 137.0,
+   "p_exhausted": {
+    "p": 0.0156,
+    "se": 0.001239219108955313
+   },
+   "active_end": {
+    "mean": 0.9685,
+    "se": 0.0017467341263085238
+   },
+   "cost_per_paid_payout": 678.6526839672947,
+   "checkpoints": {
+    "63": {
+     "net_mean": -240.9110625,
+     "net_se": 2.367239752725851,
+     "net_median": -300.0,
+     "net_p10": -450.0,
+     "p_positive": 0.0454,
+     "p_first_payout": 0.0456
+    },
+    "126": {
+     "net_mean": -254.47575,
+     "net_se": 5.860909645978096,
+     "net_median": -450.0,
+     "net_p10": -600.0,
+     "p_positive": 0.1473,
+     "p_first_payout": 0.1704
+    },
+    "252": {
+     "net_mean": -226.4915625,
+     "net_se": 10.383748664610248,
+     "net_median": -600.0,
+     "net_p10": -1050.0,
+     "p_positive": 0.2661,
+     "p_first_payout": 0.3878
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.12188654042586627
+   ],
+   "p_eval_pass_per_attempt": 0.12188654042586627,
+   "scenario": {
+    "product": "SYN-intraday_trailing_no_lock",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval0.50%_funded0.50%",
+     "eval_risk": 0.005,
+     "funded_risk": 0.005,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "intraday_trailing_no_lock"
+  },
+  {
+   "product": "SYN-intraday_trailing_no_lock",
+   "trades": "Z0_gross_zero_alpha",
+   "risk": "eval1.00%_funded1.00%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": 0.0,
+   "net": {
+    "mean": 590.3807880190122,
+    "se": 19.74243316427355
+   },
+   "net_median": 61.574936162545896,
+   "net_p10": -1200.0,
+   "net_p90": 3450.0,
+   "p_net_positive": {
+    "p": 0.5036,
+    "se": 0.00499987039832034
+   },
+   "fees": {
+    "mean": 1871.19,
+    "se": 4.825523490534034
+   },
+   "received": {
+    "mean": 2461.570788019012,
+    "se": 21.436320291560474
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 12.4746,
+    "se": 0.03217015660356023
+   },
+   "p_first_payout": {
+    "p": 0.7751,
+    "se": 0.0041751645476555774
+   },
+   "payouts_received": {
+    "mean": 3.5418,
+    "se": 0.02929080181741549
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.9043,
+    "se": 0.0029417938404993644
+   },
+   "days_to_first_payout_mean": 62.611275964391695,
+   "days_to_first_payout_median": 56.0,
+   "p_exhausted": {
+    "p": 0.3338,
+    "se": 0.004715692526024147
+   },
+   "active_end": {
+    "mean": 0.63,
+    "se": 0.004828284502090086
+   },
+   "cost_per_paid_payout": 528.3161104523124,
+   "checkpoints": {
+    "63": {
+     "net_mean": -82.01860543669518,
+     "net_se": 9.18217905904249,
+     "net_median": -450.0,
+     "net_p10": -900.0,
+     "p_positive": 0.3101,
+     "p_first_payout": 0.4465
+    },
+    "126": {
+     "net_mean": 196.56010262988104,
+     "net_se": 13.814227912702764,
+     "net_median": -150.0,
+     "net_p10": -1200.0,
+     "p_positive": 0.4566,
+     "p_first_payout": 0.7308
+    },
+    "252": {
+     "net_mean": 590.3807880190122,
+     "net_se": 19.74243316427355,
+     "net_median": 61.574936162545896,
+     "net_p10": -1200.0,
+     "p_positive": 0.5036,
+     "p_first_payout": 0.7751
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.2375627274622032
+   ],
+   "p_eval_pass_per_attempt": 0.2375627274622032,
+   "scenario": {
+    "product": "SYN-intraday_trailing_no_lock",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0_gross_zero_alpha",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval1.00%_funded1.00%",
+     "eval_risk": 0.01,
+     "funded_risk": 0.01,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "intraday_trailing_no_lock"
+  },
+  {
+   "product": "SYN-intraday_trailing_no_lock",
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "risk": "eval1.00%_funded1.00%",
+   "payout_policy": "earliest_max",
+   "business": "budget",
+   "n_paths": 10000,
+   "seed": 20261014,
+   "currency": "USD",
+   "expectancy_r": -0.025,
+   "net": {
+    "mean": -200.51224110169758,
+    "se": 15.291338979117173
+   },
+   "net_median": -1200.0,
+   "net_p10": -1256.25,
+   "net_p90": 2002.1691180235448,
+   "p_net_positive": {
+    "p": 0.3135,
+    "se": 0.004639156712162244
+   },
+   "fees": {
+    "mean": 1762.965,
+    "se": 5.092868504925377
+   },
+   "received": {
+    "mean": 1562.4527588983026,
+    "se": 17.65515588303161
+   },
+   "refunds": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "purchases": {
+    "mean": 11.7531,
+    "se": 0.03395245669950251
+   },
+   "p_first_payout": {
+    "p": 0.6444,
+    "se": 0.004786947252686204
+   },
+   "payouts_received": {
+    "mean": 2.4185,
+    "se": 0.025715790969568077
+   },
+   "payouts_denied": {
+    "mean": 0.0,
+    "se": 0.0
+   },
+   "p_funded": {
+    "p": 0.8063,
+    "se": 0.003951965460375381
+   },
+   "days_to_first_payout_mean": 67.86762880198634,
+   "days_to_first_payout_median": 62.0,
+   "p_exhausted": {
+    "p": 0.503,
+    "se": 0.004999909999189985
+   },
+   "active_end": {
+    "mean": 0.47,
+    "se": 0.00499124145369916
+   },
+   "cost_per_paid_payout": 728.949762249328,
+   "checkpoints": {
+    "63": {
+     "net_mean": -288.95231064454435,
+     "net_se": 7.839845174399198,
+     "net_median": -600.0,
+     "net_p10": -900.0,
+     "p_positive": 0.2264,
+     "p_first_payout": 0.3334
+    },
+    "126": {
+     "net_mean": -254.57189941977632,
+     "net_se": 11.593494730813234,
+     "net_median": -699.9226727484172,
+     "net_p10": -1200.0,
+     "p_positive": 0.3224,
+     "p_first_payout": 0.5963
+    },
+    "252": {
+     "net_mean": -200.51224110169758,
+     "net_se": 15.291338979117173,
+     "net_median": -1200.0,
+     "net_p10": -1256.25,
+     "p_positive": 0.3135,
+     "p_first_payout": 0.6444
+    }
+   },
+   "p_pass_per_attempt_stage": [
+    0.1744390841565204
+   ],
+   "p_eval_pass_per_attempt": 0.1744390841565204,
+   "scenario": {
+    "product": "SYN-intraday_trailing_no_lock",
+    "category": "one_step",
+    "firm": "synthetic",
+    "size": 50000,
+    "fee": 150.0,
+    "trades": "Z0c_zero_alpha_wide_cost",
+    "trade_evidence": "SYNTHETIC",
+    "risk": {
+     "name": "eval1.00%_funded1.00%",
+     "eval_risk": 0.01,
+     "funded_risk": 0.01,
+     "mode": "fixed",
+     "buffer_frac": 0.25,
+     "cap_to_target": false,
+     "loss_streak": null,
+     "payout_preserve_mult": 1.0,
+     "post_payout_mult": 1.0,
+     "daily_stop_r": null,
+     "daily_lock_dll_frac": 0.8
+    },
+    "payout": {
+     "name": "earliest_max",
+     "threshold": 0.0,
+     "fraction": 1.0,
+     "stop_while_pending": true,
+     "retire_after": null,
+     "keep_room": 0.25
+    },
+    "business": {
+     "name": "budget",
+     "budget": 1324.6507222353775,
+     "slots": 1,
+     "max_purchases": null,
+     "reinvest": true,
+     "stop_below_cash": 0.0,
+     "correlation": 1.0,
+     "payout_denial_prob": 0.0,
+     "payout_delay_days": 0,
+     "horizon_days": 252
+    }
+   },
+   "variant": "intraday_trailing_no_lock"
+  }
+ ]
+}

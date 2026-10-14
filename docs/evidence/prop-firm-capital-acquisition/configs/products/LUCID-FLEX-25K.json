@@ -1,0 +1,74 @@
+{
+ "size": 25000,
+ "currency": "USD",
+ "fee": 0.0,
+ "checked_on": "2026-10-14",
+ "sources": [
+  "https://support.lucidtrading.com/ (help centre collections LucidPro / LucidFlex / LucidDaily / LucidDirect)"
+ ],
+ "rule_status": {
+  "price": "UNKNOWN",
+  "reset_fee": "UNKNOWN",
+  "rules": "VERIFIED",
+  "payout_processing_days": "ASSUMED"
+ },
+ "notes": [
+  "PRICE UNKNOWN: fee set to 0; the result is the break-even (maximum economic) fee"
+ ],
+ "unmodelled": [
+  "inactivity deletion after 30 days without $1 P&L",
+  "live review after the payout cap",
+  "household cap 10 accounts / 5 funded"
+ ],
+ "id": "LUCID-FLEX-25K",
+ "firm": "Lucid Trading",
+ "name": "LucidFlex (no DLL)",
+ "category": "one_step",
+ "evaluation": [
+  {
+   "target": 1250,
+   "dd": 1000,
+   "dd_type": "eod_trailing",
+   "dd_lock": 100.0,
+   "enforcement": "realtime",
+   "dll": null,
+   "dll_type": "none",
+   "consistency": 0.5,
+   "min_days": 0,
+   "max_days": null
+  }
+ ],
+ "funded": {
+  "target": null,
+  "dd": 1000,
+  "dd_type": "eod_trailing",
+  "dd_lock": 100.0,
+  "enforcement": "realtime",
+  "dll": null,
+  "dll_type": "none",
+  "consistency": null,
+  "min_days": 0,
+  "max_days": null
+ },
+ "payout": {
+  "first_min_days": 1,
+  "cycle_days": 1,
+  "min_qualifying_days": 5,
+  "qualifying_min_profit": 100.0,
+  "min_amount": 500.0,
+  "max_amounts": [
+   1000.0
+  ],
+  "max_pct": 0.5,
+  "splits": [
+   0.9
+  ],
+  "max_payouts": 5,
+  "cycle_min_profits": [
+   0.01
+  ],
+  "post_payout": "locks_at_offset",
+  "post_payout_offset": 100.0,
+  "processing_days": 2
+ }
+}

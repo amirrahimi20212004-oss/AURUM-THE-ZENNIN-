@@ -1,0 +1,933 @@
+{
+ "E11_portfolio": [
+  {
+   "portfolio": "1S10K_x1_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 1000
+    }
+   ],
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "coupling": "independent",
+   "budget_gbp": 1000,
+   "net_mean": 248.587404,
+   "net_se": 7.426625309887084,
+   "net_median": 14.370000000000005,
+   "net_p10": -400.32000000000005,
+   "p_net_pos": 0.5072,
+   "p_any_first_payout": 0.5988,
+   "p_all_budgets_exhausted": 0.0,
+   "fees_mean": 304.530096,
+   "checkpoints": {
+    "63": {
+     "mean": -60.739460250000015,
+     "median": -133.44
+    },
+    "126": {
+     "mean": 30.64970924999999,
+     "median": -133.44
+    },
+    "252": {
+     "mean": 248.587404,
+     "median": 14.370000000000005
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K_x1_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 1000
+    }
+   ],
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "coupling": "comonotone",
+   "budget_gbp": 1000,
+   "net_mean": 248.587404,
+   "net_se": 7.426625309887084,
+   "net_median": 14.370000000000005,
+   "net_p10": -400.32000000000005,
+   "p_net_pos": 0.5072,
+   "p_any_first_payout": 0.5988,
+   "p_all_budgets_exhausted": 0.0,
+   "fees_mean": 304.530096,
+   "checkpoints": {
+    "63": {
+     "mean": -60.739460250000015,
+     "median": -133.44
+    },
+    "126": {
+     "mean": 30.64970924999998,
+     "median": -133.44
+    },
+    "252": {
+     "mean": 248.587404,
+     "median": 14.370000000000005
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K_x1_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 1000
+    }
+   ],
+   "trades": "S1_ORB30_EOD_full",
+   "coupling": "independent",
+   "budget_gbp": 1000,
+   "net_mean": 358.6963870345549,
+   "net_se": 8.345961982275085,
+   "net_median": 194.75994861103246,
+   "net_p10": -400.32000000000005,
+   "p_net_pos": 0.5367,
+   "p_any_first_payout": 0.5415,
+   "p_all_budgets_exhausted": 0.0,
+   "fees_mean": 266.032656,
+   "checkpoints": {
+    "63": {
+     "mean": -46.59076666785115,
+     "median": -66.72
+    },
+    "126": {
+     "mean": 70.48072823181741,
+     "median": -133.44
+    },
+    "252": {
+     "mean": 358.6963870345549,
+     "median": 194.75994861103246
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K_x1_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 1000
+    }
+   ],
+   "trades": "S1_ORB30_EOD_full",
+   "coupling": "comonotone",
+   "budget_gbp": 1000,
+   "net_mean": 358.69638703455485,
+   "net_se": 8.345961982275085,
+   "net_median": 194.75994861103246,
+   "net_p10": -400.32000000000005,
+   "p_net_pos": 0.5367,
+   "p_any_first_payout": 0.5415,
+   "p_all_budgets_exhausted": 0.0,
+   "fees_mean": 266.03265600000003,
+   "checkpoints": {
+    "63": {
+     "mean": -46.59076666785115,
+     "median": -66.72
+    },
+    "126": {
+     "mean": 70.48072823181741,
+     "median": -133.44
+    },
+    "252": {
+     "mean": 358.69638703455485,
+     "median": 194.75994861103246
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K+2S10K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FTMO-2STEP-GBP-10K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "coupling": "independent",
+   "budget_gbp": 1000,
+   "net_mean": 248.6091645,
+   "net_se": 8.967783125125163,
+   "net_median": 32.78999999999985,
+   "net_p10": -642.73,
+   "p_net_pos": 0.5157,
+   "p_any_first_payout": 0.7374,
+   "p_all_budgets_exhausted": 0.0001,
+   "fees_mean": 548.4173470000001,
+   "checkpoints": {
+    "63": {
+     "mean": -156.76194125,
+     "median": -208.61
+    },
+    "126": {
+     "mean": -51.98908974999999,
+     "median": -275.33
+    },
+    "252": {
+     "mean": 248.6091645,
+     "median": 32.78999999999985
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K+2S10K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FTMO-2STEP-GBP-10K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "coupling": "comonotone",
+   "budget_gbp": 1000,
+   "net_mean": 248.60916449999996,
+   "net_se": 12.353401717803392,
+   "net_median": -213.9525,
+   "net_p10": -776.1700000000001,
+   "p_net_pos": 0.4267,
+   "p_any_first_payout": 0.6037,
+   "p_all_budgets_exhausted": 0.0034,
+   "fees_mean": 548.4173470000001,
+   "checkpoints": {
+    "63": {
+     "mean": -156.76194125,
+     "median": -208.61
+    },
+    "126": {
+     "mean": -51.98908975,
+     "median": -283.78
+    },
+    "252": {
+     "mean": 248.60916449999996,
+     "median": -213.9525
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K+2S10K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FTMO-2STEP-GBP-10K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "S1_ORB30_EOD_full",
+   "coupling": "independent",
+   "budget_gbp": 1000,
+   "net_mean": 751.7061492264864,
+   "net_se": 12.013265271785135,
+   "net_median": 484.06637970632346,
+   "net_p10": -559.11,
+   "p_net_pos": 0.6905,
+   "p_any_first_payout": 0.8076,
+   "p_all_budgets_exhausted": 0.0,
+   "fees_mean": 481.158422,
+   "checkpoints": {
+    "63": {
+     "mean": -114.20748652393357,
+     "median": -208.61
+    },
+    "126": {
+     "mean": 121.9562299262315,
+     "median": -208.61
+    },
+    "252": {
+     "mean": 751.7061492264864,
+     "median": 484.06637970632346
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K+2S10K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FTMO-2STEP-GBP-10K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "S1_ORB30_EOD_full",
+   "coupling": "comonotone",
+   "budget_gbp": 1000,
+   "net_mean": 751.7061492264863,
+   "net_se": 16.920860937219942,
+   "net_median": 218.0209667273213,
+   "net_p10": -701.0,
+   "p_net_pos": 0.5327,
+   "p_any_first_payout": 0.5812,
+   "p_all_budgets_exhausted": 0.0004,
+   "fees_mean": 481.1584220000001,
+   "checkpoints": {
+    "63": {
+     "mean": -114.20748652393354,
+     "median": -208.61
+    },
+    "126": {
+     "mean": 121.9562299262315,
+     "median": -208.61
+    },
+    "252": {
+     "mean": 751.7061492264863,
+     "median": 218.0209667273213
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K+IN4K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FTMO-INSTANT-GBP-4K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "coupling": "independent",
+   "budget_gbp": 1000,
+   "net_mean": 322.1303010000001,
+   "net_se": 8.530921910508985,
+   "net_median": 172.68000000000018,
+   "net_p10": -662.2004999999998,
+   "p_net_pos": 0.5859,
+   "p_any_first_payout": 0.9677,
+   "p_all_budgets_exhausted": 0.0063,
+   "fees_mean": 1080.6810240000002,
+   "checkpoints": {
+    "63": {
+     "mean": -133.87076475,
+     "median": -185.70000000000002
+    },
+    "126": {
+     "mean": 9.458304750000035,
+     "median": -94.49999999999994
+    },
+    "252": {
+     "mean": 322.1303010000001,
+     "median": 172.68000000000018
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K+IN4K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FTMO-INSTANT-GBP-4K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "coupling": "comonotone",
+   "budget_gbp": 1000,
+   "net_mean": 322.130301,
+   "net_se": 11.5796270739287,
+   "net_median": 39.23250000000024,
+   "net_p10": -828.5400000000001,
+   "p_net_pos": 0.5102,
+   "p_any_first_payout": 0.921,
+   "p_all_budgets_exhausted": 0.0245,
+   "fees_mean": 1080.681024,
+   "checkpoints": {
+    "63": {
+     "mean": -133.87076475,
+     "median": -192.44999999999996
+    },
+    "126": {
+     "mean": 9.458304750000034,
+     "median": -139.00499999999985
+    },
+    "252": {
+     "mean": 322.130301,
+     "median": 39.23250000000024
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K+IN4K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FTMO-INSTANT-GBP-4K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "S1_ORB30_EOD_full",
+   "coupling": "independent",
+   "budget_gbp": 1000,
+   "net_mean": 107.97895517588243,
+   "net_se": 8.71139282451597,
+   "net_median": -86.82000000000005,
+   "net_p10": -761.82,
+   "p_net_pos": 0.4477,
+   "p_any_first_payout": 0.8212,
+   "p_all_budgets_exhausted": 0.0032,
+   "fees_mean": 811.2004260000001,
+   "checkpoints": {
+    "63": {
+     "mean": -230.70002382570925,
+     "median": -276.18
+    },
+    "126": {
+     "mean": -146.15935509507145,
+     "median": -291.66
+    },
+    "252": {
+     "mean": 107.97895517588243,
+     "median": -86.82000000000005
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K+IN4K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FTMO-INSTANT-GBP-4K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "S1_ORB30_EOD_full",
+   "coupling": "comonotone",
+   "budget_gbp": 1000,
+   "net_mean": 107.97895517588249,
+   "net_se": 10.791439735943698,
+   "net_median": -233.46005138896757,
+   "net_p10": -844.0200000000001,
+   "p_net_pos": 0.4524,
+   "p_any_first_payout": 0.6786,
+   "p_all_budgets_exhausted": 0.0038,
+   "fees_mean": 811.2004260000001,
+   "checkpoints": {
+    "63": {
+     "mean": -230.70002382570925,
+     "median": -276.18
+    },
+    "126": {
+     "mean": -146.15935509507148,
+     "median": -358.38
+    },
+    "252": {
+     "mean": 107.97895517588249,
+     "median": -233.46005138896757
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K+2S10K+IN4K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 334
+    },
+    {
+     "product": "FTMO-2STEP-GBP-10K",
+     "budget_gbp": 333
+    },
+    {
+     "product": "FTMO-INSTANT-GBP-4K",
+     "budget_gbp": 333
+    }
+   ],
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "coupling": "independent",
+   "budget_gbp": 1000,
+   "net_mean": 339.61029350000007,
+   "net_se": 9.591568810448532,
+   "net_median": 148.76625000000007,
+   "net_p10": -754.507,
+   "p_net_pos": 0.5669,
+   "p_any_first_payout": 0.9543,
+   "p_all_budgets_exhausted": 0.0099,
+   "fees_mean": 1169.268684,
+   "checkpoints": {
+    "63": {
+     "mean": -220.12363774999994,
+     "median": -274.37
+    },
+    "126": {
+     "mean": -58.898257749999956,
+     "median": -189.25499999999997
+    },
+    "252": {
+     "mean": 339.61029350000007,
+     "median": 148.76625000000007
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K+2S10K+IN4K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 334
+    },
+    {
+     "product": "FTMO-2STEP-GBP-10K",
+     "budget_gbp": 333
+    },
+    {
+     "product": "FTMO-INSTANT-GBP-4K",
+     "budget_gbp": 333
+    }
+   ],
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "coupling": "comonotone",
+   "budget_gbp": 1000,
+   "net_mean": 339.61029349999995,
+   "net_se": 15.982889415649593,
+   "net_median": -296.66249999999985,
+   "net_p10": -919.76,
+   "p_net_pos": 0.4341,
+   "p_any_first_payout": 0.8202,
+   "p_all_budgets_exhausted": 0.0854,
+   "fees_mean": 1169.268684,
+   "checkpoints": {
+    "63": {
+     "mean": -220.12363775,
+     "median": -284.63
+    },
+    "126": {
+     "mean": -58.89825774999996,
+     "median": -288.77874999999995
+    },
+    "252": {
+     "mean": 339.61029349999995,
+     "median": -296.66249999999985
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K+2S10K+IN4K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 334
+    },
+    {
+     "product": "FTMO-2STEP-GBP-10K",
+     "budget_gbp": 333
+    },
+    {
+     "product": "FTMO-INSTANT-GBP-4K",
+     "budget_gbp": 333
+    }
+   ],
+   "trades": "S1_ORB30_EOD_full",
+   "coupling": "independent",
+   "budget_gbp": 1000,
+   "net_mean": 573.244945615217,
+   "net_se": 12.044878043263727,
+   "net_median": 325.3978683873917,
+   "net_p10": -769.4200000000001,
+   "p_net_pos": 0.6079,
+   "p_any_first_payout": 0.8992,
+   "p_all_budgets_exhausted": 0.0042,
+   "fees_mean": 890.621553,
+   "checkpoints": {
+    "63": {
+     "mean": -286.5514414375642,
+     "median": -359.8
+    },
+    "126": {
+     "mean": -52.76609164347504,
+     "median": -284.63
+    },
+    "252": {
+     "mean": 573.244945615217,
+     "median": 325.3978683873917
+    }
+   }
+  },
+  {
+   "portfolio": "1S10K+2S10K+IN4K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 334
+    },
+    {
+     "product": "FTMO-2STEP-GBP-10K",
+     "budget_gbp": 333
+    },
+    {
+     "product": "FTMO-INSTANT-GBP-4K",
+     "budget_gbp": 333
+    }
+   ],
+   "trades": "S1_ORB30_EOD_full",
+   "coupling": "comonotone",
+   "budget_gbp": 1000,
+   "net_mean": 573.244945615217,
+   "net_se": 18.691336865697576,
+   "net_median": -86.91146048235339,
+   "net_p10": -935.24,
+   "p_net_pos": 0.4836,
+   "p_any_first_payout": 0.7488,
+   "p_all_budgets_exhausted": 0.0202,
+   "fees_mean": 890.621553,
+   "checkpoints": {
+    "63": {
+     "mean": -286.5514414375643,
+     "median": -374.43
+    },
+    "126": {
+     "mean": -52.766091643475086,
+     "median": -436.57342190334475
+    },
+    "252": {
+     "mean": 573.244945615217,
+     "median": -86.91146048235339
+    }
+   }
+  },
+  {
+   "portfolio": "1S20K+FNDIRECT50K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-20K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FN-DIRECT-50K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "coupling": "independent",
+   "budget_gbp": 1000,
+   "net_mean": 333.39295472917405,
+   "net_se": 15.67984806290185,
+   "net_median": -515.193577046836,
+   "net_p10": -764.9371791204862,
+   "p_net_pos": 0.4079,
+   "p_any_first_payout": 0.5748,
+   "p_all_budgets_exhausted": 0.431,
+   "fees_mean": 940.1108122309618,
+   "checkpoints": {
+    "63": {
+     "mean": -414.16720931766184,
+     "median": -596.8571791204863
+    },
+    "126": {
+     "mean": -74.12526806417591,
+     "median": -550.5485895602432
+    },
+    "252": {
+     "mean": 333.39295472917405,
+     "median": -515.193577046836
+    }
+   }
+  },
+  {
+   "portfolio": "1S20K+FNDIRECT50K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-20K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FN-DIRECT-50K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "coupling": "comonotone",
+   "budget_gbp": 1000,
+   "net_mean": 333.3929547291742,
+   "net_se": 21.852952023116647,
+   "net_median": -764.9371791204862,
+   "net_p10": -764.9371791204862,
+   "p_net_pos": 0.274,
+   "p_any_first_payout": 0.3599,
+   "p_all_budgets_exhausted": 0.6297,
+   "fees_mean": 940.1108122309618,
+   "checkpoints": {
+    "63": {
+     "mean": -414.1672093176619,
+     "median": -596.8571791204863
+    },
+    "126": {
+     "mean": -74.12526806417601,
+     "median": -764.9371791204862
+    },
+    "252": {
+     "mean": 333.3929547291742,
+     "median": -764.9371791204862
+    }
+   }
+  },
+  {
+   "portfolio": "1S20K+FNDIRECT50K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-20K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FN-DIRECT-50K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "S1_ORB30_EOD_full",
+   "coupling": "independent",
+   "budget_gbp": 1000,
+   "net_mean": 347.02234002100414,
+   "net_se": 15.754026006883286,
+   "net_median": -217.8322325784962,
+   "net_p10": -764.9371791204862,
+   "p_net_pos": 0.4717,
+   "p_any_first_payout": 0.5218,
+   "p_all_budgets_exhausted": 0.3343,
+   "fees_mean": 793.4312227810155,
+   "checkpoints": {
+    "63": {
+     "mean": -416.9587925945785,
+     "median": -550.5485895602432
+    },
+    "126": {
+     "mean": -125.89635880933902,
+     "median": -550.5485895602432
+    },
+    "252": {
+     "mean": 347.02234002100414,
+     "median": -217.8322325784962
+    }
+   }
+  },
+  {
+   "portfolio": "1S20K+FNDIRECT50K_gbp1000",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-20K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FN-DIRECT-50K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "S1_ORB30_EOD_full",
+   "coupling": "comonotone",
+   "budget_gbp": 1000,
+   "net_mean": 347.02234002100414,
+   "net_se": 19.528100751181984,
+   "net_median": -764.9371791204862,
+   "net_p10": -764.9371791204862,
+   "p_net_pos": 0.3397,
+   "p_any_first_payout": 0.3591,
+   "p_all_budgets_exhausted": 0.5102,
+   "fees_mean": 793.4312227810153,
+   "checkpoints": {
+    "63": {
+     "mean": -416.9587925945785,
+     "median": -550.5485895602432
+    },
+    "126": {
+     "mean": -125.89635880933912,
+     "median": -764.9371791204862
+    },
+    "252": {
+     "mean": 347.02234002100414,
+     "median": -764.9371791204862
+    }
+   }
+  },
+  {
+   "portfolio": "1S70K+1S10K+2S10K_gbp2500",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-70K",
+     "budget_gbp": 1500
+    },
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FTMO-2STEP-GBP-10K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "coupling": "independent",
+   "budget_gbp": 2500,
+   "net_mean": 2125.2135392500004,
+   "net_se": 49.37723700815571,
+   "net_median": 1.9350000000009402,
+   "net_p10": -1815.0399999999997,
+   "p_net_pos": 0.5002,
+   "p_any_first_payout": 0.8588,
+   "p_all_budgets_exhausted": 0.0002,
+   "fees_mean": 1957.7374409999995,
+   "checkpoints": {
+    "63": {
+     "mean": -498.2263609999998,
+     "median": -984.81
+    },
+    "126": {
+     "mean": 371.75017200000025,
+     "median": -940.3074999999999
+    },
+    "252": {
+     "mean": 2125.2135392500004,
+     "median": 1.9350000000009402
+    }
+   }
+  },
+  {
+   "portfolio": "1S70K+1S10K+2S10K_gbp2500",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-70K",
+     "budget_gbp": 1500
+    },
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FTMO-2STEP-GBP-10K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "Z0c_zero_alpha_wide_cost",
+   "coupling": "comonotone",
+   "budget_gbp": 2500,
+   "net_mean": 2125.2135392500004,
+   "net_se": 60.83385739648409,
+   "net_median": -1478.3324999999998,
+   "net_p10": -2040.5499999999997,
+   "p_net_pos": 0.4311,
+   "p_any_first_payout": 0.6041,
+   "p_all_budgets_exhausted": 0.003,
+   "fees_mean": 1957.7374409999995,
+   "checkpoints": {
+    "63": {
+     "mean": -498.2263609999998,
+     "median": -984.81
+    },
+    "126": {
+     "mean": 371.75017200000025,
+     "median": -1193.4199999999998
+    },
+    "252": {
+     "mean": 2125.2135392500004,
+     "median": -1478.3324999999998
+    }
+   }
+  },
+  {
+   "portfolio": "1S70K+1S10K+2S10K_gbp2500",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-70K",
+     "budget_gbp": 1500
+    },
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FTMO-2STEP-GBP-10K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "S1_ORB30_EOD_full",
+   "coupling": "independent",
+   "budget_gbp": 2500,
+   "net_mean": 3340.3096729974227,
+   "net_se": 57.08841428560086,
+   "net_median": 1160.8242404464831,
+   "net_p10": -1658.5633754107544,
+   "p_net_pos": 0.6132,
+   "p_any_first_payout": 0.8982,
+   "p_all_budgets_exhausted": 0.0,
+   "fees_mean": 1785.1135160000001,
+   "checkpoints": {
+    "63": {
+     "mean": -365.5854671988915,
+     "median": -705.24
+    },
+    "126": {
+     "mean": 777.2698829727046,
+     "median": -705.24
+    },
+    "252": {
+     "mean": 3340.3096729974227,
+     "median": 1160.8242404464831
+    }
+   }
+  },
+  {
+   "portfolio": "1S70K+1S10K+2S10K_gbp2500",
+   "legs": [
+    {
+     "product": "FTMO-1STEP-GBP-70K",
+     "budget_gbp": 1500
+    },
+    {
+     "product": "FTMO-1STEP-GBP-10K",
+     "budget_gbp": 500
+    },
+    {
+     "product": "FTMO-2STEP-GBP-10K",
+     "budget_gbp": 500
+    }
+   ],
+   "trades": "S1_ORB30_EOD_full",
+   "coupling": "comonotone",
+   "budget_gbp": 2500,
+   "net_mean": 3340.309672997422,
+   "net_se": 72.528647339797,
+   "net_median": -1046.3590332726785,
+   "net_p10": -1965.3799999999999,
+   "p_net_pos": 0.4614,
+   "p_any_first_payout": 0.5813,
+   "p_all_budgets_exhausted": 0.0004,
+   "fees_mean": 1785.1135160000001,
+   "checkpoints": {
+    "63": {
+     "mean": -365.5854671988914,
+     "median": -705.24
+    },
+    "126": {
+     "mean": 777.2698829727044,
+     "median": -1051.53
+    },
+    "252": {
+     "mean": 3340.309672997422,
+     "median": -1046.3590332726785
+    }
+   }
+  }
+ ],
+ "note": "GBP; USD legs converted at GBPUSD 1.3246507222353776"
+}

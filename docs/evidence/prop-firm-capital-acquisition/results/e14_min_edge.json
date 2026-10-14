@@ -1,0 +1,1060 @@
+{
+ "E14_minimum_edge": [
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-25K",
+   "category": "one_step",
+   "fee": 145.0,
+   "size": 25000.0,
+   "min_net_edge_r": 0.05874023437499999,
+   "bracket": [
+    0.058300781249999996,
+    0.059179687499999994
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.083740234375,
+   "win_rate_needed_at_1to1": 0.5418701171875,
+   "win_rate_needed_at_2to1": 0.3612467447916667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-50K",
+   "category": "one_step",
+   "fee": 209.0,
+   "size": 50000.0,
+   "min_net_edge_r": 0.04116210937499999,
+   "bracket": [
+    0.040722656249999996,
+    0.041601562499999994
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.066162109375,
+   "win_rate_needed_at_1to1": 0.5330810546875,
+   "win_rate_needed_at_2to1": 0.3553873697916667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-100K",
+   "category": "one_step",
+   "fee": 356.0,
+   "size": 100000.0,
+   "min_net_edge_r": 0.054345703125000006,
+   "bracket": [
+    0.05390625,
+    0.05478515625
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.079345703125,
+   "win_rate_needed_at_1to1": 0.5396728515625,
+   "win_rate_needed_at_2to1": 0.3597819010416667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "MFF-RAPID-INTRADAY-DRAWDOWN-VARIANT-150K",
+   "category": "one_step",
+   "fee": 463.0,
+   "size": 150000.0,
+   "min_net_edge_r": 0.040283203125,
+   "bracket": [
+    0.03984375,
+    0.040722656249999996
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.065283203125,
+   "win_rate_needed_at_1to1": 0.5326416015625,
+   "win_rate_needed_at_2to1": 0.3550944010416666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "MFF-RAPID-EOD-DRAWDOWN-VARIANT-25K",
+   "category": "one_step",
+   "fee": 145.0,
+   "size": 25000.0,
+   "min_net_edge_r": 0.056103515625,
+   "bracket": [
+    0.0556640625,
+    0.05654296875
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.08110351562500001,
+   "win_rate_needed_at_1to1": 0.5405517578125,
+   "win_rate_needed_at_2to1": 0.36036783854166665,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "MFF-RAPID-EOD-DRAWDOWN-VARIANT-50K",
+   "category": "one_step",
+   "fee": 225.0,
+   "size": 50000.0,
+   "min_net_edge_r": 0.04116210937499999,
+   "bracket": [
+    0.040722656249999996,
+    0.041601562499999994
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.066162109375,
+   "win_rate_needed_at_1to1": 0.5330810546875,
+   "win_rate_needed_at_2to1": 0.3553873697916667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "MFF-PRO-50K",
+   "category": "one_step",
+   "fee": 265.0,
+   "size": 50000.0,
+   "min_net_edge_r": 0.054345703125000006,
+   "bracket": [
+    0.05390625,
+    0.05478515625
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.079345703125,
+   "win_rate_needed_at_1to1": 0.5396728515625,
+   "win_rate_needed_at_2to1": 0.3597819010416667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "MFF-PRO-100K",
+   "category": "one_step",
+   "fee": 401.0,
+   "size": 100000.0,
+   "min_net_edge_r": 0.062255859375,
+   "bracket": [
+    0.06181640625,
+    0.0626953125
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.087255859375,
+   "win_rate_needed_at_1to1": 0.5436279296875,
+   "win_rate_needed_at_2to1": 0.3624186197916666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "MFF-PRO-150K",
+   "category": "one_step",
+   "fee": 557.0,
+   "size": 150000.0,
+   "min_net_edge_r": 0.05258789062500001,
+   "bracket": [
+    0.052148437500000006,
+    0.053027343750000004
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.07758789062500002,
+   "win_rate_needed_at_1to1": 0.5387939453125,
+   "win_rate_needed_at_2to1": 0.3591959635416666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "MFF-BUILDER-25K",
+   "category": "one_step",
+   "fee": 105.0,
+   "size": 25000.0,
+   "min_net_edge_r": 0.046435546875,
+   "bracket": [
+    0.04599609375,
+    0.046875
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.071435546875,
+   "win_rate_needed_at_1to1": 0.5357177734375,
+   "win_rate_needed_at_2to1": 0.35714518229166664,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "MFF-BUILDER-50K",
+   "category": "one_step",
+   "fee": 153.0,
+   "size": 50000.0,
+   "min_net_edge_r": 0.032373046875000006,
+   "bracket": [
+    0.03193359375,
+    0.0328125
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.05737304687500001,
+   "win_rate_needed_at_1to1": 0.5286865234375,
+   "win_rate_needed_at_2to1": 0.3524576822916667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "MFF-BUILDER-100K",
+   "category": "one_step",
+   "fee": 282.0,
+   "size": 100000.0,
+   "min_net_edge_r": 0.054345703125000006,
+   "bracket": [
+    0.05390625,
+    0.05478515625
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.079345703125,
+   "win_rate_needed_at_1to1": 0.5396728515625,
+   "win_rate_needed_at_2to1": 0.3597819010416667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "MFF-BUILDER-150K",
+   "category": "one_step",
+   "fee": 398.0,
+   "size": 150000.0,
+   "min_net_edge_r": 0.045556640625000006,
+   "bracket": [
+    0.0451171875,
+    0.04599609375
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.070556640625,
+   "win_rate_needed_at_1to1": 0.5352783203125,
+   "win_rate_needed_at_2to1": 0.3568522135416667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "FN-FLEX-50K",
+   "category": "one_step",
+   "fee": 141.99,
+   "size": 50000.0,
+   "min_net_edge_r": 0.299560546875,
+   "bracket": [
+    0.29912109374999996,
+    0.3
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.324560546875,
+   "win_rate_needed_at_1to1": 0.6622802734375,
+   "win_rate_needed_at_2to1": 0.4415201822916666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "FN-FLEX-100K",
+   "category": "one_step",
+   "fee": 273.99,
+   "size": 100000.0,
+   "min_net_edge_r": 0.063134765625,
+   "bracket": [
+    0.0626953125,
+    0.06357421875
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.088134765625,
+   "win_rate_needed_at_1to1": 0.5440673828125,
+   "win_rate_needed_at_2to1": 0.3627115885416667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "FN-FLEX-150K",
+   "category": "one_step",
+   "fee": 490.99,
+   "size": 150000.0,
+   "min_net_edge_r": 0.070166015625,
+   "bracket": [
+    0.06972656249999999,
+    0.07060546874999998
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.09516601562499999,
+   "win_rate_needed_at_1to1": 0.5475830078125,
+   "win_rate_needed_at_2to1": 0.3650553385416666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "FN-RAPID-PRO-25K",
+   "category": "one_step",
+   "fee": 159.98,
+   "size": 25000.0,
+   "min_net_edge_r": 0.049951171875000006,
+   "bracket": [
+    0.04951171875,
+    0.050390625
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.074951171875,
+   "win_rate_needed_at_1to1": 0.5374755859375,
+   "win_rate_needed_at_2to1": 0.3583170572916667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "FN-RAPID-PRO-50K",
+   "category": "one_step",
+   "fee": 299.98,
+   "size": 50000.0,
+   "min_net_edge_r": 0.07631835937499999,
+   "bracket": [
+    0.07587890624999999,
+    0.0767578125
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.101318359375,
+   "win_rate_needed_at_1to1": 0.5506591796875,
+   "win_rate_needed_at_2to1": 0.3671061197916667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "FN-RAPID-PRO-100K",
+   "category": "one_step",
+   "fee": 499.98,
+   "size": 100000.0,
+   "min_net_edge_r": 0.13784179687500003,
+   "bracket": [
+    0.13740234375000002,
+    0.13828125000000002
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.16284179687500003,
+   "win_rate_needed_at_1to1": 0.5814208984375,
+   "win_rate_needed_at_2to1": 0.3876139322916667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "FN-RAPID-DAILY-25K",
+   "category": "one_step",
+   "fee": 159.98,
+   "size": 25000.0,
+   "min_net_edge_r": 0.043798828124999994,
+   "bracket": [
+    0.043359375,
+    0.04423828125
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.06879882812499999,
+   "win_rate_needed_at_1to1": 0.5343994140625,
+   "win_rate_needed_at_2to1": 0.3562662760416666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "FN-RAPID-DAILY-50K",
+   "category": "one_step",
+   "fee": 299.98,
+   "size": 50000.0,
+   "min_net_edge_r": 0.04116210937499999,
+   "bracket": [
+    0.040722656249999996,
+    0.041601562499999994
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.066162109375,
+   "win_rate_needed_at_1to1": 0.5330810546875,
+   "win_rate_needed_at_2to1": 0.3553873697916667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "FN-RAPID-DAILY-100K",
+   "category": "one_step",
+   "fee": 499.98,
+   "size": 100000.0,
+   "min_net_edge_r": 0.064013671875,
+   "bracket": [
+    0.06357421875,
+    0.064453125
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.089013671875,
+   "win_rate_needed_at_1to1": 0.5445068359375,
+   "win_rate_needed_at_2to1": 0.36300455729166664,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "FN-DIRECT-50K",
+   "category": "instant",
+   "fee": 283.99,
+   "size": 50000.0,
+   "min_net_edge_r": -0.019482421875,
+   "bracket": [
+    -0.019921875,
+    -0.01904296875
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.005517578125000002,
+   "win_rate_needed_at_1to1": 0.5027587890625,
+   "win_rate_needed_at_2to1": 0.33517252604166664,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": 0.019482421875
+  },
+  {
+   "product": "TFY-GROWTH-25K",
+   "category": "one_step",
+   "fee": 99.0,
+   "size": 25000.0,
+   "min_net_edge_r": 0.044677734375,
+   "bracket": [
+    0.04423828125,
+    0.0451171875
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.069677734375,
+   "win_rate_needed_at_1to1": 0.5348388671875,
+   "win_rate_needed_at_2to1": 0.3565592447916666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TFY-GROWTH-50K",
+   "category": "one_step",
+   "fee": 145.0,
+   "size": 50000.0,
+   "min_net_edge_r": 0.034130859375,
+   "bracket": [
+    0.03369140625,
+    0.034570312500000006
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.059130859375000004,
+   "win_rate_needed_at_1to1": 0.5295654296875,
+   "win_rate_needed_at_2to1": 0.35304361979166665,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TFY-GROWTH-100K",
+   "category": "one_step",
+   "fee": 255.0,
+   "size": 100000.0,
+   "min_net_edge_r": 0.036767578125000006,
+   "bracket": [
+    0.036328125,
+    0.03720703125
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.06176757812500001,
+   "win_rate_needed_at_1to1": 0.5308837890625,
+   "win_rate_needed_at_2to1": 0.3539225260416667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TFY-GROWTH-150K",
+   "category": "one_step",
+   "fee": 369.0,
+   "size": 150000.0,
+   "min_net_edge_r": 0.038525390625,
+   "bracket": [
+    0.0380859375,
+    0.03896484375
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.06352539062500001,
+   "win_rate_needed_at_1to1": 0.5317626953125,
+   "win_rate_needed_at_2to1": 0.35450846354166665,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TFY-SELECT-FLEX-25K",
+   "category": "one_step",
+   "fee": 109.0,
+   "size": 25000.0,
+   "min_net_edge_r": 0.042041015625,
+   "bracket": [
+    0.041601562499999994,
+    0.04248046875
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.067041015625,
+   "win_rate_needed_at_1to1": 0.5335205078125,
+   "win_rate_needed_at_2to1": 0.35568033854166664,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TFY-SELECT-FLEX-50K",
+   "category": "one_step",
+   "fee": 165.0,
+   "size": 50000.0,
+   "min_net_edge_r": 0.035888671875,
+   "bracket": [
+    0.035449218750000004,
+    0.036328125
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.060888671875,
+   "win_rate_needed_at_1to1": 0.5304443359375,
+   "win_rate_needed_at_2to1": 0.3536295572916666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TFY-SELECT-FLEX-100K",
+   "category": "one_step",
+   "fee": 265.0,
+   "size": 100000.0,
+   "min_net_edge_r": 0.06752929687499999,
+   "bracket": [
+    0.06708984374999999,
+    0.06796875
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.092529296875,
+   "win_rate_needed_at_1to1": 0.5462646484375,
+   "win_rate_needed_at_2to1": 0.3641764322916667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TFY-SELECT-FLEX-150K",
+   "category": "one_step",
+   "fee": 369.0,
+   "size": 150000.0,
+   "min_net_edge_r": 0.062255859375,
+   "bracket": [
+    0.06181640625,
+    0.0626953125
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.087255859375,
+   "win_rate_needed_at_1to1": 0.5436279296875,
+   "win_rate_needed_at_2to1": 0.3624186197916666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TFY-SELECT-DAILY-25K",
+   "category": "one_step",
+   "fee": 109.0,
+   "size": 25000.0,
+   "min_net_edge_r": 0.037646484375,
+   "bracket": [
+    0.03720703125,
+    0.0380859375
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.062646484375,
+   "win_rate_needed_at_1to1": 0.5313232421875,
+   "win_rate_needed_at_2to1": 0.35421549479166664,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TFY-SELECT-DAILY-50K",
+   "category": "one_step",
+   "fee": 165.0,
+   "size": 50000.0,
+   "min_net_edge_r": 0.023583984375,
+   "bracket": [
+    0.023144531249999996,
+    0.024023437499999998
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.048583984375,
+   "win_rate_needed_at_1to1": 0.5242919921875,
+   "win_rate_needed_at_2to1": 0.3495279947916667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TFY-SELECT-DAILY-100K",
+   "category": "one_step",
+   "fee": 265.0,
+   "size": 100000.0,
+   "min_net_edge_r": 0.049072265625,
+   "bracket": [
+    0.0486328125,
+    0.04951171875
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.074072265625,
+   "win_rate_needed_at_1to1": 0.5370361328125,
+   "win_rate_needed_at_2to1": 0.3580240885416666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TFY-SELECT-DAILY-150K",
+   "category": "one_step",
+   "fee": 369.0,
+   "size": 150000.0,
+   "min_net_edge_r": 0.043798828124999994,
+   "bracket": [
+    0.043359375,
+    0.04423828125
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.06879882812499999,
+   "win_rate_needed_at_1to1": 0.5343994140625,
+   "win_rate_needed_at_2to1": 0.3562662760416666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TFY-LIGHTNING-25K",
+   "category": "instant",
+   "fee": 345.0,
+   "size": 25000.0,
+   "min_net_edge_r": 0.023583984375,
+   "bracket": [
+    0.023144531249999996,
+    0.024023437499999998
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.048583984375,
+   "win_rate_needed_at_1to1": 0.5242919921875,
+   "win_rate_needed_at_2to1": 0.3495279947916667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TFY-LIGHTNING-50K",
+   "category": "instant",
+   "fee": 492.0,
+   "size": 50000.0,
+   "min_net_edge_r": 0.000732421875,
+   "bracket": [
+    0.00029296875,
+    0.001171875
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.025732421875,
+   "win_rate_needed_at_1to1": 0.5128662109375,
+   "win_rate_needed_at_2to1": 0.3419108072916666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TFY-LIGHTNING-100K",
+   "category": "instant",
+   "fee": 660.0,
+   "size": 100000.0,
+   "min_net_edge_r": -0.010693359375,
+   "bracket": [
+    -0.011132812499999999,
+    -0.01025390625
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.014306640625000002,
+   "win_rate_needed_at_1to1": 0.5071533203125,
+   "win_rate_needed_at_2to1": 0.33810221354166664,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": 0.010693359375
+  },
+  {
+   "product": "TFY-LIGHTNING-150K",
+   "category": "instant",
+   "fee": 796.0,
+   "size": 150000.0,
+   "min_net_edge_r": -0.008935546874999999,
+   "bracket": [
+    -0.009375,
+    -0.00849609375
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.016064453125000003,
+   "win_rate_needed_at_1to1": 0.5080322265625,
+   "win_rate_needed_at_2to1": 0.33868815104166666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": 0.008935546874999999
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-25K",
+   "category": "one_step",
+   "fee": 100.0,
+   "size": 25000.0,
+   "min_net_edge_r": 0.09125976562499999,
+   "bracket": [
+    0.09082031249999999,
+    0.09169921874999998
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.11625976562499998,
+   "win_rate_needed_at_1to1": 0.5581298828125,
+   "win_rate_needed_at_2to1": 0.37208658854166665,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-50K",
+   "category": "one_step",
+   "fee": 131.0,
+   "size": 50000.0,
+   "min_net_edge_r": 0.057861328125,
+   "bracket": [
+    0.057421875,
+    0.058300781249999996
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.082861328125,
+   "win_rate_needed_at_1to1": 0.5414306640625,
+   "win_rate_needed_at_2to1": 0.3609537760416666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-100K",
+   "category": "one_step",
+   "fee": 240.0,
+   "size": 100000.0,
+   "min_net_edge_r": 0.11147460937499999,
+   "bracket": [
+    0.11103515624999999,
+    0.1119140625
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.136474609375,
+   "win_rate_needed_at_1to1": 0.5682373046875,
+   "win_rate_needed_at_2to1": 0.3788248697916667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TD-QUICK-PAY-INTRADAY-150K",
+   "category": "one_step",
+   "fee": 360.0,
+   "size": 150000.0,
+   "min_net_edge_r": 0.13168945312500002,
+   "bracket": [
+    0.13125,
+    0.13212890625
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.15668945312500002,
+   "win_rate_needed_at_1to1": 0.5783447265625,
+   "win_rate_needed_at_2to1": 0.3855631510416666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-25K",
+   "category": "one_step",
+   "fee": 120.0,
+   "size": 25000.0,
+   "min_net_edge_r": 0.10444335937499999,
+   "bracket": [
+    0.10400390625,
+    0.10488281249999999
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.12944335937499998,
+   "win_rate_needed_at_1to1": 0.5647216796875,
+   "win_rate_needed_at_2to1": 0.37648111979166665,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-50K",
+   "category": "one_step",
+   "fee": 175.0,
+   "size": 50000.0,
+   "min_net_edge_r": 0.07631835937499999,
+   "bracket": [
+    0.07587890624999999,
+    0.0767578125
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.101318359375,
+   "win_rate_needed_at_1to1": 0.5506591796875,
+   "win_rate_needed_at_2to1": 0.3671061197916667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-100K",
+   "category": "one_step",
+   "fee": 285.0,
+   "size": 100000.0,
+   "min_net_edge_r": 0.12026367187499999,
+   "bracket": [
+    0.11982421874999999,
+    0.120703125
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.145263671875,
+   "win_rate_needed_at_1to1": 0.5726318359375,
+   "win_rate_needed_at_2to1": 0.3817545572916667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TD-QUICK-PAY-END-OF-DAY-INTRADAY-FUNDED-DRAWDOWN-150K",
+   "category": "one_step",
+   "fee": 400.0,
+   "size": 150000.0,
+   "min_net_edge_r": 0.13959960937500004,
+   "bracket": [
+    0.13916015625000003,
+    0.14003906250000003
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.16459960937500004,
+   "win_rate_needed_at_1to1": 0.5822998046875,
+   "win_rate_needed_at_2to1": 0.38819986979166665,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-25K",
+   "category": "one_step",
+   "fee": 130.0,
+   "size": 25000.0,
+   "min_net_edge_r": 0.13608398437500002,
+   "bracket": [
+    0.13564453125,
+    0.1365234375
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.16108398437500002,
+   "win_rate_needed_at_1to1": 0.5805419921875,
+   "win_rate_needed_at_2to1": 0.3870279947916666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-50K",
+   "category": "one_step",
+   "fee": 189.0,
+   "size": 50000.0,
+   "min_net_edge_r": 0.129931640625,
+   "bracket": [
+    0.12949218750000002,
+    0.13037109375
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.154931640625,
+   "win_rate_needed_at_1to1": 0.5774658203125,
+   "win_rate_needed_at_2to1": 0.38497721354166664,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-100K",
+   "category": "one_step",
+   "fee": 350.0,
+   "size": 100000.0,
+   "min_net_edge_r": 0.174755859375,
+   "bracket": [
+    0.17431640625,
+    0.17519531249999998
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.19975585937499998,
+   "win_rate_needed_at_1to1": 0.5998779296875,
+   "win_rate_needed_at_2to1": 0.39991861979166665,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "TD-FAST-PASS-END-OF-DAY-150K",
+   "category": "one_step",
+   "fee": 530.0,
+   "size": 150000.0,
+   "min_net_edge_r": 0.173876953125,
+   "bracket": [
+    0.1734375,
+    0.17431640625
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.198876953125,
+   "win_rate_needed_at_1to1": 0.5994384765625,
+   "win_rate_needed_at_2to1": 0.39962565104166664,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "FTMO-1STEP-GBP-10K",
+   "category": "one_step",
+   "fee": 66.72,
+   "size": 10000.0,
+   "min_net_edge_r": -0.055517578124999994,
+   "bracket": [
+    -0.05595703125,
+    -0.055078125
+   ],
+   "min_gross_edge_r_at_0.025R_cost": -0.030517578124999993,
+   "win_rate_needed_at_1to1": 0.4847412109375,
+   "win_rate_needed_at_2to1": 0.3231608072916667,
+   "zero_alpha_supports_positive_ev": true,
+   "max_cost_at_zero_gross_alpha_r": 0.055517578124999994
+  },
+  {
+   "product": "FTMO-1STEP-GBP-140K",
+   "category": "one_step",
+   "fee": 843.76,
+   "size": 140000.0,
+   "min_net_edge_r": -0.073974609375,
+   "bracket": [
+    -0.0744140625,
+    -0.07353515625000001
+   ],
+   "min_gross_edge_r_at_0.025R_cost": -0.048974609375,
+   "win_rate_needed_at_1to1": 0.4755126953125,
+   "win_rate_needed_at_2to1": 0.3170084635416667,
+   "zero_alpha_supports_positive_ev": true,
+   "max_cost_at_zero_gross_alpha_r": 0.073974609375
+  },
+  {
+   "product": "FTMO-1STEP-GBP-20K",
+   "category": "one_step",
+   "fee": 168.08,
+   "size": 20000.0,
+   "min_net_edge_r": -0.047607421875,
+   "bracket": [
+    -0.048046874999999996,
+    -0.04716796875
+   ],
+   "min_gross_edge_r_at_0.025R_cost": -0.022607421875,
+   "win_rate_needed_at_1to1": 0.4886962890625,
+   "win_rate_needed_at_2to1": 0.3257975260416667,
+   "zero_alpha_supports_positive_ev": true,
+   "max_cost_at_zero_gross_alpha_r": 0.047607421875
+  },
+  {
+   "product": "FTMO-1STEP-GBP-35K",
+   "category": "one_step",
+   "fee": 269.43,
+   "size": 35000.0,
+   "min_net_edge_r": -0.057275390625000006,
+   "bracket": [
+    -0.05771484375,
+    -0.0568359375
+   ],
+   "min_gross_edge_r_at_0.025R_cost": -0.032275390625000004,
+   "win_rate_needed_at_1to1": 0.4838623046875,
+   "win_rate_needed_at_2to1": 0.32257486979166666,
+   "zero_alpha_supports_positive_ev": true,
+   "max_cost_at_zero_gross_alpha_r": 0.057275390625000006
+  },
+  {
+   "product": "FTMO-1STEP-GBP-70K",
+   "category": "one_step",
+   "fee": 421.46,
+   "size": 70000.0,
+   "min_net_edge_r": -0.07309570312500001,
+   "bracket": [
+    -0.07353515625000001,
+    -0.07265625
+   ],
+   "min_gross_edge_r_at_0.025R_cost": -0.04809570312500001,
+   "win_rate_needed_at_1to1": 0.4759521484375,
+   "win_rate_needed_at_2to1": 0.3173014322916667,
+   "zero_alpha_supports_positive_ev": true,
+   "max_cost_at_zero_gross_alpha_r": 0.07309570312500001
+  },
+  {
+   "product": "FTMO-2STEP-GBP-10K",
+   "category": "two_step",
+   "fee": 75.17,
+   "size": 10000.0,
+   "min_net_edge_r": -0.024755859375,
+   "bracket": [
+    -0.0251953125,
+    -0.02431640625
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.000244140625,
+   "win_rate_needed_at_1to1": 0.5001220703125,
+   "win_rate_needed_at_2to1": 0.3334147135416667,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": 0.024755859375
+  },
+  {
+   "product": "FTMO-2STEP-GBP-140K",
+   "category": "two_step",
+   "fee": 912.17,
+   "size": 140000.0,
+   "min_net_edge_r": -0.046728515624999994,
+   "bracket": [
+    -0.04716796875,
+    -0.04628906249999999
+   ],
+   "min_gross_edge_r_at_0.025R_cost": -0.021728515624999993,
+   "win_rate_needed_at_1to1": 0.4891357421875,
+   "win_rate_needed_at_2to1": 0.3260904947916667,
+   "zero_alpha_supports_positive_ev": true,
+   "max_cost_at_zero_gross_alpha_r": 0.046728515624999994
+  },
+  {
+   "product": "FTMO-2STEP-GBP-20K",
+   "category": "two_step",
+   "fee": 211.15,
+   "size": 20000.0,
+   "min_net_edge_r": -0.014208984375,
+   "bracket": [
+    -0.0146484375,
+    -0.01376953125
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.010791015625,
+   "win_rate_needed_at_1to1": 0.5053955078125,
+   "win_rate_needed_at_2to1": 0.33693033854166665,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": 0.014208984375
+  },
+  {
+   "product": "FTMO-2STEP-GBP-35K",
+   "category": "two_step",
+   "fee": 291.39,
+   "size": 35000.0,
+   "min_net_edge_r": -0.026513671875000002,
+   "bracket": [
+    -0.026953125,
+    -0.026074218750000003
+   ],
+   "min_gross_edge_r_at_0.025R_cost": -0.0015136718750000007,
+   "win_rate_needed_at_1to1": 0.4992431640625,
+   "win_rate_needed_at_2to1": 0.33282877604166666,
+   "zero_alpha_supports_positive_ev": true,
+   "max_cost_at_zero_gross_alpha_r": 0.026513671875000002
+  },
+  {
+   "product": "FTMO-2STEP-GBP-70K",
+   "category": "two_step",
+   "fee": 456.08,
+   "size": 70000.0,
+   "min_net_edge_r": -0.040576171875,
+   "bracket": [
+    -0.041015625,
+    -0.04013671875
+   ],
+   "min_gross_edge_r_at_0.025R_cost": -0.015576171874999996,
+   "win_rate_needed_at_1to1": 0.4922119140625,
+   "win_rate_needed_at_2to1": 0.3281412760416667,
+   "zero_alpha_supports_positive_ev": true,
+   "max_cost_at_zero_gross_alpha_r": 0.040576171875
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-20K",
+   "category": "instant",
+   "fee": 632.61,
+   "size": 20000.0,
+   "min_net_edge_r": -0.055517578124999994,
+   "bracket": [
+    -0.05595703125,
+    -0.055078125
+   ],
+   "min_gross_edge_r_at_0.025R_cost": -0.030517578124999993,
+   "win_rate_needed_at_1to1": 0.4847412109375,
+   "win_rate_needed_at_2to1": 0.3231608072916667,
+   "zero_alpha_supports_positive_ev": true,
+   "max_cost_at_zero_gross_alpha_r": 0.055517578124999994
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-35K",
+   "category": "instant",
+   "fee": 1266.06,
+   "size": 35000.0,
+   "min_net_edge_r": 0.299560546875,
+   "bracket": [
+    0.29912109374999996,
+    0.3
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.324560546875,
+   "win_rate_needed_at_1to1": 0.6622802734375,
+   "win_rate_needed_at_2to1": 0.4415201822916666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-4K",
+   "category": "instant",
+   "fee": 142.74,
+   "size": 4000.0,
+   "min_net_edge_r": -0.034423828125,
+   "bracket": [
+    -0.034863281249999996,
+    -0.033984375
+   ],
+   "min_gross_edge_r_at_0.025R_cost": -0.009423828124999999,
+   "win_rate_needed_at_1to1": 0.4952880859375,
+   "win_rate_needed_at_2to1": 0.3301920572916667,
+   "zero_alpha_supports_positive_ev": true,
+   "max_cost_at_zero_gross_alpha_r": 0.034423828125
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-70K",
+   "category": "instant",
+   "fee": 2532.96,
+   "size": 70000.0,
+   "min_net_edge_r": 0.299560546875,
+   "bracket": [
+    0.29912109374999996,
+    0.3
+   ],
+   "min_gross_edge_r_at_0.025R_cost": 0.324560546875,
+   "win_rate_needed_at_1to1": 0.6622802734375,
+   "win_rate_needed_at_2to1": 0.4415201822916666,
+   "zero_alpha_supports_positive_ev": false,
+   "max_cost_at_zero_gross_alpha_r": null
+  },
+  {
+   "product": "FTMO-INSTANT-GBP-8K",
+   "category": "instant",
+   "fee": 286.32,
+   "size": 8000.0,
+   "min_net_edge_r": -0.037060546875,
+   "bracket": [
+    -0.0375,
+    -0.03662109375
+   ],
+   "min_gross_edge_r_at_0.025R_cost": -0.012060546875000001,
+   "win_rate_needed_at_1to1": 0.4939697265625,
+   "win_rate_needed_at_2to1": 0.32931315104166664,
+   "zero_alpha_supports_positive_ev": true,
+   "max_cost_at_zero_gross_alpha_r": 0.037060546875
+  }
+ ]
+}

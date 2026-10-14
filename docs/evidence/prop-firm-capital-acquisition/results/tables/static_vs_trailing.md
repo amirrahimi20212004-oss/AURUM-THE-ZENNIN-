@@ -1,0 +1,32 @@
+| drawdown type | trades | risk | net (mean ± MC s.e.) | median net | worst-decile net (p10) | P(net > 0) | P(first payout) | median days to 1st payout | payouts received | P(budget exhausted) | fees paid |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| static | Z0_gross_zero_alpha | 0.2% | -$118 ± 3 | -$150 | -$300 | 9.8% | 10.4% | 181 | 0.33 | 0.0% | $204 |
+| static | Z0c_zero_alpha_wide_cost | 0.2% | -$196 ± 2 | -$150 | -$300 | 4.4% | 4.5% | 182 | 0.11 | 0.0% | $231 |
+| static | Z0_gross_zero_alpha | 0.5% | $541 ± 14 | -$150 | -$600 | 45.6% | 55.2% | 127 | 2.76 | 0.0% | $408 |
+| static | Z0c_zero_alpha_wide_cost | 0.5% | $131 ± 11 | -$300 | -$600 | 31.1% | 37.2% | 138 | 1.25 | 0.0% | $446 |
+| static | Z0_gross_zero_alpha | 1.0% | $3,265 ± 34 | $2,700 | -$900 | 80.9% | 92.1% | 65 | 6.07 | 6.3% | $1,147 |
+| static | Z0c_zero_alpha_wide_cost | 1.0% | $2,098 ± 30 | $1,500 | -$1,200 | 70.3% | 86.0% | 79 | 4.89 | 9.3% | $1,120 |
+| eod_trailing_lock_at_start+100 | Z0_gross_zero_alpha | 0.2% | -$171 ± 4 | -$300 | -$450 | 9.9% | 10.8% | 181 | 0.33 | 0.0% | $260 |
+| eod_trailing_lock_at_start+100 | Z0c_zero_alpha_wide_cost | 0.2% | -$258 ± 2 | -$300 | -$450 | 4.6% | 4.9% | 185 | 0.12 | 0.0% | $294 |
+| eod_trailing_lock_at_start+100 | Z0_gross_zero_alpha | 0.5% | $227 ± 12 | -$225 | -$900 | 42.1% | 59.3% | 127 | 2.51 | 0.3% | $654 |
+| eod_trailing_lock_at_start+100 | Z0c_zero_alpha_wide_cost | 0.5% | -$144 ± 10 | -$600 | -$900 | 28.6% | 39.8% | 140 | 1.16 | 0.7% | $695 |
+| eod_trailing_lock_at_start+100 | Z0_gross_zero_alpha | 1.0% | $1,038 ± 22 | $600 | -$1,200 | 57.8% | 81.1% | 55 | 3.86 | 26.9% | $1,820 |
+| eod_trailing_lock_at_start+100 | Z0c_zero_alpha_wide_cost | 1.0% | $239 ± 18 | -$435 | -$1,211 | 42.7% | 72.6% | 65 | 2.89 | 37.1% | $1,698 |
+| eod_trailing_no_lock | Z0_gross_zero_alpha | 0.2% | -$174 ± 4 | -$300 | -$450 | 9.9% | 10.8% | 181 | 0.33 | 0.0% | $263 |
+| eod_trailing_no_lock | Z0c_zero_alpha_wide_cost | 0.2% | -$260 ± 2 | -$300 | -$450 | 4.6% | 4.8% | 184 | 0.12 | 0.0% | $296 |
+| eod_trailing_no_lock | Z0_gross_zero_alpha | 0.5% | $187 ± 12 | -$300 | -$900 | 40.8% | 58.1% | 126 | 2.46 | 0.4% | $675 |
+| eod_trailing_no_lock | Z0c_zero_alpha_wide_cost | 0.5% | -$173 ± 10 | -$600 | -$900 | 27.7% | 38.8% | 139 | 1.14 | 0.7% | $714 |
+| eod_trailing_no_lock | Z0_gross_zero_alpha | 1.0% | $859 ± 21 | $450 | -$1,200 | 55.3% | 79.7% | 55 | 3.77 | 28.9% | $1,841 |
+| eod_trailing_no_lock | Z0c_zero_alpha_wide_cost | 1.0% | $87 ± 17 | -$656 | -$1,230 | 39.5% | 70.2% | 64 | 2.77 | 40.7% | $1,717 |
+| intraday_trailing_lock+100 | Z0_gross_zero_alpha | 0.2% | -$173 ± 4 | -$300 | -$450 | 9.9% | 10.8% | 182 | 0.33 | 0.0% | $262 |
+| intraday_trailing_lock+100 | Z0c_zero_alpha_wide_cost | 0.2% | -$263 ± 2 | -$300 | -$450 | 4.6% | 4.9% | 184 | 0.12 | 0.0% | $300 |
+| intraday_trailing_lock+100 | Z0_gross_zero_alpha | 0.5% | $207 ± 12 | -$300 | -$900 | 41.8% | 59.3% | 127 | 2.49 | 0.5% | $667 |
+| intraday_trailing_lock+100 | Z0c_zero_alpha_wide_cost | 0.5% | -$186 ± 10 | -$600 | -$1,050 | 27.9% | 40.1% | 139 | 1.16 | 1.3% | $738 |
+| intraday_trailing_lock+100 | Z0_gross_zero_alpha | 1.0% | $825 ± 21 | $300 | -$1,200 | 54.6% | 79.7% | 56 | 3.70 | 29.8% | $1,852 |
+| intraday_trailing_lock+100 | Z0c_zero_alpha_wide_cost | 1.0% | $2 ± 17 | -$911 | -$1,256 | 36.6% | 68.2% | 63 | 2.62 | 44.7% | $1,749 |
+| intraday_trailing_no_lock | Z0_gross_zero_alpha | 0.2% | -$176 ± 4 | -$300 | -$450 | 9.9% | 10.8% | 181 | 0.33 | 0.0% | $265 |
+| intraday_trailing_no_lock | Z0c_zero_alpha_wide_cost | 0.2% | -$266 ± 2 | -$300 | -$450 | 4.5% | 4.8% | 184 | 0.12 | 0.0% | $302 |
+| intraday_trailing_no_lock | Z0_gross_zero_alpha | 0.5% | $163 ± 12 | -$300 | -$900 | 40.2% | 57.9% | 126 | 2.43 | 0.6% | $690 |
+| intraday_trailing_no_lock | Z0c_zero_alpha_wide_cost | 0.5% | -$226 ± 10 | -$600 | -$1,050 | 26.6% | 38.8% | 137 | 1.13 | 1.6% | $764 |
+| intraday_trailing_no_lock | Z0_gross_zero_alpha | 1.0% | $590 ± 20 | $62 | -$1,200 | 50.4% | 77.5% | 56 | 3.54 | 33.4% | $1,871 |
+| intraday_trailing_no_lock | Z0c_zero_alpha_wide_cost | 1.0% | -$201 ± 15 | -$1,200 | -$1,256 | 31.4% | 64.4% | 62 | 2.42 | 50.3% | $1,763 |

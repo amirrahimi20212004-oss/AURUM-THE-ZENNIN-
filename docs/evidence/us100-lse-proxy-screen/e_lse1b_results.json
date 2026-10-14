@@ -1,0 +1,990 @@
+{
+ "experiment": "E-LSE-1b",
+ "instrument": "NAS100/USD (vendor CFD-style index quote)",
+ "label": "PROVISIONAL (hard stops relaxed: 2.5 exact duplicates removed; 2.3 invalid quotes outside RTH dropped)",
+ "audit": {
+  "files": [
+   {
+    "tag": "L1a",
+    "rows": 1493719,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1b",
+    "rows": 2500000,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": true
+   },
+   {
+    "tag": "L1w00",
+    "rows": 493750,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w01",
+    "rows": 1782883,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w02",
+    "rows": 2102365,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w03",
+    "rows": 729427,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w04",
+    "rows": 400764,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w05",
+    "rows": 2193345,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w06",
+    "rows": 2183911,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w07",
+    "rows": 2190775,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w08",
+    "rows": 2197853,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w09",
+    "rows": 2194152,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w10",
+    "rows": 2192671,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w11",
+    "rows": 2197834,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w12",
+    "rows": 2199723,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   },
+   {
+    "tag": "L1w13",
+    "rows": 371688,
+    "sha256_ok": true,
+    "rows_ok": true,
+    "truncated_at_cap": false
+   }
+  ],
+  "rows": 27424277,
+  "out_of_order": 0,
+  "invalid": 9,
+  "ask_below_bid": 0,
+  "bid_equals_ask": 0,
+  "exact_duplicates": 1418,
+  "overlap_rows_dropped": 583,
+  "invalid_in_rth": 0,
+  "invalid_outside_rth_dropped": 9,
+  "exact_duplicates_removed": 1418,
+  "gaps_over_60s": 280,
+  "problems": [],
+  "passed": true
+ },
+ "costs": "OBSERVED vendor bid/ask (not FTMO)",
+ "clock": {
+  "nq_volume_check": {
+   "08:30": 1.49,
+   "09:30": 9.7,
+   "10:30": 0.88
+  },
+  "nq_audit_passed": true,
+  "xcorr_by_month": {
+   "2026-04": {
+    "peak_lag_min": 0,
+    "corr_at_peak": 0.998,
+    "corr_lag0": 0.998
+   },
+   "2026-05": {
+    "peak_lag_min": 0,
+    "corr_at_peak": 0.993,
+    "corr_lag0": 0.993
+   },
+   "2026-06": {
+    "peak_lag_min": 0,
+    "corr_at_peak": 0.992,
+    "corr_lag0": 0.992
+   },
+   "2026-07": {
+    "peak_lag_min": 0,
+    "corr_at_peak": 0.977,
+    "corr_lag0": 0.977
+   },
+   "2026-08": {
+    "peak_lag_min": 0,
+    "corr_at_peak": 0.969,
+    "corr_lag0": 0.969
+   },
+   "2026-09": {
+    "peak_lag_min": 0,
+    "corr_at_peak": 0.988,
+    "corr_lag0": 0.988
+   }
+  },
+  "passed": true
+ },
+ "sessions": {
+  "non_quote_data": 89,
+  "no_0930_minute": 2,
+  "244_rth_minutes_without_ticks": 1,
+  "no_prior_eligible_session_in_week": 23,
+  "traded": 65,
+  "6_rth_minutes_without_ticks": 2,
+  "nyse_holiday": 3,
+  "9_rth_minutes_without_ticks": 1,
+  "14_rth_minutes_without_ticks": 1,
+  "122_rth_minutes_without_ticks": 1
+ },
+ "tested_first": "2026-01-02",
+ "tested_last": "2026-09-30",
+ "quote_session_range": [
+  "2026-04-30",
+  "2026-09-30"
+ ],
+ "summary": {
+  "P0|base": {
+   "trades": 193,
+   "win_rate": 0.48186528497409326,
+   "avg_win": 32.50650174193549,
+   "avg_loss": -35.2169,
+   "profit_factor": 0.8584244104393075,
+   "gross": 61.910000000000075,
+   "exec_cost": 560.495337999999,
+   "net": -498.58533799999987,
+   "sessions": 65,
+   "max_cumulative_drawdown": -768.0046659999998,
+   "max_intraday_drawdown": -245.2,
+   "longest_losing_streak": 8,
+   "expectancy": -2.583343720207253,
+   "ambiguous": 0
+  },
+  "P0|W25": {
+   "trades": 193,
+   "win_rate": 0.46113989637305697,
+   "avg_win": 31.892546764044944,
+   "avg_loss": -35.75793269230769,
+   "profit_factor": 0.7632616920667149,
+   "gross": -89.9799999999999,
+   "exec_cost": 790.408338000001,
+   "net": -880.3883379999999,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1052.5703310000004,
+   "max_intraday_drawdown": -248.2,
+   "longest_losing_streak": 11,
+   "expectancy": -4.561597606217616,
+   "ambiguous": 0
+  },
+  "P0|W50": {
+   "trades": 193,
+   "win_rate": 0.44041450777202074,
+   "avg_win": 31.52479210588235,
+   "avg_loss": -36.11388888888889,
+   "profit_factor": 0.6870259541573733,
+   "gross": -210.53999999999985,
+   "exec_cost": 1010.1526709999998,
+   "net": -1220.692671,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1363.6646640000001,
+   "max_intraday_drawdown": -249.1,
+   "longest_losing_streak": 11,
+   "expectancy": -6.324832492227979,
+   "ambiguous": 0
+  },
+  "P0|W25+slip": {
+   "trades": 193,
+   "win_rate": 0.45077720207253885,
+   "avg_win": 31.701754735632186,
+   "avg_loss": -36.24457547169811,
+   "profit_factor": 0.7178830044834299,
+   "gross": -209.73000000000005,
+   "exec_cost": 874.1423380000014,
+   "net": -1083.8723379999994,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1224.3193310000001,
+   "max_intraday_drawdown": -249.2,
+   "longest_losing_streak": 11,
+   "expectancy": -5.61591884974093,
+   "ambiguous": 0
+  },
+  "P1|base": {
+   "trades": 192,
+   "win_rate": 0.3697916666666667,
+   "avg_win": 48.631169014084506,
+   "avg_loss": -35.053636363636365,
+   "profit_factor": 0.8140566168964215,
+   "gross": -271.3800000000001,
+   "exec_cost": 517.2969999999996,
+   "net": -788.6770000000008,
+   "sessions": 65,
+   "max_cumulative_drawdown": -913.657,
+   "max_intraday_drawdown": -245.2,
+   "longest_losing_streak": 9,
+   "expectancy": -4.107692708333338,
+   "ambiguous": 0
+  },
+  "P1|W25": {
+   "trades": 192,
+   "win_rate": 0.3333333333333333,
+   "avg_win": 48.476718749999996,
+   "avg_loss": -35.1150390625,
+   "profit_factor": 0.6902557998542727,
+   "gross": -628.2299999999999,
+   "exec_cost": 763.9850000000014,
+   "net": -1392.2149999999983,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1441.2479999999991,
+   "max_intraday_drawdown": -248.2,
+   "longest_losing_streak": 11,
+   "expectancy": -7.251119791666658,
+   "ambiguous": 0
+  },
+  "P1|W50": {
+   "trades": 192,
+   "win_rate": 0.328125,
+   "avg_win": 48.48238095238095,
+   "avg_loss": -35.178682170542636,
+   "profit_factor": 0.6730622183536981,
+   "gross": -487.7300000000001,
+   "exec_cost": 995.9299999999997,
+   "net": -1483.6599999999996,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1483.6599999999994,
+   "max_intraday_drawdown": -249.1,
+   "longest_losing_streak": 11,
+   "expectancy": -7.727395833333332,
+   "ambiguous": 0
+  },
+  "P1|W25+slip": {
+   "trades": 192,
+   "win_rate": 0.328125,
+   "avg_win": 48.48238095238095,
+   "avg_loss": -35.40368217054264,
+   "profit_factor": 0.6687847254533803,
+   "gross": -659.43,
+   "exec_cost": 853.2550000000015,
+   "net": -1512.6849999999974,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1512.6849999999995,
+   "max_intraday_drawdown": -249.2,
+   "longest_losing_streak": 11,
+   "expectancy": -7.87856770833332,
+   "ambiguous": 0
+  },
+  "P2|base": {
+   "trades": 192,
+   "win_rate": 0.2760416666666667,
+   "avg_win": 62.2116981509434,
+   "avg_loss": -34.993812949640294,
+   "profit_factor": 0.6778628908707403,
+   "gross": -1048.6599999999996,
+   "exec_cost": 518.2599979999995,
+   "net": -1566.9199980000028,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1669.0873319999994,
+   "max_intraday_drawdown": -245.2,
+   "longest_losing_streak": 11,
+   "expectancy": -8.161041656250015,
+   "ambiguous": 0
+  },
+  "P2|W25": {
+   "trades": 192,
+   "win_rate": 0.2708333333333333,
+   "avg_win": 61.98934619230769,
+   "avg_loss": -35.11589285714286,
+   "profit_factor": 0.655675035621843,
+   "gross": -927.7399999999998,
+   "exec_cost": 765.0389980000016,
+   "net": -1692.7789979999975,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1692.7789989999997,
+   "max_intraday_drawdown": -248.2,
+   "longest_losing_streak": 11,
+   "expectancy": -8.816557281249986,
+   "ambiguous": 0
+  },
+  "P2|W50": {
+   "trades": 192,
+   "win_rate": 0.265625,
+   "avg_win": 61.46135950980393,
+   "avg_loss": -35.250354609929076,
+   "profit_factor": 0.6306519395207532,
+   "gross": -826.7099999999998,
+   "exec_cost": 1009.0606649999999,
+   "net": -1835.7706650000002,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1835.7706650000007,
+   "max_intraday_drawdown": -249.1,
+   "longest_losing_streak": 11,
+   "expectancy": -9.561305546875001,
+   "ambiguous": 0
+  },
+  "P2|W25+slip": {
+   "trades": 192,
+   "win_rate": 0.2708333333333333,
+   "avg_win": 61.97973080769231,
+   "avg_loss": -35.385535714285716,
+   "profit_factor": 0.6505777687614486,
+   "gross": -884.2899999999997,
+   "exec_cost": 846.7389980000015,
+   "net": -1731.0289979999975,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1731.0289989999997,
+   "max_intraday_drawdown": -249.2,
+   "longest_losing_streak": 11,
+   "expectancy": -9.015776031249986,
+   "ambiguous": 0
+  },
+  "P3|base": {
+   "trades": 65,
+   "win_rate": 0.4461538461538462,
+   "avg_win": 33.04754017241379,
+   "avg_loss": -35.29972222222222,
+   "profit_factor": 0.7541597470864578,
+   "gross": -118.15,
+   "exec_cost": 194.261335,
+   "net": -312.41133499999995,
+   "sessions": 65,
+   "max_cumulative_drawdown": -476.55666799999995,
+   "max_intraday_drawdown": -81.3,
+   "longest_losing_streak": 4,
+   "expectancy": -4.80632823076923,
+   "ambiguous": 0
+  },
+  "P3|W25": {
+   "trades": 65,
+   "win_rate": 0.4153846153846154,
+   "avg_win": 32.799802407407405,
+   "avg_loss": -35.17421052631579,
+   "profit_factor": 0.6625627814936187,
+   "gross": -186.17000000000002,
+   "exec_cost": 264.85533499999997,
+   "net": -451.0253350000003,
+   "sessions": 65,
+   "max_cumulative_drawdown": -572.0793350000002,
+   "max_intraday_drawdown": -81.5,
+   "longest_losing_streak": 6,
+   "expectancy": -6.938851307692313,
+   "ambiguous": 0
+  },
+  "P3|W50": {
+   "trades": 65,
+   "win_rate": 0.4153846153846154,
+   "avg_win": 32.799802407407405,
+   "avg_loss": -35.601052631578945,
+   "profit_factor": 0.654618923893439,
+   "gross": -120.28999999999994,
+   "exec_cost": 346.95533500000005,
+   "net": -467.2453350000001,
+   "sessions": 65,
+   "max_cumulative_drawdown": -588.6493350000001,
+   "max_intraday_drawdown": -82.4,
+   "longest_losing_streak": 6,
+   "expectancy": -7.188389769230771,
+   "ambiguous": 0
+  },
+  "P3|W25+slip": {
+   "trades": 65,
+   "win_rate": 0.4153846153846154,
+   "avg_win": 32.799802407407405,
+   "avg_loss": -35.52157894736842,
+   "profit_factor": 0.6560835259516087,
+   "gross": -169.26999999999998,
+   "exec_cost": 294.955335,
+   "net": -464.22533500000037,
+   "sessions": 65,
+   "max_cumulative_drawdown": -584.7793350000003,
+   "max_intraday_drawdown": -81.5,
+   "longest_losing_streak": 6,
+   "expectancy": -7.141928230769237,
+   "ambiguous": 0
+  },
+  "P4|base": {
+   "trades": 466,
+   "win_rate": 0.47639484978540775,
+   "avg_win": 30.70015312162162,
+   "avg_loss": -32.54799180327869,
+   "profit_factor": 0.8581821790269366,
+   "gross": 166.95999999999896,
+   "exec_cost": 1293.2360070000018,
+   "net": -1126.2760070000004,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1162.197332,
+   "max_intraday_drawdown": -245.2,
+   "longest_losing_streak": 10,
+   "expectancy": -2.4169013025751083,
+   "ambiguous": 0
+  },
+  "P4|W25": {
+   "trades": 466,
+   "win_rate": 0.4678111587982833,
+   "avg_win": 30.083889876146788,
+   "avg_loss": -32.54784274193548,
+   "profit_factor": 0.8124873239331897,
+   "gross": 113.82999999999888,
+   "exec_cost": 1627.407006999999,
+   "net": -1513.577006999998,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1557.9259990000003,
+   "max_intraday_drawdown": -248.2,
+   "longest_losing_streak": 15,
+   "expectancy": -3.2480193283261762,
+   "ambiguous": 0
+  },
+  "P4|W50": {
+   "trades": 454,
+   "win_rate": 0.45154185022026433,
+   "avg_win": 29.595606473170733,
+   "avg_loss": -32.793654618473894,
+   "profit_factor": 0.7430053476649655,
+   "gross": -67.15000000000028,
+   "exec_cost": 2031.370672999995,
+   "net": -2098.5206730000014,
+   "sessions": 65,
+   "max_cumulative_drawdown": -2098.520666,
+   "max_intraday_drawdown": -249.1,
+   "longest_losing_streak": 15,
+   "expectancy": -4.622292231277536,
+   "ambiguous": 0
+  },
+  "P4|W25+slip": {
+   "trades": 460,
+   "win_rate": 0.4608695652173913,
+   "avg_win": 29.627569150943398,
+   "avg_loss": -33.00780241935484,
+   "profit_factor": 0.7672971578689516,
+   "gross": -119.98999999999981,
+   "exec_cost": 1784.900339999998,
+   "net": -1904.8903399999965,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1944.339332,
+   "max_intraday_drawdown": -249.2,
+   "longest_losing_streak": 15,
+   "expectancy": -4.141065956521731,
+   "ambiguous": 0
+  },
+  "P5|base": {
+   "trades": 194,
+   "win_rate": 0.44329896907216493,
+   "avg_win": 32.2966263255814,
+   "avg_loss": -35.42111111111111,
+   "profit_factor": 0.7260552568566574,
+   "gross": -483.58999999999986,
+   "exec_cost": 564.3801359999991,
+   "net": -1047.9701360000008,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1199.4981340000002,
+   "max_intraday_drawdown": -245.2,
+   "longest_losing_streak": 9,
+   "expectancy": -5.401907917525778,
+   "ambiguous": 0
+  },
+  "P5|W25": {
+   "trades": 194,
+   "win_rate": 0.4329896907216495,
+   "avg_win": 32.32779361904762,
+   "avg_loss": -35.391318181818185,
+   "profit_factor": 0.6975348766839329,
+   "gross": -381.20999999999987,
+   "exec_cost": 796.3003360000009,
+   "net": -1177.5103359999982,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1328.9633340000003,
+   "max_intraday_drawdown": -248.2,
+   "longest_losing_streak": 10,
+   "expectancy": -6.069640907216486,
+   "ambiguous": 0
+  },
+  "P5|W50": {
+   "trades": 194,
+   "win_rate": 0.42783505154639173,
+   "avg_win": 32.37606422891566,
+   "avg_loss": -35.53270270270271,
+   "profit_factor": 0.6813196651733089,
+   "gross": -241.83999999999992,
+   "exec_cost": 1015.0766689999999,
+   "net": -1256.9166690000004,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1407.8446669999998,
+   "max_intraday_drawdown": -249.1,
+   "longest_losing_streak": 9,
+   "expectancy": -6.478951902061858,
+   "ambiguous": 0
+  },
+  "P5|W25+slip": {
+   "trades": 194,
+   "win_rate": 0.42783505154639173,
+   "avg_win": 32.13530920481928,
+   "avg_loss": -35.89792792792793,
+   "profit_factor": 0.6693730381687821,
+   "gross": -443.25999999999993,
+   "exec_cost": 874.1793360000014,
+   "net": -1317.4393359999985,
+   "sessions": 65,
+   "max_cumulative_drawdown": -1466.842334,
+   "max_intraday_drawdown": -249.2,
+   "longest_losing_streak": 10,
+   "expectancy": -6.790924412371126,
+   "ambiguous": 0
+  }
+ },
+ "section7_P0": {
+  "verdict": "REJECTED AS A CFD PROXY \u2014 DO NOT BUY CME DATA FOR THIS HYPOTHESIS YET",
+  "checks": [
+   [
+    "1. P0 net > 0 at base",
+    false,
+    "-498.59 pts"
+   ],
+   [
+    "2. P0 net > 0 in more than half of weeks with trades",
+    false,
+    "10 of 22"
+   ],
+   [
+    "3. at least 4 of 6 configurations net > 0 at base",
+    false,
+    "0 of 6"
+   ],
+   [
+    "4. P0 net > 0 at W25",
+    false,
+    "-880.39 pts"
+   ],
+   [
+    "5. P0 net > 0 excluding gap-adjacent trades",
+    false,
+    "-498.59 pts"
+   ],
+   [
+    "6. best week < 50% and best day < 30% of P0 net",
+    false,
+    "n/a (net <= 0)"
+   ]
+  ]
+ },
+ "concentration_P0": {
+  "total_net": -498.58533799999987,
+  "best_week": "2026-W31",
+  "best_week_net": 300.37199899999996,
+  "best_week_share": null,
+  "best_day": "2026-07-30",
+  "best_day_net": 154.31199900000001,
+  "best_day_share": null
+ },
+ "breakeven_spread_scan_P0": {
+  "0.0": -498.5853,
+  "0.125": -809.2463,
+  "0.25": -880.3883,
+  "0.5": -1220.6927,
+  "1.0": -1628.7927
+ },
+ "robustness": {
+  "per_config": {
+   "P0": {
+    "status_section7": "REJECTED AS A CFD PROXY \u2014 DO NOT BUY CME DATA FOR THIS HYPOTHESIS YET",
+    "checks": [
+     {
+      "criterion": "1. P0 net > 0 at base",
+      "met": false,
+      "value": "-498.59 pts"
+     },
+     {
+      "criterion": "2. P0 net > 0 in more than half of weeks with trades",
+      "met": false,
+      "value": "10 of 22"
+     },
+     {
+      "criterion": "3. at least 4 of 6 configurations net > 0 at base",
+      "met": false,
+      "value": "0 of 6"
+     },
+     {
+      "criterion": "4. P0 net > 0 at W25",
+      "met": false,
+      "value": "-880.39 pts"
+     },
+     {
+      "criterion": "5. P0 net > 0 excluding gap-adjacent trades",
+      "met": false,
+      "value": "-498.59 pts"
+     },
+     {
+      "criterion": "6. best week < 50% and best day < 30% of P0 net",
+      "met": false,
+      "value": "n/a (net <= 0)"
+     }
+    ],
+    "trades": 193,
+    "net_base": -498.5853,
+    "expectancy": -2.5833,
+    "by_period": {
+     "early": 117.4907,
+     "late": -616.076
+    },
+    "by_year": {
+     "2026": -498.5853
+    },
+    "net_without_top5_trades": -799.3213,
+    "net_without_top5_days": -1111.6773,
+    "first_half_days_net": 214.7353,
+    "second_half_days_net": -713.3207,
+    "bootstrap_p_mean_le_0": 0.8472,
+    "holm_adjusted_p": 1.0,
+    "downgrades": [],
+    "final": "REJECTED AS A CFD PROXY \u2014 DO NOT BUY CME DATA FOR THIS HYPOTHESIS YET",
+    "null_random_timing": {
+     "mean": -450.0681,
+     "p95": 311.2757,
+     "share_null_ge_actual": 0.54
+    },
+    "reversed_direction_net": -480.2728
+   },
+   "P1": {
+    "status_section7": "REJECTED AS A CFD PROXY \u2014 DO NOT BUY CME DATA FOR THIS HYPOTHESIS YET",
+    "checks": [
+     {
+      "criterion": "1. P0 net > 0 at base",
+      "met": false,
+      "value": "-788.68 pts"
+     },
+     {
+      "criterion": "2. P0 net > 0 in more than half of weeks with trades",
+      "met": false,
+      "value": "6 of 22"
+     },
+     {
+      "criterion": "3. at least 4 of 6 configurations net > 0 at base",
+      "met": false,
+      "value": "0 of 6"
+     },
+     {
+      "criterion": "4. P0 net > 0 at W25",
+      "met": false,
+      "value": "-1392.21 pts"
+     },
+     {
+      "criterion": "5. P0 net > 0 excluding gap-adjacent trades",
+      "met": false,
+      "value": "-745.43 pts"
+     },
+     {
+      "criterion": "6. best week < 50% and best day < 30% of P0 net",
+      "met": false,
+      "value": "n/a (net <= 0)"
+     }
+    ],
+    "trades": 192,
+    "net_base": -788.677,
+    "expectancy": -4.1077,
+    "by_period": {
+     "early": -142.308,
+     "late": -646.369
+    },
+    "by_year": {
+     "2026": -788.677
+    },
+    "net_without_top5_trades": -1239.781,
+    "net_without_top5_days": -1368.644,
+    "first_half_days_net": -219.716,
+    "second_half_days_net": -568.961,
+    "bootstrap_p_mean_le_0": 0.9153,
+    "holm_adjusted_p": 1.0,
+    "downgrades": [],
+    "final": "REJECTED AS A CFD PROXY \u2014 DO NOT BUY CME DATA FOR THIS HYPOTHESIS YET"
+   },
+   "P2": {
+    "status_section7": "REJECTED AS A CFD PROXY \u2014 DO NOT BUY CME DATA FOR THIS HYPOTHESIS YET",
+    "checks": [
+     {
+      "criterion": "1. P0 net > 0 at base",
+      "met": false,
+      "value": "-1566.92 pts"
+     },
+     {
+      "criterion": "2. P0 net > 0 in more than half of weeks with trades",
+      "met": false,
+      "value": "4 of 22"
+     },
+     {
+      "criterion": "3. at least 4 of 6 configurations net > 0 at base",
+      "met": false,
+      "value": "0 of 6"
+     },
+     {
+      "criterion": "4. P0 net > 0 at W25",
+      "met": false,
+      "value": "-1692.78 pts"
+     },
+     {
+      "criterion": "5. P0 net > 0 excluding gap-adjacent trades",
+      "met": false,
+      "value": "-1523.67 pts"
+     },
+     {
+      "criterion": "6. best week < 50% and best day < 30% of P0 net",
+      "met": false,
+      "value": "n/a (net <= 0)"
+     }
+    ],
+    "trades": 192,
+    "net_base": -1566.92,
+    "expectancy": -8.161,
+    "by_period": {
+     "early": 5.6393,
+     "late": -1572.5593
+    },
+    "by_year": {
+     "2026": -1566.92
+    },
+    "net_without_top5_trades": -2083.056,
+    "net_without_top5_days": -2166.4167,
+    "first_half_days_net": -892.6427,
+    "second_half_days_net": -674.2773,
+    "bootstrap_p_mean_le_0": 0.998,
+    "holm_adjusted_p": 1.0,
+    "downgrades": [],
+    "final": "REJECTED AS A CFD PROXY \u2014 DO NOT BUY CME DATA FOR THIS HYPOTHESIS YET"
+   },
+   "P3": {
+    "status_section7": "REJECTED AS A CFD PROXY \u2014 DO NOT BUY CME DATA FOR THIS HYPOTHESIS YET",
+    "checks": [
+     {
+      "criterion": "1. P0 net > 0 at base",
+      "met": false,
+      "value": "-312.41 pts"
+     },
+     {
+      "criterion": "2. P0 net > 0 in more than half of weeks with trades",
+      "met": false,
+      "value": "9 of 22"
+     },
+     {
+      "criterion": "3. at least 4 of 6 configurations net > 0 at base",
+      "met": false,
+      "value": "0 of 6"
+     },
+     {
+      "criterion": "4. P0 net > 0 at W25",
+      "met": false,
+      "value": "-451.03 pts"
+     },
+     {
+      "criterion": "5. P0 net > 0 excluding gap-adjacent trades",
+      "met": false,
+      "value": "-312.41 pts"
+     },
+     {
+      "criterion": "6. best week < 50% and best day < 30% of P0 net",
+      "met": false,
+      "value": "n/a (net <= 0)"
+     }
+    ],
+    "trades": 65,
+    "net_base": -312.4113,
+    "expectancy": -4.8063,
+    "by_period": {
+     "early": 41.6533,
+     "late": -354.0647
+    },
+    "by_year": {
+     "2026": -312.4113
+    },
+    "net_without_top5_trades": -566.8387,
+    "net_without_top5_days": -566.8387,
+    "first_half_days_net": 11.6933,
+    "second_half_days_net": -324.1047,
+    "bootstrap_p_mean_le_0": 0.9085,
+    "holm_adjusted_p": 1.0,
+    "downgrades": [],
+    "final": "REJECTED AS A CFD PROXY \u2014 DO NOT BUY CME DATA FOR THIS HYPOTHESIS YET"
+   },
+   "P4": {
+    "status_section7": "REJECTED AS A CFD PROXY \u2014 DO NOT BUY CME DATA FOR THIS HYPOTHESIS YET",
+    "checks": [
+     {
+      "criterion": "1. P0 net > 0 at base",
+      "met": false,
+      "value": "-1126.28 pts"
+     },
+     {
+      "criterion": "2. P0 net > 0 in more than half of weeks with trades",
+      "met": false,
+      "value": "6 of 22"
+     },
+     {
+      "criterion": "3. at least 4 of 6 configurations net > 0 at base",
+      "met": false,
+      "value": "0 of 6"
+     },
+     {
+      "criterion": "4. P0 net > 0 at W25",
+      "met": false,
+      "value": "-1513.58 pts"
+     },
+     {
+      "criterion": "5. P0 net > 0 excluding gap-adjacent trades",
+      "met": false,
+      "value": "-1080.12 pts"
+     },
+     {
+      "criterion": "6. best week < 50% and best day < 30% of P0 net",
+      "met": false,
+      "value": "n/a (net <= 0)"
+     }
+    ],
+    "trades": 466,
+    "net_base": -1126.276,
+    "expectancy": -2.4169,
+    "by_period": {
+     "early": -105.836,
+     "late": -1020.44
+    },
+    "by_year": {
+     "2026": -1126.276
+    },
+    "net_without_top5_trades": -1447.164,
+    "net_without_top5_days": -2084.728,
+    "first_half_days_net": 35.9213,
+    "second_half_days_net": -1162.1973,
+    "bootstrap_p_mean_le_0": 0.8771,
+    "holm_adjusted_p": 1.0,
+    "downgrades": [],
+    "final": "REJECTED AS A CFD PROXY \u2014 DO NOT BUY CME DATA FOR THIS HYPOTHESIS YET"
+   },
+   "P5": {
+    "status_section7": "REJECTED AS A CFD PROXY \u2014 DO NOT BUY CME DATA FOR THIS HYPOTHESIS YET",
+    "checks": [
+     {
+      "criterion": "1. P0 net > 0 at base",
+      "met": false,
+      "value": "-1047.97 pts"
+     },
+     {
+      "criterion": "2. P0 net > 0 in more than half of weeks with trades",
+      "met": false,
+      "value": "9 of 22"
+     },
+     {
+      "criterion": "3. at least 4 of 6 configurations net > 0 at base",
+      "met": false,
+      "value": "0 of 6"
+     },
+     {
+      "criterion": "4. P0 net > 0 at W25",
+      "met": false,
+      "value": "-1177.51 pts"
+     },
+     {
+      "criterion": "5. P0 net > 0 excluding gap-adjacent trades",
+      "met": false,
+      "value": "-1047.97 pts"
+     },
+     {
+      "criterion": "6. best week < 50% and best day < 30% of P0 net",
+      "met": false,
+      "value": "n/a (net <= 0)"
+     }
+    ],
+    "trades": 194,
+    "net_base": -1047.9701,
+    "expectancy": -5.4019,
+    "by_period": {
+     "early": -119.3067,
+     "late": -928.6635
+    },
+    "by_year": {
+     "2026": -1047.9701
+    },
+    "net_without_top5_trades": -1329.0621,
+    "net_without_top5_days": -1656.1681,
+    "first_half_days_net": -270.4675,
+    "second_half_days_net": -777.5027,
+    "bootstrap_p_mean_le_0": 0.9756,
+    "holm_adjusted_p": 1.0,
+    "downgrades": [],
+    "final": "REJECTED AS A CFD PROXY \u2014 DO NOT BUY CME DATA FOR THIS HYPOTHESIS YET"
+   }
+  }
+ },
+ "regimes_P0": {
+  "V_tercile": {
+   "high": {
+    "trades": 65,
+    "net": -371.4822
+   },
+   "mid": {
+    "trades": 62,
+    "net": -1.4396
+   },
+   "low": {
+    "trades": 66,
+    "net": -125.664
+   }
+  },
+  "day_type": {
+   "trend (>=0.5)": {
+    "trades": 80,
+    "net": -513.0916
+   },
+   "range (<0.5)": {
+    "trades": 113,
+    "net": 14.5058
+   }
+  }
+ },
+ "entry_spread_P0": {
+  "median": 1.2,
+  "min": 0.9,
+  "max": 34.2
+ }
+}
