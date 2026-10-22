@@ -38,7 +38,7 @@ Protected: 1 (S27, PEI-Q1). Not an edge: 1 (S25). Insufficient data: 1 (S24).
 | AUR-S11 | Time-series momentum (P500, P600) | 13 instruments / daily/monthly | NOT SUPPORTED | NOT SUPPORTED, power 0.155 | K | ONLY via AUR-S27's verdict: retail CFD financing kills it on FTMO |
 | AUR-S12 | ORB5: 5-minute opening-range breakout (Zarattini & Aziz 2023) | QQQ + 52 instruments / 5m / 1m | P834 evidence-grade +0.00140 R, t +0.36, 365,987 trades | REJECTED (P834 verdict A; P911 category B) | H, E, J | NO: family exhausted (P911) |
 | AUR-S13 | ORB state/selection/exclusion/action/survival/x-market (P812-P833) | 15 ETFs 2008-26; 28-52 CFDs/futures / 5m / 1s | P822 double holdout +0.0009 R; P826 +0.018 R t 2.56 -> P834 +0.0014 | NOT MONETISABLE (P911 category D) | E, J, H | NO |
-| AUR-S14 | OPEN_DRIFT (P808 -> P911 H1 -> P912) | QQQ (P808); US500, US100 CFD quotes (P911); GER40 transfer / 1m | P912 repaired disc+val base +0.046 R (t 1.78), conservative +0.021; holdout +0.060 (t 1.71) | INCONCLUSIVE | K, E, M, G | YES: the only open intraday lead |
+| AUR-S14 | OPEN_DRIFT (P808 -> P911 H1 -> P912) | QQQ (P808); US500, US100 CFD quotes (P911); GER40 transfer / 1m | P912 repaired disc+val base +0.046 R (t 1.78), conservative +0.021; holdout +0.060 (t 1.71) | INCONCLUSIVE | K, E, M, G, D | YES: the only open intraday lead |
 | AUR-S15 | EXT_REVERT (P911 H2) | US500, US100 CFD / 1m | -0.103 R (t -2.59) | REJECTED | A | MIRROR ONLY: 'extreme morning moves continue' (P912 E2) is a new hypothesis |
 | AUR-S16 | PD_REJECT (P911 H3) | US500, US100 CFD / 1m | -0.035 R | REJECTED | A, E | NO |
 | AUR-S17 | GAP_FADE, EU->US spillover, round numbers (P911 H4-H6) | indices / 1m | n/a | UNTESTED (scored 19, 19, 13 of 27) | - | LOW (gap fade testable on ETFs) |

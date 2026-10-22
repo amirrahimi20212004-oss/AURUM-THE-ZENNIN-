@@ -31,6 +31,7 @@ is named.
 | RE-13 | Typing calendars from memory (FOMC) | P818 notes it is fallible | AREE does not test calendar events without a sourced list (FOMC deferred) |
 | RE-14 | Conditional scan whose MDE is several times the base effect (31 cells, Holm, n ~ 4,300 for a ~0.03 R effect) | AREE S01 | preregistration must state the conditional MDE and compare it to the base effect (MP-5) |
 | RE-15 | **Power or intake adequacy that eases as assumed cost rises:** a higher execution cost makes an otherwise underpowered design look acceptable | **reported by PEI-Q1, 2026-10-22, in the P910-X research-intake power rule.** Not in any ref AREE can read; **unverified by AREE** | `power_audit.py` cost-monotonicity invariant, with two tests: `test_s01_adequacy_numbers_never_ease_as_cost_rises` and `test_power_audit_catches_a_cost_defined_target`. Design rule MP-6 |
+| RE-16 | Reading a property of the **trade wrapper** (stop + R scaling) as a property of the **market**: S01's 'QQQ-only' drift. Measured directly, SPY drifts too | AREE S01 `05` §2, corrected in `08` §1.3 | Report the mechanism measurement (signed gross bp, no stop) next to every trade result; `design_study.py` |
 
 ## B. Experiment entries
 

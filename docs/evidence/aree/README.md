@@ -21,6 +21,7 @@ governance.
 | [`05-pilot-s01-results.md`](05-pilot-s01-results.md), `pilot_s01_results.json`, `pilot_s01_opportunity_ledger.csv.gz` | D5 discovery results | see file |
 | [`06-research-roadmap.md`](06-research-roadmap.md) | D6 roadmap and research queue | PROPOSED |
 | [`07-methodology-ledger.md`](07-methodology-ledger.md) | Phase 8 learning ledger | LIVE; RE-15 / N-001 records PEI-Q1's P910-X notice |
+| [`08-pilot-review-and-allocation.md`](08-pilot-review-and-allocation.md), `design_study_open_drift.json` | S01 scientific review, OPEN_DRIFT design calibration (EXPLORE only), next allocation | COMPLETE: recommends B (MONTH_END_REBAL) |
 | `power_audit_s01.json` | cost-monotonicity audit of S01's adequacy numbers (`power_audit.py`) | COMPLETE: no violation |
 
 **Code:** `apps/core/scripts/research/aree/`.
@@ -28,6 +29,7 @@ governance.
 - `core.py`: sessions, rule, execution, features.
 - `stats.py`, `pilot.py`, `inventory.py`.
 - `power_audit.py`: RE-15 guard.
+- `design_study.py`: EXPLORE-only power calibration.
 
 **Tests:** `apps/core/tests/test_aree_pilot.py`. These are structural
 only: they need no network and no data.

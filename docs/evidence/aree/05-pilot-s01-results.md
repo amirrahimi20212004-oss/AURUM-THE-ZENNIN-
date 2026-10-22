@@ -202,3 +202,18 @@ design.
 - **No holdout or reserved data was consumed.** CHECK was read only
   unconditionally, for the reported summary. It was never read per
   cell.
+
+## 6. Correction (2026-10-22, AREE review `08` §1.3)
+
+§2 reading item 2 ("lives almost entirely in QQQ … points to something
+Nasdaq-specific") is **withdrawn for the phenomenon**. It describes the
+S01 *trade* only.
+
+Measured directly (signed bp from 09:35, no stop, EXPLORE only;
+`design_study_open_drift.json`), SPY carries the drift too:
+- +2.6 bp at 30 minutes (t 3.07);
+- +4.6 bp to the close (t 2.18).
+
+The trade's stop and R scaling erase it. This section is appended; the
+original text above is left as written.
+
