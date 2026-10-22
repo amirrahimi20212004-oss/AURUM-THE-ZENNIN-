@@ -169,3 +169,18 @@ def test_holm_is_monotone():
     h = stats.holm({"a": 0.01, "b": 0.02, "c": 0.04})
     assert h["a"] == pytest.approx(0.03) and h["b"] == pytest.approx(0.04)
     assert h["c"] == pytest.approx(0.04)
+
+
+def test_inventory_cites_only_existing_evidence():
+    import subprocess
+
+    import inventory
+
+    for sha in inventory.REFS.values():
+        if subprocess.run(
+            ["git", "cat-file", "-e", sha], capture_output=True
+        ).returncode:
+            pytest.skip("research branches not fetched in this checkout")
+    assert inventory.missing() == []
+    ids = [r["id"] for r in inventory.ROWS]
+    assert len(ids) == len(set(ids))
