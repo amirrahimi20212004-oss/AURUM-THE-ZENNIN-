@@ -30,6 +30,7 @@ is named.
 | RE-12 | Research memory lost with ephemeral scratchpads | M76–M82 scripts, P911 raw tapes, E-LSE raw data | code and frozen plans committed before the run; raw data recorded by sha256 manifest |
 | RE-13 | Typing calendars from memory (FOMC) | P818 notes it is fallible | AREE does not test calendar events without a sourced list (FOMC deferred) |
 | RE-14 | Conditional scan whose MDE is several times the base effect (31 cells, Holm, n ~ 4,300 for a ~0.03 R effect) | AREE S01 | preregistration must state the conditional MDE and compare it to the base effect (MP-5) |
+| RE-15 | **Power or intake adequacy that eases as assumed cost rises:** a higher execution cost makes an otherwise underpowered design look acceptable | **reported by PEI-Q1, 2026-10-22, in the P910-X research-intake power rule.** Not in any ref AREE can read; **unverified by AREE** | `power_audit.py` cost-monotonicity invariant, with two tests: `test_s01_adequacy_numbers_never_ease_as_cost_rises` and `test_power_audit_catches_a_cost_defined_target`. Design rule MP-6 |
 
 ## B. Experiment entries
 
@@ -67,3 +68,64 @@ tests.
 | MP-3 | Treat SPY/QQQ 2005–2007 as a **single-use pre-sample confirmation set**, unlockable once per family by the owner under ADR-0016 | It is the only historical period never read by the open-drift family. It is weaker than forward data for current tradability (era), but it is available now | PROPOSED: needs an owner decision |
 | MP-4 | Replace S01 gate 5 (point-total comparison) with a clustered test of the total-R difference | the smoke test showed that a real planted effect can fail it by chance | PROPOSED, for S0x |
 | MP-5 | A conditional preregistration must show its MDE per cell versus the base effect, and justify k | RE-14 | PROPOSED |
+| MP-6 | Every AREE preregistration states its power target in **gross or fixed-R terms, chosen before cost scenarios are set**. Its power section must be shown cost-monotone: a higher assumed cost may never lower the required sample, raise the reported power, or turn "unpowered" into "powered". This applies to AREE designs only. **It does not touch P910-X or any frozen rule** | RE-15 | PROPOSED; adopted provisionally for AREE's own unfrozen designs, pending owner approval |
+
+## D. External methodology notices
+
+### N-001: P910-X intake power rule (from PEI-Q1, 2026-10-22)
+
+**Notice.** Higher execution costs can make an otherwise underpowered
+design appear acceptable. PEI-Q1 owns the investigation.
+
+**What AREE did:**
+- Searched every ref of the repository (`main`, `eager-tesla`,
+  `determined-volta`, this branch) for P910-X. It is **absent**.
+- `eager:docs/evidence/p910/` (the cost audit and capital-acquisition
+  gate) contains no power or intake rule.
+- So the rule exists only in PEI-Q1's unpublished workspace. AREE did
+  **not** look there, did not reproduce it, and did not modify any P910
+  or P910-X code or frozen rule.
+
+**AREE's guess at the mechanism.** Unverified and not PEI-Q1's
+statement: the power target is defined *through* cost. One example is
+"powered to detect the break-even effect". Raising the cost then raises
+the target, so a fixed sample looks adequate. This is recorded only so
+the guard has something concrete to test against
+(`test_power_audit_catches_a_cost_defined_target`).
+
+**Audit of completed AREE work** (`power_audit_s01.json`, from the
+committed S01 ledger):
+- **No violation.** As cost goes gross → optimistic → base →
+  conservative:
+  - the net effect falls monotonically;
+  - the years needed to confirm it rise (EXPLORE 10.5 → 12.6 → 29.7 →
+    398; CHECK 18.9 → 29.0 → 140 → unattainable);
+  - the MDE is cost-invariant (0.0500 → 0.0501 R).
+- S01's gates were fixed-α Holm on base-cost differences, with power
+  *reported*, never gated. The fixed minimum is +0.02 R, independent of
+  cost.
+- **The S01 conclusion stands unchanged.**
+
+**Audit of inherited evidence AREE relies on** (read-only):
+
+| evidence | how adequacy was set | exposed to RE-15? |
+|---|---|---|
+| P911 MDE table, status rule | MDE against a fixed +0.02 R | no |
+| P912 forward power table | dates needed for a given **net** effect | no: higher cost → smaller net → more dates |
+| P912 cost decision rule | cost compared with break-even; not a power rule | no, but see the review flag on Q1 |
+| P907 ranking (P(reaches +0.02 R net)) | judgement-based prioritisation, not a power gate | not a power rule |
+| Inventory statuses | none was assigned through P910-X (no committed trace) | **unknown** if P910-X screened intake upstream. Re-check when PEI-Q1 reports |
+
+**Planned designs flagged for review** (none is frozen yet; mirrored in
+`06` and `02`):
+
+| design | flag | required before freezing |
+|---|---|---|
+| Q2 S01-A1 (QQQ, 3 monotone tests) | REVIEW | MDE versus the gross base effect (MP-5, MP-6) |
+| Q3 MONTH_END_REBAL | **REVIEW: highest exposure** | P904's "+63 bp vs 0.8 bp cost" is an economic margin, not power. The power section must be computed at the event level (~12/yr) on the **gross** effect, before cost scenarios are written. Low frequency makes it the design most likely to look adequate only through a cost-shaped target |
+| Q4 morning continuation | REVIEW | MP-6 power section |
+| Q5 gap fade on ETFs | REVIEW | MP-6 power section |
+| Q6 P-1 intraday momentum | **REVIEW** | power against the **post-publication** effect, not the paper's in-sample effect, and not against a cost-defined target |
+| Q7 P-3 periodicity transfer | REVIEW | MP-6 power section |
+| Paper pipeline TRIAGE stage (`03`) | REVIEW | add "power target fixed before costs" to the triage gate (MP-6) |
+| Q1 FTMO cost measurement (P912 §C) | **no AREE change** | It is frozen and not AREE's. Its INSUFFICIENT DATA rule is count-based. Noted for PEI-Q1 and the owner only: the measured cost feeds no power calculation in AREE |

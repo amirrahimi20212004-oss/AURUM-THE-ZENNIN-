@@ -88,3 +88,9 @@ was chosen because its failure is **not** cleanly "no predictability":
 | 3 | Morning-move continuation | medium | strong negative of its mirror | yes | medium | **low vs S14** | low |
 | 4 | Gap fade on ETFs | weak–medium | none (untested) | yes | medium (predicted to fail) | medium | low |
 | 5 | Failed breakout, gold | weak | none on gold | yes | low–medium | high | blocked (PEI-Q1) |
+
+**Review flag (RE-15, 2026-10-22).** Candidates #2–#4 have unfrozen
+preregistrations, and each is flagged for review against the suspected
+P910-X defect. Its power section must not let a higher cost make it look
+adequate (ledger §D N-001). #2 is the most exposed (~12 events a year).
+#1 was audited on its completed S01 run: no violation.

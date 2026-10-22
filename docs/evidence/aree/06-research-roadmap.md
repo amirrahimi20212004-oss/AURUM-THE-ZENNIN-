@@ -84,16 +84,28 @@ untouched data under its frozen rule. Until then, Stage 5 does not run.
 - US500 and US100 treated as one risk unit (P912);
 - fees, survival, time to first payout.
 
+## Methodology notice RE-15 (PEI-Q1, 2026-10-22)
+
+A suspected defect in the P910-X intake power rule: higher costs can make
+an underpowered design look acceptable. PEI-Q1 investigates; AREE does
+not touch P910-X.
+
+Until PEI-Q1 reports, every queued AREE design below carries a **REVIEW**
+flag. Its preregistration must state a cost-independent power target and
+pass the cost-monotonicity check (MP-6; ledger §D N-001) before it is
+frozen. Q3 (MONTH_END_REBAL) has the highest exposure, because of its
+low event frequency.
+
 ## Research queue (state at this writing)
 
 | id | item | status | owner gate |
 |---|---|---|---|
 | Q1 | FTMO cost measurement (P912 §C) | waiting | owner |
-| Q2 | S01-A1 (QQQ, 3 monotone tests), optional | not recommended ahead of Q3 | owner |
-| Q3 | MONTH_END_REBAL preregistration | next | — |
-| Q4 | Morning continuation | queued | — |
-| Q5 | Gap fade ETFs | queued | — |
-| Q6 | P-1 intraday momentum | queued | — |
-| Q7 | P-3 periodicity transfer | queued | — |
+| Q2 | S01-A1 (QQQ, 3 monotone tests), optional | not recommended ahead of Q3 | owner; REVIEW (RE-15) |
+| Q3 | MONTH_END_REBAL preregistration | next | REVIEW (RE-15) |
+| Q4 | Morning continuation | queued | REVIEW (RE-15) |
+| Q5 | Gap fade ETFs | queued | REVIEW (RE-15) |
+| Q6 | P-1 intraday momentum | queued | REVIEW (RE-15) |
+| Q7 | P-3 periodicity transfer | queued | REVIEW (RE-15) |
 | Q8 | Failed breakout gold | blocked | PEI-Q1 |
 | — | ORB family, forced flows A1/B1/D1/H2/I1/F1, trend on CFDs, session fair-price reversion, OHLC state features | **ARCHIVED** | reopening needs a genuinely new, testable explanation (brief, Phase 10) |

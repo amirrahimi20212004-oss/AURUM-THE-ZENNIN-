@@ -184,3 +184,45 @@ def test_inventory_cites_only_existing_evidence():
     assert inventory.missing() == []
     ids = [r["id"] for r in inventory.ROWS]
     assert len(ids) == len(set(ids))
+
+
+def test_s01_adequacy_numbers_never_ease_as_cost_rises():
+    import power_audit
+
+    if not power_audit.LEDGER.exists():
+        pytest.skip("S01 ledger not present")
+    assert power_audit.violations(power_audit.audit(power_audit.load())) == []
+
+
+def test_power_audit_catches_a_cost_defined_target():
+    """A design 'powered' only at a higher cost must be flagged."""
+    import power_audit
+
+    row = {"mean_R": 0.01, "se_R": 0.02, "mde_R": 0.05}
+    fake = {
+        "explore": {
+            "gross": {
+                **row,
+                "trades_to_confirm_observed": 9e4,
+                "powered_for_observed": 0.0,
+            },
+            "optimistic": {
+                **row,
+                "trades_to_confirm_observed": 9e4,
+                "powered_for_observed": 0.0,
+            },
+            "base": {
+                **row,
+                "trades_to_confirm_observed": 9e4,
+                "powered_for_observed": 0.0,
+            },
+            "conservative": {
+                **row,
+                "trades_to_confirm_observed": 1e3,
+                "powered_for_observed": 1.0,
+            },
+        }
+    }
+    v = power_audit.violations(fake)
+    assert any("required sample fell" in x for x in v)
+    assert any("became 'powered'" in x for x in v)
