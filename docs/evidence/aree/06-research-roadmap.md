@@ -102,7 +102,7 @@ low event frequency.
 |---|---|---|---|
 | Q1 | FTMO cost measurement (P912 §C) | waiting | owner |
 | Q2 | S01-A1 (QQQ, 3 monotone tests), optional | not recommended ahead of Q3 | owner; REVIEW (RE-15) |
-| Q3 | MONTH_END_REBAL preregistration | next | REVIEW (RE-15) |
+| Q3 | MONTH_END_REBAL: S02 frozen (`10`), provenance (`09`), audit 0/716, power simulated | **awaiting owner approval to run** | owner; RE-15 addressed (target fixed in rho, cost-independent) |
 | Q4 | Morning continuation | queued | REVIEW (RE-15) |
 | Q5 | Gap fade ETFs | queued | REVIEW (RE-15) |
 | Q6 | P-1 intraday momentum | queued | REVIEW (RE-15) |

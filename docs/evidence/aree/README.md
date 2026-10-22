@@ -22,6 +22,8 @@ governance.
 | [`06-research-roadmap.md`](06-research-roadmap.md) | D6 roadmap and research queue | PROPOSED |
 | [`07-methodology-ledger.md`](07-methodology-ledger.md) | Phase 8 learning ledger | LIVE; RE-15 / N-001 records PEI-Q1's P910-X notice |
 | [`08-pilot-review-and-allocation.md`](08-pilot-review-and-allocation.md), `design_study_open_drift.json` | S01 scientific review, OPEN_DRIFT design calibration (EXPLORE only), next allocation | COMPLETE: recommends B (MONTH_END_REBAL) |
+| [`09-s02-data-provenance.md`](09-s02-data-provenance.md), `s02_provenance.json` | S02 data provenance: coverage, timestamps, raw-price proof, IEF unavailable | COMPLETE |
+| [`10-s02-preregistration.md`](10-s02-preregistration.md), `s02_causality_audit.json`, `s02_power.json` | S02 MONTH_END_REBAL frozen design, look-ahead audit (0/716), power and falsifier simulation | FROZEN, **NOT RUN**: awaiting owner approval |
 | `power_audit_s01.json` | cost-monotonicity audit of S01's adequacy numbers (`power_audit.py`) | COMPLETE: no violation |
 
 **Code:** `apps/core/scripts/research/aree/`.
@@ -30,6 +32,7 @@ governance.
 - `stats.py`, `pilot.py`, `inventory.py`.
 - `power_audit.py`: RE-15 guard.
 - `design_study.py`: EXPLORE-only power calibration.
+- `s02_data.py`, `s02_core.py`, `s02_provenance.py`, `s02_power.py`, `s02_month_end.py`: S02 (`run` gated on `AREE_S02_APPROVED`).
 
 **Tests:** `apps/core/tests/test_aree_pilot.py`. These are structural
 only: they need no network and no data.

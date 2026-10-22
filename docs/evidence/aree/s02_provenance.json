@@ -1,0 +1,177 @@
+{
+ "window": [
+  "2008-01-01",
+  "2022-12-31"
+ ],
+ "nyse_rule_sessions": 3777,
+ "SPY": {
+  "available": true,
+  "rows": 3777,
+  "first": "2008-01-02",
+  "last": "2022-12-30",
+  "duplicate_days": 0,
+  "missing_vs_nyse": [],
+  "extra_vs_nyse": [],
+  "bad_ohlc": 0,
+  "zero_or_null_volume": 0,
+  "ts_labels": [
+   "00:00:00.000000"
+  ],
+  "splits_in_window": [],
+  "dividends_in_window": 60,
+  "dividends_per_year": {
+   "2008": 4,
+   "2009": 4,
+   "2010": 4,
+   "2011": 4,
+   "2012": 4,
+   "2013": 4,
+   "2014": 4,
+   "2015": 4,
+   "2016": 4,
+   "2017": 4,
+   "2018": 4,
+   "2019": 4,
+   "2020": 4,
+   "2021": 4,
+   "2022": 4
+  },
+  "daily_vs_1m": {
+   "days_compared": 3746,
+   "open_eq_0930_open": 1.0,
+   "close_eq_1559_close": 1.0,
+   "worst_close_diff_bp": 0.0,
+   "complete_rth_days": 3739
+  },
+  "adjustment_test": {
+   "ex_dates_tested": 60,
+   "median_ratio": 0.5021113572110404,
+   "iqr": [
+    0.10859576440639845,
+    1.1964208434967483
+   ],
+   "control_median": -0.09677975057922131,
+   "control_iqr": [
+    -0.6774582540545766,
+    0.48389875289613404
+   ],
+   "mean_ex_minus_control_in_dividends": 0.6463305955077195,
+   "se": 0.22582190222927917,
+   "z_vs_adjusted_0": 2.8621253701578238,
+   "z_vs_unadjusted_1": -1.5661430578739721,
+   "reading": "UNADJUSTED: ex-date drop present in the bars"
+  },
+  "ex_date_position": {
+   "first_session_of_month": 0,
+   "in_last_5_sessions": 0,
+   "other": 60
+  }
+ },
+ "TLT": {
+  "available": true,
+  "rows": 3777,
+  "first": "2008-01-02",
+  "last": "2022-12-30",
+  "duplicate_days": 0,
+  "missing_vs_nyse": [],
+  "extra_vs_nyse": [],
+  "bad_ohlc": 0,
+  "zero_or_null_volume": 0,
+  "ts_labels": [
+   "00:00:00.000000"
+  ],
+  "splits_in_window": [],
+  "dividends_in_window": 180,
+  "dividends_per_year": {
+   "2008": 12,
+   "2009": 12,
+   "2010": 12,
+   "2011": 12,
+   "2012": 12,
+   "2013": 12,
+   "2014": 12,
+   "2015": 12,
+   "2016": 12,
+   "2017": 12,
+   "2018": 12,
+   "2019": 12,
+   "2020": 12,
+   "2021": 12,
+   "2022": 12
+  },
+  "daily_vs_1m": {
+   "days_compared": 64,
+   "open_eq_0930_open": 1.0,
+   "close_eq_1559_close": 1.0,
+   "worst_close_diff_bp": 0.0,
+   "complete_rth_days": 38
+  },
+  "adjustment_test": {
+   "ex_dates_tested": 180,
+   "median_ratio": 1.6030569168929667,
+   "iqr": [
+    -0.643278299833551,
+    3.2317432033925004
+   ],
+   "control_median": -0.07496350214487829,
+   "control_iqr": [
+    -1.686678798260108,
+    1.6117152961152295
+   ],
+   "mean_ex_minus_control_in_dividends": 1.48088232978684,
+   "se": 0.28397058350579746,
+   "z_vs_adjusted_0": 5.214914557361562,
+   "z_vs_unadjusted_1": 1.6934230435069784,
+   "reading": "UNADJUSTED: ex-date drop present in the bars"
+  },
+  "ex_date_position": {
+   "first_session_of_month": 165,
+   "in_last_5_sessions": 8,
+   "other": 7
+  }
+ },
+ "IEF": {
+  "available": false,
+  "error": "HTTP Error 404: Not Found"
+ },
+ "GLD": {
+  "available": true,
+  "rows": 3777,
+  "first": "2008-01-02",
+  "last": "2022-12-30",
+  "duplicate_days": 0,
+  "missing_vs_nyse": [],
+  "extra_vs_nyse": [],
+  "bad_ohlc": 0,
+  "zero_or_null_volume": 0,
+  "ts_labels": [
+   "00:00:00.000000"
+  ],
+  "splits_in_window": [],
+  "dividends_in_window": 0,
+  "dividends_per_year": {
+   "2008": 0,
+   "2009": 0,
+   "2010": 0,
+   "2011": 0,
+   "2012": 0,
+   "2013": 0,
+   "2014": 0,
+   "2015": 0,
+   "2016": 0,
+   "2017": 0,
+   "2018": 0,
+   "2019": 0,
+   "2020": 0,
+   "2021": 0,
+   "2022": 0
+  },
+  "daily_vs_1m": {
+   "days_compared": 64,
+   "open_eq_0930_open": 1.0,
+   "close_eq_1559_close": 1.0,
+   "worst_close_diff_bp": 0.0,
+   "complete_rth_days": 41
+  }
+ }
+}
