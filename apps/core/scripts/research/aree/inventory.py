@@ -405,7 +405,7 @@ ROWS: list[dict[str, object]] = [
         "failure_notes": "Fails Holm; 55% of R from 2018; -0.003 R ex top 1%; forward-filled-bar defect found and repaired in P912.",
         "data_available": "LSE SPY/QQQ 1m 2005-2026 (this session); HistData blocked here",
         "reproducible": "YES (P912 reproduced every P911 trade)",
-        "conditional_research": "NO: pilot S01 is the first",
+        "conditional_research": "YES: AREE S01 (2026-10-22), 0/31 cells survive Holm; MDE 0.14-0.20 R",
         "warrants_more": "YES: the only open intraday lead",
     },
     {

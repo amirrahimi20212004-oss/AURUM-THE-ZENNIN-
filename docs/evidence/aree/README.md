@@ -1,0 +1,42 @@
+# P-AREE — Aurum Research & Edge Evolution Engine
+
+A workstream independent of PEI-Q1. It turns Aurum's strategy history into
+a research queue:
+- inventory;
+- diagnosis;
+- per-strategy conditional research;
+- versioned evolution;
+- published-paper intake.
+
+All of it runs under Aurum's existing preregistration and holdout
+governance.
+
+| file | deliverable | status |
+|---|---|---|
+| [`00-environment-and-isolation-audit.md`](00-environment-and-isolation-audit.md) | D1 environment and PEI-Q1 boundary | COMPLETE |
+| [`01-historical-inventory.md`](01-historical-inventory.md), [`inventory.json`](inventory.json) | D2 inventory, 27 rows, evidence verified at pinned commits | COMPLETE |
+| [`02-rehabilitation-shortlist.md`](02-rehabilitation-shortlist.md) | D3 five-strategy shortlist | COMPLETE (proposals) |
+| [`03-published-research-pipeline.md`](03-published-research-pipeline.md) | D4 pipeline design and three pilot papers | DESIGN; nothing ingested |
+| [`04-pilot-s01-preregistration.md`](04-pilot-s01-preregistration.md) | D5 frozen plan (sha pinned in `pilot.py`) | FROZEN, commit `9742537`, before any return |
+| [`05-pilot-s01-results.md`](05-pilot-s01-results.md), `pilot_s01_results.json`, `pilot_s01_opportunity_ledger.csv.gz` | D5 discovery results | see file |
+| [`06-research-roadmap.md`](06-research-roadmap.md) | D6 roadmap and research queue | PROPOSED |
+| [`07-methodology-ledger.md`](07-methodology-ledger.md) | Phase 8 learning ledger | LIVE |
+
+**Code:** `apps/core/scripts/research/aree/`.
+- `lse.py`: partition-guarded fetch.
+- `core.py`: sessions, rule, execution, features.
+- `stats.py`, `pilot.py`, `inventory.py`.
+
+**Tests:** `apps/core/tests/test_aree_pilot.py`. These are structural
+only: they need no network and no data.
+
+**Reproduce:**
+
+```bash
+cd apps/core/scripts/research/aree
+python3 inventory.py verify     # needs the eager-tesla and determined-volta commits fetched
+python3 pilot.py run            # needs LSE access; refuses if the preregistration changed
+```
+
+**Nothing here is a validated edge.** No trading, no orders, no challenge
+purchase.

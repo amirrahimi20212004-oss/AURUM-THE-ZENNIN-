@@ -29,6 +29,7 @@ is named.
 | RE-11 | Effects decay by era | P904 (close window gone by 2021) | report by year and by partition; the confirmation set is the most recent untouched data |
 | RE-12 | Research memory lost with ephemeral scratchpads | M76–M82 scripts, P911 raw tapes, E-LSE raw data | code and frozen plans committed before the run; raw data recorded by sha256 manifest |
 | RE-13 | Typing calendars from memory (FOMC) | P818 notes it is fallible | AREE does not test calendar events without a sourced list (FOMC deferred) |
+| RE-14 | Conditional scan whose MDE is several times the base effect (31 cells, Holm, n ~ 4,300 for a ~0.03 R effect) | AREE S01 | preregistration must state the conditional MDE and compare it to the base effect (MP-5) |
 
 ## B. Experiment entries
 
@@ -44,8 +45,18 @@ tests.
 
    Most cells were expected to be null. The prior expectation was that
    **no cell survives Holm at this power**.
-2. **What happened:** see `05-pilot-s01-results.md`.
-3. Items 3–10 of the Phase 8 checklist are answered in `05` §postmortem.
+2. **What happened.** 0/31 cells survive Holm (min raw p 0.017, Holm 0.51).
+   - The design's MDE for a conditional difference was 0.14–0.20 R,
+     4–6× the unconditional drift.
+   - The unconditional gross drift reappears on ETFs (+0.046 R gross,
+     t 2.31, in EXPLORE) but sits almost entirely in QQQ.
+3. **Lesson (new, RE-14).** A wide single-feature scan with Holm over many
+   cells is the wrong instrument for a small base effect. A conditional
+   design should be sized so that its MDE is comparable to the effect it
+   hopes to find:
+   - few pre-specified monotone tests;
+   - per-instrument where the mechanism predicts it.
+4. Items 3–10 of the Phase 8 checklist are answered in `05` §4.
 
 ## C. Proposed methodology changes (awaiting owner approval)
 
@@ -54,3 +65,5 @@ tests.
 | MP-1 | Make "gate satisfiability at event frequency" a required preregistration section | RE-8 cost Aurum its strongest calendar signal | PROPOSED |
 | MP-2 | Keep one AREE-wide trial counter across all families, published with every result | P911 could only *disclose* earlier search, not absorb it | PROPOSED |
 | MP-3 | Treat SPY/QQQ 2005–2007 as a **single-use pre-sample confirmation set**, unlockable once per family by the owner under ADR-0016 | It is the only historical period never read by the open-drift family. It is weaker than forward data for current tradability (era), but it is available now | PROPOSED: needs an owner decision |
+| MP-4 | Replace S01 gate 5 (point-total comparison) with a clustered test of the total-R difference | the smoke test showed that a real planted effect can fail it by chance | PROPOSED, for S0x |
+| MP-5 | A conditional preregistration must show its MDE per cell versus the base effect, and justify k | RE-14 | PROPOSED |
