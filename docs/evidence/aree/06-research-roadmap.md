@@ -124,3 +124,14 @@ current order is in `11-intraday-scope-and-shortlist.md` §3–5.
 | 5 | C5: OPEN_DRIFT, forward monitoring + FTMO cost measurement | owner (cost data) |
 | — | S02 five-session SPY−TLT | out of scope: preserved, not run |
 
+## Queue after owner decision N-003 (2026-10-23)
+
+| order | item | state | gate |
+|---|---|---|---|
+| 1 | S03: US500/US100 month-end last hour | frozen (`14`), not run | owner review → run once |
+| 2 | C3: XAUUSD failed breakout (DOC-24) | draft (`15`) | owner decisions G1–G3 + harness route → build, freeze, review |
+| 3 | C4: market intraday momentum | queued | — |
+| 4 | C5: OPEN_DRIFT forward monitoring + FTMO cost measurement | waiting | owner (cost data) |
+| — | C1: FX month-end fix | **coordination-blocked** (PEI-Q1 owns the FX fix) | PEI-Q1 exposure publication |
+| — | Family-specific holdouts | proposal (`13`) | owner approval → ADR |
+

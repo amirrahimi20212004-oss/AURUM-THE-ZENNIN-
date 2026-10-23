@@ -1,0 +1,77 @@
+{
+ "reps": 1500,
+ "M=82 true rho=0.00": {
+  "A1": 0.04,
+  "B1": 0.043,
+  "battery": 0.208,
+  "claim_B_consistent": 0.036
+ },
+ "M=82 true rho=0.15": {
+  "A1": 0.338,
+  "B1": 0.325,
+  "battery": 0.783,
+  "claim_B_consistent": 0.305
+ },
+ "M=82 true rho=0.27": {
+  "A1": 0.755,
+  "B1": 0.742,
+  "battery": 0.927,
+  "claim_B_consistent": 0.694
+ },
+ "M=82 true rho=0.40": {
+  "A1": 0.974,
+  "B1": 0.971,
+  "battery": 0.941,
+  "claim_B_consistent": 0.913
+ },
+ "M=82 generic rho=0.15": {
+  "A1": 0.323,
+  "B1": 0.071,
+  "battery": 0.009,
+  "claim_B_consistent": 0.002
+ },
+ "M=82 generic rho=0.27": {
+  "A1": 0.733,
+  "B1": 0.069,
+  "battery": 0.0,
+  "claim_B_consistent": 0.0
+ },
+ "M=179 true rho=0.00": {
+  "A1": 0.042,
+  "B1": 0.041,
+  "battery": 0.211,
+  "claim_B_consistent": 0.037
+ },
+ "M=179 true rho=0.15": {
+  "A1": 0.545,
+  "B1": 0.533,
+  "battery": 0.908,
+  "claim_B_consistent": 0.504
+ },
+ "M=179 true rho=0.27": {
+  "A1": 0.965,
+  "B1": 0.963,
+  "battery": 0.955,
+  "claim_B_consistent": 0.921
+ },
+ "M=179 true rho=0.40": {
+  "A1": 1.0,
+  "B1": 1.0,
+  "battery": 0.959,
+  "claim_B_consistent": 0.959
+ },
+ "M=179 generic rho=0.15": {
+  "A1": 0.545,
+  "B1": 0.057,
+  "battery": 0.0,
+  "claim_B_consistent": 0.0
+ },
+ "M=179 generic rho=0.27": {
+  "A1": 0.965,
+  "B1": 0.054,
+  "battery": 0.0,
+  "claim_B_consistent": 0.0
+ },
+ "analytic_mde_rho_M=82": 0.30938330697839894,
+ "analytic_mde_rho_M=179": 0.20940029443274324
+}

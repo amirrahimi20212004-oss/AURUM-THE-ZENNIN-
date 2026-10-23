@@ -85,7 +85,7 @@
    "family": "liquidity rejection",
    "name": "FAILED_BREAKOUT (DOC-24)",
    "hypothesis": "A sweep beyond a prior gold extreme that fails back inside is a stop-run to fade.",
-   "milestones": "DOC-24 spec only",
+   "milestones": "DOC-24 spec; Milestone 6 research-only implementation (aurum_core.strategies.failed_breakout)",
    "evidence": [
     "main:docs/24-strategy-failed-breakout.md",
     "eager:docs/evidence/p911/04-experiment-results.md"
@@ -100,9 +100,9 @@
    "periods": "none",
    "status": "UNTESTED (spec); nearest relative P911 H3 PD_REJECT on US indices REJECTED",
    "diagnosis": [],
-   "failure_notes": "Never implemented as a backtest. H3 (indices, prior-day extreme) is not the gold spec.",
+   "failure_notes": "CORRECTED 2026-10-23 (AREE C3 review): implemented in Milestone 6 (STRATEGY_VERSION 0.1.0-research) and run through the validation pipeline, but it produced ZERO trades because the regime engine then returned only uncertain (B-06), and no real XAU data was imported. Never run on real data. P911 H3 (indices) is the nearest tested relative",
    "data_available": "LSE XAU/USD 1m/5m candles from 2006; GC.F futures",
-   "reproducible": "n/a",
+   "reproducible": "code exists (research-only); no real-data result exists",
    "conditional_research": "NO",
    "warrants_more": "LOW-MEDIUM: untested on its own market, but H3 is a negative prior"
   },

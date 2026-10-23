@@ -185,3 +185,5 @@ run before):
   https://www.fca.org.uk/publication/occasional-papers/occasional-paper-46.pdf
 - Gao, Han, Li & Zhou (2018) — https://profiles.wustl.edu/en/publications/market-intraday-momentum/
 - Harvey, Mazzoleni & Melone, NBER w33554 — https://www.nber.org/papers/w33554
+
+**Correction (2026-10-23, `s03_provenance.json`).** The ES.F volume caveat in §2 came from one bar. Median RTH volume is 1.7k–2.9k contracts a minute (2016–2022), which is plausible. The probe is left as written above.

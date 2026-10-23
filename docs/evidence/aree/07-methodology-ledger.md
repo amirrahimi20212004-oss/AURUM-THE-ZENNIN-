@@ -34,6 +34,8 @@ is named.
 | RE-16 | Reading a property of the **trade wrapper** (stop + R scaling) as a property of the **market**: S01's 'QQQ-only' drift. Measured directly, SPY drifts too | AREE S01 `05` §2, corrected in `08` §1.3 | Report the mechanism measurement (signed gross bp, no stop) next to every trade result; `design_study.py` |
 | RE-17 | **Raw (unadjusted) prices in a calendar study around distribution dates.** P904 H1 used raw closes. TLT's ex-dates are the first session of each month (165/180), inside the month-to-date signal; SPY's quarterly ex-dates fall in quarter-end months' signals | P904 (found by AREE S02 provenance, `09` §5) | Total-return construction from the vendor dividend table; ex-date gap test proves the bars are raw (`s02_provenance.py`); `test_total_return_adds_distribution_on_ex_date_and_never_fills` |
 | RE-18 | **A falsification battery that kills true effects.** Point-estimate sign rules (e.g. Spearman of 5 noisy quintile means) passed a true rho 0.15 mechanism only 33% of the time | AREE S02 draft, caught before freezing on synthetic data | Falsifiers fire only on significant contrary evidence (`s02_core.falsifier_verdicts`, T 2.45); battery false-kill measured by simulation before any freeze (MP-7) |
+| RE-19 | A sound design for an out-of-scope trade (S02: multi-day ETF spread) | AREE S02, owner scope correction N-002 | Every preregistration states its target instrument, intraday entry and exit, and venue before any data work |
+| RE-20 | **An inventory built from evidence documents alone missed an implementation.** AUR-S03 said Failed Breakout was "never implemented"; Milestone 6 had built and pipeline-run it (zero trades, regime gate) | AREE inventory, corrected 2026-10-23 | Inventory rows must also check `apps/core/src/aurum_core/strategies/` and the main README milestone log, not only `docs/evidence` |
 
 ## B. Experiment entries
 
@@ -166,4 +168,25 @@ for an out-of-scope trade. That cost one preregistration cycle.
 **New constraint recorded:** C1 and C3 depend on PEI-Q1's boundary
 ("London fix": LBMA gold/silver, and possibly the WM/R FX 4pm fix). AREE
 will not infer that boundary by reading PEI-Q1. It is an owner question.
+
+### N-003: owner allocation decision (2026-10-23)
+
+1. **PEI-Q1 owns the 4pm London FX fix, including EURUSD reversal
+   behaviour.** C1 is coordination-blocked. Historical FX-fix data are
+   NOT claimed untouched.
+2. **C3 (gold failed breakout) is unblocked.** Its signals and trades must
+   exclude the protected FX-fix window. The exclusion is **not** treated
+   as proof of independence.
+3. **S03 drafting is approved**; it must not run before review.
+4. **The family-specific holdout design is approved as a proposal only.**
+   No protection is modified.
+5. **Trade frequency is a factor, never the ranking criterion.**
+
+**AREE actions:**
+- S03 frozen for review (`14`), with causality audit 0/3,577.
+- C3 draft (`15`): canonical spec recovered, three gaps put to the owner,
+  mask and partitions implemented and tested.
+- Exposure ledger (`12`, 15 rows, evidence-verified).
+- Holdout architecture proposal (`13`).
+- Requirements and next steps (`16`).
 

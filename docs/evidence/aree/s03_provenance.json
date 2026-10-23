@@ -1,0 +1,101 @@
+{
+ "window": "2016-2022",
+ "nyse_sessions": 1762,
+ "ES.F": {
+  "rows": 2303319,
+  "first_session": "2016-05-30",
+  "sessions_in_calendar": 1660,
+  "sessions_missing": [],
+  "sessions_rth_complete_390": 1629,
+  "sessions_last_hour_complete_60": 1643,
+  "last_hour_missing_minutes_median": 0.0,
+  "duplicate_timestamps": 0,
+  "bad_ohlc": 0,
+  "post_close_bars_1600_1614_sessions": 1647,
+  "median_rth_volume_per_minute_by_year": {
+   "2016": 2221.0,
+   "2017": 1718.0,
+   "2018": 2261.0,
+   "2019": 1860.0,
+   "2020": 2511.0,
+   "2021": 2010.0,
+   "2022": 2850.0
+  },
+  "clock_best_lag_minutes_histogram": {
+   "0": 280
+  },
+  "intraday_basis_jump_bp_top5": [
+   [
+    519.2,
+    "2020-03-16"
+   ],
+   [
+    98.3,
+    "2020-03-09"
+   ],
+   [
+    56.9,
+    "2020-03-12"
+   ],
+   [
+    20.4,
+    "2020-03-17"
+   ],
+   [
+    12.2,
+    "2020-04-06"
+   ]
+  ],
+  "intraday_basis_jump_bp_median": 2.37
+ },
+ "NQ.F": {
+  "rows": 2279661,
+  "first_session": "2016-05-30",
+  "sessions_in_calendar": 1660,
+  "sessions_missing": [
+   "2020-02-28",
+   "2020-03-02"
+  ],
+  "sessions_rth_complete_390": 1619,
+  "sessions_last_hour_complete_60": 1635,
+  "last_hour_missing_minutes_median": 0.0,
+  "duplicate_timestamps": 0,
+  "bad_ohlc": 0,
+  "post_close_bars_1600_1614_sessions": 1642,
+  "median_rth_volume_per_minute_by_year": {
+   "2016": 295.0,
+   "2017": 345.0,
+   "2018": 719.0,
+   "2019": 602.0,
+   "2020": 793.0,
+   "2021": 791.0,
+   "2022": 1025.0
+  },
+  "clock_best_lag_minutes_histogram": {
+   "0": 280
+  },
+  "intraday_basis_jump_bp_top5": [
+   [
+    310.3,
+    "2020-03-16"
+   ],
+   [
+    82.0,
+    "2020-03-09"
+   ],
+   [
+    33.4,
+    "2020-03-18"
+   ],
+   [
+    27.7,
+    "2018-09-14"
+   ],
+   [
+    23.7,
+    "2020-03-12"
+   ]
+  ],
+  "intraday_basis_jump_bp_median": 2.17
+ }
+}

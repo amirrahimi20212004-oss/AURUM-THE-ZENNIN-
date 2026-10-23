@@ -25,6 +25,11 @@ governance.
 | [`09-s02-data-provenance.md`](09-s02-data-provenance.md), `s02_provenance.json` | S02 data provenance: coverage, timestamps, raw-price proof, IEF unavailable | COMPLETE |
 | [`10-s02-preregistration.md`](10-s02-preregistration.md), `s02_causality_audit.json`, `s02_power.json` | S02 MONTH_END_REBAL frozen design, look-ahead audit (0/716), power and falsifier simulation | FROZEN, **NOT RUN**: deprioritised by the 2026-10-23 intraday scope correction; approval request withdrawn |
 | [`11-intraday-scope-and-shortlist.md`](11-intraday-scope-and-shortlist.md) | Intraday scope correction; revised top five (C1 FX fix, C2 month-end last hour, C3 gold failed breakout, C4 intraday momentum, C5 OPEN_DRIFT) | CURRENT PRIORITIES |
+| [`12-exposure-ledger.md`](12-exposure-ledger.md), `exposure_ledger.json` | Cross-family historical exposure ledger (15 rows, evidence-verified) | COMPLETE |
+| [`13-family-holdout-architecture.md`](13-family-holdout-architecture.md) | Family-specific holdout registry proposal (no protection changed) | PROPOSAL, awaiting owner |
+| [`14-s03-preregistration.md`](14-s03-preregistration.md), `s03_provenance.json`, `s03_causality_audit.json`, `s03_power.json` | S03 month-end last-hour US-index pressure (ES/NQ) | FROZEN, **NOT RUN**: awaiting owner review |
+| [`15-c3-preregistration.md`](15-c3-preregistration.md), `c3_provenance.json` | C3 gold failed breakout (DOC-24 canonical) | DRAFT: owner decisions G1-G3 needed before freezing |
+| [`16-s03-c3-requirements-and-next-steps.md`](16-s03-c3-requirements-and-next-steps.md) | Data-quality and cost requirements; exact next steps | CURRENT |
 | `power_audit_s01.json` | cost-monotonicity audit of S01's adequacy numbers (`power_audit.py`) | COMPLETE: no violation |
 
 **Code:** `apps/core/scripts/research/aree/`.
@@ -33,6 +38,7 @@ governance.
 - `stats.py`, `pilot.py`, `inventory.py`.
 - `power_audit.py`: RE-15 guard.
 - `design_study.py`: EXPLORE-only power calibration.
+- `aree_data.py` (guarded fetch with family floors), `exposure.py`, `s03_core.py`, `s03_provenance.py`, `s03_power.py`, `s03_month_end.py` (`run` gated on `AREE_S03_APPROVED`), `c3_guard.py` (FX-fix mask, C3 partitions), `c3_provenance.py`.
 - `s02_data.py`, `s02_core.py`, `s02_provenance.py`, `s02_power.py`, `s02_month_end.py`: S02 (`run` gated on `AREE_S02_APPROVED`).
 
 **Tests:** `apps/core/tests/test_aree_pilot.py`. These are structural
