@@ -35,6 +35,11 @@ governance.
 | [`18-c3-integrity-and-information-gate.md`](18-c3-integrity-and-information-gate.md), `c3_funnel.json`, `c3_candidate_manifest.json`, `information_value.json` | C3 integrity, decision funnel, power and information value; regime discrepancy; S03 recommendation; GO/NO-GO | CURRENT: C3 v1 NO-GO; S03 GO as a large-effect screen on approval |
 | [`19-s03-run-blocker.md`](19-s03-run-blocker.md), `s03_input_manifest.json`, `s03_runner_v1_1_PROPOSED.patch` | S03 run approval checks: one condition fails (unused GLD daily load refused by guard2); remedy R1 proposed | **NOT RUN**: owner decision on R1/R2 |
 | [`20-doc24-reconciliation-and-allocation.md`](20-doc24-reconciliation-and-allocation.md) | DOC-24 spec history and reconciliation proposal R1; C3 archival; updated intraday allocation | CURRENT |
+| [`21-s03-v1-1-amendment.md`](21-s03-v1-1-amendment.md), `s03_v1_1_input_manifest.json` | S03 v1 → v1.1 (daily inputs SPY/TLT only); pinned hashes; pre-run evidence | FROZEN before the run (`ee06b7f`) |
+| [`22-s03-v1-1-results.md`](22-s03-v1-1-results.md), `s03_v1_1_results.json` | S03 v1.1: the single approved exploratory run | COMPLETE: claim A NOT SUPPORTED; closed |
+| [`23-c3-archival-record.md`](23-c3-archival-record.md) | C3 archived: UNRESOLVED, not disproven; no outcome consumed | ARCHIVED |
+| [`24-feasibility-screen-and-priorities.md`](24-feasibility-screen-and-priorities.md), `feasibility_screen.json` | Early feasibility screen (spec, code, tests) and re-ranking | CURRENT |
+| [`25-ftmo-cost-measurement-requirements.md`](25-ftmo-cost-measurement-requirements.md) | Read-only FTMO quote and specification measurement; `ftmo_quotes.py` | AWAITING OWNER COLLECTION |
 | `power_audit_s01.json` | cost-monotonicity audit of S01's adequacy numbers (`power_audit.py`) | COMPLETE: no violation |
 
 **Code:** `apps/core/scripts/research/aree/`.

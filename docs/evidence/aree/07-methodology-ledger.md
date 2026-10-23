@@ -52,6 +52,7 @@ is named.
 | RE-34 | **A verification step read data the guard refuses.** Checking the S03 v1.1 loader, AREE called the frozen S02 loader, which loaded cached GLD (and QQQ) daily into memory. Nothing computed; already SEEN (X03, X10) | AREE S03 blocker | Verification code reads only the series under test; route every read, including checks, through guard2 |
 | RE-35 | **Declared but unimplemented rules.** DOC-24 ATT-01 (max attempts per level) and DUP-01 (one candidate per kind/level/direction): `FP-1214` is declared and never read; only the pipeline leg key substitutes | AREE DOC-24 reconciliation | A parameter that no code reads is a test failure: assert every declared rule parameter is consumed |
 | RE-36 | **A candidate ranked without checking its nearest seen neighbour.** C4 (market intraday momentum) was ranked in the intraday top five, but P904 A1 already regressed the close window on the day's return and found it absent in ES/NQ, through its holdout | AREE allocation review | Before ranking a hypothesis, search the exposure ledger for tests of the same predictor-outcome pair in any neighbouring form |
+| RE-37 | **A screen rule that let an assumed number decide.** The first feasibility screen called C5 economically unsuitable because its plausible effect sat below the *midpoint* of an *assumed* cost band | AREE feasibility screen, first application | With unmeasured costs only the cheapest plausible cost may condemn a candidate; otherwise the class is "requires cost measurements" (test-enforced) |
 
 ## B. Experiment entries
 
@@ -79,6 +80,29 @@ tests.
    - few pre-specified monotone tests;
    - per-instrument where the mechanism predicts it.
 4. Items 3–10 of the Phase 8 checklist are answered in `05` §4.
+
+### AREE-E002: S03 v1.1 month-end last-hour pressure (one exploratory run)
+
+**Run:** 2026-10-23, once, under owner Decision A. Pre-run state committed
+at `ee06b7f` (amendment `21`); results at `40e37ba` (`22`).
+
+1. **Design.** Frozen v1 (`14`) with the daily inputs reduced to SPY and
+   TLT (v1.1). Power at the target ρ 0.15 was 0.27-0.34 and was disclosed
+   in advance. The run was declared a large-effect screen.
+2. **What happened.**
+   - Claim A NOT SUPPORTED: ES ρ̂ −0.143, Holm p 0.249.
+   - Large effect not excluded on ES (upper |ρ| 0.347). SPY, supporting
+     only, excludes it (0.221).
+   - Month-end specificity not supported: control-day slopes are as
+     large.
+   - No falsifier fired, but the estimate rests on episode months (F3).
+   - ES gross +0.18 bp per event, below every cost scenario.
+3. **Lessons.**
+   - **A design with power about 0.3 produced the predicted
+     indeterminate answer.** The feasibility screen (`24`) now blocks
+     such designs before they are built.
+   - **A guard condition caught an unused input that would otherwise
+     have gone unexamined** (`19`).
 
 ## C. Proposed methodology changes (awaiting owner approval)
 

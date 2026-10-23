@@ -167,3 +167,15 @@ current order is in `11-intraday-scope-and-shortlist.md` §3–5.
 | — | C3 | archived; revival conditions in `20` §4 |
 | — | C4 | deprioritised: seen null in neighbouring form (P904 A1) |
 | — | C1, S02 | blocked / out of scope |
+
+## Queue after S03 v1.1 and the feasibility screen (2026-10-23, `22`-`25`)
+
+| priority | item | state |
+|---|---|---|
+| 1 | FTMO read-only cost measurement (`25`) | owner collects; `ftmo_quotes.py` ready |
+| 2 | Unread-data coverage audit | next AREE task |
+| 3 | C5 OPEN_DRIFT: P912 frozen cost gate on measured spreads (can only terminate) | after 1 |
+| — | S03 / C2 | closed (`22`) |
+| — | C3 | archived (`23`) |
+| — | C4 | not worth further work (screen) |
+| — | C1 | requires better data (PEI-Q1) |
