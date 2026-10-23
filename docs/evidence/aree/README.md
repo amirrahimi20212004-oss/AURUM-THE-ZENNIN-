@@ -40,6 +40,9 @@ governance.
 | [`23-c3-archival-record.md`](23-c3-archival-record.md) | C3 archived: UNRESOLVED, not disproven; no outcome consumed | ARCHIVED |
 | [`24-feasibility-screen-and-priorities.md`](24-feasibility-screen-and-priorities.md), `feasibility_screen.json` | Early feasibility screen (spec, code, tests) and re-ranking | CURRENT |
 | [`25-ftmo-cost-measurement-requirements.md`](25-ftmo-cost-measurement-requirements.md) | Read-only FTMO quote and specification measurement; `ftmo_quotes.py` | AWAITING OWNER COLLECTION |
+| [`26-s03-numerical-audit-and-erratum.md`](26-s03-numerical-audit-and-erratum.md) | S03 numerical audit; erratum: the signed CI is [-0.386, +0.100] | COMPLETE |
+| [`27-ftmo-pilot-instructions.md`](27-ftmo-pilot-instructions.md) | FTMO read-only pilot (5-10 sessions): data quality and preliminary spreads | AWAITING OWNER COLLECTION |
+| [`28-coverage-map-hypotheses-and-recommendation.md`](28-coverage-map-hypotheses-and-recommendation.md), `coverage_audit.json`, `vendor_catalog_2026-10-23.json`, `hypotheses_screen.json` | Coverage map; four new hypotheses screened; recommendation N1 (Gotobi) | CURRENT, awaiting approval |
 | `power_audit_s01.json` | cost-monotonicity audit of S01's adequacy numbers (`power_audit.py`) | COMPLETE: no violation |
 
 **Code:** `apps/core/scripts/research/aree/`.

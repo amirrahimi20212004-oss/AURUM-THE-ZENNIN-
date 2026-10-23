@@ -258,6 +258,22 @@
    ]
   },
   {
+   "id": "X15",
+   "family": "AREE coverage-only probe (2026-10-23)",
+   "instruments": "EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CHF, USD/CAD, NZD/USD, EUR/GBP, EUR/JPY, GBP/JPY; FDAX.F",
+   "resolution": "1m bar presence only",
+   "periods": "first bar >= 2008-01-01; first full June week 2008-2015, 00:00-14:00 UTC",
+   "hypotheses": "none: timestamps and counts; prices received from the API and discarded in code, never stored",
+   "search": "0",
+   "consumed": "-",
+   "reserved": "-",
+   "contamination": "bar counts and first timestamps known; no price, return or statistic computed; fix window never requested",
+   "permitted": "unchanged",
+   "evidence": [
+    "main:docs/evidence/aree/26-s03-numerical-audit-and-erratum.md"
+   ]
+  },
+  {
    "id": "R01",
    "family": "RESERVED: open-drift pre-sample",
    "instruments": "SPY, QQQ",

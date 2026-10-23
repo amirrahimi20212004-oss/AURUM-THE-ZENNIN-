@@ -1,0 +1,181 @@
+{
+ "note": "bar presence and counts only; prices discarded",
+ "probes": [
+  {
+   "symbol": "EUR/USD",
+   "guard2_ceiling_2008_2015": "CONFIRMATORY_ELIGIBLE",
+   "first_1m_bar_2008_2015": "2008-01-01 09:54:00",
+   "june_week_1m_bars_00_14utc_by_year (max 4200)": {
+    "2008": 4187,
+    "2009": 4200,
+    "2010": 4200,
+    "2011": 4200,
+    "2012": 4200,
+    "2013": 4200,
+    "2014": 4195,
+    "2015": 4198
+   }
+  },
+  {
+   "symbol": "GBP/USD",
+   "guard2_ceiling_2008_2015": "CONFIRMATORY_ELIGIBLE",
+   "first_1m_bar_2008_2015": "2008-01-01 18:33:00",
+   "june_week_1m_bars_00_14utc_by_year (max 4200)": {
+    "2008": 4160,
+    "2009": 4198,
+    "2010": 4200,
+    "2011": 4198,
+    "2012": 4200,
+    "2013": 4200,
+    "2014": 4192,
+    "2015": 4196
+   }
+  },
+  {
+   "symbol": "USD/JPY",
+   "guard2_ceiling_2008_2015": "CONFIRMATORY_ELIGIBLE",
+   "first_1m_bar_2008_2015": "2008-01-01 18:02:00",
+   "june_week_1m_bars_00_14utc_by_year (max 4200)": {
+    "2008": 4193,
+    "2009": 4198,
+    "2010": 4199,
+    "2011": 4200,
+    "2012": 4198,
+    "2013": 4200,
+    "2014": 4194,
+    "2015": 4200
+   }
+  },
+  {
+   "symbol": "AUD/USD",
+   "guard2_ceiling_2008_2015": "CONFIRMATORY_ELIGIBLE",
+   "first_1m_bar_2008_2015": "2008-01-01 18:32:00",
+   "june_week_1m_bars_00_14utc_by_year (max 4200)": {
+    "2008": 4195,
+    "2009": 4197,
+    "2010": 4200,
+    "2011": 4200,
+    "2012": 4200,
+    "2013": 4200,
+    "2014": 4196,
+    "2015": 4200
+   }
+  },
+  {
+   "symbol": "USD/CHF",
+   "guard2_ceiling_2008_2015": "CONFIRMATORY_ELIGIBLE",
+   "first_1m_bar_2008_2015": "2008-01-01 18:35:00",
+   "june_week_1m_bars_00_14utc_by_year (max 4200)": {
+    "2008": 4192,
+    "2009": 4200,
+    "2010": 4197,
+    "2011": 4199,
+    "2012": 4200,
+    "2013": 4199,
+    "2014": 4189,
+    "2015": 4158
+   }
+  },
+  {
+   "symbol": "USD/CAD",
+   "guard2_ceiling_2008_2015": "CONFIRMATORY_ELIGIBLE",
+   "first_1m_bar_2008_2015": "2008-01-01 18:20:00",
+   "june_week_1m_bars_00_14utc_by_year (max 4200)": {
+    "2008": 4147,
+    "2009": 4147,
+    "2010": 4199,
+    "2011": 4198,
+    "2012": 4199,
+    "2013": 4197,
+    "2014": 4170,
+    "2015": 4186
+   }
+  },
+  {
+   "symbol": "NZD/USD",
+   "guard2_ceiling_2008_2015": "CONFIRMATORY_ELIGIBLE",
+   "first_1m_bar_2008_2015": "2008-01-01 00:42:00",
+   "june_week_1m_bars_00_14utc_by_year (max 4200)": {
+    "2008": 4150,
+    "2009": 4148,
+    "2010": 4186,
+    "2011": 4194,
+    "2012": 4199,
+    "2013": 4200,
+    "2014": 4200,
+    "2015": 4200
+   }
+  },
+  {
+   "symbol": "EUR/GBP",
+   "guard2_ceiling_2008_2015": "CONFIRMATORY_ELIGIBLE",
+   "first_1m_bar_2008_2015": "2008-01-01 18:39:00",
+   "june_week_1m_bars_00_14utc_by_year (max 4200)": {
+    "2008": 4193,
+    "2009": 4200,
+    "2010": 4200,
+    "2011": 4200,
+    "2012": 4200,
+    "2013": 4200,
+    "2014": 4172,
+    "2015": 4180
+   }
+  },
+  {
+   "symbol": "EUR/JPY",
+   "guard2_ceiling_2008_2015": "CONFIRMATORY_ELIGIBLE",
+   "first_1m_bar_2008_2015": "2008-01-01 03:49:00",
+   "june_week_1m_bars_00_14utc_by_year (max 4200)": {
+    "2008": 4199,
+    "2009": 4200,
+    "2010": 4200,
+    "2011": 4200,
+    "2012": 4200,
+    "2013": 4200,
+    "2014": 4200,
+    "2015": 4200
+   }
+  },
+  {
+   "symbol": "GBP/JPY",
+   "guard2_ceiling_2008_2015": "CONFIRMATORY_ELIGIBLE",
+   "first_1m_bar_2008_2015": "2008-01-01 01:32:00",
+   "june_week_1m_bars_00_14utc_by_year (max 4200)": {
+    "2008": 4194,
+    "2009": 4199,
+    "2010": 4199,
+    "2011": 4200,
+    "2012": 4200,
+    "2013": 4200,
+    "2014": 4200,
+    "2015": 4200
+   }
+  },
+  {
+   "symbol": "FDAX.F",
+   "guard2_ceiling_2008_2015": "CONFIRMATORY_ELIGIBLE",
+   "first_1m_bar_2008_2015": null,
+   "june_week_1m_bars_00_14utc_by_year (max 4200)": {}
+  },
+  {
+   "symbol": "FESX.F",
+   "guard2_ceiling_2008_2015": "UNKNOWN_CLASS"
+  },
+  {
+   "symbol": "DE30/EUR",
+   "guard2_ceiling_2008_2015": "UNKNOWN_CLASS"
+  },
+  {
+   "symbol": "EU50/EUR",
+   "guard2_ceiling_2008_2015": "UNKNOWN_CLASS"
+  },
+  {
+   "symbol": "UK100/GBP",
+   "guard2_ceiling_2008_2015": "UNKNOWN_CLASS"
+  },
+  {
+   "symbol": "JP225/USD",
+   "guard2_ceiling_2008_2015": "UNKNOWN_CLASS"
+  }
+ ]
+}

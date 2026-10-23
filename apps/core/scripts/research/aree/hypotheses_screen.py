@@ -49,8 +49,8 @@ def candidates() -> list[fz.Candidate]:
             cost_high=1.0,
             cost_status="ASSUMED",
             data_available=fx_available("USD/JPY"),
-            guard_ceiling="CONFIRMATORY_ELIGIBLE",
-            unread_period_available=True,
+            guard_ceiling="EXPLORATORY",
+            unread_period_available=False,
             effort_days=5.0,
             value_if_fails="a clean null on a published, mechanism-backed fix anomaly on "
             "unread data: the programme's first independent result",
@@ -58,8 +58,8 @@ def candidates() -> list[fz.Candidate]:
                 "unit: bp over 00:00-00:55 UTC (09:00-09:55 JST); no DST in Japan",
                 "plausible 3 bp and SD 10 bp are ASSUMPTIONS (published order of "
                 "magnitude; to be fixed in the preregistration before any outcome)",
-                "2009-10 .. 2015: no cell in the registry; PEI-Q1 exposure UNKNOWN (X11): "
-                "independence requires PEI-Q1's exposure publication",
+                "2009-10 .. 2015: registry C12 SEEN (unknown exposure, PEI-Q1 X11): exploratory; "
+                "an unread route reopens only after PEI-Q1 publishes its exposure (ADR)",
                 "Tokyo fix is not the London 4pm fix (C10), but coordinate first",
             ),
         ),
@@ -112,8 +112,8 @@ def candidates() -> list[fz.Candidate]:
             data_available=all(
                 fx_available(s) for s in ("EUR/USD", "GBP/USD", "USD/JPY")
             ),
-            guard_ceiling="CONFIRMATORY_ELIGIBLE",
-            unread_period_available=True,
+            guard_ceiling="EXPLORATORY",
+            unread_period_available=False,
             effort_days=4.0,
             value_if_fails="tests a published FX microstructure regularity on unread data",
             notes=(

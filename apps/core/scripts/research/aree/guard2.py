@@ -50,7 +50,7 @@ REGISTRY = (
     / "aree"
     / "partition_registry.json"
 )
-REGISTRY_SHA = "8b96a6a7d62be0d4b29dfe12795b4c8462797ec4a0897461e1e8939866c3336b"
+REGISTRY_SHA = "1259f2beef8339584fb4754b343b550850aaaa0f7ba7855eb41db486f7df8a44"
 PURPOSES = ("discovery", "validation", "confirmation")
 RESOLUTIONS = ("intraday", "daily")
 DENY_ALWAYS = ("RESERVED", "CONSUMED", "FORWARD")

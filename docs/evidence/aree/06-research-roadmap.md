@@ -179,3 +179,13 @@ current order is in `11-intraday-scope-and-shortlist.md` §3–5.
 | — | C3 | archived (`23`) |
 | — | C4 | not worth further work (screen) |
 | — | C1 | requires better data (PEI-Q1) |
+
+## Queue after the research-pipeline recovery milestone (2026-10-23, `26`-`28`)
+
+| priority | item | state |
+|---|---|---|
+| 1 | N1 Gotobi USD/JPY mechanism study (exploratory; forward confirmation) | recommended; awaits approval, PEI-Q1 Tokyo-fix confirmation and literature magnitudes |
+| 2 | FTMO read-only pilot, then the 20-week collection | owner collects |
+| 3 | N2 gold AM-auction mechanism study | second; mechanism permission only |
+| — | N3 FX time-of-day | not worth further work (underpowered) |
+| — | N4 08:30 ET releases | requires a calendar source |

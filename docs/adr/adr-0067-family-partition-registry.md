@@ -103,6 +103,7 @@ rule on **GLD** intraday 2008–2026: 4,490 trades, 09:30–16:00 ET.
 | C09 | gold, silver, FX, US indices, Treasuries, credit | 2008–2022 | daily | SEEN | X03, X07, X10 |
 | C10 | FX majors | 2008 → 2026-09 | any, 15:30–16:30 London | PROTECTED | X11 (PEI-Q1) |
 | C11 | gold | 2008 → 2026-09 | any, 15:30–16:30 London | PROTECTED | X11 (AREE convention) |
+| C12 | FX majors | 2008–2015 | intraday | SEEN (**unknown exposure counts as seen**; added 2026-10-23, tightening; relaxing it needs PEI-Q1's exposure publication and an ADR) | X11, X00 |
 
 The registry is more conservative than proposal `13` §3:
 - **gold 2008–2015 is SEEN** (GLD, RE-21), not UNREAD;

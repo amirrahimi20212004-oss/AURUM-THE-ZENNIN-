@@ -259,6 +259,21 @@
    "evidence": [
     "X11"
    ]
+  },
+  {
+   "id": "C12",
+   "classes": [
+    "FX_MAJOR"
+   ],
+   "start": "2008-01-01",
+   "end": "2016-01-01",
+   "resolution": "intraday",
+   "status": "SEEN",
+   "owner": "UNKNOWN exposure treated as SEEN: PEI-Q1's FX periods are unpublished (X11) and the committed record cannot rule out lost work (X00). Added 2026-10-23 (tightening); relaxing it needs PEI-Q1's exposure publication and an ADR",
+   "evidence": [
+    "X11",
+    "X00"
+   ]
   }
  ]
 }

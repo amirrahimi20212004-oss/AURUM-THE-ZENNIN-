@@ -254,3 +254,11 @@ def test_every_registry_cell_cites_ledger_rows_that_exist() -> None:
     }
     for c in REG["cells"]:
         assert c["evidence"] and set(c["evidence"]) <= ids, c["id"]
+
+
+def test_fx_2008_2015_unknown_exposure_is_treated_as_seen() -> None:
+    """C12: unopened files are not independence (owner, 2026-10-23)."""
+    for sym in ("EUR/USD", "USD/JPY", "GBP/USD"):
+        d = _eval(sym, date(2010, 1, 1), date(2011, 1, 1))
+        assert d.allow and d.ceiling == "EXPLORATORY" and "C12" in d.cells
+        assert not _eval(sym, date(2010, 1, 1), date(2011, 1, 1), "confirmation").allow
