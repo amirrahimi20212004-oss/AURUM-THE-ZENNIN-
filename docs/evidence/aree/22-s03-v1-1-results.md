@@ -1,5 +1,12 @@
 # AREE S03 v1.1 — Results (ONE exploratory run; EXPLORATORY evidence only)
 
+> **ERRATUM (2026-10-23, `26`).** The §1 interval [−0.10, +0.39] is in
+> reversal-magnitude coordinates (−ρ). The **signed** 95% CI for ρ is
+> **[−0.386, +0.100]**, which contains ρ̂ = −0.143. The one-sided bound
+> 0.347 is a magnitude; signed, it reads ρ ≥ −0.347. Every other number
+> and every conclusion is verified unchanged in `26`. The original text
+> below is kept as published.
+
 **Run:** 2026-10-23, once, under owner Decision A.
 - Runner `s03_month_end_v1_1.py` (sha `a9cefec6…`).
 - Amendment `21` (sha `d676e1b8…`), committed **before** the run at

@@ -22,6 +22,20 @@ Classes, assigned by the first rule that fires (order is part of the spec):
   6 RESEARCHABLE_NOW                  otherwise; ranked by information gain per
                                       effort day
 Every result also states its confirmation route (UNREAD_PERIOD / FORWARD).
+
+Three research permissions (owner Decision B, 2026-10-23), from the same
+declared inputs (`permissions()`); each is granted or refused with reasons:
+  MECHANISM      predictive relationship, gross units. Needs scope, data and
+                 historical power for the plausible effect. COSTS ARE NEVER
+                 CONSULTED: unmeasured costs block economic claims only.
+  ECONOMIC       needs MECHANISM, MEASURED costs, VERIFIED implementation
+                 fidelity, and historical power for the effect NET of the
+                 measured mid cost.
+  CONFIRMATION   needs MECHANISM and an independent source: an unread or
+                 protected period the guard allows (CONFIRMATORY_ELIGIBLE),
+                 or forward data that detects the effect within the horizon.
+                 It confirms the mechanism; an economic confirmation also
+                 needs ECONOMIC.
 """
 
 from __future__ import annotations
@@ -57,6 +71,7 @@ class Candidate:
     effort_days: float
     value_if_fails: str  # what is learned even if it fails
     notes: tuple[str, ...] = field(default_factory=tuple)
+    implementation_fidelity: str = "NONE"  # VERIFIED | PROVISIONAL | NONE
 
 
 @dataclass(frozen=True)
@@ -162,3 +177,65 @@ def screen(c: Candidate) -> Screen:
             "historical evidence capped at EXPLORATORY; confirmation is forward-only"
         )
     return Screen("RESEARCHABLE_NOW", tuple(reasons), nums, route)
+
+
+@dataclass(frozen=True)
+class Permission:
+    stage: str  # MECHANISM | ECONOMIC | CONFIRMATION
+    granted: bool
+    reasons: tuple[str, ...]
+
+
+def permissions(c: Candidate) -> tuple[Permission, Permission, Permission]:
+    se = _se(c, c.historical_years) if c.historical_years > 0 else math.inf
+    mde = Z * se
+    cost_mid = (c.cost_low + c.cost_high) / 2
+    deff = 1 + (c.cluster_m_star - 1) * c.icc
+    fwd = (
+        (Z * c.event_sd / c.plausible_effect) ** 2 * deff / c.events_per_year
+        if c.events_per_year > 0 and c.plausible_effect > 0
+        else math.inf
+    )
+    m_why = []
+    if not (c.intraday_executable and c.aurum_market):
+        m_why.append("outside Aurum intraday scope")
+    if not c.data_available or c.guard_ceiling == "DENIED":
+        m_why.append("data unavailable or refused by guard2")
+    if mde > c.plausible_effect:
+        m_why.append(
+            f"historical MDE {mde:.3g} > plausible gross {c.plausible_effect:g}"
+        )
+    mech = Permission(
+        "MECHANISM",
+        not m_why,
+        tuple(m_why)
+        or (
+            f"historical MDE {mde:.3g} <= plausible gross "
+            f"{c.plausible_effect:g}; costs not consulted",
+        ),
+    )
+    e_why = [] if mech.granted else ["mechanism permission not granted"]
+    if c.cost_status != "MEASURED":
+        e_why.append(f"costs {c.cost_status}: no economic claim until measured")
+    if c.implementation_fidelity != "VERIFIED":
+        e_why.append(f"implementation fidelity {c.implementation_fidelity}")
+    net = c.plausible_effect - cost_mid
+    if net <= 0 or mde > net:
+        e_why.append(f"net plausible {net:.3g} not detectable (MDE {mde:.3g})")
+    econ = Permission(
+        "ECONOMIC", not e_why, tuple(e_why) or ("all economic conditions met",)
+    )
+    c_why = [] if mech.granted else ["mechanism permission not granted"]
+    route = None
+    if c.unread_period_available and c.guard_ceiling == "CONFIRMATORY_ELIGIBLE":
+        route = "UNREAD_PERIOD"
+    elif fwd <= FORWARD_HORIZON_YEARS:
+        route = f"FORWARD ({fwd:.1f} years)"
+    else:
+        c_why.append(f"no unread period; forward needs {fwd:.0f} years")
+    conf = Permission(
+        "CONFIRMATION",
+        not c_why and route is not None,
+        tuple(c_why) or (f"route: {route}",),
+    )
+    return mech, econ, conf

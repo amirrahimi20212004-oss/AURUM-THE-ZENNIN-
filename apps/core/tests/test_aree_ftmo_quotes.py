@@ -59,3 +59,17 @@ def test_fix_window_is_never_summarised_for_gold_in_any_dst_regime() -> None:
         [fq.Quote(inside, 2000.0, 2000.3), fq.Quote(outside, 2000.0, 2000.4)], "XAUUSD"
     )
     assert s["ny_1130_1600"]["ticks"] == 1
+
+
+def test_quality_reports_stale_gaps_duplicates_and_order() -> None:
+    t0 = datetime(2026, 10, 20, 13, 30, tzinfo=UTC)  # 09:30 ET
+    qs = [
+        fq.Quote(t0, 1.0, 1.1),
+        fq.Quote(t0, 1.0, 1.1),
+        fq.Quote(t0.replace(minute=32), 1.0, 1.1),
+        fq.Quote(t0.replace(minute=31), 1.0, 1.1),
+    ]
+    r = fq.quality(qs, "US500.cash")
+    assert r["duplicate_timestamps"] == 1 and r["non_monotonic"] == 1
+    w = r["by_session_and_window"]["2026-10-20"]["open_0930_0935"]  # type: ignore[index]
+    assert w["max_gap_s"] == 120.0 and w["stale_seconds"] == 60.0

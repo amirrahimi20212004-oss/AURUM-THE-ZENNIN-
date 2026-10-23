@@ -105,3 +105,47 @@ def test_information_gain_is_monotone_in_sample_size() -> None:
         "info_bits_hist"
     ]
     assert b > a > 0
+
+
+def test_unmeasured_costs_block_economic_claims_not_mechanism_research() -> None:
+    c = dataclasses.replace(BASE, cost_status="UNKNOWN", cost_low=0.02, cost_high=0.12)
+    mech, econ, _ = fz.permissions(c)
+    assert mech.granted and not econ.granted
+    assert any("UNKNOWN" in r for r in econ.reasons)
+
+
+def test_economic_needs_measured_costs_verified_fidelity_and_net_power() -> None:
+    _, econ, _ = fz.permissions(BASE)
+    assert not econ.granted  # fidelity NONE by default
+    v = dataclasses.replace(BASE, implementation_fidelity="VERIFIED")
+    assert fz.permissions(v)[1].granted
+    thin = dataclasses.replace(v, cost_low=0.12, cost_high=0.14)  # net 0.02
+    assert not fz.permissions(thin)[1].granted
+
+
+def test_confirmation_routes() -> None:
+    unread = dataclasses.replace(
+        BASE, unread_period_available=True, guard_ceiling="CONFIRMATORY_ELIGIBLE"
+    )
+    assert fz.permissions(unread)[2].reasons == ("route: UNREAD_PERIOD",)
+    seen_frequent = fz.permissions(BASE)[2]
+    assert seen_frequent.granted and seen_frequent.reasons[0].startswith(
+        "route: FORWARD"
+    )
+    rare = dataclasses.replace(BASE, events_per_year=12.0, historical_years=30.0)
+    assert not fz.permissions(rare)[2].granted
+
+
+def test_c3_pre_outcome_facts_grant_no_permission() -> None:
+    c3 = dataclasses.replace(
+        BASE,
+        events_per_year=38.0,
+        cluster_m_star=1.27,
+        icc=0.1,
+        event_sd=1.25,
+        plausible_effect=0.15,
+        cost_low=0.034,
+        cost_high=0.22,
+        cost_status="ASSUMED",
+    )
+    assert [p.granted for p in fz.permissions(c3)] == [False, False, False]

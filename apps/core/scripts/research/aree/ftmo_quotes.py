@@ -1,6 +1,7 @@
 """FTMO quote-cost measurement (owner Decision D): READ-ONLY.
 
     python3 ftmo_quotes.py summarise <tick_export.tsv> <SYMBOL> <offsets>
+    python3 ftmo_quotes.py quality   <tick_export.tsv> <SYMBOL> <offsets>   # pilot
 
 Input: an MT5 tick export (Symbols -> Ticks -> Export), unmodified:
 tab-separated <DATE> <TIME> <BID> <ASK> <LAST> <VOLUME> <FLAGS>, server
@@ -25,6 +26,7 @@ ledger, `ftmo_symbol_spec` in doc 25).
 
 from __future__ import annotations
 
+import itertools
 import json
 import sys
 from dataclasses import dataclass
@@ -173,6 +175,33 @@ def summarise(quotes: list[Quote], symbol: str) -> dict[str, object]:
     return out
 
 
+def quality(quotes: list[Quote], symbol: str) -> dict[str, object]:
+    """Pilot data-quality report: per New York session date and window.
+    Stale = a stretch over 60 s with no new tick inside an analysed window
+    (whether that is a feed gap or a quiet market is not decidable here; it
+    is reported, never filled)."""
+    out: dict[str, object] = {
+        "non_monotonic": sum(1 for a, b in itertools.pairwise(quotes) if b.t < a.t),
+        "duplicate_timestamps": len(quotes) - len({q.t for q in quotes}),
+        "crossed_or_zero": sum(1 for q in quotes if q.ask <= q.bid),
+    }
+    days: dict[str, dict[str, dict[str, float]]] = {}
+    for a, b in itertools.pairwise(quotes):
+        for name, w in WINDOWS[symbol].items():
+            if not _in(a.t, w) or (symbol == "XAUUSD" and in_fix_window(a.t)):
+                continue
+            d = days.setdefault(a.t.astimezone(ET).date().isoformat(), {}).setdefault(
+                name, {"ticks": 0, "stale_seconds": 0.0, "max_gap_s": 0.0}
+            )
+            gap = (b.t - a.t).total_seconds()
+            d["ticks"] += 1
+            d["max_gap_s"] = max(d["max_gap_s"], gap)
+            if gap > CAP:
+                d["stale_seconds"] += gap - CAP
+    out["by_session_and_window"] = days
+    return out
+
+
 def read_export(path: Path) -> list[str]:
     """MT5 often exports UTF-16 with a BOM; otherwise UTF-8."""
     raw = path.read_bytes()
@@ -181,13 +210,14 @@ def read_export(path: Path) -> list[str]:
 
 
 def main() -> None:
-    if len(sys.argv) != 5 or sys.argv[1] != "summarise":
+    if len(sys.argv) != 5 or sys.argv[1] not in ("summarise", "quality"):
         sys.exit(__doc__)
     path, sym, offs = Path(sys.argv[2]), sys.argv[3], parse_offsets(sys.argv[4])
     if sym not in WINDOWS:
         sys.exit(f"unknown symbol {sym}; known: {sorted(WINDOWS)}")
     quotes = parse(read_export(path), offs)
-    print(json.dumps(summarise(quotes, sym), indent=1))
+    fn = summarise if sys.argv[1] == "summarise" else quality
+    print(json.dumps(fn(quotes, sym), indent=1))
 
 
 if __name__ == "__main__":
