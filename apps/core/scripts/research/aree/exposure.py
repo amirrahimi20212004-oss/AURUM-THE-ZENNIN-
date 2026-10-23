@@ -200,7 +200,7 @@ ROWS: list[dict[str, object]] = [
         "search": "0",
         "consumed": "-",
         "reserved": "-",
-        "contamination": "ex-date overnight gaps read (adjustment test)",
+        "contamination": "ex-date overnight gaps read (adjustment test); GLD and TLT 1m RTH bars for June 2008, 2015, 2022 read as a daily-open convention check (RE-33; June 2015 is inside the R02 period); cached GLD/QQQ daily reloaded, unused, during the S03 v1.1 loader check (RE-34)",
         "permitted": "unchanged",
         "evidence": ["main:docs/evidence/aree/09-s02-data-provenance.md"],
     },

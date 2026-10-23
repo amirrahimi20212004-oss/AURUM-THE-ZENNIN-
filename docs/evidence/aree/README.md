@@ -33,6 +33,8 @@ governance.
 | [`16-s03-c3-requirements-and-next-steps.md`](16-s03-c3-requirements-and-next-steps.md) | Data-quality and cost requirements; exact next steps | CURRENT |
 | [`17-s03-final-audit.md`](17-s03-final-audit.md), `s03_final_audit.json` | S03 final pre-run audit (data properties only) | COMPLETE: READY FOR OWNER REVIEW |
 | [`18-c3-integrity-and-information-gate.md`](18-c3-integrity-and-information-gate.md), `c3_funnel.json`, `c3_candidate_manifest.json`, `information_value.json` | C3 integrity, decision funnel, power and information value; regime discrepancy; S03 recommendation; GO/NO-GO | CURRENT: C3 v1 NO-GO; S03 GO as a large-effect screen on approval |
+| [`19-s03-run-blocker.md`](19-s03-run-blocker.md), `s03_input_manifest.json`, `s03_runner_v1_1_PROPOSED.patch` | S03 run approval checks: one condition fails (unused GLD daily load refused by guard2); remedy R1 proposed | **NOT RUN**: owner decision on R1/R2 |
+| [`20-doc24-reconciliation-and-allocation.md`](20-doc24-reconciliation-and-allocation.md) | DOC-24 spec history and reconciliation proposal R1; C3 archival; updated intraday allocation | CURRENT |
 | `power_audit_s01.json` | cost-monotonicity audit of S01's adequacy numbers (`power_audit.py`) | COMPLETE: no violation |
 
 **Code:** `apps/core/scripts/research/aree/`.

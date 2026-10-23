@@ -155,3 +155,15 @@ current order is in `11-intraday-scope-and-shortlist.md` §3–5.
 | 2 | C3 v1 (frozen) | NO-GO |
 | 2a | C3 v2 futility diagnostic | after the Q1 regime ruling and a re-frozen amendment; otherwise archive DOC-24 on XAU/USD as untestable at 0.10 R |
 | 3 | C4 market intraday momentum | count setups, MDE and cost-in-R first (RE-25, RE-32) |
+
+## Queue after owner research decision (2026-10-23, `19`, `20`)
+
+| priority | item | state |
+|---|---|---|
+| 1 | Execution-cost measurement (FTMO US500/US100/XAUUSD by session) | protocol to draft; owner collects |
+| 2 | S03, one approved run | blocked (`19`): owner chooses R1 runner v1.1 (recommended) or R2 |
+| 3 | Unread-data audit (instrument-periods with no registry cell) | next AREE task |
+| 4 | Forward-confirmation protocol (>= 2026-10-01) | to preregister |
+| — | C3 | archived; revival conditions in `20` §4 |
+| — | C4 | deprioritised: seen null in neighbouring form (P904 A1) |
+| — | C1, S02 | blocked / out of scope |

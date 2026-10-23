@@ -100,3 +100,19 @@ def test_run_refuses_before_loading_data(monkeypatch: pytest.MonkeyPatch) -> Non
     monkeypatch.setattr(sys, "argv", ["s03_month_end.py", "run"])
     with pytest.raises(SystemExit):
         m3.main()
+
+
+def test_analysis_uses_only_spy_and_tlt_daily_series() -> None:
+    """Evidence for the S03 runner blocker (doc 19): GLD and QQQ daily are
+    loaded by the shared S02 loader but never read. Removing them from the
+    daily inputs must leave every S03 result identical."""
+    cal = _cal()
+    days = c3.calendar_days(cal)
+    full = {s: _tr(cal, i) for i, s in enumerate(("SPY", "TLT", "QQQ", "GLD"))}
+    only = {s: full[s] for s in ("SPY", "TLT")}
+    intr = {s: _bars(cal, 10 + i) for i, s in enumerate(("ES.F", "NQ.F", "SPY", "QQQ"))}
+    for inst in ("ES.F", "NQ.F", "SPY"):
+        assert m3.analyse(cal, days, full, intr, inst) == m3.analyse(
+            cal, days, only, intr, inst
+        )
+    assert m3.audit(cal, days, full) == m3.audit(cal, days, only)

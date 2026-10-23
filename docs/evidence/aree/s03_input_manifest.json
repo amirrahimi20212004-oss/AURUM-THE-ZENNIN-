@@ -1,0 +1,216 @@
+{
+ "rows_1m_futures": {
+  "ES.F": 2303319,
+  "NQ.F": 2279661
+ },
+ "files": {
+  "1m/ES.F_1m_2016.json": {
+   "sha256": "77907db84fb5de39052e015716275f02d342f5dbc0513f7191431dc13855529a",
+   "rows": 202505
+  },
+  "1m/ES.F_1m_2017.json": {
+   "sha256": "9b4b9657fc272ee18aff5f927f0d44637bfe0344daa61b5c8ee4a3a77b61df09",
+   "rows": 344699
+  },
+  "1m/ES.F_1m_2018.json": {
+   "sha256": "3dd59dde2630f3dccb66fb539f03afa75648567166e4cf7a9e788a3d5ff94995",
+   "rows": 348920
+  },
+  "1m/ES.F_1m_2019.json": {
+   "sha256": "96a2fb3b021452c68bd9db944fe3200d91c0715ca56c991a8cb9bde6293164fd",
+   "rows": 349515
+  },
+  "1m/ES.F_1m_2020.json": {
+   "sha256": "1af61ab3f767fcb6c023cba39568b53a74071232480e7704411c03716d5daf01",
+   "rows": 350409
+  },
+  "1m/ES.F_1m_2021.json": {
+   "sha256": "9f8e748ab265cccb9db33019d2110f27afd6f7da462220e856828e27d2d0b4de",
+   "rows": 353218
+  },
+  "1m/ES.F_1m_2022.json": {
+   "sha256": "5dc7cb3d13974b65f6ad272eb5b24415dc19841e2b726b622f95ff9e7a6e5989",
+   "rows": 354053
+  },
+  "1m/NQ.F_1m_2016.json": {
+   "sha256": "fde50c81d74c5b47131d14f6c1ef7061c9ab4946a1d95c3c596cf523772b532b",
+   "rows": 189928
+  },
+  "1m/NQ.F_1m_2017.json": {
+   "sha256": "aba414ac17f1329c68ed26ffc5cff8b8db773b610d199156ae17bbdca39f3c8f",
+   "rows": 341619
+  },
+  "1m/NQ.F_1m_2018.json": {
+   "sha256": "4c07ab9fc6ca30212461453d1117dfba6e32c61a7f54caf3b3c5385e750f09b2",
+   "rows": 349097
+  },
+  "1m/NQ.F_1m_2019.json": {
+   "sha256": "bbc58f62c384903ad83d926c1c5f7a78d49eb2985cb086d9d8172838c6829b16",
+   "rows": 349813
+  },
+  "1m/NQ.F_1m_2020.json": {
+   "sha256": "606655e82f43c7ac2cc2745f2144df6bb32d49f2931e301a8382076890835506",
+   "rows": 345347
+  },
+  "1m/NQ.F_1m_2021.json": {
+   "sha256": "ad8c217f0a79950ed36e98cd591559c7a62215634d1394bbeb64f4666cf52bee",
+   "rows": 352244
+  },
+  "1m/NQ.F_1m_2022.json": {
+   "sha256": "cb384bd142a159cc6de3981d80db01c18f82c0cad4aca8aa4e8df27f4c4cfe08",
+   "rows": 351613
+  },
+  "QQQ_1m_2008.json": {
+   "sha256": "6db5496b8a66cfb0fc61d3683251466c54df87d9e2825659e882b9c788cb8a2e",
+   "rows": 160831
+  },
+  "QQQ_1m_2009.json": {
+   "sha256": "8c216af22838fa1dcaf878b8c3b7145762155b807cbc1c2c27b62d0b0ec598ca",
+   "rows": 154848
+  },
+  "QQQ_1m_2010.json": {
+   "sha256": "95cb7b7d94a94283fcce1a2671ad6e54836f6c8caf7f7a30038938324d2d781e",
+   "rows": 151387
+  },
+  "QQQ_1m_2011.json": {
+   "sha256": "2b3f13b3354a05a298739f84391c6a3826a6902efc9e4509d9adc82310906e71",
+   "rows": 109684
+  },
+  "QQQ_1m_2012.json": {
+   "sha256": "9b2bc759d1066cce1461d4d35a6f93df24812702c86c94ec27b47d504ce690fc",
+   "rows": 96956
+  },
+  "QQQ_1m_2013.json": {
+   "sha256": "c91d25cd6eb18c8e76175542fdc8198c05bba867a3e770079b11493e693e610d",
+   "rows": 97543
+  },
+  "QQQ_1m_2014.json": {
+   "sha256": "747b3327373d36786c16a019ebd53eca152c3754df26b805ea183888a0f19707",
+   "rows": 97743
+  },
+  "QQQ_1m_2015.json": {
+   "sha256": "dcb7456ce0a73f63a0a9dfdacf52740d6213a00fbe6065101c81c9b5cd8ac42c",
+   "rows": 97922
+  },
+  "QQQ_1m_2016.json": {
+   "sha256": "22960e7d9a82dfaf08d51b7782d24e89d60a24e916c1534551677634c7264bad",
+   "rows": 98101
+  },
+  "QQQ_1m_2017.json": {
+   "sha256": "d6afe1afea593394bda96b21d19af9010b1e09701895ddfc7deaa05b1ee3b32c",
+   "rows": 97532
+  },
+  "QQQ_1m_2018.json": {
+   "sha256": "775be2408b7ea1e8e7ba59af30c0e5e63f1135ff9170428ec6fb5990892d13a7",
+   "rows": 97353
+  },
+  "QQQ_1m_2019.json": {
+   "sha256": "a49098d249bc4ff38e0cf6454b152ce8897bb14bdbaedb8736dad55d99bbd177",
+   "rows": 97743
+  },
+  "QQQ_1m_2020.json": {
+   "sha256": "3181a089ce012e7fe218da4c86e9a54e432c4356e57185bae01ca37ae40730e5",
+   "rows": 98256
+  },
+  "QQQ_1m_2021.json": {
+   "sha256": "4ebb9c9d7b24f9c4edf97dc66d3c1727cdbc6d5459a954290de0f434fc3672a8",
+   "rows": 98101
+  },
+  "QQQ_1m_2022.json": {
+   "sha256": "8e643efaa77d52847ec2f1944987d5843b6da7d1e79969541f077e0f740a9d35",
+   "rows": 97711
+  },
+  "SPY_1m_2008.json": {
+   "sha256": "7c080335a50b3955842b3b4838bc1131cfb1830d4c160dd4bd31680597988d6d",
+   "rows": 98154
+  },
+  "SPY_1m_2009.json": {
+   "sha256": "4fe4bbd2725720804adb7fa53bde8e7c1e6b05ac1eaa7870fdbe797ce1da4ab2",
+   "rows": 97923
+  },
+  "SPY_1m_2010.json": {
+   "sha256": "63864882fee7781f0562e3b8817bd76e95ca914f2acdc2472ca8ecb16fd286f8",
+   "rows": 98101
+  },
+  "SPY_1m_2011.json": {
+   "sha256": "494348217c0de916388c21e392b8e8fdca2c52bcfd3b82e7a64eb24c5ab926a8",
+   "rows": 98101
+  },
+  "SPY_1m_2012.json": {
+   "sha256": "5de57e912f343a69131aabd39137162ef39d9e5c8266f98ac65a8364d90ea5a4",
+   "rows": 96963
+  },
+  "SPY_1m_2013.json": {
+   "sha256": "1341277ac829a3e331eec684fcb43e36ad79d0d8b2d99558fb0fe38337d6abc5",
+   "rows": 97743
+  },
+  "SPY_1m_2014.json": {
+   "sha256": "cdf1c9fdec953ffaef184b2177eba07b3e110bfa97748ccf1aaa1fdd5d83fcb2",
+   "rows": 97717
+  },
+  "SPY_1m_2015.json": {
+   "sha256": "61db9e191701966f31235c9679a5f88899d669edfc59c8375be132a0c27b1d93",
+   "rows": 97922
+  },
+  "SPY_1m_2016.json": {
+   "sha256": "580bd01caacc61e10eff0313eb6cf8535ae2db0f5689b8612a91e88eb9803ea6",
+   "rows": 98101
+  },
+  "SPY_1m_2017.json": {
+   "sha256": "3655b9a04afe782159b1b8d19021bf7b6eab13bb383844061bf9bcc2b15e91c1",
+   "rows": 97532
+  },
+  "SPY_1m_2018.json": {
+   "sha256": "230d69decb1795db2278013068ab0600a9c53784167f9b08561e04b2e79a5d7d",
+   "rows": 97353
+  },
+  "SPY_1m_2019.json": {
+   "sha256": "26b6a472cc472543482596836954caba9098f48967daae15512771a61b07fafc",
+   "rows": 97734
+  },
+  "SPY_1m_2020.json": {
+   "sha256": "dc6668fb11948b861415acd2bae59f040b58f9f150e475427bcf4a1abb553168",
+   "rows": 98256
+  },
+  "SPY_1m_2021.json": {
+   "sha256": "5c866a3dc3b2a261b9cbe7e2f6f277c53bca35e4abdae10c3be9af3b36db6c19",
+   "rows": 98096
+  },
+  "SPY_1m_2022.json": {
+   "sha256": "dc7dd00b3759c7b455621c0eba9307d15d1113d5a2996f6fad413ee5641630be",
+   "rows": 97711
+  },
+  "s02/GLD_1d_2008_2022.json": {
+   "sha256": "bccee7ceec5de30fd0ffdae084228aa1d27fa9057276f8937f653fc993b46e2e",
+   "rows": 3777
+  },
+  "s02/GLD_dividends.json": {
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "rows": 0
+  },
+  "s02/QQQ_1d_2008_2022.json": {
+   "sha256": "1c49a2da41819fd719b8d2f3e505473de95a9d532a6f7cce500568e355723117",
+   "rows": 3843
+  },
+  "s02/QQQ_dividends.json": {
+   "sha256": "e443bcae4212a8fc1249868b846241854fb3c8493051ddbad8bf4c7d9c402335",
+   "rows": 61
+  },
+  "s02/SPY_1d_2008_2022.json": {
+   "sha256": "4ceb0b0db7b35fa0d4da970a23a4fc6fb668c399def2d59e3891ec51ec28e15d",
+   "rows": 3777
+  },
+  "s02/SPY_dividends.json": {
+   "sha256": "de365c3b551aa58aec5eba51cb05c9477e6aa5280e0730b15d3e78277b85b983",
+   "rows": 60
+  },
+  "s02/TLT_1d_2008_2022.json": {
+   "sha256": "0a726ae202024e02f77abea3baa6e20263cc291d632c62d6e80c20c5ed8fbe51",
+   "rows": 3777
+  },
+  "s02/TLT_dividends.json": {
+   "sha256": "6806d29e283163eb38550bca6bea0fcbec803cd00f8373c045ee1b117b80c53c",
+   "rows": 180
+  }
+ }
+}
