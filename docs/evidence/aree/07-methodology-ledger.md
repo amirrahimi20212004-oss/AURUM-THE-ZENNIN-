@@ -133,3 +133,37 @@ committed S01 ledger):
 | Q7 P-3 periodicity transfer | REVIEW | MP-6 power section |
 | Paper pipeline TRIAGE stage (`03`) | REVIEW | add "power target fixed before costs" to the triage gate (MP-6) |
 | Q1 FTMO cost measurement (P912 §C) | **no AREE change** | It is frozen and not AREE's. Its INSUFFICIENT DATA rule is count-based. Noted for PEI-Q1 and the owner only: the measured cost feeds no power calculation in AREE |
+
+### N-002: permanent intraday scope correction (owner, 2026-10-23)
+
+**Directive.** Aurum researches intraday strategies in:
+- XAUUSD;
+- US100 and US500;
+- major FX;
+- liquid futures and indices.
+
+Stocks and ETFs are supporting evidence only. There is no overnight or
+multi-day optimisation, and an ETF result is not an Aurum success unless
+its mechanism validates intraday in a target market.
+
+**What AREE did:**
+- Re-scored every queued candidate on the owner's eight criteria
+  (`11` §3).
+- Withdrew the S02 five-session approval request. S02 is preserved, not
+  run.
+- Identified two intraday expressions of the rebalancing mechanism (C1 FX
+  fix, C2 last hour).
+- Probed target-market 1m coverage instead of assuming it.
+
+**Lesson (RE-19): research scope must be checked against the owner's
+objective before a design is frozen, not after.** S02 was a sound design
+for an out-of-scope trade. That cost one preregistration cycle.
+- **Guard:** every new preregistration states its target instrument, its
+  intraday entry and exit times, and its venue before any data work.
+- If the instrument is not a target market, the preregistration must say
+  which target-market test it supports.
+
+**New constraint recorded:** C1 and C3 depend on PEI-Q1's boundary
+("London fix": LBMA gold/silver, and possibly the WM/R FX 4pm fix). AREE
+will not infer that boundary by reading PEI-Q1. It is an owner question.
+

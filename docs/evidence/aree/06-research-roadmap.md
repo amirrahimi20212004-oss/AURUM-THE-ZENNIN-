@@ -109,3 +109,18 @@ low event frequency.
 | Q7 | P-3 periodicity transfer | queued | REVIEW (RE-15) |
 | Q8 | Failed breakout gold | blocked | PEI-Q1 |
 | — | ORB family, forced flows A1/B1/D1/H2/I1/F1, trend on CFDs, session fair-price reversion, OHLC state features | **ARCHIVED** | reopening needs a genuinely new, testable explanation (brief, Phase 10) |
+
+## Superseded queue (2026-10-23)
+
+The owner's intraday scope correction supersedes the queue above. The
+current order is in `11-intraday-scope-and-shortlist.md` §3–5.
+
+| order | item | gate |
+|---|---|---|
+| 1 | C2: US500/US100 month-end last-hour rebalancing (S03 preregistration) | owner approval of the design, then of the run |
+| 2 | C1: FX month-end 4pm-fix hedge rebalancing | owner confirms PEI-Q1 boundary; family-specific partition guard |
+| 3 | C3: XAUUSD failed breakout (DOC-24) | PEI-Q1 gold boundary |
+| 4 | C4: US500/US100 market intraday momentum | — |
+| 5 | C5: OPEN_DRIFT, forward monitoring + FTMO cost measurement | owner (cost data) |
+| — | S02 five-session SPY−TLT | out of scope: preserved, not run |
+
