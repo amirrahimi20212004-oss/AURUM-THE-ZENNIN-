@@ -58,9 +58,9 @@
     "MASK_NO_ENTRY": 2
    }
   },
-  "candidate_list_sha256": "2796b8932bcc0021eb46e2abd57dd8830ab24a8715b8ec6166ad561903925f49",
+  "candidate_list_sha256": "70dc3d742afb2d135cb6d8e3687f7904af18787dfe1fcc6998a55c0316e1706c",
   "deterministic_first_2000": true,
-  "seconds": 305
+  "seconds": 283
  },
  "validation": {
   "steps": 212911,
@@ -116,8 +116,8 @@
     "MASK_SIGNAL": 17
    }
   },
-  "candidate_list_sha256": "d493f8747e7e3c11e448fba6033c7e557f5bcce7dfac6dd17556b07f0c58db6b",
+  "candidate_list_sha256": "886f789269003a121af7d80190f191ce378c85715d1256b7c2d495bba9f72822",
   "deterministic_first_2000": true,
-  "seconds": 232
+  "seconds": 234
  }
 }
