@@ -11,6 +11,7 @@ import random
 import sys
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -18,12 +19,14 @@ sys.path.insert(
     0, str(Path(__file__).resolve().parents[1] / "scripts" / "research" / "aree")
 )
 
-import core
-import lse
-import stats
+import core  # type: ignore[import-not-found]
+import lse  # type: ignore[import-not-found]
+import stats  # type: ignore[import-not-found]
 
 
-def _rows(day: date, n: int = core.N_BARS, seed: int = 0, skip: int | None = None):
+def _rows(
+    day: date, n: int = core.N_BARS, seed: int = 0, skip: int | None = None
+) -> list[dict[str, Any]]:
     rng = random.Random(seed)
     t0 = datetime(day.year, day.month, day.day, 14, 30, tzinfo=UTC)  # 09:30 EST
     if date(day.year, 3, 15) <= day <= date(day.year, 10, 31):
@@ -48,8 +51,9 @@ def _rows(day: date, n: int = core.N_BARS, seed: int = 0, skip: int | None = Non
     return out
 
 
-def _tape(ndays: int = 130):
-    rows, d, k = [], date(2010, 1, 4), 0
+def _tape(ndays: int = 130) -> Any:
+    rows: list[dict[str, Any]] = []
+    d, k = date(2010, 1, 4), 0
     while k < ndays:
         if d.weekday() < 5:
             rows += _rows(d, seed=k)
@@ -67,41 +71,43 @@ def _tape(ndays: int = 130):
         (date(2005, 1, 1), date(2005, 2, 1)),
     ],
 )
-def test_guard_refuses_reserved_consumed_and_forward(s, e):
+def test_guard_refuses_reserved_consumed_and_forward(s: date, e: date) -> None:
     with pytest.raises(lse.ForbiddenPartitionError):
         lse.guard(s, e)
 
 
-def test_guard_allows_pilot_window():
+def test_guard_allows_pilot_window() -> None:
     lse.guard(date(2008, 1, 1), date(2023, 1, 1))
 
 
-def test_load_refuses_before_any_request(tmp_path, monkeypatch):
+def test_load_refuses_before_any_request(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setattr(lse, "_request", lambda p: pytest.fail("request made"))
     with pytest.raises(lse.ForbiddenPartitionError):
         lse.load("SPY", range(2023, 2024), tmp_path)
 
 
-def test_incomplete_session_is_dropped_not_filled():
+def test_incomplete_session_is_dropped_not_filled() -> None:
     rows = _rows(date(2010, 1, 4)) + _rows(date(2010, 1, 5), skip=200)
     ss, audit = core.sessions("SPY", rows)
     assert [s.day for s in ss] == ["2010-01-04"]
     assert audit["incomplete"] == 1
 
 
-def test_bar_zero_is_0930_eastern_in_winter_and_summer():
+def test_bar_zero_is_0930_eastern_in_winter_and_summer() -> None:
     for d in (date(2010, 1, 4), date(2010, 7, 6)):
         ss, _ = core.sessions("SPY", _rows(d))
         assert len(ss) == 1 and len(ss[0]) == core.N_BARS
 
 
-def test_no_trade_without_20_prior_sessions():
+def test_no_trade_without_20_prior_sessions() -> None:
     ss = _tape(21)
     assert core.open_drift(ss[19]) is None
     assert core.open_drift(ss[20]) is not None or ss[20].c[4] == ss[20].o[0]
 
 
-def test_future_poisoning_leaves_trade_and_features_identical():
+def test_future_poisoning_leaves_trade_and_features_identical() -> None:
     ss = _tape(130)
     checked = 0
     for s in ss[100:]:
@@ -121,13 +127,13 @@ def test_future_poisoning_leaves_trade_and_features_identical():
     assert checked > 10
 
 
-def test_view_refuses_entry_bar():
+def test_view_refuses_entry_bar() -> None:
     s = _tape(1)[0]
     with pytest.raises(IndexError):
         core.View(s, core.ENTRY_BAR).o(core.ENTRY_BAR)
 
 
-def _flat_session(path):
+def _flat_session(path: dict[int, tuple[float, float, float]]) -> Any:
     o = [100.0] * core.N_BARS
     s = core.Session(
         "X", "2010-01-04", list(o), list(o), list(o), list(o), [1.0] * core.N_BARS
@@ -137,7 +143,7 @@ def _flat_session(path):
     return s
 
 
-def test_time_exit_and_costs_are_one_spread_per_round_trip():
+def test_time_exit_and_costs_are_one_spread_per_round_trip() -> None:
     s = _flat_session({core.EXIT_BAR: (101.0, 101.0, 101.0)})
     r = core.resolve(s, core.Trade(1, 1.0), 0.0, 0.0)
     assert r["reason"] == "time" and r["r"] == pytest.approx(1.0)
@@ -145,36 +151,36 @@ def test_time_exit_and_costs_are_one_spread_per_round_trip():
     assert rc["r"] == pytest.approx(1.0 - 2.0e-4 * 100.0)
 
 
-def test_stop_first_and_gap_through():
+def test_stop_first_and_gap_through() -> None:
     s = _flat_session({10: (98.0, 98.0, 98.0)})  # opens through a 99 stop
     r = core.resolve(s, core.Trade(1, 1.0), 0.0, 0.0)
     assert r["reason"] == "stop" and r["r"] == pytest.approx(-2.0)
 
 
-def test_cell_diff_matches_difference_of_means():
+def test_cell_diff_matches_difference_of_means() -> None:
     rs = [1.0, 2.0, 3.0, 0.0, 0.0, 1.0]
     ds = ["a", "b", "c", "d", "e", "f"]
     d = stats.cell_diff(rs, ds, [True, True, True, False, False, False])
     assert d["diff"] == pytest.approx(2.0 - 1 / 3)
 
 
-def test_random_abstention_null_is_not_beaten_by_random_policy():
+def test_random_abstention_null_is_not_beaten_by_random_policy() -> None:
     rng = random.Random(1)
     rs = [rng.gauss(0, 1) for _ in range(400)]
     keep = [rng.random() < 0.5 for _ in rs]
     assert stats.random_abstention(rs, keep, reps=500)["p"] > 0.01
 
 
-def test_holm_is_monotone():
+def test_holm_is_monotone() -> None:
     h = stats.holm({"a": 0.01, "b": 0.02, "c": 0.04})
     assert h["a"] == pytest.approx(0.03) and h["b"] == pytest.approx(0.04)
     assert h["c"] == pytest.approx(0.04)
 
 
-def test_inventory_cites_only_existing_evidence():
+def test_inventory_cites_only_existing_evidence() -> None:
     import subprocess
 
-    import inventory
+    import inventory  # type: ignore[import-not-found]
 
     for sha in inventory.REFS.values():
         if subprocess.run(
@@ -186,15 +192,15 @@ def test_inventory_cites_only_existing_evidence():
     assert len(ids) == len(set(ids))
 
 
-def test_s01_adequacy_numbers_never_ease_as_cost_rises():
-    import power_audit
+def test_s01_adequacy_numbers_never_ease_as_cost_rises() -> None:
+    import power_audit  # type: ignore[import-not-found]
 
     if not power_audit.LEDGER.exists():
         pytest.skip("S01 ledger not present")
     assert power_audit.violations(power_audit.audit(power_audit.load())) == []
 
 
-def test_power_audit_catches_a_cost_defined_target():
+def test_power_audit_catches_a_cost_defined_target() -> None:
     """A design 'powered' only at a higher cost must be flagged."""
     import power_audit
 

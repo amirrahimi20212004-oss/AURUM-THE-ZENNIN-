@@ -40,3 +40,12 @@
 | **C3** | draft preregistration; spec recovered; canonical code located; mask and partitions implemented and tested; provenance running | **The owner decides G1 (time exit), G2 (mask: as proposed?), G3 (fill rule) and the R2 harness route.** AREE then builds the adapter and its acceptance tests, freezes, and submits for review | owner, then AREE |
 | **Holdout architecture** | proposal (`13`) | owner approval → ADR-0067 → `guard2` beside `lse.guard`, with the monotonicity property tests. **No protection changes before that** | owner |
 | **C1 FX fix** | coordination-blocked | waits for PEI-Q1's published exposure. AREE does nothing on FX fix data | PEI-Q1 / owner |
+
+## 4. Update after owner Decisions A–E (2026-10-23)
+
+| experiment | state now | next step | who |
+|---|---|---|---|
+| **S03** | final audit complete (`17`). No blocking defect; four findings recorded (79 usable ES events, early-close drops, the QQQ extended-hours vendor quirk, design contamination via P904 H1) | owner reviews `14` + `17`; if approved, the command in `17` §8, once | owner, then AREE |
+| **C3** | G1–G3 implemented; adapter gates 1–7 pass (gate 2 parity unavailable → PROVISIONAL); signals-only counts done; preregistration **frozen for review** (`15`) | owner rules **Q1** (regime 5m live vs 15m DOC-24) and **Q2** (underpowered by design, MDE ≈ 0.33 R: approve as descriptive or close) | owner |
+| **Holdouts** | ADR-0067 proposed; `guard2` implemented as an **additional** layer; monotonicity tested over > 10,000 previously refused cases; no unlock path | owner sign-off of ADR-0067 | owner |
+| **C1** | still coordination-blocked (registry C10 PROTECTED) | PEI-Q1 exposure publication | PEI-Q1 / owner |

@@ -7,6 +7,7 @@ import random
 import sys
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -14,16 +15,16 @@ sys.path.insert(
     0, str(Path(__file__).resolve().parents[1] / "scripts" / "research" / "aree")
 )
 
-import s02_data as d2
-import s03_core as c3
-import s03_month_end as m3
+import s02_data as d2  # type: ignore[import-not-found]
+import s03_core as c3  # type: ignore[import-not-found]
+import s03_month_end as m3  # type: ignore[import-not-found]
 
 
-def _cal():
+def _cal() -> Any:
     return d2.sessions(date(2016, 1, 4), date(2018, 12, 31))
 
 
-def _tr(cal, seed):
+def _tr(cal: list[date], seed: int) -> list[float]:
     rng = random.Random(seed)
     v = [1.0]
     for _ in cal[1:]:
@@ -31,7 +32,7 @@ def _tr(cal, seed):
     return v
 
 
-def _bars(cal, seed, drop=()):
+def _bars(cal: list[date], seed: int, drop: tuple[date, ...] = ()) -> Any:
     rng = random.Random(seed)
     out = {}
     for d in cal:
@@ -46,7 +47,7 @@ def _bars(cal, seed, drop=()):
     return out
 
 
-def test_month_positions_and_control_days():
+def test_month_positions_and_control_days() -> None:
     days = c3.calendar_days(_cal())
     for d in days:
         assert 1 <= d.pos <= d.n_month
@@ -55,7 +56,7 @@ def test_month_positions_and_control_days():
     assert sum(d.is_month_end for d in days) == 35  # Feb 2016 .. Dec 2018
 
 
-def test_signal_never_reads_session_d_or_later():
+def test_signal_never_reads_session_d_or_later() -> None:
     cal = _cal()
     days = c3.calendar_days(cal)
     eq, bd = _tr(cal, 1), _tr(cal, 2)
@@ -69,7 +70,7 @@ def test_signal_never_reads_session_d_or_later():
         assert c3.signal(pe, pb, d) == x
 
 
-def test_window_return_requires_real_entry_and_exit_bars_and_coverage():
+def test_window_return_requires_real_entry_and_exit_bars_and_coverage() -> None:
     b = {k: (100.0, 100.0, 100.0, 100.0 + k / 100, 1.0) for k in range(390)}
     assert c3.window_return(b, 330, 389) == pytest.approx(math.log(103.89 / 100.0))
     assert c3.window_return({k: v for k, v in b.items() if k != 330}, 330, 389) is None
@@ -77,7 +78,7 @@ def test_window_return_requires_real_entry_and_exit_bars_and_coverage():
     assert c3.window_return(sparse, 330, 389) is None
 
 
-def test_analysis_runs_end_to_end_on_synthetic_data():
+def test_analysis_runs_end_to_end_on_synthetic_data() -> None:
     cal = _cal()
     days = c3.calendar_days(cal)
     tr = {s: _tr(cal, i) for i, s in enumerate(("SPY", "TLT", "QQQ", "GLD"))}
@@ -90,7 +91,7 @@ def test_analysis_runs_end_to_end_on_synthetic_data():
     assert st["overall"].startswith("EXPLORATORY")
 
 
-def test_run_refuses_before_loading_data(monkeypatch):
+def test_run_refuses_before_loading_data(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(m3, "load", lambda: pytest.fail("data loaded before approval"))
     monkeypatch.setattr(
         m3.m2, "load", lambda: pytest.fail("data loaded before approval")

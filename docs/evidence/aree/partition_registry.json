@@ -1,0 +1,264 @@
+{
+ "version": "pr-1",
+ "adr": "docs/adr/adr-0067-family-partition-registry.md",
+ "note": "Append-only. Edits may only tighten (ADR-0067). No unlock records exist; none is authorised. lse.guard is applied BEFORE this registry and is never relaxed by it.",
+ "classes": {
+  "US_EQUITY_INDEX": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA",
+   "TQQQ",
+   "ES.F",
+   "MES.F",
+   "NQ.F",
+   "MNQ.F",
+   "YM.F",
+   "RTY.F",
+   "US500",
+   "US500.cash",
+   "SPX500",
+   "US100",
+   "US100.cash",
+   "NAS100",
+   "NAS100/USD",
+   "US30",
+   "US2000"
+  ],
+  "EU_EQUITY_INDEX": [
+   "GER40",
+   "DE30",
+   "DE40",
+   "FDAX.F",
+   "UK100",
+   "FTSE100"
+  ],
+  "JP_EQUITY_INDEX": [
+   "JP225",
+   "NKD.F"
+  ],
+  "GOLD": [
+   "XAU/USD",
+   "GC.F",
+   "MGC.F",
+   "GLD",
+   "IAU",
+   "XAUUSD.cash",
+   "GOLD"
+  ],
+  "SILVER": [
+   "XAG/USD",
+   "SI.F",
+   "SLV"
+  ],
+  "US_TREASURY": [
+   "TLT",
+   "IEF",
+   "ZN.F",
+   "ZB.F",
+   "ZF.F"
+  ],
+  "US_CREDIT": [
+   "HYG"
+  ],
+  "FX_MAJOR": [
+   "EUR/USD",
+   "GBP/USD",
+   "USD/JPY",
+   "AUD/USD",
+   "USD/CHF",
+   "USD/CAD",
+   "NZD/USD",
+   "EUR/GBP",
+   "EUR/JPY",
+   "GBP/JPY",
+   "EUR/CHF",
+   "AUD/JPY"
+  ]
+ },
+ "cells": [
+  {
+   "id": "C01",
+   "classes": [
+    "*"
+   ],
+   "start": "1900-01-01",
+   "end": "2008-01-01",
+   "resolution": "any",
+   "status": "RESERVED",
+   "owner": "lse.guard pre-sample; open-drift R01 (SPY/QQQ 2005-2007)",
+   "evidence": [
+    "R01"
+   ]
+  },
+  {
+   "id": "C02",
+   "classes": [
+    "*"
+   ],
+   "start": "2023-01-01",
+   "end": "2026-10-01",
+   "resolution": "any",
+   "status": "CONSUMED",
+   "owner": "P911 holdout lock (as enforced globally by lse.guard)",
+   "evidence": [
+    "X05",
+    "X08"
+   ]
+  },
+  {
+   "id": "C03",
+   "classes": [
+    "*"
+   ],
+   "start": "2026-10-01",
+   "end": "9999-01-01",
+   "resolution": "any",
+   "status": "FORWARD",
+   "owner": "all",
+   "evidence": [
+    "R03"
+   ]
+  },
+  {
+   "id": "C04",
+   "classes": [
+    "US_EQUITY_INDEX"
+   ],
+   "start": "2008-01-01",
+   "end": "2023-01-01",
+   "resolution": "intraday",
+   "status": "SEEN",
+   "owner": "ORB, open-drift, close-window, fair-price",
+   "evidence": [
+    "X05",
+    "X06",
+    "X07",
+    "X09"
+   ]
+  },
+  {
+   "id": "C05",
+   "classes": [
+    "GOLD"
+   ],
+   "start": "2008-01-01",
+   "end": "2023-01-01",
+   "resolution": "intraday",
+   "status": "SEEN",
+   "owner": "GLD intraday ORB 2008-2026 (P804/P810, 4,490 trades, 09:30-16:00 ET); XAU/GC 2016+ (X06); GLD/GC close windows (X07)",
+   "evidence": [
+    "X06",
+    "X07",
+    "X01"
+   ]
+  },
+  {
+   "id": "C06",
+   "classes": [
+    "GOLD"
+   ],
+   "start": "2009-01-01",
+   "end": "2016-01-01",
+   "resolution": "intraday",
+   "status": "RESERVED",
+   "owner": "C3 confirmation set R02 (refused; no unlock exists)",
+   "evidence": [
+    "R02"
+   ]
+  },
+  {
+   "id": "C07",
+   "classes": [
+    "SILVER",
+    "US_TREASURY",
+    "US_CREDIT"
+   ],
+   "start": "2008-01-01",
+   "end": "2023-01-01",
+   "resolution": "intraday",
+   "status": "SEEN",
+   "owner": "SLV/TLT/HYG intraday ORB (P810); SI/TLT close windows (X07)",
+   "evidence": [
+    "X06",
+    "X07"
+   ]
+  },
+  {
+   "id": "C08",
+   "classes": [
+    "FX_MAJOR",
+    "EU_EQUITY_INDEX",
+    "JP_EQUITY_INDEX"
+   ],
+   "start": "2016-01-01",
+   "end": "2023-01-01",
+   "resolution": "intraday",
+   "status": "SEEN",
+   "owner": "ORB panel (X06); OHLC state (X01)",
+   "evidence": [
+    "X06",
+    "X01"
+   ]
+  },
+  {
+   "id": "C09",
+   "classes": [
+    "GOLD",
+    "SILVER",
+    "FX_MAJOR",
+    "US_EQUITY_INDEX",
+    "US_TREASURY",
+    "US_CREDIT"
+   ],
+   "start": "2008-01-01",
+   "end": "2023-01-01",
+   "resolution": "daily",
+   "status": "SEEN",
+   "owner": "daily census / TSMOM (X03); month-end (X07, X10)",
+   "evidence": [
+    "X03",
+    "X07",
+    "X10"
+   ]
+  },
+  {
+   "id": "C10",
+   "classes": [
+    "FX_MAJOR"
+   ],
+   "start": "2008-01-01",
+   "end": "2026-10-01",
+   "resolution": "any",
+   "status": "PROTECTED",
+   "tod": {
+    "tz": "Europe/London",
+    "start": "15:30",
+    "end": "16:30"
+   },
+   "owner": "PEI-Q1 (4pm London FX fix)",
+   "evidence": [
+    "X11"
+   ]
+  },
+  {
+   "id": "C11",
+   "classes": [
+    "GOLD"
+   ],
+   "start": "2008-01-01",
+   "end": "2026-10-01",
+   "resolution": "any",
+   "status": "PROTECTED",
+   "tod": {
+    "tz": "Europe/London",
+    "start": "15:30",
+    "end": "16:30"
+   },
+   "owner": "PEI-Q1 (FX fix; gold co-moves with USD; AREE convention)",
+   "evidence": [
+    "X11"
+   ]
+  }
+ ]
+}

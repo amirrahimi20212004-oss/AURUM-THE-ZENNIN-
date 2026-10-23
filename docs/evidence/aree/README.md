@@ -25,11 +25,13 @@ governance.
 | [`09-s02-data-provenance.md`](09-s02-data-provenance.md), `s02_provenance.json` | S02 data provenance: coverage, timestamps, raw-price proof, IEF unavailable | COMPLETE |
 | [`10-s02-preregistration.md`](10-s02-preregistration.md), `s02_causality_audit.json`, `s02_power.json` | S02 MONTH_END_REBAL frozen design, look-ahead audit (0/716), power and falsifier simulation | FROZEN, **NOT RUN**: deprioritised by the 2026-10-23 intraday scope correction; approval request withdrawn |
 | [`11-intraday-scope-and-shortlist.md`](11-intraday-scope-and-shortlist.md) | Intraday scope correction; revised top five (C1 FX fix, C2 month-end last hour, C3 gold failed breakout, C4 intraday momentum, C5 OPEN_DRIFT) | CURRENT PRIORITIES |
-| [`12-exposure-ledger.md`](12-exposure-ledger.md), `exposure_ledger.json` | Cross-family historical exposure ledger (15 rows, evidence-verified) | COMPLETE |
-| [`13-family-holdout-architecture.md`](13-family-holdout-architecture.md) | Family-specific holdout registry proposal (no protection changed) | PROPOSAL, awaiting owner |
+| [`12-exposure-ledger.md`](12-exposure-ledger.md), `exposure_ledger.json` | Cross-family historical exposure ledger (17 rows, evidence-verified; R02 corrected for GLD exposure, RE-21) | COMPLETE |
+| [`13-family-holdout-architecture.md`](13-family-holdout-architecture.md) | Family-specific holdout registry proposal | superseded by ADR-0067 |
+| [`../../adr/adr-0067-family-partition-registry.md`](../../adr/adr-0067-family-partition-registry.md), `partition_registry.json` | Family partition registry; `guard2` as an ADDITIONAL, tightening-only layer (no unlocks) | PROPOSED ADR, implemented; awaiting owner sign-off |
 | [`14-s03-preregistration.md`](14-s03-preregistration.md), `s03_provenance.json`, `s03_causality_audit.json`, `s03_power.json` | S03 month-end last-hour US-index pressure (ES/NQ) | FROZEN, **NOT RUN**: awaiting owner review |
-| [`15-c3-preregistration.md`](15-c3-preregistration.md), `c3_provenance.json` | C3 gold failed breakout (DOC-24 canonical) | DRAFT: owner decisions G1-G3 needed before freezing |
+| [`15-c3-preregistration.md`](15-c3-preregistration.md), `c3_provenance.json`, `c3_signals.json` | C3 gold failed breakout (DOC-24 canonical): adapter gates 1-7, signals-only setup counts, power | FROZEN FOR REVIEW, **NOT RUN**: owner Q1 (regime timeframe) and Q2 (underpowered: MDE ~0.33 R) |
 | [`16-s03-c3-requirements-and-next-steps.md`](16-s03-c3-requirements-and-next-steps.md) | Data-quality and cost requirements; exact next steps | CURRENT |
+| [`17-s03-final-audit.md`](17-s03-final-audit.md), `s03_final_audit.json` | S03 final pre-run audit (data properties only) | COMPLETE: READY FOR OWNER REVIEW |
 | `power_audit_s01.json` | cost-monotonicity audit of S01's adequacy numbers (`power_audit.py`) | COMPLETE: no violation |
 
 **Code:** `apps/core/scripts/research/aree/`.
@@ -38,10 +40,12 @@ governance.
 - `stats.py`, `pilot.py`, `inventory.py`.
 - `power_audit.py`: RE-15 guard.
 - `design_study.py`: EXPLORE-only power calibration.
-- `aree_data.py` (guarded fetch with family floors), `exposure.py`, `s03_core.py`, `s03_provenance.py`, `s03_power.py`, `s03_month_end.py` (`run` gated on `AREE_S03_APPROVED`), `c3_guard.py` (FX-fix mask, C3 partitions), `c3_provenance.py`.
+- `aree_data.py` (guarded fetch with family floors), `exposure.py`, `s03_core.py`, `s03_provenance.py`, `s03_power.py`, `s03_month_end.py` (`run` gated on `AREE_S03_APPROVED`), `c3_guard.py` (FX-fix mask, C3 partitions), `c3_provenance.py`, `s03_final_audit.py`.
+- C3: `c3_adapter.py` (in-memory adapter around the unchanged canonical strategy and regime engine; PROVISIONAL), `c3_exec.py` (G1-G3 execution model), `c3_signals.py` (signals-only audit), `c3_run.py` (`run` gated on `AREE_C3_APPROVED`).
+- `guard2.py`: ADR-0067 partition registry guard (additional layer).
 - `s02_data.py`, `s02_core.py`, `s02_provenance.py`, `s02_power.py`, `s02_month_end.py`: S02 (`run` gated on `AREE_S02_APPROVED`).
 
-**Tests:** `apps/core/tests/test_aree_pilot.py`. These are structural
+**Tests:** `apps/core/tests/test_aree_*.py` (pilot, S02, S03, C3 guard, C3 adapter gates, C3 run, guard2). These are structural
 only: they need no network and no data.
 
 **Reproduce:**

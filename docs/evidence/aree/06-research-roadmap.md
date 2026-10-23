@@ -135,3 +135,14 @@ current order is in `11-intraday-scope-and-shortlist.md` §3–5.
 | — | C1: FX month-end fix | **coordination-blocked** (PEI-Q1 owns the FX fix) | PEI-Q1 exposure publication |
 | — | Family-specific holdouts | proposal (`13`) | owner approval → ADR |
 
+
+## Queue after owner Decisions A–E (2026-10-23)
+
+| order | item | state | gate |
+|---|---|---|---|
+| 1 | S03: US500/US100 month-end last hour | frozen (`14`); final audit READY (`17`); not run | owner review → run once (command in `17` §8) |
+| 2 | C3: XAUUSD failed breakout (DOC-24) | adapter gates 1–7 passed (parity: provisional); frozen for review (`15`); not run | owner Q1 (5m vs 15m regime) and Q2 (MDE ~0.33 R vs 0.10 R target: descriptive run or close) |
+| 3 | C4: market intraday momentum | queued | count setups and compute the MDE before ranking (RE-25) |
+| 4 | C5: OPEN_DRIFT forward monitoring + FTMO cost measurement | waiting | owner (cost data) |
+| — | C1: FX month-end fix | **coordination-blocked** (guard2 C10 PROTECTED) | PEI-Q1 exposure publication |
+| — | Holdout architecture | ADR-0067 proposed; `guard2` implemented as an additional layer | owner sign-off; no unlocks authorised |

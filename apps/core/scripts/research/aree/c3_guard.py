@@ -23,6 +23,7 @@ import lse
 
 LONDON = ZoneInfo("Europe/London")
 MASK_START, MASK_END = time(15, 30), time(16, 30)
+REGISTRY_MASK = "Europe/London 15:30-16:30"  # guard2 tod key this module enforces
 BAR = timedelta(minutes=5)
 PARTITIONS = {
     "discovery": (date(2016, 1, 1), date(2020, 1, 1)),

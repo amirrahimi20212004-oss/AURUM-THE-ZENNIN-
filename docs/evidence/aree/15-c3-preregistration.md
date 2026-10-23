@@ -1,197 +1,293 @@
-# AREE C3 — Preregistration (DRAFT FOR REVIEW): Gold Failed Breakout, DOC-24 canonical
+# AREE C3 — Preregistration (FROZEN FOR REVIEW): Gold Failed Breakout, DOC-24 canonical
 
-**Status: DRAFT, not frozen.** It **cannot** be frozen until the owner
-decides the three specification gaps in §4. DOC-24 is incomplete on
-points that matter for an intraday, governance-constrained test, and the
-owner instructed AREE not to invent a replacement. After those decisions
-it is frozen (sha pinned in a `c3_run.py` to be written), reviewed, and
-only then may run.
+**Status: FROZEN FOR REVIEW. Not approved, not run.**
+- This file's sha256 is pinned in `c3_run.PREREG_SHA`.
+- `c3_run.py run` refuses before loading any data unless
+  `AREE_C3_APPROVED` equals that sha.
+- No historical outcome (no fill, no return, no R) has been computed for
+  any C3 candidate.
 
-**Evidence status: EXPLORATORY** on 2016–2022, which X06 already SEEN.
-Confirmation is possible only on the proposed reserve 2009–2015
-(owner unlock) or on forward data.
+**Evidence ceiling: EXPLORATORY.** `guard2` (ADR-0067) classifies gold
+2016–2022 intraday as SEEN. Confirmation is impossible on any 2008–2022
+gold data:
+- 2009–2015 is RESERVED (R02), and it is also SEEN in US hours through
+  GLD (RE-21).
 
-## 1. Recovered specification: nothing invented
+Confirmation is forward-only, under a separate future preregistration.
 
-| element | source | value |
-|---|---|---|
-| Strategy | `main:docs/24-strategy-failed-breakout.md`, spec v0.1.0-PROPOSED (§16 unsigned) | gold failed breakout: sweep beyond a reference level → close back inside → retest → structural trigger |
-| Canonical implementation | `apps/core/src/aurum_core/strategies/failed_breakout/` (`STRATEGY_VERSION = "0.1.0-research"`, Milestone 6), imported read-only at `a4cb5b1`; **never modified by AREE** | as written in DOC-24 §5–§9, including open items |
-| Reference levels | D-01 previous UTC day high/low; D-02 most recent completed **London (08:00–16:30 London)** or **New York (08:00–17:00 ET)** session high/low (`intelligence.sessions`); D-03 prior confirmed swing (k = 3) | tie-break: most recently established, then previous-day > session > swing (OD-3 proposed default) |
-| Sweep | SW-01 begins at the first close-confirmed candle with high > R; extreme X | — |
-| Sweep magnitude | SW-02 X − R ≥ 0.15 × ATR(14); SW-03 X − R ≤ 1.5 × ATR | defaults FP-1203/1204 |
-| Time outside the level | SW-04 rejection within 6 five-minute candles, else "accepted" | FP-1205 |
-| Re-entry | RJ-01 first close ≤ R | — |
-| Retest | RT-01 within 12 candles, low ≤ R + 0.20 × ATR, high not above X | FP-1206/1207 |
-| Trigger | TR-01 close < retest-candle low and < R; expiry 6 candles | FP-1213 |
-| Regime gate | R-01: only `balanced_range` or `compression` (15m), from `intelligence.RegimeEngine` v1 (DOC-10 0.2.0 **research-default thresholds**; M68 descriptive validation) | the regime engine is canonical. Its thresholds are unvalidated, and that is recorded |
-| Volatility floor | C-05 `atr_floor` = 0. OD-2 is open; the code's honest "never filters" placeholder | not resolved by AREE |
-| Entry | E-01 market at the trigger close + 0.10 × ATR in the trade direction (OD-1 open) | FP-1209 |
-| Stop | S-01 X + 0.15 × ATR (short; mirrored for longs) | FP-1210 |
-| Target | T-01 1.5R (`min_rr` 1.5); no management (M-01) | FP-1211/1212 |
-| Duplicates and attempts | DUP-01; ATT-01 max 2 attempts per level | FP-1214 |
-| Spread, news, risk | **not part of the strategy** (DOC-24 §12). Spread enters only as the cost model (§6) | — |
+**Owner rulings incorporated:** G1, G2 and G3 (Decision A,
+2026-10-23). **Two items still need the owner before approval:**
+- **Q1, the regime timeframe** (§1).
+- **Q2, whether a run is worth its cost, given the power** (§5.4).
+
+## 1. Specification: canonical code, unchanged
+
+| element | value |
+|---|---|
+| Strategy | `aurum_core.strategies.failed_breakout.FailedBreakoutStrategy`, `0.1.0-research` (Milestone 6), DOC-24 spec v0.1.0-PROPOSED, imported read-only, **never modified** |
+| Parameters | DOC-24 §11 defaults (FP-1201..1214), as `parameters.PARAMETER_SPECS` declares them. `atr_floor` = 0, the code's honest "never filters" placeholder (OD-2 open) |
+| Rules | levels D-01/D-02/D-03, sweep SW-01..04, rejection RJ-01, retest RT-01, trigger TR-01, entry E-01, stop S-01, target T-01 (1.5R), duplicates and attempts: exactly as the canonical code implements them |
+| Features | `intelligence.engine` feature specs, unchanged: ATR(14) and rolling features on 5m, plus EMA(50) on 600 hourly candles (`EMA_BURN_IN_MULTIPLE` 12) |
+| Regime gate | R-01 allows `balanced_range` or `compression` only, from `RegimeEngine` v1 (DOC-10 0.2.0 research-default thresholds, unvalidated) |
+| **Regime timeframe (Q1)** | **DOC-24 §3 names a 15m regime. The live coordinator classifies the regime from the *event-timeframe* (5m) feature vector.** The adapter follows the live code (5m). This choice changes which candidates exist. **The owner must confirm 5m (live) or rule 15m before approval.** A 15m ruling means a re-freeze |
+| Instrument | XAU/USD 5m, vendor candles as served (no fill, no adjustment); 1h candles for the EMA |
 
 ## 2. Hypotheses: bounded
 
 | id | hypothesis | role |
 |---|---|---|
-| **H-C3-1** | The canonical rule, under the governance constraints of §4, has net expectancy > 0 R per trade | primary (Holm k = 2) |
-| **H-C3-2** | The same rule with the scope-conformant intraday exit (§4 G1) has net expectancy > 0 R | primary (Holm k = 2) |
+| **H-C3-1** | The canonical rule (CANONICAL variant: DOC-24 exits plus the G2 mask) has net expectancy > 0 R per trade at base cost | primary (Holm k = 2) |
+| **H-C3-2** | The same rule with the scope-conformant intraday exit (INTRADAY_1655) has net expectancy > 0 R at base cost | primary (Holm k = 2) |
 
-**The owner's research dimensions are pre-specified descriptive
-breakdowns.** They are not filters, they are not optimised, and no
-conditional policy is formed from them in C3:
-- level kind (previous-day / London session / NY session / swing);
-- sweep magnitude (X−R)/ATR, in terciles within the SW-02..03 band;
-- time outside the level (bars to rejection);
-- re-entry speed (bars rejection → retest);
-- ATR percentile (trailing 250 sessions);
-- session of the trigger and hour;
-- the spread regime (session-based, from M90/P831);
-- holding time;
-- stop-exit gap-through magnitude (slippage behaviour);
-- the regime label.
+The owner's research dimensions are **descriptive breakdowns**, fixed
+here. They are not filters, not optimised, and no conditional policy is
+formed from them:
+- direction;
+- regime label;
+- trigger session (`intelligence.sessions.classify_session`);
+- trigger hour (ET);
+- bars from sweep extreme to rejection;
+- bars from rejection to retest;
+- ATR/price tercile;
+- exit reason;
+- stop gap-through (yes/no).
 
-Any conditional policy would be a later, separate preregistration (MP-5),
-limited to ≤ 3 monotone tests chosen from these breakdowns *before*
-looking at their outcomes in validation.
+**Omitted, with reason:** *level kind* and *sweep magnitude*. The
+canonical `SetupCandidate` does not expose the reference level or its
+kind. Deriving them would re-implement DOC-24 outside the canonical
+code, which the owner forbade.
 
-**Robustness** (reported, not selected): one-at-a-time endpoints of
-DOC-24 §11 for four parameters:
-- `min_sweep_atr` 0.05 / 0.40;
-- `max_sweep_atr` 0.8 / 3.0;
-- `sweep_timeout` 3 / 12;
-- `retest_window` 6 / 24.
+**Robustness** is reported on VALIDATION and never selected:
+- one-at-a-time DOC-24 §11 endpoints:
+  - `min_sweep_atr` 0.05 / 0.40;
+  - `max_sweep_atr` 0.8 / 3.0;
+  - `sweep_timeout` 3 / 12;
+  - `retest_window` 6 / 24;
+- that gives 8 cells. The plateau statistic is the share of cells with
+  the primary's sign;
+- **no cell may replace the defaults.**
 
-That is 8 cells. The plateau rule: ≥ 2/3 of cells share the primary's
-sign. **No cell may replace the defaults.**
+## 3. Partitions and exposure
 
-## 3. Partitions and exposure (`12`, `13`, `c3_guard.py`)
-
-| partition | dates | status | use |
+| partition | dates | guard2 status | use |
 |---|---|---|---|
-| DISCOVERY | 2016-01-01 → 2019-12-31 | SEEN (X06 ORB, all-day XAU/GC outcomes) | estimate; exploratory |
-| VALIDATION | 2020-01-01 → 2022-12-31 | SEEN (X06; X01 2021–22) | one read; exploratory |
-| CONFIRMATION | 2009-01-01 → 2015-12-31 | **proposed reserve R02.** Unread intraday in the committed record (caveat X00); daily XAU seen (X03, weak) | **refused by `c3_guard.check_partition` until an owner unlock** |
-| — | 2023-01 → 2026-09 | refused by `lse.guard` (global) | — |
-| FORWARD | ≥ 2026-10-01 | FORWARD | monitoring |
+| DISCOVERY | 2016-01-01 → 2019-12-31 | SEEN (C05) → EXPLORATORY | estimate, reported, never gated |
+| VALIDATION | 2020-01-01 → 2022-12-31 | SEEN (C05) → EXPLORATORY | one read; the primary test |
+| R02 reserve | 2009-01-01 → 2015-12-31 | RESERVED (C06), and SEEN through GLD (C05) | refused by `c3_guard` and `guard2`; never fetched (family floor 2016) |
+| — | 2023-01 → 2026-09 | CONSUMED (C02) | refused |
+| FORWARD | ≥ 2026-10-01 | FORWARD (C03) | future confirmation only |
 
-`aree_data.fetch(..., family_floor=2016)` never downloads 2009–2015 for C3
-(tested).
+**Three guards run before any fetch:** `lse.guard`,
+`c3_guard.check_partition` and `guard2.check` (with the declared FX-fix
+exclusion).
 
-## 4. Specification gaps: owner decisions required before freezing
+**Warm-up:**
+- VALIDATION warms up on 2019 (DISCOVERY) candles.
+- DISCOVERY 2016 starts cold. The 1h EMA needs 600 hourly candles, so
+  the regime is `uncertain` (R-01 NoTrade) for about the first five weeks
+  of 2016.
 
-| id | gap | why it matters | AREE proposal (not adopted until approved) |
-|---|---|---|---|
-| **G1** | DOC-24 has **no time exit**: M-01 means no management; exits are stop or target only | Positions can be held overnight and over the daily break, which conflicts with the intraday scope | Report the canonical rule (H-C3-1) **and** one scope variant (H-C3-2): **flat at 16:55 ET**, before the CME and FTMO daily break. A single fixed time, not tuned. Report the share of canonical trades that would cross 17:00 ET |
-| **G2** | The protected FX-fix window (owner Decision 1) is not part of DOC-24 | Governance requires signals and trades to exclude it | **Mandatory for both hypotheses.** (a) 5m candles overlapping 15:30–16:30 London are withheld from **every** signal input (levels, ATR, regime features, swing detection). The canonical code sees a data gap and handles it canonically (no special-casing). (b) No trigger is evaluated inside the window. (c) Any open position is closed at 15:30 London (`c3_guard.must_be_flat_by`). Tested in both DST regimes. **This exclusion is not a proof of independence from PEI-Q1**: gold co-moves with USD, and PEI-Q1's use of gold is unknown |
-| **G3** | Fill semantics are external (E-01 depends on B-09) | The entry price and stop fills need a definite rule | Entry price = trigger close ± 0.10 ATR (the spec), timestamped at the trigger close. Stop and target resolved on later 5m bars, stop-first on ambiguous bars, gap-through stop fills at the bar open (P911/P912 conventions). Costs per §6 on top |
+## 4. Governance and execution rules (owner Decision A, as implemented)
 
-**Harness gap** (engineering, not spec). The canonical replay path,
-`research.backtest.run_backtest`, runs the live coordinator against a
-certified dataset in Postgres, and this container has neither.
+### G1: time exit (`c3_exec.py`)
 
-**Proposal:**
-- **Route R2:** an in-memory `MarketViewLike` / `FeatureViewLike`
-  adapter that feeds the unchanged `FailedBreakoutStrategy.evaluate` and
-  the unchanged `RegimeEngine.classify` with intelligence-module features.
-- **Acceptance before any real-data run:**
-  - (i) it reproduces every outcome in
-    `tests/test_strategies_failed_breakout_strategy.py` and
-    `_rules.py` fixtures;
-  - (ii) it reproduces `run_backtest` on the committed fixture
-    `tests/support/fixtures/marketdata/XAUUSD_1m.csv` wherever Postgres
-    is available (CI);
-  - (iii) a poison-the-future test: every trade's signal is identical
-    when all candles after its trigger close are overwritten.
+- **CANONICAL**:
+  - DOC-24 exits (stop, target) plus the G2 mask;
+  - it may hold overnight;
+  - it is **research-only**;
+  - nights held past 17:00 ET pay the published FTMO swap (P910).
+- **INTRADAY_1655**: CANONICAL rules, plus:
+  - flat at the close of the last bar ending at or before 16:55 ET;
+  - no entries from 16:55 to 18:00 ET.
+
+  No position ever crosses the 17:00 ET daily break. This is tested
+  across both US DST transitions, and across data gaps.
+
+### G2: FX-fix mask (15:30–16:30 Europe/London; `c3_guard`, `c3_exec`)
+
+- **Prices are never withheld from signal inputs.** Removing them would
+  create artificial discontinuities and false session highs and lows.
+- **Instead:**
+  - a candidate is **not traded** (`MASK_SIGNAL`) if its level candle
+    is masked, or if its formation span (sweep extreme → trigger, gaps
+    included) overlaps the mask;
+  - **no entry** if the first exposure bar is masked (`MASK_NO_ENTRY`);
+  - an open position is **closed at the close of the last bar before
+    the mask** (`MASK_FLAT`), even when the mask falls inside a data gap.
+- **Disclosed, unavoidable residue:** ATR(14), the rolling features and
+  the 1h EMA are computed over windows that may include fix-window
+  prices. That is indirect use of fix-window prices as conditioning
+  information, never as a trade.
+- **This exclusion does not establish independence from PEI-Q1.**
+
+### Interaction between G1 and G2 (owner's question)
+
+- The mask forces **every** position flat once a day at:
+  - **10:30 ET** in normal weeks;
+  - **11:30 ET** in the two DST-mismatch periods (US on summer time,
+    UK not yet, in March; UK back on winter time, US not yet, in
+    October/November).
+- So the 16:55 ET exit binds only for trades entered **after** the mask.
+- The "canonical" variant is therefore **not purely canonical**. It can
+  hold overnight only from a post-mask entry until the next day's mask.
+- The two exits are compatible:
+  - the mask ends at 16:30 London, before 16:55 ET, in every DST
+    regime;
+  - neither can create a position the other forbids.
+
+### G3: fills (5-minute OHLC simulation, NOT tick-accurate)
+
+- **Entry:**
+  - the candidate's entry price (trigger close ± 0.10 ATR), at the
+    trigger close `t`;
+  - **or the first bar's open if that is worse** (never better);
+  - plus half the round-trip spread.
+- **Stop:**
+  - triggered at or through the stop;
+  - a bar that **opens beyond the stop fills at the open**, never at the
+    unavailable stop price;
+  - then half the spread plus the stop-slippage scenario.
+- **Target:** only on a **strict exceed** (a touch is not enough), and
+  filled at the target, never at a better open.
+- **Ambiguous bar** (stop and target both reachable): the stop.
+- **Units:**
+  - R is in **planned** risk |entry − stop|, fixed ex ante;
+  - holding is measured from `t` to the exit bar's close;
+  - END_OF_DATA exits are reported separately.
 
 ## 5. Statistics
 
-- **Unit:** the trade, in R (|entry − stop|). Clustered by trading date
-  (London date). Month-block bootstrap CI.
-- **Primary:** one-sided t of the mean net R (base cost) in VALIDATION,
-  with **Holm over H-C3-1 and H-C3-2**. DISCOVERY is read first, and its
-  estimate is reported, not gated.
-- **Controls:**
-  - (a) **Random direction:** the same trades with direction mirrored
-    about the entry bar's open, 1,000 draws.
-  - (b) **Stale levels:** the same rule with every reference level taken
-    from 5 London days earlier, so there is no live structure.
+### 5.1 Primary
 
-  The real rule must beat both at p < 0.05.
-- **Multiple testing, research-wide:** disclosed, not absorbed. Gold was
-  part of X06 (P818 9,450 cells, P834 236 cells, which reported a gold
-  ORB cell at t 2.69) and of X01 (≈ 1,020 cells).
-- **Power:** the trade count is unknown before running, so MDE is stated
-  as a function of it. Per-trade SD ≈ 1.25 R for a 1.5R-target, 1R-stop
-  rule (outcomes about −1 and +1.5 R). MDE (80%, one-sided α = 0.025
-  Holm step) ≈ 2.80 × 1.25 / √n_eff:
+- **Unit:** the trade, in R.
+- **Test:** one-sided t of the mean net R at **base** cost in
+  VALIDATION.
+  - The SE is clustered by London trading date.
+  - Holm over H-C3-1 and H-C3-2.
+- **CI:** month-block bootstrap (2,000 resamples, seed 20261023).
+- DISCOVERY is evaluated first, and its estimates are reported, not
+  gated.
 
-  | n_eff | 100 | 300 | 1,000 | 3,000 |
-  |---|---|---|---|---|
-  | MDE (R) | 0.35 | 0.20 | 0.11 | 0.064 |
+### 5.2 Controls (the real rule must beat both at p < 0.05)
 
-  If VALIDATION yields fewer than about 300 trades, C3 can only detect
-  effects ≥ 0.2 R. It is then labelled underpowered, never "no effect".
-- **Fixed effect target (MP-6, cost-independent): +0.10 R per trade
-  gross.**
+- **(a) Random direction.**
+  - Each trade's geometry is mirrored about the entry: same risk, 1.5R
+    target, other side.
+  - 1,000 draws mixing real and mirrored trades at random.
+  - p = share of draws whose mean ≥ the real mean.
+- **(b) Random time** (replaces the draft's stale-level control).
+  - Same direction, same stop and target distances in bp, entered at a
+    uniformly drawn ELIGIBLE 5m bar with the same ET hour, in the same
+    partition.
+  - 200 draws.
+  - **Why replaced:** a stale-level control needs the canonical level
+    detection to run on shifted inputs, which would change canonical
+    inputs.
+  - Random time tests the same question: does the setup's timing carry
+    information beyond its geometry?
 
-## 6. Execution-cost model (all labelled)
+### 5.3 Verdict: five levels, kept separate (owner Decision E)
+
+| level | rule |
+|---|---|
+| 1 predictability | SUPPORTED (EXPLORATORY) only if Holm p < 0.05 **and** both controls are beaten. Otherwise UNDERPOWERED when MDE = 2.80 × clustered SE > 0.10 R (no claim either way), else NOT SUPPORTED |
+| 2 implementation | PROVISIONAL: in-memory adapter, not production-equivalent |
+| 3 cost viability | NOT ESTABLISHED unless level 1 is supported. Then base **and** conservative must both be > 0 |
+| 4 independent validation | NONE (SEEN data). Forward only |
+| 5 prop compatibility | descriptive only, never assessed without a validated edge |
+
+**Fixed effect target (MP-6, cost-independent): +0.10 R per trade,
+gross.**
+
+### 5.4 Power from the signals-only audit (no outcomes; `c3_signals.json`)
+
+| | DISCOVERY 2016–19 | VALIDATION 2020–22 |
+|---|---|---|
+| 5m decision steps | 282,885 | 212,911 |
+| R-01 regime rejections | 264,534 (93.5%) | 198,126 (93.1%) |
+| Candidates emitted | 155 | 130 |
+| Pre-entry ELIGIBLE (both variants) | 130 (23 MASK_SIGNAL, 2 MASK_NO_ENTRY) | 113 (17 MASK_SIGNAL) |
+| Per year | ~32 | ~38 |
+| Distinct trigger dates | 138 | 114 |
+| Decision-time availability violations | 0 | 0 |
+| Determinism (first 2,000 steps twice) | identical | identical |
+
+**MDE:** with per-trade SD ≈ 1.25 R and n ≈ 113, the MDE (80% power,
+one-sided α 0.025) is **≈ 2.80 × 1.25 / √113 ≈ 0.33 R**, which is
+**3.3× the 0.10 R target**. Reaching 0.10 R needs about 1,200
+validation trades, which would take about 30 years of XAU/USD at this
+frequency.
+
+**Q2, owner decision:**
+- A run can only detect an effect of about a third of an R per trade.
+- That would be an implausibly large first-try edge. P-05: a large edge
+  on the first try is more likely a bug.
+- The likely outcome is "UNDERPOWERED: no claim either way".
+- **AREE's recommendation:**
+  - do **not** spend owner attention approving this run for an
+    inferential answer;
+  - either:
+    - (a) approve it explicitly as a **descriptive** run (breakdowns,
+      cost and frequency facts), accepting it cannot answer H-C3-1/2;
+      or
+    - (b) close C3 as **underpowered by design** (DOC-24's R-01 gate
+      on a 5m regime admits about 6.5% of bars).
+
+## 6. Execution-cost model (labelled)
 
 | component | value | status |
 |---|---|---|
-| XAU/USD effective spread, NY morning | 0.27 bp (10:00–11:00 ET); 0.55 bp (09:30–09:35) | MEASURED, P831, 1-second lab, 2025-09 → 2026-09 |
-| GC.F effective spread | 0.49 bp | MEASURED, P831 |
-| Spread in Asia, London, overnight | — | **UNMEASURED.** M90 shows quoted spreads are bimodal by session. Scenarios: NY value ×1 (base), ×3 (conservative), ×6 (stress) outside NY hours |
+| XAU/USD spread, NY 09:30–16:00 ET | 0.27 bp (10:00–11:00); 0.55 bp (09:30–09:35); base uses 0.27 | MEASURED, P831 |
 | FTMO XAUUSD commission | 0.28 bp round trip | PUBLISHED, P910 |
-| Stop slippage | 0 / 0.5 / 2 bp extra on stop fills | ASSUMED scenarios |
-| Swap | 0 intraday (H-C3-2). Applies to H-C3-1 trades held past 17:00 ET: long −5.49%/yr, short −0.37%/yr | PUBLISHED, P910 |
+| Base round trip inside NY hours | 0.55 bp | measured + published |
+| Outside 09:30–16:00 ET | **UNMEASURED.** Scenarios: base ×1, conservative ×3, stress ×6 | ASSUMED |
+| Stop slippage | 0 / 0 / 0.5 / 2 bp (gross / base / conservative / stress) | ASSUMED |
+| Swap (CANONICAL only, per night past 17:00 ET) | long −5.49%/yr, short −0.37%/yr | PUBLISHED, P910 |
 
-Break-even cost is reported in bp. All results are shown in R and in bp.
+The break-even round-trip cost is reported in bp. Results are shown in
+R.
 
-## 7. Prop-rule feasibility (descriptive)
+## 7. Prop-rule feasibility (descriptive only)
 
-- **FTMO:** XAUUSD available, leverage 1:50, intraday allowed. The
-  2-minute news restriction applies only on Standard funded and Instant
-  accounts. H-C3-2 respects the daily break.
-- **Futures firms:** GC/MGC intraday, flat by the firm's cut-off; the
-  16:55 ET exit satisfies typical rules.
-- **Frequency:** unknown until run. The structure suggests several
-  setups a week at most. No pass probability is computed without a
-  validated edge.
+- FTMO XAUUSD intraday is allowed. INTRADAY_1655 respects the daily
+  break.
+- Frequency is about 38 eligible setups a year (VALIDATION). **Frequency
+  is not evidence of profitability**, and no pass probability is
+  computed.
 
-## 8. Data requirements before any run
+## 8. Data and harness evidence
 
-1. `c3_provenance.json`: coverage, clock, gaps, mask fraction, for
-   XAU/USD and GC.F 5m, 2016–2022.
-2. The vendor price type of XAU/USD candles (bid / mid / last) is
-   **unknown**. Costs treat it as mid plus half the spread each side.
-   This stays an open data item.
-3. ATR and the regime run on the vendor 5m and 15m series. The
-   intelligence-module feature definitions are used unchanged.
-4. The harness acceptance tests (§4).
+### 8a. Provenance (`c3_provenance.json`, 2016–2022, no signals or outcomes)
 
-## 8a. Provenance findings (`c3_provenance.json`, 2016–2022; no signals or outcomes)
+- XAU/USD 5m: 495,796 rows; 0 duplicates, 0 OHLC violations, 0 off-grid
+  timestamps.
+- Clock: lag 0 versus GC.F in 210/210 sampled weeks.
+- The mask removes 4.4% of bars.
+- **Still open:** the XAU/USD candle price type (bid / mid / last).
+  Costs treat it as mid.
 
-| check | XAU/USD 5m | GC.F 5m |
-|---|---|---|
-| Rows / span | 495,796; 2016-01-01 → 2022-12-30 | 466,029; from 2016-05-01 |
-| Duplicates, OHLC violations, off-grid timestamps | 0, 0, 0 | 0, 0, 0 |
-| Weekly closure | Fri 22:00 → Sun 22:00 UTC, with no bars inside (as expected) | same |
-| Gaps > 60 min | 1,807 (daily breaks and weekends) | 1,739 |
-| 10–15 minute holes | 285 | 3,393 (no-trade bars in thin hours) |
-| Clock vs the other series | **lag 0 in 210 / 210** sampled weeks | — |
-| Level check XAU/GC (median, p1, p99) | 0.999, 0.990, 1.001: consistent with spot vs front future | — |
-| Bars removed by the FX-fix mask | 4.4% | 4.4% |
+### 8b. Adapter acceptance (`tests/test_aree_c3_adapter.py`, 46 tests; synthetic data and fixtures only)
 
-**Still open:** the XAU/USD candle price type (bid / mid / last).
+| gate | result |
+|---|---|
+| 1 canonical fixtures | all 9 canonical outcomes (short, long, regime incompatible, regime unavailable, missing ATR, ATR floor, no sweep, awaiting trigger, expiry) reproduced **identically** through the in-memory views. The adapter's FeatureVector equals the canonical `FeatureEngine.evaluate` output (storage stubbed) at sampled times |
+| 2 replay parity | **NOT AVAILABLE.** No Postgres or TimescaleDB, and installing them is a global change. Classified **PROVISIONALLY VERIFIED, NOT PRODUCTION-EQUIVALENT** |
+| 3 future corruption | poisoning every candle after a cut leaves every earlier decision identical: adapter level (regime and features), and strategy level with a compatible regime and a live setup |
+| 4 decision-time inputs | max close served ≤ t at every step (synthetic), and 0 violations in 495,796 real steps |
+| 5 time and mask boundaries | mask on/off across both UK and both US 2018 DST transitions and both mismatch periods. The 16:55 ET deadline across the US transitions; no entries 16:55–18:00 ET |
+| 6 conservative fills | gap-through stop at the worse open; stop on touch; target only on strict exceed; ambiguous bar → stop; entry never better than the open; costs monotone. 600 random entries × 2 variants on synthetic data with random gaps: INTRADAY never crosses 17:00 ET or the mask, including across data gaps |
+| 7 determinism | repeated runs identical (synthetic). The real first 2,000 steps are identical in both partitions |
 
-## 9. Exact safe next step
+**Pipeline gates deliberately not mirrored** (outside DOC-24 §12): the
+registry eligibility state, news, risk sizing and ranking, and the L2
+"verified" filter.
 
-1. **The owner decides G1–G3** (and approves or amends the R02 reserve
-   and the harness route).
-2. AREE builds the R2 adapter, its acceptance tests, `c3_run.py` (audit,
-   and run gated on `AREE_C3_APPROVED`) and `c3_power.py`.
-3. AREE freezes this document, then submits it for review.
-4. **No historical outcome is computed before the owner's run approval.**
+## 9. Exact command (only after owner review and the Q1/Q2 rulings)
+
+```
+cd apps/core/scripts/research/aree
+AREE_C3_APPROVED=<sha256 of this file> ../../../.venv/bin/python c3_run.py run
+```
+
+`run` regenerates the candidates and **refuses** if their sha256 differs
+from `c3_signals.json`.
