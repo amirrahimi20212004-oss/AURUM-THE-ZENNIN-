@@ -71,5 +71,5 @@ def test_quality_reports_stale_gaps_duplicates_and_order() -> None:
     ]
     r = fq.quality(qs, "US500.cash")
     assert r["duplicate_timestamps"] == 1 and r["non_monotonic"] == 1
-    w = r["by_session_and_window"]["2026-10-20"]["open_0930_0935"]  # type: ignore[index]
+    w = r["by_session_and_window"]["2026-10-20"]["open_0930_0935"]
     assert w["max_gap_s"] == 120.0 and w["stale_seconds"] == 60.0

@@ -175,8 +175,9 @@ def main() -> None:
             s.klass,
             "|",
             [(p.stage, p.granted) for p in perms],
-            "| MDE %.3g bits/day %.3g"
-            % (s.numbers["mde_hist"], s.numbers["bits_per_effort_day"]),
+            "| MDE {:.3g} bits/day {:.3g}".format(
+                s.numbers["mde_hist"], s.numbers["bits_per_effort_day"]
+            ),
         )
     (EV / "hypotheses_screen.json").write_text(json.dumps(out, indent=1, default=str))
 
