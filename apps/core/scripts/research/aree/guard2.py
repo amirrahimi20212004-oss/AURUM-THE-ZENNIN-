@@ -22,7 +22,8 @@ Order of evaluation (fail closed at every step):
    purpose: there are no unlock records and none is authorised. A
    PROTECTED time-of-day cell refuses unless the caller declares that
    exact window excluded (`tod_excluded`), and the caller must then
-   enforce it (C3 does, through `c3_guard`).
+   enforce it (C3 does, through `c3_guard`). A DAILY query can never
+   exclude an intraday window, so it is always refused there.
 6. SEEN allows discovery and validation with an EXPLORATORY ceiling and
    refuses confirmation. No cell = UNREAD (still subject to the X00
    caveat).
@@ -141,7 +142,11 @@ def evaluate(
             reasons.append(f"{c['id']} {st} ({c['owner']})")
         elif st == "PROTECTED":
             tod = c.get("tod")
-            if tod is None or _tod_key(tod) not in tod_excluded:
+            if resolution == "daily" and tod is not None:
+                reasons.append(
+                    f"{c['id']} PROTECTED {_tod_key(tod)}: a daily bar contains the window"
+                )
+            elif tod is None or _tod_key(tod) not in tod_excluded:
                 reasons.append(
                     f"{c['id']} PROTECTED {_tod_key(tod) if tod else 'whole day'} not excluded"
                 )

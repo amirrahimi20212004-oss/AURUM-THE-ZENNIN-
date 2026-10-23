@@ -167,8 +167,11 @@ def test_protected_fix_window_requires_an_explicit_exclusion() -> None:
 
 
 def test_daily_queries_inherit_intraday_exposure() -> None:
-    d = _eval("XAU/USD", date(2018, 1, 1), date(2019, 1, 1), res="daily")
-    assert d.allow and d.ceiling == "EXPLORATORY" and "C05" in d.cells
+    d = _eval("SPY", date(2018, 1, 1), date(2019, 1, 1), res="daily", tod=())
+    assert d.allow and d.ceiling == "EXPLORATORY" and {"C04", "C09"} <= set(d.cells)
+    # gold and FX daily bars contain the protected fix window: always refused
+    for sym in ("XAU/USD", "EUR/USD"):
+        assert not _eval(sym, date(2018, 1, 1), date(2019, 1, 1), res="daily").allow
 
 
 def test_registry_tamper_is_refused(
@@ -222,3 +225,32 @@ def test_c3_partitions_are_compatible_and_capped() -> None:
     assert not _eval(
         "XAU/USD", date(2016, 1, 1), date(2020, 1, 1), "confirmation"
     ).allow
+
+
+def test_s01_and_s02_declared_reads_are_compatible_and_capped() -> None:
+    """S01 (run) read SPY/QQQ 1m 2008-2022; S02 (frozen, not run) reads
+    SPY/TLT/QQQ/GLD daily 2008-2022. Both claim EXPLORATORY at most."""
+    for sym in ("SPY", "QQQ"):
+        d = _eval(sym, date(2008, 1, 1), date(2023, 1, 1), tod=())
+        assert d.allow and d.ceiling == "EXPLORATORY"
+    for sym in ("SPY", "TLT", "QQQ"):
+        d = _eval(sym, date(2008, 1, 1), date(2023, 1, 1), res="daily", tod=())
+        assert d.allow and d.ceiling == "EXPLORATORY"
+    # COMPATIBILITY FINDING: S02's GLD control leg (daily 2008-2022) is refused.
+    # It overlaps the C3 reserve (C06) and the protected fix window, which a
+    # daily bar cannot exclude. S02 is frozen, out of scope and not routed
+    # through guard2, so nothing breaks; reviving it needs an owner decision.
+    d = _eval("GLD", date(2008, 1, 1), date(2023, 1, 1), res="daily")
+    assert not d.allow and {"C06", "C11"} <= set(d.cells)
+    assert any("daily bar contains the window" in r for r in d.reasons)
+
+
+def test_every_registry_cell_cites_ledger_rows_that_exist() -> None:
+    ids = {
+        r["id"]
+        for r in json.loads(
+            (guard2.REGISTRY.parent / "exposure_ledger.json").read_text()
+        )["rows"]
+    }
+    for c in REG["cells"]:
+        assert c["evidence"] and set(c["evidence"]) <= ids, c["id"]

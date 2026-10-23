@@ -61,6 +61,11 @@ rule on **GLD** intraday 2008–2026: 4,490 trades, 09:30–16:00 ET.
         on FX and gold) refuses unless the caller declares that exact
         window excluded. The caller must then enforce it, as C3 does
         through `c3_guard`.
+      - A **daily** query on a PROTECTED time-of-day cell is always
+        refused: a daily bar contains the window, so it cannot be
+        excluded. (Tightening added 2026-10-23 after the compatibility
+        check found that a daily caller could otherwise declare an
+        impossible exclusion.)
       - **SEEN** permits discovery and validation with an
         **EXPLORATORY** ceiling, and refuses confirmation.
       - No cell means UNREAD, subject to the X00 caveat.
@@ -133,3 +138,27 @@ in the committed record only (X00).
   - Time-of-day exposure (e.g. GLD seen only 09:30–16:00 ET) is recorded
     in the cell owner text but enforced as whole-day SEEN, the
     conservative direction.
+
+## Exposure kinds (compatibility review, 2026-10-23)
+
+Every registry cell is one of three kinds. The guard enforces all three
+identically; the kind matters for how a result may be described.
+
+| kind | meaning | cells and examples |
+|---|---|---|
+| **direct** | outcomes of the same instrument, period and resolution were read | C04 (SPY/QQQ/ES/NQ intraday: S01, P808, P911, P904, ORB); C05 for XAU/USD and GC.F 2016–2022 (X06 ORB); C07 for SLV/TLT/HYG; C08 FX/EU/JP 2016–2022 |
+| **proxy** | an equivalent instrument of the same class was read | C05 for gold 2008–2015: GLD intraday ORB (P804/P810), not XAU/USD (RE-21); C04 for ES/NQ 2008–2015 through SPY/QQQ |
+| **indirect** | a related, coarser or conditioning view was read | C09 daily returns (X03 census; weak for intraday families); C10/C11 the PEI-Q1 fix window (protected, not read by AREE); X08 P911 H3 prior-extreme rejection on indices (the nearest relative of DOC-24, informs C3's prior only, not a cell) |
+
+## Compatibility verification (2026-10-23)
+
+| work | declared reads | guard2 | note |
+|---|---|---|---|
+| S01 (run) | SPY, QQQ 1m 2008–2022 | allowed, EXPLORATORY | as reported |
+| S02 (frozen, not run, out of scope) | SPY, TLT, QQQ daily; **GLD daily** 2008–2022 | **GLD refused** (C06 reserve, C11 fix window) | S02 is not routed through guard2, so nothing breaks; reviving S02 needs an owner decision on its GLD control leg |
+| S03 (frozen, not run) | ES.F, NQ.F 1m 2016–2022; SPY, QQQ 1m 2008–2022; SPY, TLT daily | allowed, EXPLORATORY | matches its preregistration |
+| C3 (frozen for review) | XAU/USD 5m, 15m, 1h 2016–2022 with the fix window declared | allowed, EXPLORATORY; 2009–2015 refused | matches its preregistration |
+
+The guard never weakens `lse.guard`: it calls it first, unchanged, and the
+monotonicity test enumerates every alias × 435 periods × 3 purposes × 2
+resolutions. No reserve is unlocked, and no unlock path exists.

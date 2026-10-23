@@ -57,7 +57,11 @@ from aurum_core.strategies.failed_breakout import FailedBreakoutStrategy
 from aurum_core.strategies.failed_breakout.parameters import PARAMETER_SPECS
 from aurum_core.strategies.framework import NoTrade, SetupCandidate, StrategyContext
 
-TF_DELTA = {"5m": timedelta(minutes=5), "1h": timedelta(hours=1)}
+TF_DELTA = {
+    "5m": timedelta(minutes=5),
+    "15m": timedelta(minutes=15),
+    "1h": timedelta(hours=1),
+}
 PRICE_SCALE = 4
 FEATURE_PARAMS = {
     fe.ROLLING_LOOKBACK_PARAMETER_ID: fe.DEFAULT_ROLLING_LOOKBACK,
