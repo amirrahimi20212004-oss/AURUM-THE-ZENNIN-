@@ -1,0 +1,584 @@
+{
+ "window_minutes_from_0930": [
+  330,
+  389
+ ],
+ "outcomes_computed": false,
+ "ES.F": {
+  "first_session": "2016-05-30",
+  "month_ends_in_span": 80,
+  "usable_month_end_events": 79,
+  "dropped_month_ends": [
+   [
+    "2019-11-29",
+    "window bars 0/60"
+   ]
+  ],
+  "usable_control_days": 1022,
+  "zero_volume_window_bars_on_month_ends_by_year": {},
+  "analytic_mde_rho_two_sided_80pct": 0.3152029386915835,
+  "sessions_with_bar_at_0930": 1700,
+  "sessions_with_bar_at_1559": 1647,
+  "sessions_with_any_bar_1600_1614": 1647,
+  "sessions_with_any_bar_before_0930": 1701,
+  "regular_sessions": 1701
+ },
+ "NQ.F": {
+  "first_session": "2016-05-30",
+  "month_ends_in_span": 80,
+  "usable_month_end_events": 77,
+  "dropped_month_ends": [
+   [
+    "2016-05-31",
+    "window bars 18/60"
+   ],
+   [
+    "2019-11-29",
+    "window bars 0/60"
+   ],
+   [
+    "2020-02-28",
+    "window bars 0/60"
+   ]
+  ],
+  "usable_control_days": 1019,
+  "zero_volume_window_bars_on_month_ends_by_year": {},
+  "analytic_mde_rho_two_sided_80pct": 0.3192702416006748,
+  "sessions_with_bar_at_0930": 1690,
+  "sessions_with_bar_at_1559": 1641,
+  "sessions_with_any_bar_1600_1614": 1642,
+  "sessions_with_any_bar_before_0930": 1696,
+  "regular_sessions": 1698
+ },
+ "SPY": {
+  "first_session": "2008-01-02",
+  "month_ends_in_span": 179,
+  "usable_month_end_events": 175,
+  "dropped_month_ends": [
+   [
+    "2008-11-28",
+    "window bars 0/60"
+   ],
+   [
+    "2013-11-29",
+    "window bars 0/60"
+   ],
+   [
+    "2014-11-28",
+    "window bars 0/60"
+   ],
+   [
+    "2019-11-29",
+    "window bars 0/60"
+   ]
+  ],
+  "usable_control_days": 2311,
+  "zero_volume_window_bars_on_month_ends_by_year": {},
+  "analytic_mde_rho_two_sided_80pct": 0.21177991962311118,
+  "sessions_with_bar_at_0930": 3777,
+  "sessions_with_bar_at_1559": 3746,
+  "sessions_with_any_bar_1600_1614": 0,
+  "sessions_with_any_bar_before_0930": 0,
+  "regular_sessions": 3777
+ },
+ "QQQ": {
+  "first_session": "2008-01-02",
+  "month_ends_in_span": 179,
+  "usable_month_end_events": 175,
+  "dropped_month_ends": [
+   [
+    "2008-11-28",
+    "window bars 0/60"
+   ],
+   [
+    "2013-11-29",
+    "window bars 0/60"
+   ],
+   [
+    "2014-11-28",
+    "window bars 0/60"
+   ],
+   [
+    "2019-11-29",
+    "window bars 0/60"
+   ]
+  ],
+  "usable_control_days": 2311,
+  "zero_volume_window_bars_on_month_ends_by_year": {},
+  "analytic_mde_rho_two_sided_80pct": 0.21177991962311118,
+  "sessions_with_bar_at_0930": 3777,
+  "sessions_with_bar_at_1559": 3746,
+  "sessions_with_any_bar_1600_1614": 811,
+  "sessions_with_any_bar_before_0930": 812,
+  "regular_sessions": 3777
+ },
+ "early_close_month_ends_window_bar_counts": [
+  {
+   "date": "2013-11-29",
+   "ES.F": 0,
+   "NQ.F": 0,
+   "SPY": 0,
+   "QQQ": 0
+  },
+  {
+   "date": "2014-11-28",
+   "ES.F": 0,
+   "NQ.F": 0,
+   "SPY": 0,
+   "QQQ": 0
+  },
+  {
+   "date": "2019-11-29",
+   "ES.F": 0,
+   "NQ.F": 0,
+   "SPY": 0,
+   "QQQ": 0
+  }
+ ],
+ "ES.F_noon_basis": {
+  "sessions": 1660,
+  "median_abs_daily_change_bp": 0.9296467457708957,
+  "steps_gt_threshold": [
+   {
+    "to": "2016-06-17",
+    "from": "2016-06-16",
+    "bp": 51.2,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2016-09-09",
+    "from": "2016-09-08",
+    "bp": -32.5,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2016-09-16",
+    "from": "2016-09-15",
+    "bp": 46.9,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2016-12-09",
+    "from": "2016-12-08",
+    "bp": -23.9,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2016-12-16",
+    "from": "2016-12-15",
+    "bp": 56.7,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2017-03-17",
+    "from": "2017-03-16",
+    "bp": 40.9,
+    "month": "03",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2017-06-16",
+    "from": "2017-06-15",
+    "bp": 46.8,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2017-09-15",
+    "from": "2017-09-14",
+    "bp": 48.9,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2017-12-15",
+    "from": "2017-12-14",
+    "bp": 50.0,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2018-03-16",
+    "from": "2018-03-15",
+    "bp": 41.0,
+    "month": "03",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2018-06-15",
+    "from": "2018-06-14",
+    "bp": 43.0,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2018-09-21",
+    "from": "2018-09-20",
+    "bp": 44.6,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2018-12-21",
+    "from": "2018-12-20",
+    "bp": 62.3,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2019-03-15",
+    "from": "2019-03-14",
+    "bp": 42.3,
+    "month": "03",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2019-06-21",
+    "from": "2019-06-20",
+    "bp": 48.4,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2019-09-20",
+    "from": "2019-09-19",
+    "bp": 42.0,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2019-12-20",
+    "from": "2019-12-19",
+    "bp": 46.6,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2020-03-16",
+    "from": "2020-03-13",
+    "bp": -53.0,
+    "month": "03",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2020-03-20",
+    "from": "2020-03-19",
+    "bp": 53.4,
+    "month": "03",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2020-06-15",
+    "from": "2020-06-12",
+    "bp": -39.0,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2020-06-19",
+    "from": "2020-06-18",
+    "bp": 43.7,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2020-09-11",
+    "from": "2020-09-10",
+    "bp": -32.7,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2020-09-18",
+    "from": "2020-09-17",
+    "bp": 40.2,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2020-12-11",
+    "from": "2020-12-10",
+    "bp": -21.6,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2020-12-18",
+    "from": "2020-12-17",
+    "bp": 40.0,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2021-03-12",
+    "from": "2021-03-11",
+    "bp": -23.8,
+    "month": "03",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2021-03-19",
+    "from": "2021-03-18",
+    "bp": 32.0,
+    "month": "03",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2021-06-11",
+    "from": "2021-06-10",
+    "bp": -23.0,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2021-06-18",
+    "from": "2021-06-17",
+    "bp": 30.4,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2021-09-10",
+    "from": "2021-09-09",
+    "bp": -21.3,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2021-09-17",
+    "from": "2021-09-16",
+    "bp": 29.3,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2021-12-17",
+    "from": "2021-12-16",
+    "bp": 32.5,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2022-03-11",
+    "from": "2022-03-10",
+    "bp": -20.9,
+    "month": "03",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2022-03-18",
+    "from": "2022-03-17",
+    "bp": 31.4,
+    "month": "03",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2022-06-17",
+    "from": "2022-06-16",
+    "bp": 45.6,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2022-09-12",
+    "from": "2022-09-09",
+    "bp": 45.9,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2022-09-16",
+    "from": "2022-09-15",
+    "bp": 40.5,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2022-12-12",
+    "from": "2022-12-09",
+    "bp": 81.8,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2022-12-16",
+    "from": "2022-12-15",
+    "bp": 42.0,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   }
+  ]
+ },
+ "NQ.F_noon_basis": {
+  "sessions": 1648,
+  "median_abs_daily_change_bp": 0.8614210061663741,
+  "steps_gt_threshold": [
+   {
+    "to": "2016-06-17",
+    "from": "2016-06-16",
+    "bp": 24.6,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2016-09-16",
+    "from": "2016-09-15",
+    "bp": 22.7,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2016-12-16",
+    "from": "2016-12-15",
+    "bp": 28.5,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2017-06-16",
+    "from": "2017-06-15",
+    "bp": 24.8,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2017-09-18",
+    "from": "2017-09-15",
+    "bp": 20.6,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2017-12-08",
+    "from": "2017-12-07",
+    "bp": 28.4,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2017-12-18",
+    "from": "2017-12-15",
+    "bp": 22.2,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2018-03-09",
+    "from": "2018-03-08",
+    "bp": 37.8,
+    "month": "03",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2018-06-08",
+    "from": "2018-06-07",
+    "bp": 32.9,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2018-06-18",
+    "from": "2018-06-15",
+    "bp": 21.9,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2018-12-14",
+    "from": "2018-12-13",
+    "bp": 33.3,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2018-12-24",
+    "from": "2018-12-21",
+    "bp": 28.5,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2019-03-08",
+    "from": "2019-03-07",
+    "bp": 36.6,
+    "month": "03",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2019-06-14",
+    "from": "2019-06-13",
+    "bp": 33.7,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2019-06-24",
+    "from": "2019-06-21",
+    "bp": 21.2,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2019-09-13",
+    "from": "2019-09-12",
+    "bp": 27.0,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2019-12-13",
+    "from": "2019-12-12",
+    "bp": 30.9,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2020-03-16",
+    "from": "2020-03-13",
+    "bp": -27.3,
+    "month": "03",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2020-03-23",
+    "from": "2020-03-20",
+    "bp": 24.5,
+    "month": "03",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2022-06-13",
+    "from": "2022-06-10",
+    "bp": 23.2,
+    "month": "06",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2022-09-12",
+    "from": "2022-09-09",
+    "bp": 64.8,
+    "month": "09",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2022-12-12",
+    "from": "2022-12-09",
+    "bp": 99.1,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   },
+   {
+    "to": "2022-12-19",
+    "from": "2022-12-16",
+    "bp": 23.9,
+    "month": "12",
+    "interval_contains_month_end_window": false
+   }
+  ]
+ }
+}

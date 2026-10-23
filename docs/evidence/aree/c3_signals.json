@@ -1,0 +1,123 @@
+{
+ "symbol": "XAU/USD",
+ "adapter": "aree-c3-adapter-v1",
+ "outcomes_computed": false,
+ "discovery": {
+  "steps": 282885,
+  "first_step": "2016-01-01T13:20:00+00:00",
+  "last_step": "2019-12-31T22:00:00+00:00",
+  "regimes": {
+   "uncertain": 26779,
+   "bull_trend": 111969,
+   "transition": 16912,
+   "bull_expansion": 1590,
+   "balanced_range": 17677,
+   "bear_trend": 105730,
+   "bear_expansion": 1554,
+   "compression": 674
+  },
+  "no_trade_reasons": {
+   "R-01|REGIME_INCOMPATIBLE": 264534,
+   "C-02|NO_SWEEP_DETECTED": 9541,
+   "C-02|AWAITING_REJECTION": 2228,
+   "I-01|INVALIDATED_REBREAK": 1908,
+   "C-02|SWEEP_TOO_SHALLOW": 1794,
+   "C-02|SWEEP_ACCEPTED_NO_REJECTION": 873,
+   "C-04|AWAITING_TRIGGER": 854,
+   "C-02|AWAITING_RETEST": 779,
+   "C-02|SWEEP_TOO_DEEP": 138,
+   "I-05|TRIGGER_EXPIRED": 14
+  },
+  "decision_status": {
+   "NO_TRADE": 282663,
+   "EMITTED": 155,
+   "DUPLICATE_LEG": 67
+  },
+  "availability_violations": 0,
+  "emitted": 155,
+  "by_year": {
+   "2016": 40,
+   "2017": 31,
+   "2018": 49,
+   "2019": 35
+  },
+  "by_direction": {
+   "long": 87,
+   "short": 68
+  },
+  "distinct_trigger_dates": 138,
+  "pre_entry_status": {
+   "CANONICAL": {
+    "ELIGIBLE": 130,
+    "MASK_SIGNAL": 23,
+    "MASK_NO_ENTRY": 2
+   },
+   "INTRADAY_1655": {
+    "ELIGIBLE": 130,
+    "MASK_SIGNAL": 23,
+    "MASK_NO_ENTRY": 2
+   }
+  },
+  "candidate_list_sha256": "70dc3d742afb2d135cb6d8e3687f7904af18787dfe1fcc6998a55c0316e1706c",
+  "deterministic_first_2000": true,
+  "seconds": 283
+ },
+ "validation": {
+  "steps": 212911,
+  "first_step": "2020-01-01T23:05:00+00:00",
+  "last_step": "2022-12-30T22:00:00+00:00",
+  "regimes": {
+   "uncertain": 14771,
+   "bull_trend": 89730,
+   "transition": 13051,
+   "bull_expansion": 1185,
+   "balanced_range": 14015,
+   "bear_expansion": 1179,
+   "bear_trend": 78210,
+   "compression": 770
+  },
+  "no_trade_reasons": {
+   "R-01|REGIME_INCOMPATIBLE": 198126,
+   "C-02|NO_SWEEP_DETECTED": 7447,
+   "C-02|AWAITING_REJECTION": 1676,
+   "I-01|INVALIDATED_REBREAK": 1646,
+   "C-02|SWEEP_TOO_SHALLOW": 1587,
+   "C-02|SWEEP_ACCEPTED_NO_REJECTION": 744,
+   "C-04|AWAITING_TRIGGER": 744,
+   "C-02|AWAITING_RETEST": 656,
+   "C-02|SWEEP_TOO_DEEP": 86,
+   "I-05|TRIGGER_EXPIRED": 15,
+   "C-02|NO_ELIGIBLE_REFERENCE_LEVEL": 3
+  },
+  "decision_status": {
+   "NO_TRADE": 212730,
+   "EMITTED": 130,
+   "DUPLICATE_LEG": 51
+  },
+  "availability_violations": 0,
+  "emitted": 130,
+  "by_year": {
+   "2020": 45,
+   "2021": 52,
+   "2022": 33
+  },
+  "by_direction": {
+   "long": 66,
+   "short": 64
+  },
+  "distinct_trigger_dates": 114,
+  "pre_entry_status": {
+   "CANONICAL": {
+    "ELIGIBLE": 113,
+    "MASK_SIGNAL": 17
+   },
+   "INTRADAY_1655": {
+    "ELIGIBLE": 113,
+    "MASK_SIGNAL": 17
+   }
+  },
+  "candidate_list_sha256": "886f789269003a121af7d80190f191ce378c85715d1256b7c2d495bba9f72822",
+  "deterministic_first_2000": true,
+  "seconds": 234
+ }
+}

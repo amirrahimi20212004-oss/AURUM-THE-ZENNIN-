@@ -1,0 +1,81 @@
+{
+ "results": {
+  "explore": {
+   "gross": {
+    "mean_R": 0.046382804983473476,
+    "se_R": 0.020108645478827167,
+    "mde_R": 0.049999641462301105,
+    "trades_to_confirm_observed": 5026.969815587373,
+    "years_to_confirm_observed": 10.458328326464715,
+    "trades_to_detect_mee_0.02R": 27037.112242868905,
+    "powered_for_observed": 0.0
+   },
+   "optimistic": {
+    "mean_R": 0.042173317296902504,
+    "se_R": 0.020091950195728923,
+    "mde_R": 0.04995812906058798,
+    "trades_to_confirm_observed": 6070.48401098734,
+    "years_to_confirm_observed": 12.62930099373233,
+    "trades_to_detect_mee_0.02R": 26992.235539619658,
+    "powered_for_observed": 0.0
+   },
+   "base": {
+    "mean_R": 0.027562506319948197,
+    "se_R": 0.02012503624556286,
+    "mde_R": 0.05004039669173412,
+    "trades_to_confirm_observed": 14259.049940044995,
+    "years_to_confirm_observed": 29.6651524411477,
+    "trades_to_detect_mee_0.02R": 27081.206671030046,
+    "powered_for_observed": 0.0
+   },
+   "conservative": {
+    "mean_R": 0.007531833630863815,
+    "se_R": 0.020147663699564996,
+    "mde_R": 0.05009665928726811,
+    "trades_to_confirm_observed": 191382.67027550744,
+    "years_to_confirm_observed": 398.16089516402377,
+    "trades_to_detect_mee_0.02R": 27142.138063918133,
+    "powered_for_observed": 0.0
+   }
+  },
+  "check": {
+   "gross": {
+    "mean_R": 0.03588050339807214,
+    "se_R": 0.025594391740956568,
+    "mde_R": 0.06363981163430148,
+    "trades_to_confirm_observed": 9314.919872642116,
+    "years_to_confirm_observed": 18.87521757374289,
+    "trades_to_detect_mee_0.02R": 29980.314687947484,
+    "powered_for_observed": 0.0
+   },
+   "optimistic": {
+    "mean_R": 0.028908545008166423,
+    "se_R": 0.025580091979955637,
+    "mde_R": 0.06360425563806116,
+    "trades_to_confirm_observed": 14333.699275585934,
+    "years_to_confirm_observed": 29.044983334520637,
+    "trades_to_detect_mee_0.02R": 29946.82363434975,
+    "powered_for_observed": 0.0
+   },
+   "base": {
+    "mean_R": 0.01317324576031766,
+    "se_R": 0.02561278957080217,
+    "mde_R": 0.06368555737570077,
+    "trades_to_confirm_observed": 69204.56249020362,
+    "years_to_confirm_observed": 140.23214283729203,
+    "trades_to_detect_mee_0.02R": 30023.431240622824,
+    "powered_for_observed": 0.0
+   },
+   "conservative": {
+    "mean_R": -0.006569280717344666,
+    "se_R": 0.02562059333248142,
+    "mde_R": 0.06370496123293375,
+    "trades_to_confirm_observed": null,
+    "years_to_confirm_observed": null,
+    "trades_to_detect_mee_0.02R": 30041.72923931721,
+    "powered_for_observed": null
+   }
+  }
+ },
+ "violations": []
+}

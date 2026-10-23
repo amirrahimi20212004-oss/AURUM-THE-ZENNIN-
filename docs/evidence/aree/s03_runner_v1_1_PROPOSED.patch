@@ -1,0 +1,44 @@
+diff --git a/apps/core/scripts/research/aree/s03_month_end.py b/apps/core/scripts/research/aree/s03_month_end.py
+index 225997a..8520077 100644
+--- a/apps/core/scripts/research/aree/s03_month_end.py
++++ b/apps/core/scripts/research/aree/s03_month_end.py
+@@ -52,10 +52,29 @@ def approved() -> str:
+     return sha
+ 
+ 
++def load_daily() -> tuple[list[date], dict[str, list[float]]]:
++    """m2.load() restricted to the two daily series S03 reads (SPY, TLT).
++    v1.1: GLD and QQQ daily were loaded by the shared S02 loader but never
++    used; GLD daily is refused by guard2 (C06, C11). Identical results."""
++    days = m2.D.sessions(m2.D.FIRST, m2.D.LAST)
++    tr: dict[str, list[float]] = {}
++    for s in (m2.EQ, m2.BD):
++        close = {
++            date.fromisoformat(str(r["ts"])[:10]): float(r["close"])  # type: ignore[arg-type]
++            for r in m2.D.candles_1d(s)
++        }
++        divs: dict[date, float] = {}
++        for x in m2.D.reference("dividends", s):
++            dd = date.fromisoformat(str(x["effective_date"])[:10])
++            divs[dd] = divs.get(dd, 0.0) + float(x["dividend_amount"])  # type: ignore[arg-type]
++        tr[s] = m2.C.total_return_index(days, close, divs)
++    return days, tr
++
++
+ def load() -> (
+     tuple[list[date], list[c3.Day], dict[str, list[float]], dict[str, dict[str, dict]]]
+ ):
+-    cal, tr = m2.load()  # NYSE calendar 2008-2022; SPY/TLT/QQQ/GLD total-return indices
++    cal, tr = load_daily()  # NYSE calendar 2008-2022; SPY/TLT total-return indices
+     days = c3.calendar_days(cal)
+     intr: dict[str, dict[str, dict]] = {}
+     for s in (PRIMARY, SECONDARY):
+@@ -287,7 +306,7 @@ def main() -> None:
+         sys.exit(__doc__)
+     sha = approved() if cmd == ["run"] else None
+     if cmd == ["audit"]:
+-        cal, tr = m2.load()
++        cal, tr = load_daily()
+         a = audit(cal, c3.calendar_days(cal), tr)
+         (EV / "s03_causality_audit.json").write_text(json.dumps(a, indent=1))
+         print(json.dumps(a, indent=1))
