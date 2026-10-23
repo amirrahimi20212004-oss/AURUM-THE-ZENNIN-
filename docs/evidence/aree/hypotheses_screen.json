@@ -23,7 +23,7 @@
    "value_if_fails": "a clean null on a published, mechanism-backed fix anomaly on unread data: the programme's first independent result",
    "notes": [
     "unit: bp over 00:00-00:55 UTC (09:00-09:55 JST); no DST in Japan",
-    "CORRECTED 2026-10-23 (doc 32, RE-41): event_sd 14.3 = 12 bp window SD x sqrt(1 + n_g/n_ng) for the gotobi-minus-non-gotobi contrast; plausible 2 bp is the centre of a 1-3 bp range; 77 events/yr, 2008-2015",
+    "CORRECTED 2026-10-23 (doc 29, RE-41): event_sd 14.3 = 12 bp window SD x sqrt(1 + n_g/n_ng) for the gotobi-minus-non-gotobi contrast; plausible 2 bp is the centre of a 1-3 bp range; 77 events/yr, 2008-2015",
     "plausible 3 bp and SD 10 bp are ASSUMPTIONS (published order of magnitude; to be fixed in the preregistration before any outcome)",
     "2009-10 .. 2015: registry C12 SEEN (unknown exposure, PEI-Q1 X11): exploratory; an unread route reopens only after PEI-Q1 publishes its exposure (ADR)",
     "Tokyo fix is not the London 4pm fix (C10), but coordinate first"

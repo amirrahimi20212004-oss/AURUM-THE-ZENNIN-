@@ -1,5 +1,7 @@
 # AREE — Intraday Data/Exposure Coverage Map, New Mechanism Hypotheses, Recommended Next Experiment
 
+> **Audit note (2026-10-23, `32` §5, RE-43):** N2's MDE 0.54 bp and "forward about 2.0 years" are **withdrawn**: they refer to an unsigned drift, which is not an estimand. N1's figures were corrected in `29` (RE-41) and `32` (RE-42).
+
 **Date:** 2026-10-23.
 - **No historical outcome was computed.**
 - Coverage was established from vendor metadata

@@ -60,7 +60,7 @@ def candidates() -> list[fz.Candidate]:
             "unread data: the programme's first independent result",
             notes=(
                 "unit: bp over 00:00-00:55 UTC (09:00-09:55 JST); no DST in Japan",
-                "CORRECTED 2026-10-23 (doc 32, RE-41): event_sd 14.3 = 12 bp window SD x "
+                "CORRECTED 2026-10-23 (doc 29, RE-41): event_sd 14.3 = 12 bp window SD x "
                 "sqrt(1 + n_g/n_ng) for the gotobi-minus-non-gotobi contrast; plausible 2 bp is "
                 "the centre of a 1-3 bp range; 77 events/yr, 2008-2015",
                 "plausible 3 bp and SD 10 bp are ASSUMPTIONS (published order of "

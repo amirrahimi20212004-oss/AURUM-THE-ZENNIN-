@@ -1,5 +1,7 @@
 # AREE N1 Gotobi — Design Gate (owner: DESIGN ONLY)
 
+> **Audit note (2026-10-23, `32` §2, RE-42):** the 5.4-year forward figure in §4 and §6 used inconsistent day counts and the z = 2.80 convention. Corrected under the preregistered convention: central **4.2 years**, range 1.6–18.6. The NO-GO stands.
+
 **Date:** 2026-10-23.
 - **No historical outcome was computed.**
 - No protected data, no reserve, no PEI-Q1 workspace.

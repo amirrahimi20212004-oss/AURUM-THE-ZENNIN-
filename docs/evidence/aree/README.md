@@ -46,6 +46,8 @@ governance.
 | [`29-n1-gotobi-design-gate.md`](29-n1-gotobi-design-gate.md) | N1 design gate: mechanism evidence, corrected power, economics, forward protocol, cost | COMPLETE: **NO-GO** for the historical runner now |
 | [`30-pei-q1-exposure-declaration-request.md`](30-pei-q1-exposure-declaration-request.md) | Exposure-declaration request for PEI-Q1 (no outcomes asked) | FOR THE OWNER TO SEND |
 | [`31-n1-gotobi-preregistration-DRAFT.md`](31-n1-gotobi-preregistration-DRAFT.md) | The canonical N1 hypothesis, partitions, inference, falsifiers, rejection rules | DRAFT (not frozen; blocked on P1-P3) |
+| [`32-research-allocation-gate.md`](32-research-allocation-gate.md), `power_design_audit.json` | N1 estimands and power audit; literature and holiday verification; four-way independence; N2 audit; new mechanisms; ranked allocation | COMPLETE: N1 PARKED (registration only); allocation ranked |
+| [`33-forward-observation-protocol-PROPOSAL.md`](33-forward-observation-protocol-PROPOSAL.md) | Forward observation: passive append-only COLLECT separated from per-look INSPECT; required guard changes listed, not made | PROPOSAL: owner decision and ADR needed |
 | `power_audit_s01.json` | cost-monotonicity audit of S01's adequacy numbers (`power_audit.py`) | COMPLETE: no violation |
 
 **Code:** `apps/core/scripts/research/aree/`.

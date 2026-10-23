@@ -1,5 +1,7 @@
 # AREE N1 — Preregistration DRAFT: Gotobi Demand into the Tokyo Fix (USD/JPY)
 
+> **Audit note (2026-10-23, `32`):** the decision α here (one-sided 0.05) differs from the z = 2.80 used for power in `29`; `32` §2 restates power under this document's convention. The month-end (L5) and holiday-shift (L6) rules remain unverified assumptions. Still DRAFT.
+
 **Status: DRAFT. Not frozen, not hash-pinned, not approved for outcome
 testing.**
 
