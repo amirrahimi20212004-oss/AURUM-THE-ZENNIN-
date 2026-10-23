@@ -32,6 +32,7 @@ governance.
 | [`15-c3-preregistration.md`](15-c3-preregistration.md), `c3_provenance.json`, `c3_signals.json` | C3 gold failed breakout (DOC-24 canonical): adapter gates 1-7, signals-only setup counts, power | FROZEN FOR REVIEW, **NOT RUN**: owner Q1 (regime timeframe) and Q2 (underpowered: MDE ~0.33 R) |
 | [`16-s03-c3-requirements-and-next-steps.md`](16-s03-c3-requirements-and-next-steps.md) | Data-quality and cost requirements; exact next steps | CURRENT |
 | [`17-s03-final-audit.md`](17-s03-final-audit.md), `s03_final_audit.json` | S03 final pre-run audit (data properties only) | COMPLETE: READY FOR OWNER REVIEW |
+| [`18-c3-integrity-and-information-gate.md`](18-c3-integrity-and-information-gate.md), `c3_funnel.json`, `c3_candidate_manifest.json`, `information_value.json` | C3 integrity, decision funnel, power and information value; regime discrepancy; S03 recommendation; GO/NO-GO | CURRENT: C3 v1 NO-GO; S03 GO as a large-effect screen on approval |
 | `power_audit_s01.json` | cost-monotonicity audit of S01's adequacy numbers (`power_audit.py`) | COMPLETE: no violation |
 
 **Code:** `apps/core/scripts/research/aree/`.

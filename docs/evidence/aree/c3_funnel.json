@@ -1,0 +1,140 @@
+{
+ "outcomes_computed": false,
+ "discovery": {
+  "steps": 282885,
+  "bar_funnel": {
+   "1_data_or_atr_unavailable": 14441,
+   "2_no_structurally_valid_trigger": 265193,
+   "4_triggered_rejected_by_regime_R01": 3029,
+   "5a_emitted": 155,
+   "5b_compatible_duplicate_leg": 67
+  },
+  "counterfactual_no_trade_reasons": {
+   "C-02|NO_SWEEP_DETECTED": 127574,
+   "C-02|AWAITING_REJECTION": 37838,
+   "C-02|SWEEP_TOO_SHALLOW": 29384,
+   "I-01|INVALIDATED_REBREAK": 28701,
+   "C-02|SWEEP_ACCEPTED_NO_REJECTION": 14793,
+   "C-06|ATR_UNAVAILABLE": 14441,
+   "C-04|AWAITING_TRIGGER": 12083,
+   "C-02|AWAITING_RETEST": 11842,
+   "C-02|SWEEP_TOO_DEEP": 2680,
+   "I-05|TRIGGER_EXPIRED": 220,
+   "C-02|NO_ELIGIBLE_REFERENCE_LEVEL": 78
+  },
+  "regime_agreement_all_steps": {
+   "5m_X__15m_X": 247491,
+   "5m_X__15m_C": 17043,
+   "5m_C__15m_C": 12529,
+   "5m_C__15m_X": 5822
+  },
+  "consistency_violations": 0,
+  "setup_level": {
+   "distinct_structural_setups_legs": 1966,
+   "legs_emitted_under_5m_regime": 155,
+   "legs_rejected_by_5m_regime": 1811,
+   "share_rejected_by_5m_regime": 0.9211597151576806,
+   "legs_admitted_under_15m_regime": 269,
+   "legs_admitted_under_both": 125,
+   "trigger_bars_per_leg_mean": 1.6536113936927772
+  },
+  "emitted": 155,
+  "pre_entry_status": {
+   "CANONICAL": {
+    "ELIGIBLE": 130,
+    "MASK_SIGNAL": 23,
+    "MASK_NO_ENTRY": 2
+   },
+   "INTRADAY_1655": {
+    "ELIGIBLE": 130,
+    "MASK_SIGNAL": 23,
+    "MASK_NO_ENTRY": 2
+   }
+  },
+  "eligible_INTRADAY_1655": 130,
+  "eligible_in_session_closed (MARKET_CLOSED gate, omitted)": 0,
+  "eligible_by_session": {
+   "london_ny_overlap": 34,
+   "asia": 44,
+   "london": 28,
+   "new_york": 24
+  },
+  "eligible_by_level_kind": {
+   "previous_day": 56,
+   "prior_swing": 61,
+   "session": 13
+  },
+  "eligible_distinct_days": 117,
+  "candidate_sha256_as_c3_signals": "70dc3d742afb2d135cb6d8e3687f7904af18787dfe1fcc6998a55c0316e1706c",
+  "candidate_sha256_without_atr": "2796b8932bcc0021eb46e2abd57dd8830ab24a8715b8ec6166ad561903925f49",
+  "candidates_15m_regime_compatible": 105
+ },
+ "validation": {
+  "steps": 212911,
+  "bar_funnel": {
+   "1_data_or_atr_unavailable": 10850,
+   "2_no_structurally_valid_trigger": 199830,
+   "4_triggered_rejected_by_regime_R01": 2050,
+   "5a_emitted": 130,
+   "5b_compatible_duplicate_leg": 51
+  },
+  "counterfactual_no_trade_reasons": {
+   "C-02|NO_SWEEP_DETECTED": 92661,
+   "C-02|AWAITING_REJECTION": 27944,
+   "I-01|INVALIDATED_REBREAK": 23804,
+   "C-02|SWEEP_TOO_SHALLOW": 23508,
+   "C-02|SWEEP_ACCEPTED_NO_REJECTION": 12142,
+   "C-06|ATR_UNAVAILABLE": 10850,
+   "C-04|AWAITING_TRIGGER": 9015,
+   "C-02|AWAITING_RETEST": 8901,
+   "C-02|SWEEP_TOO_DEEP": 1594,
+   "I-05|TRIGGER_EXPIRED": 213,
+   "C-02|NO_ELIGIBLE_REFERENCE_LEVEL": 48
+  },
+  "regime_agreement_all_steps": {
+   "5m_X__15m_C": 13804,
+   "5m_X__15m_X": 184322,
+   "5m_C__15m_X": 4522,
+   "5m_C__15m_C": 10263
+  },
+  "consistency_violations": 0,
+  "setup_level": {
+   "distinct_structural_setups_legs": 1430,
+   "legs_emitted_under_5m_regime": 130,
+   "legs_rejected_by_5m_regime": 1300,
+   "share_rejected_by_5m_regime": 0.9090909090909091,
+   "legs_admitted_under_15m_regime": 208,
+   "legs_admitted_under_both": 102,
+   "trigger_bars_per_leg_mean": 1.5601398601398602
+  },
+  "emitted": 130,
+  "pre_entry_status": {
+   "CANONICAL": {
+    "ELIGIBLE": 113,
+    "MASK_SIGNAL": 17
+   },
+   "INTRADAY_1655": {
+    "ELIGIBLE": 113,
+    "MASK_SIGNAL": 17
+   }
+  },
+  "eligible_INTRADAY_1655": 113,
+  "eligible_in_session_closed (MARKET_CLOSED gate, omitted)": 0,
+  "eligible_by_session": {
+   "london_ny_overlap": 37,
+   "new_york": 19,
+   "london": 31,
+   "asia": 26
+  },
+  "eligible_by_level_kind": {
+   "prior_swing": 76,
+   "previous_day": 33,
+   "session": 4
+  },
+  "eligible_distinct_days": 99,
+  "candidate_sha256_as_c3_signals": "886f789269003a121af7d80190f191ce378c85715d1256b7c2d495bba9f72822",
+  "candidate_sha256_without_atr": "d493f8747e7e3c11e448fba6033c7e557f5bcce7dfac6dd17556b07f0c58db6b",
+  "candidates_15m_regime_compatible": 96
+ },
+ "validation_legs_seen_in_discovery": 0
+}

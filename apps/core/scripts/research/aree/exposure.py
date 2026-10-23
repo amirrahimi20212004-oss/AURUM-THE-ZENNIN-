@@ -224,7 +224,7 @@ ROWS: list[dict[str, object]] = [
         "instruments": "XAU/USD",
         "resolution": "5m (signals), 1h (EMA)",
         "periods": "2016-2022 (DISCOVERY 2016-2019, VALIDATION 2020-2022)",
-        "hypotheses": "none tested: candidate counts, regimes and pre-entry status only; no fill, return or R computed",
+        "hypotheses": "none tested: candidate counts, regimes (5m and 15m), counterfactual regime-open structure, level kinds, planned geometry and pre-entry status only; no fill, return or R computed",
         "search": "0",
         "consumed": "-",
         "reserved": "-",

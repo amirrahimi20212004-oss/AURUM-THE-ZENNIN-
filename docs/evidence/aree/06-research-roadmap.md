@@ -146,3 +146,12 @@ current order is in `11-intraday-scope-and-shortlist.md` §3–5.
 | 4 | C5: OPEN_DRIFT forward monitoring + FTMO cost measurement | waiting | owner (cost data) |
 | — | C1: FX month-end fix | **coordination-blocked** (guard2 C10 PROTECTED) | PEI-Q1 exposure publication |
 | — | Holdout architecture | ADR-0067 proposed; `guard2` implemented as an additional layer | owner sign-off; no unlocks authorised |
+
+## Queue after the C3 information-value gate (2026-10-23, `18`)
+
+| order | item | decision |
+|---|---|---|
+| 1 | S03 frozen run | GO as a large-effect screen, on separate owner approval |
+| 2 | C3 v1 (frozen) | NO-GO |
+| 2a | C3 v2 futility diagnostic | after the Q1 regime ruling and a re-frozen amendment; otherwise archive DOC-24 on XAU/USD as untestable at 0.10 R |
+| 3 | C4 market intraday momentum | count setups, MDE and cost-in-R first (RE-25, RE-32) |

@@ -1,0 +1,5424 @@
+{
+ "note": "signals only; no outcome",
+ "partitions": {
+  "discovery": [
+   {
+    "atr": "4.490571",
+    "direction": 1,
+    "entry": "1256.0551",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1236.3584",
+    "t": "2016-03-10T14:00:00+00:00",
+    "target": "1285.6000",
+    "trace": [
+     "XAU/USD:5m:2016-03-09T14:40:00+00:00",
+     "XAU/USD:5m:2016-03-10T13:00:00+00:00",
+     "XAU/USD:5m:2016-03-10T13:00:00+00:00",
+     "XAU/USD:5m:2016-03-10T13:05:00+00:00",
+     "XAU/USD:5m:2016-03-10T13:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.013857",
+    "direction": -1,
+    "entry": "1235.3326",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1239.8251",
+    "t": "2016-04-18T01:40:00+00:00",
+    "target": "1228.5939",
+    "trace": [
+     "XAU/USD:5m:2016-04-17T22:25:00+00:00",
+     "XAU/USD:5m:2016-04-18T00:15:00+00:00",
+     "XAU/USD:5m:2016-04-18T00:20:00+00:00",
+     "XAU/USD:5m:2016-04-18T00:25:00+00:00",
+     "XAU/USD:5m:2016-04-18T01:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.032929",
+    "direction": 1,
+    "entry": "1235.2933",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1233.3031",
+    "t": "2016-04-18T02:05:00+00:00",
+    "target": "1238.2786",
+    "trace": [
+     "XAU/USD:5m:2016-04-17T22:05:00+00:00",
+     "XAU/USD:5m:2016-04-18T01:45:00+00:00",
+     "XAU/USD:5m:2016-04-18T01:45:00+00:00",
+     "XAU/USD:5m:2016-04-18T01:50:00+00:00",
+     "XAU/USD:5m:2016-04-18T02:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.802357",
+    "direction": 1,
+    "entry": "1239.6882",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1237.8336",
+    "t": "2016-04-26T01:55:00+00:00",
+    "target": "1242.4701",
+    "trace": [
+     "XAU/USD:5m:2016-04-26T01:00:00+00:00",
+     "XAU/USD:5m:2016-04-26T01:40:00+00:00",
+     "XAU/USD:5m:2016-04-26T01:40:00+00:00",
+     "XAU/USD:5m:2016-04-26T01:45:00+00:00",
+     "XAU/USD:5m:2016-04-26T01:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.865357",
+    "direction": -1,
+    "entry": "1284.5465",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "bull_trend",
+    "session": "asia",
+    "stop": "1287.8318",
+    "t": "2016-05-09T03:20:00+00:00",
+    "target": "1279.6185",
+    "trace": [
+     "XAU/USD:5m:2016-05-08T23:20:00+00:00",
+     "XAU/USD:5m:2016-05-09T01:50:00+00:00",
+     "XAU/USD:5m:2016-05-09T01:50:00+00:00",
+     "XAU/USD:5m:2016-05-09T01:55:00+00:00",
+     "XAU/USD:5m:2016-05-09T03:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.621500",
+    "direction": -1,
+    "entry": "1273.2828",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1275.7892",
+    "t": "2016-05-17T13:00:00+00:00",
+    "target": "1269.5233",
+    "trace": [
+     "XAU/USD:5m:2016-05-17T12:05:00+00:00",
+     "XAU/USD:5m:2016-05-17T12:45:00+00:00",
+     "XAU/USD:5m:2016-05-17T12:45:00+00:00",
+     "XAU/USD:5m:2016-05-17T12:50:00+00:00",
+     "XAU/USD:5m:2016-05-17T12:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.780929",
+    "direction": 1,
+    "entry": "1276.4201",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "compression",
+    "session": "london_ny_overlap",
+    "stop": "1271.2569",
+    "t": "2016-05-17T13:55:00+00:00",
+    "target": "1284.1649",
+    "trace": [
+     "XAU/USD:5m:2016-05-17T13:15:00+00:00",
+     "XAU/USD:5m:2016-05-17T13:40:00+00:00",
+     "XAU/USD:5m:2016-05-17T13:40:00+00:00",
+     "XAU/USD:5m:2016-05-17T13:45:00+00:00",
+     "XAU/USD:5m:2016-05-17T13:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.765571",
+    "direction": 1,
+    "entry": "1277.2366",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1268.9162",
+    "t": "2016-05-17T14:00:00+00:00",
+    "target": "1289.7171",
+    "trace": [
+     "XAU/USD:5m:2016-05-16T17:05:00+00:00",
+     "XAU/USD:5m:2016-05-17T08:40:00+00:00",
+     "XAU/USD:5m:2016-05-17T08:45:00+00:00",
+     "XAU/USD:5m:2016-05-17T08:50:00+00:00",
+     "XAU/USD:5m:2016-05-17T13:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.156214",
+    "direction": -1,
+    "entry": "1211.5484",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1213.9744",
+    "t": "2016-05-31T13:30:00+00:00",
+    "target": "1207.9093",
+    "trace": [
+     "XAU/USD:5m:2016-05-31T12:10:00+00:00",
+     "XAU/USD:5m:2016-05-31T13:15:00+00:00",
+     "XAU/USD:5m:2016-05-31T13:15:00+00:00",
+     "XAU/USD:5m:2016-05-31T13:20:00+00:00",
+     "XAU/USD:5m:2016-05-31T13:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.740214",
+    "direction": 1,
+    "entry": "1213.7990",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1212.8460",
+    "t": "2016-06-01T04:40:00+00:00",
+    "target": "1215.2286",
+    "trace": [
+     "XAU/USD:5m:2016-06-01T04:05:00+00:00",
+     "XAU/USD:5m:2016-06-01T04:25:00+00:00",
+     "XAU/USD:5m:2016-06-01T04:25:00+00:00",
+     "XAU/USD:5m:2016-06-01T04:30:00+00:00",
+     "XAU/USD:5m:2016-06-01T04:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.023929",
+    "direction": 1,
+    "entry": "1288.8634",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1276.5624",
+    "t": "2016-06-17T11:55:00+00:00",
+    "target": "1307.3149",
+    "trace": [
+     "XAU/USD:5m:2016-06-16T20:55:00+00:00",
+     "XAU/USD:5m:2016-06-17T01:05:00+00:00",
+     "XAU/USD:5m:2016-06-17T01:05:00+00:00",
+     "XAU/USD:5m:2016-06-17T01:10:00+00:00",
+     "XAU/USD:5m:2016-06-17T11:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "3.765286",
+    "direction": 1,
+    "entry": "1268.4505",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1249.8632",
+    "t": "2016-06-23T23:55:00+00:00",
+    "target": "1296.3315",
+    "trace": [
+     "XAU/USD:5m:2016-06-23T20:00:00+00:00",
+     "XAU/USD:5m:2016-06-23T22:05:00+00:00",
+     "XAU/USD:5m:2016-06-23T22:20:00+00:00",
+     "XAU/USD:5m:2016-06-23T22:25:00+00:00",
+     "XAU/USD:5m:2016-06-23T23:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.122714",
+    "direction": -1,
+    "entry": "1267.1337",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1271.3154",
+    "t": "2016-06-24T00:55:00+00:00",
+    "target": "1260.8612",
+    "trace": [
+     "XAU/USD:5m:2016-06-23T23:50:00+00:00",
+     "XAU/USD:5m:2016-06-24T00:40:00+00:00",
+     "XAU/USD:5m:2016-06-24T00:40:00+00:00",
+     "XAU/USD:5m:2016-06-24T00:45:00+00:00",
+     "XAU/USD:5m:2016-06-24T00:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.554071",
+    "direction": 1,
+    "entry": "1314.9994",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1311.2889",
+    "t": "2016-06-28T13:15:00+00:00",
+    "target": "1320.5652",
+    "trace": [
+     "XAU/USD:5m:2016-06-28T12:40:00+00:00",
+     "XAU/USD:5m:2016-06-28T13:00:00+00:00",
+     "XAU/USD:5m:2016-06-28T13:00:00+00:00",
+     "XAU/USD:5m:2016-06-28T13:05:00+00:00",
+     "XAU/USD:5m:2016-06-28T13:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.704071",
+    "direction": -1,
+    "entry": "1316.5696",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1318.9646",
+    "t": "2016-06-30T11:20:00+00:00",
+    "target": "1312.9771",
+    "trace": [
+     "XAU/USD:5m:2016-06-30T10:25:00+00:00",
+     "XAU/USD:5m:2016-06-30T11:05:00+00:00",
+     "XAU/USD:5m:2016-06-30T11:05:00+00:00",
+     "XAU/USD:5m:2016-06-30T11:10:00+00:00",
+     "XAU/USD:5m:2016-06-30T11:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.988714",
+    "direction": -1,
+    "entry": "1345.4231",
+    "level_kind": "previous_day",
+    "regime": "compression",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1347.4933",
+    "t": "2016-07-14T01:20:00+00:00",
+    "target": "1342.3179",
+    "trace": [
+     "XAU/USD:5m:2016-07-13T23:50:00+00:00",
+     "XAU/USD:5m:2016-07-14T00:30:00+00:00",
+     "XAU/USD:5m:2016-07-14T00:30:00+00:00",
+     "XAU/USD:5m:2016-07-14T00:35:00+00:00",
+     "XAU/USD:5m:2016-07-14T01:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.073786",
+    "direction": -1,
+    "entry": "1332.7086",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1335.0591",
+    "t": "2016-07-18T00:25:00+00:00",
+    "target": "1329.1830",
+    "trace": [
+     "XAU/USD:5m:2016-07-17T22:00:00+00:00",
+     "XAU/USD:5m:2016-07-18T00:05:00+00:00",
+     "XAU/USD:5m:2016-07-18T00:05:00+00:00",
+     "XAU/USD:5m:2016-07-18T00:10:00+00:00",
+     "XAU/USD:5m:2016-07-18T00:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.902929",
+    "direction": 1,
+    "entry": "1321.0253",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1319.3136",
+    "t": "2016-07-25T17:05:00+00:00",
+    "target": "1323.5929",
+    "trace": [
+     "XAU/USD:5m:2016-07-25T16:25:00+00:00",
+     "XAU/USD:5m:2016-07-25T16:50:00+00:00",
+     "XAU/USD:5m:2016-07-25T16:50:00+00:00",
+     "XAU/USD:5m:2016-07-25T16:55:00+00:00",
+     "XAU/USD:5m:2016-07-25T17:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.027286",
+    "direction": 1,
+    "entry": "1320.5917",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "compression",
+    "session": "london_ny_overlap",
+    "stop": "1318.6329",
+    "t": "2016-07-26T15:00:00+00:00",
+    "target": "1323.5300",
+    "trace": [
+     "XAU/USD:5m:2016-07-26T14:25:00+00:00",
+     "XAU/USD:5m:2016-07-26T14:45:00+00:00",
+     "XAU/USD:5m:2016-07-26T14:45:00+00:00",
+     "XAU/USD:5m:2016-07-26T14:50:00+00:00",
+     "XAU/USD:5m:2016-07-26T14:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.767214",
+    "direction": 1,
+    "entry": "1320.3427",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "compression",
+    "session": "new_york",
+    "stop": "1317.5549",
+    "t": "2016-07-26T16:40:00+00:00",
+    "target": "1324.5244",
+    "trace": [
+     "XAU/USD:5m:2016-07-26T07:00:00+00:00",
+     "XAU/USD:5m:2016-07-26T16:00:00+00:00",
+     "XAU/USD:5m:2016-07-26T16:00:00+00:00",
+     "XAU/USD:5m:2016-07-26T16:05:00+00:00",
+     "XAU/USD:5m:2016-07-26T16:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.906214",
+    "direction": 1,
+    "entry": "1345.6236",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1340.0401",
+    "t": "2016-08-11T08:55:00+00:00",
+    "target": "1353.9990",
+    "trace": [
+     "XAU/USD:5m:2016-08-10T00:00:00+00:00",
+     "XAU/USD:5m:2016-08-11T05:20:00+00:00",
+     "XAU/USD:5m:2016-08-11T05:20:00+00:00",
+     "XAU/USD:5m:2016-08-11T05:25:00+00:00",
+     "XAU/USD:5m:2016-08-11T08:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.960000",
+    "direction": 1,
+    "entry": "1344.0040",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1340.8130",
+    "t": "2016-08-17T12:40:00+00:00",
+    "target": "1348.7905",
+    "trace": [
+     "XAU/USD:5m:2016-08-16T13:35:00+00:00",
+     "XAU/USD:5m:2016-08-17T05:00:00+00:00",
+     "XAU/USD:5m:2016-08-17T05:00:00+00:00",
+     "XAU/USD:5m:2016-08-17T05:05:00+00:00",
+     "XAU/USD:5m:2016-08-17T12:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.099786",
+    "direction": -1,
+    "entry": "1343.7840",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1345.3940",
+    "t": "2016-08-17T13:00:00+00:00",
+    "target": "1341.3691",
+    "trace": [
+     "XAU/USD:5m:2016-08-17T12:25:00+00:00",
+     "XAU/USD:5m:2016-08-17T12:45:00+00:00",
+     "XAU/USD:5m:2016-08-17T12:45:00+00:00",
+     "XAU/USD:5m:2016-08-17T12:50:00+00:00",
+     "XAU/USD:5m:2016-08-17T12:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.950929",
+    "direction": 1,
+    "entry": "1348.6971",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1345.7614",
+    "t": "2016-08-19T01:15:00+00:00",
+    "target": "1353.1007",
+    "trace": [
+     "XAU/USD:5m:2016-08-18T09:15:00+00:00",
+     "XAU/USD:5m:2016-08-19T00:30:00+00:00",
+     "XAU/USD:5m:2016-08-19T00:30:00+00:00",
+     "XAU/USD:5m:2016-08-19T00:35:00+00:00",
+     "XAU/USD:5m:2016-08-19T01:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.720143",
+    "direction": -1,
+    "entry": "1322.9650",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1325.7590",
+    "t": "2016-08-30T01:20:00+00:00",
+    "target": "1318.7739",
+    "trace": [
+     "XAU/USD:5m:2016-08-29T18:30:00+00:00",
+     "XAU/USD:5m:2016-08-30T00:10:00+00:00",
+     "XAU/USD:5m:2016-08-30T00:15:00+00:00",
+     "XAU/USD:5m:2016-08-30T00:20:00+00:00",
+     "XAU/USD:5m:2016-08-30T01:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.551286",
+    "direction": 1,
+    "entry": "1323.3131",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1322.2633",
+    "t": "2016-08-30T02:10:00+00:00",
+    "target": "1324.8879",
+    "trace": [
+     "XAU/USD:5m:2016-08-30T01:30:00+00:00",
+     "XAU/USD:5m:2016-08-30T01:55:00+00:00",
+     "XAU/USD:5m:2016-08-30T01:55:00+00:00",
+     "XAU/USD:5m:2016-08-30T02:00:00+00:00",
+     "XAU/USD:5m:2016-08-30T02:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.640286",
+    "direction": 1,
+    "entry": "1315.2100",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1309.4640",
+    "t": "2016-09-19T02:35:00+00:00",
+    "target": "1323.8291",
+    "trace": [
+     "XAU/USD:5m:2016-09-18T22:00:00+00:00",
+     "XAU/USD:5m:2016-09-19T00:45:00+00:00",
+     "XAU/USD:5m:2016-09-19T00:50:00+00:00",
+     "XAU/USD:5m:2016-09-19T00:55:00+00:00",
+     "XAU/USD:5m:2016-09-19T02:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.321571",
+    "direction": 1,
+    "entry": "1314.9442",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "none",
+    "stop": "1312.0278",
+    "t": "2016-09-20T21:00:00+00:00",
+    "target": "1319.3187",
+    "trace": [
+     "XAU/USD:5m:2016-09-19T12:35:00+00:00",
+     "XAU/USD:5m:2016-09-20T13:30:00+00:00",
+     "XAU/USD:5m:2016-09-20T13:30:00+00:00",
+     "XAU/USD:5m:2016-09-20T13:35:00+00:00",
+     "XAU/USD:5m:2016-09-20T20:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.735714",
+    "direction": 1,
+    "entry": "1260.9266",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "bull_expansion",
+    "session": "london_ny_overlap",
+    "stop": "1256.5956",
+    "t": "2016-10-10T12:20:00+00:00",
+    "target": "1267.4230",
+    "trace": [
+     "XAU/USD:5m:2016-10-09T22:00:00+00:00",
+     "XAU/USD:5m:2016-10-10T01:45:00+00:00",
+     "XAU/USD:5m:2016-10-10T01:50:00+00:00",
+     "XAU/USD:5m:2016-10-10T01:55:00+00:00",
+     "XAU/USD:5m:2016-10-10T12:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.655429",
+    "direction": 1,
+    "entry": "1257.0195",
+    "level_kind": "prior_swing",
+    "regime": "compression",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1255.7837",
+    "t": "2016-10-13T17:45:00+00:00",
+    "target": "1258.8733",
+    "trace": [
+     "XAU/USD:5m:2016-10-13T17:00:00+00:00",
+     "XAU/USD:5m:2016-10-13T17:30:00+00:00",
+     "XAU/USD:5m:2016-10-13T17:30:00+00:00",
+     "XAU/USD:5m:2016-10-13T17:35:00+00:00",
+     "XAU/USD:5m:2016-10-13T17:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.408214",
+    "direction": -1,
+    "entry": "1254.7472",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1257.3892",
+    "t": "2016-10-17T20:20:00+00:00",
+    "target": "1250.7841",
+    "trace": [
+     "XAU/USD:5m:2016-10-17T13:05:00+00:00",
+     "XAU/USD:5m:2016-10-17T17:20:00+00:00",
+     "XAU/USD:5m:2016-10-17T17:20:00+00:00",
+     "XAU/USD:5m:2016-10-17T17:25:00+00:00",
+     "XAU/USD:5m:2016-10-17T20:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.012857",
+    "direction": -1,
+    "entry": "1266.0407",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1275.0319",
+    "t": "2016-10-20T15:20:00+00:00",
+    "target": "1252.5539",
+    "trace": [
+     "XAU/USD:5m:2016-10-19T15:10:00+00:00",
+     "XAU/USD:5m:2016-10-20T13:30:00+00:00",
+     "XAU/USD:5m:2016-10-20T13:30:00+00:00",
+     "XAU/USD:5m:2016-10-20T13:35:00+00:00",
+     "XAU/USD:5m:2016-10-20T15:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.652643",
+    "direction": 1,
+    "entry": "1273.8373",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1271.1641",
+    "t": "2016-10-31T17:45:00+00:00",
+    "target": "1277.8470",
+    "trace": [
+     "XAU/USD:5m:2016-10-31T11:35:00+00:00",
+     "XAU/USD:5m:2016-10-31T17:25:00+00:00",
+     "XAU/USD:5m:2016-10-31T17:25:00+00:00",
+     "XAU/USD:5m:2016-10-31T17:30:00+00:00",
+     "XAU/USD:5m:2016-10-31T17:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.391286",
+    "direction": -1,
+    "entry": "1291.6089",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1294.4347",
+    "t": "2016-11-03T12:50:00+00:00",
+    "target": "1287.3701",
+    "trace": [
+     "XAU/USD:5m:2016-11-03T10:55:00+00:00",
+     "XAU/USD:5m:2016-11-03T12:35:00+00:00",
+     "XAU/USD:5m:2016-11-03T12:35:00+00:00",
+     "XAU/USD:5m:2016-11-03T12:40:00+00:00",
+     "XAU/USD:5m:2016-11-03T12:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.778929",
+    "direction": -1,
+    "entry": "1229.8981",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1231.8548",
+    "t": "2016-11-16T06:10:00+00:00",
+    "target": "1226.9630",
+    "trace": [
+     "XAU/USD:5m:2016-11-16T04:45:00+00:00",
+     "XAU/USD:5m:2016-11-16T05:55:00+00:00",
+     "XAU/USD:5m:2016-11-16T05:55:00+00:00",
+     "XAU/USD:5m:2016-11-16T06:00:00+00:00",
+     "XAU/USD:5m:2016-11-16T06:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.498286",
+    "direction": -1,
+    "entry": "1227.9482",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1231.7647",
+    "t": "2016-11-17T16:20:00+00:00",
+    "target": "1222.2233",
+    "trace": [
+     "XAU/USD:5m:2016-11-16T06:50:00+00:00",
+     "XAU/USD:5m:2016-11-17T10:30:00+00:00",
+     "XAU/USD:5m:2016-11-17T10:30:00+00:00",
+     "XAU/USD:5m:2016-11-17T10:35:00+00:00",
+     "XAU/USD:5m:2016-11-17T16:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.861000",
+    "direction": -1,
+    "entry": "1174.6749",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1178.2112",
+    "t": "2016-12-02T08:20:00+00:00",
+    "target": "1169.3705",
+    "trace": [
+     "XAU/USD:5m:2016-12-01T06:25:00+00:00",
+     "XAU/USD:5m:2016-12-02T01:15:00+00:00",
+     "XAU/USD:5m:2016-12-02T01:25:00+00:00",
+     "XAU/USD:5m:2016-12-02T01:30:00+00:00",
+     "XAU/USD:5m:2016-12-02T08:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.370929",
+    "direction": 1,
+    "entry": "1160.7851",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1160.1124",
+    "t": "2016-12-14T04:25:00+00:00",
+    "target": "1161.7942",
+    "trace": [
+     "XAU/USD:5m:2016-12-14T03:45:00+00:00",
+     "XAU/USD:5m:2016-12-14T04:10:00+00:00",
+     "XAU/USD:5m:2016-12-14T04:10:00+00:00",
+     "XAU/USD:5m:2016-12-14T04:15:00+00:00",
+     "XAU/USD:5m:2016-12-14T04:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.063786",
+    "direction": -1,
+    "entry": "1137.6376",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "new_york",
+    "stop": "1141.6916",
+    "t": "2016-12-16T17:05:00+00:00",
+    "target": "1131.5567",
+    "trace": [
+     "XAU/USD:5m:2016-12-16T16:25:00+00:00",
+     "XAU/USD:5m:2016-12-16T16:45:00+00:00",
+     "XAU/USD:5m:2016-12-16T16:50:00+00:00",
+     "XAU/USD:5m:2016-12-16T16:55:00+00:00",
+     "XAU/USD:5m:2016-12-16T17:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.802214",
+    "direction": 1,
+    "entry": "1139.1542",
+    "level_kind": "prior_swing",
+    "regime": "compression",
+    "regime15": "compression",
+    "session": "asia",
+    "stop": "1137.5477",
+    "t": "2016-12-20T04:20:00+00:00",
+    "target": "1141.5641",
+    "trace": [
+     "XAU/USD:5m:2016-12-20T03:35:00+00:00",
+     "XAU/USD:5m:2016-12-20T04:05:00+00:00",
+     "XAU/USD:5m:2016-12-20T04:05:00+00:00",
+     "XAU/USD:5m:2016-12-20T04:10:00+00:00",
+     "XAU/USD:5m:2016-12-20T04:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.981857",
+    "direction": 1,
+    "entry": "1173.0562",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1171.0087",
+    "t": "2017-01-06T17:35:00+00:00",
+    "target": "1176.1274",
+    "trace": [
+     "XAU/USD:5m:2017-01-06T13:55:00+00:00",
+     "XAU/USD:5m:2017-01-06T16:40:00+00:00",
+     "XAU/USD:5m:2017-01-06T16:40:00+00:00",
+     "XAU/USD:5m:2017-01-06T16:45:00+00:00",
+     "XAU/USD:5m:2017-01-06T17:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.571214",
+    "direction": 1,
+    "entry": "1213.3941",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1212.1703",
+    "t": "2017-01-24T09:50:00+00:00",
+    "target": "1215.2298",
+    "trace": [
+     "XAU/USD:5m:2017-01-24T08:35:00+00:00",
+     "XAU/USD:5m:2017-01-24T09:35:00+00:00",
+     "XAU/USD:5m:2017-01-24T09:35:00+00:00",
+     "XAU/USD:5m:2017-01-24T09:40:00+00:00",
+     "XAU/USD:5m:2017-01-24T09:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.523571",
+    "direction": 1,
+    "entry": "1231.3914",
+    "level_kind": "previous_day",
+    "regime": "compression",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1227.9455",
+    "t": "2017-02-13T07:55:00+00:00",
+    "target": "1236.5602",
+    "trace": [
+     "XAU/USD:5m:2017-02-12T23:35:00+00:00",
+     "XAU/USD:5m:2017-02-13T05:50:00+00:00",
+     "XAU/USD:5m:2017-02-13T05:55:00+00:00",
+     "XAU/USD:5m:2017-02-13T06:00:00+00:00",
+     "XAU/USD:5m:2017-02-13T07:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.657071",
+    "direction": 1,
+    "entry": "1253.5517",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1250.2794",
+    "t": "2017-02-28T12:10:00+00:00",
+    "target": "1258.4601",
+    "trace": [
+     "XAU/USD:5m:2017-02-27T20:55:00+00:00",
+     "XAU/USD:5m:2017-02-28T09:40:00+00:00",
+     "XAU/USD:5m:2017-02-28T09:55:00+00:00",
+     "XAU/USD:5m:2017-02-28T10:00:00+00:00",
+     "XAU/USD:5m:2017-02-28T12:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.640357",
+    "direction": 1,
+    "entry": "1205.3590",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1203.7679",
+    "t": "2017-03-13T12:10:00+00:00",
+    "target": "1207.7457",
+    "trace": [
+     "XAU/USD:5m:2017-03-12T22:05:00+00:00",
+     "XAU/USD:5m:2017-03-13T01:05:00+00:00",
+     "XAU/USD:5m:2017-03-13T01:25:00+00:00",
+     "XAU/USD:5m:2017-03-13T01:30:00+00:00",
+     "XAU/USD:5m:2017-03-13T12:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.453857",
+    "direction": 1,
+    "entry": "1230.2254",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1229.1029",
+    "t": "2017-03-21T07:25:00+00:00",
+    "target": "1231.9091",
+    "trace": [
+     "XAU/USD:5m:2017-03-21T06:50:00+00:00",
+     "XAU/USD:5m:2017-03-21T07:10:00+00:00",
+     "XAU/USD:5m:2017-03-21T07:10:00+00:00",
+     "XAU/USD:5m:2017-03-21T07:15:00+00:00",
+     "XAU/USD:5m:2017-03-21T07:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.661857",
+    "direction": 1,
+    "entry": "1252.6322",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london",
+    "stop": "1247.2887",
+    "t": "2017-03-29T10:15:00+00:00",
+    "target": "1260.6474",
+    "trace": [
+     "XAU/USD:5m:2017-03-28T18:50:00+00:00",
+     "XAU/USD:5m:2017-03-29T02:00:00+00:00",
+     "XAU/USD:5m:2017-03-29T02:00:00+00:00",
+     "XAU/USD:5m:2017-03-29T02:05:00+00:00",
+     "XAU/USD:5m:2017-03-29T10:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.436000",
+    "direction": -1,
+    "entry": "1246.9204",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london",
+    "stop": "1250.1214",
+    "t": "2017-04-03T09:40:00+00:00",
+    "target": "1242.1189",
+    "trace": [
+     "XAU/USD:5m:2017-04-02T23:05:00+00:00",
+     "XAU/USD:5m:2017-04-03T00:35:00+00:00",
+     "XAU/USD:5m:2017-04-03T00:35:00+00:00",
+     "XAU/USD:5m:2017-04-03T00:40:00+00:00",
+     "XAU/USD:5m:2017-04-03T09:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.341714",
+    "direction": 1,
+    "entry": "1286.6562",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "asia",
+    "stop": "1286.2347",
+    "t": "2017-04-19T03:35:00+00:00",
+    "target": "1287.2883",
+    "trace": [
+     "XAU/USD:5m:2017-04-19T02:05:00+00:00",
+     "XAU/USD:5m:2017-04-19T03:20:00+00:00",
+     "XAU/USD:5m:2017-04-19T03:20:00+00:00",
+     "XAU/USD:5m:2017-04-19T03:25:00+00:00",
+     "XAU/USD:5m:2017-04-19T03:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.701786",
+    "direction": -1,
+    "entry": "1280.9688",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1283.1303",
+    "t": "2017-04-20T14:05:00+00:00",
+    "target": "1277.7267",
+    "trace": [
+     "XAU/USD:5m:2017-04-20T12:50:00+00:00",
+     "XAU/USD:5m:2017-04-20T13:50:00+00:00",
+     "XAU/USD:5m:2017-04-20T13:50:00+00:00",
+     "XAU/USD:5m:2017-04-20T13:55:00+00:00",
+     "XAU/USD:5m:2017-04-20T14:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.045357",
+    "direction": -1,
+    "entry": "1282.0425",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1283.6598",
+    "t": "2017-04-20T15:15:00+00:00",
+    "target": "1279.6165",
+    "trace": [
+     "XAU/USD:5m:2017-04-20T14:35:00+00:00",
+     "XAU/USD:5m:2017-04-20T15:00:00+00:00",
+     "XAU/USD:5m:2017-04-20T15:00:00+00:00",
+     "XAU/USD:5m:2017-04-20T15:05:00+00:00",
+     "XAU/USD:5m:2017-04-20T15:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.506643",
+    "direction": 1,
+    "entry": "1267.2037",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1259.7440",
+    "t": "2017-04-26T19:05:00+00:00",
+    "target": "1278.3932",
+    "trace": [
+     "XAU/USD:5m:2017-04-26T12:35:00+00:00",
+     "XAU/USD:5m:2017-04-26T17:40:00+00:00",
+     "XAU/USD:5m:2017-04-26T17:45:00+00:00",
+     "XAU/USD:5m:2017-04-26T17:50:00+00:00",
+     "XAU/USD:5m:2017-04-26T19:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.994857",
+    "direction": 1,
+    "entry": "1221.8845",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "bear_trend",
+    "session": "london_ny_overlap",
+    "stop": "1216.8448",
+    "t": "2017-05-11T13:10:00+00:00",
+    "target": "1229.4441",
+    "trace": [
+     "XAU/USD:5m:2017-05-10T18:55:00+00:00",
+     "XAU/USD:5m:2017-05-11T00:00:00+00:00",
+     "XAU/USD:5m:2017-05-11T00:00:00+00:00",
+     "XAU/USD:5m:2017-05-11T00:05:00+00:00",
+     "XAU/USD:5m:2017-05-11T13:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.793143",
+    "direction": -1,
+    "entry": "1252.4727",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1265.3600",
+    "t": "2017-05-18T15:05:00+00:00",
+    "target": "1233.1418",
+    "trace": [
+     "XAU/USD:5m:2017-05-17T22:40:00+00:00",
+     "XAU/USD:5m:2017-05-18T10:50:00+00:00",
+     "XAU/USD:5m:2017-05-18T11:00:00+00:00",
+     "XAU/USD:5m:2017-05-18T11:05:00+00:00",
+     "XAU/USD:5m:2017-05-18T15:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.536571",
+    "direction": 1,
+    "entry": "1256.4347",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1255.2595",
+    "t": "2017-05-25T17:25:00+00:00",
+    "target": "1258.1974",
+    "trace": [
+     "XAU/USD:5m:2017-05-25T16:40:00+00:00",
+     "XAU/USD:5m:2017-05-25T17:10:00+00:00",
+     "XAU/USD:5m:2017-05-25T17:10:00+00:00",
+     "XAU/USD:5m:2017-05-25T17:15:00+00:00",
+     "XAU/USD:5m:2017-05-25T17:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.575857",
+    "direction": -1,
+    "entry": "1265.7844",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1266.9724",
+    "t": "2017-06-01T11:05:00+00:00",
+    "target": "1264.0025",
+    "trace": [
+     "XAU/USD:5m:2017-06-01T09:50:00+00:00",
+     "XAU/USD:5m:2017-06-01T10:50:00+00:00",
+     "XAU/USD:5m:2017-06-01T10:50:00+00:00",
+     "XAU/USD:5m:2017-06-01T10:55:00+00:00",
+     "XAU/USD:5m:2017-06-01T11:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.785071",
+    "direction": 1,
+    "entry": "1239.1495",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "bear_trend",
+    "session": "london_ny_overlap",
+    "stop": "1235.2452",
+    "t": "2017-07-20T12:25:00+00:00",
+    "target": "1245.0059",
+    "trace": [
+     "XAU/USD:5m:2017-07-19T07:55:00+00:00",
+     "XAU/USD:5m:2017-07-20T11:25:00+00:00",
+     "XAU/USD:5m:2017-07-20T11:30:00+00:00",
+     "XAU/USD:5m:2017-07-20T11:35:00+00:00",
+     "XAU/USD:5m:2017-07-20T12:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.264500",
+    "direction": 1,
+    "entry": "1260.4484",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1259.7833",
+    "t": "2017-08-08T04:20:00+00:00",
+    "target": "1261.4461",
+    "trace": [
+     "XAU/USD:5m:2017-08-08T03:35:00+00:00",
+     "XAU/USD:5m:2017-08-08T04:00:00+00:00",
+     "XAU/USD:5m:2017-08-08T04:00:00+00:00",
+     "XAU/USD:5m:2017-08-08T04:05:00+00:00",
+     "XAU/USD:5m:2017-08-08T04:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.982857",
+    "direction": 1,
+    "entry": "1287.1093",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1284.3446",
+    "t": "2017-08-24T12:50:00+00:00",
+    "target": "1291.2564",
+    "trace": [
+     "XAU/USD:5m:2017-08-23T04:40:00+00:00",
+     "XAU/USD:5m:2017-08-24T08:40:00+00:00",
+     "XAU/USD:5m:2017-08-24T08:40:00+00:00",
+     "XAU/USD:5m:2017-08-24T08:45:00+00:00",
+     "XAU/USD:5m:2017-08-24T12:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.635357",
+    "direction": -1,
+    "entry": "1312.4165",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1313.6913",
+    "t": "2017-09-20T17:15:00+00:00",
+    "target": "1310.5042",
+    "trace": [
+     "XAU/USD:5m:2017-09-20T16:25:00+00:00",
+     "XAU/USD:5m:2017-09-20T17:00:00+00:00",
+     "XAU/USD:5m:2017-09-20T17:00:00+00:00",
+     "XAU/USD:5m:2017-09-20T17:05:00+00:00",
+     "XAU/USD:5m:2017-09-20T17:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.710143",
+    "direction": 1,
+    "entry": "1285.0900",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1276.6225",
+    "t": "2017-10-19T09:55:00+00:00",
+    "target": "1297.7913",
+    "trace": [
+     "XAU/USD:5m:2017-10-18T12:15:00+00:00",
+     "XAU/USD:5m:2017-10-19T02:05:00+00:00",
+     "XAU/USD:5m:2017-10-19T02:05:00+00:00",
+     "XAU/USD:5m:2017-10-19T02:10:00+00:00",
+     "XAU/USD:5m:2017-10-19T09:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.591500",
+    "direction": -1,
+    "entry": "1281.3168",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "asia",
+    "stop": "1283.8607",
+    "t": "2017-10-24T06:45:00+00:00",
+    "target": "1277.5010",
+    "trace": [
+     "XAU/USD:5m:2017-10-23T19:55:00+00:00",
+     "XAU/USD:5m:2017-10-24T00:15:00+00:00",
+     "XAU/USD:5m:2017-10-24T00:25:00+00:00",
+     "XAU/USD:5m:2017-10-24T00:30:00+00:00",
+     "XAU/USD:5m:2017-10-24T06:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.294857",
+    "direction": -1,
+    "entry": "1275.3965",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1277.3622",
+    "t": "2017-10-25T14:30:00+00:00",
+    "target": "1272.4479",
+    "trace": [
+     "XAU/USD:5m:2017-10-25T13:55:00+00:00",
+     "XAU/USD:5m:2017-10-25T14:15:00+00:00",
+     "XAU/USD:5m:2017-10-25T14:15:00+00:00",
+     "XAU/USD:5m:2017-10-25T14:20:00+00:00",
+     "XAU/USD:5m:2017-10-25T14:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.796286",
+    "direction": -1,
+    "entry": "1275.4484",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1281.6454",
+    "t": "2017-11-02T12:30:00+00:00",
+    "target": "1266.1528",
+    "trace": [
+     "XAU/USD:5m:2017-11-01T10:05:00+00:00",
+     "XAU/USD:5m:2017-11-02T01:45:00+00:00",
+     "XAU/USD:5m:2017-11-02T01:45:00+00:00",
+     "XAU/USD:5m:2017-11-02T01:50:00+00:00",
+     "XAU/USD:5m:2017-11-02T12:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.955143",
+    "direction": 1,
+    "entry": "1288.7385",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1285.6697",
+    "t": "2017-11-24T15:40:00+00:00",
+    "target": "1293.3417",
+    "trace": [
+     "XAU/USD:5m:2017-11-23T09:35:00+00:00",
+     "XAU/USD:5m:2017-11-24T11:30:00+00:00",
+     "XAU/USD:5m:2017-11-24T11:35:00+00:00",
+     "XAU/USD:5m:2017-11-24T11:40:00+00:00",
+     "XAU/USD:5m:2017-11-24T15:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.731429",
+    "direction": 1,
+    "entry": "1289.2601",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1286.6803",
+    "t": "2017-11-27T02:00:00+00:00",
+    "target": "1293.1299",
+    "trace": [
+     "XAU/USD:5m:2017-11-26T23:55:00+00:00",
+     "XAU/USD:5m:2017-11-27T00:55:00+00:00",
+     "XAU/USD:5m:2017-11-27T01:00:00+00:00",
+     "XAU/USD:5m:2017-11-27T01:05:00+00:00",
+     "XAU/USD:5m:2017-11-27T01:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.590571",
+    "direction": -1,
+    "entry": "1280.4169",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1289.3926",
+    "t": "2017-12-01T21:25:00+00:00",
+    "target": "1266.9535",
+    "trace": [
+     "XAU/USD:5m:2017-12-01T16:25:00+00:00",
+     "XAU/USD:5m:2017-12-01T16:30:00+00:00",
+     "XAU/USD:5m:2017-12-01T16:30:00+00:00",
+     "XAU/USD:5m:2017-12-01T16:35:00+00:00",
+     "XAU/USD:5m:2017-12-01T21:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.335786",
+    "direction": 1,
+    "entry": "1245.4016",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1243.5536",
+    "t": "2017-12-13T14:35:00+00:00",
+    "target": "1248.1735",
+    "trace": [
+     "XAU/USD:5m:2017-12-13T13:55:00+00:00",
+     "XAU/USD:5m:2017-12-13T14:20:00+00:00",
+     "XAU/USD:5m:2017-12-13T14:20:00+00:00",
+     "XAU/USD:5m:2017-12-13T14:25:00+00:00",
+     "XAU/USD:5m:2017-12-13T14:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.884429",
+    "direction": -1,
+    "entry": "1244.0066",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1247.6027",
+    "t": "2017-12-13T14:50:00+00:00",
+    "target": "1238.6124",
+    "trace": [
+     "XAU/USD:5m:2017-12-12T07:10:00+00:00",
+     "XAU/USD:5m:2017-12-13T13:35:00+00:00",
+     "XAU/USD:5m:2017-12-13T13:35:00+00:00",
+     "XAU/USD:5m:2017-12-13T13:40:00+00:00",
+     "XAU/USD:5m:2017-12-13T14:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.189786",
+    "direction": 1,
+    "entry": "1252.4760",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1250.3655",
+    "t": "2017-12-14T15:40:00+00:00",
+    "target": "1255.6416",
+    "trace": [
+     "XAU/USD:5m:2017-12-14T14:50:00+00:00",
+     "XAU/USD:5m:2017-12-14T15:25:00+00:00",
+     "XAU/USD:5m:2017-12-14T15:25:00+00:00",
+     "XAU/USD:5m:2017-12-14T15:30:00+00:00",
+     "XAU/USD:5m:2017-12-14T15:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.331429",
+    "direction": 1,
+    "entry": "1254.3411",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1253.5883",
+    "t": "2017-12-18T00:55:00+00:00",
+    "target": "1255.4704",
+    "trace": [
+     "XAU/USD:5m:2017-12-18T00:00:00+00:00",
+     "XAU/USD:5m:2017-12-18T00:40:00+00:00",
+     "XAU/USD:5m:2017-12-18T00:40:00+00:00",
+     "XAU/USD:5m:2017-12-18T00:45:00+00:00",
+     "XAU/USD:5m:2017-12-18T00:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.700857",
+    "direction": -1,
+    "entry": "1318.5359",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1322.2851",
+    "t": "2018-01-08T06:45:00+00:00",
+    "target": "1312.9121",
+    "trace": [
+     "XAU/USD:5m:2018-01-07T23:00:00+00:00",
+     "XAU/USD:5m:2018-01-08T01:25:00+00:00",
+     "XAU/USD:5m:2018-01-08T01:25:00+00:00",
+     "XAU/USD:5m:2018-01-08T01:30:00+00:00",
+     "XAU/USD:5m:2018-01-08T06:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.714500",
+    "direction": -1,
+    "entry": "1318.5766",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1319.5792",
+    "t": "2018-01-09T02:35:00+00:00",
+    "target": "1317.0726",
+    "trace": [
+     "XAU/USD:5m:2018-01-09T02:00:00+00:00",
+     "XAU/USD:5m:2018-01-09T02:20:00+00:00",
+     "XAU/USD:5m:2018-01-09T02:20:00+00:00",
+     "XAU/USD:5m:2018-01-09T02:25:00+00:00",
+     "XAU/USD:5m:2018-01-09T02:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.791429",
+    "direction": 1,
+    "entry": "1315.1531",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1308.1993",
+    "t": "2018-01-10T09:10:00+00:00",
+    "target": "1325.5839",
+    "trace": [
+     "XAU/USD:5m:2018-01-09T14:55:00+00:00",
+     "XAU/USD:5m:2018-01-10T01:20:00+00:00",
+     "XAU/USD:5m:2018-01-10T01:20:00+00:00",
+     "XAU/USD:5m:2018-01-10T01:25:00+00:00",
+     "XAU/USD:5m:2018-01-10T09:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.684929",
+    "direction": -1,
+    "entry": "1336.2695",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1337.3207",
+    "t": "2018-01-16T12:40:00+00:00",
+    "target": "1334.6927",
+    "trace": [
+     "XAU/USD:5m:2018-01-16T12:05:00+00:00",
+     "XAU/USD:5m:2018-01-16T12:25:00+00:00",
+     "XAU/USD:5m:2018-01-16T12:25:00+00:00",
+     "XAU/USD:5m:2018-01-16T12:30:00+00:00",
+     "XAU/USD:5m:2018-01-16T12:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.738000",
+    "direction": 1,
+    "entry": "1350.3878",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1347.0793",
+    "t": "2018-02-19T01:30:00+00:00",
+    "target": "1355.3506",
+    "trace": [
+     "XAU/USD:5m:2018-02-18T23:00:00+00:00",
+     "XAU/USD:5m:2018-02-19T00:00:00+00:00",
+     "XAU/USD:5m:2018-02-19T00:00:00+00:00",
+     "XAU/USD:5m:2018-02-19T00:05:00+00:00",
+     "XAU/USD:5m:2018-02-19T01:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.434214",
+    "direction": 1,
+    "entry": "1329.0994",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1328.5709",
+    "t": "2018-02-23T21:20:00+00:00",
+    "target": "1329.8923",
+    "trace": [
+     "XAU/USD:5m:2018-02-23T19:50:00+00:00",
+     "XAU/USD:5m:2018-02-23T21:05:00+00:00",
+     "XAU/USD:5m:2018-02-23T21:05:00+00:00",
+     "XAU/USD:5m:2018-02-23T21:10:00+00:00",
+     "XAU/USD:5m:2018-02-23T21:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.674214",
+    "direction": 1,
+    "entry": "1332.6114",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1330.1809",
+    "t": "2018-02-26T18:00:00+00:00",
+    "target": "1336.2573",
+    "trace": [
+     "XAU/USD:5m:2018-02-26T14:40:00+00:00",
+     "XAU/USD:5m:2018-02-26T17:00:00+00:00",
+     "XAU/USD:5m:2018-02-26T17:00:00+00:00",
+     "XAU/USD:5m:2018-02-26T17:05:00+00:00",
+     "XAU/USD:5m:2018-02-26T17:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.830143",
+    "direction": 1,
+    "entry": "1322.2110",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1319.6085",
+    "t": "2018-03-05T16:25:00+00:00",
+    "target": "1326.1148",
+    "trace": [
+     "XAU/USD:5m:2018-03-04T23:35:00+00:00",
+     "XAU/USD:5m:2018-03-05T14:30:00+00:00",
+     "XAU/USD:5m:2018-03-05T14:30:00+00:00",
+     "XAU/USD:5m:2018-03-05T14:35:00+00:00",
+     "XAU/USD:5m:2018-03-05T16:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.475143",
+    "direction": -1,
+    "entry": "1328.0235",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1329.2173",
+    "t": "2018-03-08T07:25:00+00:00",
+    "target": "1326.2328",
+    "trace": [
+     "XAU/USD:5m:2018-03-08T06:50:00+00:00",
+     "XAU/USD:5m:2018-03-08T07:10:00+00:00",
+     "XAU/USD:5m:2018-03-08T07:10:00+00:00",
+     "XAU/USD:5m:2018-03-08T07:15:00+00:00",
+     "XAU/USD:5m:2018-03-08T07:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.400571",
+    "direction": 1,
+    "entry": "1313.9501",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1312.7599",
+    "t": "2018-03-21T06:25:00+00:00",
+    "target": "1315.7353",
+    "trace": [
+     "XAU/USD:5m:2018-03-21T05:05:00+00:00",
+     "XAU/USD:5m:2018-03-21T05:50:00+00:00",
+     "XAU/USD:5m:2018-03-21T06:05:00+00:00",
+     "XAU/USD:5m:2018-03-21T06:10:00+00:00",
+     "XAU/USD:5m:2018-03-21T06:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.767000",
+    "direction": -1,
+    "entry": "1348.4073",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1357.0320",
+    "t": "2018-03-27T10:40:00+00:00",
+    "target": "1335.4702",
+    "trace": [
+     "XAU/USD:5m:2018-03-26T15:35:00+00:00",
+     "XAU/USD:5m:2018-03-27T06:40:00+00:00",
+     "XAU/USD:5m:2018-03-27T06:45:00+00:00",
+     "XAU/USD:5m:2018-03-27T06:50:00+00:00",
+     "XAU/USD:5m:2018-03-27T10:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.669000",
+    "direction": 1,
+    "entry": "1336.7199",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1333.9916",
+    "t": "2018-04-04T17:20:00+00:00",
+    "target": "1340.8123",
+    "trace": [
+     "XAU/USD:5m:2018-04-04T07:00:00+00:00",
+     "XAU/USD:5m:2018-04-04T16:00:00+00:00",
+     "XAU/USD:5m:2018-04-04T16:00:00+00:00",
+     "XAU/USD:5m:2018-04-04T16:05:00+00:00",
+     "XAU/USD:5m:2018-04-04T17:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.605857",
+    "direction": -1,
+    "entry": "1343.5694",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1348.9579",
+    "t": "2018-04-16T10:50:00+00:00",
+    "target": "1335.4867",
+    "trace": [
+     "XAU/USD:5m:2018-04-15T22:00:00+00:00",
+     "XAU/USD:5m:2018-04-16T01:30:00+00:00",
+     "XAU/USD:5m:2018-04-16T01:30:00+00:00",
+     "XAU/USD:5m:2018-04-16T01:35:00+00:00",
+     "XAU/USD:5m:2018-04-16T10:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.487214",
+    "direction": -1,
+    "entry": "1321.6713",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1325.1051",
+    "t": "2018-04-30T03:50:00+00:00",
+    "target": "1316.5206",
+    "trace": [
+     "XAU/USD:5m:2018-04-29T22:00:00+00:00",
+     "XAU/USD:5m:2018-04-30T00:20:00+00:00",
+     "XAU/USD:5m:2018-04-30T00:20:00+00:00",
+     "XAU/USD:5m:2018-04-30T00:25:00+00:00",
+     "XAU/USD:5m:2018-04-30T03:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.685214",
+    "direction": 1,
+    "entry": "1314.0655",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1312.4952",
+    "t": "2018-05-08T02:25:00+00:00",
+    "target": "1316.4210",
+    "trace": [
+     "XAU/USD:5m:2018-05-08T01:40:00+00:00",
+     "XAU/USD:5m:2018-05-08T02:10:00+00:00",
+     "XAU/USD:5m:2018-05-08T02:10:00+00:00",
+     "XAU/USD:5m:2018-05-08T02:15:00+00:00",
+     "XAU/USD:5m:2018-05-08T02:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.699571",
+    "direction": 1,
+    "entry": "1299.5540",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1295.4071",
+    "t": "2018-05-28T12:30:00+00:00",
+    "target": "1305.7743",
+    "trace": [
+     "XAU/USD:5m:2018-05-27T22:05:00+00:00",
+     "XAU/USD:5m:2018-05-28T06:15:00+00:00",
+     "XAU/USD:5m:2018-05-28T06:25:00+00:00",
+     "XAU/USD:5m:2018-05-28T06:30:00+00:00",
+     "XAU/USD:5m:2018-05-28T12:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.917500",
+    "direction": -1,
+    "entry": "1298.9282",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1301.5736",
+    "t": "2018-05-29T01:10:00+00:00",
+    "target": "1294.9602",
+    "trace": [
+     "XAU/USD:5m:2018-05-28T12:15:00+00:00",
+     "XAU/USD:5m:2018-05-29T00:50:00+00:00",
+     "XAU/USD:5m:2018-05-29T00:55:00+00:00",
+     "XAU/USD:5m:2018-05-29T01:00:00+00:00",
+     "XAU/USD:5m:2018-05-29T01:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.952786",
+    "direction": -1,
+    "entry": "1297.6647",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1303.4699",
+    "t": "2018-06-07T14:50:00+00:00",
+    "target": "1288.9569",
+    "trace": [
+     "XAU/USD:5m:2018-06-06T14:05:00+00:00",
+     "XAU/USD:5m:2018-06-07T12:25:00+00:00",
+     "XAU/USD:5m:2018-06-07T12:30:00+00:00",
+     "XAU/USD:5m:2018-06-07T12:35:00+00:00",
+     "XAU/USD:5m:2018-06-07T14:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.455500",
+    "direction": -1,
+    "entry": "1296.8124",
+    "level_kind": "prior_swing",
+    "regime": "compression",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1298.0303",
+    "t": "2018-06-07T20:05:00+00:00",
+    "target": "1294.9856",
+    "trace": [
+     "XAU/USD:5m:2018-06-07T19:05:00+00:00",
+     "XAU/USD:5m:2018-06-07T19:50:00+00:00",
+     "XAU/USD:5m:2018-06-07T19:50:00+00:00",
+     "XAU/USD:5m:2018-06-07T19:55:00+00:00",
+     "XAU/USD:5m:2018-06-07T20:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.375286",
+    "direction": 1,
+    "entry": "1297.2345",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1296.6267",
+    "t": "2018-06-08T00:40:00+00:00",
+    "target": "1298.1463",
+    "trace": [
+     "XAU/USD:5m:2018-06-08T00:05:00+00:00",
+     "XAU/USD:5m:2018-06-08T00:25:00+00:00",
+     "XAU/USD:5m:2018-06-08T00:25:00+00:00",
+     "XAU/USD:5m:2018-06-08T00:30:00+00:00",
+     "XAU/USD:5m:2018-06-08T00:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.340286",
+    "direction": -1,
+    "entry": "1296.8850",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1297.7030",
+    "t": "2018-06-08T02:35:00+00:00",
+    "target": "1295.6579",
+    "trace": [
+     "XAU/USD:5m:2018-06-08T01:25:00+00:00",
+     "XAU/USD:5m:2018-06-08T02:20:00+00:00",
+     "XAU/USD:5m:2018-06-08T02:20:00+00:00",
+     "XAU/USD:5m:2018-06-08T02:25:00+00:00",
+     "XAU/USD:5m:2018-06-08T02:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.980357",
+    "direction": 1,
+    "entry": "1298.6220",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1292.7489",
+    "t": "2018-06-12T14:10:00+00:00",
+    "target": "1307.4317",
+    "trace": [
+     "XAU/USD:5m:2018-06-11T10:30:00+00:00",
+     "XAU/USD:5m:2018-06-12T12:20:00+00:00",
+     "XAU/USD:5m:2018-06-12T12:30:00+00:00",
+     "XAU/USD:5m:2018-06-12T12:35:00+00:00",
+     "XAU/USD:5m:2018-06-12T14:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.731000",
+    "direction": 1,
+    "entry": "1296.8151",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1291.9414",
+    "t": "2018-06-13T13:50:00+00:00",
+    "target": "1304.1257",
+    "trace": [
+     "XAU/USD:5m:2018-06-12T12:20:00+00:00",
+     "XAU/USD:5m:2018-06-13T08:20:00+00:00",
+     "XAU/USD:5m:2018-06-13T08:20:00+00:00",
+     "XAU/USD:5m:2018-06-13T08:25:00+00:00",
+     "XAU/USD:5m:2018-06-13T13:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.516714",
+    "direction": -1,
+    "entry": "1269.8903",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1270.5605",
+    "t": "2018-06-22T09:30:00+00:00",
+    "target": "1268.8851",
+    "trace": [
+     "XAU/USD:5m:2018-06-22T07:30:00+00:00",
+     "XAU/USD:5m:2018-06-22T09:15:00+00:00",
+     "XAU/USD:5m:2018-06-22T09:15:00+00:00",
+     "XAU/USD:5m:2018-06-22T09:20:00+00:00",
+     "XAU/USD:5m:2018-06-22T09:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.860643",
+    "direction": -1,
+    "entry": "1269.5159",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1271.1211",
+    "t": "2018-06-22T15:00:00+00:00",
+    "target": "1267.1082",
+    "trace": [
+     "XAU/USD:5m:2018-06-22T14:10:00+00:00",
+     "XAU/USD:5m:2018-06-22T14:45:00+00:00",
+     "XAU/USD:5m:2018-06-22T14:45:00+00:00",
+     "XAU/USD:5m:2018-06-22T14:50:00+00:00",
+     "XAU/USD:5m:2018-06-22T14:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.495214",
+    "direction": -1,
+    "entry": "1270.1005",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1272.7763",
+    "t": "2018-06-25T02:40:00+00:00",
+    "target": "1266.0868",
+    "trace": [
+     "XAU/USD:5m:2018-06-24T22:45:00+00:00",
+     "XAU/USD:5m:2018-06-25T00:30:00+00:00",
+     "XAU/USD:5m:2018-06-25T00:40:00+00:00",
+     "XAU/USD:5m:2018-06-25T00:45:00+00:00",
+     "XAU/USD:5m:2018-06-25T02:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.692857",
+    "direction": 1,
+    "entry": "1254.5353",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1253.3761",
+    "t": "2018-07-05T07:50:00+00:00",
+    "target": "1256.2741",
+    "trace": [
+     "XAU/USD:5m:2018-07-04T11:50:00+00:00",
+     "XAU/USD:5m:2018-07-05T05:10:00+00:00",
+     "XAU/USD:5m:2018-07-05T05:15:00+00:00",
+     "XAU/USD:5m:2018-07-05T05:20:00+00:00",
+     "XAU/USD:5m:2018-07-05T07:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.363429",
+    "direction": 1,
+    "entry": "1254.7233",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1253.5565",
+    "t": "2018-07-06T18:45:00+00:00",
+    "target": "1256.4736",
+    "trace": [
+     "XAU/USD:5m:2018-07-06T10:10:00+00:00",
+     "XAU/USD:5m:2018-07-06T15:40:00+00:00",
+     "XAU/USD:5m:2018-07-06T15:40:00+00:00",
+     "XAU/USD:5m:2018-07-06T15:45:00+00:00",
+     "XAU/USD:5m:2018-07-06T18:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.332571",
+    "direction": 1,
+    "entry": "1258.4743",
+    "level_kind": "prior_swing",
+    "regime": "compression",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1257.8811",
+    "t": "2018-07-10T00:00:00+00:00",
+    "target": "1259.3640",
+    "trace": [
+     "XAU/USD:5m:2018-07-09T23:20:00+00:00",
+     "XAU/USD:5m:2018-07-09T23:45:00+00:00",
+     "XAU/USD:5m:2018-07-09T23:45:00+00:00",
+     "XAU/USD:5m:2018-07-09T23:50:00+00:00",
+     "XAU/USD:5m:2018-07-09T23:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.574571",
+    "direction": 1,
+    "entry": "1243.0635",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1237.4398",
+    "t": "2018-07-17T07:00:00+00:00",
+    "target": "1251.4989",
+    "trace": [
+     "XAU/USD:5m:2018-07-16T16:30:00+00:00",
+     "XAU/USD:5m:2018-07-17T01:20:00+00:00",
+     "XAU/USD:5m:2018-07-17T01:30:00+00:00",
+     "XAU/USD:5m:2018-07-17T01:35:00+00:00",
+     "XAU/USD:5m:2018-07-17T06:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.800000",
+    "direction": 1,
+    "entry": "1224.4520",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1223.1500",
+    "t": "2018-07-20T11:00:00+00:00",
+    "target": "1226.4050",
+    "trace": [
+     "XAU/USD:5m:2018-07-20T10:25:00+00:00",
+     "XAU/USD:5m:2018-07-20T10:45:00+00:00",
+     "XAU/USD:5m:2018-07-20T10:45:00+00:00",
+     "XAU/USD:5m:2018-07-20T10:50:00+00:00",
+     "XAU/USD:5m:2018-07-20T10:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.971929",
+    "direction": 1,
+    "entry": "1226.3872",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1224.5752",
+    "t": "2018-07-24T13:15:00+00:00",
+    "target": "1229.1052",
+    "trace": [
+     "XAU/USD:5m:2018-07-24T12:40:00+00:00",
+     "XAU/USD:5m:2018-07-24T13:00:00+00:00",
+     "XAU/USD:5m:2018-07-24T13:00:00+00:00",
+     "XAU/USD:5m:2018-07-24T13:05:00+00:00",
+     "XAU/USD:5m:2018-07-24T13:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.949643",
+    "direction": -1,
+    "entry": "1221.0460",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "bear_expansion",
+    "session": "london_ny_overlap",
+    "stop": "1226.3794",
+    "t": "2018-07-31T13:50:00+00:00",
+    "target": "1213.0459",
+    "trace": [
+     "XAU/USD:5m:2018-07-30T14:40:00+00:00",
+     "XAU/USD:5m:2018-07-31T12:30:00+00:00",
+     "XAU/USD:5m:2018-07-31T12:30:00+00:00",
+     "XAU/USD:5m:2018-07-31T12:35:00+00:00",
+     "XAU/USD:5m:2018-07-31T13:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.772000",
+    "direction": -1,
+    "entry": "1178.7748",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1180.6838",
+    "t": "2018-08-17T15:45:00+00:00",
+    "target": "1175.9113",
+    "trace": [
+     "XAU/USD:5m:2018-08-17T15:25:00+00:00",
+     "XAU/USD:5m:2018-08-17T15:30:00+00:00",
+     "XAU/USD:5m:2018-08-17T15:30:00+00:00",
+     "XAU/USD:5m:2018-08-17T15:35:00+00:00",
+     "XAU/USD:5m:2018-08-17T15:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.596214",
+    "direction": 1,
+    "entry": "1189.4556",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london",
+    "stop": "1183.0606",
+    "t": "2018-08-24T07:15:00+00:00",
+    "target": "1199.0482",
+    "trace": [
+     "XAU/USD:5m:2018-08-23T19:05:00+00:00",
+     "XAU/USD:5m:2018-08-24T00:05:00+00:00",
+     "XAU/USD:5m:2018-08-24T00:10:00+00:00",
+     "XAU/USD:5m:2018-08-24T00:15:00+00:00",
+     "XAU/USD:5m:2018-08-24T07:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.664714",
+    "direction": -1,
+    "entry": "1203.9365",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london",
+    "stop": "1205.2157",
+    "t": "2018-08-29T10:10:00+00:00",
+    "target": "1202.0178",
+    "trace": [
+     "XAU/USD:5m:2018-08-29T09:30:00+00:00",
+     "XAU/USD:5m:2018-08-29T09:55:00+00:00",
+     "XAU/USD:5m:2018-08-29T09:55:00+00:00",
+     "XAU/USD:5m:2018-08-29T10:00:00+00:00",
+     "XAU/USD:5m:2018-08-29T10:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.453214",
+    "direction": 1,
+    "entry": "1196.8183",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1195.7930",
+    "t": "2018-09-10T16:55:00+00:00",
+    "target": "1198.3563",
+    "trace": [
+     "XAU/USD:5m:2018-09-10T16:10:00+00:00",
+     "XAU/USD:5m:2018-09-10T16:30:00+00:00",
+     "XAU/USD:5m:2018-09-10T16:30:00+00:00",
+     "XAU/USD:5m:2018-09-10T16:35:00+00:00",
+     "XAU/USD:5m:2018-09-10T16:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.946357",
+    "direction": 1,
+    "entry": "1200.4086",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "bear_expansion",
+    "session": "london_ny_overlap",
+    "stop": "1197.7640",
+    "t": "2018-09-24T13:15:00+00:00",
+    "target": "1204.3755",
+    "trace": [
+     "XAU/USD:5m:2018-09-24T12:30:00+00:00",
+     "XAU/USD:5m:2018-09-24T13:00:00+00:00",
+     "XAU/USD:5m:2018-09-24T13:00:00+00:00",
+     "XAU/USD:5m:2018-09-24T13:05:00+00:00",
+     "XAU/USD:5m:2018-09-24T13:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.423071",
+    "direction": 1,
+    "entry": "1200.2593",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "compression",
+    "session": "london",
+    "stop": "1199.3165",
+    "t": "2018-09-25T10:15:00+00:00",
+    "target": "1201.6735",
+    "trace": [
+     "XAU/USD:5m:2018-09-25T09:40:00+00:00",
+     "XAU/USD:5m:2018-09-25T10:00:00+00:00",
+     "XAU/USD:5m:2018-09-25T10:00:00+00:00",
+     "XAU/USD:5m:2018-09-25T10:05:00+00:00",
+     "XAU/USD:5m:2018-09-25T10:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.928071",
+    "direction": -1,
+    "entry": "1223.4252",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1226.5092",
+    "t": "2018-10-18T13:00:00+00:00",
+    "target": "1218.7992",
+    "trace": [
+     "XAU/USD:5m:2018-10-18T12:00:00+00:00",
+     "XAU/USD:5m:2018-10-18T12:45:00+00:00",
+     "XAU/USD:5m:2018-10-18T12:45:00+00:00",
+     "XAU/USD:5m:2018-10-18T12:50:00+00:00",
+     "XAU/USD:5m:2018-10-18T12:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.484071",
+    "direction": -1,
+    "entry": "1233.5286",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "asia",
+    "stop": "1235.5396",
+    "t": "2018-10-29T03:40:00+00:00",
+    "target": "1230.5121",
+    "trace": [
+     "XAU/USD:5m:2018-10-28T22:10:00+00:00",
+     "XAU/USD:5m:2018-10-29T02:10:00+00:00",
+     "XAU/USD:5m:2018-10-29T02:10:00+00:00",
+     "XAU/USD:5m:2018-10-29T02:15:00+00:00",
+     "XAU/USD:5m:2018-10-29T03:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.689286",
+    "direction": -1,
+    "entry": "1231.2671",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1235.2774",
+    "t": "2018-11-05T16:20:00+00:00",
+    "target": "1225.2516",
+    "trace": [
+     "XAU/USD:5m:2018-11-04T23:45:00+00:00",
+     "XAU/USD:5m:2018-11-05T00:05:00+00:00",
+     "XAU/USD:5m:2018-11-05T00:10:00+00:00",
+     "XAU/USD:5m:2018-11-05T00:15:00+00:00",
+     "XAU/USD:5m:2018-11-05T16:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.835429",
+    "direction": 1,
+    "entry": "1230.0875",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1222.9147",
+    "t": "2018-11-07T04:35:00+00:00",
+    "target": "1240.8468",
+    "trace": [
+     "XAU/USD:5m:2018-11-06T18:35:00+00:00",
+     "XAU/USD:5m:2018-11-07T01:20:00+00:00",
+     "XAU/USD:5m:2018-11-07T01:20:00+00:00",
+     "XAU/USD:5m:2018-11-07T01:25:00+00:00",
+     "XAU/USD:5m:2018-11-07T04:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.773500",
+    "direction": -1,
+    "entry": "1230.3846",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1237.0270",
+    "t": "2018-11-07T13:40:00+00:00",
+    "target": "1220.4211",
+    "trace": [
+     "XAU/USD:5m:2018-11-06T10:50:00+00:00",
+     "XAU/USD:5m:2018-11-07T11:30:00+00:00",
+     "XAU/USD:5m:2018-11-07T11:30:00+00:00",
+     "XAU/USD:5m:2018-11-07T11:35:00+00:00",
+     "XAU/USD:5m:2018-11-07T13:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.640643",
+    "direction": 1,
+    "entry": "1221.3601",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1220.0839",
+    "t": "2018-11-20T18:25:00+00:00",
+    "target": "1223.2743",
+    "trace": [
+     "XAU/USD:5m:2018-11-20T15:15:00+00:00",
+     "XAU/USD:5m:2018-11-20T18:05:00+00:00",
+     "XAU/USD:5m:2018-11-20T18:05:00+00:00",
+     "XAU/USD:5m:2018-11-20T18:10:00+00:00",
+     "XAU/USD:5m:2018-11-20T18:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.397000",
+    "direction": 1,
+    "entry": "1221.6897",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1219.8064",
+    "t": "2018-11-21T02:45:00+00:00",
+    "target": "1224.5146",
+    "trace": [
+     "XAU/USD:5m:2018-11-20T18:35:00+00:00",
+     "XAU/USD:5m:2018-11-21T00:50:00+00:00",
+     "XAU/USD:5m:2018-11-21T00:50:00+00:00",
+     "XAU/USD:5m:2018-11-21T00:55:00+00:00",
+     "XAU/USD:5m:2018-11-21T02:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.853429",
+    "direction": 1,
+    "entry": "1244.2773",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1242.1690",
+    "t": "2018-12-11T17:45:00+00:00",
+    "target": "1247.4399",
+    "trace": [
+     "XAU/USD:5m:2018-12-11T16:05:00+00:00",
+     "XAU/USD:5m:2018-12-11T16:45:00+00:00",
+     "XAU/USD:5m:2018-12-11T16:45:00+00:00",
+     "XAU/USD:5m:2018-12-11T16:50:00+00:00",
+     "XAU/USD:5m:2018-12-11T17:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.610929",
+    "direction": -1,
+    "entry": "1244.3309",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1247.3356",
+    "t": "2018-12-12T19:15:00+00:00",
+    "target": "1239.8238",
+    "trace": [
+     "XAU/USD:5m:2018-12-12T15:35:00+00:00",
+     "XAU/USD:5m:2018-12-12T18:00:00+00:00",
+     "XAU/USD:5m:2018-12-12T18:00:00+00:00",
+     "XAU/USD:5m:2018-12-12T18:05:00+00:00",
+     "XAU/USD:5m:2018-12-12T19:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.386214",
+    "direction": 1,
+    "entry": "1239.8726",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1235.8091",
+    "t": "2018-12-17T10:50:00+00:00",
+    "target": "1245.9680",
+    "trace": [
+     "XAU/USD:5m:2018-12-16T23:00:00+00:00",
+     "XAU/USD:5m:2018-12-17T00:55:00+00:00",
+     "XAU/USD:5m:2018-12-17T00:55:00+00:00",
+     "XAU/USD:5m:2018-12-17T01:00:00+00:00",
+     "XAU/USD:5m:2018-12-17T10:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.767929",
+    "direction": -1,
+    "entry": "1284.3902",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1287.3532",
+    "t": "2019-01-09T13:55:00+00:00",
+    "target": "1279.9457",
+    "trace": [
+     "XAU/USD:5m:2019-01-08T17:50:00+00:00",
+     "XAU/USD:5m:2019-01-09T01:35:00+00:00",
+     "XAU/USD:5m:2019-01-09T01:35:00+00:00",
+     "XAU/USD:5m:2019-01-09T01:40:00+00:00",
+     "XAU/USD:5m:2019-01-09T13:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.638643",
+    "direction": 1,
+    "entry": "1290.9069",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1286.7152",
+    "t": "2019-01-15T20:10:00+00:00",
+    "target": "1297.1944",
+    "trace": [
+     "XAU/USD:5m:2019-01-15T08:00:00+00:00",
+     "XAU/USD:5m:2019-01-15T17:00:00+00:00",
+     "XAU/USD:5m:2019-01-15T17:00:00+00:00",
+     "XAU/USD:5m:2019-01-15T17:05:00+00:00",
+     "XAU/USD:5m:2019-01-15T20:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.341143",
+    "direction": -1,
+    "entry": "1290.3119",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1291.3272",
+    "t": "2019-01-16T01:15:00+00:00",
+    "target": "1288.7890",
+    "trace": [
+     "XAU/USD:5m:2019-01-16T00:40:00+00:00",
+     "XAU/USD:5m:2019-01-16T01:00:00+00:00",
+     "XAU/USD:5m:2019-01-16T01:00:00+00:00",
+     "XAU/USD:5m:2019-01-16T01:05:00+00:00",
+     "XAU/USD:5m:2019-01-16T01:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.329786",
+    "direction": 1,
+    "entry": "1318.0680",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1317.1435",
+    "t": "2019-02-01T19:55:00+00:00",
+    "target": "1319.4546",
+    "trace": [
+     "XAU/USD:5m:2019-02-01T19:10:00+00:00",
+     "XAU/USD:5m:2019-02-01T19:40:00+00:00",
+     "XAU/USD:5m:2019-02-01T19:40:00+00:00",
+     "XAU/USD:5m:2019-02-01T19:45:00+00:00",
+     "XAU/USD:5m:2019-02-01T19:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.545357",
+    "direction": 1,
+    "entry": "1310.5845",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1309.8282",
+    "t": "2019-02-07T18:15:00+00:00",
+    "target": "1311.7190",
+    "trace": [
+     "XAU/USD:5m:2019-02-07T17:35:00+00:00",
+     "XAU/USD:5m:2019-02-07T18:00:00+00:00",
+     "XAU/USD:5m:2019-02-07T18:00:00+00:00",
+     "XAU/USD:5m:2019-02-07T18:05:00+00:00",
+     "XAU/USD:5m:2019-02-07T18:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.378143",
+    "direction": 1,
+    "entry": "1310.0968",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1309.5733",
+    "t": "2019-02-13T00:55:00+00:00",
+    "target": "1310.8821",
+    "trace": [
+     "XAU/USD:5m:2019-02-13T00:20:00+00:00",
+     "XAU/USD:5m:2019-02-13T00:40:00+00:00",
+     "XAU/USD:5m:2019-02-13T00:40:00+00:00",
+     "XAU/USD:5m:2019-02-13T00:45:00+00:00",
+     "XAU/USD:5m:2019-02-13T00:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.834643",
+    "direction": -1,
+    "entry": "1310.5595",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1311.7402",
+    "t": "2019-02-13T14:00:00+00:00",
+    "target": "1308.7885",
+    "trace": [
+     "XAU/USD:5m:2019-02-13T11:55:00+00:00",
+     "XAU/USD:5m:2019-02-13T13:45:00+00:00",
+     "XAU/USD:5m:2019-02-13T13:45:00+00:00",
+     "XAU/USD:5m:2019-02-13T13:50:00+00:00",
+     "XAU/USD:5m:2019-02-13T13:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.480786",
+    "direction": -1,
+    "entry": "1311.1659",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1312.5281",
+    "t": "2019-02-13T18:50:00+00:00",
+    "target": "1309.1226",
+    "trace": [
+     "XAU/USD:5m:2019-02-13T18:00:00+00:00",
+     "XAU/USD:5m:2019-02-13T18:35:00+00:00",
+     "XAU/USD:5m:2019-02-13T18:35:00+00:00",
+     "XAU/USD:5m:2019-02-13T18:40:00+00:00",
+     "XAU/USD:5m:2019-02-13T18:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.573000",
+    "direction": 1,
+    "entry": "1290.1873",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "bear_trend",
+    "session": "asia",
+    "stop": "1286.4560",
+    "t": "2019-03-06T06:55:00+00:00",
+    "target": "1295.7842",
+    "trace": [
+     "XAU/USD:5m:2019-03-06T03:40:00+00:00",
+     "XAU/USD:5m:2019-03-06T05:10:00+00:00",
+     "XAU/USD:5m:2019-03-06T05:15:00+00:00",
+     "XAU/USD:5m:2019-03-06T05:20:00+00:00",
+     "XAU/USD:5m:2019-03-06T06:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.625714",
+    "direction": -1,
+    "entry": "1315.8894",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1317.3879",
+    "t": "2019-03-27T07:15:00+00:00",
+    "target": "1313.6418",
+    "trace": [
+     "XAU/USD:5m:2019-03-27T06:40:00+00:00",
+     "XAU/USD:5m:2019-03-27T07:00:00+00:00",
+     "XAU/USD:5m:2019-03-27T07:00:00+00:00",
+     "XAU/USD:5m:2019-03-27T07:05:00+00:00",
+     "XAU/USD:5m:2019-03-27T07:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.346357",
+    "direction": -1,
+    "entry": "1291.1874",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1292.0360",
+    "t": "2019-04-02T19:40:00+00:00",
+    "target": "1289.9145",
+    "trace": [
+     "XAU/USD:5m:2019-04-02T15:15:00+00:00",
+     "XAU/USD:5m:2019-04-02T18:40:00+00:00",
+     "XAU/USD:5m:2019-04-02T18:40:00+00:00",
+     "XAU/USD:5m:2019-04-02T18:45:00+00:00",
+     "XAU/USD:5m:2019-04-02T19:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.046714",
+    "direction": 1,
+    "entry": "1282.6097",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1280.3760",
+    "t": "2019-04-30T15:05:00+00:00",
+    "target": "1285.9602",
+    "trace": [
+     "XAU/USD:5m:2019-04-30T14:05:00+00:00",
+     "XAU/USD:5m:2019-04-30T14:50:00+00:00",
+     "XAU/USD:5m:2019-04-30T14:50:00+00:00",
+     "XAU/USD:5m:2019-04-30T14:55:00+00:00",
+     "XAU/USD:5m:2019-04-30T15:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.789286",
+    "direction": -1,
+    "entry": "1281.3981",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1283.8184",
+    "t": "2019-05-01T13:50:00+00:00",
+    "target": "1277.7676",
+    "trace": [
+     "XAU/USD:5m:2019-05-01T12:25:00+00:00",
+     "XAU/USD:5m:2019-05-01T13:35:00+00:00",
+     "XAU/USD:5m:2019-05-01T13:35:00+00:00",
+     "XAU/USD:5m:2019-05-01T13:40:00+00:00",
+     "XAU/USD:5m:2019-05-01T13:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.504071",
+    "direction": 1,
+    "entry": "1281.5374",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1280.2824",
+    "t": "2019-05-01T17:10:00+00:00",
+    "target": "1283.4199",
+    "trace": [
+     "XAU/USD:5m:2019-05-01T16:25:00+00:00",
+     "XAU/USD:5m:2019-05-01T16:55:00+00:00",
+     "XAU/USD:5m:2019-05-01T16:55:00+00:00",
+     "XAU/USD:5m:2019-05-01T17:00:00+00:00",
+     "XAU/USD:5m:2019-05-01T17:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.493071",
+    "direction": -1,
+    "entry": "1283.1477",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "bull_expansion",
+    "session": "london",
+    "stop": "1284.4010",
+    "t": "2019-05-28T07:40:00+00:00",
+    "target": "1281.2678",
+    "trace": [
+     "XAU/USD:5m:2019-05-28T07:05:00+00:00",
+     "XAU/USD:5m:2019-05-28T07:25:00+00:00",
+     "XAU/USD:5m:2019-05-28T07:25:00+00:00",
+     "XAU/USD:5m:2019-05-28T07:30:00+00:00",
+     "XAU/USD:5m:2019-05-28T07:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.465929",
+    "direction": -1,
+    "entry": "1281.7524",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1282.9619",
+    "t": "2019-05-29T19:15:00+00:00",
+    "target": "1279.9382",
+    "trace": [
+     "XAU/USD:5m:2019-05-29T18:40:00+00:00",
+     "XAU/USD:5m:2019-05-29T19:00:00+00:00",
+     "XAU/USD:5m:2019-05-29T19:00:00+00:00",
+     "XAU/USD:5m:2019-05-29T19:05:00+00:00",
+     "XAU/USD:5m:2019-05-29T19:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.613357",
+    "direction": -1,
+    "entry": "1413.9267",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1414.8600",
+    "t": "2019-07-04T07:50:00+00:00",
+    "target": "1412.5267",
+    "trace": [
+     "XAU/USD:5m:2019-07-04T07:15:00+00:00",
+     "XAU/USD:5m:2019-07-04T07:35:00+00:00",
+     "XAU/USD:5m:2019-07-04T07:35:00+00:00",
+     "XAU/USD:5m:2019-07-04T07:40:00+00:00",
+     "XAU/USD:5m:2019-07-04T07:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.473429",
+    "direction": 1,
+    "entry": "1411.6573",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1410.1590",
+    "t": "2019-07-15T05:30:00+00:00",
+    "target": "1413.9049",
+    "trace": [
+     "XAU/USD:5m:2019-07-15T04:30:00+00:00",
+     "XAU/USD:5m:2019-07-15T05:15:00+00:00",
+     "XAU/USD:5m:2019-07-15T05:15:00+00:00",
+     "XAU/USD:5m:2019-07-15T05:20:00+00:00",
+     "XAU/USD:5m:2019-07-15T05:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.294429",
+    "direction": 1,
+    "entry": "1412.6824",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1410.2508",
+    "t": "2019-07-15T13:35:00+00:00",
+    "target": "1416.3299",
+    "trace": [
+     "XAU/USD:5m:2019-07-15T12:45:00+00:00",
+     "XAU/USD:5m:2019-07-15T13:20:00+00:00",
+     "XAU/USD:5m:2019-07-15T13:20:00+00:00",
+     "XAU/USD:5m:2019-07-15T13:25:00+00:00",
+     "XAU/USD:5m:2019-07-15T13:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.440143",
+    "direction": -1,
+    "entry": "1427.4400",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1434.7650",
+    "t": "2019-07-31T14:30:00+00:00",
+    "target": "1416.4524",
+    "trace": [
+     "XAU/USD:5m:2019-07-30T18:00:00+00:00",
+     "XAU/USD:5m:2019-07-31T13:40:00+00:00",
+     "XAU/USD:5m:2019-07-31T13:40:00+00:00",
+     "XAU/USD:5m:2019-07-31T13:45:00+00:00",
+     "XAU/USD:5m:2019-07-31T14:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.117214",
+    "direction": -1,
+    "entry": "1516.1843",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "asia",
+    "stop": "1528.2056",
+    "t": "2019-08-16T06:25:00+00:00",
+    "target": "1498.1523",
+    "trace": [
+     "XAU/USD:5m:2019-08-15T23:55:00+00:00",
+     "XAU/USD:5m:2019-08-16T00:45:00+00:00",
+     "XAU/USD:5m:2019-08-16T00:45:00+00:00",
+     "XAU/USD:5m:2019-08-16T00:50:00+00:00",
+     "XAU/USD:5m:2019-08-16T06:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.875357",
+    "direction": -1,
+    "entry": "1514.2325",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1517.5253",
+    "t": "2019-08-16T18:55:00+00:00",
+    "target": "1509.2932",
+    "trace": [
+     "XAU/USD:5m:2019-08-16T07:40:00+00:00",
+     "XAU/USD:5m:2019-08-16T18:35:00+00:00",
+     "XAU/USD:5m:2019-08-16T18:35:00+00:00",
+     "XAU/USD:5m:2019-08-16T18:40:00+00:00",
+     "XAU/USD:5m:2019-08-16T18:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.041071",
+    "direction": 1,
+    "entry": "1503.1531",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1501.4698",
+    "t": "2019-08-20T15:25:00+00:00",
+    "target": "1505.6780",
+    "trace": [
+     "XAU/USD:5m:2019-08-20T14:50:00+00:00",
+     "XAU/USD:5m:2019-08-20T15:10:00+00:00",
+     "XAU/USD:5m:2019-08-20T15:10:00+00:00",
+     "XAU/USD:5m:2019-08-20T15:15:00+00:00",
+     "XAU/USD:5m:2019-08-20T15:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.792143",
+    "direction": 1,
+    "entry": "1538.3072",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1535.8012",
+    "t": "2019-08-29T15:20:00+00:00",
+    "target": "1542.0663",
+    "trace": [
+     "XAU/USD:5m:2019-08-29T14:40:00+00:00",
+     "XAU/USD:5m:2019-08-29T15:05:00+00:00",
+     "XAU/USD:5m:2019-08-29T15:05:00+00:00",
+     "XAU/USD:5m:2019-08-29T15:10:00+00:00",
+     "XAU/USD:5m:2019-08-29T15:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.227000",
+    "direction": -1,
+    "entry": "1501.9913",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1511.6550",
+    "t": "2019-10-09T10:25:00+00:00",
+    "target": "1487.4957",
+    "trace": [
+     "XAU/USD:5m:2019-10-08T18:55:00+00:00",
+     "XAU/USD:5m:2019-10-09T07:25:00+00:00",
+     "XAU/USD:5m:2019-10-09T07:25:00+00:00",
+     "XAU/USD:5m:2019-10-09T07:30:00+00:00",
+     "XAU/USD:5m:2019-10-09T10:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.002714",
+    "direction": -1,
+    "entry": "1492.9937",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1498.6364",
+    "t": "2019-10-15T12:40:00+00:00",
+    "target": "1484.5297",
+    "trace": [
+     "XAU/USD:5m:2019-10-14T11:25:00+00:00",
+     "XAU/USD:5m:2019-10-15T10:30:00+00:00",
+     "XAU/USD:5m:2019-10-15T10:30:00+00:00",
+     "XAU/USD:5m:2019-10-15T10:35:00+00:00",
+     "XAU/USD:5m:2019-10-15T12:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.712214",
+    "direction": 1,
+    "entry": "1488.1202",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1480.8542",
+    "t": "2019-10-22T08:15:00+00:00",
+    "target": "1499.0193",
+    "trace": [
+     "XAU/USD:5m:2019-10-21T19:15:00+00:00",
+     "XAU/USD:5m:2019-10-22T00:20:00+00:00",
+     "XAU/USD:5m:2019-10-22T00:20:00+00:00",
+     "XAU/USD:5m:2019-10-22T00:25:00+00:00",
+     "XAU/USD:5m:2019-10-22T08:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.396929",
+    "direction": 1,
+    "entry": "1490.5207",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1488.0255",
+    "t": "2019-10-24T11:30:00+00:00",
+    "target": "1494.2635",
+    "trace": [
+     "XAU/USD:5m:2019-10-23T06:05:00+00:00",
+     "XAU/USD:5m:2019-10-24T07:20:00+00:00",
+     "XAU/USD:5m:2019-10-24T07:20:00+00:00",
+     "XAU/USD:5m:2019-10-24T07:25:00+00:00",
+     "XAU/USD:5m:2019-10-24T11:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.458143",
+    "direction": -1,
+    "entry": "1506.3762",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1514.9907",
+    "t": "2019-11-01T12:45:00+00:00",
+    "target": "1493.4544",
+    "trace": [
+     "XAU/USD:5m:2019-10-31T14:35:00+00:00",
+     "XAU/USD:5m:2019-11-01T08:25:00+00:00",
+     "XAU/USD:5m:2019-11-01T08:30:00+00:00",
+     "XAU/USD:5m:2019-11-01T08:35:00+00:00",
+     "XAU/USD:5m:2019-11-01T12:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.691214",
+    "direction": 1,
+    "entry": "1465.4101",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london",
+    "stop": "1462.5063",
+    "t": "2019-11-15T12:25:00+00:00",
+    "target": "1469.7658",
+    "trace": [
+     "XAU/USD:5m:2019-11-14T03:00:00+00:00",
+     "XAU/USD:5m:2019-11-15T09:15:00+00:00",
+     "XAU/USD:5m:2019-11-15T09:20:00+00:00",
+     "XAU/USD:5m:2019-11-15T09:25:00+00:00",
+     "XAU/USD:5m:2019-11-15T12:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.230857",
+    "direction": -1,
+    "entry": "1470.8249",
+    "level_kind": "prior_swing",
+    "regime": "compression",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1473.2716",
+    "t": "2019-11-20T15:10:00+00:00",
+    "target": "1467.1548",
+    "trace": [
+     "XAU/USD:5m:2019-11-20T14:00:00+00:00",
+     "XAU/USD:5m:2019-11-20T14:55:00+00:00",
+     "XAU/USD:5m:2019-11-20T14:55:00+00:00",
+     "XAU/USD:5m:2019-11-20T15:00:00+00:00",
+     "XAU/USD:5m:2019-11-20T15:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.285571",
+    "direction": 1,
+    "entry": "1475.3036",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1472.7752",
+    "t": "2019-12-05T14:35:00+00:00",
+    "target": "1479.0961",
+    "trace": [
+     "XAU/USD:5m:2019-12-05T13:30:00+00:00",
+     "XAU/USD:5m:2019-12-05T14:20:00+00:00",
+     "XAU/USD:5m:2019-12-05T14:20:00+00:00",
+     "XAU/USD:5m:2019-12-05T14:25:00+00:00",
+     "XAU/USD:5m:2019-12-05T14:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.697000",
+    "direction": 1,
+    "entry": "1470.0937",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1464.0574",
+    "t": "2019-12-12T21:10:00+00:00",
+    "target": "1479.1481",
+    "trace": [
+     "XAU/USD:5m:2019-12-12T15:00:00+00:00",
+     "XAU/USD:5m:2019-12-12T19:30:00+00:00",
+     "XAU/USD:5m:2019-12-12T19:30:00+00:00",
+     "XAU/USD:5m:2019-12-12T19:35:00+00:00",
+     "XAU/USD:5m:2019-12-12T21:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.826429",
+    "direction": -1,
+    "entry": "1475.7534",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1480.6850",
+    "t": "2019-12-17T15:05:00+00:00",
+    "target": "1468.3559",
+    "trace": [
+     "XAU/USD:5m:2019-12-16T15:10:00+00:00",
+     "XAU/USD:5m:2019-12-17T10:55:00+00:00",
+     "XAU/USD:5m:2019-12-17T11:05:00+00:00",
+     "XAU/USD:5m:2019-12-17T11:10:00+00:00",
+     "XAU/USD:5m:2019-12-17T15:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.419000",
+    "direction": 1,
+    "entry": "1478.0889",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1475.8552",
+    "t": "2019-12-20T17:50:00+00:00",
+    "target": "1481.4395",
+    "trace": [
+     "XAU/USD:5m:2019-12-20T16:25:00+00:00",
+     "XAU/USD:5m:2019-12-20T16:30:00+00:00",
+     "XAU/USD:5m:2019-12-20T16:40:00+00:00",
+     "XAU/USD:5m:2019-12-20T16:45:00+00:00",
+     "XAU/USD:5m:2019-12-20T17:45:00+00:00"
+    ]
+   }
+  ],
+  "validation": [
+   {
+    "atr": "0.979500",
+    "direction": 1,
+    "entry": "1555.2900",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1552.7321",
+    "t": "2020-01-13T13:45:00+00:00",
+    "target": "1559.1268",
+    "trace": [
+     "XAU/USD:5m:2020-01-13T12:55:00+00:00",
+     "XAU/USD:5m:2020-01-13T13:30:00+00:00",
+     "XAU/USD:5m:2020-01-13T13:30:00+00:00",
+     "XAU/USD:5m:2020-01-13T13:35:00+00:00",
+     "XAU/USD:5m:2020-01-13T13:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.442857",
+    "direction": -1,
+    "entry": "1556.9197",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1558.6014",
+    "t": "2020-01-22T18:25:00+00:00",
+    "target": "1554.3971",
+    "trace": [
+     "XAU/USD:5m:2020-01-22T17:40:00+00:00",
+     "XAU/USD:5m:2020-01-22T18:10:00+00:00",
+     "XAU/USD:5m:2020-01-22T18:10:00+00:00",
+     "XAU/USD:5m:2020-01-22T18:15:00+00:00",
+     "XAU/USD:5m:2020-01-22T18:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.723500",
+    "direction": -1,
+    "entry": "1571.1606",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1572.6145",
+    "t": "2020-01-29T12:10:00+00:00",
+    "target": "1568.9798",
+    "trace": [
+     "XAU/USD:5m:2020-01-29T11:15:00+00:00",
+     "XAU/USD:5m:2020-01-29T11:55:00+00:00",
+     "XAU/USD:5m:2020-01-29T11:55:00+00:00",
+     "XAU/USD:5m:2020-01-29T12:00:00+00:00",
+     "XAU/USD:5m:2020-01-29T12:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.615000",
+    "direction": 1,
+    "entry": "1571.8125",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1570.5048",
+    "t": "2020-01-29T12:35:00+00:00",
+    "target": "1573.7741",
+    "trace": [
+     "XAU/USD:5m:2020-01-29T11:30:00+00:00",
+     "XAU/USD:5m:2020-01-29T12:20:00+00:00",
+     "XAU/USD:5m:2020-01-29T12:20:00+00:00",
+     "XAU/USD:5m:2020-01-29T12:25:00+00:00",
+     "XAU/USD:5m:2020-01-29T12:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.883857",
+    "direction": -1,
+    "entry": "1563.8646",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1569.3276",
+    "t": "2020-02-07T07:15:00+00:00",
+    "target": "1555.6702",
+    "trace": [
+     "XAU/USD:5m:2020-02-06T14:40:00+00:00",
+     "XAU/USD:5m:2020-02-07T00:45:00+00:00",
+     "XAU/USD:5m:2020-02-07T01:00:00+00:00",
+     "XAU/USD:5m:2020-02-07T01:05:00+00:00",
+     "XAU/USD:5m:2020-02-07T07:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.101643",
+    "direction": 1,
+    "entry": "1652.5562",
+    "level_kind": "prior_swing",
+    "regime": "compression",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1646.5128",
+    "t": "2020-02-25T14:45:00+00:00",
+    "target": "1661.6213",
+    "trace": [
+     "XAU/USD:5m:2020-02-25T13:55:00+00:00",
+     "XAU/USD:5m:2020-02-25T14:30:00+00:00",
+     "XAU/USD:5m:2020-02-25T14:30:00+00:00",
+     "XAU/USD:5m:2020-02-25T14:35:00+00:00",
+     "XAU/USD:5m:2020-02-25T14:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.601929",
+    "direction": 1,
+    "entry": "1663.0242",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "bull_expansion",
+    "session": "asia",
+    "stop": "1658.1347",
+    "t": "2020-03-11T06:45:00+00:00",
+    "target": "1670.3584",
+    "trace": [
+     "XAU/USD:5m:2020-03-11T06:00:00+00:00",
+     "XAU/USD:5m:2020-03-11T06:30:00+00:00",
+     "XAU/USD:5m:2020-03-11T06:30:00+00:00",
+     "XAU/USD:5m:2020-03-11T06:35:00+00:00",
+     "XAU/USD:5m:2020-03-11T06:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.594214",
+    "direction": 1,
+    "entry": "1662.7934",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1659.2449",
+    "t": "2020-03-11T08:35:00+00:00",
+    "target": "1668.1163",
+    "trace": [
+     "XAU/USD:5m:2020-03-11T08:00:00+00:00",
+     "XAU/USD:5m:2020-03-11T08:20:00+00:00",
+     "XAU/USD:5m:2020-03-11T08:20:00+00:00",
+     "XAU/USD:5m:2020-03-11T08:25:00+00:00",
+     "XAU/USD:5m:2020-03-11T08:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "4.184143",
+    "direction": 1,
+    "entry": "1500.3424",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1492.7244",
+    "t": "2020-03-20T14:55:00+00:00",
+    "target": "1511.7695",
+    "trace": [
+     "XAU/USD:5m:2020-03-20T14:20:00+00:00",
+     "XAU/USD:5m:2020-03-20T14:40:00+00:00",
+     "XAU/USD:5m:2020-03-20T14:40:00+00:00",
+     "XAU/USD:5m:2020-03-20T14:45:00+00:00",
+     "XAU/USD:5m:2020-03-20T14:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.635643",
+    "direction": -1,
+    "entry": "1620.2244",
+    "level_kind": "prior_swing",
+    "regime": "compression",
+    "regime15": "compression",
+    "session": "new_york",
+    "stop": "1622.6423",
+    "t": "2020-03-30T17:40:00+00:00",
+    "target": "1616.5976",
+    "trace": [
+     "XAU/USD:5m:2020-03-30T17:00:00+00:00",
+     "XAU/USD:5m:2020-03-30T17:25:00+00:00",
+     "XAU/USD:5m:2020-03-30T17:25:00+00:00",
+     "XAU/USD:5m:2020-03-30T17:30:00+00:00",
+     "XAU/USD:5m:2020-03-30T17:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.377000",
+    "direction": 1,
+    "entry": "1646.2367",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "asia",
+    "stop": "1641.2674",
+    "t": "2020-04-08T03:40:00+00:00",
+    "target": "1653.6906",
+    "trace": [
+     "XAU/USD:5m:2020-04-07T13:35:00+00:00",
+     "XAU/USD:5m:2020-04-08T00:30:00+00:00",
+     "XAU/USD:5m:2020-04-08T00:30:00+00:00",
+     "XAU/USD:5m:2020-04-08T00:35:00+00:00",
+     "XAU/USD:5m:2020-04-08T03:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "3.246143",
+    "direction": 1,
+    "entry": "1716.4396",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1707.7971",
+    "t": "2020-04-15T13:05:00+00:00",
+    "target": "1729.4034",
+    "trace": [
+     "XAU/USD:5m:2020-04-14T06:30:00+00:00",
+     "XAU/USD:5m:2020-04-15T07:30:00+00:00",
+     "XAU/USD:5m:2020-04-15T07:30:00+00:00",
+     "XAU/USD:5m:2020-04-15T07:35:00+00:00",
+     "XAU/USD:5m:2020-04-15T13:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.953286",
+    "direction": 1,
+    "entry": "1716.3303",
+    "level_kind": "prior_swing",
+    "regime": "compression",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1713.4460",
+    "t": "2020-04-16T04:25:00+00:00",
+    "target": "1720.6568",
+    "trace": [
+     "XAU/USD:5m:2020-04-16T03:05:00+00:00",
+     "XAU/USD:5m:2020-04-16T04:10:00+00:00",
+     "XAU/USD:5m:2020-04-16T04:10:00+00:00",
+     "XAU/USD:5m:2020-04-16T04:15:00+00:00",
+     "XAU/USD:5m:2020-04-16T04:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.828714",
+    "direction": -1,
+    "entry": "1692.9101",
+    "level_kind": "prior_swing",
+    "regime": "compression",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1696.6703",
+    "t": "2020-04-21T09:05:00+00:00",
+    "target": "1687.2699",
+    "trace": [
+     "XAU/USD:5m:2020-04-21T08:20:00+00:00",
+     "XAU/USD:5m:2020-04-21T08:50:00+00:00",
+     "XAU/USD:5m:2020-04-21T08:50:00+00:00",
+     "XAU/USD:5m:2020-04-21T08:55:00+00:00",
+     "XAU/USD:5m:2020-04-21T09:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.983714",
+    "direction": -1,
+    "entry": "1721.6436",
+    "level_kind": "previous_day",
+    "regime": "compression",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1727.6576",
+    "t": "2020-04-27T04:55:00+00:00",
+    "target": "1712.6227",
+    "trace": [
+     "XAU/USD:5m:2020-04-26T23:55:00+00:00",
+     "XAU/USD:5m:2020-04-27T00:00:00+00:00",
+     "XAU/USD:5m:2020-04-27T00:00:00+00:00",
+     "XAU/USD:5m:2020-04-27T00:05:00+00:00",
+     "XAU/USD:5m:2020-04-27T04:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.840286",
+    "direction": 1,
+    "entry": "1697.3860",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1695.2850",
+    "t": "2020-05-07T15:05:00+00:00",
+    "target": "1700.5376",
+    "trace": [
+     "XAU/USD:5m:2020-05-07T14:20:00+00:00",
+     "XAU/USD:5m:2020-05-07T14:50:00+00:00",
+     "XAU/USD:5m:2020-05-07T14:50:00+00:00",
+     "XAU/USD:5m:2020-05-07T14:55:00+00:00",
+     "XAU/USD:5m:2020-05-07T15:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.301429",
+    "direction": -1,
+    "entry": "1704.6699",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1708.9192",
+    "t": "2020-05-11T13:55:00+00:00",
+    "target": "1698.2958",
+    "trace": [
+     "XAU/USD:5m:2020-05-11T12:55:00+00:00",
+     "XAU/USD:5m:2020-05-11T13:40:00+00:00",
+     "XAU/USD:5m:2020-05-11T13:40:00+00:00",
+     "XAU/USD:5m:2020-05-11T13:45:00+00:00",
+     "XAU/USD:5m:2020-05-11T13:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.634429",
+    "direction": 1,
+    "entry": "1702.2314",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "bear_trend",
+    "session": "new_york",
+    "stop": "1697.8488",
+    "t": "2020-05-12T20:00:00+00:00",
+    "target": "1708.8054",
+    "trace": [
+     "XAU/USD:5m:2020-05-12T12:35:00+00:00",
+     "XAU/USD:5m:2020-05-12T19:15:00+00:00",
+     "XAU/USD:5m:2020-05-12T19:15:00+00:00",
+     "XAU/USD:5m:2020-05-12T19:20:00+00:00",
+     "XAU/USD:5m:2020-05-12T19:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.884071",
+    "direction": 1,
+    "entry": "1736.8264",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1726.3414",
+    "t": "2020-05-19T09:25:00+00:00",
+    "target": "1752.5539",
+    "trace": [
+     "XAU/USD:5m:2020-05-18T15:25:00+00:00",
+     "XAU/USD:5m:2020-05-19T06:40:00+00:00",
+     "XAU/USD:5m:2020-05-19T06:40:00+00:00",
+     "XAU/USD:5m:2020-05-19T06:45:00+00:00",
+     "XAU/USD:5m:2020-05-19T09:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.963643",
+    "direction": -1,
+    "entry": "1734.5016",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1736.2085",
+    "t": "2020-05-22T19:15:00+00:00",
+    "target": "1731.9413",
+    "trace": [
+     "XAU/USD:5m:2020-05-22T18:40:00+00:00",
+     "XAU/USD:5m:2020-05-22T19:00:00+00:00",
+     "XAU/USD:5m:2020-05-22T19:00:00+00:00",
+     "XAU/USD:5m:2020-05-22T19:05:00+00:00",
+     "XAU/USD:5m:2020-05-22T19:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.390143",
+    "direction": -1,
+    "entry": "1726.9610",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1730.6865",
+    "t": "2020-06-18T00:55:00+00:00",
+    "target": "1721.3727",
+    "trace": [
+     "XAU/USD:5m:2020-06-17T19:50:00+00:00",
+     "XAU/USD:5m:2020-06-18T00:05:00+00:00",
+     "XAU/USD:5m:2020-06-18T00:05:00+00:00",
+     "XAU/USD:5m:2020-06-18T00:10:00+00:00",
+     "XAU/USD:5m:2020-06-18T00:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.655214",
+    "direction": 1,
+    "entry": "1768.5535",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1764.3977",
+    "t": "2020-06-30T12:40:00+00:00",
+    "target": "1774.7872",
+    "trace": [
+     "XAU/USD:5m:2020-06-29T12:35:00+00:00",
+     "XAU/USD:5m:2020-06-30T11:55:00+00:00",
+     "XAU/USD:5m:2020-06-30T11:55:00+00:00",
+     "XAU/USD:5m:2020-06-30T12:00:00+00:00",
+     "XAU/USD:5m:2020-06-30T12:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.495857",
+    "direction": -1,
+    "entry": "1774.4864",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1776.8304",
+    "t": "2020-07-06T01:20:00+00:00",
+    "target": "1770.9705",
+    "trace": [
+     "XAU/USD:5m:2020-07-05T23:45:00+00:00",
+     "XAU/USD:5m:2020-07-06T00:10:00+00:00",
+     "XAU/USD:5m:2020-07-06T00:20:00+00:00",
+     "XAU/USD:5m:2020-07-06T00:25:00+00:00",
+     "XAU/USD:5m:2020-07-06T01:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.278143",
+    "direction": -1,
+    "entry": "1806.8442",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "compression",
+    "session": "london_ny_overlap",
+    "stop": "1809.0457",
+    "t": "2020-07-16T14:50:00+00:00",
+    "target": "1803.5419",
+    "trace": [
+     "XAU/USD:5m:2020-07-16T14:05:00+00:00",
+     "XAU/USD:5m:2020-07-16T14:35:00+00:00",
+     "XAU/USD:5m:2020-07-16T14:35:00+00:00",
+     "XAU/USD:5m:2020-07-16T14:40:00+00:00",
+     "XAU/USD:5m:2020-07-16T14:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.853643",
+    "direction": 1,
+    "entry": "1968.8674",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1965.3740",
+    "t": "2020-08-03T11:05:00+00:00",
+    "target": "1974.1075",
+    "trace": [
+     "XAU/USD:5m:2020-08-03T10:25:00+00:00",
+     "XAU/USD:5m:2020-08-03T10:50:00+00:00",
+     "XAU/USD:5m:2020-08-03T10:50:00+00:00",
+     "XAU/USD:5m:2020-08-03T10:55:00+00:00",
+     "XAU/USD:5m:2020-08-03T11:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.072071",
+    "direction": 1,
+    "entry": "1969.4152",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1965.4122",
+    "t": "2020-08-03T13:20:00+00:00",
+    "target": "1975.4197",
+    "trace": [
+     "XAU/USD:5m:2020-08-03T12:45:00+00:00",
+     "XAU/USD:5m:2020-08-03T13:05:00+00:00",
+     "XAU/USD:5m:2020-08-03T13:05:00+00:00",
+     "XAU/USD:5m:2020-08-03T13:10:00+00:00",
+     "XAU/USD:5m:2020-08-03T13:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "4.227714",
+    "direction": -1,
+    "entry": "1942.0792",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1951.4482",
+    "t": "2020-08-13T14:55:00+00:00",
+    "target": "1928.0258",
+    "trace": [
+     "XAU/USD:5m:2020-08-12T08:20:00+00:00",
+     "XAU/USD:5m:2020-08-13T14:35:00+00:00",
+     "XAU/USD:5m:2020-08-13T14:35:00+00:00",
+     "XAU/USD:5m:2020-08-13T14:40:00+00:00",
+     "XAU/USD:5m:2020-08-13T14:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.242071",
+    "direction": -1,
+    "entry": "1946.1658",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1951.0403",
+    "t": "2020-08-14T09:40:00+00:00",
+    "target": "1938.8540",
+    "trace": [
+     "XAU/USD:5m:2020-08-14T08:50:00+00:00",
+     "XAU/USD:5m:2020-08-14T09:25:00+00:00",
+     "XAU/USD:5m:2020-08-14T09:25:00+00:00",
+     "XAU/USD:5m:2020-08-14T09:30:00+00:00",
+     "XAU/USD:5m:2020-08-14T09:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.559357",
+    "direction": 1,
+    "entry": "1971.7989",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1968.6881",
+    "t": "2020-09-01T18:30:00+00:00",
+    "target": "1976.4652",
+    "trace": [
+     "XAU/USD:5m:2020-09-01T17:50:00+00:00",
+     "XAU/USD:5m:2020-09-01T18:15:00+00:00",
+     "XAU/USD:5m:2020-09-01T18:15:00+00:00",
+     "XAU/USD:5m:2020-09-01T18:20:00+00:00",
+     "XAU/USD:5m:2020-09-01T18:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.619429",
+    "direction": -1,
+    "entry": "1929.5121",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1930.4569",
+    "t": "2020-09-09T04:30:00+00:00",
+    "target": "1928.0948",
+    "trace": [
+     "XAU/USD:5m:2020-09-09T03:55:00+00:00",
+     "XAU/USD:5m:2020-09-09T04:15:00+00:00",
+     "XAU/USD:5m:2020-09-09T04:15:00+00:00",
+     "XAU/USD:5m:2020-09-09T04:20:00+00:00",
+     "XAU/USD:5m:2020-09-09T04:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.366857",
+    "direction": 1,
+    "entry": "1944.0367",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1939.8210",
+    "t": "2020-09-14T11:30:00+00:00",
+    "target": "1950.3603",
+    "trace": [
+     "XAU/USD:5m:2020-09-14T10:35:00+00:00",
+     "XAU/USD:5m:2020-09-14T11:15:00+00:00",
+     "XAU/USD:5m:2020-09-14T11:15:00+00:00",
+     "XAU/USD:5m:2020-09-14T11:20:00+00:00",
+     "XAU/USD:5m:2020-09-14T11:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.990571",
+    "direction": -1,
+    "entry": "1872.7389",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1875.5186",
+    "t": "2020-09-25T07:45:00+00:00",
+    "target": "1868.5695",
+    "trace": [
+     "XAU/USD:5m:2020-09-25T07:00:00+00:00",
+     "XAU/USD:5m:2020-09-25T07:30:00+00:00",
+     "XAU/USD:5m:2020-09-25T07:30:00+00:00",
+     "XAU/USD:5m:2020-09-25T07:35:00+00:00",
+     "XAU/USD:5m:2020-09-25T07:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "3.421071",
+    "direction": -1,
+    "entry": "1885.8539",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1900.5692",
+    "t": "2020-09-30T14:45:00+00:00",
+    "target": "1863.7810",
+    "trace": [
+     "XAU/USD:5m:2020-09-29T23:25:00+00:00",
+     "XAU/USD:5m:2020-09-30T12:50:00+00:00",
+     "XAU/USD:5m:2020-09-30T12:50:00+00:00",
+     "XAU/USD:5m:2020-09-30T12:55:00+00:00",
+     "XAU/USD:5m:2020-09-30T14:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.565143",
+    "direction": 1,
+    "entry": "1899.5725",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1897.6002",
+    "t": "2020-10-05T01:20:00+00:00",
+    "target": "1902.5309",
+    "trace": [
+     "XAU/USD:5m:2020-10-04T22:40:00+00:00",
+     "XAU/USD:5m:2020-10-05T01:00:00+00:00",
+     "XAU/USD:5m:2020-10-05T01:05:00+00:00",
+     "XAU/USD:5m:2020-10-05T01:10:00+00:00",
+     "XAU/USD:5m:2020-10-05T01:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.014571",
+    "direction": -1,
+    "entry": "1891.9705",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "bull_trend",
+    "session": "london",
+    "stop": "1894.7762",
+    "t": "2020-10-08T11:10:00+00:00",
+    "target": "1887.7621",
+    "trace": [
+     "XAU/USD:5m:2020-10-08T10:35:00+00:00",
+     "XAU/USD:5m:2020-10-08T10:55:00+00:00",
+     "XAU/USD:5m:2020-10-08T10:55:00+00:00",
+     "XAU/USD:5m:2020-10-08T11:00:00+00:00",
+     "XAU/USD:5m:2020-10-08T11:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.971429",
+    "direction": 1,
+    "entry": "1891.8311",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1881.8543",
+    "t": "2020-10-08T18:40:00+00:00",
+    "target": "1906.7964",
+    "trace": [
+     "XAU/USD:5m:2020-10-08T14:30:00+00:00",
+     "XAU/USD:5m:2020-10-08T17:05:00+00:00",
+     "XAU/USD:5m:2020-10-08T17:10:00+00:00",
+     "XAU/USD:5m:2020-10-08T17:15:00+00:00",
+     "XAU/USD:5m:2020-10-08T18:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.955643",
+    "direction": -1,
+    "entry": "1876.2284",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1877.6453",
+    "t": "2020-11-12T21:30:00+00:00",
+    "target": "1874.1031",
+    "trace": [
+     "XAU/USD:5m:2020-11-12T19:55:00+00:00",
+     "XAU/USD:5m:2020-11-12T21:15:00+00:00",
+     "XAU/USD:5m:2020-11-12T21:15:00+00:00",
+     "XAU/USD:5m:2020-11-12T21:20:00+00:00",
+     "XAU/USD:5m:2020-11-12T21:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.825786",
+    "direction": -1,
+    "entry": "1885.8594",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1896.1459",
+    "t": "2020-11-16T20:25:00+00:00",
+    "target": "1870.4298",
+    "trace": [
+     "XAU/USD:5m:2020-11-16T09:20:00+00:00",
+     "XAU/USD:5m:2020-11-16T17:00:00+00:00",
+     "XAU/USD:5m:2020-11-16T17:05:00+00:00",
+     "XAU/USD:5m:2020-11-16T17:10:00+00:00",
+     "XAU/USD:5m:2020-11-16T20:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.163429",
+    "direction": 1,
+    "entry": "1886.2653",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1884.1645",
+    "t": "2020-11-17T06:20:00+00:00",
+    "target": "1889.4166",
+    "trace": [
+     "XAU/USD:5m:2020-11-17T05:30:00+00:00",
+     "XAU/USD:5m:2020-11-17T06:05:00+00:00",
+     "XAU/USD:5m:2020-11-17T06:05:00+00:00",
+     "XAU/USD:5m:2020-11-17T06:10:00+00:00",
+     "XAU/USD:5m:2020-11-17T06:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.659429",
+    "direction": 1,
+    "entry": "1816.2659",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1813.6821",
+    "t": "2020-11-26T08:45:00+00:00",
+    "target": "1820.1417",
+    "trace": [
+     "XAU/USD:5m:2020-11-26T08:00:00+00:00",
+     "XAU/USD:5m:2020-11-26T08:30:00+00:00",
+     "XAU/USD:5m:2020-11-26T08:30:00+00:00",
+     "XAU/USD:5m:2020-11-26T08:35:00+00:00",
+     "XAU/USD:5m:2020-11-26T08:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.044000",
+    "direction": -1,
+    "entry": "1785.7366",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1788.5266",
+    "t": "2020-12-01T06:15:00+00:00",
+    "target": "1781.5516",
+    "trace": [
+     "XAU/USD:5m:2020-11-30T00:15:00+00:00",
+     "XAU/USD:5m:2020-12-01T05:55:00+00:00",
+     "XAU/USD:5m:2020-12-01T05:55:00+00:00",
+     "XAU/USD:5m:2020-12-01T06:00:00+00:00",
+     "XAU/USD:5m:2020-12-01T06:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "3.496571",
+    "direction": -1,
+    "entry": "1879.1923",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1884.9145",
+    "t": "2020-12-21T12:20:00+00:00",
+    "target": "1870.6091",
+    "trace": [
+     "XAU/USD:5m:2020-12-21T11:45:00+00:00",
+     "XAU/USD:5m:2020-12-21T12:05:00+00:00",
+     "XAU/USD:5m:2020-12-21T12:05:00+00:00",
+     "XAU/USD:5m:2020-12-21T12:10:00+00:00",
+     "XAU/USD:5m:2020-12-21T12:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.322786",
+    "direction": 1,
+    "entry": "1870.3413",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1856.7836",
+    "t": "2020-12-23T14:20:00+00:00",
+    "target": "1890.6778",
+    "trace": [
+     "XAU/USD:5m:2020-12-22T20:55:00+00:00",
+     "XAU/USD:5m:2020-12-23T12:10:00+00:00",
+     "XAU/USD:5m:2020-12-23T12:10:00+00:00",
+     "XAU/USD:5m:2020-12-23T12:15:00+00:00",
+     "XAU/USD:5m:2020-12-23T14:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.810786",
+    "direction": 1,
+    "entry": "1880.7941",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1877.8804",
+    "t": "2020-12-28T16:30:00+00:00",
+    "target": "1885.1646",
+    "trace": [
+     "XAU/USD:5m:2020-12-28T15:55:00+00:00",
+     "XAU/USD:5m:2020-12-28T16:15:00+00:00",
+     "XAU/USD:5m:2020-12-28T16:15:00+00:00",
+     "XAU/USD:5m:2020-12-28T16:20:00+00:00",
+     "XAU/USD:5m:2020-12-28T16:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.892929",
+    "direction": 1,
+    "entry": "1878.9523",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1876.5911",
+    "t": "2020-12-29T19:35:00+00:00",
+    "target": "1882.4941",
+    "trace": [
+     "XAU/USD:5m:2020-12-29T18:50:00+00:00",
+     "XAU/USD:5m:2020-12-29T19:20:00+00:00",
+     "XAU/USD:5m:2020-12-29T19:20:00+00:00",
+     "XAU/USD:5m:2020-12-29T19:25:00+00:00",
+     "XAU/USD:5m:2020-12-29T19:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.755000",
+    "direction": 1,
+    "entry": "1856.7515",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1854.1348",
+    "t": "2021-01-13T08:45:00+00:00",
+    "target": "1860.6766",
+    "trace": [
+     "XAU/USD:5m:2021-01-13T08:05:00+00:00",
+     "XAU/USD:5m:2021-01-13T08:30:00+00:00",
+     "XAU/USD:5m:2021-01-13T08:30:00+00:00",
+     "XAU/USD:5m:2021-01-13T08:35:00+00:00",
+     "XAU/USD:5m:2021-01-13T08:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.792000",
+    "direction": -1,
+    "entry": "1837.5668",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1839.4788",
+    "t": "2021-01-18T17:20:00+00:00",
+    "target": "1834.6988",
+    "trace": [
+     "XAU/USD:5m:2021-01-18T16:20:00+00:00",
+     "XAU/USD:5m:2021-01-18T16:30:00+00:00",
+     "XAU/USD:5m:2021-01-18T16:30:00+00:00",
+     "XAU/USD:5m:2021-01-18T16:35:00+00:00",
+     "XAU/USD:5m:2021-01-18T17:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.081857",
+    "direction": 1,
+    "entry": "1861.2282",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1857.1527",
+    "t": "2021-01-22T08:00:00+00:00",
+    "target": "1867.3414",
+    "trace": [
+     "XAU/USD:5m:2021-01-21T14:00:00+00:00",
+     "XAU/USD:5m:2021-01-22T06:15:00+00:00",
+     "XAU/USD:5m:2021-01-22T06:20:00+00:00",
+     "XAU/USD:5m:2021-01-22T06:25:00+00:00",
+     "XAU/USD:5m:2021-01-22T07:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.089643",
+    "direction": 1,
+    "entry": "1813.7740",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1811.6816",
+    "t": "2021-02-08T10:45:00+00:00",
+    "target": "1816.9126",
+    "trace": [
+     "XAU/USD:5m:2021-02-08T09:55:00+00:00",
+     "XAU/USD:5m:2021-02-08T10:30:00+00:00",
+     "XAU/USD:5m:2021-02-08T10:30:00+00:00",
+     "XAU/USD:5m:2021-02-08T10:35:00+00:00",
+     "XAU/USD:5m:2021-02-08T10:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.986071",
+    "direction": 1,
+    "entry": "1839.6836",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1833.8381",
+    "t": "2021-02-11T15:50:00+00:00",
+    "target": "1848.4519",
+    "trace": [
+     "XAU/USD:5m:2021-02-10T16:20:00+00:00",
+     "XAU/USD:5m:2021-02-11T03:20:00+00:00",
+     "XAU/USD:5m:2021-02-11T03:20:00+00:00",
+     "XAU/USD:5m:2021-02-11T03:25:00+00:00",
+     "XAU/USD:5m:2021-02-11T15:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.901357",
+    "direction": -1,
+    "entry": "1735.4629",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1738.7612",
+    "t": "2021-03-02T17:55:00+00:00",
+    "target": "1730.5154",
+    "trace": [
+     "XAU/USD:5m:2021-03-02T13:05:00+00:00",
+     "XAU/USD:5m:2021-03-02T17:35:00+00:00",
+     "XAU/USD:5m:2021-03-02T17:35:00+00:00",
+     "XAU/USD:5m:2021-03-02T17:40:00+00:00",
+     "XAU/USD:5m:2021-03-02T17:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.886643",
+    "direction": -1,
+    "entry": "1735.8413",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1738.8690",
+    "t": "2021-03-02T18:45:00+00:00",
+    "target": "1731.2998",
+    "trace": [
+     "XAU/USD:5m:2021-03-02T17:55:00+00:00",
+     "XAU/USD:5m:2021-03-02T18:30:00+00:00",
+     "XAU/USD:5m:2021-03-02T18:30:00+00:00",
+     "XAU/USD:5m:2021-03-02T18:35:00+00:00",
+     "XAU/USD:5m:2021-03-02T18:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.953429",
+    "direction": 1,
+    "entry": "1731.1523",
+    "level_kind": "prior_swing",
+    "regime": "compression",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1727.6520",
+    "t": "2021-03-17T13:45:00+00:00",
+    "target": "1736.4029",
+    "trace": [
+     "XAU/USD:5m:2021-03-17T13:10:00+00:00",
+     "XAU/USD:5m:2021-03-17T13:30:00+00:00",
+     "XAU/USD:5m:2021-03-17T13:30:00+00:00",
+     "XAU/USD:5m:2021-03-17T13:35:00+00:00",
+     "XAU/USD:5m:2021-03-17T13:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.766429",
+    "direction": 1,
+    "entry": "1735.7666",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1732.9050",
+    "t": "2021-03-19T13:55:00+00:00",
+    "target": "1740.0591",
+    "trace": [
+     "XAU/USD:5m:2021-03-19T13:00:00+00:00",
+     "XAU/USD:5m:2021-03-19T13:40:00+00:00",
+     "XAU/USD:5m:2021-03-19T13:40:00+00:00",
+     "XAU/USD:5m:2021-03-19T13:45:00+00:00",
+     "XAU/USD:5m:2021-03-19T13:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.111643",
+    "direction": 1,
+    "entry": "1734.0392",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1723.7273",
+    "t": "2021-03-24T02:50:00+00:00",
+    "target": "1749.5070",
+    "trace": [
+     "XAU/USD:5m:2021-03-23T17:40:00+00:00",
+     "XAU/USD:5m:2021-03-24T01:00:00+00:00",
+     "XAU/USD:5m:2021-03-24T01:00:00+00:00",
+     "XAU/USD:5m:2021-03-24T01:05:00+00:00",
+     "XAU/USD:5m:2021-03-24T02:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.037571",
+    "direction": -1,
+    "entry": "1733.4812",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1739.3316",
+    "t": "2021-03-25T06:35:00+00:00",
+    "target": "1724.7057",
+    "trace": [
+     "XAU/USD:5m:2021-03-24T16:10:00+00:00",
+     "XAU/USD:5m:2021-03-25T03:15:00+00:00",
+     "XAU/USD:5m:2021-03-25T03:15:00+00:00",
+     "XAU/USD:5m:2021-03-25T03:20:00+00:00",
+     "XAU/USD:5m:2021-03-25T06:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.563714",
+    "direction": -1,
+    "entry": "1696.2036",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1699.7246",
+    "t": "2021-03-31T14:35:00+00:00",
+    "target": "1690.9222",
+    "trace": [
+     "XAU/USD:5m:2021-03-31T13:55:00+00:00",
+     "XAU/USD:5m:2021-03-31T14:20:00+00:00",
+     "XAU/USD:5m:2021-03-31T14:20:00+00:00",
+     "XAU/USD:5m:2021-03-31T14:25:00+00:00",
+     "XAU/USD:5m:2021-03-31T14:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.183286",
+    "direction": -1,
+    "entry": "1735.2987",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1737.9515",
+    "t": "2021-04-08T02:05:00+00:00",
+    "target": "1731.3194",
+    "trace": [
+     "XAU/USD:5m:2021-04-08T00:40:00+00:00",
+     "XAU/USD:5m:2021-04-08T01:50:00+00:00",
+     "XAU/USD:5m:2021-04-08T01:50:00+00:00",
+     "XAU/USD:5m:2021-04-08T01:55:00+00:00",
+     "XAU/USD:5m:2021-04-08T02:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.164929",
+    "direction": 1,
+    "entry": "1787.2515",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1784.4753",
+    "t": "2021-04-23T13:50:00+00:00",
+    "target": "1791.4158",
+    "trace": [
+     "XAU/USD:5m:2021-04-23T11:10:00+00:00",
+     "XAU/USD:5m:2021-04-23T13:35:00+00:00",
+     "XAU/USD:5m:2021-04-23T13:35:00+00:00",
+     "XAU/USD:5m:2021-04-23T13:40:00+00:00",
+     "XAU/USD:5m:2021-04-23T13:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.571214",
+    "direction": -1,
+    "entry": "1780.6889",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1784.2817",
+    "t": "2021-04-27T05:15:00+00:00",
+    "target": "1775.2997",
+    "trace": [
+     "XAU/USD:5m:2021-04-26T05:35:00+00:00",
+     "XAU/USD:5m:2021-04-27T01:00:00+00:00",
+     "XAU/USD:5m:2021-04-27T01:00:00+00:00",
+     "XAU/USD:5m:2021-04-27T01:05:00+00:00",
+     "XAU/USD:5m:2021-04-27T05:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.393286",
+    "direction": -1,
+    "entry": "1773.4467",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "new_york",
+    "stop": "1776.5550",
+    "t": "2021-04-28T18:15:00+00:00",
+    "target": "1768.7842",
+    "trace": [
+     "XAU/USD:5m:2021-04-28T16:50:00+00:00",
+     "XAU/USD:5m:2021-04-28T18:00:00+00:00",
+     "XAU/USD:5m:2021-04-28T18:00:00+00:00",
+     "XAU/USD:5m:2021-04-28T18:05:00+00:00",
+     "XAU/USD:5m:2021-04-28T18:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.805857",
+    "direction": -1,
+    "entry": "1774.5614",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1777.0789",
+    "t": "2021-04-28T18:35:00+00:00",
+    "target": "1770.7852",
+    "trace": [
+     "XAU/USD:5m:2021-04-28T18:00:00+00:00",
+     "XAU/USD:5m:2021-04-28T18:20:00+00:00",
+     "XAU/USD:5m:2021-04-28T18:20:00+00:00",
+     "XAU/USD:5m:2021-04-28T18:25:00+00:00",
+     "XAU/USD:5m:2021-04-28T18:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.485071",
+    "direction": 1,
+    "entry": "1784.3035",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "bull_expansion",
+    "session": "london_ny_overlap",
+    "stop": "1780.6092",
+    "t": "2021-05-04T12:05:00+00:00",
+    "target": "1789.8449",
+    "trace": [
+     "XAU/USD:5m:2021-05-04T11:30:00+00:00",
+     "XAU/USD:5m:2021-05-04T11:50:00+00:00",
+     "XAU/USD:5m:2021-05-04T11:50:00+00:00",
+     "XAU/USD:5m:2021-05-04T11:55:00+00:00",
+     "XAU/USD:5m:2021-05-04T12:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.534571",
+    "direction": -1,
+    "entry": "1782.1015",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1783.4802",
+    "t": "2021-05-05T04:20:00+00:00",
+    "target": "1780.0336",
+    "trace": [
+     "XAU/USD:5m:2021-05-05T02:45:00+00:00",
+     "XAU/USD:5m:2021-05-05T03:40:00+00:00",
+     "XAU/USD:5m:2021-05-05T03:55:00+00:00",
+     "XAU/USD:5m:2021-05-05T04:00:00+00:00",
+     "XAU/USD:5m:2021-05-05T04:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.186143",
+    "direction": 1,
+    "entry": "1780.9016",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1770.1161",
+    "t": "2021-05-05T13:45:00+00:00",
+    "target": "1797.0799",
+    "trace": [
+     "XAU/USD:5m:2021-05-04T16:00:00+00:00",
+     "XAU/USD:5m:2021-05-05T12:30:00+00:00",
+     "XAU/USD:5m:2021-05-05T12:30:00+00:00",
+     "XAU/USD:5m:2021-05-05T12:35:00+00:00",
+     "XAU/USD:5m:2021-05-05T13:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "3.672500",
+    "direction": -1,
+    "entry": "1833.1878",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1844.2669",
+    "t": "2021-05-12T14:00:00+00:00",
+    "target": "1816.5691",
+    "trace": [
+     "XAU/USD:5m:2021-05-11T11:20:00+00:00",
+     "XAU/USD:5m:2021-05-12T13:00:00+00:00",
+     "XAU/USD:5m:2021-05-12T13:05:00+00:00",
+     "XAU/USD:5m:2021-05-12T13:10:00+00:00",
+     "XAU/USD:5m:2021-05-12T13:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.518286",
+    "direction": 1,
+    "entry": "1874.5118",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1869.9623",
+    "t": "2021-05-21T16:30:00+00:00",
+    "target": "1881.3362",
+    "trace": [
+     "XAU/USD:5m:2021-05-21T14:45:00+00:00",
+     "XAU/USD:5m:2021-05-21T16:15:00+00:00",
+     "XAU/USD:5m:2021-05-21T16:15:00+00:00",
+     "XAU/USD:5m:2021-05-21T16:20:00+00:00",
+     "XAU/USD:5m:2021-05-21T16:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.392357",
+    "direction": 1,
+    "entry": "1896.5842",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1889.2311",
+    "t": "2021-05-27T12:40:00+00:00",
+    "target": "1907.6139",
+    "trace": [
+     "XAU/USD:5m:2021-05-26T17:50:00+00:00",
+     "XAU/USD:5m:2021-05-27T12:20:00+00:00",
+     "XAU/USD:5m:2021-05-27T12:20:00+00:00",
+     "XAU/USD:5m:2021-05-27T12:25:00+00:00",
+     "XAU/USD:5m:2021-05-27T12:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.755929",
+    "direction": -1,
+    "entry": "1891.2494",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1893.4184",
+    "t": "2021-06-09T17:45:00+00:00",
+    "target": "1887.9959",
+    "trace": [
+     "XAU/USD:5m:2021-06-09T17:00:00+00:00",
+     "XAU/USD:5m:2021-06-09T17:30:00+00:00",
+     "XAU/USD:5m:2021-06-09T17:30:00+00:00",
+     "XAU/USD:5m:2021-06-09T17:35:00+00:00",
+     "XAU/USD:5m:2021-06-09T17:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.628857",
+    "direction": 1,
+    "entry": "1782.0479",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1780.9857",
+    "t": "2021-06-23T04:30:00+00:00",
+    "target": "1783.6412",
+    "trace": [
+     "XAU/USD:5m:2021-06-23T03:50:00+00:00",
+     "XAU/USD:5m:2021-06-23T04:15:00+00:00",
+     "XAU/USD:5m:2021-06-23T04:15:00+00:00",
+     "XAU/USD:5m:2021-06-23T04:20:00+00:00",
+     "XAU/USD:5m:2021-06-23T04:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.100429",
+    "direction": 1,
+    "entry": "1781.4750",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1772.7099",
+    "t": "2021-06-24T09:20:00+00:00",
+    "target": "1794.6227",
+    "trace": [
+     "XAU/USD:5m:2021-06-23T19:35:00+00:00",
+     "XAU/USD:5m:2021-06-24T04:30:00+00:00",
+     "XAU/USD:5m:2021-06-24T04:30:00+00:00",
+     "XAU/USD:5m:2021-06-24T04:35:00+00:00",
+     "XAU/USD:5m:2021-06-24T09:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "3.012643",
+    "direction": -1,
+    "entry": "1807.8487",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1817.7119",
+    "t": "2021-07-13T12:55:00+00:00",
+    "target": "1793.0540",
+    "trace": [
+     "XAU/USD:5m:2021-07-13T12:20:00+00:00",
+     "XAU/USD:5m:2021-07-13T12:40:00+00:00",
+     "XAU/USD:5m:2021-07-13T12:40:00+00:00",
+     "XAU/USD:5m:2021-07-13T12:45:00+00:00",
+     "XAU/USD:5m:2021-07-13T12:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.325929",
+    "direction": 1,
+    "entry": "1803.4326",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1792.4861",
+    "t": "2021-07-22T13:15:00+00:00",
+    "target": "1819.8523",
+    "trace": [
+     "XAU/USD:5m:2021-07-21T12:45:00+00:00",
+     "XAU/USD:5m:2021-07-22T08:35:00+00:00",
+     "XAU/USD:5m:2021-07-22T08:40:00+00:00",
+     "XAU/USD:5m:2021-07-22T08:45:00+00:00",
+     "XAU/USD:5m:2021-07-22T13:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.773000",
+    "direction": -1,
+    "entry": "1803.2077",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1810.6360",
+    "t": "2021-07-23T13:05:00+00:00",
+    "target": "1792.0653",
+    "trace": [
+     "XAU/USD:5m:2021-07-22T23:10:00+00:00",
+     "XAU/USD:5m:2021-07-23T07:55:00+00:00",
+     "XAU/USD:5m:2021-07-23T08:00:00+00:00",
+     "XAU/USD:5m:2021-07-23T08:05:00+00:00",
+     "XAU/USD:5m:2021-07-23T13:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.829643",
+    "direction": 1,
+    "entry": "1804.5980",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1799.1156",
+    "t": "2021-07-26T13:45:00+00:00",
+    "target": "1812.8216",
+    "trace": [
+     "XAU/USD:5m:2021-07-26T13:05:00+00:00",
+     "XAU/USD:5m:2021-07-26T13:30:00+00:00",
+     "XAU/USD:5m:2021-07-26T13:30:00+00:00",
+     "XAU/USD:5m:2021-07-26T13:35:00+00:00",
+     "XAU/USD:5m:2021-07-26T13:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "3.077929",
+    "direction": 1,
+    "entry": "1800.6578",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "new_york",
+    "stop": "1792.3333",
+    "t": "2021-07-28T18:55:00+00:00",
+    "target": "1813.1445",
+    "trace": [
+     "XAU/USD:5m:2021-07-28T14:00:00+00:00",
+     "XAU/USD:5m:2021-07-28T18:00:00+00:00",
+     "XAU/USD:5m:2021-07-28T18:00:00+00:00",
+     "XAU/USD:5m:2021-07-28T18:05:00+00:00",
+     "XAU/USD:5m:2021-07-28T18:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.745000",
+    "direction": -1,
+    "entry": "1812.4615",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1815.3268",
+    "t": "2021-08-03T14:05:00+00:00",
+    "target": "1808.1636",
+    "trace": [
+     "XAU/USD:5m:2021-08-03T12:55:00+00:00",
+     "XAU/USD:5m:2021-08-03T13:50:00+00:00",
+     "XAU/USD:5m:2021-08-03T13:50:00+00:00",
+     "XAU/USD:5m:2021-08-03T13:55:00+00:00",
+     "XAU/USD:5m:2021-08-03T14:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.779857",
+    "direction": -1,
+    "entry": "1813.3580",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "bull_trend",
+    "session": "london",
+    "stop": "1815.3720",
+    "t": "2021-08-04T10:15:00+00:00",
+    "target": "1810.3371",
+    "trace": [
+     "XAU/USD:5m:2021-08-03T13:50:00+00:00",
+     "XAU/USD:5m:2021-08-04T07:15:00+00:00",
+     "XAU/USD:5m:2021-08-04T07:15:00+00:00",
+     "XAU/USD:5m:2021-08-04T07:20:00+00:00",
+     "XAU/USD:5m:2021-08-04T10:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.006357",
+    "direction": -1,
+    "entry": "1736.8444",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1738.7170",
+    "t": "2021-08-11T11:15:00+00:00",
+    "target": "1734.0355",
+    "trace": [
+     "XAU/USD:5m:2021-08-10T06:50:00+00:00",
+     "XAU/USD:5m:2021-08-11T10:55:00+00:00",
+     "XAU/USD:5m:2021-08-11T10:55:00+00:00",
+     "XAU/USD:5m:2021-08-11T11:00:00+00:00",
+     "XAU/USD:5m:2021-08-11T11:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "4.419929",
+    "direction": 1,
+    "entry": "1802.9370",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "bull_expansion",
+    "session": "london_ny_overlap",
+    "stop": "1784.2970",
+    "t": "2021-08-27T14:15:00+00:00",
+    "target": "1830.8970",
+    "trace": [
+     "XAU/USD:5m:2021-08-27T13:35:00+00:00",
+     "XAU/USD:5m:2021-08-27T14:00:00+00:00",
+     "XAU/USD:5m:2021-08-27T14:00:00+00:00",
+     "XAU/USD:5m:2021-08-27T14:05:00+00:00",
+     "XAU/USD:5m:2021-08-27T14:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.953643",
+    "direction": -1,
+    "entry": "1809.3896",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1819.6880",
+    "t": "2021-08-31T14:20:00+00:00",
+    "target": "1793.9420",
+    "trace": [
+     "XAU/USD:5m:2021-08-30T05:30:00+00:00",
+     "XAU/USD:5m:2021-08-31T06:30:00+00:00",
+     "XAU/USD:5m:2021-08-31T06:35:00+00:00",
+     "XAU/USD:5m:2021-08-31T06:40:00+00:00",
+     "XAU/USD:5m:2021-08-31T14:15:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.662929",
+    "direction": -1,
+    "entry": "1811.9237",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1813.2294",
+    "t": "2021-09-03T08:50:00+00:00",
+    "target": "1809.9651",
+    "trace": [
+     "XAU/USD:5m:2021-09-03T08:10:00+00:00",
+     "XAU/USD:5m:2021-09-03T08:35:00+00:00",
+     "XAU/USD:5m:2021-09-03T08:35:00+00:00",
+     "XAU/USD:5m:2021-09-03T08:40:00+00:00",
+     "XAU/USD:5m:2021-09-03T08:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.308857",
+    "direction": -1,
+    "entry": "1753.9891",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1765.9513",
+    "t": "2021-10-04T08:25:00+00:00",
+    "target": "1736.0458",
+    "trace": [
+     "XAU/USD:5m:2021-10-03T22:30:00+00:00",
+     "XAU/USD:5m:2021-10-04T00:45:00+00:00",
+     "XAU/USD:5m:2021-10-04T00:45:00+00:00",
+     "XAU/USD:5m:2021-10-04T00:50:00+00:00",
+     "XAU/USD:5m:2021-10-04T08:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.023143",
+    "direction": 1,
+    "entry": "1758.2523",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1755.2065",
+    "t": "2021-10-11T01:15:00+00:00",
+    "target": "1762.8210",
+    "trace": [
+     "XAU/USD:5m:2021-10-11T00:40:00+00:00",
+     "XAU/USD:5m:2021-10-11T01:00:00+00:00",
+     "XAU/USD:5m:2021-10-11T01:00:00+00:00",
+     "XAU/USD:5m:2021-10-11T01:05:00+00:00",
+     "XAU/USD:5m:2021-10-11T01:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.816357",
+    "direction": -1,
+    "entry": "1756.5834",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1759.4775",
+    "t": "2021-10-11T13:50:00+00:00",
+    "target": "1752.2422",
+    "trace": [
+     "XAU/USD:5m:2021-10-11T12:15:00+00:00",
+     "XAU/USD:5m:2021-10-11T13:35:00+00:00",
+     "XAU/USD:5m:2021-10-11T13:35:00+00:00",
+     "XAU/USD:5m:2021-10-11T13:40:00+00:00",
+     "XAU/USD:5m:2021-10-11T13:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.821143",
+    "direction": 1,
+    "entry": "1758.6821",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1749.9718",
+    "t": "2021-10-11T14:10:00+00:00",
+    "target": "1771.7475",
+    "trace": [
+     "XAU/USD:5m:2021-10-10T22:30:00+00:00",
+     "XAU/USD:5m:2021-10-11T13:00:00+00:00",
+     "XAU/USD:5m:2021-10-11T13:00:00+00:00",
+     "XAU/USD:5m:2021-10-11T13:05:00+00:00",
+     "XAU/USD:5m:2021-10-11T14:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.380286",
+    "direction": 1,
+    "entry": "1788.6680",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "bear_expansion",
+    "session": "london",
+    "stop": "1785.3530",
+    "t": "2021-10-15T08:10:00+00:00",
+    "target": "1793.6406",
+    "trace": [
+     "XAU/USD:5m:2021-10-14T02:50:00+00:00",
+     "XAU/USD:5m:2021-10-15T07:50:00+00:00",
+     "XAU/USD:5m:2021-10-15T07:50:00+00:00",
+     "XAU/USD:5m:2021-10-15T07:55:00+00:00",
+     "XAU/USD:5m:2021-10-15T08:05:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.681000",
+    "direction": -1,
+    "entry": "1791.6119",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "compression",
+    "session": "london_ny_overlap",
+    "stop": "1793.7872",
+    "t": "2021-11-02T13:55:00+00:00",
+    "target": "1788.3490",
+    "trace": [
+     "XAU/USD:5m:2021-11-02T12:45:00+00:00",
+     "XAU/USD:5m:2021-11-02T13:40:00+00:00",
+     "XAU/USD:5m:2021-11-02T13:40:00+00:00",
+     "XAU/USD:5m:2021-11-02T13:45:00+00:00",
+     "XAU/USD:5m:2021-11-02T13:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.273286",
+    "direction": -1,
+    "entry": "1860.4477",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1863.2210",
+    "t": "2021-11-19T12:15:00+00:00",
+    "target": "1856.2877",
+    "trace": [
+     "XAU/USD:5m:2021-11-19T10:50:00+00:00",
+     "XAU/USD:5m:2021-11-19T12:00:00+00:00",
+     "XAU/USD:5m:2021-11-19T12:00:00+00:00",
+     "XAU/USD:5m:2021-11-19T12:05:00+00:00",
+     "XAU/USD:5m:2021-11-19T12:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.339071",
+    "direction": -1,
+    "entry": "1860.1561",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1864.2559",
+    "t": "2021-11-19T13:00:00+00:00",
+    "target": "1854.0064",
+    "trace": [
+     "XAU/USD:5m:2021-11-19T12:00:00+00:00",
+     "XAU/USD:5m:2021-11-19T12:45:00+00:00",
+     "XAU/USD:5m:2021-11-19T12:45:00+00:00",
+     "XAU/USD:5m:2021-11-19T12:50:00+00:00",
+     "XAU/USD:5m:2021-11-19T12:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.045500",
+    "direction": -1,
+    "entry": "1785.0204",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1788.8628",
+    "t": "2021-12-01T12:00:00+00:00",
+    "target": "1779.2569",
+    "trace": [
+     "XAU/USD:5m:2021-12-01T11:00:00+00:00",
+     "XAU/USD:5m:2021-12-01T11:45:00+00:00",
+     "XAU/USD:5m:2021-12-01T11:45:00+00:00",
+     "XAU/USD:5m:2021-12-01T11:50:00+00:00",
+     "XAU/USD:5m:2021-12-01T11:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.400429",
+    "direction": 1,
+    "entry": "1780.0050",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1777.6599",
+    "t": "2021-12-06T10:00:00+00:00",
+    "target": "1783.5227",
+    "trace": [
+     "XAU/USD:5m:2021-12-06T09:05:00+00:00",
+     "XAU/USD:5m:2021-12-06T09:45:00+00:00",
+     "XAU/USD:5m:2021-12-06T09:45:00+00:00",
+     "XAU/USD:5m:2021-12-06T09:50:00+00:00",
+     "XAU/USD:5m:2021-12-06T09:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.805429",
+    "direction": 1,
+    "entry": "1778.3005",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1775.4942",
+    "t": "2021-12-06T14:55:00+00:00",
+    "target": "1782.5101",
+    "trace": [
+     "XAU/USD:5m:2021-12-06T13:20:00+00:00",
+     "XAU/USD:5m:2021-12-06T14:40:00+00:00",
+     "XAU/USD:5m:2021-12-06T14:40:00+00:00",
+     "XAU/USD:5m:2021-12-06T14:45:00+00:00",
+     "XAU/USD:5m:2021-12-06T14:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.570857",
+    "direction": -1,
+    "entry": "1778.8629",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1779.8506",
+    "t": "2021-12-06T21:05:00+00:00",
+    "target": "1777.3813",
+    "trace": [
+     "XAU/USD:5m:2021-12-06T20:25:00+00:00",
+     "XAU/USD:5m:2021-12-06T20:45:00+00:00",
+     "XAU/USD:5m:2021-12-06T20:50:00+00:00",
+     "XAU/USD:5m:2021-12-06T20:55:00+00:00",
+     "XAU/USD:5m:2021-12-06T21:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.090500",
+    "direction": -1,
+    "entry": "1778.5010",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1782.1336",
+    "t": "2021-12-07T14:50:00+00:00",
+    "target": "1773.0520",
+    "trace": [
+     "XAU/USD:5m:2021-12-07T14:15:00+00:00",
+     "XAU/USD:5m:2021-12-07T14:35:00+00:00",
+     "XAU/USD:5m:2021-12-07T14:35:00+00:00",
+     "XAU/USD:5m:2021-12-07T14:40:00+00:00",
+     "XAU/USD:5m:2021-12-07T14:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.701643",
+    "direction": 1,
+    "entry": "1783.7302",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1782.5048",
+    "t": "2021-12-09T01:25:00+00:00",
+    "target": "1785.5683",
+    "trace": [
+     "XAU/USD:5m:2021-12-09T00:00:00+00:00",
+     "XAU/USD:5m:2021-12-09T01:10:00+00:00",
+     "XAU/USD:5m:2021-12-09T01:10:00+00:00",
+     "XAU/USD:5m:2021-12-09T01:15:00+00:00",
+     "XAU/USD:5m:2021-12-09T01:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "3.081643",
+    "direction": -1,
+    "entry": "1779.9518",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1789.9962",
+    "t": "2021-12-10T14:50:00+00:00",
+    "target": "1764.8852",
+    "trace": [
+     "XAU/USD:5m:2021-12-09T08:10:00+00:00",
+     "XAU/USD:5m:2021-12-10T14:00:00+00:00",
+     "XAU/USD:5m:2021-12-10T14:00:00+00:00",
+     "XAU/USD:5m:2021-12-10T14:05:00+00:00",
+     "XAU/USD:5m:2021-12-10T14:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.887571",
+    "direction": 1,
+    "entry": "1796.5438",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1792.9219",
+    "t": "2022-01-31T16:00:00+00:00",
+    "target": "1801.9766",
+    "trace": [
+     "XAU/USD:5m:2022-01-31T15:05:00+00:00",
+     "XAU/USD:5m:2022-01-31T15:45:00+00:00",
+     "XAU/USD:5m:2022-01-31T15:45:00+00:00",
+     "XAU/USD:5m:2022-01-31T15:50:00+00:00",
+     "XAU/USD:5m:2022-01-31T15:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.024429",
+    "direction": 1,
+    "entry": "1796.2924",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1794.7563",
+    "t": "2022-01-31T17:50:00+00:00",
+    "target": "1798.5966",
+    "trace": [
+     "XAU/USD:5m:2022-01-31T16:25:00+00:00",
+     "XAU/USD:5m:2022-01-31T17:35:00+00:00",
+     "XAU/USD:5m:2022-01-31T17:35:00+00:00",
+     "XAU/USD:5m:2022-01-31T17:40:00+00:00",
+     "XAU/USD:5m:2022-01-31T17:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.463357",
+    "direction": 1,
+    "entry": "1797.6263",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1796.6005",
+    "t": "2022-02-01T01:15:00+00:00",
+    "target": "1799.1651",
+    "trace": [
+     "XAU/USD:5m:2022-02-01T00:35:00+00:00",
+     "XAU/USD:5m:2022-02-01T00:55:00+00:00",
+     "XAU/USD:5m:2022-02-01T00:55:00+00:00",
+     "XAU/USD:5m:2022-02-01T01:00:00+00:00",
+     "XAU/USD:5m:2022-02-01T01:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.720000",
+    "direction": 1,
+    "entry": "1828.8520",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1820.7320",
+    "t": "2022-02-11T14:05:00+00:00",
+    "target": "1841.0320",
+    "trace": [
+     "XAU/USD:5m:2022-02-10T13:30:00+00:00",
+     "XAU/USD:5m:2022-02-11T07:20:00+00:00",
+     "XAU/USD:5m:2022-02-11T07:20:00+00:00",
+     "XAU/USD:5m:2022-02-11T07:25:00+00:00",
+     "XAU/USD:5m:2022-02-11T14:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.168000",
+    "direction": -1,
+    "entry": "1894.0582",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1898.5802",
+    "t": "2022-02-22T11:25:00+00:00",
+    "target": "1887.2752",
+    "trace": [
+     "XAU/USD:5m:2022-02-22T10:40:00+00:00",
+     "XAU/USD:5m:2022-02-22T11:10:00+00:00",
+     "XAU/USD:5m:2022-02-22T11:10:00+00:00",
+     "XAU/USD:5m:2022-02-22T11:15:00+00:00",
+     "XAU/USD:5m:2022-02-22T11:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "3.065286",
+    "direction": -1,
+    "entry": "1926.4985",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1932.7098",
+    "t": "2022-03-03T15:00:00+00:00",
+    "target": "1917.1815",
+    "trace": [
+     "XAU/USD:5m:2022-03-03T14:15:00+00:00",
+     "XAU/USD:5m:2022-03-03T14:45:00+00:00",
+     "XAU/USD:5m:2022-03-03T14:45:00+00:00",
+     "XAU/USD:5m:2022-03-03T14:50:00+00:00",
+     "XAU/USD:5m:2022-03-03T14:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.342929",
+    "direction": 1,
+    "entry": "1926.3643",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "asia",
+    "stop": "1922.6436",
+    "t": "2022-03-30T06:15:00+00:00",
+    "target": "1931.9454",
+    "trace": [
+     "XAU/USD:5m:2022-03-30T05:15:00+00:00",
+     "XAU/USD:5m:2022-03-30T06:00:00+00:00",
+     "XAU/USD:5m:2022-03-30T06:00:00+00:00",
+     "XAU/USD:5m:2022-03-30T06:05:00+00:00",
+     "XAU/USD:5m:2022-03-30T06:10:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.518643",
+    "direction": -1,
+    "entry": "1950.7581",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1953.9438",
+    "t": "2022-04-22T01:50:00+00:00",
+    "target": "1945.9796",
+    "trace": [
+     "XAU/USD:5m:2022-04-22T01:15:00+00:00",
+     "XAU/USD:5m:2022-04-22T01:35:00+00:00",
+     "XAU/USD:5m:2022-04-22T01:35:00+00:00",
+     "XAU/USD:5m:2022-04-22T01:40:00+00:00",
+     "XAU/USD:5m:2022-04-22T01:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.897071",
+    "direction": -1,
+    "entry": "1844.7953",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1846.7746",
+    "t": "2022-06-02T02:35:00+00:00",
+    "target": "1841.8264",
+    "trace": [
+     "XAU/USD:5m:2022-06-02T01:50:00+00:00",
+     "XAU/USD:5m:2022-06-02T02:20:00+00:00",
+     "XAU/USD:5m:2022-06-02T02:20:00+00:00",
+     "XAU/USD:5m:2022-06-02T02:25:00+00:00",
+     "XAU/USD:5m:2022-06-02T02:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.264214",
+    "direction": -1,
+    "entry": "1847.4536",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1849.1746",
+    "t": "2022-06-07T09:35:00+00:00",
+    "target": "1844.8720",
+    "trace": [
+     "XAU/USD:5m:2022-06-07T08:45:00+00:00",
+     "XAU/USD:5m:2022-06-07T09:20:00+00:00",
+     "XAU/USD:5m:2022-06-07T09:20:00+00:00",
+     "XAU/USD:5m:2022-06-07T09:25:00+00:00",
+     "XAU/USD:5m:2022-06-07T09:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.213286",
+    "direction": -1,
+    "entry": "1850.0037",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "compression",
+    "session": "london",
+    "stop": "1851.9520",
+    "t": "2022-06-08T11:50:00+00:00",
+    "target": "1847.0812",
+    "trace": [
+     "XAU/USD:5m:2022-06-08T10:10:00+00:00",
+     "XAU/USD:5m:2022-06-08T11:35:00+00:00",
+     "XAU/USD:5m:2022-06-08T11:35:00+00:00",
+     "XAU/USD:5m:2022-06-08T11:40:00+00:00",
+     "XAU/USD:5m:2022-06-08T11:45:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.122357",
+    "direction": 1,
+    "entry": "1849.6522",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "bear_expansion",
+    "session": "london_ny_overlap",
+    "stop": "1843.5966",
+    "t": "2022-06-09T12:30:00+00:00",
+    "target": "1858.7356",
+    "trace": [
+     "XAU/USD:5m:2022-06-09T11:45:00+00:00",
+     "XAU/USD:5m:2022-06-09T12:15:00+00:00",
+     "XAU/USD:5m:2022-06-09T12:15:00+00:00",
+     "XAU/USD:5m:2022-06-09T12:20:00+00:00",
+     "XAU/USD:5m:2022-06-09T12:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.304857",
+    "direction": 1,
+    "entry": "1850.9745",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "bear_expansion",
+    "session": "london_ny_overlap",
+    "stop": "1843.5693",
+    "t": "2022-06-09T12:35:00+00:00",
+    "target": "1862.0823",
+    "trace": [
+     "XAU/USD:5m:2022-06-08T12:25:00+00:00",
+     "XAU/USD:5m:2022-06-09T12:15:00+00:00",
+     "XAU/USD:5m:2022-06-09T12:15:00+00:00",
+     "XAU/USD:5m:2022-06-09T12:20:00+00:00",
+     "XAU/USD:5m:2022-06-09T12:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.397500",
+    "direction": 1,
+    "entry": "1840.6498",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1839.2504",
+    "t": "2022-06-20T08:05:00+00:00",
+    "target": "1842.7488",
+    "trace": [
+     "XAU/USD:5m:2022-06-20T07:30:00+00:00",
+     "XAU/USD:5m:2022-06-20T07:50:00+00:00",
+     "XAU/USD:5m:2022-06-20T07:50:00+00:00",
+     "XAU/USD:5m:2022-06-20T07:55:00+00:00",
+     "XAU/USD:5m:2022-06-20T08:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.086071",
+    "direction": 1,
+    "entry": "1808.0486",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1805.6171",
+    "t": "2022-07-01T19:35:00+00:00",
+    "target": "1811.6959",
+    "trace": [
+     "XAU/USD:5m:2022-07-01T19:00:00+00:00",
+     "XAU/USD:5m:2022-07-01T19:20:00+00:00",
+     "XAU/USD:5m:2022-07-01T19:20:00+00:00",
+     "XAU/USD:5m:2022-07-01T19:25:00+00:00",
+     "XAU/USD:5m:2022-07-01T19:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.768214",
+    "direction": 1,
+    "entry": "1714.2468",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1711.2698",
+    "t": "2022-07-18T12:45:00+00:00",
+    "target": "1718.7124",
+    "trace": [
+     "XAU/USD:5m:2022-07-18T12:10:00+00:00",
+     "XAU/USD:5m:2022-07-18T12:30:00+00:00",
+     "XAU/USD:5m:2022-07-18T12:30:00+00:00",
+     "XAU/USD:5m:2022-07-18T12:35:00+00:00",
+     "XAU/USD:5m:2022-07-18T12:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.077857",
+    "direction": 1,
+    "entry": "1712.6628",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1705.2833",
+    "t": "2022-07-19T09:05:00+00:00",
+    "target": "1723.7320",
+    "trace": [
+     "XAU/USD:5m:2022-07-18T19:45:00+00:00",
+     "XAU/USD:5m:2022-07-19T00:15:00+00:00",
+     "XAU/USD:5m:2022-07-19T00:30:00+00:00",
+     "XAU/USD:5m:2022-07-19T00:35:00+00:00",
+     "XAU/USD:5m:2022-07-19T09:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.803571",
+    "direction": 1,
+    "entry": "1720.8854",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1713.4345",
+    "t": "2022-07-26T14:25:00+00:00",
+    "target": "1732.0617",
+    "trace": [
+     "XAU/USD:5m:2022-07-25T14:50:00+00:00",
+     "XAU/USD:5m:2022-07-26T12:20:00+00:00",
+     "XAU/USD:5m:2022-07-26T12:25:00+00:00",
+     "XAU/USD:5m:2022-07-26T12:30:00+00:00",
+     "XAU/USD:5m:2022-07-26T14:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.046786",
+    "direction": -1,
+    "entry": "1719.4053",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1720.4270",
+    "t": "2022-07-27T06:25:00+00:00",
+    "target": "1717.8728",
+    "trace": [
+     "XAU/USD:5m:2022-07-27T05:40:00+00:00",
+     "XAU/USD:5m:2022-07-27T06:10:00+00:00",
+     "XAU/USD:5m:2022-07-27T06:10:00+00:00",
+     "XAU/USD:5m:2022-07-27T06:15:00+00:00",
+     "XAU/USD:5m:2022-07-27T06:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.006786",
+    "direction": -1,
+    "entry": "1719.3043",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1721.5060",
+    "t": "2022-07-27T16:30:00+00:00",
+    "target": "1716.0018",
+    "trace": [
+     "XAU/USD:5m:2022-07-27T15:45:00+00:00",
+     "XAU/USD:5m:2022-07-27T16:15:00+00:00",
+     "XAU/USD:5m:2022-07-27T16:15:00+00:00",
+     "XAU/USD:5m:2022-07-27T16:20:00+00:00",
+     "XAU/USD:5m:2022-07-27T16:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.123929",
+    "direction": 1,
+    "entry": "1777.8924",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1771.0514",
+    "t": "2022-08-08T08:00:00+00:00",
+    "target": "1788.1539",
+    "trace": [
+     "XAU/USD:5m:2022-08-07T22:00:00+00:00",
+     "XAU/USD:5m:2022-08-08T00:25:00+00:00",
+     "XAU/USD:5m:2022-08-08T00:25:00+00:00",
+     "XAU/USD:5m:2022-08-08T00:30:00+00:00",
+     "XAU/USD:5m:2022-08-08T07:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.848929",
+    "direction": -1,
+    "entry": "1790.1801",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1792.1273",
+    "t": "2022-08-11T17:40:00+00:00",
+    "target": "1787.2593",
+    "trace": [
+     "XAU/USD:5m:2022-08-11T16:15:00+00:00",
+     "XAU/USD:5m:2022-08-11T17:25:00+00:00",
+     "XAU/USD:5m:2022-08-11T17:25:00+00:00",
+     "XAU/USD:5m:2022-08-11T17:30:00+00:00",
+     "XAU/USD:5m:2022-08-11T17:35:00+00:00"
+    ]
+   },
+   {
+    "atr": "3.767857",
+    "direction": -1,
+    "entry": "1749.1982",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "transition",
+    "session": "london_ny_overlap",
+    "stop": "1756.7802",
+    "t": "2022-08-26T14:25:00+00:00",
+    "target": "1737.8253",
+    "trace": [
+     "XAU/USD:5m:2022-08-26T13:35:00+00:00",
+     "XAU/USD:5m:2022-08-26T14:10:00+00:00",
+     "XAU/USD:5m:2022-08-26T14:10:00+00:00",
+     "XAU/USD:5m:2022-08-26T14:15:00+00:00",
+     "XAU/USD:5m:2022-08-26T14:20:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.990714",
+    "direction": -1,
+    "entry": "1714.3259",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1729.8646",
+    "t": "2022-09-09T13:35:00+00:00",
+    "target": "1691.0179",
+    "trace": [
+     "XAU/USD:5m:2022-09-08T11:40:00+00:00",
+     "XAU/USD:5m:2022-09-09T07:20:00+00:00",
+     "XAU/USD:5m:2022-09-09T07:25:00+00:00",
+     "XAU/USD:5m:2022-09-09T07:30:00+00:00",
+     "XAU/USD:5m:2022-09-09T13:30:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.934714",
+    "direction": 1,
+    "entry": "1722.4585",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "asia",
+    "stop": "1720.6648",
+    "t": "2022-09-13T03:00:00+00:00",
+    "target": "1725.1490",
+    "trace": [
+     "XAU/USD:5m:2022-09-13T01:40:00+00:00",
+     "XAU/USD:5m:2022-09-13T02:45:00+00:00",
+     "XAU/USD:5m:2022-09-13T02:45:00+00:00",
+     "XAU/USD:5m:2022-09-13T02:50:00+00:00",
+     "XAU/USD:5m:2022-09-13T02:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.083214",
+    "direction": -1,
+    "entry": "1672.9367",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1679.6575",
+    "t": "2022-09-20T07:00:00+00:00",
+    "target": "1662.8555",
+    "trace": [
+     "XAU/USD:5m:2022-09-19T00:00:00+00:00",
+     "XAU/USD:5m:2022-09-20T00:05:00+00:00",
+     "XAU/USD:5m:2022-09-20T00:10:00+00:00",
+     "XAU/USD:5m:2022-09-20T00:15:00+00:00",
+     "XAU/USD:5m:2022-09-20T06:55:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.570357",
+    "direction": -1,
+    "entry": "1660.4680",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "compression",
+    "session": "london_ny_overlap",
+    "stop": "1666.2206",
+    "t": "2022-10-27T14:45:00+00:00",
+    "target": "1651.8391",
+    "trace": [
+     "XAU/USD:5m:2022-10-27T13:35:00+00:00",
+     "XAU/USD:5m:2022-10-27T14:30:00+00:00",
+     "XAU/USD:5m:2022-10-27T14:30:00+00:00",
+     "XAU/USD:5m:2022-10-27T14:35:00+00:00",
+     "XAU/USD:5m:2022-10-27T14:40:00+00:00"
+    ]
+   },
+   {
+    "atr": "2.424286",
+    "direction": 1,
+    "entry": "1645.8724",
+    "level_kind": "previous_day",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london_ny_overlap",
+    "stop": "1630.4314",
+    "t": "2022-11-01T14:30:00+00:00",
+    "target": "1669.0340",
+    "trace": [
+     "XAU/USD:5m:2022-10-31T19:55:00+00:00",
+     "XAU/USD:5m:2022-11-01T00:00:00+00:00",
+     "XAU/USD:5m:2022-11-01T00:05:00+00:00",
+     "XAU/USD:5m:2022-11-01T00:10:00+00:00",
+     "XAU/USD:5m:2022-11-01T14:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.761429",
+    "direction": -1,
+    "entry": "1772.5539",
+    "level_kind": "prior_swing",
+    "regime": "compression",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1774.9992",
+    "t": "2022-11-17T01:30:00+00:00",
+    "target": "1768.8858",
+    "trace": [
+     "XAU/USD:5m:2022-11-17T00:05:00+00:00",
+     "XAU/USD:5m:2022-11-17T01:15:00+00:00",
+     "XAU/USD:5m:2022-11-17T01:15:00+00:00",
+     "XAU/USD:5m:2022-11-17T01:20:00+00:00",
+     "XAU/USD:5m:2022-11-17T01:25:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.946429",
+    "direction": 1,
+    "entry": "1751.9846",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1748.7780",
+    "t": "2022-11-29T19:05:00+00:00",
+    "target": "1756.7946",
+    "trace": [
+     "XAU/USD:5m:2022-11-29T18:30:00+00:00",
+     "XAU/USD:5m:2022-11-29T18:50:00+00:00",
+     "XAU/USD:5m:2022-11-29T18:50:00+00:00",
+     "XAU/USD:5m:2022-11-29T18:55:00+00:00",
+     "XAU/USD:5m:2022-11-29T19:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.005357",
+    "direction": -1,
+    "entry": "1801.2795",
+    "level_kind": "session",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "new_york",
+    "stop": "1803.3908",
+    "t": "2022-12-23T16:55:00+00:00",
+    "target": "1798.1125",
+    "trace": [
+     "XAU/USD:5m:2022-12-23T16:15:00+00:00",
+     "XAU/USD:5m:2022-12-23T16:35:00+00:00",
+     "XAU/USD:5m:2022-12-23T16:35:00+00:00",
+     "XAU/USD:5m:2022-12-23T16:40:00+00:00",
+     "XAU/USD:5m:2022-12-23T16:50:00+00:00"
+    ]
+   },
+   {
+    "atr": "0.985357",
+    "direction": 1,
+    "entry": "1807.4335",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "uncertain",
+    "session": "asia",
+    "stop": "1805.6822",
+    "t": "2022-12-29T02:05:00+00:00",
+    "target": "1810.0605",
+    "trace": [
+     "XAU/USD:5m:2022-12-29T01:30:00+00:00",
+     "XAU/USD:5m:2022-12-29T01:50:00+00:00",
+     "XAU/USD:5m:2022-12-29T01:50:00+00:00",
+     "XAU/USD:5m:2022-12-29T01:55:00+00:00",
+     "XAU/USD:5m:2022-12-29T02:00:00+00:00"
+    ]
+   },
+   {
+    "atr": "1.049286",
+    "direction": 1,
+    "entry": "1807.0249",
+    "level_kind": "prior_swing",
+    "regime": "balanced_range",
+    "regime15": "balanced_range",
+    "session": "london",
+    "stop": "1805.1126",
+    "t": "2022-12-29T12:45:00+00:00",
+    "target": "1809.8934",
+    "trace": [
+     "XAU/USD:5m:2022-12-29T11:55:00+00:00",
+     "XAU/USD:5m:2022-12-29T12:30:00+00:00",
+     "XAU/USD:5m:2022-12-29T12:30:00+00:00",
+     "XAU/USD:5m:2022-12-29T12:35:00+00:00",
+     "XAU/USD:5m:2022-12-29T12:40:00+00:00"
+    ]
+   }
+  ]
+ }
+}
