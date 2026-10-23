@@ -5,61 +5,64 @@
    "instrument": "USD/JPY",
    "intraday_executable": true,
    "aurum_market": true,
-   "events_per_year": 60.0,
-   "frequency_source": "structural: gotobi business days (~5/month)",
-   "historical_years": 6.2,
+   "events_per_year": 77.0,
+   "frequency_source": "structural: gotobi dates (5,10,15,20,25,30, month-end) moved to the preceding weekday; Japanese holidays not yet applied (upper bound)",
+   "historical_years": 8.0,
    "cluster_m_star": 1.0,
    "icc": 0.0,
-   "event_sd": 10.0,
-   "plausible_effect": 3.0,
+   "event_sd": 14.3,
+   "plausible_effect": 2.0,
    "prior_sd": 2.0,
    "cost_low": 0.3,
    "cost_high": 1.0,
    "cost_status": "ASSUMED",
-   "data_available": true,
+   "data_available": false,
    "guard_ceiling": "EXPLORATORY",
    "unread_period_available": false,
-   "effort_days": 5.0,
+   "effort_days": 6.0,
    "value_if_fails": "a clean null on a published, mechanism-backed fix anomaly on unread data: the programme's first independent result",
    "notes": [
     "unit: bp over 00:00-00:55 UTC (09:00-09:55 JST); no DST in Japan",
+    "CORRECTED 2026-10-23 (doc 32, RE-41): event_sd 14.3 = 12 bp window SD x sqrt(1 + n_g/n_ng) for the gotobi-minus-non-gotobi contrast; plausible 2 bp is the centre of a 1-3 bp range; 77 events/yr, 2008-2015",
     "plausible 3 bp and SD 10 bp are ASSUMPTIONS (published order of magnitude; to be fixed in the preregistration before any outcome)",
     "2009-10 .. 2015: registry C12 SEEN (unknown exposure, PEI-Q1 X11): exploratory; an unread route reopens only after PEI-Q1 publishes its exposure (ADR)",
     "Tokyo fix is not the London 4pm fix (C10), but coordinate first"
    ],
    "implementation_fidelity": "NONE"
   },
-  "class": "RESEARCHABLE_NOW",
+  "class": "REQUIRES_BETTER_DATA",
   "reasons": [
-   "historical MDE 1.45 <= plausible 3",
-   "historical evidence capped at EXPLORATORY; confirmation is forward-only"
+   "required data unavailable or refused by guard2"
   ],
   "numbers": {
-   "n_hist": 372.0,
-   "mde_hist": 1.4525541568406695,
+   "n_hist": 616.0,
+   "mde_hist": 1.6141707929983675,
    "cost_mid": 0.65,
-   "forward_years_to_detect_plausible": 1.4534960207824075,
-   "info_bits_hist": 1.9945695036841165,
-   "bits_per_effort_day": 0.3989139007368233
+   "forward_years_to_detect_plausible": 5.211094697937957,
+   "info_bits_hist": 1.8529607029033104,
+   "bits_per_effort_day": 0.3088267838172184
   },
   "permissions": {
    "MECHANISM": {
-    "granted": true,
+    "granted": false,
     "reasons": [
-     "historical MDE 1.45 <= plausible gross 3; costs not consulted"
+     "data unavailable or refused by guard2"
     ]
    },
    "ECONOMIC": {
     "granted": false,
     "reasons": [
+     "mechanism permission not granted",
      "costs ASSUMED: no economic claim until measured",
-     "implementation fidelity NONE"
+     "implementation fidelity NONE",
+     "net plausible 1.35 not detectable (MDE 1.61)"
     ]
    },
    "CONFIRMATION": {
-    "granted": true,
+    "granted": false,
     "reasons": [
-     "route: FORWARD (1.5 years)"
+     "mechanism permission not granted",
+     "no unread period; forward needs 5 years"
     ]
    }
   }

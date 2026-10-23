@@ -19,6 +19,10 @@ from pathlib import Path
 import feasibility as fz
 
 EV = Path(__file__).resolve().parents[5] / "docs" / "evidence" / "aree"
+# No primary-source Japanese holiday calendar is available (Cabinet Office CSV blocked by
+# the network policy; no vetted package installed). Business-day adjustment is part of
+# the N1 event definition, so N1's data are not available until this is resolved.
+JP_HOLIDAY_CALENDAR_AVAILABLE = False
 
 
 def fx_available(symbol: str) -> bool:
@@ -37,25 +41,28 @@ def candidates() -> list[fz.Candidate]:
             instrument="USD/JPY",
             intraday_executable=True,
             aurum_market=True,
-            events_per_year=60.0,
-            frequency_source="structural: gotobi business days (~5/month)",
-            historical_years=6.2,
+            events_per_year=77.0,
+            frequency_source="structural: gotobi dates (5,10,15,20,25,30, month-end) moved to the preceding weekday; Japanese holidays not yet applied (upper bound)",
+            historical_years=8.0,
             cluster_m_star=1.0,
             icc=0.0,
-            event_sd=10.0,
-            plausible_effect=3.0,
+            event_sd=14.3,
+            plausible_effect=2.0,
             prior_sd=2.0,
             cost_low=0.3,
             cost_high=1.0,
             cost_status="ASSUMED",
-            data_available=fx_available("USD/JPY"),
+            data_available=fx_available("USD/JPY") and JP_HOLIDAY_CALENDAR_AVAILABLE,
             guard_ceiling="EXPLORATORY",
             unread_period_available=False,
-            effort_days=5.0,
+            effort_days=6.0,
             value_if_fails="a clean null on a published, mechanism-backed fix anomaly on "
             "unread data: the programme's first independent result",
             notes=(
                 "unit: bp over 00:00-00:55 UTC (09:00-09:55 JST); no DST in Japan",
+                "CORRECTED 2026-10-23 (doc 32, RE-41): event_sd 14.3 = 12 bp window SD x "
+                "sqrt(1 + n_g/n_ng) for the gotobi-minus-non-gotobi contrast; plausible 2 bp is "
+                "the centre of a 1-3 bp range; 77 events/yr, 2008-2015",
                 "plausible 3 bp and SD 10 bp are ASSUMPTIONS (published order of "
                 "magnitude; to be fixed in the preregistration before any outcome)",
                 "2009-10 .. 2015: registry C12 SEEN (unknown exposure, PEI-Q1 X11): exploratory; "

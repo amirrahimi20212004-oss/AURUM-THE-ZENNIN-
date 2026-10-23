@@ -43,6 +43,9 @@ governance.
 | [`26-s03-numerical-audit-and-erratum.md`](26-s03-numerical-audit-and-erratum.md) | S03 numerical audit; erratum: the signed CI is [-0.386, +0.100] | COMPLETE |
 | [`27-ftmo-pilot-instructions.md`](27-ftmo-pilot-instructions.md) | FTMO read-only pilot (5-10 sessions): data quality and preliminary spreads | AWAITING OWNER COLLECTION |
 | [`28-coverage-map-hypotheses-and-recommendation.md`](28-coverage-map-hypotheses-and-recommendation.md), `coverage_audit.json`, `vendor_catalog_2026-10-23.json`, `hypotheses_screen.json` | Coverage map; four new hypotheses screened; recommendation N1 (Gotobi) | CURRENT, awaiting approval |
+| [`29-n1-gotobi-design-gate.md`](29-n1-gotobi-design-gate.md) | N1 design gate: mechanism evidence, corrected power, economics, forward protocol, cost | COMPLETE: **NO-GO** for the historical runner now |
+| [`30-pei-q1-exposure-declaration-request.md`](30-pei-q1-exposure-declaration-request.md) | Exposure-declaration request for PEI-Q1 (no outcomes asked) | FOR THE OWNER TO SEND |
+| [`31-n1-gotobi-preregistration-DRAFT.md`](31-n1-gotobi-preregistration-DRAFT.md) | The canonical N1 hypothesis, partitions, inference, falsifiers, rejection rules | DRAFT (not frozen; blocked on P1-P3) |
 | `power_audit_s01.json` | cost-monotonicity audit of S01's adequacy numbers (`power_audit.py`) | COMPLETE: no violation |
 
 **Code:** `apps/core/scripts/research/aree/`.

@@ -189,3 +189,12 @@ current order is in `11-intraday-scope-and-shortlist.md` §3–5.
 | 3 | N2 gold AM-auction mechanism study | second; mechanism permission only |
 | — | N3 FX time-of-day | not worth further work (underpowered) |
 | — | N4 08:30 ET releases | requires a calendar source |
+
+## Queue after the N1 design gate (2026-10-23, `29`)
+
+| priority | item | state |
+|---|---|---|
+| 1 | FTMO read-only pilot (`27`), adding USDJPY Tokyo-morning windows | owner |
+| 2 | Re-audit N2 (gold AM auction) power with the corrected contrast method (RE-41) | AREE, next |
+| 3 | N1 preconditions: holiday calendar (network or approved package), full-text papers, PEI-Q1 declaration (`30`) | owner |
+| — | N1 historical runner | NO-GO until P1-P3; confirmation infeasible within 3 years at central assumptions |
