@@ -1,25 +1,37 @@
 """Render the production.
 
-    python scripts/render.py                       # full video -> renders/aurum_gold_sweeps.mp4
+    python scripts/render.py                       # final master, native 2160x3840 -> renders/aurum_gold_sweeps.mp4
+    python scripts/render.py --res 1080            # a 1080x1920 preview -> renders/aurum_gold_sweeps_1080p.mp4
     python scripts/render.py --from 0 --to 12      # a stage render (seconds of final time)
     python scripts/render.py --still 7.5           # one frame -> renders/still_7.50.png
 
-Frames are pure functions of time, drawn in parallel and piped in order to
-FFmpeg (H.264 High, yuv420p, CRF 16). The SHA-256 of the raw frame stream is
-printed so a re-render can be checked bit for bit.
+The series' final videos are always native Ultra HD 4K: every frame is drawn
+at 2160x3840 (supersampled 2x), never upscaled. Frames are pure functions of
+time, drawn in parallel and piped in order to FFmpeg with the series master
+profile (MASTER below). The SHA-256 of the raw frame stream is printed so a
+re-render can be checked bit for bit.
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import itertools
 import json
+import os
 import subprocess
 import sys
+from collections import deque
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+if __name__ == "__main__":
+    # geometry is read when the engine is imported, so the resolution is set first;
+    # the default is the final master, native 4K
+    os.environ["AURUM_RES"] = (
+        sys.argv[sys.argv.index("--res") + 1] if "--res" in sys.argv else "2160"
+    )
 
 from gsv.compose import Production, load, render_frame
 from gsv.core import FPS, OUT_H, OUT_W
@@ -28,6 +40,33 @@ ROOT = Path(__file__).resolve().parents[1]
 _P: Production | None = None
 _SS = 2
 LOADER = "gsv.compose:load"
+
+# The series master profile, chosen by measurement (style bible, section 9).
+# Against a lossless native-4K reference of two demanding stretches, CRF 6 /
+# veryslow / aq-mode 3 scores 66.2-66.3 dB PSNR and SSIM 0.9998 (37 dB), where
+# the earlier CRF 16 / slow scored 56.8-56.9 dB and 0.9985-0.9986 (28 dB).
+# aq-mode 3 biases bits toward dark flat areas, where banding would show first.
+# H.264 High, 8-bit 4:2:0: what phones and every platform play.
+#
+# The RGB frames are converted to YUV with the BT.709 matrix the file is tagged
+# with. FFmpeg's automatic conversion uses BT.601, so a BT.709 player showed
+# Aurum green #46E65B as (56, 205, 87); with the explicit matrix every palette
+# colour displays within 2 levels of its design value (QA checks this).
+MASTER = {
+    "codec": "libx264",
+    "profile": "high",
+    # level 5.1 is what 4K-capable phones decode; pinning it makes x264 trim
+    # veryslow's reference frames to fit (it chose level 6.0 unpinned), at no
+    # measurable cost: 66.2 dB / SSIM 0.9998 either way
+    "level": "5.1",
+    "crf": 6,
+    "preset": "veryslow",
+    "x264_params": "aq-mode=3:vbv-maxrate=240000:vbv-bufsize=240000",
+    "pix_fmt": "yuv420p",
+    "colour": "BT.709 matrix, limited range, tagged BT.709",
+    "audio": "aac 320k 48 kHz",
+}
+TO_YUV = "scale=out_color_matrix=bt709:out_range=tv:flags=lanczos+accurate_rnd+full_chroma_int"
 
 
 def _load(spec: str) -> Production:
@@ -78,16 +117,22 @@ def encode(
     if audio:
         cmd += ["-ss", f"{first / FPS:.4f}", "-i", str(audio)]
     cmd += [
+        "-vf",
+        TO_YUV,
         "-c:v",
-        "libx264",
+        MASTER["codec"],
         "-preset",
-        "slow",
+        MASTER["preset"],
         "-crf",
-        "16",
+        str(MASTER["crf"]),
+        "-x264-params",
+        MASTER["x264_params"],
         "-profile:v",
-        "high",
+        MASTER["profile"],
+        "-level:v",
+        MASTER["level"],
         "-pix_fmt",
-        "yuv420p",
+        MASTER["pix_fmt"],
         "-r",
         str(FPS),
         "-g",
@@ -102,7 +147,7 @@ def encode(
         "bt709",
     ]
     if audio:
-        cmd += ["-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest"]
+        cmd += ["-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-shortest"]
     cmd += [str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     assert proc.stdin is not None
@@ -111,7 +156,18 @@ def encode(
     with ProcessPoolExecutor(
         max_workers=workers, initializer=_init, initargs=(ss, loader)
     ) as pool:
-        for i, data, boxes in pool.map(_one, range(first, last), chunksize=4):
+        # A bounded window of frames in flight, consumed in order. pool.map would
+        # queue every finished frame (25 MB each at 4K) whenever the encoder is
+        # slower than the drawing, which ran out of memory at the veryslow preset.
+        todo = iter(range(first, last))
+        pending = deque(
+            pool.submit(_one, i) for i in itertools.islice(todo, workers * 2)
+        )
+        while pending:
+            i, data, boxes = pending.popleft().result()
+            nxt = next(todo, None)
+            if nxt is not None:
+                pending.append(pool.submit(_one, nxt))
             digest.update(data)
             proc.stdin.write(data)
             boxes_out[i] = boxes
@@ -122,11 +178,14 @@ def encode(
         "frames": last - first,
         "frame_digest": digest.hexdigest(),
         "boxes": boxes_out,
+        "resolution": f"{OUT_W}x{OUT_H}",
+        "encoder": MASTER,
     }
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--res", type=int, default=2160, choices=[1080, 2160])
     ap.add_argument("--from", dest="t0", type=float, default=0.0)
     ap.add_argument("--to", dest="t1", type=float, default=None)
     ap.add_argument("--still", type=float, default=None)
@@ -155,9 +214,13 @@ def main() -> None:
         else ROOT
         / "renders"
         / (
-            "aurum_gold_sweeps.mp4"
+            (
+                "aurum_gold_sweeps.mp4"
+                if args.res == 2160
+                else "aurum_gold_sweeps_1080p.mp4"
+            )
             if args.t1 is None and first == 0
-            else f"stage_{args.t0:g}-{args.t1:g}.mp4"
+            else f"stage_{args.t0:g}-{args.t1:g}_{args.res}.mp4"
         )
     )
     if args.audio:
@@ -171,8 +234,10 @@ def main() -> None:
     res = encode(first, last, out, mix, args.workers, args.ss)
     meta = {
         "out": str(out.relative_to(ROOT)),
+        "resolution": res["resolution"],
         "frames": res["frames"],
         "frame_digest_sha256": res["frame_digest"],
+        "encoder": res["encoder"],
     }
     (out.with_suffix(".render.json")).write_text(json.dumps(meta, indent=1))
     (out.with_suffix(".boxes.json")).write_text(

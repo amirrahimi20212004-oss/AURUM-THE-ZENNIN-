@@ -124,7 +124,17 @@ def ffmpeg_filter(af: str | None = None, vf: str | None = None) -> str:
     return subprocess.run(cmd, capture_output=True, text=True).stderr
 
 
-def decoded(t: float, path: Path = FINAL, rgb: bool = False) -> np.ndarray:
+# Decoded the way a BT.709 player shows it (the files are tagged BT.709, limited range).
+TO_RGB = "in_color_matrix=bt709:in_range=tv:out_range=pc"
+
+
+def decoded(
+    t: float, path: Path = FINAL, rgb: bool = False, full: bool = False
+) -> np.ndarray:
+    """One decoded frame. By default box-reduced to the 1080x1920 analysis grid,
+    so frames of any master resolution are compared on equal terms; `full` keeps
+    the master's own pixels."""
+    size = "" if full else "w=1080:h=1920:flags=area:"
     raw = subprocess.run(
         [
             "ffmpeg",
@@ -136,17 +146,29 @@ def decoded(t: float, path: Path = FINAL, rgb: bool = False) -> np.ndarray:
             str(path),
             "-frames:v",
             "1",
+            "-vf",
+            f"scale={size}{TO_RGB},format={'rgb24' if rgb else 'gray'}",
             "-f",
             "rawvideo",
-            "-pix_fmt",
-            "rgb24" if rgb else "gray",
             "-",
         ],
         capture_output=True,
         check=True,
     ).stdout
-    a = np.frombuffer(raw, np.uint8)
-    return a.reshape(1920, 1080, 3).astype(float) if rgb else a.astype(float)
+    a = np.frombuffer(raw, np.uint8).astype(float)
+    if not full:
+        return a.reshape(1920, 1080, 3) if rgb else a
+    h = 3840 if a.size in (3840 * 2160, 3840 * 2160 * 3) else 1920
+    w = h * 9 // 16
+    return a.reshape(h, w, 3) if rgb else a.reshape(h, w)
+
+
+def above_nyquist(img: np.ndarray) -> float:
+    """Share of spectral energy above 1080p's Nyquist (0.25 cycles per 4K pixel)."""
+    f = np.abs(np.fft.fft2(img - img.mean())) ** 2
+    fy = np.abs(np.fft.fftfreq(img.shape[0]))[:, None]
+    fx = np.abs(np.fft.fftfreq(img.shape[1]))[None, :]
+    return float(f[np.maximum(fy, fx) > 0.25].sum() / f.sum())
 
 
 def negated(text: str, start: int) -> bool:
@@ -205,9 +227,39 @@ def main() -> None:
 
     # 1-3 format
     rep.add(
-        "1. resolution 1080x1920, 9:16",
-        (v["width"], v["height"]) == (1080, 1920),
-        f"{v['width']}x{v['height']}",
+        "1. native Ultra HD 4K: 2160x3840, 9:16",
+        (v["width"], v["height"]) == (2160, 3840),
+        f"{v['width']}x{v['height']}, H.264 level {v.get('level')}, "
+        f"{int(meta['format']['bit_rate']) // 1000:,} kb/s",
+    )
+    # native, not upscaled: the 4K master against the same frames drawn in-process at 1080
+    from PIL import Image
+
+    diffs, ratios = [], []
+    for t in np.linspace(2.0, tl.duration - 2.0, 8):
+        k = round(t * FPS)
+        ref = np.asarray(render_frame(prod, k, 2)[0].convert("RGB"), float)
+        ref_y = ref @ np.array([0.2126, 0.7152, 0.0722])
+        big = decoded(k / FPS, full=True)
+        diffs.append(
+            float(
+                np.abs(big.reshape(1920, 2, 1080, 2).mean(axis=(1, 3)) - ref_y).mean()
+            )
+        )
+        up = np.asarray(
+            Image.fromarray(np.clip(ref_y, 0, 255).astype(np.uint8)).resize(
+                (2160, 3840), Image.Resampling.LANCZOS
+            ),
+            float,
+        )
+        for y0, y1 in ((420, 520), (2480, 2720)):  # header and caption text
+            crop = (slice(y0, y1), slice(100, 2060))
+            ratios.append(above_nyquist(big[crop]) / above_nyquist(up[crop]))
+    rep.add(
+        "1b. drawn at 4K, not upscaled: matches the 1080 drawing when reduced, with detail an upscale cannot have",
+        max(diffs) < 2.5 and min(ratios) > 5.0,
+        f"reduced-to-1080 mean abs diff {min(diffs):.2f}-{max(diffs):.2f}/255; above-Nyquist detail "
+        f"{min(ratios):.1f}-{max(ratios):.1f}x a Lanczos upscale (8 frames)",
     )
     rep.add("2. frame rate 30 fps", v["r_frame_rate"] == "30/1", v["r_frame_rate"])
     dur = float(meta["format"]["duration"])
@@ -543,6 +595,41 @@ def main() -> None:
                 "gsv.scenes2",
             )
         ),
+    )
+
+    # 15d colours display as designed on a BT.709 player
+    err = []
+    for cue, off, target in (
+        ("c14", 1.5, GREEN),
+        ("c28", 0.9, RED),
+        ("c27", 0.9, WHITE),
+    ):
+        k = round(tl(cue, off) * FPS)
+        ref = np.asarray(render_frame(prod, k, 2)[0].convert("RGB"), float)
+        want = np.array(hexrgb(target), float)
+        # solid patches of (nearly) this colour in the drawing: away from edges and
+        # chroma subsampling, so the comparison measures colour, not resampling
+        cand = np.argwhere(np.abs(ref - want).max(axis=2) <= 20)
+        solid = [
+            (y, x)
+            for y, x in cand[:: max(1, len(cand) // 400)]
+            if 3 <= y < 1917
+            and 3 <= x < 1077
+            and np.abs(ref[y - 3 : y + 4, x - 3 : x + 4] - ref[y, x]).max() <= 2
+        ]
+        shown = decoded(k / FPS, rgb=True, full=True)
+        errs = [
+            np.abs(
+                shown[2 * y : 2 * y + 2, 2 * x : 2 * x + 2].mean(axis=(0, 1))
+                - ref[y, x]
+            ).max()
+            for y, x in solid[:40]
+        ]
+        err.append((target, round(float(np.median(errs))) if errs else 99, len(errs)))
+    rep.add(
+        "15d. colours display as designed on a BT.709 player (solid palette pixels)",
+        max(e for _, e, _ in err) <= 4,
+        "; ".join(f"{c} median off by {e} ({n} solid samples)" for c, e, n in err),
     )
 
     # every scene animates; none blank

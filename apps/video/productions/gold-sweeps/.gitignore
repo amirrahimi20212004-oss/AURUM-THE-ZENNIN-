@@ -11,3 +11,7 @@ renders/
 quality_control/*.png
 quality_control/*.mp4
 final/*.zip
+# the final video is the native 4K master: too large for git, rebuilt exactly by
+# `scripts/render.py`; its frame digest is committed in final/*.render.json.
+# A 1080p preview is committed in preview/ for browsing the repository.
+final/*.mp4

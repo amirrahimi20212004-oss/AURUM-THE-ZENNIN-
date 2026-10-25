@@ -10,8 +10,8 @@ is **imported, not copied**, and the rules are written down in
 
 | deliverable | where |
 |---|---|
-| Final video, 1080×1920 | `final/AURUM_RESEARCH_02_CLOSEST_EDGE.mp4` |
-| Native 4K, 2160×3840 | `final/AURUM_RESEARCH_02_CLOSEST_EDGE_4K.mp4` (drawn at 4K, not upscaled) |
+| **Final video: native Ultra HD 4K**, 2160×3840 | `final/AURUM_RESEARCH_02_CLOSEST_EDGE.mp4`. Drawn at 4K, never upscaled; series master profile (H.264 High CRF 6 veryslow, BT.709, AAC 320 kb/s). Not in git (size): it rebuilds exactly, and its frame digest is in `final/*.render.json` |
+| 1080p preview (not the deliverable) | `preview/AURUM_RESEARCH_02_CLOSEST_EDGE_1080p_preview.mp4` |
 | Editable project | `final/AURUM_VIDEO_02_EDITABLE.zip` (this directory, scripts and assets) |
 | Script and frame-accurate map | `VIDEO_02_SCRIPT.md` |
 | Strategy selection | `VIDEO_02_STRATEGY_SELECTION.md` |
@@ -26,12 +26,13 @@ git fetch origin claude/eager-tesla-90orqs claude/aurum-research-engine-yn3nnr  
 python3.12 -m venv .venv && .venv/bin/pip install numpy pillow opencv-python-headless scipy
 sudo apt install ffmpeg festival festvox-us-slt-hts
 .venv/bin/python scripts/evidence.py          # every figure, from git blobs at pinned commits
-.venv/bin/python scripts/render.py            # -> renders/aurum_research_02.mp4 (+ mix, digest)
-.venv/bin/python scripts/render.py --res 2160 --audio renders/mix.wav   # native 4K
+.venv/bin/python scripts/render.py            # the final, native 4K -> renders/aurum_research_02.mp4 (+ mix, digest)
+.venv/bin/python scripts/render.py --res 1080 --audio renders/mix.wav   # a 1080p preview
 .venv/bin/python scripts/export_timeline.py   # keyframe map from the scene code
 .venv/bin/python scripts/qa.py final/AURUM_RESEARCH_02_CLOSEST_EDGE.mp4
 .venv/bin/python scripts/write_docs.py        # script, evidence map, QA report
 .venv/bin/python scripts/compare_series.py    # episode 01 vs 02
+.venv/bin/python scripts/package.py           # final/AURUM_VIDEO_02_EDITABLE.zip
 ```
 
 Frames are pure functions of time: a re-render is bit-identical, and the raw

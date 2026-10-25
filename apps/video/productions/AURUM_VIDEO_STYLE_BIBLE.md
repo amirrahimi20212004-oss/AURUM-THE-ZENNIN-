@@ -28,9 +28,12 @@ visualisations.
 
 - **Design space:** 576 × 1024 px (portrait, 9:16). Every coordinate in a
   scene is written in this space.
-- **Output:** 1080 × 1920 (`SCALE` 1.875). Episodes may render natively at
-  2160 × 3840 (`AURUM_RES=2160`, `SCALE` 3.75). This is the same vector
-  drawing at a higher scale, never an upscale.
+- **Output: every final video is native Ultra HD 4K, 2160 × 3840**
+  (`SCALE` 3.75), and that is the default of every render script. It is
+  the same vector drawing at a higher scale, never an upscale; QA proves
+  it on each final by comparing it with a Lanczos upscale.
+- A 1080 × 1920 copy (`--res 1080`, `SCALE` 1.875) is only a preview. It
+  is never the deliverable.
 - **Anti-aliasing:** drawn at 2× (`ss=2`) and box-filtered down.
 - **Content margins:** `L = 52`, `R = 524`. Text and charts align to
   these; right-aligned labels anchor on `R`.
@@ -201,11 +204,52 @@ the research and whether charts are illustrative.
   `assets/audio/narration/human/<cue>.wav` replaces any line, and timing
   follows it.
 
-## 9. Encoding
+## 9. Encoding: the master profile
 
-H.264 High, `yuv420p`, CRF 16, preset slow, GOP 60, BT.709 tags,
-`+faststart`; AAC 256 kb/s, 48 kHz stereo; 30 fps. The SHA-256 of the raw
-frame stream is recorded with every render.
+**Video:** native 2160 × 3840, 30 fps, H.264 High, 8-bit 4:2:0. Settings:
+- **CRF 6, preset veryslow, `aq-mode=3`, level 5.1** (VBV 240 Mb/s, the
+  level's cap);
+- GOP 60, `+faststart`;
+- RGB converted with the **BT.709 matrix** (limited range), tagged BT.709.
+
+**Audio:** AAC 320 kb/s, 48 kHz stereo.
+
+The SHA-256 of the raw frame stream is recorded with every render. The
+profile is `MASTER` in `gold-sweeps/scripts/render.py`.
+
+**Why these settings, measured.** Two demanding 4-second stretches of
+episode 02 were rendered losslessly at 4K and compared after encoding:
+- the research-log grid (small text);
+- the dense 1-minute candle session.
+
+Frames were paired by index.
+
+| setting | log grid PSNR / SSIM | candles PSNR / SSIM | bitrate vs CRF 16 |
+|---|---|---|---|
+| CRF 16, slow (episode 01 as first shipped) | 56.8 dB / 0.99863 | 56.9 dB / 0.99851 | — |
+| CRF 12, slow | 60.7 dB / 0.99946 | 60.8 dB / 0.99942 | +20–29% |
+| CRF 8, veryslow, aq-mode 3 | 65.2 dB / 0.99978 | 65.0 dB / 0.99976 | +41–53% |
+| CRF 6, veryslow, aq-mode 3 (x264 picks level 6.0) | 66.3 dB / 0.99981 | 66.2 dB / 0.99980 | +49–69% |
+| **CRF 6, veryslow, aq-mode 3, level 5.1 (the master)** | **66.2 dB / 0.99981** | **66.2 dB / 0.99980** | +51–78% |
+
+- **Why CRF 6:** it sits at the top of the curve. Lower CRF gains under 1 dB.
+- **Why aq-mode 3:** it spends bits on dark flat areas, where banding shows
+  first on this palette.
+- **Why not lossless:** lossless or 10-bit H.264 would need a profile that
+  phones and social platforms do not play.
+- **Why level 5.1:** unpinned, veryslow's 16 reference frames push 4K to
+  level 6.0, which many phones do not decode. Pinned at 5.1, x264 trims
+  them to fit, at no measurable cost.
+
+**Colour.** FFmpeg converts RGB to YUV with BT.601 unless told otherwise.
+Before the master profile, a BT.709 player showed Aurum green `#46E65B` as
+`(56, 205, 87)` and red `#E45858` as `(239, 101, 85)`. With the explicit
+BT.709 matrix every palette colour displays within 1–3 levels of its design
+value. QA check 15d measures this on each final.
+
+**Platforms.** Platforms re-encode every upload and may play it back below
+4K. The master is 4K anyway: a clean, high-resolution source gives their
+encoders the most to work with.
 
 ## 10. Honesty conventions (part of the style)
 

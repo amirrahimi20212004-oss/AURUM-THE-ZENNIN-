@@ -21,6 +21,10 @@ ROOT = Path(__file__).resolve().parents[1]
 EP1 = ROOT.parent / "gold-sweeps"
 FONTS = EP1 / "assets" / "fonts"
 OUT = ROOT / "quality_control" / "AURUM_VIDEO_01_VS_02_COMPARISON.mp4"
+# the series' colour handling: decode and encode with BT.709, and tag it
+FROM_709 = "in_color_matrix=bt709:in_range=tv:out_range=pc"
+TO_709 = "scale=out_color_matrix=bt709:out_range=tv:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p"
+TAGS = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
 W, HALF_W, HALF_H, BAND = 1440, 720, 1280, 160
 BG, WHITE, GREY, GREEN = "#0B0D10", "#F5F7F8", "#929AA3", "#46E65B"
 
@@ -185,14 +189,15 @@ def still_segment(img: Image.Image, seconds: float, out: Path, work: Path) -> No
             str(p),
             "-r",
             "30",
+            "-vf",
+            TO_709,
             "-c:v",
             "libx264",
             "-crf",
-            "18",
+            "14",
             "-preset",
-            "medium",
-            "-pix_fmt",
-            "yuv420p",
+            "slow",
+            *TAGS,
             str(out),
         ]
     )
@@ -254,9 +259,10 @@ def main() -> None:
                     "-i",
                     str(hb),
                     "-filter_complex",
-                    f"[0:v]scale={HALF_W}:{HALF_H}:flags=lanczos,setsar=1,fps=30[l];"
-                    f"[1:v]scale={HALF_W}:{HALF_H}:flags=lanczos,setsar=1,fps=30[r];"
-                    "[l][r]hstack=inputs=2[v];[2:v]fps=30,format=rgb24[b];[b][v]vstack=inputs=2,format=yuv420p[out]",
+                    f"[0:v]scale={HALF_W}:{HALF_H}:flags=lanczos:{FROM_709},format=rgb24,setsar=1,fps=30[l];"
+                    f"[1:v]scale={HALF_W}:{HALF_H}:flags=lanczos:{FROM_709},format=rgb24,setsar=1,fps=30[r];"
+                    "[l][r]hstack=inputs=2[v];[2:v]fps=30,format=rgb24[b];"
+                    f"[b][v]vstack=inputs=2,{TO_709}[out]",
                     "-map",
                     "[out]",
                     "-t",
@@ -266,9 +272,10 @@ def main() -> None:
                     "-c:v",
                     "libx264",
                     "-crf",
-                    "18",
+                    "14",
                     "-preset",
-                    "medium",
+                    "slow",
+                    *TAGS,
                     str(seg),
                 ]
             )

@@ -1,13 +1,15 @@
 """Render episode 02 on episode 01's encoder and sound engine.
 
-    python scripts/render.py                  # 1080x1920 -> renders/aurum_research_02.mp4
-    python scripts/render.py --res 2160       # native 2160x3840 (drawn at 4K, not upscaled)
+    python scripts/render.py                  # the final: native 2160x3840 -> renders/aurum_research_02.mp4
+    python scripts/render.py --res 1080       # a 1080x1920 preview -> renders/aurum_research_02_1080p.mp4
     python scripts/render.py --from 0 --to 12 # a stage render
     python scripts/render.py --still 15.5     # one frame -> renders/still_15.50.png
 
-Same settings as episode 01: frames drawn at 2x and box-filtered, piped to
-libx264 High (CRF 16, preset slow, yuv420p, BT.709), AAC 256 kb/s 48 kHz,
-SHA-256 of the raw frame stream recorded next to the output.
+The final is always native Ultra HD 4K: every frame is drawn at 2160x3840
+(supersampled 2x and box-filtered), never upscaled, then encoded with the
+series master profile (episode 01's render.py, MASTER: H.264 High, CRF 6,
+veryslow, aq-mode 3, AAC 320 kb/s). The SHA-256 of the raw frame stream is
+recorded next to the output.
 """
 
 from __future__ import annotations
@@ -24,7 +26,7 @@ SERIES = ROOT.parent / "gold-sweeps" / "scripts"
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--res", type=int, default=1080, choices=[1080, 2160])
+    ap.add_argument("--res", type=int, default=2160, choices=[1080, 2160])
     ap.add_argument("--from", dest="t0", type=float, default=0.0)
     ap.add_argument("--to", dest="t1", type=float, default=None)
     ap.add_argument("--still", type=float, default=None)
@@ -67,7 +69,7 @@ def main() -> None:
         return
     first = round(args.t0 * FPS)
     last = prod.frames if args.t1 is None else min(prod.frames, round(args.t1 * FPS))
-    tag = "" if args.res == 1080 else f"_{args.res}"
+    tag = "" if args.res == 2160 else "_1080p"
     out = (
         Path(args.out).resolve()
         if args.out
@@ -92,9 +94,10 @@ def main() -> None:
     )
     meta = {
         "out": str(out.relative_to(ROOT)),
-        "resolution": f"{args.res}x{args.res * 16 // 9}",
+        "resolution": res["resolution"],
         "frames": res["frames"],
         "frame_digest_sha256": res["frame_digest"],
+        "encoder": res["encoder"],
     }
     out.with_suffix(".render.json").write_text(json.dumps(meta, indent=1))
     out.with_suffix(".boxes.json").write_text(

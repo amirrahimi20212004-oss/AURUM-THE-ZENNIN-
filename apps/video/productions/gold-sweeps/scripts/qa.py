@@ -111,9 +111,9 @@ def main() -> None:
     v = next(s for s in meta["streams"] if s["codec_type"] == "video")
     a = next(s for s in meta["streams"] if s["codec_type"] == "audio")
     rep.add(
-        "resolution 1080x1920 (9:16)",
-        (v["width"], v["height"]) == (1080, 1920),
-        f"{v['width']}x{v['height']}",
+        "native Ultra HD 4K: 2160x3840 (9:16)",
+        (v["width"], v["height"]) == (2160, 3840),
+        f"{v['width']}x{v['height']}, {int(meta['format']['bit_rate']) // 1000:,} kb/s",
     )
     rep.add(
         "30 fps, matching the reference", v["r_frame_rate"] == "30/1", v["r_frame_rate"]
@@ -305,10 +305,11 @@ def decoded(t: float) -> np.ndarray:
             str(FINAL),
             "-frames:v",
             "1",
+            # box-reduced to the 1080x1920 analysis grid, decoded as a BT.709 player shows it
+            "-vf",
+            "scale=w=1080:h=1920:flags=area:in_color_matrix=bt709:in_range=tv:out_range=pc,format=gray",
             "-f",
             "rawvideo",
-            "-pix_fmt",
-            "gray",
             "-",
         ],
         capture_output=True,

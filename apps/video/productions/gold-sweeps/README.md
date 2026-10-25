@@ -8,7 +8,8 @@ narration, and marked as not independently verified by Aurum.
 
 | deliverable | where |
 |---|---|
-| Final video | `final/AURUM_GOLD_SWEEPS_FINAL.mp4` (1080×1920, 30 fps, H.264 High, AAC 48 kHz, −16 LUFS) |
+| Final video | `final/AURUM_GOLD_SWEEPS_FINAL.mp4`: **native Ultra HD 4K, 2160×3840**, 30 fps, H.264 High (series master profile: CRF 6, veryslow, BT.709), AAC 320 kb/s 48 kHz, −16 LUFS. Not in git (size); it rebuilds exactly, and its frame digest is in `final/*.render.json` |
+| 1080p preview (not the deliverable) | `preview/AURUM_GOLD_SWEEPS_1080p_preview.mp4` |
 | QA report | `final/AURUM_QA_REPORT.md` |
 | Shot breakdown (reference → final) | `final/AURUM_SHOT_BREAKDOWN.csv` |
 | Editable project | this directory (`scripts/`, `project/`, `assets/`) |
@@ -19,7 +20,8 @@ narration, and marked as not independently verified by Aurum.
 ```bash
 python3.12 -m venv .venv && .venv/bin/pip install numpy pillow opencv-python-headless scipy
 sudo apt install ffmpeg festival festvox-us-slt-hts      # macOS: brew install ffmpeg festival (voice: see below)
-.venv/bin/python scripts/render.py                         # -> renders/aurum_gold_sweeps.mp4
+.venv/bin/python scripts/render.py                         # the final, native 4K -> renders/aurum_gold_sweeps.mp4
+.venv/bin/python scripts/render.py --res 1080             # a 1080p preview
 .venv/bin/python scripts/render.py --from 0 --to 12        # a stage render
 .venv/bin/python scripts/render.py --still 7.5             # one frame
 cp renders/aurum_gold_sweeps.mp4 final/AURUM_GOLD_SWEEPS_FINAL.mp4

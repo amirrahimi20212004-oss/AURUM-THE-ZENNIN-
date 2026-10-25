@@ -141,6 +141,7 @@ rather than copy it. Its rules are written down in
 | 01 · Gold Sweeps | `productions/gold-sweeps/` | QuantLab's PDH/PDL sweep study, rebuilt in Aurum's style, credited, not verified by Aurum |
 | 02 · The Closest Edge | `productions/closest-edge/` | Aurum's opening-drift strategy (P808 → P911 → P912): the closest it has come, and why that is still not proof |
 
+Every final video is **native Ultra HD 4K (2160×3840)** with the series master profile; 1080p copies are previews only.
 Each production has its own `README.md`, render, QA and report scripts.
 
 ## Remaining limitations

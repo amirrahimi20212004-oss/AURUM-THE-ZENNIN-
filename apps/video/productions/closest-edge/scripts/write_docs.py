@@ -291,12 +291,17 @@ def qa_doc() -> None:
     anim = load("project/animation_timeline.json")
     ok = all(c["pass"] for c in qa["checks"])
     render = load("final/AURUM_RESEARCH_02_CLOSEST_EDGE.render.json")
-    four_k = ROOT / "final" / "AURUM_RESEARCH_02_CLOSEST_EDGE_4K.render.json"
+    enc = render.get("encoder", {})
     out = [
         "# Video 02 — QA report",
         "",
-        f"**File:** `{qa['file']}` · {render['resolution']} · {render['frames']} frames · raw frame digest "
-        f"`{render['frame_digest_sha256'][:16]}…`",
+        f"**File:** `{qa['file']}` · **{render['resolution']}, native Ultra HD 4K** · {render['frames']} frames · "
+        f"raw frame digest `{render['frame_digest_sha256'][:16]}…`",
+        "",
+        f"**Master profile:** H.264 {enc.get('profile', '')} CRF {enc.get('crf', '')}, preset {enc.get('preset', '')}, "
+        f"{enc.get('x264_params', '')}, {enc.get('pix_fmt', '')}, {enc.get('colour', '')}; {enc.get('audio', '')}. "
+        "Every frame is drawn at 2160×3840 (supersampled 2×), never upscaled; the profile was chosen by measurement "
+        "(`../AURUM_VIDEO_STYLE_BIBLE.md` §9).",
         "",
         f"**Result: {'ALL CHECKS PASS' if ok else 'FAILURES PRESENT'}** ({sum(c['pass'] for c in qa['checks'])} of "
         f"{len(qa['checks'])}). Loudness {qa['loudness_lufs']} LUFS, true peak {qa['true_peak_dbtp']} dBTP, narration "
@@ -312,27 +317,6 @@ def qa_doc() -> None:
         out.append(
             f"| {c['check']} | {'PASS' if c['pass'] else '**FAIL**'} | {c['detail'].replace('|', chr(92) + '|')} |"
         )
-    if four_k.exists():
-        k = json.loads(four_k.read_text())
-        out += [
-            "",
-            f"**Native 4K master:** `{k['out']}`, {k['resolution']}, {k['frames']} frames, digest "
-            f"`{k['frame_digest_sha256'][:16]}…`. Drawn natively at 2160×3840 (the series geometry at scale 3.75, "
-            "supersampled 2× like the 1080p master), not upscaled. Same soundtrack file.",
-        ]
-    k4 = ROOT / "quality_control" / "qa_results_4k.json"
-    if k4.exists():
-        out += [
-            "",
-            "## Native 4K master checks",
-            "",
-            "| check | result | detail |",
-            "|---|---|---|",
-        ]
-        for c in json.loads(k4.read_text())["checks"]:
-            out.append(
-                f"| {c['check']} | {'PASS' if c['pass'] else '**FAIL**'} | {c['detail'].replace('|', chr(92) + '|')} |"
-            )
     integ = ROOT / "quality_control" / "series_integrity.json"
     if integ.exists():
         g = json.loads(integ.read_text())
@@ -386,7 +370,12 @@ def qa_doc() -> None:
         "- the +5.3 BP figure sat on the drift line: moved into headroom with a connector;",
         "- the equity curve's 2015–2022 section drew in 0.5 s: the scene now arrives 0.9 s before its line;",
         "- the verdict's last block held for 0.4 s: it now arrives with its line and holds 1.3 s;",
-        "- a study named 'Edge Census' tripped the claim lint: its tile is titled SIGNAL CENSUS.",
+        "- a study named 'Edge Census' tripped the claim lint: its tile is titled SIGNAL CENSUS;",
+        "- **colour matrix (series-wide):** the encoder converted RGB to YUV with BT.601 but tagged the file "
+        "BT.709, so BT.709 players showed Aurum green #46E65B as (56, 205, 87) and red #E45858 as "
+        "(239, 101, 85). The series encoder now converts with BT.709 (QA 15d measures the displayed colours);",
+        "- **resolution and encoding (series-wide):** the final is now always native 2160×3840 with the "
+        "measured master profile (CRF 6, veryslow, aq-mode 3, AAC 320 kb/s), replacing 1080×1920 at CRF 16.",
         "",
         "## Remaining limitations",
         "",

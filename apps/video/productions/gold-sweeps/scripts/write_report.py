@@ -82,6 +82,12 @@ def main() -> None:
         "audio or watermark is used in the final video. The research and its figures are QuantLab's and are "
         "credited as such and marked as not independently verified by Aurum.",
         "",
+        "**Format:** the final is native Ultra HD 4K, 2160x3840, drawn at 4K (never upscaled), encoded with the "
+        "series master profile: H.264 High CRF 6, veryslow, aq-mode 3, BT.709 matrix and tags, AAC 320 kb/s. "
+        "It was re-rendered from the same frames as the first 1080p delivery; that delivery's RGB-to-YUV "
+        "conversion used BT.601 under a BT.709 tag, which dulled Aurum green on BT.709 players. Fixed in the "
+        "series encoder (see ../AURUM_VIDEO_STYLE_BIBLE.md, section 9).",
+        "",
         "## Checks (measured on the decoded final file)",
         "",
         "| check | result | detail |",
