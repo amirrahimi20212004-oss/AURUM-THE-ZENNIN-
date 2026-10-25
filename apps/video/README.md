@@ -1,0 +1,138 @@
+# video — Aurum research-to-video engine
+
+Turns a finished, committed Aurum experiment into a 1080×1920 MP4 for
+TikTok, Reels or Shorts. Alongside the video it writes a thumbnail, an SRT,
+a caption, a provenance manifest and a render report, then puts the package
+in a review queue. It never publishes anything.
+
+It is isolated from trading. It imports nothing from `aurum_core`, a test
+enforces that, and it reads research evidence only as bytes at a pinned git
+commit. So it can't touch a broker, a database or a working tree, and it
+can't write into `docs/`, `apps/core/` or `packages/`. The output guard
+refuses those paths.
+
+First video: [`library/P812/1e5997ef3159/`](library/P812/1e5997ef3159/), with
+its [render report](library/P812/1e5997ef3159/report.md). What every
+experiment could become: [`CATALOGUE.md`](CATALOGUE.md). What was found
+before any code was written: [`docs/00-discovery.md`](docs/00-discovery.md).
+
+## The rules it enforces
+
+| Rule | Where it is enforced |
+|---|---|
+| Every number on screen traces to a file at a commit | Templates take numbers only as `{claim_id}`; `guardrails.lint_literal_digits` rejects a typed digit; QA re-reads every claim from git |
+| Missing data is shown as missing, never invented | `contract.Unavailable` carries a reason; scenes that need it (`replay`, `equity`) are dropped and the reason is logged |
+| A backtest is never presented as live | `ExecutionKind` on every claim; a "simulated fills, not live trading" label on every frame; live-only phrasing rejected; `Trade` refuses `LIVE_TRADING` |
+| No profit claim unless the experiment's gates passed | `guardrails`: profit words need a negation unless `verdict.profitable_edge and gates_passed` |
+| The verdict is quoted, not paraphrased | A storyboard without a conclusion scene that cites the verdict claim is refused |
+| The truth beats the hook | A refuted finding scores 0 and cannot lead; the finding that decides the verdict takes the twist over a more surprising one |
+| No future candle, no invented intrabar path | `render/replay.py`: a candle appears only after it closes, appears whole, exits sit on their bar, ambiguous bars are flagged |
+| Text stays where the platform leaves it visible | Every text box is recorded per frame; any outside the safe area fails QA |
+
+## Architecture
+
+```
+evidence at a pinned commit (git cat-file, never the working tree)
+  -> adapter: VideoEvidence (Claims and Unavailables, findings, verdict)
+  -> story: pick hook and twist, fill templates  -> guardrails
+  -> audio: local TTS per scene (optional) -> scenes stretched to fit speech
+  -> subtitles: word-timed cues from the same text
+  -> audio mix: synthesised music bed, ducked under speech, synthesised SFX
+  -> render: pure frame(t) functions, process pool, 2x supersampled -> FFmpeg H.264/AAC
+  -> QA: re-read claims, recompute derivations, ffprobe, decode and inspect frames
+  -> library/<EXP>/<video_id>/ + index.json (review queue and archive)
+```
+
+| Module | Job |
+|---|---|
+| `contract.py` | The Phase 1 data contract: `Claim`, `Unavailable`, `Trade`, `Candle`, `ExecutionKind`, `VideoEvidence` |
+| `sources.py` | `GitEvidence`: JSON pointers, unique quoted lines and AST-parsed constants at a commit |
+| `adapters/` | One per experiment: where each value lives. `p812.py` and its script `p812_story.py` |
+| `story.py`, `guardrails.py` | Storyboards, finding selection, and what a script may not say |
+| `render/` | `theme`, `canvas` (supersampled drawing), `components` (scene library), `replay` (historical market replay), `engine` (frames to FFmpeg) |
+| `audio.py`, `subtitles.py` | Narration backends, synthesised music and SFX, mixing, cues, SRT |
+| `pipeline.py`, `qa.py`, `report.py` | One build, its checks, its report |
+| `queue.py`, `catalogue.py`, `cli.py` | Job queue, review and archive, readiness catalogue, command line |
+
+### Why this rendering stack
+
+Python + NumPy + Pillow draw the frames and FFmpeg encodes them. I considered
+three alternatives:
+
+- **Manim** has beautiful maths animation, but needs Cairo, Pango and often LaTeX, which is a heavy, fragile install on macOS.
+- **Remotion** (React to video) has excellent motion quality, but needs Node plus a headless Chrome per render. That's a second toolchain to maintain beside a Python research stack.
+- **MoviePy** wraps FFmpeg with per-frame Python overhead and adds little over drawing frames directly.
+
+Pillow doesn't anti-alias shapes, so frames are drawn at 2× and box-filtered
+down. Each frame is a pure function of the storyboard and time, which buys
+three things: frames render in parallel, a re-render is bit-identical (the
+raw-frame SHA-256 is in every manifest), and any frame can be pulled out
+for a test.
+
+On this Linux container, with 4 workers, the 60 s standard video took 64–80 s
+to render across four runs. Render time on Apple Silicon has not been measured.
+
+## Setup (Apple Silicon Mac)
+
+```bash
+brew install ffmpeg                    # the only system dependency
+cd apps/video
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e ".[dev]"
+git fetch origin claude/eager-tesla-90orqs   # P812's evidence commit must be present locally
+```
+
+For narration, macOS's built-in `say` is used automatically. It's free and
+offline. On Linux, `apt install espeak-ng` gives a robotic but working voice.
+With neither, videos are narration-free and the burned-in subtitles carry the
+script. Music and effects are synthesised by `audio.py`, so no third-party
+audio is ever downloaded.
+
+## Use
+
+```bash
+.venv/bin/python -m aurum_video catalogue --out CATALOGUE.md   # what could become a video
+.venv/bin/python -m aurum_video build P812 --qa                # one checked package (auto narration)
+.venv/bin/python -m aurum_video build P812 --variant short --narration none --qa
+.venv/bin/python -m aurum_video build P812 --preview           # 1x, watermarked, never queued
+
+.venv/bin/python -m aurum_video scan            # enqueue completed experiments that have adapters
+.venv/bin/python -m aurum_video work            # render queued jobs: one at a time, nice 15, timeout
+.venv/bin/python -m aurum_video status
+
+.venv/bin/python -m aurum_video review list
+.venv/bin/python -m aurum_video review approve <video_id> --note "numbers checked against report.md"
+.venv/bin/python -m aurum_video review publish <video_id> --url https://...   # records it; does not post
+```
+
+Variants: `short` (38 s), `standard` (60 s), `long` (81 s), measured without narration.
+Narration stretches scenes so speech always fits.
+
+The worker is a cron-able command, not a daemon. To render after research
+runs, schedule `scan && work` at night, or call it from the end of a
+research script. It takes a file lock, so two workers never overlap. It
+renders in a child process at lowered priority with a timeout and
+single-threaded numeric libraries, and a failed job is recorded in
+`var/queue/failed/` with its log, not raised.
+
+## Adding an experiment
+
+1. Pin it. Choose the commit that last touched its evidence and record the branch.
+2. Write `adapters/<id>.py`. Map every value with `ClaimBook.json`, `.quote`, `.code` or `.derive`. Anything not committed is `Unavailable("<field>", "<why>")`.
+3. Declare its `Finding`s honestly. `strength` is what the experiment established, not what makes a good video.
+4. Write `adapters/<id>_story.py`. Scenes per role and variant, with numbers only as `{claim}` placeholders.
+5. Register it in `adapters/__init__.py`, add `cross_checks`, and run `make video-check` and `build --qa`.
+
+For a price replay, the adapter must also provide `candles` (a
+`CandleSeries` with `DataOrigin.VENDOR` and the file it came from) and a
+`TradeLedger`. `replay.validate` must pass on them before a replay scene
+renders.
+
+## Remaining limitations
+
+- **There is no price replay in the first video.** No Aurum experiment on any branch has committed candles and a timestamped trade ledger (see `CATALOGUE.md`). P812's rows were built from LSE bars cached in a session scratchpad, and the LSE `/vault` endpoint that served them returned HTTP 410 on 2026-10-25. The replay engine is built and tested, but only against a labelled synthetic fixture.
+- **The visual style was designed without the reference video.** The brief cites an example animation that is not in the repository, and I have not seen it. Matching it needs the file.
+- Only one experiment, P812, has an adapter. The other 53 with verdicts and JSON results each need one; the effort per experiment has not been measured.
+- There is one visual template, `aurum-dark-v1`. The template name is part of the video id, so a second template re-renders rather than overwrites, but no second template exists yet.
+- `espeak-ng` narration is intelligible but robotic. macOS `say` is better. No narration path has been listened to by a person.
+- Render time on Apple Silicon is estimated, not measured.
+- The pinned evidence lives on an unmerged branch. If that branch is rewritten, the commit can disappear; QA checks that the commit is still on a remote branch and that the evidence is unchanged at the branch tip.

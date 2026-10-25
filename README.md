@@ -132,6 +132,7 @@ broker/account B-04/B-05).
 
     apps/core/   Python modular monolith (aurum_core)
     apps/web/    Next.js frontend
+    apps/video/  research-to-video engine (aurum_video); reads committed evidence, never writes it
     packages/contracts/  shared event/API schemas
     infra/       docker, compose, observability, deploy
     scripts/     backfill, snapshot, restore drills

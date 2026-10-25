@@ -1,0 +1,1728 @@
+{
+ "cues": [
+  {
+   "index": 1,
+   "start": 0.25,
+   "end": 1.517,
+   "text": "This strategy aims for 10 times",
+   "words": [
+    {
+     "text": "This",
+     "start": 0.25,
+     "end": 0.448
+    },
+    {
+     "text": "strategy",
+     "start": 0.448,
+     "end": 0.804
+    },
+    {
+     "text": "aims",
+     "start": 0.804,
+     "end": 1.002
+    },
+    {
+     "text": "for",
+     "start": 1.002,
+     "end": 1.16
+    },
+    {
+     "text": "10",
+     "start": 1.16,
+     "end": 1.279
+    },
+    {
+     "text": "times",
+     "start": 1.279,
+     "end": 1.517
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "start": 1.517,
+   "end": 2.515,
+   "text": "its risk on every trade.",
+   "words": [
+    {
+     "text": "its",
+     "start": 1.517,
+     "end": 1.676
+    },
+    {
+     "text": "risk",
+     "start": 1.676,
+     "end": 1.876
+    },
+    {
+     "text": "on",
+     "start": 1.876,
+     "end": 1.996
+    },
+    {
+     "text": "every",
+     "start": 1.996,
+     "end": 2.235
+    },
+    {
+     "text": "trade.",
+     "start": 2.235,
+     "end": 2.515
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "start": 2.515,
+   "end": 3.705,
+   "text": "So what actually pays for its",
+   "words": [
+    {
+     "text": "So",
+     "start": 2.515,
+     "end": 2.634
+    },
+    {
+     "text": "what",
+     "start": 2.634,
+     "end": 2.832
+    },
+    {
+     "text": "actually",
+     "start": 2.832,
+     "end": 3.189
+    },
+    {
+     "text": "pays",
+     "start": 3.189,
+     "end": 3.387
+    },
+    {
+     "text": "for",
+     "start": 3.387,
+     "end": 3.546
+    },
+    {
+     "text": "its",
+     "start": 3.546,
+     "end": 3.705
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "start": 3.705,
+   "end": 4.05,
+   "text": "losses?",
+   "words": [
+    {
+     "text": "losses?",
+     "start": 3.705,
+     "end": 4.05
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "start": 4.45,
+   "end": 5.65,
+   "text": "Aurum experiment P812.",
+   "words": [
+    {
+     "text": "Aurum",
+     "start": 4.45,
+     "end": 4.763
+    },
+    {
+     "text": "experiment",
+     "start": 4.763,
+     "end": 5.337
+    },
+    {
+     "text": "P812.",
+     "start": 5.337,
+     "end": 5.65
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "start": 5.65,
+   "end": 7.3,
+   "text": "58,459 backtest trades on 15 US",
+   "words": [
+    {
+     "text": "58,459",
+     "start": 5.65,
+     "end": 6.011
+    },
+    {
+     "text": "backtest",
+     "start": 6.011,
+     "end": 6.475
+    },
+    {
+     "text": "trades",
+     "start": 6.475,
+     "end": 6.836
+    },
+    {
+     "text": "on",
+     "start": 6.836,
+     "end": 6.991
+    },
+    {
+     "text": "15",
+     "start": 6.991,
+     "end": 7.145
+    },
+    {
+     "text": "US",
+     "start": 7.145,
+     "end": 7.3
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "start": 7.3,
+   "end": 7.65,
+   "text": "ETFs.",
+   "words": [
+    {
+     "text": "ETFs.",
+     "start": 7.3,
+     "end": 7.65
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "start": 8.05,
+   "end": 8.914,
+   "text": "The rule is a published",
+   "words": [
+    {
+     "text": "The",
+     "start": 8.05,
+     "end": 8.194
+    },
+    {
+     "text": "rule",
+     "start": 8.194,
+     "end": 8.374
+    },
+    {
+     "text": "is",
+     "start": 8.374,
+     "end": 8.482
+    },
+    {
+     "text": "a",
+     "start": 8.482,
+     "end": 8.554
+    },
+    {
+     "text": "published",
+     "start": 8.554,
+     "end": 8.914
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "start": 8.914,
+   "end": 9.778,
+   "text": "opening-range breakout.",
+   "words": [
+    {
+     "text": "opening-range",
+     "start": 8.914,
+     "end": 9.418
+    },
+    {
+     "text": "breakout.",
+     "start": 9.418,
+     "end": 9.778
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "start": 9.778,
+   "end": 10.849,
+   "text": "Trade in the direction of the",
+   "words": [
+    {
+     "text": "Trade",
+     "start": 9.778,
+     "end": 9.992
+    },
+    {
+     "text": "in",
+     "start": 9.992,
+     "end": 10.099
+    },
+    {
+     "text": "the",
+     "start": 10.099,
+     "end": 10.242
+    },
+    {
+     "text": "direction",
+     "start": 10.242,
+     "end": 10.599
+    },
+    {
+     "text": "of",
+     "start": 10.599,
+     "end": 10.706
+    },
+    {
+     "text": "the",
+     "start": 10.706,
+     "end": 10.849
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "start": 10.849,
+   "end": 11.782,
+   "text": "first five-minute candle.",
+   "words": [
+    {
+     "text": "first",
+     "start": 10.849,
+     "end": 11.064
+    },
+    {
+     "text": "five-minute",
+     "start": 11.064,
+     "end": 11.495
+    },
+    {
+     "text": "candle.",
+     "start": 11.495,
+     "end": 11.782
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "start": 11.782,
+   "end": 12.611,
+   "text": "Stop at its other end.",
+   "words": [
+    {
+     "text": "Stop",
+     "start": 11.782,
+     "end": 11.962
+    },
+    {
+     "text": "at",
+     "start": 11.962,
+     "end": 12.07
+    },
+    {
+     "text": "its",
+     "start": 12.07,
+     "end": 12.215
+    },
+    {
+     "text": "other",
+     "start": 12.215,
+     "end": 12.431
+    },
+    {
+     "text": "end.",
+     "start": 12.431,
+     "end": 12.611
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "start": 12.611,
+   "end": 13.579,
+   "text": "Target, 10 times the risk.",
+   "words": [
+    {
+     "text": "Target,",
+     "start": 12.611,
+     "end": 12.898
+    },
+    {
+     "text": "10",
+     "start": 12.898,
+     "end": 13.005
+    },
+    {
+     "text": "times",
+     "start": 13.005,
+     "end": 13.22
+    },
+    {
+     "text": "the",
+     "start": 13.22,
+     "end": 13.364
+    },
+    {
+     "text": "risk.",
+     "start": 13.364,
+     "end": 13.579
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "start": 13.579,
+   "end": 14.65,
+   "text": "Otherwise, exit at the close.",
+   "words": [
+    {
+     "text": "Otherwise,",
+     "start": 13.579,
+     "end": 13.972
+    },
+    {
+     "text": "exit",
+     "start": 13.972,
+     "end": 14.15
+    },
+    {
+     "text": "at",
+     "start": 14.15,
+     "end": 14.257
+    },
+    {
+     "text": "the",
+     "start": 14.257,
+     "end": 14.4
+    },
+    {
+     "text": "close.",
+     "start": 14.4,
+     "end": 14.65
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "start": 15.05,
+   "end": 16.14,
+   "text": "58,459 simulated trades,",
+   "words": [
+    {
+     "text": "58,459",
+     "start": 15.05,
+     "end": 15.355
+    },
+    {
+     "text": "simulated",
+     "start": 15.355,
+     "end": 15.791
+    },
+    {
+     "text": "trades,",
+     "start": 15.791,
+     "end": 16.14
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "start": 16.14,
+   "end": 17.356,
+   "text": "split before any result was",
+   "words": [
+    {
+     "text": "split",
+     "start": 16.14,
+     "end": 16.401
+    },
+    {
+     "text": "before",
+     "start": 16.401,
+     "end": 16.705
+    },
+    {
+     "text": "any",
+     "start": 16.705,
+     "end": 16.879
+    },
+    {
+     "text": "result",
+     "start": 16.879,
+     "end": 17.183
+    },
+    {
+     "text": "was",
+     "start": 17.183,
+     "end": 17.356
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "start": 17.356,
+   "end": 18.615,
+   "text": "read: discovery, validation,",
+   "words": [
+    {
+     "text": "read:",
+     "start": 17.356,
+     "end": 17.617
+    },
+    {
+     "text": "discovery,",
+     "start": 17.617,
+     "end": 18.094
+    },
+    {
+     "text": "validation,",
+     "start": 18.094,
+     "end": 18.615
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "start": 18.615,
+   "end": 19.705,
+   "text": "and a holdout read once,",
+   "words": [
+    {
+     "text": "and",
+     "start": 18.615,
+     "end": 18.789
+    },
+    {
+     "text": "a",
+     "start": 18.789,
+     "end": 18.876
+    },
+    {
+     "text": "holdout",
+     "start": 18.876,
+     "end": 19.225
+    },
+    {
+     "text": "read",
+     "start": 19.225,
+     "end": 19.443
+    },
+    {
+     "text": "once,",
+     "start": 19.443,
+     "end": 19.705
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "start": 19.705,
+   "end": 20.25,
+   "text": "at the end.",
+   "words": [
+    {
+     "text": "at",
+     "start": 19.705,
+     "end": 19.841
+    },
+    {
+     "text": "the",
+     "start": 19.841,
+     "end": 20.023
+    },
+    {
+     "text": "end.",
+     "start": 20.023,
+     "end": 20.25
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "start": 20.65,
+   "end": 21.936,
+   "text": "74.6% hit the stop.",
+   "words": [
+    {
+     "text": "74.6%",
+     "start": 20.65,
+     "end": 21.036
+    },
+    {
+     "text": "hit",
+     "start": 21.036,
+     "end": 21.293
+    },
+    {
+     "text": "the",
+     "start": 21.293,
+     "end": 21.55
+    },
+    {
+     "text": "stop.",
+     "start": 21.55,
+     "end": 21.936
+    }
+   ]
+  },
+  {
+   "index": 21,
+   "start": 21.936,
+   "end": 24.385,
+   "text": "Only 2.6% ever reached the 10R target.",
+   "words": [
+    {
+     "text": "Only",
+     "start": 21.936,
+     "end": 22.25
+    },
+    {
+     "text": "2.6%",
+     "start": 22.25,
+     "end": 22.564
+    },
+    {
+     "text": "ever",
+     "start": 22.564,
+     "end": 22.878
+    },
+    {
+     "text": "reached",
+     "start": 22.878,
+     "end": 23.38
+    },
+    {
+     "text": "the",
+     "start": 23.38,
+     "end": 23.631
+    },
+    {
+     "text": "10R",
+     "start": 23.631,
+     "end": 23.882
+    },
+    {
+     "text": "target.",
+     "start": 23.882,
+     "end": 24.385
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "start": 24.385,
+   "end": 26.16,
+   "text": "The other 22.8% ran out the",
+   "words": [
+    {
+     "text": "The",
+     "start": 24.385,
+     "end": 24.638
+    },
+    {
+     "text": "other",
+     "start": 24.638,
+     "end": 25.019
+    },
+    {
+     "text": "22.8%",
+     "start": 25.019,
+     "end": 25.399
+    },
+    {
+     "text": "ran",
+     "start": 25.399,
+     "end": 25.653
+    },
+    {
+     "text": "out",
+     "start": 25.653,
+     "end": 25.907
+    },
+    {
+     "text": "the",
+     "start": 25.907,
+     "end": 26.16
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "start": 26.16,
+   "end": 26.65,
+   "text": "clock.",
+   "words": [
+    {
+     "text": "clock.",
+     "start": 26.16,
+     "end": 26.65
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "start": 27.65,
+   "end": 28.902,
+   "text": "Per trade taken, the 10R target",
+   "words": [
+    {
+     "text": "Per",
+     "start": 27.65,
+     "end": 27.806
+    },
+    {
+     "text": "trade",
+     "start": 27.806,
+     "end": 28.041
+    },
+    {
+     "text": "taken,",
+     "start": 28.041,
+     "end": 28.315
+    },
+    {
+     "text": "the",
+     "start": 28.315,
+     "end": 28.471
+    },
+    {
+     "text": "10R",
+     "start": 28.471,
+     "end": 28.628
+    },
+    {
+     "text": "target",
+     "start": 28.628,
+     "end": 28.902
+    }
+   ]
+  },
+  {
+   "index": 25,
+   "start": 28.902,
+   "end": 29.433,
+   "text": "adds 0.26 R.",
+   "words": [
+    {
+     "text": "adds",
+     "start": 28.902,
+     "end": 29.106
+    },
+    {
+     "text": "0.26",
+     "start": 29.106,
+     "end": 29.31
+    },
+    {
+     "text": "R.",
+     "start": 29.31,
+     "end": 29.433
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "start": 29.433,
+   "end": 30.76,
+   "text": "The humble time exit adds 0.55 R,",
+   "words": [
+    {
+     "text": "The",
+     "start": 29.433,
+     "end": 29.589
+    },
+    {
+     "text": "humble",
+     "start": 29.589,
+     "end": 29.862
+    },
+    {
+     "text": "time",
+     "start": 29.862,
+     "end": 30.058
+    },
+    {
+     "text": "exit",
+     "start": 30.058,
+     "end": 30.253
+    },
+    {
+     "text": "adds",
+     "start": 30.253,
+     "end": 30.448
+    },
+    {
+     "text": "0.55",
+     "start": 30.448,
+     "end": 30.643
+    },
+    {
+     "text": "R,",
+     "start": 30.643,
+     "end": 30.76
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "start": 30.76,
+   "end": 31.747,
+   "text": "more than twice as much.",
+   "words": [
+    {
+     "text": "more",
+     "start": 30.76,
+     "end": 30.958
+    },
+    {
+     "text": "than",
+     "start": 30.958,
+     "end": 31.155
+    },
+    {
+     "text": "twice",
+     "start": 31.155,
+     "end": 31.392
+    },
+    {
+     "text": "as",
+     "start": 31.392,
+     "end": 31.51
+    },
+    {
+     "text": "much.",
+     "start": 31.51,
+     "end": 31.747
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "start": 31.747,
+   "end": 32.809,
+   "text": "It's not a lottery ticket.",
+   "words": [
+    {
+     "text": "It's",
+     "start": 31.747,
+     "end": 31.943
+    },
+    {
+     "text": "not",
+     "start": 31.943,
+     "end": 32.101
+    },
+    {
+     "text": "a",
+     "start": 32.101,
+     "end": 32.179
+    },
+    {
+     "text": "lottery",
+     "start": 32.179,
+     "end": 32.494
+    },
+    {
+     "text": "ticket.",
+     "start": 32.494,
+     "end": 32.809
+    }
+   ]
+  },
+  {
+   "index": 29,
+   "start": 32.809,
+   "end": 34.022,
+   "text": "It's a trade that survives the",
+   "words": [
+    {
+     "text": "It's",
+     "start": 32.809,
+     "end": 33.004
+    },
+    {
+     "text": "a",
+     "start": 33.004,
+     "end": 33.083
+    },
+    {
+     "text": "trade",
+     "start": 33.083,
+     "end": 33.318
+    },
+    {
+     "text": "that",
+     "start": 33.318,
+     "end": 33.513
+    },
+    {
+     "text": "survives",
+     "start": 33.513,
+     "end": 33.866
+    },
+    {
+     "text": "the",
+     "start": 33.866,
+     "end": 34.022
+    }
+   ]
+  },
+  {
+   "index": 30,
+   "start": 34.022,
+   "end": 34.25,
+   "text": "day.",
+   "words": [
+    {
+     "text": "day.",
+     "start": 34.022,
+     "end": 34.25
+    }
+   ]
+  },
+  {
+   "index": 31,
+   "start": 34.65,
+   "end": 36.42,
+   "text": "A trade that reaches the close",
+   "words": [
+    {
+     "text": "A",
+     "start": 34.65,
+     "end": 34.764
+    },
+    {
+     "text": "trade",
+     "start": 34.764,
+     "end": 35.107
+    },
+    {
+     "text": "that",
+     "start": 35.107,
+     "end": 35.392
+    },
+    {
+     "text": "reaches",
+     "start": 35.392,
+     "end": 35.849
+    },
+    {
+     "text": "the",
+     "start": 35.849,
+     "end": 36.078
+    },
+    {
+     "text": "close",
+     "start": 36.078,
+     "end": 36.42
+    }
+   ]
+  },
+  {
+   "index": 32,
+   "start": 36.42,
+   "end": 37.803,
+   "text": "pays a median of 2.0 R.",
+   "words": [
+    {
+     "text": "pays",
+     "start": 36.42,
+     "end": 36.708
+    },
+    {
+     "text": "a",
+     "start": 36.708,
+     "end": 36.824
+    },
+    {
+     "text": "median",
+     "start": 36.824,
+     "end": 37.227
+    },
+    {
+     "text": "of",
+     "start": 37.227,
+     "end": 37.4
+    },
+    {
+     "text": "2.0",
+     "start": 37.4,
+     "end": 37.63
+    },
+    {
+     "text": "R.",
+     "start": 37.63,
+     "end": 37.803
+    }
+   ]
+  },
+  {
+   "index": 33,
+   "start": 37.803,
+   "end": 39.463,
+   "text": "Only a small tail ends below",
+   "words": [
+    {
+     "text": "Only",
+     "start": 37.803,
+     "end": 38.089
+    },
+    {
+     "text": "a",
+     "start": 38.089,
+     "end": 38.204
+    },
+    {
+     "text": "small",
+     "start": 38.204,
+     "end": 38.547
+    },
+    {
+     "text": "tail",
+     "start": 38.547,
+     "end": 38.833
+    },
+    {
+     "text": "ends",
+     "start": 38.833,
+     "end": 39.119
+    },
+    {
+     "text": "below",
+     "start": 39.119,
+     "end": 39.463
+    }
+   ]
+  },
+  {
+   "index": 34,
+   "start": 39.463,
+   "end": 39.85,
+   "text": "zero.",
+   "words": [
+    {
+     "text": "zero.",
+     "start": 39.463,
+     "end": 39.85
+    }
+   ]
+  },
+  {
+   "index": 35,
+   "start": 40.25,
+   "end": 41.375,
+   "text": "Now add trading costs.",
+   "words": [
+    {
+     "text": "Now",
+     "start": 40.25,
+     "end": 40.446
+    },
+    {
+     "text": "add",
+     "start": 40.446,
+     "end": 40.641
+    },
+    {
+     "text": "trading",
+     "start": 40.641,
+     "end": 41.033
+    },
+    {
+     "text": "costs.",
+     "start": 41.033,
+     "end": 41.375
+    }
+   ]
+  },
+  {
+   "index": 36,
+   "start": 41.375,
+   "end": 42.828,
+   "text": "Before costs it makes 0.061 R",
+   "words": [
+    {
+     "text": "Before",
+     "start": 41.375,
+     "end": 41.714
+    },
+    {
+     "text": "costs",
+     "start": 41.714,
+     "end": 42.005
+    },
+    {
+     "text": "it",
+     "start": 42.005,
+     "end": 42.15
+    },
+    {
+     "text": "makes",
+     "start": 42.15,
+     "end": 42.441
+    },
+    {
+     "text": "0.061",
+     "start": 42.441,
+     "end": 42.731
+    },
+    {
+     "text": "R",
+     "start": 42.731,
+     "end": 42.828
+    }
+   ]
+  },
+  {
+   "index": 37,
+   "start": 42.828,
+   "end": 43.297,
+   "text": "a trade.",
+   "words": [
+    {
+     "text": "a",
+     "start": 42.828,
+     "end": 42.932
+    },
+    {
+     "text": "trade.",
+     "start": 42.932,
+     "end": 43.297
+    }
+   ]
+  },
+  {
+   "index": 38,
+   "start": 43.297,
+   "end": 44.703,
+   "text": "At a realistic 3 basis point",
+   "words": [
+    {
+     "text": "At",
+     "start": 43.297,
+     "end": 43.442
+    },
+    {
+     "text": "a",
+     "start": 43.442,
+     "end": 43.539
+    },
+    {
+     "text": "realistic",
+     "start": 43.539,
+     "end": 44.024
+    },
+    {
+     "text": "3",
+     "start": 44.024,
+     "end": 44.121
+    },
+    {
+     "text": "basis",
+     "start": 44.121,
+     "end": 44.412
+    },
+    {
+     "text": "point",
+     "start": 44.412,
+     "end": 44.703
+    }
+   ]
+  },
+  {
+   "index": 39,
+   "start": 44.703,
+   "end": 45.922,
+   "text": "round trip, that becomes",
+   "words": [
+    {
+     "text": "round",
+     "start": 44.703,
+     "end": 44.996
+    },
+    {
+     "text": "trip,",
+     "start": 44.996,
+     "end": 45.288
+    },
+    {
+     "text": "that",
+     "start": 45.288,
+     "end": 45.532
+    },
+    {
+     "text": "becomes",
+     "start": 45.532,
+     "end": 45.922
+    }
+   ]
+  },
+  {
+   "index": 40,
+   "start": 45.922,
+   "end": 46.438,
+   "text": "−0.143 R.",
+   "words": [
+    {
+     "text": "−0.143",
+     "start": 45.922,
+     "end": 46.283
+    },
+    {
+     "text": "R.",
+     "start": 46.283,
+     "end": 46.438
+    }
+   ]
+  },
+  {
+   "index": 41,
+   "start": 46.438,
+   "end": 47.938,
+   "text": "In the holdout, it breaks even",
+   "words": [
+    {
+     "text": "In",
+     "start": 46.438,
+     "end": 46.583
+    },
+    {
+     "text": "the",
+     "start": 46.583,
+     "end": 46.776
+    },
+    {
+     "text": "holdout,",
+     "start": 46.776,
+     "end": 47.212
+    },
+    {
+     "text": "it",
+     "start": 47.212,
+     "end": 47.357
+    },
+    {
+     "text": "breaks",
+     "start": 47.357,
+     "end": 47.696
+    },
+    {
+     "text": "even",
+     "start": 47.696,
+     "end": 47.938
+    }
+   ]
+  },
+  {
+   "index": 42,
+   "start": 47.938,
+   "end": 49.25,
+   "text": "at just 0.51 basis points.",
+   "words": [
+    {
+     "text": "at",
+     "start": 47.938,
+     "end": 48.083
+    },
+    {
+     "text": "just",
+     "start": 48.083,
+     "end": 48.326
+    },
+    {
+     "text": "0.51",
+     "start": 48.326,
+     "end": 48.569
+    },
+    {
+     "text": "basis",
+     "start": 48.569,
+     "end": 48.861
+    },
+    {
+     "text": "points.",
+     "start": 48.861,
+     "end": 49.25
+    }
+   ]
+  },
+  {
+   "index": 43,
+   "start": 49.65,
+   "end": 50.78,
+   "text": "The verdict: discovery only.",
+   "words": [
+    {
+     "text": "The",
+     "start": 49.65,
+     "end": 49.806
+    },
+    {
+     "text": "verdict:",
+     "start": 49.806,
+     "end": 50.157
+    },
+    {
+     "text": "discovery",
+     "start": 50.157,
+     "end": 50.547
+    },
+    {
+     "text": "only.",
+     "start": 50.547,
+     "end": 50.78
+    }
+   ]
+  },
+  {
+   "index": 44,
+   "start": 50.78,
+   "end": 51.609,
+   "text": "The pattern is real,",
+   "words": [
+    {
+     "text": "The",
+     "start": 50.78,
+     "end": 50.938
+    },
+    {
+     "text": "pattern",
+     "start": 50.938,
+     "end": 51.254
+    },
+    {
+     "text": "is",
+     "start": 51.254,
+     "end": 51.373
+    },
+    {
+     "text": "real,",
+     "start": 51.373,
+     "end": 51.609
+    }
+   ]
+  },
+  {
+   "index": 45,
+   "start": 51.609,
+   "end": 52.815,
+   "text": "but it is too small to survive",
+   "words": [
+    {
+     "text": "but",
+     "start": 51.609,
+     "end": 51.765
+    },
+    {
+     "text": "it",
+     "start": 51.765,
+     "end": 51.882
+    },
+    {
+     "text": "is",
+     "start": 51.882,
+     "end": 51.998
+    },
+    {
+     "text": "too",
+     "start": 51.998,
+     "end": 52.154
+    },
+    {
+     "text": "small",
+     "start": 52.154,
+     "end": 52.387
+    },
+    {
+     "text": "to",
+     "start": 52.387,
+     "end": 52.504
+    },
+    {
+     "text": "survive",
+     "start": 52.504,
+     "end": 52.815
+    }
+   ]
+  },
+  {
+   "index": 46,
+   "start": 52.815,
+   "end": 53.757,
+   "text": "costs, and no filter is",
+   "words": [
+    {
+     "text": "costs,",
+     "start": 52.815,
+     "end": 53.09
+    },
+    {
+     "text": "and",
+     "start": 53.09,
+     "end": 53.247
+    },
+    {
+     "text": "no",
+     "start": 53.247,
+     "end": 53.365
+    },
+    {
+     "text": "filter",
+     "start": 53.365,
+     "end": 53.639
+    },
+    {
+     "text": "is",
+     "start": 53.639,
+     "end": 53.757
+    }
+   ]
+  },
+  {
+   "index": 47,
+   "start": 53.757,
+   "end": 54.85,
+   "text": "recommended for deployment.",
+   "words": [
+    {
+     "text": "recommended",
+     "start": 53.757,
+     "end": 54.226
+    },
+    {
+     "text": "for",
+     "start": 54.226,
+     "end": 54.382
+    },
+    {
+     "text": "deployment.",
+     "start": 54.382,
+     "end": 54.85
+    }
+   ]
+  },
+  {
+   "index": 48,
+   "start": 55.25,
+   "end": 56.395,
+   "text": "Got a trading idea?",
+   "words": [
+    {
+     "text": "Got",
+     "start": 55.25,
+     "end": 55.479
+    },
+    {
+     "text": "a",
+     "start": 55.479,
+     "end": 55.594
+    },
+    {
+     "text": "trading",
+     "start": 55.594,
+     "end": 56.052
+    },
+    {
+     "text": "idea?",
+     "start": 56.052,
+     "end": 56.395
+    }
+   ]
+  },
+  {
+   "index": 49,
+   "start": 56.395,
+   "end": 57.105,
+   "text": "Send it in.",
+   "words": [
+    {
+     "text": "Send",
+     "start": 56.395,
+     "end": 56.691
+    },
+    {
+     "text": "it",
+     "start": 56.691,
+     "end": 56.868
+    },
+    {
+     "text": "in.",
+     "start": 56.868,
+     "end": 57.105
+    }
+   ]
+  },
+  {
+   "index": 50,
+   "start": 57.105,
+   "end": 58.85,
+   "text": "We'll test it, and show you if",
+   "words": [
+    {
+     "text": "We'll",
+     "start": 57.105,
+     "end": 57.442
+    },
+    {
+     "text": "test",
+     "start": 57.442,
+     "end": 57.724
+    },
+    {
+     "text": "it,",
+     "start": 57.724,
+     "end": 57.949
+    },
+    {
+     "text": "and",
+     "start": 57.949,
+     "end": 58.174
+    },
+    {
+     "text": "show",
+     "start": 58.174,
+     "end": 58.456
+    },
+    {
+     "text": "you",
+     "start": 58.456,
+     "end": 58.681
+    },
+    {
+     "text": "if",
+     "start": 58.681,
+     "end": 58.85
+    }
+   ]
+  },
+  {
+   "index": 51,
+   "start": 58.85,
+   "end": 59.45,
+   "text": "it fails.",
+   "words": [
+    {
+     "text": "it",
+     "start": 58.85,
+     "end": 59.03
+    },
+    {
+     "text": "fails.",
+     "start": 59.03,
+     "end": 59.45
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook_time_exit",
+   "role": "hook",
+   "component": "hook",
+   "start": 0.0,
+   "duration": 4.2,
+   "headline": "A strategy that aims for 10R on every trade.",
+   "lines": [
+    "So what actually pays for its losses?"
+   ],
+   "narration": "This strategy aims for 10 times its risk on every trade. So what actually pays for its losses?",
+   "claims": [
+    "rule_target_multiple"
+   ]
+  },
+  {
+   "id": "intro",
+   "role": "intro",
+   "component": "title",
+   "start": 4.2,
+   "duration": 3.6,
+   "headline": "P812",
+   "lines": [
+    "Edge Concentration Atlas",
+    "58,459 backtest trades",
+    "15 US ETFs · 2009–2026"
+   ],
+   "narration": "Aurum experiment P812. 58,459 backtest trades on 15 US ETFs.",
+   "claims": [
+    "experiment_id",
+    "n_trades",
+    "n_instruments",
+    "window_start",
+    "window_end"
+   ]
+  },
+  {
+   "id": "rule",
+   "role": "hypothesis",
+   "component": "rule",
+   "start": 7.8,
+   "duration": 7.0,
+   "headline": "THE RULE",
+   "lines": [
+    "Zarattini, C. and Aziz, A. (2023)"
+   ],
+   "narration": "The rule is a published opening-range breakout. Trade in the direction of the first five-minute candle. Stop at its other end. Target, 10 times the risk. Otherwise, exit at the close.",
+   "claims": [
+    "rule_target_multiple",
+    "paper_citation",
+    "rule_opening_range",
+    "rule_direction",
+    "rule_entry",
+    "rule_stop",
+    "rule_target",
+    "rule_time_exit",
+    "rule_tie_break"
+   ]
+  },
+  {
+   "id": "test",
+   "role": "test",
+   "component": "test",
+   "start": 14.8,
+   "duration": 5.6,
+   "headline": "THE TEST",
+   "lines": [
+    "15 US ETFs · five-minute bars · trades scored 2009–2026, after a warm-up year",
+    "Declared before any result was read, and never changed:"
+   ],
+   "narration": "58,459 simulated trades, split before any result was read: discovery, validation, and a holdout read once, at the end.",
+   "claims": [
+    "n_trades",
+    "n_instruments",
+    "window_start",
+    "window_end",
+    "prereg",
+    "holdout_read_once",
+    "discovery_y0",
+    "discovery_y1",
+    "n_discovery",
+    "validation_y0",
+    "validation_y1",
+    "n_validation",
+    "holdout_y0",
+    "holdout_y1",
+    "n_holdout"
+   ]
+  },
+  {
+   "id": "exits",
+   "role": "results",
+   "component": "exit_counter",
+   "start": 20.4,
+   "duration": 7.0,
+   "headline": "HOW 58,459 TRADES ENDED",
+   "lines": [],
+   "narration": "74.6% hit the stop. Only 2.6% ever reached the 10R target. The other 22.8% ran out the clock.",
+   "claims": [
+    "stop_share_all",
+    "target_share_all",
+    "rule_target_multiple",
+    "close_share_all",
+    "n_trades",
+    "stop_n_all",
+    "close_n_all",
+    "target_n_all"
+   ]
+  },
+  {
+   "id": "contribution",
+   "role": "results",
+   "component": "r_contribution",
+   "start": 27.4,
+   "duration": 7.0,
+   "headline": "WHERE THE R COMES FROM",
+   "lines": [],
+   "narration": "Per trade taken, the 10R target adds 0.26 R. The humble time exit adds 0.55 R, more than twice as much. It's not a lottery ticket. It's a trade that survives the day.",
+   "claims": [
+    "rule_target_multiple",
+    "target_rpt_all",
+    "close_rpt_all",
+    "close_vs_target_ratio",
+    "n_trades",
+    "stop_rpt_all",
+    "expectancy_gross_all"
+   ]
+  },
+  {
+   "id": "distribution",
+   "role": "results",
+   "component": "distribution",
+   "start": 34.4,
+   "duration": 5.6,
+   "headline": "WHAT A TRADE THAT SURVIVES PAYS",
+   "lines": [],
+   "narration": "A trade that reaches the close pays a median of 2.0 R. Only a small tail ends below zero.",
+   "claims": [
+    "close_p50",
+    "close_n_all",
+    "close_p05",
+    "close_p25",
+    "close_p75",
+    "close_p95"
+   ]
+  },
+  {
+   "id": "twist_costs",
+   "role": "twist",
+   "component": "cost_impact",
+   "start": 40.0,
+   "duration": 9.4,
+   "headline": "NOW ADD COSTS",
+   "lines": [],
+   "narration": "Now add trading costs. Before costs it makes 0.061 R a trade. At a realistic 3 basis point round trip, that becomes −0.143 R. In the holdout, it breaks even at just 0.51 basis points.",
+   "claims": [
+    "expectancy_gross_all",
+    "realistic_cost",
+    "exp_all_3bps",
+    "breakeven_holdout",
+    "exp_all_0bps",
+    "exp_all_1bps",
+    "exp_all_5bps",
+    "exp_gap_0bps",
+    "exp_gap_1bps",
+    "exp_gap_3bps",
+    "exp_gap_5bps",
+    "breakeven_all",
+    "breakeven_gap"
+   ]
+  },
+  {
+   "id": "verdict",
+   "role": "conclusion",
+   "component": "verdict",
+   "start": 49.4,
+   "duration": 5.6,
+   "headline": "VERDICT",
+   "lines": [
+    "No filter is recommended for deployment.",
+    "Discovery only. No rule modification was made, no parameter was tuned,"
+   ],
+   "narration": "The verdict: discovery only. The pattern is real, but it is too small to survive costs, and no filter is recommended for deployment.",
+   "claims": [
+    "verdict",
+    "discovery_only"
+   ]
+  },
+  {
+   "id": "outro",
+   "role": "ending",
+   "component": "outro",
+   "start": 55.0,
+   "duration": 4.6,
+   "headline": "Got a trading idea?",
+   "lines": [
+    "Send it in. We'll test it, and show you if it fails."
+   ],
+   "narration": "Got a trading idea? Send it in. We'll test it, and show you if it fails.",
+   "claims": [
+    "experiment_id"
+   ]
+  }
+ ],
+ "duration": 59.6
+}

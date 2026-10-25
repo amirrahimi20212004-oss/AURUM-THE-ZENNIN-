@@ -83,3 +83,22 @@ jobs:
 
       - name: pytest (unit, T-INT, T-REPLAY, T-SCHEMA, T-LOOKAHEAD, T-LINEAGE)
         run: cd apps/core && .venv/bin/pytest -v
+
+  video:
+    name: video (lint, type-check, guardrails, replay, render)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the research branch that pins P812's evidence (tests skip if it is gone)
+        run: git fetch --no-tags origin claude/eager-tesla-90orqs || true
+      - name: FFmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.11.*"
+      - run: uv venv --python 3.12 apps/video/.venv
+      - run: cd apps/video && uv pip install --python .venv/bin/python -e ".[dev]"
+      - run: cd apps/video && .venv/bin/black --check src tests
+      - run: cd apps/video && .venv/bin/ruff check src tests
+      - run: cd apps/video && .venv/bin/mypy
+      - run: cd apps/video && .venv/bin/pytest -v

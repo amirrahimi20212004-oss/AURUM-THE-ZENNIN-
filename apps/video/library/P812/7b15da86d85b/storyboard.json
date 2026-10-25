@@ -1,0 +1,566 @@
+{
+ "cues": [
+  {
+   "index": 1,
+   "start": 0.25,
+   "end": 2.194,
+   "text": "This strategy aims for 10 times",
+   "words": [
+    {
+     "text": "This",
+     "start": 0.25,
+     "end": 0.554
+    },
+    {
+     "text": "strategy",
+     "start": 0.554,
+     "end": 1.101
+    },
+    {
+     "text": "aims",
+     "start": 1.101,
+     "end": 1.404
+    },
+    {
+     "text": "for",
+     "start": 1.404,
+     "end": 1.647
+    },
+    {
+     "text": "10",
+     "start": 1.647,
+     "end": 1.83
+    },
+    {
+     "text": "times",
+     "start": 1.83,
+     "end": 2.194
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "start": 2.194,
+   "end": 2.842,
+   "text": "its risk.",
+   "words": [
+    {
+     "text": "its",
+     "start": 2.194,
+     "end": 2.454
+    },
+    {
+     "text": "risk.",
+     "start": 2.454,
+     "end": 2.842
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "start": 2.842,
+   "end": 4.61,
+   "text": "So what pays for its losses?",
+   "words": [
+    {
+     "text": "So",
+     "start": 2.842,
+     "end": 3.025
+    },
+    {
+     "text": "what",
+     "start": 3.025,
+     "end": 3.33
+    },
+    {
+     "text": "pays",
+     "start": 3.33,
+     "end": 3.635
+    },
+    {
+     "text": "for",
+     "start": 3.635,
+     "end": 3.879
+    },
+    {
+     "text": "its",
+     "start": 3.879,
+     "end": 4.122
+    },
+    {
+     "text": "losses?",
+     "start": 4.122,
+     "end": 4.61
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "start": 5.31,
+   "end": 8.544,
+   "text": "Only 2.6% ever reached the 10R target.",
+   "words": [
+    {
+     "text": "Only",
+     "start": 5.31,
+     "end": 5.725
+    },
+    {
+     "text": "2.6%",
+     "start": 5.725,
+     "end": 6.139
+    },
+    {
+     "text": "ever",
+     "start": 6.139,
+     "end": 6.554
+    },
+    {
+     "text": "reached",
+     "start": 6.554,
+     "end": 7.217
+    },
+    {
+     "text": "the",
+     "start": 7.217,
+     "end": 7.549
+    },
+    {
+     "text": "10R",
+     "start": 7.549,
+     "end": 7.88
+    },
+    {
+     "text": "target.",
+     "start": 7.88,
+     "end": 8.544
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "start": 12.31,
+   "end": 15.021,
+   "text": "The time exit earns 0.55 R a",
+   "words": [
+    {
+     "text": "The",
+     "start": 12.31,
+     "end": 12.684
+    },
+    {
+     "text": "time",
+     "start": 12.684,
+     "end": 13.151
+    },
+    {
+     "text": "exit",
+     "start": 13.151,
+     "end": 13.619
+    },
+    {
+     "text": "earns",
+     "start": 13.619,
+     "end": 14.18
+    },
+    {
+     "text": "0.55",
+     "start": 14.18,
+     "end": 14.647
+    },
+    {
+     "text": "R",
+     "start": 14.647,
+     "end": 14.834
+    },
+    {
+     "text": "a",
+     "start": 14.834,
+     "end": 15.021
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "start": 15.021,
+   "end": 15.745,
+   "text": "trade.",
+   "words": [
+    {
+     "text": "trade.",
+     "start": 15.021,
+     "end": 15.745
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "start": 15.745,
+   "end": 17.914,
+   "text": "The target, just 0.26.",
+   "words": [
+    {
+     "text": "The",
+     "start": 15.745,
+     "end": 16.122
+    },
+    {
+     "text": "target,",
+     "start": 16.122,
+     "end": 16.876
+    },
+    {
+     "text": "just",
+     "start": 16.876,
+     "end": 17.348
+    },
+    {
+     "text": "0.26.",
+     "start": 17.348,
+     "end": 17.914
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "start": 19.31,
+   "end": 22.448,
+   "text": "Before costs, 0.061 R a trade.",
+   "words": [
+    {
+     "text": "Before",
+     "start": 19.31,
+     "end": 20.019
+    },
+    {
+     "text": "costs,",
+     "start": 20.019,
+     "end": 20.727
+    },
+    {
+     "text": "0.061",
+     "start": 20.727,
+     "end": 21.334
+    },
+    {
+     "text": "R",
+     "start": 21.334,
+     "end": 21.537
+    },
+    {
+     "text": "a",
+     "start": 21.537,
+     "end": 21.739
+    },
+    {
+     "text": "trade.",
+     "start": 21.739,
+     "end": 22.448
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "start": 22.448,
+   "end": 25.586,
+   "text": "At a realistic 3 basis points,",
+   "words": [
+    {
+     "text": "At",
+     "start": 22.448,
+     "end": 22.752
+    },
+    {
+     "text": "a",
+     "start": 22.752,
+     "end": 22.954
+    },
+    {
+     "text": "realistic",
+     "start": 22.954,
+     "end": 23.966
+    },
+    {
+     "text": "3",
+     "start": 23.966,
+     "end": 24.169
+    },
+    {
+     "text": "basis",
+     "start": 24.169,
+     "end": 24.776
+    },
+    {
+     "text": "points,",
+     "start": 24.776,
+     "end": 25.586
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "start": 25.586,
+   "end": 26.468,
+   "text": "−0.143.",
+   "words": [
+    {
+     "text": "−0.143.",
+     "start": 25.586,
+     "end": 26.468
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "start": 28.71,
+   "end": 30.282,
+   "text": "Verdict: discovery only.",
+   "words": [
+    {
+     "text": "Verdict:",
+     "start": 28.71,
+     "end": 29.276
+    },
+    {
+     "text": "discovery",
+     "start": 29.276,
+     "end": 29.905
+    },
+    {
+     "text": "only.",
+     "start": 29.905,
+     "end": 30.282
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "start": 30.282,
+   "end": 32.096,
+   "text": "No filter is recommended for",
+   "words": [
+    {
+     "text": "No",
+     "start": 30.282,
+     "end": 30.47
+    },
+    {
+     "text": "filter",
+     "start": 30.47,
+     "end": 30.908
+    },
+    {
+     "text": "is",
+     "start": 30.908,
+     "end": 31.095
+    },
+    {
+     "text": "recommended",
+     "start": 31.095,
+     "end": 31.846
+    },
+    {
+     "text": "for",
+     "start": 31.846,
+     "end": 32.096
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "start": 32.096,
+   "end": 32.883,
+   "text": "deployment.",
+   "words": [
+    {
+     "text": "deployment.",
+     "start": 32.096,
+     "end": 32.883
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "start": 34.31,
+   "end": 35.642,
+   "text": "Got a trading idea?",
+   "words": [
+    {
+     "text": "Got",
+     "start": 34.31,
+     "end": 34.576
+    },
+    {
+     "text": "a",
+     "start": 34.576,
+     "end": 34.71
+    },
+    {
+     "text": "trading",
+     "start": 34.71,
+     "end": 35.243
+    },
+    {
+     "text": "idea?",
+     "start": 35.243,
+     "end": 35.642
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "start": 35.642,
+   "end": 36.277,
+   "text": "Send it.",
+   "words": [
+    {
+     "text": "Send",
+     "start": 35.642,
+     "end": 35.995
+    },
+    {
+     "text": "it.",
+     "start": 35.995,
+     "end": 36.277
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "start": 36.277,
+   "end": 37.292,
+   "text": "We'll test it.",
+   "words": [
+    {
+     "text": "We'll",
+     "start": 36.277,
+     "end": 36.683
+    },
+    {
+     "text": "test",
+     "start": 36.683,
+     "end": 37.021
+    },
+    {
+     "text": "it.",
+     "start": 37.021,
+     "end": 37.292
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook_time_exit",
+   "role": "hook",
+   "component": "hook",
+   "start": 0.0,
+   "duration": 5.06,
+   "headline": "A strategy that aims for 10R on every trade.",
+   "lines": [
+    "So what actually pays for its losses?"
+   ],
+   "narration": "This strategy aims for 10 times its risk. So what pays for its losses?",
+   "claims": [
+    "rule_target_multiple"
+   ]
+  },
+  {
+   "id": "exits",
+   "role": "results",
+   "component": "exit_counter",
+   "start": 5.06,
+   "duration": 7.0,
+   "headline": "HOW 58,459 TRADES ENDED",
+   "lines": [],
+   "narration": "Only 2.6% ever reached the 10R target.",
+   "claims": [
+    "target_share_all",
+    "rule_target_multiple",
+    "n_trades",
+    "stop_share_all",
+    "close_share_all",
+    "stop_n_all",
+    "close_n_all",
+    "target_n_all"
+   ]
+  },
+  {
+   "id": "contribution",
+   "role": "results",
+   "component": "r_contribution",
+   "start": 12.06,
+   "duration": 7.0,
+   "headline": "WHERE THE R COMES FROM",
+   "lines": [],
+   "narration": "The time exit earns 0.55 R a trade. The target, just 0.26.",
+   "claims": [
+    "close_rpt_all",
+    "target_rpt_all",
+    "rule_target_multiple",
+    "close_vs_target_ratio",
+    "n_trades",
+    "stop_rpt_all",
+    "expectancy_gross_all"
+   ]
+  },
+  {
+   "id": "twist_costs",
+   "role": "twist",
+   "component": "cost_impact",
+   "start": 19.06,
+   "duration": 9.4,
+   "headline": "NOW ADD COSTS",
+   "lines": [],
+   "narration": "Before costs, 0.061 R a trade. At a realistic 3 basis points, −0.143.",
+   "claims": [
+    "expectancy_gross_all",
+    "realistic_cost",
+    "exp_all_3bps",
+    "breakeven_holdout",
+    "exp_all_0bps",
+    "exp_all_1bps",
+    "exp_all_5bps",
+    "exp_gap_0bps",
+    "exp_gap_1bps",
+    "exp_gap_3bps",
+    "exp_gap_5bps",
+    "breakeven_all",
+    "breakeven_gap"
+   ]
+  },
+  {
+   "id": "verdict",
+   "role": "conclusion",
+   "component": "verdict",
+   "start": 28.46,
+   "duration": 5.6,
+   "headline": "VERDICT",
+   "lines": [
+    "No filter is recommended for deployment.",
+    "Discovery only. No rule modification was made, no parameter was tuned,"
+   ],
+   "narration": "Verdict: discovery only. No filter is recommended for deployment.",
+   "claims": [
+    "verdict",
+    "discovery_only"
+   ]
+  },
+  {
+   "id": "outro",
+   "role": "ending",
+   "component": "outro",
+   "start": 34.06,
+   "duration": 4.6,
+   "headline": "Got a trading idea?",
+   "lines": [
+    "Send it in. We'll test it, and show you if it fails."
+   ],
+   "narration": "Got a trading idea? Send it. We'll test it.",
+   "claims": [
+    "experiment_id"
+   ]
+  }
+ ],
+ "duration": 38.660000000000004
+}

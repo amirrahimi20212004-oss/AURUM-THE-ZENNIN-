@@ -1,4 +1,4 @@
-.PHONY: setup up down migrate test test-contracts test-core lint typecheck import-lint check backtest import-market-data
+.PHONY: setup up down migrate test test-contracts test-core lint typecheck import-lint check backtest import-market-data video-setup video-check video-build
 
 COMPOSE = docker compose -f infra/compose/docker-compose.dev.yml
 
@@ -85,3 +85,16 @@ backtest:
 	@echo "make backtest is not implemented yet: the event-driven backtester" >&2
 	@echo "arrives docs/05 Phase 3/4, which is out of Milestone 1's scope." >&2
 	@exit 1
+
+# The research-to-video engine (apps/video). Separate venv, separate gates:
+# it imports nothing from apps/core and reads evidence only at pinned commits.
+video-setup:
+	[ -d apps/video/.venv ] || uv venv --python 3.12 apps/video/.venv
+	cd apps/video && uv pip install --python .venv/bin/python -e ".[dev]"
+
+video-check: video-setup
+	cd apps/video && .venv/bin/black --check src tests && .venv/bin/ruff check src tests && .venv/bin/mypy && .venv/bin/pytest
+
+# Usage: make video-build EXP=P812 [VARIANT=standard] [NARRATION=auto]
+video-build: video-setup
+	cd apps/video && .venv/bin/python -m aurum_video build $(EXP) --variant $(or $(VARIANT),standard) --narration $(or $(NARRATION),auto) --qa

@@ -1,0 +1,203 @@
+1
+00:00:00,250 --> 00:00:01,517
+This strategy aims for 10 times
+
+2
+00:00:01,517 --> 00:00:02,515
+its risk on every trade.
+
+3
+00:00:02,515 --> 00:00:03,705
+So what actually pays for its
+
+4
+00:00:03,705 --> 00:00:04,050
+losses?
+
+5
+00:00:04,450 --> 00:00:05,650
+Aurum experiment P812.
+
+6
+00:00:05,650 --> 00:00:07,300
+58,459 backtest trades on 15 US
+
+7
+00:00:07,300 --> 00:00:07,650
+ETFs.
+
+8
+00:00:08,050 --> 00:00:08,914
+The rule is a published
+
+9
+00:00:08,914 --> 00:00:09,778
+opening-range breakout.
+
+10
+00:00:09,778 --> 00:00:10,849
+Trade in the direction of the
+
+11
+00:00:10,849 --> 00:00:11,782
+first five-minute candle.
+
+12
+00:00:11,782 --> 00:00:12,611
+Stop at its other end.
+
+13
+00:00:12,611 --> 00:00:13,579
+Target, 10 times the risk.
+
+14
+00:00:13,579 --> 00:00:14,650
+Otherwise, exit at the close.
+
+15
+00:00:15,050 --> 00:00:16,140
+58,459 simulated trades,
+
+16
+00:00:16,140 --> 00:00:17,356
+split before any result was
+
+17
+00:00:17,356 --> 00:00:18,615
+read: discovery, validation,
+
+18
+00:00:18,615 --> 00:00:19,705
+and a holdout read once,
+
+19
+00:00:19,705 --> 00:00:20,250
+at the end.
+
+20
+00:00:20,650 --> 00:00:21,936
+74.6% hit the stop.
+
+21
+00:00:21,936 --> 00:00:24,385
+Only 2.6% ever reached the 10R target.
+
+22
+00:00:24,385 --> 00:00:26,160
+The other 22.8% ran out the
+
+23
+00:00:26,160 --> 00:00:26,650
+clock.
+
+24
+00:00:27,650 --> 00:00:28,902
+Per trade taken, the 10R target
+
+25
+00:00:28,902 --> 00:00:29,433
+adds 0.26 R.
+
+26
+00:00:29,433 --> 00:00:30,760
+The humble time exit adds 0.55 R,
+
+27
+00:00:30,760 --> 00:00:31,747
+more than twice as much.
+
+28
+00:00:31,747 --> 00:00:32,809
+It's not a lottery ticket.
+
+29
+00:00:32,809 --> 00:00:34,022
+It's a trade that survives the
+
+30
+00:00:34,022 --> 00:00:34,250
+day.
+
+31
+00:00:34,650 --> 00:00:36,420
+A trade that reaches the close
+
+32
+00:00:36,420 --> 00:00:37,803
+pays a median of 2.0 R.
+
+33
+00:00:37,803 --> 00:00:39,463
+Only a small tail ends below
+
+34
+00:00:39,463 --> 00:00:39,850
+zero.
+
+35
+00:00:40,250 --> 00:00:41,375
+Now add trading costs.
+
+36
+00:00:41,375 --> 00:00:42,828
+Before costs it makes 0.061 R
+
+37
+00:00:42,828 --> 00:00:43,297
+a trade.
+
+38
+00:00:43,297 --> 00:00:44,703
+At a realistic 3 basis point
+
+39
+00:00:44,703 --> 00:00:45,922
+round trip, that becomes
+
+40
+00:00:45,922 --> 00:00:46,438
+−0.143 R.
+
+41
+00:00:46,438 --> 00:00:47,938
+In the holdout, it breaks even
+
+42
+00:00:47,938 --> 00:00:49,250
+at just 0.51 basis points.
+
+43
+00:00:49,650 --> 00:00:50,780
+The verdict: discovery only.
+
+44
+00:00:50,780 --> 00:00:51,609
+The pattern is real,
+
+45
+00:00:51,609 --> 00:00:52,815
+but it is too small to survive
+
+46
+00:00:52,815 --> 00:00:53,757
+costs, and no filter is
+
+47
+00:00:53,757 --> 00:00:54,850
+recommended for deployment.
+
+48
+00:00:55,250 --> 00:00:56,395
+Got a trading idea?
+
+49
+00:00:56,395 --> 00:00:57,105
+Send it in.
+
+50
+00:00:57,105 --> 00:00:58,850
+We'll test it, and show you if
+
+51
+00:00:58,850 --> 00:00:59,450
+it fails.

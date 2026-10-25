@@ -1,0 +1,3 @@
+P812: a published 10R breakout rule, 58,459 backtest trades. What pays for its losses isn't what the name says, and costs decide everything. Simulated on historical data. Not live trading. Not financial advice.
+
+#quant #backtesting #tradingresearch #daytrading #openingrange #aurum

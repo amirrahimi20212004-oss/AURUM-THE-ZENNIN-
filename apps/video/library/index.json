@@ -1,0 +1,53 @@
+{
+ "1e5997ef3159": {
+  "engine_version": "0.1.0",
+  "evidence_commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+  "evidence_files": {
+   "apps/core/scripts/research/p804/rules.py": "6ae4fcbc8659c7eb8c2cb04f39208f90cdc379ef43b735b2a4c3436c3e0c7ab5",
+   "docs/evidence/p812/00-atlas.md": "d4ff10309aa80fc3496ff0152f7d8ab1cfce3efb9e1682bd5aad14803ecfbc6c",
+   "docs/evidence/p812/atlas.json": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+  },
+  "experiment_id": "P812",
+  "history": [
+   {
+    "at": "2026-10-25T11:14:40Z",
+    "note": "",
+    "status": "awaiting_review"
+   }
+  ],
+  "manifest_sha256": "adcd16771a670c5895f37d348cd21c5ade148bf43a53290a9c28c5c9883daec6",
+  "package": "P812/1e5997ef3159",
+  "status": "awaiting_review",
+  "template": "aurum-dark-v1",
+  "variant": "standard",
+  "video_id": "1e5997ef3159"
+ },
+ "7b15da86d85b": {
+  "engine_version": "0.1.0",
+  "evidence_commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+  "evidence_files": {
+   "apps/core/scripts/research/p804/rules.py": "6ae4fcbc8659c7eb8c2cb04f39208f90cdc379ef43b735b2a4c3436c3e0c7ab5",
+   "docs/evidence/p812/00-atlas.md": "d4ff10309aa80fc3496ff0152f7d8ab1cfce3efb9e1682bd5aad14803ecfbc6c",
+   "docs/evidence/p812/atlas.json": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+  },
+  "experiment_id": "P812",
+  "history": [
+   {
+    "at": "2026-10-25T11:15:46Z",
+    "note": "",
+    "status": "awaiting_review"
+   },
+   {
+    "at": "2026-10-25T11:15:46Z",
+    "note": "",
+    "status": "awaiting_review"
+   }
+  ],
+  "manifest_sha256": "8df19134a381bb0192fc69353a5013222a17fa0f3ceea5f3062945f43ede26af",
+  "package": "P812/7b15da86d85b",
+  "status": "awaiting_review",
+  "template": "aurum-dark-v1",
+  "variant": "short",
+  "video_id": "7b15da86d85b"
+ }
+}

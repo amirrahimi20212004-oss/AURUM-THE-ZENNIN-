@@ -1,0 +1,1595 @@
+{
+ "video_id": "1e5997ef3159",
+ "engine_version": "0.1.0",
+ "template": "aurum-dark-v1",
+ "experiment_id": "P812",
+ "title": "Edge Concentration Atlas v1",
+ "variant": "standard",
+ "execution_kind": "simulated_execution",
+ "label_on_screen": "BACKTEST · SIMULATED FILLS ON HISTORICAL DATA · NOT LIVE TRADING",
+ "narration": {
+  "backend": "none",
+  "voice": ""
+ },
+ "audio_sources": "music and effects synthesised by aurum_video.audio; no third-party audio",
+ "versioning": {
+  "pinned_commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+  "expected_branch": "claude/eager-tesla-90orqs",
+  "branches_containing_commit": [
+   "remotes/origin/claude/eager-tesla-90orqs"
+  ],
+  "on_a_remote_branch": true,
+  "branch_tip": "db00d8cc47cb192cf2f742b93d3718bfaebe4394",
+  "evidence_changed_since_pin": [],
+  "evidence_files": {
+   "apps/core/scripts/research/p804/rules.py": "6ae4fcbc8659c7eb8c2cb04f39208f90cdc379ef43b735b2a4c3436c3e0c7ab5",
+   "docs/evidence/p812/00-atlas.md": "d4ff10309aa80fc3496ff0152f7d8ab1cfce3efb9e1682bd5aad14803ecfbc6c",
+   "docs/evidence/p812/atlas.json": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+  }
+ },
+ "verdict": {
+  "quoted": "no filter is recommended for deployment",
+  "status": "discovery only",
+  "profitable_edge": false,
+  "gates_passed": false
+ },
+ "story": {
+  "hook_finding": "time_exit_engine",
+  "twist_finding": "costs_decide",
+  "selection_log": [
+   "finding time_exit_engine: surprise 0.9 x weight[descriptive] = 0.90",
+   "finding costs_decide: surprise 0.8 x weight[oos] = 0.80",
+   "finding target_decay: surprise 0.6 x weight[oos] = 0.60",
+   "finding gap_condition: surprise 0.5 x weight[oos] = 0.50",
+   "finding false_discovery: surprise 0.7 x weight[refuted] = 0.00",
+   "hook: time_exit_engine (highest score with a hook scene)",
+   "twist: costs_decide (the finding that decides the verdict outranks a more entertaining one)",
+   "scene replay skipped: replay needs candles and trades; P812 never committed per-trade rows. panel.py pickled them to a session scratchpad (p812-panel.pickle) from LSE bars cached alongside it; neither file is in the repository, and the LSE /vault endpoint that served the bars now returns HTTP 410 (checked 2026-10-25)."
+  ],
+  "strength_weights": {
+   "descriptive": 1.0,
+   "oos": 1.0,
+   "in_sample": 0.5,
+   "refuted": 0.0
+  }
+ },
+ "scenes": [
+  {
+   "id": "hook_time_exit",
+   "role": "hook",
+   "component": "hook",
+   "start": 0.0,
+   "duration": 4.2,
+   "headline": "A strategy that aims for 10R on every trade.",
+   "lines": [
+    "So what actually pays for its losses?"
+   ],
+   "narration": "This strategy aims for 10 times its risk on every trade. So what actually pays for its losses?",
+   "claims": [
+    "rule_target_multiple"
+   ]
+  },
+  {
+   "id": "intro",
+   "role": "intro",
+   "component": "title",
+   "start": 4.2,
+   "duration": 3.6,
+   "headline": "P812",
+   "lines": [
+    "Edge Concentration Atlas",
+    "58,459 backtest trades",
+    "15 US ETFs · 2009–2026"
+   ],
+   "narration": "Aurum experiment P812. 58,459 backtest trades on 15 US ETFs.",
+   "claims": [
+    "experiment_id",
+    "n_trades",
+    "n_instruments",
+    "window_start",
+    "window_end"
+   ]
+  },
+  {
+   "id": "rule",
+   "role": "hypothesis",
+   "component": "rule",
+   "start": 7.8,
+   "duration": 7.0,
+   "headline": "THE RULE",
+   "lines": [
+    "Zarattini, C. and Aziz, A. (2023)"
+   ],
+   "narration": "The rule is a published opening-range breakout. Trade in the direction of the first five-minute candle. Stop at its other end. Target, 10 times the risk. Otherwise, exit at the close.",
+   "claims": [
+    "rule_target_multiple",
+    "paper_citation",
+    "rule_opening_range",
+    "rule_direction",
+    "rule_entry",
+    "rule_stop",
+    "rule_target",
+    "rule_time_exit",
+    "rule_tie_break"
+   ]
+  },
+  {
+   "id": "test",
+   "role": "test",
+   "component": "test",
+   "start": 14.8,
+   "duration": 5.6,
+   "headline": "THE TEST",
+   "lines": [
+    "15 US ETFs · five-minute bars · trades scored 2009–2026, after a warm-up year",
+    "Declared before any result was read, and never changed:"
+   ],
+   "narration": "58,459 simulated trades, split before any result was read: discovery, validation, and a holdout read once, at the end.",
+   "claims": [
+    "n_trades",
+    "n_instruments",
+    "window_start",
+    "window_end",
+    "prereg",
+    "holdout_read_once",
+    "discovery_y0",
+    "discovery_y1",
+    "n_discovery",
+    "validation_y0",
+    "validation_y1",
+    "n_validation",
+    "holdout_y0",
+    "holdout_y1",
+    "n_holdout"
+   ]
+  },
+  {
+   "id": "exits",
+   "role": "results",
+   "component": "exit_counter",
+   "start": 20.4,
+   "duration": 7.0,
+   "headline": "HOW 58,459 TRADES ENDED",
+   "lines": [],
+   "narration": "74.6% hit the stop. Only 2.6% ever reached the 10R target. The other 22.8% ran out the clock.",
+   "claims": [
+    "stop_share_all",
+    "target_share_all",
+    "rule_target_multiple",
+    "close_share_all",
+    "n_trades",
+    "stop_n_all",
+    "close_n_all",
+    "target_n_all"
+   ]
+  },
+  {
+   "id": "contribution",
+   "role": "results",
+   "component": "r_contribution",
+   "start": 27.4,
+   "duration": 7.0,
+   "headline": "WHERE THE R COMES FROM",
+   "lines": [],
+   "narration": "Per trade taken, the 10R target adds 0.26 R. The humble time exit adds 0.55 R, more than twice as much. It's not a lottery ticket. It's a trade that survives the day.",
+   "claims": [
+    "rule_target_multiple",
+    "target_rpt_all",
+    "close_rpt_all",
+    "close_vs_target_ratio",
+    "n_trades",
+    "stop_rpt_all",
+    "expectancy_gross_all"
+   ]
+  },
+  {
+   "id": "distribution",
+   "role": "results",
+   "component": "distribution",
+   "start": 34.4,
+   "duration": 5.6,
+   "headline": "WHAT A TRADE THAT SURVIVES PAYS",
+   "lines": [],
+   "narration": "A trade that reaches the close pays a median of 2.0 R. Only a small tail ends below zero.",
+   "claims": [
+    "close_p50",
+    "close_n_all",
+    "close_p05",
+    "close_p25",
+    "close_p75",
+    "close_p95"
+   ]
+  },
+  {
+   "id": "twist_costs",
+   "role": "twist",
+   "component": "cost_impact",
+   "start": 40.0,
+   "duration": 9.4,
+   "headline": "NOW ADD COSTS",
+   "lines": [],
+   "narration": "Now add trading costs. Before costs it makes 0.061 R a trade. At a realistic 3 basis point round trip, that becomes −0.143 R. In the holdout, it breaks even at just 0.51 basis points.",
+   "claims": [
+    "expectancy_gross_all",
+    "realistic_cost",
+    "exp_all_3bps",
+    "breakeven_holdout",
+    "exp_all_0bps",
+    "exp_all_1bps",
+    "exp_all_5bps",
+    "exp_gap_0bps",
+    "exp_gap_1bps",
+    "exp_gap_3bps",
+    "exp_gap_5bps",
+    "breakeven_all",
+    "breakeven_gap"
+   ]
+  },
+  {
+   "id": "verdict",
+   "role": "conclusion",
+   "component": "verdict",
+   "start": 49.4,
+   "duration": 5.6,
+   "headline": "VERDICT",
+   "lines": [
+    "No filter is recommended for deployment.",
+    "Discovery only. No rule modification was made, no parameter was tuned,"
+   ],
+   "narration": "The verdict: discovery only. The pattern is real, but it is too small to survive costs, and no filter is recommended for deployment.",
+   "claims": [
+    "verdict",
+    "discovery_only"
+   ]
+  },
+  {
+   "id": "outro",
+   "role": "ending",
+   "component": "outro",
+   "start": 55.0,
+   "duration": 4.6,
+   "headline": "Got a trading idea?",
+   "lines": [
+    "Send it in. We'll test it, and show you if it fails."
+   ],
+   "narration": "Got a trading idea? Send it in. We'll test it, and show you if it fails.",
+   "claims": [
+    "experiment_id"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "breakeven_all",
+   "label": "Break-even round trip, all trades",
+   "value": 0.8944819489286763,
+   "unit": "bps",
+   "kind": "simulated_execution",
+   "sources": [],
+   "derivation": "e0 / (e0 - e1)  where e0=exp_all_0bps, e1=exp_all_1bps",
+   "inputs": [
+    "exp_all_0bps",
+    "exp_all_1bps"
+   ],
+   "note": "Expectancy is linear in a per-trade cost, so two ladder points fix it."
+  },
+  {
+   "id": "breakeven_gap",
+   "label": "Break-even round trip, wide-gap half",
+   "value": 1.8702774991641593,
+   "unit": "bps",
+   "kind": "simulated_execution",
+   "sources": [],
+   "derivation": "e0 / (e0 - e1)  where e0=exp_gap_0bps, e1=exp_gap_1bps",
+   "inputs": [
+    "exp_gap_0bps",
+    "exp_gap_1bps"
+   ],
+   "note": ""
+  },
+  {
+   "id": "breakeven_holdout",
+   "label": "Break-even round trip, holdout",
+   "value": 0.5052537845057881,
+   "unit": "bps",
+   "kind": "simulated_execution",
+   "sources": [],
+   "derivation": "e0 / (e0 - e1)  where e0=holdout_exp_0bps, e1=holdout_exp_1bps",
+   "inputs": [
+    "holdout_exp_0bps",
+    "holdout_exp_1bps"
+   ],
+   "note": ""
+  },
+  {
+   "id": "close_n_all",
+   "label": "close exits, all",
+   "value": 13331,
+   "unit": "",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/channels/close/n",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/channels/close/n",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "close_p05",
+   "label": "Time-exit R, p05",
+   "value": -0.25,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/close_exit_quantiles/p05",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/close_exit_quantiles/p05",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "close_p25",
+   "label": "Time-exit R, p25",
+   "value": 0.7925,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/close_exit_quantiles/p25",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/close_exit_quantiles/p25",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "close_p50",
+   "label": "Time-exit R, p50",
+   "value": 2.0,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/close_exit_quantiles/p50",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/close_exit_quantiles/p50",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "close_p75",
+   "label": "Time-exit R, p75",
+   "value": 3.625,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/close_exit_quantiles/p75",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/close_exit_quantiles/p75",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "close_p95",
+   "label": "Time-exit R, p95",
+   "value": 6.6471,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/close_exit_quantiles/p95",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/close_exit_quantiles/p95",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "close_rpt_all",
+   "label": "close R per trade taken, all",
+   "value": 0.55028,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/channels/close/r_per_trade_taken",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/channels/close/r_per_trade_taken",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "close_share_all",
+   "label": "close share of trades, all",
+   "value": 0.228,
+   "unit": "",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/channels/close/share_of_trades",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/channels/close/share_of_trades",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "close_vs_target_ratio",
+   "label": "Time-exit R per trade over 10R-target R per trade",
+   "value": 2.141750671389094,
+   "unit": "",
+   "kind": "simulated_execution",
+   "sources": [],
+   "derivation": "c / t  where c=close_rpt_all, t=target_rpt_all",
+   "inputs": [
+    "close_rpt_all",
+    "target_rpt_all"
+   ],
+   "note": ""
+  },
+  {
+   "id": "discovery_only",
+   "label": "Status",
+   "value": "Discovery only. No rule modification was made, no parameter was tuned,",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/00-atlas.md#L63",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/00-atlas.md",
+     "pointer": "L63",
+     "sha256": "d4ff10309aa80fc3496ff0152f7d8ab1cfce3efb9e1682bd5aad14803ecfbc6c"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "discovery_y0",
+   "label": "discovery first year",
+   "value": 2008,
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/population/split_years/discovery/0",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/population/split_years/discovery/0",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "discovery_y1",
+   "label": "discovery last year",
+   "value": 2016,
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/population/split_years/discovery/1",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/population/split_years/discovery/1",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "exp_all_0bps",
+   "label": "Expectancy, all trades, 0bps round trip",
+   "value": 0.06095,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/0bps/all/expectancy",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/0bps/all/expectancy",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "exp_all_1bps",
+   "label": "Expectancy, all trades, 1bps round trip",
+   "value": -0.00719,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/1bps/all/expectancy",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/1bps/all/expectancy",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "exp_all_3bps",
+   "label": "Expectancy, all trades, 3bps round trip",
+   "value": -0.14346,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/3bps/all/expectancy",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/3bps/all/expectancy",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "exp_all_5bps",
+   "label": "Expectancy, all trades, 5bps round trip",
+   "value": -0.27973,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/5bps/all/expectancy",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/5bps/all/expectancy",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "exp_gap_0bps",
+   "label": "Expectancy, wide-gap half, 0bps",
+   "value": 0.11188,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/0bps/selected/expectancy",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/0bps/selected/expectancy",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "exp_gap_1bps",
+   "label": "Expectancy, wide-gap half, 1bps",
+   "value": 0.05206,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/1bps/selected/expectancy",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/1bps/selected/expectancy",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "exp_gap_3bps",
+   "label": "Expectancy, wide-gap half, 3bps",
+   "value": -0.06759,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/3bps/selected/expectancy",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/3bps/selected/expectancy",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "exp_gap_5bps",
+   "label": "Expectancy, wide-gap half, 5bps",
+   "value": -0.18723,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/5bps/selected/expectancy",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/phase7_9_gauntlet/gap_abs_pct_high_half/ladder/5bps/selected/expectancy",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "expectancy_gross_all",
+   "label": "Gross expectancy per trade, all trades",
+   "value": 0.06094869908824988,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [],
+   "derivation": "r / n  where r=total_r_all, n=n_trades",
+   "inputs": [
+    "total_r_all",
+    "n_trades"
+   ],
+   "note": ""
+  },
+  {
+   "id": "experiment_id",
+   "label": "Experiment",
+   "value": "P812",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/00-atlas.md#L1",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/00-atlas.md",
+     "pointer": "L1",
+     "sha256": "d4ff10309aa80fc3496ff0152f7d8ab1cfce3efb9e1682bd5aad14803ecfbc6c"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "holdout_exp_0bps",
+   "label": "Holdout expectancy, gross",
+   "value": 0.02837,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/quality_score/evaluation/holdout/baseline/0bps/expectancy",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/quality_score/evaluation/holdout/baseline/0bps/expectancy",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "holdout_exp_1bps",
+   "label": "Holdout expectancy, 1 bp",
+   "value": -0.02778,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/quality_score/evaluation/holdout/baseline/1bps/expectancy",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/quality_score/evaluation/holdout/baseline/1bps/expectancy",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "holdout_read_once",
+   "label": "Holdout discipline",
+   "value": "read once, at the end, with nothing chosen in view",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/00-atlas.md#L136",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/00-atlas.md",
+     "pointer": "L136",
+     "sha256": "d4ff10309aa80fc3496ff0152f7d8ab1cfce3efb9e1682bd5aad14803ecfbc6c"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "holdout_y0",
+   "label": "holdout first year",
+   "value": 2022,
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/population/split_years/holdout/0",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/population/split_years/holdout/0",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "holdout_y1",
+   "label": "holdout last year",
+   "value": 2026,
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/population/split_years/holdout/1",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/population/split_years/holdout/1",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "n_discovery",
+   "label": "Trades, discovery",
+   "value": 23690,
+   "unit": "",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/population/splits/discovery",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/population/splits/discovery",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "n_holdout",
+   "label": "Trades, holdout",
+   "value": 17229,
+   "unit": "",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/population/splits/holdout",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/population/splits/holdout",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "n_instruments",
+   "label": "Instruments",
+   "value": 15,
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/population/instruments",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/population/instruments",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "n_trades",
+   "label": "Trades scored",
+   "value": 58459,
+   "unit": "",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/population/trades",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/population/trades",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "n_validation",
+   "label": "Trades, validation",
+   "value": 17540,
+   "unit": "",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/population/splits/validation",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/population/splits/validation",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "paper_citation",
+   "label": "Published source of the rule",
+   "value": "Zarattini, C. and Aziz, A. (2023)",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:apps/core/scripts/research/p804/rules.py#L3",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "apps/core/scripts/research/p804/rules.py",
+     "pointer": "L3",
+     "sha256": "6ae4fcbc8659c7eb8c2cb04f39208f90cdc379ef43b735b2a4c3436c3e0c7ab5"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "prereg",
+   "label": "Pre-registration",
+   "value": "Declared before any result was read, and never changed:",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/00-atlas.md#L130",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/00-atlas.md",
+     "pointer": "L130",
+     "sha256": "d4ff10309aa80fc3496ff0152f7d8ab1cfce3efb9e1682bd5aad14803ecfbc6c"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "realistic_cost",
+   "label": "Realistic retail round trip (P810, cited by P812)",
+   "value": 3,
+   "unit": "bps",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/00-atlas.md#L60",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/00-atlas.md",
+     "pointer": "L60",
+     "sha256": "d4ff10309aa80fc3496ff0152f7d8ab1cfce3efb9e1682bd5aad14803ecfbc6c"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "rule_direction",
+   "label": "Direction",
+   "value": "If the instrument rises during that first interval, buy. If it falls, sell short. Rise/fall is the first candle's close against its own open.",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:apps/core/scripts/research/p804/rules.py#code:PUBLISHED/direction",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "apps/core/scripts/research/p804/rules.py",
+     "pointer": "code:PUBLISHED/direction",
+     "sha256": "6ae4fcbc8659c7eb8c2cb04f39208f90cdc379ef43b735b2a4c3436c3e0c7ab5"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "rule_entry",
+   "label": "Entry",
+   "value": "At the open of the second 5-minute interval (09:35 Eastern).",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:apps/core/scripts/research/p804/rules.py#code:PUBLISHED/entry",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "apps/core/scripts/research/p804/rules.py",
+     "pointer": "code:PUBLISHED/entry",
+     "sha256": "6ae4fcbc8659c7eb8c2cb04f39208f90cdc379ef43b735b2a4c3436c3e0c7ab5"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "rule_opening_range",
+   "label": "Opening range",
+   "value": "The first 5-minute interval of the regular session (09:30-09:35 Eastern).",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:apps/core/scripts/research/p804/rules.py#code:PUBLISHED/opening_range",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "apps/core/scripts/research/p804/rules.py",
+     "pointer": "code:PUBLISHED/opening_range",
+     "sha256": "6ae4fcbc8659c7eb8c2cb04f39208f90cdc379ef43b735b2a4c3436c3e0c7ab5"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "rule_stop",
+   "label": "Stop",
+   "value": "The low of the first 5-minute interval for a long; the high of the first interval for a short.",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:apps/core/scripts/research/p804/rules.py#code:PUBLISHED/stop",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "apps/core/scripts/research/p804/rules.py",
+     "pointer": "code:PUBLISHED/stop",
+     "sha256": "6ae4fcbc8659c7eb8c2cb04f39208f90cdc379ef43b735b2a4c3436c3e0c7ab5"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "rule_target",
+   "label": "Target",
+   "value": "Ten times the entry-to-stop distance.",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:apps/core/scripts/research/p804/rules.py#code:PUBLISHED/target",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "apps/core/scripts/research/p804/rules.py",
+     "pointer": "code:PUBLISHED/target",
+     "sha256": "6ae4fcbc8659c7eb8c2cb04f39208f90cdc379ef43b735b2a4c3436c3e0c7ab5"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "rule_target_multiple",
+   "label": "Target as a multiple of risk",
+   "value": 10.0,
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:apps/core/scripts/research/p804/rules.py#code:TARGET_MULTIPLE",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "apps/core/scripts/research/p804/rules.py",
+     "pointer": "code:TARGET_MULTIPLE",
+     "sha256": "6ae4fcbc8659c7eb8c2cb04f39208f90cdc379ef43b735b2a4c3436c3e0c7ab5"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "rule_tie_break",
+   "label": "Stop and target in the same bar",
+   "value": "\"question\": \"Stop and target are both inside the same 5-minute bar. Which first?\"",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:apps/core/scripts/research/p804/rules.py#L98",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "apps/core/scripts/research/p804/rules.py",
+     "pointer": "L98",
+     "sha256": "6ae4fcbc8659c7eb8c2cb04f39208f90cdc379ef43b735b2a4c3436c3e0c7ab5"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": "P804 resolves it as the stop: OHLC does not record the path."
+  },
+  {
+   "id": "rule_time_exit",
+   "label": "Time exit",
+   "value": "Liquidate at market close if neither the stop nor the target is reached.",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:apps/core/scripts/research/p804/rules.py#code:PUBLISHED/time_exit",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "apps/core/scripts/research/p804/rules.py",
+     "pointer": "code:PUBLISHED/time_exit",
+     "sha256": "6ae4fcbc8659c7eb8c2cb04f39208f90cdc379ef43b735b2a4c3436c3e0c7ab5"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "stop_n_all",
+   "label": "stop exits, all",
+   "value": 43626,
+   "unit": "",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/channels/stop/n",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/channels/stop/n",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "stop_rpt_all",
+   "label": "stop R per trade taken, all",
+   "value": -0.74627,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/channels/stop/r_per_trade_taken",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/channels/stop/r_per_trade_taken",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "stop_share_all",
+   "label": "stop share of trades, all",
+   "value": 0.7463,
+   "unit": "",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/channels/stop/share_of_trades",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/channels/stop/share_of_trades",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "target_n_all",
+   "label": "target exits, all",
+   "value": 1502,
+   "unit": "",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/channels/target/n",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/channels/target/n",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "target_rpt_all",
+   "label": "target R per trade taken, all",
+   "value": 0.25693,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/channels/target/r_per_trade_taken",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/channels/target/r_per_trade_taken",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "target_share_all",
+   "label": "target share of trades, all",
+   "value": 0.0257,
+   "unit": "",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/channels/target/share_of_trades",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/channels/target/share_of_trades",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "total_r_all",
+   "label": "Total gross R, all",
+   "value": 3563.0,
+   "unit": "R",
+   "kind": "simulated_execution",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/payout_channels/all/total_r",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/payout_channels/all/total_r",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "validation_y0",
+   "label": "validation first year",
+   "value": 2017,
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/population/split_years/validation/0",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/population/split_years/validation/0",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "validation_y1",
+   "label": "validation last year",
+   "value": 2021,
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/population/split_years/validation/1",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/population/split_years/validation/1",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "verdict",
+   "label": "Verdict, quoted",
+   "value": "no filter is recommended for deployment",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/00-atlas.md#L64",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/00-atlas.md",
+     "pointer": "L64",
+     "sha256": "d4ff10309aa80fc3496ff0152f7d8ab1cfce3efb9e1682bd5aad14803ecfbc6c"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "window_end",
+   "label": "Last scored session",
+   "value": "2026-09-25",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/population/window/1",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/population/window/1",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  {
+   "id": "window_start",
+   "label": "First scored session",
+   "value": "2009-01-16",
+   "unit": "",
+   "kind": "methodology",
+   "sources": [
+    {
+     "uri": "git+amirrahimi20212004-oss/AURUM-THE-ZENNIN-@616844d3c6af55da4f2694244aff0c1f3c44b180:docs/evidence/p812/atlas.json#/population/window/0",
+     "repo": "amirrahimi20212004-oss/AURUM-THE-ZENNIN-",
+     "commit": "616844d3c6af55da4f2694244aff0c1f3c44b180",
+     "path": "docs/evidence/p812/atlas.json",
+     "pointer": "/population/window/0",
+     "sha256": "4fb65867157f9e158c00d8259ff777c7c37236a3f166f949ceca0ec376551b12"
+    }
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  }
+ ],
+ "contract_fields": {
+  "experiment_id": {
+   "claim": "experiment_id"
+  },
+  "strategy_name": {
+   "claim": "rule_source"
+  },
+  "hypothesis": {
+   "claim": "hypothesis"
+  },
+  "market": {
+   "claim": "universe"
+  },
+  "instruments": {
+   "claim": "n_instruments"
+  },
+  "timeframe": {
+   "claim": "rule_opening_range"
+  },
+  "test_period": {
+   "claim": "window_start"
+  },
+  "trade_count": {
+   "claim": "n_trades"
+  },
+  "parameters": {
+   "claim": "rule_target_multiple"
+  },
+  "trade_timestamps": {
+   "unavailable": "P812 never committed per-trade rows. panel.py pickled them to a session scratchpad (p812-panel.pickle) from LSE bars cached alongside it; neither file is in the repository, and the LSE /vault endpoint that served the bars now returns HTTP 410 (checked 2026-10-25)."
+  },
+  "entry_exit_prices": {
+   "unavailable": "P812 never committed per-trade rows. panel.py pickled them to a session scratchpad (p812-panel.pickle) from LSE bars cached alongside it; neither file is in the repository, and the LSE /vault endpoint that served the bars now returns HTTP 410 (checked 2026-10-25)."
+  },
+  "stop_and_target_levels": {
+   "unavailable": "P812 never committed per-trade rows. panel.py pickled them to a session scratchpad (p812-panel.pickle) from LSE bars cached alongside it; neither file is in the repository, and the LSE /vault endpoint that served the bars now returns HTTP 410 (checked 2026-10-25)."
+  },
+  "trade_outcomes": {
+   "claim": "stop_n_all"
+  },
+  "r_multiples": {
+   "claim": "close_p50"
+  },
+  "equity_curve": {
+   "unavailable": "No per-trade sequence was committed, so no equity path can be drawn. An aggregate is not a curve and none is synthesised."
+  },
+  "win_rate": {
+   "unavailable": "P812 records exits by channel, not the sign of each time exit across the full sample; a win rate would have to be estimated, so it is not shown."
+  },
+  "profit_factor": {
+   "unavailable": "Requires gross winning and gross losing R separately; P812 records time exits only as a net sum."
+  },
+  "expectancy": {
+   "claim": "expectancy_gross_all"
+  },
+  "max_drawdown": {
+   "unavailable": "P812 reports drawdown only for quality-score slices, not for the unfiltered rule."
+  },
+  "transaction_costs": {
+   "claim": "realistic_cost"
+  },
+  "slippage": {
+   "claim": "rule_stop_fill"
+  },
+  "out_of_sample": {
+   "claim": "holdout_exp_0bps"
+  },
+  "verdict": {
+   "claim": "verdict"
+  },
+  "evidence_references": {
+   "claim": "evidence_references"
+  }
+ },
+ "unavailable": {
+  "trades": "P812 never committed per-trade rows. panel.py pickled them to a session scratchpad (p812-panel.pickle) from LSE bars cached alongside it; neither file is in the repository, and the LSE /vault endpoint that served the bars now returns HTTP 410 (checked 2026-10-25).",
+  "candles": "P812 never committed per-trade rows. panel.py pickled them to a session scratchpad (p812-panel.pickle) from LSE bars cached alongside it; neither file is in the repository, and the LSE /vault endpoint that served the bars now returns HTTP 410 (checked 2026-10-25).",
+  "equity_curve": "No per-trade sequence was committed, so no equity path can be drawn. An aggregate is not a curve and none is synthesised."
+ },
+ "notes": [
+  "Reference figures supplied with the brief (76.3% stop, 20.5% time, 3.2% target) are P812's discovery split (2008-2016, 23,690 trades), not the 58,459-trade sample they were paired with. This video uses the full sample throughout and states the denominator on screen."
+ ],
+ "caption": "P812: a published 10R breakout rule, 58,459 backtest trades. What pays for its losses isn't what the name says, and costs decide everything. Simulated on historical data. Not live trading. Not financial advice.\n\n#quant #backtesting #tradingresearch #daytrading #openingrange #aurum",
+ "render": {
+  "frames": 1788,
+  "fps": 30,
+  "supersample": 2,
+  "frame_digest_sha256": "88b10ce94c01886a7771249d561a9724a2dd9f92eee00fadf5712cc325669236",
+  "text_outside_safe_area": {},
+  "ffmpeg": [
+   "ffmpeg",
+   "-y",
+   "-hide_banner",
+   "-loglevel",
+   "error",
+   "-f",
+   "rawvideo",
+   "-pix_fmt",
+   "rgb24",
+   "-s",
+   "1080x1920",
+   "-r",
+   "30",
+   "-i",
+   "-",
+   "-i",
+   "<package>/.work/mix.wav",
+   "-c:v",
+   "libx264",
+   "-preset",
+   "medium",
+   "-crf",
+   "18",
+   "-profile:v",
+   "high",
+   "-pix_fmt",
+   "yuv420p",
+   "-r",
+   "30",
+   "-threads",
+   "2",
+   "-movflags",
+   "+faststart",
+   "-c:a",
+   "aac",
+   "-b:a",
+   "192k",
+   "-ar",
+   "48000",
+   "-shortest",
+   "<package>/video.mp4"
+  ],
+  "workers": 4
+ },
+ "cross_checks": [
+  {
+   "check": "exit counts sum to trades (all)",
+   "passed": true,
+   "detail": "58459 vs 58459"
+  },
+  {
+   "check": "channel R sums to total R (all)",
+   "passed": true,
+   "detail": "3562.8 vs 3563.0"
+  },
+  {
+   "check": "exit counts sum to trades (discovery)",
+   "passed": true,
+   "detail": "23690 vs 23690"
+  },
+  {
+   "check": "channel R sums to total R (discovery)",
+   "passed": true,
+   "detail": "2174.8 vs 2174.8"
+  },
+  {
+   "check": "exit counts sum to trades (validation)",
+   "passed": true,
+   "detail": "17540 vs 17540"
+  },
+  {
+   "check": "channel R sums to total R (validation)",
+   "passed": true,
+   "detail": "899.6 vs 899.5"
+  },
+  {
+   "check": "exit counts sum to trades (holdout)",
+   "passed": true,
+   "detail": "17229 vs 17229"
+  },
+  {
+   "check": "channel R sums to total R (holdout)",
+   "passed": true,
+   "detail": "488.7 vs 488.7"
+  },
+  {
+   "check": "splits sum to the sample",
+   "passed": true,
+   "detail": "58459 vs 58459"
+  },
+  {
+   "check": "holdout mean agrees across two atlas sections",
+   "passed": true,
+   "detail": "0.02836 vs 0.02837"
+  },
+  {
+   "check": "gross expectancy agrees with the cost ladder",
+   "passed": true,
+   "detail": "0.06095 vs 0.06095"
+  },
+  {
+   "check": "breakeven_gap matches the document",
+   "passed": true,
+   "detail": "1.8703 vs 1.87"
+  }
+ ],
+ "timings_seconds": {
+  "evidence": 0.98,
+  "story_and_narration": 0.0,
+  "audio": 2.26,
+  "render": 79.84
+ }
+}
