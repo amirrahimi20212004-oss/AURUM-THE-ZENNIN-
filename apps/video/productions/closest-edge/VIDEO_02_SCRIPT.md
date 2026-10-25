@@ -2,7 +2,7 @@
 
 **Aurum Research 02: The Closest Edge.** The opening-drift strategy (P808 → P911 H1 → P912), told in episode 01's structure and pacing. Why this strategy: `VIDEO_02_STRATEGY_SELECTION.md`. Where every figure comes from: `VIDEO_02_EVIDENCE_MAP.md`.
 
-**Duration** 74.99 s (2250 frames at 30 fps) · **31 lines**, 192 words, 60.9 s of speech (episode 01: 185 words, 56.3 s, 66.6 s).
+**Duration** 74.99 s (2250 frames at 30 fps) · **30 lines**, 220 words, 63.5 s of speech (episode 01: 185 words, 56.3 s, 66.6 s).
 
 ## The story in one paragraph
 
@@ -26,7 +26,7 @@ Festival `cmu_us_slt_arctic_hts` at rate 1.2, the series' licensed local voice (
 | 2 · The trading opportunity: the rule | 0:07.29 | 0:22.06 | 219–662 | c04–c10 |
 | 3 · Why it looked promising | 0:21.96 | 0:31.13 | 659–934 | c11–c13 |
 | 4 · The realistic execution test | 0:31.13 | 0:40.41 | 934–1212 | c14–c16 |
-| 5 · The results | 0:40.31 | 0:46.31 | 1209–1389 | c17–c18 |
+| 5 · The results | 0:40.31 | 0:46.31 | 1209–1389 | c17–c17 |
 | 6 · The critical question: real or luck? | 0:46.21 | 0:58.33 | 1386–1750 | c19–c24 |
 | 7 · What Aurum learned | 0:58.23 | 1:04.13 | 1747–1924 | c25–c26 |
 | 8 · The conclusion | 1:04.03 | 1:11.61 | 1921–2148 | c27–c30 |
@@ -38,235 +38,228 @@ Times are final seconds; frames at 30 fps. *Visual* is what the line shows; *key
 
 ### 1 · The hook: Aurum's research log
 
-**c01** · 0:00.33–0:02.96 · frames 10–89
+**c01** · 0:00.33–0:02.66 · frames 10–80
 
-- **Caption:** Aurum has logged **27** strategy families.
-- **Spoken:** "Aurum has logged twenty-seven strategy families."  ·  *template:* `Aurum has logged **{log_families}** strategy families.`
-- **Visual:** 27 tiles rise in, one per family of Aurum's research inventory, as the headline counts them; header and meta label fade in.
+- **Caption:** Aurum has looked at **27** trading ideas.
+- **Spoken:** "Aurum has looked at twenty-seven trading ideas."  ·  *template:* `Aurum has looked at **{log_families}** trading ideas.`
+- **Visual:** 27 tiles rise in, one per idea in Aurum's research log, as the headline counts them: 27 TRADING IDEAS.
 - **Keyframes (4):** f10 (+0.00 s) `scenes_a.py:157`; f10 (+0.00 s) `scenes_a.py:268`; f11 (+0.05 s) `scenes_a.py:149`; f19 (+0.30 s) `scenes_a.py:283`
 
-**c02** · 0:03.31–0:05.49 · frames 99–165
+**c02** · 0:02.96–0:04.41 · frames 89–132
 
-- **Caption:** Not one is a proven, profitable edge.
-- **Spoken:** "Not one is a proven, profitable edge."
-- **Visual:** Each tile stamps its recorded status (REJECTED, DISPROVEN, UNTESTED...); second headline line rises in grey.
+- **Caption:** None is proven to make money.
+- **Spoken:** "None is proven to make money."
+- **Visual:** Each tile stamps its recorded status (REJECTED, DISPROVEN, UNTESTED...); NONE PROVEN. rises in grey.
 - **Keyframes (2):** f102 (+0.10 s) `scenes_a.py:273`; f104 (+0.15 s) `scenes_a.py:150`
 
-**c03** · 0:05.83–0:07.19 · frames 175–216
+**c03** · 0:04.71–0:06.24 · frames 141–187
 
-- **Caption:** But one has not been ruled out.
-- **Spoken:** "But one has not been ruled out."
-- **Visual:** Every tile dims except S14 OPENING DRIFT: green frame, ring pop, STILL OPEN; camera pushes in toward it.
+- **Caption:** But one hasn't been ruled out yet.
+- **Spoken:** "But one hasn't been ruled out yet."
+- **Visual:** Every tile dims except S14 OPENING DRIFT: green frame, ring pop, STILL OPEN; it grows as the rest recede.
 - **Keyframes (4):** f175 (+0.00 s) `scenes_a.py:151`; f189 (+0.45 s) `scenes_a.py:152`; f190 (+0.50 s) `scenes_a.py:156`; f211 (+1.20 s) `scenes_a.py:267`
 
 ### 2 · The trading opportunity: the rule
 
-**c04** · 0:07.84–0:09.21 · frames 235–276
+**c04** · 0:06.74–0:09.05 · frames 202–271
 
-- **Caption:** It trades the New York open.
-- **Spoken:** "It trades the New York open."
-- **Visual:** Illustrative 1-minute session: pre-open bars dim, the 09:30 line and the open level wipe in.
+- **Caption:** The US stock market opens at **9:30**.
+- **Spoken:** "The US stock market opens at nine thirty."  ·  *template:* `The US stock market opens at **{rule_open_12h}**.`
+- **Visual:** Example day, 1-minute candles: the early bars dim, the 9:30 line and the opening price wipe in. Headline 9:30 · THE MARKET OPENS.
 - **Keyframes (8):** f208 (-0.90 s) `scenes_a.py:393`; f217 (-0.60 s) `scenes_a.py:376`; f229 (-0.20 s) `scenes_a.py:646`; f229 (-0.20 s) `scenes_a.py:648`; f234 (-0.05 s) `scenes_a.py:654`; f235 (+0.00 s) `scenes_a.py:631`; f238 (+0.10 s) `scenes_a.py:408`; f250 (+0.50 s) `scenes_a.py:421`
 
-**c05** · 0:09.56–0:10.94 · frames 287–328
+**c05** · 0:09.35–0:10.72 · frames 280–322
 
 - **Caption:** Watch the first **5 minutes**.
 - **Spoken:** "Watch the first five minutes."  ·  *template:* `Watch the first **{rule_window_min} minutes**.`
 - **Visual:** The first five 1-minute candles develop one by one; FIRST 5 MINUTES bracket.
 - **Keyframes (5):** f278 (-0.30 s) `scenes_a.py:655`; f285 (-0.05 s) `scenes_a.py:654`; f288 (+0.05 s) `scenes_a.py:425`; f317 (+1.00 s) `scenes_a.py:442`; f321 (+1.15 s) `scenes_a.py:425`
 
-**c06** · 0:11.29–0:13.22 · frames 339–397
+**c06** · 0:11.02–0:12.44 · frames 331–373
 
-- **Caption:** Up? Buy at **9:35**.
-- **Spoken:** "Up? Buy at nine thirty-five."  ·  *template:* `Up? Buy at **{rule_entry_12h}**.`
-- **Visual:** Green line from the 09:30 open to the 09:34 close; legend CLOSED HIGHER: BUY; camera eases right; entry ring and BUY 09:35 level.
+- **Caption:** Price went up? Buy.
+- **Spoken:** "Price went up? Buy."
+- **Visual:** Green line from the 9:30 open to the 9:34 close; WENT UP: BUY; camera eases right; entry ring and BUY 9:35.
 - **Keyframes (11):** f330 (-0.30 s) `scenes_a.py:655`; f337 (-0.05 s) `scenes_a.py:654`; f339 (+0.00 s) `scenes_a.py:462`; f343 (+0.15 s) `scenes_a.py:480`; f345 (+0.20 s) `scenes_a.py:377`; f366 (+0.90 s) `scenes_a.py:378`; f366 (+0.90 s) `scenes_a.py:426`; f366 (+0.90 s) `scenes_a.py:486`; f367 (+0.95 s) `scenes_a.py:488`; f369 (+1.00 s) `scenes_a.py:495`; f369 (+1.00 s) `scenes_a.py:501`
 
-**c07** · 0:13.47–0:14.49 · frames 404–435
+**c07** · 0:12.69–0:14.38 · frames 381–431
 
-- **Caption:** Down? Sell.
-- **Spoken:** "Down? Sell."
-- **Visual:** Legend adds CLOSED LOWER: SELL in red.
+- **Caption:** Went down? Bet on it falling.
+- **Spoken:** "Went down? Bet on it falling."
+- **Visual:** Legend adds WENT DOWN: BET ON A FALL in red.
 - **Keyframes (3):** f395 (-0.30 s) `scenes_a.py:655`; f403 (-0.05 s) `scenes_a.py:654`; f409 (+0.15 s) `scenes_a.py:480`
 
-**c08** · 0:14.84–0:17.08 · frames 445–512
+**c08** · 0:14.63–0:17.60 · frames 439–528
 
-- **Caption:** Stop: half the average daily range.
-- **Spoken:** "Stop: half the average daily range."  ·  *template:* `Stop: {rule_stop_mult:speak} the average daily range.`
-- **Visual:** Camera pulls back; the stop wipes in at 0.5 x D20 below the fill; D20 bracket with its red half; R scale 0R / -1R / +1R.
+- **Caption:** A safety exit limits the loss to about **$1,000**.
+- **Spoken:** "A safety exit limits the loss to about a thousand dollars."  ·  *template:* `A safety exit limits the loss to about **{stake_usd}**.`
+- **Visual:** Camera pulls back; the SAFETY EXIT line wipes in below the entry at half a normal day's move (bracket: A NORMAL DAY'S MOVE, red half); dollar scale: $0 at the entry, −$1,000 at the exit.
 - **Keyframes (13):** f436 (-0.30 s) `scenes_a.py:655`; f444 (-0.05 s) `scenes_a.py:654`; f445 (+0.00 s) `scenes_a.py:379`; f445 (+0.00 s) `scenes_a.py:481`; f451 (+0.20 s) `scenes_a.py:442`; f457 (+0.40 s) `scenes_a.py:515`; f463 (+0.60 s) `scenes_a.py:532`; f472 (+0.90 s) `scenes_a.py:380`; f472 (+0.90 s) `scenes_a.py:517`; f475 (+1.00 s) `scenes_a.py:519`; f478 (+1.10 s) `scenes_a.py:540`; f481 (+1.20 s) `scenes_a.py:547`; f487 (+1.40 s) `scenes_a.py:572`
 
-**c09** · 0:17.43–0:19.56 · frames 523–587
+**c09** · 0:17.90–0:20.36 · frames 537–611
 
-- **Caption:** No target. Out at **3:55**.
-- **Spoken:** "No target. Out at three fifty-five."  ·  *template:* `No target. Out at **{rule_exit_12h}**.`
-- **Visual:** Camera pulls back to the whole session; the day's candles stream to 15:55; time-exit line, OUT 15:55, NO TARGET, exit ring.
+- **Caption:** Otherwise, out at **3:55**, near the close.
+- **Spoken:** "Otherwise, out at three fifty-five, near the close."  ·  *template:* `Otherwise, out at **{rule_exit_12h}**, near the close.`
+- **Visual:** Camera pulls back to the whole day; candles stream to 3:55; OUT AT 3:55, JUST BEFORE THE CLOSE, exit ring.
 - **Keyframes (15):** f514 (-0.30 s) `scenes_a.py:655`; f521 (-0.05 s) `scenes_a.py:654`; f526 (+0.10 s) `scenes_a.py:381`; f526 (+0.10 s) `scenes_a.py:428`; f526 (+0.10 s) `scenes_a.py:502`; f526 (+0.10 s) `scenes_a.py:548`; f527 (+0.15 s) `scenes_a.py:427`; f529 (+0.20 s) `scenes_a.py:463`; f553 (+1.00 s) `scenes_a.py:578`; f553 (+1.00 s) `scenes_a.py:580`; f556 (+1.10 s) `scenes_a.py:582`; f559 (+1.20 s) `scenes_a.py:382`; f586 (+2.10 s) `scenes_a.py:427`; f586 (+2.10 s) `scenes_a.py:606`; f586 (+2.10 s) `scenes_a.py:608`
 
-**c10** · 0:19.91–0:21.86 · frames 597–656
+**c10** · 0:20.61–0:22.48 · frames 618–674
 
-- **Caption:** The bet: the opening move keeps going.
-- **Spoken:** "The bet: the opening move keeps going."
-- **Visual:** Green line from entry to exit: THE OPENING DIRECTION, HELD TO THE CLOSE.
+- **Caption:** The bet: the first move keeps going.
+- **Spoken:** "The bet: the first move keeps going."
+- **Visual:** Green line from entry to exit: THE FIRST MOVE, HELD ALL DAY.
 - **Keyframes (4):** f588 (-0.30 s) `scenes_a.py:655`; f596 (-0.05 s) `scenes_a.py:654`; f600 (+0.10 s) `scenes_a.py:611`; f615 (+0.60 s) `scenes_a.py:618`
 
 ### 3 · Why it looked promising
 
-**c11** · 0:22.51–0:24.39 · frames 675–732
+**c11** · 0:22.98–0:25.62 · frames 689–768
 
-- **Caption:** Over **4,000** sessions, it did:
-- **Spoken:** "Over four thousand sessions, it did."  ·  *template:* `Over **{p808_sessions}** sessions, it did:`
-- **Visual:** P808's measured drift profile draws left to right with its 95% band; nodes green where they pass Bonferroni.
-- **Keyframes (5):** f675 (+0.00 s) `scenes_a.py:875`; f680 (+0.15 s) `scenes_a.py:873`; f681 (+0.20 s) `scenes_a.py:890`; f681 (+0.20 s) `scenes_a.py:894`; f687 (+0.40 s) `scenes_a.py:877`
+- **Caption:** Over **4,000** past days, on average, it did.
+- **Spoken:** "Over four thousand past days, on average, it did."  ·  *template:* `Over **{p808_sessions}** past days, on average, it did.`
+- **Visual:** P808's measured average move in the first direction draws left to right with its range of uncertainty.
+- **Keyframes (5):** f675 (+0.00 s) `scenes_a.py:882`; f680 (+0.15 s) `scenes_a.py:880`; f681 (+0.20 s) `scenes_a.py:897`; f681 (+0.20 s) `scenes_a.py:901`; f687 (+0.40 s) `scenes_a.py:884`
 
-**c12** · 0:24.64–0:27.32 · frames 739–820
+**c12** · 0:25.87–0:28.40 · frames 776–852
 
-- **Caption:** **+5.3 basis points** by the close.
-- **Spoken:** "plus five point three basis points, by the close."  ·  *template:* `**{p808_close_bp} basis points** by the close.`
-- **Visual:** Ring at the close; +5.3 BP rises in the headroom with t and 12 OF 17 HORIZONS PASS BONFERRONI.
-- **Keyframes (5):** f739 (+0.00 s) `scenes_a.py:907`; f741 (+0.05 s) `scenes_a.py:908`; f742 (+0.10 s) `scenes_a.py:909`; f748 (+0.30 s) `scenes_a.py:947`; f760 (+0.70 s) `scenes_a.py:923`
+- **Caption:** Only by about **5¢** per hundred dollars.
+- **Spoken:** "Only by about five cents per hundred dollars."  ·  *template:* `Only by about **{drift_cents}** per hundred dollars.`
+- **Visual:** Ring at the close; ABOUT 5¢ / PER $100 BY THE CLOSE rises beside it.
+- **Keyframes (5):** f739 (+0.00 s) `scenes_a.py:914`; f741 (+0.05 s) `scenes_a.py:915`; f742 (+0.10 s) `scenes_a.py:916`; f748 (+0.30 s) `scenes_a.py:954`; f760 (+0.70 s) `scenes_a.py:930`
 
-**c13** · 0:27.77–0:31.03 · frames 833–931
+**c13** · 0:28.80–0:31.91 · frames 864–957
 
-- **Caption:** As a trade: **+0.069R** before costs.
-- **Spoken:** "As a trade, zero point zero six nine R, before costs."  ·  *template:* `As a trade: **{dv_gross}** before costs.`
-- **Visual:** Chart shrinks to a thumbnail; AS A TRADE block; GROSS bar grows while +0.069R counts up.
-- **Keyframes (7):** f824 (-0.30 s) `scenes_a.py:954`; f827 (-0.20 s) `scenes_a.py:874`; f830 (-0.10 s) `scenes_a.py:869`; f836 (+0.10 s) `scenes_a.py:783`; f836 (+0.10 s) `scenes_a.py:783`; f845 (+0.40 s) `scenes_a.py:809`; f845 (+0.40 s) `scenes_a.py:809`
+- **Caption:** Tested: about **$69** a trade, before costs.
+- **Spoken:** "Tested, about sixty-nine dollars a trade, before costs."  ·  *template:* `Tested: about **{usd_gross}** a trade, before costs.`
+- **Visual:** Chart shrinks to a thumbnail; AVERAGE RESULT PER TRADE, RISKING $1,000; the BEFORE COSTS bar grows while $69 counts up.
+- **Keyframes (7):** f824 (-0.30 s) `scenes_a.py:961`; f827 (-0.20 s) `scenes_a.py:881`; f830 (-0.10 s) `scenes_a.py:876`; f836 (+0.10 s) `scenes_a.py:783`; f836 (+0.10 s) `scenes_a.py:783`; f845 (+0.40 s) `scenes_a.py:809`; f845 (+0.40 s) `scenes_a.py:809`
 
 ### 4 · The realistic execution test
 
-**c14** · 0:31.68–0:34.54 · frames 950–1036
+**c14** · 0:32.41–0:35.20 · frames 972–1056
 
-- **Caption:** After base costs: **+0.046R**.
-- **Spoken:** "After base costs: zero point zero four six R."  ·  *template:* `After base costs: **{dv_base}**.`
-- **Visual:** OPTIMISTIC, then BASE (green) and CONSERVATIVE rows grow beside GROSS; red slices show what costs took.
+- **Caption:** After normal trading costs: **$46**.
+- **Spoken:** "After normal trading costs, forty-six dollars."  ·  *template:* `After normal trading costs: **{usd_base}**.`
+- **Visual:** LOW COSTS, then NORMAL COSTS (green) and HIGH COSTS rows grow beside BEFORE COSTS; red shows what costs took.
 - **Keyframes (6):** f950 (+0.00 s) `scenes_a.py:809`; f950 (+0.00 s) `scenes_a.py:809`; f964 (+0.45 s) `scenes_a.py:809`; f964 (+0.45 s) `scenes_a.py:809`; f995 (+1.50 s) `scenes_a.py:809`; f995 (+1.50 s) `scenes_a.py:809`
 
-**c15** · 0:34.89–0:37.67 · frames 1047–1130
+**c15** · 0:35.50–0:38.76 · frames 1065–1163
 
-- **Caption:** Break-even: about **3.3 basis points**.
-- **Spoken:** "Break-even: about three point three basis points."  ·  *template:* `Break-even: about **{breakeven_bp1} basis points**.`
-- **Visual:** Round-trip cost axis: scenario ticks, green and red zones, BREAK-EVEN 3.29 BP line and ring.
-- **Keyframes (10):** f1044 (-0.10 s) `scenes_a.py:972`; f1044 (-0.10 s) `scenes_a.py:973`; f1053 (+0.20 s) `scenes_a.py:988`; f1053 (+0.20 s) `scenes_a.py:996`; f1053 (+0.20 s) `scenes_a.py:1004`; f1059 (+0.40 s) `scenes_a.py:979`; f1062 (+0.50 s) `scenes_a.py:1010`; f1062 (+0.50 s) `scenes_a.py:1011`; f1071 (+0.80 s) `scenes_a.py:1014`; f1074 (+0.90 s) `scenes_a.py:1013`
+- **Caption:** Costs over **3.3¢** per hundred dollars wipe it out.
+- **Spoken:** "Costs over three point three cents per hundred dollars wipe it out."  ·  *template:* `Costs over **{be_cents}** per hundred dollars wipe it out.`
+- **Visual:** A cost ruler in cents per $100 traded: the three cost levels, a green zone and a red zone, BREAK-EVEN 3.3¢ line and ring.
+- **Keyframes (10):** f1044 (-0.10 s) `scenes_a.py:979`; f1044 (-0.10 s) `scenes_a.py:980`; f1053 (+0.20 s) `scenes_a.py:995`; f1053 (+0.20 s) `scenes_a.py:1003`; f1053 (+0.20 s) `scenes_a.py:1011`; f1059 (+0.40 s) `scenes_a.py:986`; f1062 (+0.50 s) `scenes_a.py:1017`; f1062 (+0.50 s) `scenes_a.py:1018`; f1071 (+0.80 s) `scenes_a.py:1021`; f1074 (+0.90 s) `scenes_a.py:1020`
 
-**c16** · 0:38.02–0:40.21 · frames 1141–1206
+**c16** · 0:39.01–0:41.24 · frames 1170–1237
 
-- **Caption:** The broker's real spread? Never measured.
-- **Spoken:** "The broker's real spread? Never measured."
-- **Visual:** A '?' marker for the broker's real cost wobbles along the axis and never settles; NOT MEASURED, 0 SESSIONS.
-- **Keyframes (4):** f1141 (+0.00 s) `scenes_a.py:1028`; f1141 (+0.00 s) `scenes_a.py:1029`; f1141 (+0.00 s) `scenes_a.py:1036`; f1159 (+0.60 s) `scenes_a.py:1039`
+- **Caption:** Our broker's real costs? Not measured yet.
+- **Spoken:** "Our broker's real costs? Not measured yet."
+- **Visual:** A '?' for the broker's real cost wobbles along the ruler and never settles; OUR BROKER'S REAL COST: NOT MEASURED.
+- **Keyframes (4):** f1141 (+0.00 s) `scenes_a.py:1035`; f1141 (+0.00 s) `scenes_a.py:1036`; f1141 (+0.00 s) `scenes_a.py:1043`; f1159 (+0.60 s) `scenes_a.py:1046`
 
 ### 5 · The results
 
-**c17** · 0:41.21–0:44.02 · frames 1236–1321
+**c17** · 0:41.94–0:44.78 · frames 1258–1343
 
-- **Caption:** In the held-out years: **+0.060R**.
-- **Spoken:** "In the held-out years, zero point zero six zero R."  ·  *template:* `In the held-out years: **{ho_base}**.`
-- **Visual:** Genuine cumulative-R curve, 2015-2022 in white, then the held-out years drawn in green inside the HELD OUT band; +0.060R counts up.
+- **Caption:** In years saved for a final check: **$60** a trade.
+- **Spoken:** "In years saved for a final check, sixty dollars a trade."  ·  *template:* `In years saved for a final check: **{usd_ho}** a trade.`
+- **Visual:** The real running total of every test trade: 2015-2022 in white, then the final-check years in green inside the FINAL CHECK band; $60 counts up; under the chart FIRST LOOK, SECOND LOOK and FINAL CHECK results rise in turn, all above zero.
 - **Keyframes (9):** f1236 (+0.00 s) `scenes_b.py:74`; f1236 (+0.00 s) `scenes_b.py:129`; f1242 (+0.20 s) `scenes_b.py:77`; f1251 (+0.50 s) `scenes_b.py:94`; f1251 (+0.50 s) `scenes_b.py:95`; f1251 (+0.50 s) `scenes_b.py:140`; f1251 (+0.50 s) `scenes_b.py:141`; f1251 (+0.50 s) `scenes_b.py:151`; f1278 (+1.40 s) `scenes_b.py:154`
-
-**c18** · 0:44.37–0:46.26 · frames 1331–1388
-
-- **Caption:** Positive in every period tested.
-- **Spoken:** "Positive in every period tested."
-- **Visual:** Under the axis, DISCOVERY, VALIDATION and HOLDOUT results rise in turn.
-- **Keyframes (3):** f1333 (+0.05 s) `scenes_b.py:117`; f1343 (+0.40 s) `scenes_b.py:117`; f1354 (+0.75 s) `scenes_b.py:117`
 
 ### 6 · The critical question: real or luck?
 
-**c19** · 0:46.76–0:47.52 · frames 1403–1425
+**c19** · 0:45.23–0:46.24 · frames 1357–1387
 
-- **Caption:** Real, or luck?
-- **Spoken:** "Real, or luck?"
+- **Caption:** Real, or just luck?
+- **Spoken:** "Real, or just luck?"
 - **Visual:** Headline REAL, / OR LUCK? in episode 01's two-tone style.
 - **Keyframes (3):** f1403 (+0.00 s) `scenes_b.py:180`; f1409 (+0.20 s) `scenes_b.py:187`; f1413 (+0.35 s) `scenes_b.py:182`
 
-**c20** · 0:47.87–0:50.96 · frames 1436–1529
+**c20** · 0:46.54–0:49.49 · frames 1396–1485
 
-- **Caption:** Flip each trade's direction at random, **1,000** times:
-- **Spoken:** "Flip each trade's direction at random, one thousand times."  ·  *template:* `Flip each trade's direction at random, **{rand_draws}** times:`
-- **Visual:** 1,000 random-direction versions of the same trades fall into a histogram, in their recorded order.
+- **Caption:** We let coin flips pick the direction, **1,000** times.
+- **Spoken:** "We let coin flips pick the direction, one thousand times."  ·  *template:* `We let coin flips pick the direction, **{rand_draws}** times.`
+- **Visual:** 1,000 coin-flip versions of the same trades fall into a histogram, in their recorded order.
 - **Keyframes (2):** f1436 (+0.00 s) `scenes_b.py:214`; f1443 (+0.25 s) `scenes_b.py:210`
 
-**c21** · 0:51.21–0:52.31 · frames 1536–1569
+**c21** · 0:49.74–0:51.15 · frames 1492–1535
 
-- **Caption:** only **8** do as well.
-- **Spoken:** "Only eight do as well."  ·  *template:* `only **{rand_ge}** do as well.`
-- **Visual:** The real directions' line rises at +0.046R; the eight draws as good light white; 8 OF 1,000, p 0.009.
+- **Caption:** Only **8** of those did as well.
+- **Spoken:** "Only eight of those did as well."  ·  *template:* `Only **{rand_ge}** of those did as well.`
+- **Visual:** The real rule's line rises at $46; the eight versions as good light white; 8 OF 1,000 DID AS WELL.
 - **Keyframes (6):** f1532 (-0.15 s) `scenes_b.py:248`; f1532 (-0.15 s) `scenes_b.py:250`; f1539 (+0.10 s) `scenes_b.py:228`; f1542 (+0.20 s) `scenes_b.py:255`; f1545 (+0.30 s) `scenes_b.py:254`; f1551 (+0.50 s) `scenes_b.py:268`
 
-**c22** · 0:52.66–0:54.15 · frames 1580–1624
+**c22** · 0:51.45–0:53.15 · frames 1544–1594
 
-- **Caption:** The direction isn't a coin flip.
-- **Spoken:** "The direction isn't a coin flip."
-- **Visual:** NOT A COIN FLIP; THE OPENING DIRECTION CARRIES INFORMATION.
+- **Caption:** So the first move means something.
+- **Spoken:** "So the first move means something."
+- **Visual:** NOT A COIN FLIP; THE FIRST MOVE REALLY TELLS US SOMETHING.
 - **Keyframes (2):** f1580 (+0.00 s) `scenes_b.py:291`; f1595 (+0.50 s) `scenes_b.py:296`
 
-**c23** · 0:54.60–0:56.53 · frames 1638–1696
+**c23** · 0:53.59–0:56.54 · frames 1608–1696
 
-- **Caption:** But drop the best **1%** of trades,
-- **Spoken:** "But drop the best one percent of trades,"  ·  *template:* `But drop the best **{top1_pct}** of trades,`
-- **Visual:** Every trade sorted by result draws; the best 1% (29 trades) light green at the right edge; the average gauge appears.
+- **Caption:** But remove its best **29** trades, just **1%**,
+- **Spoken:** "But remove its best twenty-nine trades, just one percent,"  ·  *template:* `But remove its best **{top1_n}** trades, just **{top1_pct}**,`
+- **Visual:** All 2,973 trades, worst to best; the best 1% (29 trades) light green at the right edge; the average gauge appears.
 - **Keyframes (7):** f1627 (-0.35 s) `scenes_b.py:190`; f1632 (-0.20 s) `scenes_b.py:193`; f1632 (-0.20 s) `scenes_b.py:194`; f1635 (-0.10 s) `scenes_b.py:337`; f1647 (+0.30 s) `scenes_b.py:368`; f1659 (+0.70 s) `scenes_b.py:346`; f1662 (+0.80 s) `scenes_b.py:348`
 
-**c24** · 0:56.65–0:58.13 · frames 1700–1744
+**c24** · 0:56.66–0:58.55 · frames 1700–1756
 
-- **Caption:** and the average turns negative.
-- **Spoken:** "and the average turns negative."
-- **Visual:** The 29 lift away; the average marker slides from +0.046R across zero to -0.0025R and turns red.
+- **Caption:** and the rest lose a little, on average.
+- **Spoken:** "and the rest lose a little, on average."
+- **Visual:** The 29 lift away; the average marker slides from $46 across zero to −$2.50 and turns red.
 - **Keyframes (4):** f1698 (-0.05 s) `scenes_b.py:343`; f1706 (+0.20 s) `scenes_b.py:378`; f1707 (+0.25 s) `scenes_b.py:374`; f1726 (+0.90 s) `scenes_b.py:391`
 
 ### 7 · What Aurum learned
 
-**c25** · 0:58.78–1:01.08 · frames 1763–1832
+**c25** · 0:59.05–1:01.49 · frames 1771–1845
 
-- **Caption:** It misses the pre-registered significance bar.
-- **Spoken:** "It misses the pre-registered significance bar."
-- **Visual:** Holm-adjusted p for discovery and validation slide along a log axis and stop short of the 0.05 pass zone; BAR NOT CLEARED.
+- **Caption:** It also missed the pass mark we set in advance.
+- **Spoken:** "It also missed the pass mark we set in advance."
+- **Visual:** Two evidence bars, one per test period, grow toward a green PASS MARK line and stop short; DIDN'T PASS.
 - **Keyframes (5):** f1757 (-0.20 s) `scenes_b.py:417`; f1763 (+0.00 s) `scenes_b.py:435`; f1774 (+0.35 s) `scenes_b.py:458`; f1787 (+0.80 s) `scenes_b.py:458`; f1808 (+1.50 s) `scenes_b.py:476`
 
-**c26** · 1:01.43–1:03.93 · frames 1843–1918
+**c26** · 1:01.74–1:04.20 · frames 1852–1926
 
-- **Caption:** Confirming it would take about **15 years** of data.
-- **Spoken:** "Confirming it would take about fifteen years of data."  ·  *template:* `Confirming it would take about **{years_needed} years** of data.`
-- **Visual:** TESTED vs NEEDED trading dates as bars; =15 YEARS rises.
+- **Caption:** To be sure, we'd need about **15 years** of data.
+- **Spoken:** "To be sure, we'd need about fifteen years of data."  ·  *template:* `To be sure, we'd need about **{years_needed} years** of data.`
+- **Visual:** WE TESTED vs NEEDED trading days as bars; ABOUT 15 YEARS rises.
 - **Keyframes (4):** f1840 (-0.10 s) `scenes_b.py:480`; f1846 (+0.10 s) `scenes_b.py:500`; f1861 (+0.60 s) `scenes_b.py:506`; f1879 (+1.20 s) `scenes_b.py:516`
 
 ### 8 · The conclusion
 
-**c27** · 1:04.58–1:05.61 · frames 1937–1968
+**c27** · 1:04.70–1:05.73 · frames 1941–1972
 
 - **Caption:** So: close.
 - **Spoken:** "So: close."
-- **Visual:** Verdict: +0.046R header, then CLOSE? YES.
+- **Visual:** Verdict: $46 header, then CLOSE? YES.
 - **Keyframes (3):** f1921 (-0.55 s) `scenes_b.py:550`; f1937 (+0.00 s) `scenes_b.py:585`; f1951 (+0.45 s) `scenes_b.py:587`
 
-**c28** · 1:05.86–1:06.90 · frames 1976–2007
+**c28** · 1:05.98–1:07.02 · frames 1979–2011
 
 - **Caption:** But close isn't proof.
 - **Spoken:** "But close isn't proof."
 - **Visual:** PROVEN? NO. in red; impact.
 - **Keyframes (2):** f1976 (+0.00 s) `scenes_b.py:589`; f1989 (+0.45 s) `scenes_b.py:591`
 
-**c29** · 1:07.25–1:09.58 · frames 2018–2087
+**c29** · 1:07.32–1:09.68 · frames 2020–2090
 
-- **Caption:** Until costs are measured and new data agrees,
-- **Spoken:** "Until costs are measured and new data agrees,"
-- **Visual:** BROKER COST AT 09:35: NOT MEASURED; NEW, UNTOUCHED DATA: NOT YET.
+- **Caption:** Until real costs are known and new data agrees,
+- **Spoken:** "Until real costs are known and new data agrees,"
+- **Visual:** OUR BROKER'S REAL COSTS: NOT MEASURED; NEW DATA AGREES: NOT YET.
 - **Keyframes (3):** f2015 (-0.10 s) `scenes_b.py:593`; f2018 (+0.00 s) `scenes_b.py:600`; f2045 (+0.90 s) `scenes_b.py:602`
 
-**c30** · 1:09.70–1:11.06 · frames 2091–2132
+**c30** · 1:09.80–1:11.07 · frames 2094–2132
 
-- **Caption:** it's still a hypothesis.
-- **Spoken:** "it's still a hypothesis."
-- **Visual:** POSITIVE BACKTEST / not-equal / PROVEN EDGE, in episode 01's grammar.
+- **Caption:** it's still just an idea.
+- **Spoken:** "it's still just an idea."
+- **Visual:** GOOD PAST RESULTS / not-equal / PROOF, in episode 01's grammar.
 - **Keyframes (4):** f2073 (-0.60 s) `scenes_b.py:610`; f2077 (-0.45 s) `scenes_b.py:613`; f2089 (-0.05 s) `scenes_b.py:617`; f2100 (+0.30 s) `scenes_b.py:619`
 
 ### End card
 
-**c31** · 1:12.06–1:13.99 · frames 2162–2220
+**c31** · 1:11.77–1:13.93 · frames 2153–2218
 
-- **Caption:** Aurum research: **inconclusive**.
-- **Spoken:** "Aurum research: inconclusive."
+- **Caption:** Verdict: **not proven**, not ruled out.
+- **Spoken:** "Verdict: not proven, not ruled out."
 - **Visual:** Aurum end card: green bar grows, AURUM, QUANTITATIVE RESEARCH, source and status lines.
 - **Keyframes (1):** f2145 (-0.55 s) `scenes_b.py:628`

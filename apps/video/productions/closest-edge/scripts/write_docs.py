@@ -336,12 +336,21 @@ def qa_doc() -> None:
             f"**{'identical' if e2['identical'] else 'DIFFERENT'}** ({e2['frames']} frames). The final file is "
             "exactly what the committed code renders.",
         ]
+    else:
+        out += [
+            "",
+            "## Series changes",
+            "",
+            "Both episodes were rewritten in plain language (style bible section 11) and re-rendered: "
+            "episode 01's wording and labels changed on purpose, its figures did not. The digests of both "
+            "finals are in their `render.json` files beside them.",
+        ]
     out += [
         "",
         "## Figures held on screen",
         "",
         "Every number visible for at least half a second, each traced to a claim in `project/evidence.json` "
-        "(or an axis label `0`, `0R`, `−1R`, `1R`):",
+        "(or the axis label `0`, shown as `$0`):",
         "",
         ", ".join(f"`{f}`" for f in qa["figures_held_on_screen"]),
         "",

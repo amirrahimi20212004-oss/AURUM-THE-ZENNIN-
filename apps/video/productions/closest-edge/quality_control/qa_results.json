@@ -2,9 +2,14 @@
  "file": "final/AURUM_RESEARCH_02_CLOSEST_EDGE.mp4",
  "checks": [
   {
-   "check": "1. resolution 1080x1920, 9:16",
+   "check": "1. native Ultra HD 4K: 2160x3840, 9:16",
    "pass": true,
-   "detail": "1080x1920"
+   "detail": "2160x3840, H.264 level 51, 10,053 kb/s"
+  },
+  {
+   "check": "1b. drawn at 4K, not upscaled: matches the 1080 drawing when reduced, with detail an upscale cannot have",
+   "pass": true,
+   "detail": "reduced-to-1080 mean abs diff 0.64-1.46/255; above-Nyquist detail 15.6-20.7x a Lanczos upscale (8 frames)"
   },
   {
    "check": "2. frame rate 30 fps",
@@ -14,7 +19,7 @@
   {
    "check": "3. duration matches the narration timeline, within 60-75 s",
    "pass": true,
-   "detail": "75.00 s (timeline 74.99 s, 2250 frames)"
+   "detail": "74.93 s (timeline 74.93 s, 2248 frames)"
   },
   {
    "check": "   H.264 High yuv420p, AAC 48 kHz stereo",
@@ -24,7 +29,7 @@
   {
    "check": "   frame count",
    "pass": true,
-   "detail": "2250 vs 2250"
+   "detail": "2248 vs 2248"
   },
   {
    "check": "4. no black frames",
@@ -32,14 +37,14 @@
    "detail": "[]"
   },
   {
-   "check": "5. no frozen stretch longer than 2.5 s",
+   "check": "5. no frozen stretch longer than 2.5 s (the end card's designed hold excepted)",
    "pass": true,
-   "detail": "[]"
+   "detail": "longest stretch with no visible change 1.50 s (from 26.75 s); freezedetect, whole-frame: none"
   },
   {
    "check": "6. no clipping: true peak at most -1.0 dBTP",
    "pass": true,
-   "detail": "-1.5 dBTP"
+   "detail": "-1.6 dBTP"
   },
   {
    "check": "16. integrated loudness -16 LUFS (±1), episode 01's target",
@@ -49,7 +54,7 @@
   {
    "check": "9. narration aligned with captions (cross-correlation)",
    "pass": true,
-   "detail": "lag +0.00 s, r=0.39"
+   "detail": "lag +0.00 s, r=0.37"
   },
   {
    "check": "10a. captions and narration contain no typed figures (every figure is a template)",
@@ -64,7 +69,7 @@
   {
    "check": "10c. each caption is on screen, word for word, while its line is spoken",
    "pass": true,
-   "detail": "31 lines"
+   "detail": "30 lines"
   },
   {
    "check": "10d. captions never exceed two lines",
@@ -79,7 +84,7 @@
   {
    "check": "8. every number held on screen is an evidence claim (or an axis label)",
    "pass": true,
-   "detail": "53 distinct figures checked"
+   "detail": "36 distinct figures checked"
   },
   {
    "check": "13. no unsupported profitability claim on screen or in narration (negated only)",
@@ -102,7 +107,7 @@
    "detail": "signal up +6.1; entry bar 5; stop 30.0 = 0.5 x 60; exit bar 385 of 390"
   },
   {
-   "check": "11b. the illustrative session is labelled illustrative throughout",
+   "check": "11b. the illustrative session is labelled as an example throughout",
    "pass": true,
    "detail": ""
   },
@@ -129,12 +134,17 @@
   {
    "check": "15b. colours on screen are the series palette (no more off-palette pixels than episode 01)",
    "pass": true,
-   "detail": "8.53% of 84,400 saturated pixels off the palette's blend lines; episode 01 8.42%"
+   "detail": "3.92% of 69,201 saturated pixels off the palette's blend lines; episode 01 4.05%"
   },
   {
    "check": "15c. scenes are built from episode 01's modules (fonts, captions, chart, compositor, sound)",
    "pass": true,
    "detail": ""
+  },
+  {
+   "check": "15d. colours display as designed on a BT.709 player (solid palette pixels)",
+   "pass": true,
+   "detail": "#46E65B median off by 2 (40 solid samples); #E45858 median off by 2 (40 solid samples); #F5F7F8 median off by 2 (40 solid samples)"
   },
   {
    "check": "   every scene animates",
@@ -148,41 +158,22 @@
   }
  ],
  "loudness_lufs": -16.0,
- "true_peak_dbtp": -1.5,
+ "true_peak_dbtp": -1.6,
  "sync_lag_s": 0.0,
- "sync_r": 0.39190432664254593,
+ "sync_r": 0.36919406019474654,
  "figures_held_on_screen": [
   "0",
-  "0.009",
-  "0.021R",
-  "0.027R",
-  "0.046R",
-  "0.05",
-  "0.060R",
-  "0.063R",
-  "0.064R",
-  "0.069R",
-  "0.11",
   "0.3",
-  "0.5",
-  "0.72",
-  "09:30",
-  "09:35",
-  "0R",
   "1%",
   "1,000",
   "1,922",
   "1.0",
-  "1.71",
   "1.9",
-  "12",
+  "100",
   "15",
-  "15:55",
-  "17",
-  "1R",
   "2,973",
+  "2.50",
   "2.6",
-  "2.99",
   "20",
   "2008–2026",
   "2015–2019",
@@ -190,20 +181,22 @@
   "2015–2026",
   "2020–2022",
   "2023–2026",
+  "21",
   "27",
   "29",
   "3,800",
-  "3.29",
   "3.3",
   "3:55",
   "4,000",
   "4,527",
+  "46",
   "5",
-  "5.3",
+  "60",
+  "63",
+  "64",
+  "69",
   "8",
-  "95%",
-  "9:35",
-  "−0.0025R",
-  "−1R"
+  "9:30",
+  "9:35"
  ]
 }

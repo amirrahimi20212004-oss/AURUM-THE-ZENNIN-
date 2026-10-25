@@ -3,7 +3,7 @@
   {
    "check": "native Ultra HD 4K: 2160x3840 (9:16)",
    "pass": true,
-   "detail": "2160x3840, 10,171 kb/s"
+   "detail": "2160x3840, 10,025 kb/s"
   },
   {
    "check": "30 fps, matching the reference",
@@ -23,12 +23,12 @@
   {
    "check": "duration matches the timeline",
    "pass": true,
-   "detail": "66.60 s vs 66.61 s"
+   "detail": "67.87 s vs 67.87 s"
   },
   {
    "check": "frame count",
    "pass": true,
-   "detail": "1998 frames"
+   "detail": "2036 frames"
   },
   {
    "check": "no black frames",
@@ -38,7 +38,7 @@
   {
    "check": "no frozen stretch longer than 2.5 s (the end card's designed hold excepted)",
    "pass": true,
-   "detail": "[]; end-card hold ('62.4333', '3.13333')"
+   "detail": "[]; end-card hold ('64.1', '2.73333')"
   },
   {
    "check": "integrated loudness -16 LUFS (±1)",
@@ -48,17 +48,17 @@
   {
    "check": "true peak at most -1.0 dBTP (no clipping)",
    "pass": true,
-   "detail": "-2.9 dBTP"
+   "detail": "-2.7 dBTP"
   },
   {
    "check": "narration aligned with captions (cross-correlation)",
    "pass": true,
-   "detail": "lag +0.00 s, r=0.41"
+   "detail": "lag +0.00 s, r=0.42"
   },
   {
    "check": "every held on-screen number is a reference figure",
    "pass": true,
-   "detail": "26 distinct figures checked"
+   "detail": "27 distinct figures checked"
   },
   {
    "check": "all text inside the platform-safe area",
@@ -92,9 +92,9 @@
   }
  ],
  "loudness_lufs": -16.0,
- "true_peak_dbtp": -2.9,
+ "true_peak_dbtp": -2.7,
  "sync_lag_s": 0.0,
- "sync_r": 0.4058509543929065,
+ "sync_r": 0.4189484576362083,
  "figures_held_on_screen": [
   "0%",
   "01",
@@ -103,6 +103,7 @@
   "04",
   "05",
   "06",
+  "1,000",
   "1,351",
   "1,694",
   "100%",
@@ -113,14 +114,14 @@
   "49–51%",
   "50%",
   "51",
+  "52",
+  "69",
   "745",
+  "78",
   "85",
   "85%",
   "862",
   "92.1",
-  "92.1%",
-  "−0.052R",
-  "−0.069R",
-  "−0.078R"
+  "92.1%"
  ]
 }

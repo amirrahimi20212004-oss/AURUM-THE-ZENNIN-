@@ -1,8 +1,8 @@
 {
  "out": "final/AURUM_GOLD_SWEEPS_FINAL.mp4",
  "resolution": "2160x3840",
- "frames": 1998,
- "frame_digest_sha256": "51c76e37f399b5083d1cdb5c4fbec3b707808caeb52d015ee09267def0fe110a",
+ "frames": 2036,
+ "frame_digest_sha256": "381027ba68840c389376e5f716f29f236c0babc5a219f6af9d1283c48ea0eccb",
  "encoder": {
   "codec": "libx264",
   "profile": "high",

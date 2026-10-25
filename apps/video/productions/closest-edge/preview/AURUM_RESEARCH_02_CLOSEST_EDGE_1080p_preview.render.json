@@ -1,0 +1,17 @@
+{
+ "out": "preview/AURUM_RESEARCH_02_CLOSEST_EDGE_1080p_preview.mp4",
+ "resolution": "1080x1920",
+ "frames": 2248,
+ "frame_digest_sha256": "02a39a6e7d1fdecb80aee23bb7502d6c3e617e41d7d56f9b7c5fecf0e54d6489",
+ "encoder": {
+  "codec": "libx264",
+  "profile": "high",
+  "level": "5.1",
+  "crf": 6,
+  "preset": "veryslow",
+  "x264_params": "aq-mode=3:vbv-maxrate=240000:vbv-bufsize=240000",
+  "pix_fmt": "yuv420p",
+  "colour": "BT.709 matrix, limited range, tagged BT.709",
+  "audio": "aac 320k 48 kHz"
+ }
+}

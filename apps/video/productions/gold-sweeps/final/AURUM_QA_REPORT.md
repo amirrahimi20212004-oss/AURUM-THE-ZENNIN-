@@ -12,18 +12,18 @@ An Aurum production that rebuilds the visual language, pacing and narrative stru
 
 | check | result | detail |
 |---|---|---|
-| native Ultra HD 4K: 2160x3840 (9:16) | PASS | 2160x3840, 10,171 kb/s |
+| native Ultra HD 4K: 2160x3840 (9:16) | PASS | 2160x3840, 10,025 kb/s |
 | 30 fps, matching the reference | PASS | 30/1 |
 | H.264 High, yuv420p | PASS | h264 High yuv420p |
 | AAC 48 kHz stereo | PASS | aac 48000 Hz 2 ch |
-| duration matches the timeline | PASS | 66.60 s vs 66.61 s |
-| frame count | PASS | 1998 frames |
+| duration matches the timeline | PASS | 67.87 s vs 67.87 s |
+| frame count | PASS | 2036 frames |
 | no black frames | PASS | [] |
-| no frozen stretch longer than 2.5 s (the end card's designed hold excepted) | PASS | []; end-card hold ('62.4333', '3.13333') |
+| no frozen stretch longer than 2.5 s (the end card's designed hold excepted) | PASS | []; end-card hold ('64.1', '2.73333') |
 | integrated loudness -16 LUFS (±1) | PASS | -16.0 LUFS |
-| true peak at most -1.0 dBTP (no clipping) | PASS | -2.9 dBTP |
-| narration aligned with captions (cross-correlation) | PASS | lag +0.00 s, r=0.41 |
-| every held on-screen number is a reference figure | PASS | 26 distinct figures checked |
+| true peak at most -1.0 dBTP (no clipping) | PASS | -2.7 dBTP |
+| narration aligned with captions (cross-correlation) | PASS | lag +0.00 s, r=0.42 |
+| every held on-screen number is a reference figure | PASS | 27 distinct figures checked |
 | all text inside the platform-safe area | PASS |  |
 | no creator name, handle, platform or promotion in the picture | PASS |  |
 | promotional narration removed (reference captions 9 and 32) | PASS |  |
@@ -31,9 +31,9 @@ An Aurum production that rebuilds the visual language, pacing and narrative stru
 | every scene animates | PASS |  |
 | no blank scenes | PASS |  |
 
-Loudness -16.0 LUFS integrated, true peak -2.9 dBTP. Narration/caption alignment: best lag +0.00 s, r = 0.41.
+Loudness -16.0 LUFS integrated, true peak -2.7 dBTP. Narration/caption alignment: best lag +0.00 s, r = 0.42.
 
-Figures held on screen (each matched against the reference's figures): `0%`, `01`, `02`, `03`, `04`, `05`, `06`, `1,351`, `1,694`, `100%`, `15`, `2019`, `2026`, `49`, `49–51%`, `50%`, `51`, `745`, `85`, `85%`, `862`, `92.1`, `92.1%`, `−0.052R`, `−0.069R`, `−0.078R`.
+Figures held on screen (each matched against the reference's figures): `0%`, `01`, `02`, `03`, `04`, `05`, `06`, `1,000`, `1,351`, `1,694`, `100%`, `15`, `2019`, `2026`, `49`, `49–51%`, `50%`, `51`, `52`, `69`, `745`, `78`, `85`, `85%`, `862`, `92.1`, `92.1%`.
 
 ## Timeline: reference to final
 

@@ -1,7 +1,7 @@
 {
  "fps": 30,
- "frames": 2250,
- "duration_s": 74.992,
+ "frames": 2248,
+ "duration_s": 74.934,
  "clock": "keyframes are offsets into narration lines: T(line, offset)",
  "placements": [
   {
@@ -9,9 +9,9 @@
    "scene": "ResearchLog",
    "key": "log",
    "in_s": 0.0,
-   "out_s": 7.391,
+   "out_s": 6.286,
    "in_frame": 0,
-   "out_frame": 222,
+   "out_frame": 189,
    "dissolve_in_s": 0.01,
    "dissolve_out_s": 0.4
   },
@@ -19,10 +19,10 @@
    "layer": 1,
    "scene": "TheRule",
    "key": "rule",
-   "in_s": 7.291,
-   "out_s": 22.062,
-   "in_frame": 219,
-   "out_frame": 662,
+   "in_s": 6.186,
+   "out_s": 22.532,
+   "in_frame": 186,
+   "out_frame": 676,
    "dissolve_in_s": 0.4,
    "dissolve_out_s": 0.45
   },
@@ -30,10 +30,10 @@
    "layer": 2,
    "scene": "Drift",
    "key": "drift",
-   "in_s": 21.962,
-   "out_s": 31.128,
-   "in_frame": 659,
-   "out_frame": 934,
+   "in_s": 22.432,
+   "out_s": 31.861,
+   "in_frame": 673,
+   "out_frame": 956,
    "dissolve_in_s": 0.45,
    "dissolve_out_s": 0.01
   },
@@ -41,10 +41,10 @@
    "layer": 3,
    "scene": "Costs",
    "key": "costs",
-   "in_s": 31.128,
-   "out_s": 40.406,
-   "in_frame": 934,
-   "out_frame": 1212,
+   "in_s": 31.861,
+   "out_s": 41.142,
+   "in_frame": 956,
+   "out_frame": 1234,
    "dissolve_in_s": 0.01,
    "dissolve_out_s": 0.45
   },
@@ -52,10 +52,10 @@
    "layer": 4,
    "scene": "Curve",
    "key": "curve",
-   "in_s": 40.306,
-   "out_s": 46.311,
-   "in_frame": 1209,
-   "out_frame": 1389,
+   "in_s": 41.042,
+   "out_s": 44.779,
+   "in_frame": 1231,
+   "out_frame": 1343,
    "dissolve_in_s": 0.45,
    "dissolve_out_s": 0.4
   },
@@ -63,10 +63,10 @@
    "layer": 5,
    "scene": "Luck",
    "key": "luck",
-   "in_s": 46.211,
-   "out_s": 58.329,
-   "in_frame": 1386,
-   "out_frame": 1750,
+   "in_s": 44.679,
+   "out_s": 58.596,
+   "in_frame": 1340,
+   "out_frame": 1758,
    "dissolve_in_s": 0.4,
    "dissolve_out_s": 0.4
   },
@@ -74,10 +74,10 @@
    "layer": 6,
    "scene": "Lessons",
    "key": "lessons",
-   "in_s": 58.229,
-   "out_s": 64.13,
-   "in_frame": 1747,
-   "out_frame": 1924,
+   "in_s": 58.496,
+   "out_s": 64.25,
+   "in_frame": 1755,
+   "out_frame": 1928,
    "dissolve_in_s": 0.4,
    "dissolve_out_s": 0.45
   },
@@ -85,10 +85,10 @@
    "layer": 7,
    "scene": "Verdict",
    "key": "verdict",
-   "in_s": 64.03,
-   "out_s": 71.61,
-   "in_frame": 1921,
-   "out_frame": 2148,
+   "in_s": 64.15,
+   "out_s": 71.321,
+   "in_frame": 1925,
+   "out_frame": 2140,
    "dissolve_in_s": 0.45,
    "dissolve_out_s": 0.5
   },
@@ -96,10 +96,10 @@
    "layer": 8,
    "scene": "EndCard",
    "key": "end",
-   "in_s": 71.51,
-   "out_s": 75.992,
-   "in_frame": 2145,
-   "out_frame": 2280,
+   "in_s": 71.221,
+   "out_s": 75.934,
+   "in_frame": 2137,
+   "out_frame": 2278,
    "dissolve_in_s": 0.5,
    "dissolve_out_s": 0.01
   }
@@ -150,8 +150,8 @@
    "cue": "c02",
    "offset_s": 0.1,
    "kind": "start+",
-   "final_s": 3.41,
-   "frame": 102,
+   "final_s": 3.064,
+   "frame": 92,
    "source": "scenes_a.py:273",
    "code": "a, dy = rise(now, T(\"c02\", 0.1))"
   },
@@ -160,8 +160,8 @@
    "cue": "c02",
    "offset_s": 0.15,
    "kind": "start+",
-   "final_s": 3.46,
-   "frame": 104,
+   "final_s": 3.114,
+   "frame": 93,
    "source": "scenes_a.py:150",
    "code": "t_chips = T(\"c02\", 0.15)"
   },
@@ -170,8 +170,8 @@
    "cue": "c03",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 5.835,
-   "frame": 175,
+   "final_s": 4.706,
+   "frame": 141,
    "source": "scenes_a.py:151",
    "code": "t_dim = T(\"c03\", 0.0)"
   },
@@ -180,8 +180,8 @@
    "cue": "c03",
    "offset_s": 0.45,
    "kind": "start+",
-   "final_s": 6.285,
-   "frame": 189,
+   "final_s": 5.156,
+   "frame": 155,
    "source": "scenes_a.py:152",
    "code": "t_open = T(\"c03\", 0.45)"
   },
@@ -190,8 +190,8 @@
    "cue": "c03",
    "offset_s": 0.5,
    "kind": "start+",
-   "final_s": 6.335,
-   "frame": 190,
+   "final_s": 5.206,
+   "frame": 156,
    "source": "scenes_a.py:156",
    "code": "push = ease_in_out(ramp(now, T(\"c03\", 0.5), 1.0))"
   },
@@ -200,9 +200,9 @@
    "cue": "c04",
    "offset_s": -0.9,
    "kind": "start+",
-   "final_s": 6.941,
-   "frame": 208,
-   "source": "scenes_a.py:393",
+   "final_s": 5.836,
+   "frame": 175,
+   "source": "scenes_a.py:392",
    "code": "pre.times = [T(\"c04\", -0.9) + 0.03 * k for k in range(NPRE)]"
   },
   {
@@ -210,8 +210,8 @@
    "cue": "c03",
    "offset_s": 1.2,
    "kind": "start+",
-   "final_s": 7.035,
-   "frame": 211,
+   "final_s": 5.906,
+   "frame": 177,
    "source": "scenes_a.py:267",
    "code": "out = out_of(now, T(\"c03\", 1.2), 0.5)"
   },
@@ -220,8 +220,8 @@
    "cue": "c04",
    "offset_s": -0.6,
    "kind": "start+",
-   "final_s": 7.241,
-   "frame": 217,
+   "final_s": 6.136,
+   "frame": 184,
    "source": "scenes_a.py:376",
    "code": "(T(\"c04\", -0.6), v_open),"
   },
@@ -230,9 +230,9 @@
    "cue": "c04",
    "offset_s": -0.2,
    "kind": "start+",
-   "final_s": 7.641,
-   "frame": 229,
-   "source": "scenes_a.py:646",
+   "final_s": 6.536,
+   "frame": 196,
+   "source": "scenes_a.py:652",
    "code": "158 + rise(now, T(\"c04\", -0.2))[1],"
   },
   {
@@ -240,9 +240,9 @@
    "cue": "c04",
    "offset_s": -0.2,
    "kind": "start+",
-   "final_s": 7.641,
-   "frame": 229,
-   "source": "scenes_a.py:648",
+   "final_s": 6.536,
+   "frame": 196,
+   "source": "scenes_a.py:654",
    "code": "rise(now, T(\"c04\", -0.2))[0],"
   },
   {
@@ -250,9 +250,9 @@
    "cue": "c04",
    "offset_s": -0.05,
    "kind": "start+",
-   "final_s": 7.791,
-   "frame": 234,
-   "source": "scenes_a.py:654",
+   "final_s": 6.686,
+   "frame": 201,
+   "source": "scenes_a.py:660",
    "code": "t0 = T(cid, -0.05)"
   },
   {
@@ -260,9 +260,9 @@
    "cue": "c04",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 7.841,
-   "frame": 235,
-   "source": "scenes_a.py:631",
+   "final_s": 6.736,
+   "frame": 202,
+   "source": "scenes_a.py:637",
    "code": "a = fade_in(now, T(\"c04\", 0.0), 0.5)"
   },
   {
@@ -270,9 +270,9 @@
    "cue": "c04",
    "offset_s": 0.1,
    "kind": "start+",
-   "final_s": 7.941,
-   "frame": 238,
-   "source": "scenes_a.py:408",
+   "final_s": 6.836,
+   "frame": 205,
+   "source": "scenes_a.py:407",
    "code": "a = fade_in(now, T(\"c04\", 0.1), 0.4)"
   },
   {
@@ -280,9 +280,9 @@
    "cue": "c04",
    "offset_s": 0.5,
    "kind": "start+",
-   "final_s": 8.341,
-   "frame": 250,
-   "source": "scenes_a.py:421",
+   "final_s": 7.236,
+   "frame": 217,
+   "source": "scenes_a.py:420",
    "code": "cv, v, DAY[0].o, LEVEL, now, T(\"c04\", 0.5), 0.9, wipe=0.55, x_from=x_open"
   },
   {
@@ -290,9 +290,9 @@
    "cue": "c05",
    "offset_s": -0.3,
    "kind": "start+",
-   "final_s": 9.264,
-   "frame": 278,
-   "source": "scenes_a.py:655",
+   "final_s": 9.046,
+   "frame": 271,
+   "source": "scenes_a.py:661",
    "code": "t1 = T(STEPS[k + 1][0], -0.3) if k + 1 < len(STEPS) else 1e9"
   },
   {
@@ -300,9 +300,9 @@
    "cue": "c05",
    "offset_s": -0.05,
    "kind": "start+",
-   "final_s": 9.514,
-   "frame": 285,
-   "source": "scenes_a.py:654",
+   "final_s": 9.296,
+   "frame": 279,
+   "source": "scenes_a.py:660",
    "code": "t0 = T(cid, -0.05)"
   },
   {
@@ -310,9 +310,9 @@
    "cue": "c05",
    "offset_s": 0.05,
    "kind": "start+",
-   "final_s": 9.614,
-   "frame": 288,
-   "source": "scenes_a.py:425",
+   "final_s": 9.396,
+   "frame": 282,
+   "source": "scenes_a.py:424",
    "code": "s.schedule(0, 4, T(\"c05\", 0.05), T(\"c05\", 1.15))"
   },
   {
@@ -320,9 +320,9 @@
    "cue": "c05",
    "offset_s": 1.0,
    "kind": "start+",
-   "final_s": 10.564,
-   "frame": 317,
-   "source": "scenes_a.py:442",
+   "final_s": 10.346,
+   "frame": 310,
+   "source": "scenes_a.py:441",
    "code": "a5 = fade_in(now, T(\"c05\", 1.0), 0.3) * out_of(now, T(\"c08\", 0.2), 0.4)"
   },
   {
@@ -330,9 +330,9 @@
    "cue": "c05",
    "offset_s": 1.15,
    "kind": "start+",
-   "final_s": 10.714,
-   "frame": 321,
-   "source": "scenes_a.py:425",
+   "final_s": 10.496,
+   "frame": 315,
+   "source": "scenes_a.py:424",
    "code": "s.schedule(0, 4, T(\"c05\", 0.05), T(\"c05\", 1.15))"
   },
   {
@@ -340,9 +340,9 @@
    "cue": "c06",
    "offset_s": -0.3,
    "kind": "start+",
-   "final_s": 10.988,
-   "frame": 330,
-   "source": "scenes_a.py:655",
+   "final_s": 10.721,
+   "frame": 322,
+   "source": "scenes_a.py:661",
    "code": "t1 = T(STEPS[k + 1][0], -0.3) if k + 1 < len(STEPS) else 1e9"
   },
   {
@@ -350,9 +350,9 @@
    "cue": "c06",
    "offset_s": -0.05,
    "kind": "start+",
-   "final_s": 11.238,
-   "frame": 337,
-   "source": "scenes_a.py:654",
+   "final_s": 10.971,
+   "frame": 329,
+   "source": "scenes_a.py:660",
    "code": "t0 = T(cid, -0.05)"
   },
   {
@@ -360,9 +360,9 @@
    "cue": "c06",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 11.288,
-   "frame": 339,
-   "source": "scenes_a.py:462",
+   "final_s": 11.021,
+   "frame": 331,
+   "source": "scenes_a.py:461",
    "code": "g = ease_out(ramp(now, T(\"c06\", 0.0), 0.5))"
   },
   {
@@ -370,9 +370,9 @@
    "cue": "c06",
    "offset_s": 0.15,
    "kind": "start+",
-   "final_s": 11.438,
-   "frame": 343,
-   "source": "scenes_a.py:480",
+   "final_s": 11.171,
+   "frame": 335,
+   "source": "scenes_a.py:479",
    "code": "a, dy = rise(now, T(cid, 0.15))"
   },
   {
@@ -380,8 +380,8 @@
    "cue": "c06",
    "offset_s": 0.2,
    "kind": "start+",
-   "final_s": 11.488,
-   "frame": 345,
+   "final_s": 11.221,
+   "frame": 337,
    "source": "scenes_a.py:377",
    "code": "(T(\"c06\", 0.2), v_open),"
   },
@@ -390,8 +390,8 @@
    "cue": "c06",
    "offset_s": 0.9,
    "kind": "start+",
-   "final_s": 12.188,
-   "frame": 366,
+   "final_s": 11.921,
+   "frame": 358,
    "source": "scenes_a.py:378",
    "code": "(T(\"c06\", 0.9), v_entry),"
   },
@@ -400,9 +400,9 @@
    "cue": "c06",
    "offset_s": 0.9,
    "kind": "start+",
-   "final_s": 12.188,
-   "frame": 366,
-   "source": "scenes_a.py:426",
+   "final_s": 11.921,
+   "frame": 358,
+   "source": "scenes_a.py:425",
    "code": "s.schedule(5, 5, T(\"c06\", 0.9), T(\"c06\", 0.9))"
   },
   {
@@ -410,9 +410,9 @@
    "cue": "c06",
    "offset_s": 0.9,
    "kind": "start+",
-   "final_s": 12.188,
-   "frame": 366,
-   "source": "scenes_a.py:486",
+   "final_s": 11.921,
+   "frame": 358,
+   "source": "scenes_a.py:485",
    "code": "if now >= T(\"c06\", 0.9):"
   },
   {
@@ -420,9 +420,9 @@
    "cue": "c06",
    "offset_s": 0.95,
    "kind": "start+",
-   "final_s": 12.238,
-   "frame": 367,
-   "source": "scenes_a.py:488",
+   "final_s": 11.971,
+   "frame": 359,
+   "source": "scenes_a.py:487",
    "code": "ch.ring(cv, xe, v.Y(entry), now, T(\"c06\", 0.95), WHITE, 1.0, r=3.2)"
   },
   {
@@ -430,9 +430,9 @@
    "cue": "c06",
    "offset_s": 1.0,
    "kind": "start+",
-   "final_s": 12.288,
-   "frame": 369,
-   "source": "scenes_a.py:495",
+   "final_s": 12.021,
+   "frame": 361,
+   "source": "scenes_a.py:494",
    "code": "T(\"c06\", 1.0),"
   },
   {
@@ -440,9 +440,9 @@
    "cue": "c06",
    "offset_s": 1.0,
    "kind": "start+",
-   "final_s": 12.288,
-   "frame": 369,
-   "source": "scenes_a.py:501",
+   "final_s": 12.021,
+   "frame": 361,
+   "source": "scenes_a.py:500",
    "code": "a, dy = rise(now, T(\"c06\", 1.0))"
   },
   {
@@ -450,9 +450,9 @@
    "cue": "c07",
    "offset_s": -0.3,
    "kind": "start+",
-   "final_s": 13.171,
-   "frame": 395,
-   "source": "scenes_a.py:655",
+   "final_s": 12.391,
+   "frame": 372,
+   "source": "scenes_a.py:661",
    "code": "t1 = T(STEPS[k + 1][0], -0.3) if k + 1 < len(STEPS) else 1e9"
   },
   {
@@ -460,9 +460,9 @@
    "cue": "c07",
    "offset_s": -0.05,
    "kind": "start+",
-   "final_s": 13.421,
-   "frame": 403,
-   "source": "scenes_a.py:654",
+   "final_s": 12.641,
+   "frame": 379,
+   "source": "scenes_a.py:660",
    "code": "t0 = T(cid, -0.05)"
   },
   {
@@ -470,9 +470,9 @@
    "cue": "c07",
    "offset_s": 0.15,
    "kind": "start+",
-   "final_s": 13.621,
-   "frame": 409,
-   "source": "scenes_a.py:480",
+   "final_s": 12.841,
+   "frame": 385,
+   "source": "scenes_a.py:479",
    "code": "a, dy = rise(now, T(cid, 0.15))"
   },
   {
@@ -480,9 +480,9 @@
    "cue": "c08",
    "offset_s": -0.3,
    "kind": "start+",
-   "final_s": 14.541,
-   "frame": 436,
-   "source": "scenes_a.py:655",
+   "final_s": 14.327,
+   "frame": 430,
+   "source": "scenes_a.py:661",
    "code": "t1 = T(STEPS[k + 1][0], -0.3) if k + 1 < len(STEPS) else 1e9"
   },
   {
@@ -490,9 +490,9 @@
    "cue": "c08",
    "offset_s": -0.05,
    "kind": "start+",
-   "final_s": 14.791,
-   "frame": 444,
-   "source": "scenes_a.py:654",
+   "final_s": 14.577,
+   "frame": 437,
+   "source": "scenes_a.py:660",
    "code": "t0 = T(cid, -0.05)"
   },
   {
@@ -500,8 +500,8 @@
    "cue": "c08",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 14.841,
-   "frame": 445,
+   "final_s": 14.627,
+   "frame": 439,
    "source": "scenes_a.py:379",
    "code": "(T(\"c08\", 0.0), v_entry),"
   },
@@ -510,9 +510,9 @@
    "cue": "c08",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 14.841,
-   "frame": 445,
-   "source": "scenes_a.py:481",
+   "final_s": 14.627,
+   "frame": 439,
+   "source": "scenes_a.py:480",
    "code": "a *= out_of(now, T(\"c08\", 0.0), 0.4)"
   },
   {
@@ -520,9 +520,9 @@
    "cue": "c08",
    "offset_s": 0.2,
    "kind": "start+",
-   "final_s": 15.041,
-   "frame": 451,
-   "source": "scenes_a.py:442",
+   "final_s": 14.827,
+   "frame": 445,
+   "source": "scenes_a.py:441",
    "code": "a5 = fade_in(now, T(\"c05\", 1.0), 0.3) * out_of(now, T(\"c08\", 0.2), 0.4)"
   },
   {
@@ -530,9 +530,9 @@
    "cue": "c08",
    "offset_s": 0.4,
    "kind": "start+",
-   "final_s": 15.241,
-   "frame": 457,
-   "source": "scenes_a.py:515",
+   "final_s": 15.027,
+   "frame": 451,
+   "source": "scenes_a.py:514",
    "code": "if now >= T(\"c08\", 0.4):"
   },
   {
@@ -540,9 +540,9 @@
    "cue": "c08",
    "offset_s": 0.6,
    "kind": "start+",
-   "final_s": 15.441,
-   "frame": 463,
-   "source": "scenes_a.py:532",
+   "final_s": 15.227,
+   "frame": 457,
+   "source": "scenes_a.py:531",
    "code": "gb = ease_out(ramp(now, T(\"c08\", 0.6), 0.6))"
   },
   {
@@ -550,8 +550,8 @@
    "cue": "c08",
    "offset_s": 0.9,
    "kind": "start+",
-   "final_s": 15.741,
-   "frame": 472,
+   "final_s": 15.527,
+   "frame": 466,
    "source": "scenes_a.py:380",
    "code": "(T(\"c08\", 0.9), v_stop),"
   },
@@ -560,9 +560,9 @@
    "cue": "c08",
    "offset_s": 0.9,
    "kind": "start+",
-   "final_s": 15.741,
-   "frame": 472,
-   "source": "scenes_a.py:517",
+   "final_s": 15.527,
+   "frame": 466,
+   "source": "scenes_a.py:516",
    "code": "cv, v, stop, RED, now, T(\"c08\", 0.9), 0.9, wipe=0.55, x_from=v.X(5)"
   },
   {
@@ -570,9 +570,9 @@
    "cue": "c08",
    "offset_s": 1.0,
    "kind": "start+",
-   "final_s": 15.841,
-   "frame": 475,
-   "source": "scenes_a.py:519",
+   "final_s": 15.627,
+   "frame": 469,
+   "source": "scenes_a.py:518",
    "code": "a, dy = rise(now, T(\"c08\", 1.0))"
   },
   {
@@ -580,9 +580,9 @@
    "cue": "c08",
    "offset_s": 1.1,
    "kind": "start+",
-   "final_s": 15.941,
-   "frame": 478,
-   "source": "scenes_a.py:540",
+   "final_s": 15.727,
+   "frame": 472,
+   "source": "scenes_a.py:539",
    "code": "gr = ease_out(ramp(now, T(\"c08\", 1.1), 0.5))"
   },
   {
@@ -590,29 +590,29 @@
    "cue": "c08",
    "offset_s": 1.2,
    "kind": "start+",
-   "final_s": 16.041,
-   "frame": 481,
-   "source": "scenes_a.py:547",
+   "final_s": 15.827,
+   "frame": 475,
+   "source": "scenes_a.py:546",
    "code": "a, dy = rise(now, T(\"c08\", 1.2))"
   },
   {
    "scene": "rule",
    "cue": "c08",
-   "offset_s": 1.4,
+   "offset_s": 1.3,
    "kind": "start+",
-   "final_s": 16.241,
-   "frame": 487,
-   "source": "scenes_a.py:572",
-   "code": "ar = fade_in(now, T(\"c08\", 1.4), 0.4)"
+   "final_s": 15.927,
+   "frame": 478,
+   "source": "scenes_a.py:570",
+   "code": "ah = fade_in(now, T(\"c08\", 1.3), 0.4) * out_of(now, T(\"c09\", 0.1), 0.4)"
   },
   {
    "scene": "rule",
    "cue": "c09",
    "offset_s": -0.3,
    "kind": "start+",
-   "final_s": 17.131,
-   "frame": 514,
-   "source": "scenes_a.py:655",
+   "final_s": 17.599,
+   "frame": 528,
+   "source": "scenes_a.py:661",
    "code": "t1 = T(STEPS[k + 1][0], -0.3) if k + 1 < len(STEPS) else 1e9"
   },
   {
@@ -620,9 +620,9 @@
    "cue": "c09",
    "offset_s": -0.05,
    "kind": "start+",
-   "final_s": 17.381,
-   "frame": 521,
-   "source": "scenes_a.py:654",
+   "final_s": 17.849,
+   "frame": 535,
+   "source": "scenes_a.py:660",
    "code": "t0 = T(cid, -0.05)"
   },
   {
@@ -630,8 +630,8 @@
    "cue": "c09",
    "offset_s": 0.1,
    "kind": "start+",
-   "final_s": 17.531,
-   "frame": 526,
+   "final_s": 17.999,
+   "frame": 540,
    "source": "scenes_a.py:381",
    "code": "(T(\"c09\", 0.1), v_stop),"
   },
@@ -640,9 +640,9 @@
    "cue": "c09",
    "offset_s": 0.1,
    "kind": "start+",
-   "final_s": 17.531,
-   "frame": 526,
-   "source": "scenes_a.py:428",
+   "final_s": 17.999,
+   "frame": 540,
+   "source": "scenes_a.py:427",
    "code": "wide = ease_in_out(ramp(now, T(\"c09\", 0.1), 1.1))"
   },
   {
@@ -650,9 +650,9 @@
    "cue": "c09",
    "offset_s": 0.1,
    "kind": "start+",
-   "final_s": 17.531,
-   "frame": 526,
-   "source": "scenes_a.py:502",
+   "final_s": 17.999,
+   "frame": 540,
+   "source": "scenes_a.py:501",
    "code": "a *= out_of(now, T(\"c09\", 0.1), 0.4)"
   },
   {
@@ -660,19 +660,29 @@
    "cue": "c09",
    "offset_s": 0.1,
    "kind": "start+",
-   "final_s": 17.531,
-   "frame": 526,
-   "source": "scenes_a.py:548",
+   "final_s": 17.999,
+   "frame": 540,
+   "source": "scenes_a.py:547",
    "code": "a *= out_of(now, T(\"c09\", 0.1), 0.4)"
+  },
+  {
+   "scene": "rule",
+   "cue": "c09",
+   "offset_s": 0.1,
+   "kind": "start+",
+   "final_s": 17.999,
+   "frame": 540,
+   "source": "scenes_a.py:570",
+   "code": "ah = fade_in(now, T(\"c08\", 1.3), 0.4) * out_of(now, T(\"c09\", 0.1), 0.4)"
   },
   {
    "scene": "rule",
    "cue": "c09",
    "offset_s": 0.15,
    "kind": "start+",
-   "final_s": 17.581,
-   "frame": 527,
-   "source": "scenes_a.py:427",
+   "final_s": 18.049,
+   "frame": 541,
+   "source": "scenes_a.py:426",
    "code": "s.schedule(6, len(DAY) - 1, T(\"c09\", 0.15), T(\"c09\", 2.1))"
   },
   {
@@ -680,9 +690,9 @@
    "cue": "c09",
    "offset_s": 0.2,
    "kind": "start+",
-   "final_s": 17.631,
-   "frame": 529,
-   "source": "scenes_a.py:463",
+   "final_s": 18.099,
+   "frame": 543,
+   "source": "scenes_a.py:462",
    "code": "sig_out = out_of(now, T(\"c09\", 0.2), 0.4)"
   },
   {
@@ -690,9 +700,9 @@
    "cue": "c09",
    "offset_s": 1.0,
    "kind": "start+",
-   "final_s": 18.431,
-   "frame": 553,
-   "source": "scenes_a.py:578",
+   "final_s": 18.899,
+   "frame": 567,
+   "source": "scenes_a.py:584",
    "code": "if now >= T(\"c09\", 1.0):"
   },
   {
@@ -700,9 +710,9 @@
    "cue": "c09",
    "offset_s": 1.0,
    "kind": "start+",
-   "final_s": 18.431,
-   "frame": 553,
-   "source": "scenes_a.py:580",
+   "final_s": 18.899,
+   "frame": 567,
+   "source": "scenes_a.py:586",
    "code": "a = fade_in(now, T(\"c09\", 1.0), 0.4)"
   },
   {
@@ -710,9 +720,9 @@
    "cue": "c09",
    "offset_s": 1.1,
    "kind": "start+",
-   "final_s": 18.531,
-   "frame": 556,
-   "source": "scenes_a.py:582",
+   "final_s": 18.999,
+   "frame": 570,
+   "source": "scenes_a.py:588",
    "code": "a, dy = rise(now, T(\"c09\", 1.1))"
   },
   {
@@ -720,8 +730,8 @@
    "cue": "c09",
    "offset_s": 1.2,
    "kind": "start+",
-   "final_s": 18.631,
-   "frame": 559,
+   "final_s": 19.099,
+   "frame": 573,
    "source": "scenes_a.py:382",
    "code": "(T(\"c09\", 1.2), v_wide),"
   },
@@ -730,9 +740,9 @@
    "cue": "c09",
    "offset_s": 2.1,
    "kind": "start+",
-   "final_s": 19.531,
-   "frame": 586,
-   "source": "scenes_a.py:427",
+   "final_s": 19.999,
+   "frame": 600,
+   "source": "scenes_a.py:426",
    "code": "s.schedule(6, len(DAY) - 1, T(\"c09\", 0.15), T(\"c09\", 2.1))"
   },
   {
@@ -740,9 +750,9 @@
    "cue": "c09",
    "offset_s": 2.1,
    "kind": "start+",
-   "final_s": 19.531,
-   "frame": 586,
-   "source": "scenes_a.py:606",
+   "final_s": 19.999,
+   "frame": 600,
+   "source": "scenes_a.py:612",
    "code": "if now >= T(\"c09\", 2.1):"
   },
   {
@@ -750,9 +760,9 @@
    "cue": "c09",
    "offset_s": 2.1,
    "kind": "start+",
-   "final_s": 19.531,
-   "frame": 586,
-   "source": "scenes_a.py:608",
+   "final_s": 19.999,
+   "frame": 600,
+   "source": "scenes_a.py:614",
    "code": "cv, xx, v.Y(INFO[\"exit\"]), now, T(\"c09\", 2.1), WHITE, 1.0, r=3.0"
   },
   {
@@ -760,9 +770,9 @@
    "cue": "c10",
    "offset_s": -0.3,
    "kind": "start+",
-   "final_s": 19.614,
-   "frame": 588,
-   "source": "scenes_a.py:655",
+   "final_s": 20.314,
+   "frame": 609,
+   "source": "scenes_a.py:661",
    "code": "t1 = T(STEPS[k + 1][0], -0.3) if k + 1 < len(STEPS) else 1e9"
   },
   {
@@ -770,9 +780,9 @@
    "cue": "c10",
    "offset_s": -0.05,
    "kind": "start+",
-   "final_s": 19.864,
-   "frame": 596,
-   "source": "scenes_a.py:654",
+   "final_s": 20.564,
+   "frame": 617,
+   "source": "scenes_a.py:660",
    "code": "t0 = T(cid, -0.05)"
   },
   {
@@ -780,9 +790,9 @@
    "cue": "c10",
    "offset_s": 0.1,
    "kind": "start+",
-   "final_s": 20.014,
-   "frame": 600,
-   "source": "scenes_a.py:611",
+   "final_s": 20.714,
+   "frame": 621,
+   "source": "scenes_a.py:617",
    "code": "gd = ease_out(ramp(now, T(\"c10\", 0.1), 0.9))"
   },
   {
@@ -790,9 +800,9 @@
    "cue": "c10",
    "offset_s": 0.6,
    "kind": "start+",
-   "final_s": 20.514,
-   "frame": 615,
-   "source": "scenes_a.py:618",
+   "final_s": 21.214,
+   "frame": 636,
+   "source": "scenes_a.py:624",
    "code": "a, dy = rise(now, T(\"c10\", 0.6))"
   },
   {
@@ -800,9 +810,9 @@
    "cue": "c11",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 22.512,
-   "frame": 675,
-   "source": "scenes_a.py:875",
+   "final_s": 22.982,
+   "frame": 689,
+   "source": "scenes_a.py:891",
    "code": "a, dy = rise(now, T(\"c11\", 0.0))"
   },
   {
@@ -810,9 +820,9 @@
    "cue": "c11",
    "offset_s": 0.15,
    "kind": "start+",
-   "final_s": 22.662,
-   "frame": 680,
-   "source": "scenes_a.py:873",
+   "final_s": 23.132,
+   "frame": 694,
+   "source": "scenes_a.py:889",
    "code": "xc, yc = drift_chart(cv, now, box, T(\"c11\", 0.15), 2.3, 1.0, shrink)"
   },
   {
@@ -820,9 +830,9 @@
    "cue": "c11",
    "offset_s": 0.2,
    "kind": "start+",
-   "final_s": 22.712,
-   "frame": 681,
-   "source": "scenes_a.py:890",
+   "final_s": 23.182,
+   "frame": 695,
+   "source": "scenes_a.py:906",
    "code": "T(\"c11\", 0.2),"
   },
   {
@@ -830,9 +840,9 @@
    "cue": "c11",
    "offset_s": 0.2,
    "kind": "start+",
-   "final_s": 22.712,
-   "frame": 681,
-   "source": "scenes_a.py:894",
+   "final_s": 23.182,
+   "frame": 695,
+   "source": "scenes_a.py:910",
    "code": "a, dy = rise(now, T(\"c11\", 0.2))"
   },
   {
@@ -840,9 +850,9 @@
    "cue": "c11",
    "offset_s": 0.4,
    "kind": "start+",
-   "final_s": 22.912,
-   "frame": 687,
-   "source": "scenes_a.py:877",
+   "final_s": 23.382,
+   "frame": 701,
+   "source": "scenes_a.py:893",
    "code": "a, dy = rise(now, T(\"c11\", 0.4))"
   },
   {
@@ -850,9 +860,9 @@
    "cue": "c12",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 24.641,
-   "frame": 739,
-   "source": "scenes_a.py:907",
+   "final_s": 25.866,
+   "frame": 776,
+   "source": "scenes_a.py:923",
    "code": "if now >= T(\"c12\", 0.0):"
   },
   {
@@ -860,9 +870,9 @@
    "cue": "c12",
    "offset_s": 0.05,
    "kind": "start+",
-   "final_s": 24.691,
-   "frame": 741,
-   "source": "scenes_a.py:908",
+   "final_s": 25.916,
+   "frame": 777,
+   "source": "scenes_a.py:924",
    "code": "ch.ring(cv, xc, yc, now, T(\"c12\", 0.05), GREEN, out, r=4.5)"
   },
   {
@@ -870,9 +880,9 @@
    "cue": "c12",
    "offset_s": 0.1,
    "kind": "start+",
-   "final_s": 24.741,
-   "frame": 742,
-   "source": "scenes_a.py:909",
+   "final_s": 25.966,
+   "frame": 779,
+   "source": "scenes_a.py:925",
    "code": "a, dy = rise(now, T(\"c12\", 0.1))"
   },
   {
@@ -880,9 +890,9 @@
    "cue": "c12",
    "offset_s": 0.3,
    "kind": "start+",
-   "final_s": 24.941,
-   "frame": 748,
-   "source": "scenes_a.py:947",
+   "final_s": 26.166,
+   "frame": 785,
+   "source": "scenes_a.py:963",
    "code": "g = ease_out(ramp(now, T(\"c12\", 0.3), 0.4))"
   },
   {
@@ -890,9 +900,9 @@
    "cue": "c12",
    "offset_s": 0.7,
    "kind": "start+",
-   "final_s": 25.341,
-   "frame": 760,
-   "source": "scenes_a.py:923",
+   "final_s": 26.566,
+   "frame": 797,
+   "source": "scenes_a.py:939",
    "code": "a, dy = rise(now, T(\"c12\", 0.7))"
   },
   {
@@ -900,9 +910,9 @@
    "cue": "c13",
    "offset_s": -0.3,
    "kind": "start+",
-   "final_s": 27.472,
-   "frame": 824,
-   "source": "scenes_a.py:954",
+   "final_s": 28.496,
+   "frame": 855,
+   "source": "scenes_a.py:970",
    "code": "if now >= T(\"c13\", -0.3):"
   },
   {
@@ -910,9 +920,9 @@
    "cue": "c13",
    "offset_s": -0.2,
    "kind": "start+",
-   "final_s": 27.572,
-   "frame": 827,
-   "source": "scenes_a.py:874",
+   "final_s": 28.596,
+   "frame": 858,
+   "source": "scenes_a.py:890",
    "code": "out = out_of(now, T(\"c13\", -0.2), 0.4)"
   },
   {
@@ -920,9 +930,9 @@
    "cue": "c13",
    "offset_s": -0.1,
    "kind": "start+",
-   "final_s": 27.672,
-   "frame": 830,
-   "source": "scenes_a.py:869",
+   "final_s": 28.696,
+   "frame": 861,
+   "source": "scenes_a.py:885",
    "code": "shrink = ease_in_out(ramp(now, T(\"c13\", -0.1), 0.6))"
   },
   {
@@ -930,9 +940,9 @@
    "cue": "c13",
    "offset_s": 0.1,
    "kind": "start+",
-   "final_s": 27.872,
-   "frame": 836,
-   "source": "scenes_a.py:783",
+   "final_s": 28.896,
+   "frame": 867,
+   "source": "scenes_a.py:790",
    "code": "a, dy = rise(now, S(\"c13\", 0.1))"
   },
   {
@@ -940,9 +950,9 @@
    "cue": "c13",
    "offset_s": 0.1,
    "kind": "start+",
-   "final_s": 27.872,
-   "frame": 836,
-   "source": "scenes_a.py:783",
+   "final_s": 28.896,
+   "frame": 867,
+   "source": "scenes_a.py:790",
    "code": "a, dy = rise(now, S(\"c13\", 0.1))"
   },
   {
@@ -950,9 +960,9 @@
    "cue": "c13",
    "offset_s": 0.4,
    "kind": "start+",
-   "final_s": 28.172,
-   "frame": 845,
-   "source": "scenes_a.py:809",
+   "final_s": 29.196,
+   "frame": 876,
+   "source": "scenes_a.py:816",
    "code": "starts = [S(\"c13\", 0.4), S(\"c14\", 0.0), S(\"c14\", 0.45), S(\"c14\", 1.5)]"
   },
   {
@@ -960,9 +970,9 @@
    "cue": "c13",
    "offset_s": 0.4,
    "kind": "start+",
-   "final_s": 28.172,
-   "frame": 845,
-   "source": "scenes_a.py:809",
+   "final_s": 29.196,
+   "frame": 876,
+   "source": "scenes_a.py:816",
    "code": "starts = [S(\"c13\", 0.4), S(\"c14\", 0.0), S(\"c14\", 0.45), S(\"c14\", 1.5)]"
   },
   {
@@ -970,9 +980,9 @@
    "cue": "c14",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 31.678,
-   "frame": 950,
-   "source": "scenes_a.py:809",
+   "final_s": 32.411,
+   "frame": 972,
+   "source": "scenes_a.py:816",
    "code": "starts = [S(\"c13\", 0.4), S(\"c14\", 0.0), S(\"c14\", 0.45), S(\"c14\", 1.5)]"
   },
   {
@@ -980,9 +990,9 @@
    "cue": "c14",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 31.678,
-   "frame": 950,
-   "source": "scenes_a.py:809",
+   "final_s": 32.411,
+   "frame": 972,
+   "source": "scenes_a.py:816",
    "code": "starts = [S(\"c13\", 0.4), S(\"c14\", 0.0), S(\"c14\", 0.45), S(\"c14\", 1.5)]"
   },
   {
@@ -990,9 +1000,9 @@
    "cue": "c14",
    "offset_s": 0.45,
    "kind": "start+",
-   "final_s": 32.128,
-   "frame": 964,
-   "source": "scenes_a.py:809",
+   "final_s": 32.861,
+   "frame": 986,
+   "source": "scenes_a.py:816",
    "code": "starts = [S(\"c13\", 0.4), S(\"c14\", 0.0), S(\"c14\", 0.45), S(\"c14\", 1.5)]"
   },
   {
@@ -1000,9 +1010,9 @@
    "cue": "c14",
    "offset_s": 0.45,
    "kind": "start+",
-   "final_s": 32.128,
-   "frame": 964,
-   "source": "scenes_a.py:809",
+   "final_s": 32.861,
+   "frame": 986,
+   "source": "scenes_a.py:816",
    "code": "starts = [S(\"c13\", 0.4), S(\"c14\", 0.0), S(\"c14\", 0.45), S(\"c14\", 1.5)]"
   },
   {
@@ -1010,9 +1020,9 @@
    "cue": "c14",
    "offset_s": 1.5,
    "kind": "start+",
-   "final_s": 33.178,
-   "frame": 995,
-   "source": "scenes_a.py:809",
+   "final_s": 33.911,
+   "frame": 1017,
+   "source": "scenes_a.py:816",
    "code": "starts = [S(\"c13\", 0.4), S(\"c14\", 0.0), S(\"c14\", 0.45), S(\"c14\", 1.5)]"
   },
   {
@@ -1020,9 +1030,9 @@
    "cue": "c14",
    "offset_s": 1.5,
    "kind": "start+",
-   "final_s": 33.178,
-   "frame": 995,
-   "source": "scenes_a.py:809",
+   "final_s": 33.911,
+   "frame": 1017,
+   "source": "scenes_a.py:816",
    "code": "starts = [S(\"c13\", 0.4), S(\"c14\", 0.0), S(\"c14\", 0.45), S(\"c14\", 1.5)]"
   },
   {
@@ -1030,9 +1040,9 @@
    "cue": "c15",
    "offset_s": -0.1,
    "kind": "start+",
-   "final_s": 34.792,
-   "frame": 1044,
-   "source": "scenes_a.py:972",
+   "final_s": 35.404,
+   "frame": 1062,
+   "source": "scenes_a.py:988",
    "code": "a = fade_in(now, T(\"c15\", -0.1), 0.4)"
   },
   {
@@ -1040,9 +1050,9 @@
    "cue": "c15",
    "offset_s": -0.1,
    "kind": "start+",
-   "final_s": 34.792,
-   "frame": 1044,
-   "source": "scenes_a.py:973",
+   "final_s": 35.404,
+   "frame": 1062,
+   "source": "scenes_a.py:989",
    "code": "g = ease_out(ramp(now, T(\"c15\", -0.1), 0.6))"
   },
   {
@@ -1050,9 +1060,9 @@
    "cue": "c15",
    "offset_s": 0.2,
    "kind": "start+",
-   "final_s": 35.092,
-   "frame": 1053,
-   "source": "scenes_a.py:988",
+   "final_s": 35.704,
+   "frame": 1071,
+   "source": "scenes_a.py:1012",
    "code": "ta = fade_in(now, T(\"c15\", 0.2), 0.3)"
   },
   {
@@ -1060,9 +1070,9 @@
    "cue": "c15",
    "offset_s": 0.2,
    "kind": "start+",
-   "final_s": 35.092,
-   "frame": 1053,
-   "source": "scenes_a.py:996",
+   "final_s": 35.704,
+   "frame": 1071,
+   "source": "scenes_a.py:1020",
    "code": "0.8 * fade_in(now, T(\"c15\", 0.2), 0.3),"
   },
   {
@@ -1070,9 +1080,9 @@
    "cue": "c15",
    "offset_s": 0.2,
    "kind": "start+",
-   "final_s": 35.092,
-   "frame": 1053,
-   "source": "scenes_a.py:1004",
+   "final_s": 35.704,
+   "frame": 1071,
+   "source": "scenes_a.py:1028",
    "code": "fade_in(now, T(\"c15\", 0.2), 0.3),"
   },
   {
@@ -1080,9 +1090,9 @@
    "cue": "c15",
    "offset_s": 0.4,
    "kind": "start+",
-   "final_s": 35.292,
-   "frame": 1059,
-   "source": "scenes_a.py:979",
+   "final_s": 35.904,
+   "frame": 1077,
+   "source": "scenes_a.py:995",
    "code": "gz = ease_out(ramp(now, T(\"c15\", 0.4), 0.5))"
   },
   {
@@ -1090,9 +1100,9 @@
    "cue": "c15",
    "offset_s": 0.5,
    "kind": "start+",
-   "final_s": 35.392,
-   "frame": 1062,
-   "source": "scenes_a.py:1010",
+   "final_s": 36.004,
+   "frame": 1080,
+   "source": "scenes_a.py:1034",
    "code": "if now >= T(\"c15\", 0.5):"
   },
   {
@@ -1100,9 +1110,9 @@
    "cue": "c15",
    "offset_s": 0.5,
    "kind": "start+",
-   "final_s": 35.392,
-   "frame": 1062,
-   "source": "scenes_a.py:1011",
+   "final_s": 36.004,
+   "frame": 1080,
+   "source": "scenes_a.py:1035",
    "code": "gl = ease_out(ramp(now, T(\"c15\", 0.5), 0.4))"
   },
   {
@@ -1110,9 +1120,9 @@
    "cue": "c15",
    "offset_s": 0.8,
    "kind": "start+",
-   "final_s": 35.692,
-   "frame": 1071,
-   "source": "scenes_a.py:1014",
+   "final_s": 36.304,
+   "frame": 1089,
+   "source": "scenes_a.py:1038",
    "code": "a2, dy = rise(now, T(\"c15\", 0.8))"
   },
   {
@@ -1120,19 +1130,39 @@
    "cue": "c15",
    "offset_s": 0.9,
    "kind": "start+",
-   "final_s": 35.792,
-   "frame": 1074,
-   "source": "scenes_a.py:1013",
+   "final_s": 36.404,
+   "frame": 1092,
+   "source": "scenes_a.py:1037",
    "code": "ch.ring(cv, xb, ay - 31, now, T(\"c15\", 0.9), GREEN, 1.0, r=3.0)"
+  },
+  {
+   "scene": "costs",
+   "cue": "c15",
+   "offset_s": 1.7,
+   "kind": "start+",
+   "final_s": 37.204,
+   "frame": 1116,
+   "source": "scenes_a.py:997",
+   "code": "gh = ease_out(ramp(now, T(\"c15\", 1.7), 0.45))"
+  },
+  {
+   "scene": "costs",
+   "cue": "c15",
+   "offset_s": 1.95,
+   "kind": "start+",
+   "final_s": 37.454,
+   "frame": 1124,
+   "source": "scenes_a.py:1001",
+   "code": "az, dz = rise(now, T(\"c15\", 1.95))"
   },
   {
    "scene": "costs",
    "cue": "c16",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 38.022,
-   "frame": 1141,
-   "source": "scenes_a.py:1028",
+   "final_s": 39.011,
+   "frame": 1170,
+   "source": "scenes_a.py:1052",
    "code": "if now >= T(\"c16\", 0.0):"
   },
   {
@@ -1140,9 +1170,9 @@
    "cue": "c16",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 38.022,
-   "frame": 1141,
-   "source": "scenes_a.py:1029",
+   "final_s": 39.011,
+   "frame": 1170,
+   "source": "scenes_a.py:1053",
    "code": "u = now - T(\"c16\", 0.0)"
   },
   {
@@ -1150,9 +1180,9 @@
    "cue": "c16",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 38.022,
-   "frame": 1141,
-   "source": "scenes_a.py:1036",
+   "final_s": 39.011,
+   "frame": 1170,
+   "source": "scenes_a.py:1060",
    "code": "a3 = fade_in(now, T(\"c16\", 0.0), 0.3)"
   },
   {
@@ -1160,9 +1190,9 @@
    "cue": "c16",
    "offset_s": 0.6,
    "kind": "start+",
-   "final_s": 38.622,
-   "frame": 1159,
-   "source": "scenes_a.py:1039",
+   "final_s": 39.611,
+   "frame": 1188,
+   "source": "scenes_a.py:1063",
    "code": "a4, dy = rise(now, T(\"c16\", 0.6))"
   },
   {
@@ -1170,9 +1200,9 @@
    "cue": null,
    "offset_s": 0.0,
    "kind": "scene_in",
-   "final_s": 40.306,
-   "frame": 1209,
-   "source": "scenes_b.py:72",
+   "final_s": 41.042,
+   "frame": 1231,
+   "source": "scenes_b.py:74",
    "code": "t_in = T.scene_in(\"curve\")"
   },
   {
@@ -1180,9 +1210,9 @@
    "cue": "c17",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 41.206,
-   "frame": 1236,
-   "source": "scenes_b.py:74",
+   "final_s": 41.942,
+   "frame": 1258,
+   "source": "scenes_b.py:76",
    "code": "ga = ease_out(ramp(now, T(\"c17\", 0.0), 0.5))"
   },
   {
@@ -1190,9 +1220,9 @@
    "cue": "c17",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 41.206,
-   "frame": 1236,
-   "source": "scenes_b.py:129",
+   "final_s": 41.942,
+   "frame": 1258,
+   "source": "scenes_b.py:131",
    "code": "a, dy = rise(now, T(\"c17\", 0.0))"
   },
   {
@@ -1200,9 +1230,9 @@
    "cue": "c17",
    "offset_s": 0.2,
    "kind": "start+",
-   "final_s": 41.406,
-   "frame": 1242,
-   "source": "scenes_b.py:77",
+   "final_s": 42.142,
+   "frame": 1264,
+   "source": "scenes_b.py:79",
    "code": "a, dy = rise(now, T(\"c17\", 0.2))"
   },
   {
@@ -1210,9 +1240,9 @@
    "cue": "c17",
    "offset_s": 0.5,
    "kind": "start+",
-   "final_s": 41.706,
-   "frame": 1251,
-   "source": "scenes_b.py:94",
+   "final_s": 42.442,
+   "frame": 1273,
+   "source": "scenes_b.py:96",
    "code": "p1 = ease_in_out(ramp(now, t_in + 0.2, T(\"c17\", 0.5) - (t_in + 0.2)))"
   },
   {
@@ -1220,9 +1250,9 @@
    "cue": "c17",
    "offset_s": 0.5,
    "kind": "start+",
-   "final_s": 41.706,
-   "frame": 1251,
-   "source": "scenes_b.py:95",
+   "final_s": 42.442,
+   "frame": 1273,
+   "source": "scenes_b.py:97",
    "code": "p2 = ease_in_out(ramp(now, T(\"c17\", 0.5), 2.0))"
   },
   {
@@ -1230,9 +1260,9 @@
    "cue": "c17",
    "offset_s": 0.5,
    "kind": "start+",
-   "final_s": 41.706,
-   "frame": 1251,
-   "source": "scenes_b.py:140",
+   "final_s": 42.442,
+   "frame": 1273,
+   "source": "scenes_b.py:142",
    "code": "if now >= T(\"c17\", 0.5):"
   },
   {
@@ -1240,9 +1270,9 @@
    "cue": "c17",
    "offset_s": 0.5,
    "kind": "start+",
-   "final_s": 41.706,
-   "frame": 1251,
-   "source": "scenes_b.py:141",
+   "final_s": 42.442,
+   "frame": 1273,
+   "source": "scenes_b.py:143",
    "code": "p = ease_out(ramp(now, T(\"c17\", 0.5), 1.25))"
   },
   {
@@ -1250,59 +1280,59 @@
    "cue": "c17",
    "offset_s": 0.5,
    "kind": "start+",
-   "final_s": 41.706,
-   "frame": 1251,
-   "source": "scenes_b.py:151",
+   "final_s": 42.442,
+   "frame": 1273,
+   "source": "scenes_b.py:153",
    "code": "fade_in(now, T(\"c17\", 0.5), 0.2),"
+  },
+  {
+   "scene": "curve",
+   "cue": "c17",
+   "offset_s": 1.2,
+   "kind": "start+",
+   "final_s": 43.142,
+   "frame": 1294,
+   "source": "scenes_b.py:119",
+   "code": "a, dy = rise(now, T(\"c17\", 1.2 + 0.3 * k))"
   },
   {
    "scene": "curve",
    "cue": "c17",
    "offset_s": 1.4,
    "kind": "start+",
-   "final_s": 42.606,
-   "frame": 1278,
-   "source": "scenes_b.py:154",
+   "final_s": 43.342,
+   "frame": 1300,
+   "source": "scenes_b.py:156",
    "code": "a, dy = rise(now, T(\"c17\", 1.4))"
   },
   {
    "scene": "curve",
-   "cue": "c18",
-   "offset_s": 0.05,
+   "cue": "c17",
+   "offset_s": 1.5,
    "kind": "start+",
-   "final_s": 44.424,
-   "frame": 1333,
-   "source": "scenes_b.py:117",
-   "code": "a, dy = rise(now, T(\"c18\", 0.05 + 0.35 * k))"
+   "final_s": 43.442,
+   "frame": 1303,
+   "source": "scenes_b.py:119",
+   "code": "a, dy = rise(now, T(\"c17\", 1.2 + 0.3 * k))"
   },
   {
    "scene": "curve",
-   "cue": "c18",
-   "offset_s": 0.39999999999999997,
+   "cue": "c17",
+   "offset_s": 1.7999999999999998,
    "kind": "start+",
-   "final_s": 44.774,
-   "frame": 1343,
-   "source": "scenes_b.py:117",
-   "code": "a, dy = rise(now, T(\"c18\", 0.05 + 0.35 * k))"
-  },
-  {
-   "scene": "curve",
-   "cue": "c18",
-   "offset_s": 0.75,
-   "kind": "start+",
-   "final_s": 45.124,
-   "frame": 1354,
-   "source": "scenes_b.py:117",
-   "code": "a, dy = rise(now, T(\"c18\", 0.05 + 0.35 * k))"
+   "final_s": 43.742,
+   "frame": 1312,
+   "source": "scenes_b.py:119",
+   "code": "a, dy = rise(now, T(\"c17\", 1.2 + 0.3 * k))"
   },
   {
    "scene": "luck",
    "cue": "c19",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 46.761,
-   "frame": 1403,
-   "source": "scenes_b.py:180",
+   "final_s": 45.229,
+   "frame": 1357,
+   "source": "scenes_b.py:182",
    "code": "a, dy = rise(now, T(\"c19\", 0.0))"
   },
   {
@@ -1310,9 +1340,9 @@
    "cue": "c19",
    "offset_s": 0.2,
    "kind": "start+",
-   "final_s": 46.961,
-   "frame": 1409,
-   "source": "scenes_b.py:187",
+   "final_s": 45.429,
+   "frame": 1363,
+   "source": "scenes_b.py:189",
    "code": "T(\"c19\", 0.2),"
   },
   {
@@ -1320,9 +1350,9 @@
    "cue": "c19",
    "offset_s": 0.35,
    "kind": "start+",
-   "final_s": 47.111,
-   "frame": 1413,
-   "source": "scenes_b.py:182",
+   "final_s": 45.579,
+   "frame": 1367,
+   "source": "scenes_b.py:184",
    "code": "a, dy = rise(now, T(\"c19\", 0.35))"
   },
   {
@@ -1330,9 +1360,9 @@
    "cue": "c20",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 47.866,
-   "frame": 1436,
-   "source": "scenes_b.py:214",
+   "final_s": 46.54,
+   "frame": 1396,
+   "source": "scenes_b.py:216",
    "code": "a = fade_in(now, T(\"c20\", 0.0), 0.3)"
   },
   {
@@ -1340,9 +1370,9 @@
    "cue": "c20",
    "offset_s": 0.25,
    "kind": "start+",
-   "final_s": 48.116,
-   "frame": 1443,
-   "source": "scenes_b.py:210",
+   "final_s": 46.79,
+   "frame": 1404,
+   "source": "scenes_b.py:212",
    "code": "k = int(len(draws) * ease_in_out(ramp(now, T(\"c20\", 0.25), 2.6)))"
   },
   {
@@ -1350,9 +1380,9 @@
    "cue": "c21",
    "offset_s": -0.15,
    "kind": "start+",
-   "final_s": 51.061,
-   "frame": 1532,
-   "source": "scenes_b.py:248",
+   "final_s": 49.593,
+   "frame": 1488,
+   "source": "scenes_b.py:250",
    "code": "if now >= T(\"c21\", -0.15):"
   },
   {
@@ -1360,9 +1390,9 @@
    "cue": "c21",
    "offset_s": -0.15,
    "kind": "start+",
-   "final_s": 51.061,
-   "frame": 1532,
-   "source": "scenes_b.py:250",
+   "final_s": 49.593,
+   "frame": 1488,
+   "source": "scenes_b.py:252",
    "code": "g = ease_out(ramp(now, T(\"c21\", -0.15), 0.5))"
   },
   {
@@ -1370,9 +1400,9 @@
    "cue": "c21",
    "offset_s": 0.1,
    "kind": "start+",
-   "final_s": 51.311,
-   "frame": 1539,
-   "source": "scenes_b.py:228",
+   "final_s": 49.843,
+   "frame": 1495,
+   "source": "scenes_b.py:230",
    "code": "lit = now >= T(\"c21\", 0.1)"
   },
   {
@@ -1380,9 +1410,9 @@
    "cue": "c21",
    "offset_s": 0.2,
    "kind": "start+",
-   "final_s": 51.411,
-   "frame": 1542,
-   "source": "scenes_b.py:255",
+   "final_s": 49.943,
+   "frame": 1498,
+   "source": "scenes_b.py:257",
    "code": "a2, dy = rise(now, T(\"c21\", 0.2))"
   },
   {
@@ -1390,9 +1420,9 @@
    "cue": "c21",
    "offset_s": 0.3,
    "kind": "start+",
-   "final_s": 51.511,
-   "frame": 1545,
-   "source": "scenes_b.py:254",
+   "final_s": 50.043,
+   "frame": 1501,
+   "source": "scenes_b.py:256",
    "code": "ch.ring(cv, xo, ytop - 12, now, T(\"c21\", 0.3), GREEN, 1.0, r=3.4)"
   },
   {
@@ -1400,9 +1430,9 @@
    "cue": "c21",
    "offset_s": 0.5,
    "kind": "start+",
-   "final_s": 51.711,
-   "frame": 1551,
-   "source": "scenes_b.py:268",
+   "final_s": 50.243,
+   "frame": 1507,
+   "source": "scenes_b.py:270",
    "code": "a3, dy = rise(now, T(\"c21\", 0.5))"
   },
   {
@@ -1410,9 +1440,9 @@
    "cue": "c22",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 52.656,
-   "frame": 1580,
-   "source": "scenes_b.py:291",
+   "final_s": 51.451,
+   "frame": 1544,
+   "source": "scenes_b.py:283",
    "code": "a4, dy = rise(now, T(\"c22\", 0.0))"
   },
   {
@@ -1420,9 +1450,9 @@
    "cue": "c22",
    "offset_s": 0.5,
    "kind": "start+",
-   "final_s": 53.156,
-   "frame": 1595,
-   "source": "scenes_b.py:296",
+   "final_s": 51.951,
+   "frame": 1559,
+   "source": "scenes_b.py:288",
    "code": "a5, dy = rise(now, T(\"c22\", 0.5))"
   },
   {
@@ -1430,19 +1460,19 @@
    "cue": "c23",
    "offset_s": -0.35,
    "kind": "start+",
-   "final_s": 54.249,
-   "frame": 1627,
-   "source": "scenes_b.py:190",
-   "code": "part_a = out_of(now, T(\"c23\", -0.35), 0.45)"
+   "final_s": 53.245,
+   "frame": 1597,
+   "source": "scenes_b.py:192",
+   "code": "part_a = out_of(now, T(\"c23\", -0.35), 1.3)  # a slow cross-fade"
   },
   {
    "scene": "luck",
    "cue": "c23",
    "offset_s": -0.2,
    "kind": "start+",
-   "final_s": 54.399,
-   "frame": 1632,
-   "source": "scenes_b.py:193",
+   "final_s": 53.395,
+   "frame": 1602,
+   "source": "scenes_b.py:195",
    "code": "if now >= T(\"c23\", -0.2):"
   },
   {
@@ -1450,19 +1480,19 @@
    "cue": "c23",
    "offset_s": -0.2,
    "kind": "start+",
-   "final_s": 54.399,
-   "frame": 1632,
-   "source": "scenes_b.py:194",
-   "code": "self.tail_part(cv, now, T, fade_in(now, T(\"c23\", -0.2), 0.45))"
+   "final_s": 53.395,
+   "frame": 1602,
+   "source": "scenes_b.py:196",
+   "code": "self.tail_part(cv, now, T, fade_in(now, T(\"c23\", -0.2), 1.1))"
   },
   {
    "scene": "luck",
    "cue": "c23",
    "offset_s": -0.1,
    "kind": "start+",
-   "final_s": 54.499,
-   "frame": 1635,
-   "source": "scenes_b.py:337",
+   "final_s": 53.495,
+   "frame": 1605,
+   "source": "scenes_b.py:329",
    "code": "g = ease_in_out(ramp(now, T(\"c23\", -0.1), 0.9))"
   },
   {
@@ -1470,9 +1500,9 @@
    "cue": "c23",
    "offset_s": 0.3,
    "kind": "start+",
-   "final_s": 54.899,
-   "frame": 1647,
-   "source": "scenes_b.py:368",
+   "final_s": 53.895,
+   "frame": 1617,
+   "source": "scenes_b.py:360",
    "code": "ag = fade_in(now, T(\"c23\", 0.3), 0.4)"
   },
   {
@@ -1480,9 +1510,9 @@
    "cue": "c23",
    "offset_s": 0.7,
    "kind": "start+",
-   "final_s": 55.299,
-   "frame": 1659,
-   "source": "scenes_b.py:346",
+   "final_s": 54.295,
+   "frame": 1629,
+   "source": "scenes_b.py:338",
    "code": "aa = fade_in(now, T(\"c23\", 0.7), 0.25) * (1 - lift)"
   },
   {
@@ -1490,9 +1520,9 @@
    "cue": "c23",
    "offset_s": 0.8,
    "kind": "start+",
-   "final_s": 55.399,
-   "frame": 1662,
-   "source": "scenes_b.py:348",
+   "final_s": 54.395,
+   "frame": 1632,
+   "source": "scenes_b.py:340",
    "code": "a, dy = rise(now, T(\"c23\", 0.8))"
   },
   {
@@ -1500,9 +1530,9 @@
    "cue": "c24",
    "offset_s": -0.05,
    "kind": "start+",
-   "final_s": 56.6,
+   "final_s": 56.613,
    "frame": 1698,
-   "source": "scenes_b.py:343",
+   "source": "scenes_b.py:335",
    "code": "lift = ease_in_out(ramp(now, T(\"c24\", -0.05), 0.7))"
   },
   {
@@ -1510,9 +1540,9 @@
    "cue": "c24",
    "offset_s": 0.2,
    "kind": "start+",
-   "final_s": 56.85,
+   "final_s": 56.863,
    "frame": 1706,
-   "source": "scenes_b.py:378",
+   "source": "scenes_b.py:370",
    "code": "a1 = ag * (1 - ease_in_out(ramp(now, T(\"c24\", 0.2), 0.3)))"
   },
   {
@@ -1520,9 +1550,9 @@
    "cue": "c24",
    "offset_s": 0.25,
    "kind": "start+",
-   "final_s": 56.9,
+   "final_s": 56.913,
    "frame": 1707,
-   "source": "scenes_b.py:374",
+   "source": "scenes_b.py:366",
    "code": "s = ease_in_out(ramp(now, T(\"c24\", 0.25), 0.9))"
   },
   {
@@ -1530,9 +1560,9 @@
    "cue": "c24",
    "offset_s": 0.9,
    "kind": "start+",
-   "final_s": 57.55,
-   "frame": 1726,
-   "source": "scenes_b.py:391",
+   "final_s": 57.563,
+   "frame": 1727,
+   "source": "scenes_b.py:383",
    "code": "a2, dy = rise(now, T(\"c24\", 0.9))"
   },
   {
@@ -1540,9 +1570,9 @@
    "cue": "c25",
    "offset_s": -0.2,
    "kind": "start+",
-   "final_s": 58.579,
-   "frame": 1757,
-   "source": "scenes_b.py:417",
+   "final_s": 58.846,
+   "frame": 1765,
+   "source": "scenes_b.py:409",
    "code": "a, dy = rise(now, T(\"c25\", -0.2))"
   },
   {
@@ -1550,9 +1580,9 @@
    "cue": "c25",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 58.779,
-   "frame": 1763,
-   "source": "scenes_b.py:435",
+   "final_s": 59.046,
+   "frame": 1771,
+   "source": "scenes_b.py:428",
    "code": "g = ease_out(ramp(now, T(\"c25\", 0.0), 0.5))"
   },
   {
@@ -1560,9 +1590,9 @@
    "cue": "c25",
    "offset_s": 0.35,
    "kind": "start+",
-   "final_s": 59.129,
-   "frame": 1774,
-   "source": "scenes_b.py:458",
+   "final_s": 59.396,
+   "frame": 1782,
+   "source": "scenes_b.py:451",
    "code": "t0 = T(\"c25\", 0.35 + 0.45 * k)"
   },
   {
@@ -1570,9 +1600,9 @@
    "cue": "c25",
    "offset_s": 0.8,
    "kind": "start+",
-   "final_s": 59.579,
-   "frame": 1787,
-   "source": "scenes_b.py:458",
+   "final_s": 59.846,
+   "frame": 1795,
+   "source": "scenes_b.py:451",
    "code": "t0 = T(\"c25\", 0.35 + 0.45 * k)"
   },
   {
@@ -1580,9 +1610,9 @@
    "cue": "c25",
    "offset_s": 1.5,
    "kind": "start+",
-   "final_s": 60.279,
-   "frame": 1808,
-   "source": "scenes_b.py:476",
+   "final_s": 60.546,
+   "frame": 1816,
+   "source": "scenes_b.py:469",
    "code": "a3, dy = rise(now, T(\"c25\", 1.5))"
   },
   {
@@ -1590,9 +1620,9 @@
    "cue": "c26",
    "offset_s": -0.1,
    "kind": "start+",
-   "final_s": 61.333,
-   "frame": 1840,
-   "source": "scenes_b.py:480",
+   "final_s": 61.64,
+   "frame": 1849,
+   "source": "scenes_b.py:473",
    "code": "a4, dy = rise(now, T(\"c26\", -0.1))"
   },
   {
@@ -1600,9 +1630,9 @@
    "cue": "c26",
    "offset_s": 0.1,
    "kind": "start+",
-   "final_s": 61.533,
-   "frame": 1846,
-   "source": "scenes_b.py:500",
+   "final_s": 61.84,
+   "frame": 1855,
+   "source": "scenes_b.py:493",
    "code": "T(\"c26\", 0.1),"
   },
   {
@@ -1610,9 +1640,9 @@
    "cue": "c26",
    "offset_s": 0.6,
    "kind": "start+",
-   "final_s": 62.033,
-   "frame": 1861,
-   "source": "scenes_b.py:506",
+   "final_s": 62.34,
+   "frame": 1870,
+   "source": "scenes_b.py:499",
    "code": "T(\"c26\", 0.6),"
   },
   {
@@ -1620,9 +1650,9 @@
    "cue": "c26",
    "offset_s": 1.2,
    "kind": "start+",
-   "final_s": 62.633,
-   "frame": 1879,
-   "source": "scenes_b.py:516",
+   "final_s": 62.94,
+   "frame": 1888,
+   "source": "scenes_b.py:509",
    "code": "a6, dy = rise(now, T(\"c26\", 1.2))"
   },
   {
@@ -1630,9 +1660,9 @@
    "cue": "c27",
    "offset_s": -0.55,
    "kind": "start+",
-   "final_s": 64.03,
-   "frame": 1921,
-   "source": "scenes_b.py:550",
+   "final_s": 64.15,
+   "frame": 1925,
+   "source": "scenes_b.py:543",
    "code": "t_in = T(\"c27\", -0.55)"
   },
   {
@@ -1640,9 +1670,9 @@
    "cue": "c27",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 64.58,
-   "frame": 1937,
-   "source": "scenes_b.py:585",
+   "final_s": 64.7,
+   "frame": 1941,
+   "source": "scenes_b.py:578",
    "code": "a, dy = rise(now, T(\"c27\", 0.0))"
   },
   {
@@ -1650,9 +1680,9 @@
    "cue": "c27",
    "offset_s": 0.45,
    "kind": "start+",
-   "final_s": 65.03,
-   "frame": 1951,
-   "source": "scenes_b.py:587",
+   "final_s": 65.15,
+   "frame": 1955,
+   "source": "scenes_b.py:580",
    "code": "a, dy = rise(now, T(\"c27\", 0.45))"
   },
   {
@@ -1660,9 +1690,9 @@
    "cue": "c28",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 65.862,
-   "frame": 1976,
-   "source": "scenes_b.py:589",
+   "final_s": 65.982,
+   "frame": 1979,
+   "source": "scenes_b.py:582",
    "code": "a, dy = rise(now, T(\"c28\", 0.0))"
   },
   {
@@ -1670,9 +1700,9 @@
    "cue": "c28",
    "offset_s": 0.45,
    "kind": "start+",
-   "final_s": 66.312,
-   "frame": 1989,
-   "source": "scenes_b.py:591",
+   "final_s": 66.432,
+   "frame": 1993,
+   "source": "scenes_b.py:584",
    "code": "a, dy = rise(now, T(\"c28\", 0.45))"
   },
   {
@@ -1680,9 +1710,9 @@
    "cue": "c29",
    "offset_s": -0.1,
    "kind": "start+",
-   "final_s": 67.151,
-   "frame": 2015,
-   "source": "scenes_b.py:593",
+   "final_s": 67.222,
+   "frame": 2017,
+   "source": "scenes_b.py:586",
    "code": "a, dy = rise(now, T(\"c29\", -0.1))"
   },
   {
@@ -1690,29 +1720,29 @@
    "cue": "c29",
    "offset_s": 0.0,
    "kind": "start+",
-   "final_s": 67.251,
-   "frame": 2018,
-   "source": "scenes_b.py:600",
-   "code": "T(\"c29\", 0.0),"
+   "final_s": 67.322,
+   "frame": 2020,
+   "source": "scenes_b.py:590",
+   "code": "(\"OUR BROKER'S REAL COSTS\", \"NOT MEASURED\", T(\"c29\", 0.0)),"
   },
   {
    "scene": "verdict",
    "cue": "c29",
    "offset_s": 0.9,
    "kind": "start+",
-   "final_s": 68.151,
-   "frame": 2045,
-   "source": "scenes_b.py:602",
-   "code": "(\"NEW, UNTOUCHED DATA\", \"NOT YET\", T(\"c29\", 0.9)),"
+   "final_s": 68.222,
+   "frame": 2047,
+   "source": "scenes_b.py:591",
+   "code": "(\"NEW DATA AGREES?\", \"NOT YET\", T(\"c29\", 0.9)),"
   },
   {
    "scene": "verdict",
    "cue": "c30",
    "offset_s": -0.6,
    "kind": "start+",
-   "final_s": 69.096,
-   "frame": 2073,
-   "source": "scenes_b.py:610",
+   "final_s": 69.199,
+   "frame": 2076,
+   "source": "scenes_b.py:599",
    "code": "[(L, 484), (R, 484)], GREY, 0.18 * fade_in(now, T(\"c30\", -0.6), 0.3), 0.5"
   },
   {
@@ -1720,9 +1750,9 @@
    "cue": "c30",
    "offset_s": -0.45,
    "kind": "start+",
-   "final_s": 69.246,
-   "frame": 2077,
-   "source": "scenes_b.py:613",
+   "final_s": 69.349,
+   "frame": 2080,
+   "source": "scenes_b.py:602",
    "code": "a, dy = rise(now, T(\"c30\", -0.45))"
   },
   {
@@ -1730,9 +1760,9 @@
    "cue": "c30",
    "offset_s": -0.05,
    "kind": "start+",
-   "final_s": 69.646,
-   "frame": 2089,
-   "source": "scenes_b.py:617",
+   "final_s": 69.749,
+   "frame": 2092,
+   "source": "scenes_b.py:606",
    "code": "a, dy = rise(now, T(\"c30\", -0.05))"
   },
   {
@@ -1740,9 +1770,9 @@
    "cue": "c30",
    "offset_s": 0.3,
    "kind": "start+",
-   "final_s": 69.996,
-   "frame": 2100,
-   "source": "scenes_b.py:619",
+   "final_s": 70.099,
+   "frame": 2103,
+   "source": "scenes_b.py:608",
    "code": "a, dy = rise(now, T(\"c30\", 0.3))"
   },
   {
@@ -1750,9 +1780,9 @@
    "cue": "c31",
    "offset_s": -0.55,
    "kind": "start+",
-   "final_s": 71.51,
-   "frame": 2145,
-   "source": "scenes_b.py:628",
+   "final_s": 71.221,
+   "frame": 2137,
+   "source": "scenes_b.py:617",
    "code": "t0 = T(\"c31\", -0.55)"
   }
  ],
@@ -1760,250 +1790,242 @@
   {
    "cue": "c01",
    "start_frame": 10,
-   "end_frame": 89,
+   "end_frame": 80,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "Aurum has logged **27** strategy families."
+   "text": "Aurum has looked at **27** trading ideas."
   },
   {
    "cue": "c02",
-   "start_frame": 99,
-   "end_frame": 165,
+   "start_frame": 89,
+   "end_frame": 132,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "Not one is a proven, profitable edge."
+   "text": "None is proven to make money."
   },
   {
    "cue": "c03",
-   "start_frame": 175,
-   "end_frame": 216,
+   "start_frame": 141,
+   "end_frame": 187,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "But one has not been ruled out."
+   "text": "But one hasn't been ruled out yet."
   },
   {
    "cue": "c04",
-   "start_frame": 235,
-   "end_frame": 276,
+   "start_frame": 202,
+   "end_frame": 271,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "It trades the New York open."
+   "text": "The US stock market opens at **9:30**."
   },
   {
    "cue": "c05",
-   "start_frame": 287,
-   "end_frame": 328,
+   "start_frame": 280,
+   "end_frame": 322,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
    "text": "Watch the first **5 minutes**."
   },
   {
    "cue": "c06",
-   "start_frame": 339,
-   "end_frame": 397,
+   "start_frame": 331,
+   "end_frame": 373,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "Up? Buy at **9:35**."
+   "text": "Price went up? Buy."
   },
   {
    "cue": "c07",
-   "start_frame": 404,
-   "end_frame": 435,
+   "start_frame": 381,
+   "end_frame": 431,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "Down? Sell."
+   "text": "Went down? Bet on it falling."
   },
   {
    "cue": "c08",
-   "start_frame": 445,
-   "end_frame": 512,
+   "start_frame": 439,
+   "end_frame": 528,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "Stop: half the average daily range."
+   "text": "A safety exit limits the loss to about **$1,000**."
   },
   {
    "cue": "c09",
-   "start_frame": 523,
-   "end_frame": 587,
+   "start_frame": 537,
+   "end_frame": 611,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "No target. Out at **3:55**."
+   "text": "Otherwise, out at **3:55**, near the close."
   },
   {
    "cue": "c10",
-   "start_frame": 597,
-   "end_frame": 656,
+   "start_frame": 618,
+   "end_frame": 674,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "The bet: the opening move keeps going."
+   "text": "The bet: the first move keeps going."
   },
   {
    "cue": "c11",
-   "start_frame": 675,
-   "end_frame": 732,
+   "start_frame": 689,
+   "end_frame": 768,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "Over **4,000** sessions, it did:"
+   "text": "Over **4,000** past days, on average, it did."
   },
   {
    "cue": "c12",
-   "start_frame": 739,
-   "end_frame": 820,
+   "start_frame": 776,
+   "end_frame": 852,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "**+5.3 basis points** by the close."
+   "text": "Only by about **5¢** per hundred dollars."
   },
   {
    "cue": "c13",
-   "start_frame": 833,
-   "end_frame": 931,
+   "start_frame": 864,
+   "end_frame": 957,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "As a trade: **+0.069R** before costs."
+   "text": "Tested: about **$69** a trade, before costs."
   },
   {
    "cue": "c14",
-   "start_frame": 950,
-   "end_frame": 1036,
+   "start_frame": 972,
+   "end_frame": 1056,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "After base costs: **+0.046R**."
+   "text": "After normal trading costs: **$46**."
   },
   {
    "cue": "c15",
-   "start_frame": 1047,
-   "end_frame": 1130,
+   "start_frame": 1065,
+   "end_frame": 1163,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "Break-even: about **3.3 basis points**."
+   "text": "Costs over **3.3¢** per hundred dollars wipe it out."
   },
   {
    "cue": "c16",
-   "start_frame": 1141,
-   "end_frame": 1206,
+   "start_frame": 1170,
+   "end_frame": 1237,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "The broker's real spread? Never measured."
+   "text": "Our broker's real costs? Not measured yet."
   },
   {
    "cue": "c17",
-   "start_frame": 1236,
-   "end_frame": 1321,
+   "start_frame": 1258,
+   "end_frame": 1343,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "In the held-out years: **+0.060R**."
-  },
-  {
-   "cue": "c18",
-   "start_frame": 1331,
-   "end_frame": 1388,
-   "fade_in_s": 0.12,
-   "fade_out_s": 0.14,
-   "text": "Positive in every period tested."
+   "text": "In years saved for a final check: **$60** a trade."
   },
   {
    "cue": "c19",
-   "start_frame": 1403,
-   "end_frame": 1425,
+   "start_frame": 1357,
+   "end_frame": 1387,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "Real, or luck?"
+   "text": "Real, or just luck?"
   },
   {
    "cue": "c20",
-   "start_frame": 1436,
-   "end_frame": 1529,
+   "start_frame": 1396,
+   "end_frame": 1485,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "Flip each trade's direction at random, **1,000** times:"
+   "text": "We let coin flips pick the direction, **1,000** times."
   },
   {
    "cue": "c21",
-   "start_frame": 1536,
-   "end_frame": 1569,
+   "start_frame": 1492,
+   "end_frame": 1535,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "only **8** do as well."
+   "text": "Only **8** of those did as well."
   },
   {
    "cue": "c22",
-   "start_frame": 1580,
-   "end_frame": 1624,
+   "start_frame": 1544,
+   "end_frame": 1594,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "The direction isn't a coin flip."
+   "text": "So the first move means something."
   },
   {
    "cue": "c23",
-   "start_frame": 1638,
+   "start_frame": 1608,
    "end_frame": 1696,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "But drop the best **1%** of trades,"
+   "text": "But remove its best **29** trades, just **1%**,"
   },
   {
    "cue": "c24",
    "start_frame": 1700,
-   "end_frame": 1744,
+   "end_frame": 1756,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "and the average turns negative."
+   "text": "and the rest lose a little, on average."
   },
   {
    "cue": "c25",
-   "start_frame": 1763,
-   "end_frame": 1832,
+   "start_frame": 1771,
+   "end_frame": 1845,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "It misses the pre-registered significance bar."
+   "text": "It also missed the pass mark we set in advance."
   },
   {
    "cue": "c26",
-   "start_frame": 1843,
-   "end_frame": 1918,
+   "start_frame": 1852,
+   "end_frame": 1926,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "Confirming it would take about **15 years** of data."
+   "text": "To be sure, we'd need about **15 years** of data."
   },
   {
    "cue": "c27",
-   "start_frame": 1937,
-   "end_frame": 1968,
+   "start_frame": 1941,
+   "end_frame": 1972,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
    "text": "So: close."
   },
   {
    "cue": "c28",
-   "start_frame": 1976,
-   "end_frame": 2007,
+   "start_frame": 1979,
+   "end_frame": 2011,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
    "text": "But close isn't proof."
   },
   {
    "cue": "c29",
-   "start_frame": 2018,
-   "end_frame": 2087,
+   "start_frame": 2020,
+   "end_frame": 2090,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "Until costs are measured and new data agrees,"
+   "text": "Until real costs are known and new data agrees,"
   },
   {
    "cue": "c30",
-   "start_frame": 2091,
+   "start_frame": 2094,
    "end_frame": 2132,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "it's still a hypothesis."
+   "text": "it's still just an idea."
   },
   {
    "cue": "c31",
-   "start_frame": 2162,
-   "end_frame": 2220,
+   "start_frame": 2153,
+   "end_frame": 2218,
    "fade_in_s": 0.12,
    "fade_out_s": 0.14,
-   "text": "Aurum research: **inconclusive**."
+   "text": "Verdict: **not proven**, not ruled out."
   }
  ]
 }
