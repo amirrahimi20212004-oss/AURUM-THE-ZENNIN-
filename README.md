@@ -199,7 +199,8 @@ None. The lab owns no Postgres schema.
 - `make lint` (black + ruff, whole repository): clean. `mypy --strict`: no issues in 1,528 source files. `lint-imports`: **51 contracts kept, 0 broken** (49 existing + 2 new).
 - Strategy Lab: **143 tests pass** (`pytest tests/test_strategy_lab_*.py`), including parallel-vs-serial bit-identity and the engineering null/power test of the full research loop.
 - Baseline before any change (commit `a4cb5b1`): 16,907 passed, 2 skipped (opt-in live-LSE smoke tests), **1 failed** — the pre-existing `fv-v1`/`fv-v4` test (docs/84 §9 F4).
-- Full-suite runs on the final code: recorded in the follow-up commit.
+- Full suite, run 1 (working tree just before the final commit; 59m58s): **17,050 passed, 2 skipped, 1 failed** — the same pre-existing F4 test, nothing else.
+- Full suite, run 2 (committed `e1ff3f4`, clean tree; 1h22m57s): **17,050 passed, 2 skipped, 1 failed** — identical counts, same single failure (F4). The 143 added tests account for the difference from the baseline. Only run 2 is on exactly the committed code; run 1 preceded the last lint/doc touch-ups.
 
 ### Remaining limitations / honest assessment
 

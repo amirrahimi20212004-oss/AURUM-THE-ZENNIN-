@@ -290,7 +290,7 @@ calls it.
 
 | # | Criterion | Status |
 |---|---|---|
-| 1 | Existing Aurum tests pass | **1 pre-existing failure (F4)**; everything else passes, see the completion report |
+| 1 | Existing Aurum tests pass | **1 pre-existing failure (F4)**; 17,050 pass on `e1ff3f4` (two full runs, identical counts), see the completion report |
 | 2 | All research families registered | Done (119 entries) |
 | 3 | Website archive audited | **BLOCKED** (network policy); crawler implemented and tested offline |
 | 4 | Source provenance recorded | Done, including failed access attempts |
