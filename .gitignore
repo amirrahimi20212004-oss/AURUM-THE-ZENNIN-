@@ -21,3 +21,8 @@ mlruns/
 .DS_Store
 .idea/
 .vscode/
+
+# Strategy Lab (docs/84): research state and crawl caches stay local
+lab_state/
+tsg_inventory.json
+tsg_cache/

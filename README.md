@@ -1,5 +1,10 @@
 # Project Aurum
 
+> **Latest work — P835 Strategy Research Laboratory** (`aurum_core.strategy_lab`, ADR-0067, `docs/84`):
+> a quarantined, parallel, governed research system for intraday strategy families. Built and
+> verified; **no research has run on real market data yet** (data access blocked — see the P835
+> completion report below).
+
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
 Milestone 23 (Historical Market Data Import and Certification) implemented, not yet committed, and
 extended same-milestone with a real London Strategic Edge vendor adapter (ADR-0024) — see the two
@@ -149,6 +154,63 @@ milestone, twice, to confirm idempotency: 1986 `apps/core` tests (73 new this mi
 completion report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria checkboxes remain
 unchecked in docs/05 itself pending a documentation-owner sign-off pass, not because verification is
 outstanding.
+
+## P835 Strategy Research Laboratory completion report
+
+**Research outcome first: no experiment has run on real market data, so no strategy has a research result.** The laboratory is built and verified; the research itself is blocked on data access (details below and in `docs/84` §5). Nothing here claims or implies profitability.
+
+### Architecture decisions
+
+- **ADR-0067**: `aurum_core.strategy_lab` is a new top-level module quarantined in both directions — it imports nothing else in `aurum_core`, and nothing in `aurum_core` may import it (two new forbidden contracts; 51 kept). Research there can never become a live signal, order or permission by import. The only bridge from governed market data is `scripts/strategy_lab_export.py`, which reads through `marketdata.MarketView`.
+- Float64/numpy computation (Decimal parsing at the file boundary, precision recorded on manifests), file-backed state (SQLite queue; append-only hash-chained JSONL evidence ledger, research memory and holdout ledger), explicitly seeded PCG64 — so the lab runs unattended on a laptop with no database server. Lab numbers are research evidence only; anything promoted must be re-implemented through the Decimal pipeline.
+- Inherits DOC-11's conservative fills and ADR-0016's one-human-unlock holdout rule; adds research-only time/session/trailing/partial/signal exits, conservative *and* optimistic bounds per trade, and fill-bar resolution.
+- Owner-declared costs only (DOC-11 §5: no defaults); every experiment re-runs at 0x-3x costs and reports its break-even multiplier.
+
+### Files added
+
+- `apps/core/src/aurum_core/strategy_lab/` — 58 modules: registry (119-entry catalogue, TSG crawler), data (loaders, manifests, quality audit, DST sessions, splits/holdout ledger, LSE diagnosis), indicators, 34 strategy generators, engine (bar simulator, pairs), regime features, validation (metrics, bootstrap, Holm/BH, deflated Sharpe, verdict rules), ML (purged CV, models, meta-labelling, adaptive selector), portfolio and prop-firm analysis, orchestration (specs, store, scheduler, ledgers, MLflow mirror, plans, priorities, research loop, config), reporting, CLI.
+- `apps/core/scripts/strategy_lab_export.py` — governed export of verified candles to a lab dataset.
+- `apps/core/tests/test_strategy_lab_*.py` — 143 tests across 7 files.
+- `docs/84-strategy-research-laboratory.md`, `docs/adr/adr-0067-strategy-research-laboratory.md`, `docs/examples/strategy_lab_config.example.json`.
+
+### Files modified
+
+- `apps/core/pyproject.toml` — optional extras `lab`, `lab-ml`, `lab-tracking`; two import contracts; mypy overrides for optional third-party packages. `apps/core/uv.lock` — additive only (no existing pin moved).
+- `Makefile`, `.github/workflows/ci.yml` — install the lab extras so the lab's tests always run.
+- `.gitignore` — local lab state and crawl caches.
+- `docs/README.md`, `docs/adr/README.md` — index entries.
+- Separate commit: `tests/test_research_runner_readiness.py`, `tests/test_research_runner_runner.py` — import order only (pre-existing ruff 0.17 I001 failures).
+
+### Migrations
+
+None. The lab owns no Postgres schema.
+
+### Tests added
+
+143: 20 hand-computed engine cases (fills, gaps, strict limits, same-bar and fill-bar ambiguity bounds, session close across DST, trailing stops from completed bars only, OCO, costs, weekend expiry, partial and signal exits); 58 look-ahead checks over every indicator, the regime engine and all 34 generators, plus a mutation check proving a one-bar peek is caught; data/provenance/holdout governance; statistics and pre-registered verdict rules; registry/crawler/LSE redaction; store, ledger tamper detection, crash recovery, dedup, budgets, cancellation, parallel = serial, MLflow; ML, pairs, portfolio, prop-firm, reporting; an engineering power test of the whole research loop.
+
+### Documentation updated
+
+`docs/84` (architecture, governance, findings, parameter register, operator guide, acceptance status, limitations, continuation checkpoint); ADR-0067; module README; indexes.
+
+### Verification results
+
+- Run against a real PostgreSQL+TimescaleDB and Redis stack (`docker compose ... up db redis`, `make migrate`).
+- `make lint` (black + ruff, whole repository): clean. `mypy --strict`: no issues in 1,528 source files. `lint-imports`: **51 contracts kept, 0 broken** (49 existing + 2 new).
+- Strategy Lab: **143 tests pass** (`pytest tests/test_strategy_lab_*.py`), including parallel-vs-serial bit-identity and the engineering null/power test of the full research loop.
+- Baseline before any change (commit `a4cb5b1`): 16,907 passed, 2 skipped (opt-in live-LSE smoke tests), **1 failed** — the pre-existing `fv-v1`/`fv-v4` test (docs/84 §9 F4).
+- Full-suite runs on the final code: recorded in the follow-up commit.
+
+### Remaining limitations / honest assessment
+
+- **Every data-dependent acceptance criterion is BLOCKED, not complete.** The build session's network allowed only GitHub, PyPI and the LSE API host. LSE's `/vault`, `/iso` and `/v1` paths — the ones Aurum's adapters and `lse-data` 0.14.0 call — now return **HTTP 410 Gone** (successor documentation at `londonstrategicedge.com/docs/api`, unreachable from here), and the credential the session proxy injects was rejected (401) on every live path. No substitute data was used.
+- **The Trading Strategy Guides audit did not happen**: zero pages read. Its 42 candidates are registered as inaccessible and unclassified; only clearly labelled reconstructions are implemented.
+- The real XAU/USD history (commit `67d497b`) is on the owner's MacBook; `strategy_lab_export.py` is the path in, and the export carries no volume, so volume-based families are blocked on it.
+- Cost assumptions in the example config are placeholders until replaced with measured numbers.
+- L2-L5 research (order flow, depth, options/gamma, realistic scalping) is blocked by data level; event studies (NFP) need a calendar dataset.
+- **Found, not fixed (outside scope):** `research.execution.ExecutionSimulator` never checks stop/target on the fill candle — optimistic in a module documented as conservative (docs/84 §9 F3); `tests/test_intelligence_feature_view.py::test_feature_view_feature_vector_reassembles_all_entries` is a pre-existing failure (queries `fv-v1`, engine writes `fv-v4` since `c6bb8f0`; entry count also differs) — the expected feature list is the owner's decision (F4).
+- **BARAR-ZENIN B-14**: its `barar_zenin/data/` package was never committed (its `.gitignore` swallowed it); fixed the ignore rule there, the files must be added from the owner's machine.
+- Five defects in the lab itself were caught by its own tests before commit (docs/84 §9 F7-F11), including a look-ahead test that could not see a one-bar peek. None raised an exception.
 
 ## Milestone 23 (LSE Adapter) completion report
 

@@ -105,6 +105,10 @@ DOC-05 §8 originally reserved 14–18 as: 14 trend-pullback, 15 failed-breakout
 
 Every one of the 12 named v1 events (`docs/03` §5.2) now has a decided correlation/identifier requirement and timestamp field, consolidated in `docs/03` §5.4. Source/context events (`TickReceived`, `CandleClosed`, `DataQualityChanged`, `RegimeUpdated`, `CalendarWindowChanged`) never carry a pipeline correlation ID; pipeline-run events (`RunCompleted`, `SignalPublished`, `SignalVetoed`, `NoTradeRecorded`) require one; `SignalStateChanged` and `SystemHalted`/`SystemResumed` use new purpose-built identifiers (`signal_id`, `halt_id`) instead of overloading pipeline correlation semantics. **Unresolved:** `docs/17` §8's Regime Record still has its own `correlation_id` field, which conflicts with this resolution; `docs/17` was outside ADR-0006's amendment authority (`docs/02`/`docs/03`/`docs/04` only) and needs a dedicated follow-up.
 
+## P835 Strategy Research Laboratory
+
+`docs/84-strategy-research-laboratory.md` — **written, P835** (not a `docs/05` §8 checklist item): architecture, governance, findings, parameter register, operator guide and acceptance status of `aurum_core.strategy_lab` (ADR-0067). Example config: `docs/examples/strategy_lab_config.example.json`.
+
 ## Reading order for a new engineer
 
 01 → 02 → 03 → 04 → 05, then 16 (market knowledge), 17 → 18 (intelligence engines), 15 (research governance), 14 (first strategy proposal). See also `docs/adr/README.md` for approved and open architecture decisions.

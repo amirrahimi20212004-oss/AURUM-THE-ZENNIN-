@@ -11,7 +11,7 @@ setup:
 	[ -d packages/contracts/.venv ] || uv venv --python 3.12 packages/contracts/.venv
 	cd packages/contracts && uv pip install --python .venv/bin/python -e ".[dev]"
 	[ -d apps/core/.venv ] || uv venv --python 3.12 apps/core/.venv
-	cd apps/core && uv pip install --python .venv/bin/python -e ".[dev]"
+	cd apps/core && uv pip install --python .venv/bin/python -e ".[dev,lab,lab-ml,lab-tracking]"
 
 # Brings up Postgres+Timescale and Redis (docs/00 §14), applies
 # migrations, then leaves the core app to be run locally for hot-reload

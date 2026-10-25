@@ -1,0 +1,58 @@
+{
+  "_comment": [
+    "Example Strategy Lab config (docs/84 §11). Copy to ~/Aurum-Research/lab_config.json.",
+    "File paths are relative to this file. Every cost below is an UNVALIDATED PLACEHOLDER:",
+    "replace each with your broker's measured spread, slippage and commission (in price units,",
+    "per side) before treating any net result as meaningful. DOC-11 §5: the lab has no defaults.",
+    "aliases say which catalogue instruments a dataset may serve; a CFD is never a future."
+  ],
+  "state_dir": "lab_state",
+  "datasets": [
+    {
+      "file": "data/xauusd_5m.csv",
+      "instrument_key": "XAUUSD|spot|london_strategic_edge",
+      "aliases": ["XAUUSD"],
+      "cost": {
+        "spread": 0.30,
+        "slippage_per_side": 0.05,
+        "commission_per_side": 0.0,
+        "assumption_source": "UNVALIDATED placeholder: typical retail XAU/USD spread, not measured"
+      }
+    },
+    {
+      "file": "data/xauusd_1m.csv",
+      "instrument_key": "XAUUSD|spot|london_strategic_edge",
+      "aliases": ["XAUUSD"],
+      "cost": {
+        "spread": 0.30,
+        "slippage_per_side": 0.05,
+        "commission_per_side": 0.0,
+        "assumption_source": "UNVALIDATED placeholder"
+      }
+    }
+  ],
+  "_futures_examples_not_active": {
+    "GC (COMEX gold, tick 0.10 = $10)": {"spread": 0.10, "slippage_per_side": 0.10, "commission_per_side": 0.025},
+    "ES (tick 0.25 = $12.50)": {"spread": 0.25, "slippage_per_side": 0.25, "commission_per_side": 0.05},
+    "NQ (tick 0.25 = $5)": {"spread": 0.25, "slippage_per_side": 0.25, "commission_per_side": 0.125},
+    "FTSE 100 future (tick 0.5)": {"spread": 0.5, "slippage_per_side": 0.5, "commission_per_side": 0.2},
+    "EURUSD": {"spread": 0.00008, "slippage_per_side": 0.00002, "commission_per_side": 0.0},
+    "note": "All UNVALIDATED placeholders; contract specs to be confirmed against exchange documents."
+  },
+  "budget": {
+    "max_workers": 4,
+    "max_experiments": 400,
+    "max_wall_seconds": 14400,
+    "min_available_memory_gb": 2.0,
+    "max_memory_fraction": 0.75,
+    "min_free_disk_gb": 5.0,
+    "experiment_timeout_seconds": 1800
+  },
+  "strategies": "all",
+  "n_controls": 39,
+  "mlflow": true,
+  "aux": {
+    "QUANT-10": {"XAUUSD|spot|london_strategic_edge": "EURUSD|spot|london_strategic_edge"}
+  },
+  "max_cycles": 3
+}
