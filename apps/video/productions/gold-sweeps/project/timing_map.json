@@ -1,0 +1,572 @@
+{
+ "fps": 30,
+ "duration_s": 66.607,
+ "frames": 1998,
+ "removed_reference_spans_s": [
+  [
+   17.2,
+   20.3
+  ],
+  [
+   61.0,
+   67.87
+  ]
+ ],
+ "end_card_start_s": 61.27,
+ "cues": [
+  {
+   "id": "c01",
+   "ref_caption": 1,
+   "ref_start_s": 0.333,
+   "ref_end_s": 2.433,
+   "start_s": 0.333,
+   "end_s": 3.149,
+   "start_frame": 10,
+   "end_frame": 94,
+   "offset_from_reference_s": 0.0,
+   "caption": "It might be the most convincing setup in gold trading,"
+  },
+  {
+   "id": "c02",
+   "ref_caption": 2,
+   "ref_start_s": 2.667,
+   "ref_end_s": 3.867,
+   "start_s": 3.269,
+   "end_s": 4.656,
+   "start_frame": 98,
+   "end_frame": 140,
+   "offset_from_reference_s": 0.602,
+   "caption": "and it may not have an edge at all."
+  },
+  {
+   "id": "c03",
+   "ref_caption": 3,
+   "ref_start_s": 4.533,
+   "ref_end_s": 6.667,
+   "start_s": 5.135,
+   "end_s": 7.318,
+   "start_frame": 154,
+   "end_frame": 220,
+   "offset_from_reference_s": 0.602,
+   "caption": "When gold sweeps yesterday's high or low,"
+  },
+  {
+   "id": "c04",
+   "ref_caption": 4,
+   "ref_start_s": 7.067,
+   "ref_end_s": 8.8,
+   "start_s": 7.669,
+   "end_s": 9.903,
+   "start_frame": 230,
+   "end_frame": 297,
+   "offset_from_reference_s": 0.602,
+   "caption": "**92.1 percent** of those sweeps"
+  },
+  {
+   "id": "c05",
+   "ref_caption": 5,
+   "ref_start_s": 9.133,
+   "ref_end_s": 10.8,
+   "start_s": 10.023,
+   "end_s": 11.536,
+   "start_frame": 301,
+   "end_frame": 346,
+   "offset_from_reference_s": 0.89,
+   "caption": "end up back inside the range."
+  },
+  {
+   "id": "c06",
+   "ref_caption": 6,
+   "ref_start_s": 11.433,
+   "ref_end_s": 12.867,
+   "start_s": 12.323,
+   "end_s": 13.73,
+   "start_frame": 370,
+   "end_frame": 412,
+   "offset_from_reference_s": 0.89,
+   "caption": "And at least one side is swept"
+  },
+  {
+   "id": "c07",
+   "ref_caption": 7,
+   "ref_start_s": 13.267,
+   "ref_end_s": 14.5,
+   "start_s": 14.157,
+   "end_s": 16.194,
+   "start_frame": 425,
+   "end_frame": 486,
+   "offset_from_reference_s": 0.89,
+   "caption": "on **85 percent** of trading days."
+  },
+  {
+   "id": "c08",
+   "ref_caption": 8,
+   "ref_start_s": 15.1,
+   "ref_end_s": 16.867,
+   "start_s": 16.314,
+   "end_s": 17.671,
+   "start_frame": 489,
+   "end_frame": 530,
+   "offset_from_reference_s": 1.214,
+   "caption": "That looks like a serious edge."
+  },
+  {
+   "id": "c10",
+   "ref_caption": 10,
+   "ref_start_s": 20.6,
+   "ref_end_s": 21.933,
+   "start_s": 18.714,
+   "end_s": 20.071,
+   "start_frame": 561,
+   "end_frame": 602,
+   "offset_from_reference_s": -1.886,
+   "caption": "**QuantLab** put it to the test"
+  },
+  {
+   "id": "c11",
+   "ref_caption": 11,
+   "ref_start_s": 22.3,
+   "ref_end_s": 24.2,
+   "start_s": 20.414,
+   "end_s": 23.446,
+   "start_frame": 612,
+   "end_frame": 703,
+   "offset_from_reference_s": -1.886,
+   "caption": "across **1,694** trading days of gold."
+  },
+  {
+   "id": "c12",
+   "ref_caption": 12,
+   "ref_start_s": 24.9,
+   "ref_end_s": 26.133,
+   "start_s": 23.566,
+   "end_s": 24.609,
+   "start_frame": 707,
+   "end_frame": 738,
+   "offset_from_reference_s": -1.334,
+   "caption": "First, the reversal"
+  },
+  {
+   "id": "c13",
+   "ref_caption": 13,
+   "ref_start_s": 26.367,
+   "ref_end_s": 28.133,
+   "start_s": 25.033,
+   "end_s": 27.214,
+   "start_frame": 751,
+   "end_frame": 816,
+   "offset_from_reference_s": -1.334,
+   "caption": "once price reclaimed yesterday's range."
+  },
+  {
+   "id": "c14",
+   "ref_caption": 14,
+   "ref_start_s": 28.867,
+   "ref_end_s": 29.533,
+   "start_s": 27.533,
+   "end_s": 28.299,
+   "start_frame": 826,
+   "end_frame": 849,
+   "offset_from_reference_s": -1.334,
+   "caption": "Then, the breakout."
+  },
+  {
+   "id": "c15",
+   "ref_caption": 15,
+   "ref_start_s": 29.967,
+   "ref_end_s": 32.167,
+   "start_s": 28.633,
+   "end_s": 31.444,
+   "start_frame": 859,
+   "end_frame": 943,
+   "offset_from_reference_s": -1.334,
+   "caption": "And finally, the reversal with extra confirmation."
+  },
+  {
+   "id": "c16",
+   "ref_caption": 16,
+   "ref_start_s": 32.8,
+   "ref_end_s": 33.067,
+   "start_s": 31.564,
+   "end_s": 32.101,
+   "start_frame": 947,
+   "end_frame": 963,
+   "offset_from_reference_s": -1.236,
+   "caption": "The result?"
+  },
+  {
+   "id": "c17",
+   "ref_caption": 17,
+   "ref_start_s": 33.667,
+   "ref_end_s": 34.333,
+   "start_s": 32.431,
+   "end_s": 33.412,
+   "start_frame": 973,
+   "end_frame": 1002,
+   "offset_from_reference_s": -1.236,
+   "caption": "After the reclaim,"
+  },
+  {
+   "id": "c18",
+   "ref_caption": 18,
+   "ref_start_s": 34.6,
+   "ref_end_s": 36.233,
+   "start_s": 33.532,
+   "end_s": 35.111,
+   "start_frame": 1006,
+   "end_frame": 1053,
+   "offset_from_reference_s": -1.068,
+   "caption": "the next move was a coin flip."
+  },
+  {
+   "id": "c19",
+   "ref_caption": 19,
+   "ref_start_s": 36.833,
+   "ref_end_s": 38.2,
+   "start_s": 35.765,
+   "end_s": 37.581,
+   "start_frame": 1073,
+   "end_frame": 1127,
+   "offset_from_reference_s": -1.068,
+   "caption": "**49** to **51 percent**."
+  },
+  {
+   "id": "c20",
+   "ref_caption": 20,
+   "ref_start_s": 38.933,
+   "ref_end_s": 39.533,
+   "start_s": 37.865,
+   "end_s": 38.769,
+   "start_frame": 1136,
+   "end_frame": 1163,
+   "offset_from_reference_s": -1.068,
+   "caption": "And after costs,"
+  },
+  {
+   "id": "c21",
+   "ref_caption": 21,
+   "ref_start_s": 40.1,
+   "ref_end_s": 41.867,
+   "start_s": 39.032,
+   "end_s": 41.577,
+   "start_frame": 1171,
+   "end_frame": 1247,
+   "offset_from_reference_s": -1.068,
+   "caption": "all three strategies had negative expectancy."
+  },
+  {
+   "id": "c22",
+   "ref_caption": 22,
+   "ref_start_s": 42.5,
+   "ref_end_s": 43.7,
+   "start_s": 41.697,
+   "end_s": 43.319,
+   "start_frame": 1251,
+   "end_frame": 1300,
+   "offset_from_reference_s": -0.803,
+   "caption": "Then they asked a sharper question."
+  },
+  {
+   "id": "c23",
+   "ref_caption": 23,
+   "ref_start_s": 44.4,
+   "ref_end_s": 46.3,
+   "start_s": 43.597,
+   "end_s": 46.186,
+   "start_frame": 1308,
+   "end_frame": 1386,
+   "offset_from_reference_s": -0.803,
+   "caption": "Are yesterday's highs and lows actually special?"
+  },
+  {
+   "id": "c24",
+   "ref_caption": 24,
+   "ref_start_s": 47.033,
+   "ref_end_s": 48.967,
+   "start_s": 46.306,
+   "end_s": 48.701,
+   "start_frame": 1389,
+   "end_frame": 1461,
+   "offset_from_reference_s": -0.727,
+   "caption": "They compared them with similar levels on gold,"
+  },
+  {
+   "id": "c25",
+   "ref_caption": 25,
+   "ref_start_s": 49.533,
+   "ref_end_s": 50.9,
+   "start_s": 48.821,
+   "end_s": 50.282,
+   "start_frame": 1465,
+   "end_frame": 1508,
+   "offset_from_reference_s": -0.712,
+   "caption": "and none of the strategies showed"
+  },
+  {
+   "id": "c26",
+   "ref_caption": 26,
+   "ref_start_s": 51.167,
+   "ref_end_s": 52.8,
+   "start_s": 50.455,
+   "end_s": 53.01,
+   "start_frame": 1514,
+   "end_frame": 1590,
+   "offset_from_reference_s": -0.712,
+   "caption": "a significant advantage over the control group."
+  },
+  {
+   "id": "c27",
+   "ref_caption": 27,
+   "ref_start_s": 53.367,
+   "ref_end_s": 53.7,
+   "start_s": 53.13,
+   "end_s": 53.718,
+   "start_frame": 1594,
+   "end_frame": 1612,
+   "offset_from_reference_s": -0.237,
+   "caption": "So yes,"
+  },
+  {
+   "id": "c28",
+   "ref_caption": 28,
+   "ref_start_s": 54.233,
+   "ref_end_s": 56.067,
+   "start_s": 53.996,
+   "end_s": 56.28,
+   "start_frame": 1620,
+   "end_frame": 1688,
+   "offset_from_reference_s": -0.237,
+   "caption": "gold does return inside yesterday's range"
+  },
+  {
+   "id": "c29",
+   "ref_caption": 29,
+   "ref_start_s": 56.333,
+   "ref_end_s": 57.067,
+   "start_s": 56.4,
+   "end_s": 57.678,
+   "start_frame": 1692,
+   "end_frame": 1730,
+   "offset_from_reference_s": 0.067,
+   "caption": "surprisingly often."
+  },
+  {
+   "id": "c30",
+   "ref_caption": 30,
+   "ref_start_s": 57.7,
+   "ref_end_s": 58.533,
+   "start_s": 57.798,
+   "end_s": 58.917,
+   "start_frame": 1734,
+   "end_frame": 1768,
+   "offset_from_reference_s": 0.098,
+   "caption": "But a high reclaim rate"
+  },
+  {
+   "id": "c31",
+   "ref_caption": 31,
+   "ref_start_s": 58.767,
+   "ref_end_s": 60.733,
+   "start_s": 59.037,
+   "end_s": 61.746,
+   "start_frame": 1771,
+   "end_frame": 1852,
+   "offset_from_reference_s": 0.27,
+   "caption": "doesn't automatically mean a profitable strategy."
+  },
+  {
+   "id": "c33",
+   "ref_caption": null,
+   "ref_start_s": 61.0,
+   "ref_end_s": 61.0,
+   "start_s": 62.246,
+   "end_s": 65.507,
+   "start_frame": 1867,
+   "end_frame": 1965,
+   "offset_from_reference_s": null,
+   "caption": "Research by **QuantLab**. Not independently verified by Aurum."
+  }
+ ],
+ "ripple": [
+  {
+   "cue": "c01",
+   "natural": 0.333,
+   "start": 0.333,
+   "pushed_by": 0.0
+  },
+  {
+   "cue": "c02",
+   "natural": 2.667,
+   "start": 3.269,
+   "pushed_by": 0.602
+  },
+  {
+   "cue": "c03",
+   "natural": 5.135,
+   "start": 5.135,
+   "pushed_by": -0.0
+  },
+  {
+   "cue": "c04",
+   "natural": 7.669,
+   "start": 7.669,
+   "pushed_by": 0.0
+  },
+  {
+   "cue": "c05",
+   "natural": 9.735,
+   "start": 10.023,
+   "pushed_by": 0.288
+  },
+  {
+   "cue": "c06",
+   "natural": 12.323,
+   "start": 12.323,
+   "pushed_by": 0.0
+  },
+  {
+   "cue": "c07",
+   "natural": 14.157,
+   "start": 14.157,
+   "pushed_by": 0.0
+  },
+  {
+   "cue": "c08",
+   "natural": 15.99,
+   "start": 16.314,
+   "pushed_by": 0.324
+  },
+  {
+   "cue": "c10",
+   "natural": 18.714,
+   "start": 18.714,
+   "pushed_by": 0.0
+  },
+  {
+   "cue": "c11",
+   "natural": 20.414,
+   "start": 20.414,
+   "pushed_by": 0.0
+  },
+  {
+   "cue": "c12",
+   "natural": 23.014,
+   "start": 23.566,
+   "pushed_by": 0.552
+  },
+  {
+   "cue": "c13",
+   "natural": 25.033,
+   "start": 25.033,
+   "pushed_by": 0.0
+  },
+  {
+   "cue": "c14",
+   "natural": 27.533,
+   "start": 27.533,
+   "pushed_by": 0.0
+  },
+  {
+   "cue": "c15",
+   "natural": 28.633,
+   "start": 28.633,
+   "pushed_by": 0.0
+  },
+  {
+   "cue": "c16",
+   "natural": 31.466,
+   "start": 31.564,
+   "pushed_by": 0.098
+  },
+  {
+   "cue": "c17",
+   "natural": 32.431,
+   "start": 32.431,
+   "pushed_by": -0.0
+  },
+  {
+   "cue": "c18",
+   "natural": 33.364,
+   "start": 33.532,
+   "pushed_by": 0.168
+  },
+  {
+   "cue": "c19",
+   "natural": 35.765,
+   "start": 35.765,
+   "pushed_by": 0.0
+  },
+  {
+   "cue": "c20",
+   "natural": 37.865,
+   "start": 37.865,
+   "pushed_by": 0.0
+  },
+  {
+   "cue": "c21",
+   "natural": 39.032,
+   "start": 39.032,
+   "pushed_by": -0.0
+  },
+  {
+   "cue": "c22",
+   "natural": 41.432,
+   "start": 41.697,
+   "pushed_by": 0.265
+  },
+  {
+   "cue": "c23",
+   "natural": 43.597,
+   "start": 43.597,
+   "pushed_by": 0.0
+  },
+  {
+   "cue": "c24",
+   "natural": 46.23,
+   "start": 46.306,
+   "pushed_by": 0.076
+  },
+  {
+   "cue": "c25",
+   "natural": 48.806,
+   "start": 48.821,
+   "pushed_by": 0.015
+  },
+  {
+   "cue": "c26",
+   "natural": 50.455,
+   "start": 50.455,
+   "pushed_by": 0.0
+  },
+  {
+   "cue": "c27",
+   "natural": 52.655,
+   "start": 53.13,
+   "pushed_by": 0.475
+  },
+  {
+   "cue": "c28",
+   "natural": 53.996,
+   "start": 53.996,
+   "pushed_by": 0.0
+  },
+  {
+   "cue": "c29",
+   "natural": 56.096,
+   "start": 56.4,
+   "pushed_by": 0.304
+  },
+  {
+   "cue": "c30",
+   "natural": 57.767,
+   "start": 57.798,
+   "pushed_by": 0.031
+  },
+  {
+   "cue": "c31",
+   "natural": 58.865,
+   "start": 59.037,
+   "pushed_by": 0.172
+  }
+ ]
+}

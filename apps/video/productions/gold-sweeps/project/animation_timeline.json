@@ -1,0 +1,1697 @@
+{
+ "fps": 30,
+ "frames": 1998,
+ "duration_s": 66.607,
+ "layer_order": "scenes are drawn in placement order; within a scene, in source order",
+ "easing": {
+  "rise": "fade + 5 px upward drift, 0.32 s, cubic ease-out",
+  "fade_in": "opacity, cubic ease-out",
+  "ramp": "linear progress, eased by the caller (cubic in-out for camera moves)",
+  "level": "line wipe left to right, 0.5-0.6 s, cubic ease-out",
+  "ring": "ring pop with 35% overshoot, 0.25 s",
+  "schedule": "candles appear evenly between the two times; each develops over ~0.1 s",
+  "counter": "count-up, cubic ease-out (fitted to the reference's sampled values)"
+ },
+ "placements": [
+  {
+   "layer": 0,
+   "scene": "Opening",
+   "ref_in_s": 0.0,
+   "in_s": 0.0,
+   "out_s": 12.19,
+   "in_frame": 0,
+   "out_frame": 366,
+   "dissolve_in_s": 0.01,
+   "dissolve_out_s": 0.4
+  },
+  {
+   "layer": 1,
+   "scene": "YearGrid",
+   "ref_in_s": 11.3,
+   "in_s": 12.19,
+   "out_s": 18.414,
+   "in_frame": 366,
+   "out_frame": 552,
+   "dissolve_in_s": 0.45,
+   "dissolve_out_s": 0.45
+  },
+  {
+   "layer": 2,
+   "scene": "TradeIt",
+   "ref_in_s": 20.4,
+   "in_s": 18.514,
+   "out_s": 31.864,
+   "in_frame": 555,
+   "out_frame": 956,
+   "dissolve_in_s": 0.4,
+   "dissolve_out_s": 0.4
+  },
+  {
+   "layer": 3,
+   "scene": "CoinFlip",
+   "ref_in_s": 33.0,
+   "in_s": 31.764,
+   "out_s": 37.532,
+   "in_frame": 953,
+   "out_frame": 1126,
+   "dissolve_in_s": 0.4,
+   "dissolve_out_s": 0.4
+  },
+  {
+   "layer": 4,
+   "scene": "NetExpectancy",
+   "ref_in_s": 38.6,
+   "in_s": 37.532,
+   "out_s": 42.397,
+   "in_frame": 1126,
+   "out_frame": 1272,
+   "dissolve_in_s": 0.4,
+   "dissolve_out_s": 0.25
+  },
+  {
+   "layer": 5,
+   "scene": "Special",
+   "ref_in_s": 42.6,
+   "in_s": 41.797,
+   "out_s": 53.163,
+   "in_frame": 1254,
+   "out_frame": 1595,
+   "dissolve_in_s": 0.01,
+   "dissolve_out_s": 0.45
+  },
+  {
+   "layer": 6,
+   "scene": "Verdict",
+   "ref_in_s": 53.4,
+   "in_s": 53.163,
+   "out_s": 61.27,
+   "in_frame": 1595,
+   "out_frame": 1838,
+   "dissolve_in_s": 0.45,
+   "dissolve_out_s": 0.5
+  },
+  {
+   "layer": 7,
+   "scene": "EndCard",
+   "ref_in_s": 61.0,
+   "in_s": 61.27,
+   "out_s": 67.607,
+   "in_frame": 1838,
+   "out_frame": 2028,
+   "dissolve_in_s": 0.5,
+   "dissolve_out_s": 0.01
+  }
+ ],
+ "keyframes": [
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 0.3,
+   "final_s": 0.3,
+   "frame": 9,
+   "kind": "schedule",
+   "source": "scenes.py:215",
+   "code": "ws.schedule(0, 17, K(0.30), K(1.15))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 0.33,
+   "final_s": 0.33,
+   "frame": 10,
+   "kind": "level",
+   "source": "scenes.py:222",
+   "code": "y_pdh = ch.level(cv, wv, 100, LEVEL, now, K(0.33), 0.95 * old_line, wipe=0.55)"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 0.33,
+   "final_s": 0.33,
+   "frame": 10,
+   "kind": "rise",
+   "source": "scenes.py:366",
+   "code": "a, dy = rise(now, K(0.33))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 0.55,
+   "final_s": 0.55,
+   "frame": 16,
+   "kind": "rise",
+   "source": "scenes.py:224",
+   "code": "a, dy = rise(now, K(0.55))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 0.7,
+   "final_s": 0.7,
+   "frame": 21,
+   "kind": "level",
+   "source": "scenes.py:223",
+   "code": "y_pdl = ch.level(cv, wv, 0, LEVEL, now, K(0.70), 0.95 * a_wide, wipe=0.6)"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 1.15,
+   "final_s": 1.15,
+   "frame": 34,
+   "kind": "schedule",
+   "source": "scenes.py:215",
+   "code": "ws.schedule(0, 17, K(0.30), K(1.15))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 1.36,
+   "final_s": 1.36,
+   "frame": 41,
+   "kind": "schedule",
+   "source": "scenes.py:216",
+   "code": "ws.schedule(18, 31, K(1.36), K(2.85))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 1.4,
+   "final_s": 1.4,
+   "frame": 42,
+   "kind": "rise",
+   "source": "scenes.py:248",
+   "code": "a, dy = rise(now, K(1.40))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 1.6,
+   "final_s": 1.6,
+   "frame": 48,
+   "kind": "keyframe",
+   "source": "scenes.py:184",
+   "code": "(K(1.6), v_early),"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 2.4,
+   "final_s": 2.4,
+   "frame": 72,
+   "kind": "keyframe",
+   "source": "scenes.py:185",
+   "code": "(K(2.4), v_full),"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 2.67,
+   "final_s": 3.272,
+   "frame": 98,
+   "kind": "rise",
+   "source": "scenes.py:379",
+   "code": "a, dy = rise(now, K(2.67))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 2.85,
+   "final_s": 3.452,
+   "frame": 104,
+   "kind": "schedule",
+   "source": "scenes.py:216",
+   "code": "ws.schedule(18, 31, K(1.36), K(2.85))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 2.9,
+   "final_s": 3.502,
+   "frame": 105,
+   "kind": "schedule",
+   "source": "scenes.py:217",
+   "code": "ws.schedule(32, 46, K(2.90), K(3.70))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 3.7,
+   "final_s": 4.302,
+   "frame": 129,
+   "kind": "schedule",
+   "source": "scenes.py:217",
+   "code": "ws.schedule(32, 46, K(2.90), K(3.70))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 3.76,
+   "final_s": 4.362,
+   "frame": 131,
+   "kind": "schedule",
+   "source": "scenes.py:218",
+   "code": "ws.schedule(47, 53, K(3.76), K(4.05))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 3.95,
+   "final_s": 4.552,
+   "frame": 137,
+   "kind": "ramp",
+   "source": "scenes.py:365",
+   "code": "out = 1 - ease_in_out(ramp(now, K(3.95), 0.4))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 4.05,
+   "final_s": 4.652,
+   "frame": 140,
+   "kind": "keyframe",
+   "source": "scenes.py:186",
+   "code": "(K(4.05), v_full),"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 4.05,
+   "final_s": 4.652,
+   "frame": 140,
+   "kind": "schedule",
+   "source": "scenes.py:218",
+   "code": "ws.schedule(47, 53, K(3.76), K(4.05))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 4.4,
+   "final_s": 5.002,
+   "frame": 150,
+   "kind": "schedule",
+   "source": "scenes.py:219",
+   "code": "ws.schedule(54, 62, K(4.40), K(4.95))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 4.45,
+   "final_s": 5.052,
+   "frame": 152,
+   "kind": "keyframe",
+   "source": "scenes.py:187",
+   "code": "(K(4.45), v_push),"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 4.6,
+   "final_s": 5.202,
+   "frame": 156,
+   "kind": "level",
+   "source": "scenes.py:297",
+   "code": "y_new = ch.level(cv, cvw, 100, LEVEL, now, K(4.60), 1.0, wipe=0.6)"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 4.85,
+   "final_s": 5.452,
+   "frame": 164,
+   "kind": "keyframe",
+   "source": "scenes.py:188",
+   "code": "(K(4.85), v_late),"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 4.95,
+   "final_s": 5.552,
+   "frame": 167,
+   "kind": "schedule",
+   "source": "scenes.py:219",
+   "code": "ws.schedule(54, 62, K(4.40), K(4.95))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 4.95,
+   "final_s": 5.552,
+   "frame": 167,
+   "kind": "ramp",
+   "source": "scenes.py:220",
+   "code": "a_wide = 1 - ease_in_out(ramp(now, K(4.95), 0.45))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 4.95,
+   "final_s": 5.552,
+   "frame": 167,
+   "kind": "schedule",
+   "source": "scenes.py:292",
+   "code": "cs.schedule(0, 19, K(4.95), K(5.58))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 4.95,
+   "final_s": 5.552,
+   "frame": 167,
+   "kind": "rise",
+   "source": "scenes.py:298",
+   "code": "a, dy = rise(now, K(4.95))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 5.0,
+   "final_s": 5.602,
+   "frame": 168,
+   "kind": "keyframe",
+   "source": "scenes.py:201",
+   "code": "(K(5.0), v_in),"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 5.58,
+   "final_s": 6.182,
+   "frame": 185,
+   "kind": "schedule",
+   "source": "scenes.py:292",
+   "code": "cs.schedule(0, 19, K(4.95), K(5.58))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 5.6,
+   "final_s": 6.202,
+   "frame": 186,
+   "kind": "keyframe",
+   "source": "scenes.py:202",
+   "code": "(K(5.6), v_in),"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 5.63,
+   "final_s": 6.232,
+   "frame": 187,
+   "kind": "schedule",
+   "source": "scenes.py:293",
+   "code": "cs.schedule(SWEEP_I, SWEEP_I, K(5.63), K(5.63))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 5.67,
+   "final_s": 6.272,
+   "frame": 188,
+   "kind": "ring",
+   "source": "scenes.py:314",
+   "code": "ch.ring(cv, xs, ys - 13, now, K(5.67), WHITE, 1.0, r=5.0)"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 6.0,
+   "final_s": 6.602,
+   "frame": 198,
+   "kind": "rise",
+   "source": "scenes.py:315",
+   "code": "a, dy = rise(now, K(6.0))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 6.6,
+   "final_s": 7.202,
+   "frame": 216,
+   "kind": "keyframe",
+   "source": "scenes.py:189",
+   "code": "(K(6.6), v_exit),"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 6.6,
+   "final_s": 7.202,
+   "frame": 216,
+   "kind": "keyframe",
+   "source": "scenes.py:203",
+   "code": "(K(6.6), v_sweep),"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 6.8,
+   "final_s": 7.402,
+   "frame": 222,
+   "kind": "schedule",
+   "source": "scenes.py:294",
+   "code": "cs.schedule(21, 22, K(6.80), K(7.50))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 6.85,
+   "final_s": 7.452,
+   "frame": 224,
+   "kind": "ramp",
+   "source": "scenes.py:385",
+   "code": "p = ease_out(ramp(now, K(6.85), 1.45))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 6.85,
+   "final_s": 7.452,
+   "frame": 224,
+   "kind": "fade_in",
+   "source": "scenes.py:386",
+   "code": "a = fade_in(now, K(6.85), 0.15)"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 6.9,
+   "final_s": 7.502,
+   "frame": 225,
+   "kind": "ramp",
+   "source": "scenes.py:221",
+   "code": "old_line = 1 - ease_in_out(ramp(now, K(6.9), 0.6))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 7.0,
+   "final_s": 7.602,
+   "frame": 228,
+   "kind": "keyframe",
+   "source": "scenes.py:383",
+   "code": "if now >= K(7.0):"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 7.5,
+   "final_s": 8.102,
+   "frame": 243,
+   "kind": "schedule",
+   "source": "scenes.py:294",
+   "code": "cs.schedule(21, 22, K(6.80), K(7.50))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 8.67,
+   "final_s": 9.272,
+   "frame": 278,
+   "kind": "rise",
+   "source": "scenes.py:388",
+   "code": "a, dy = rise(now, K(8.67))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 9.0,
+   "final_s": 9.602,
+   "frame": 288,
+   "kind": "keyframe",
+   "source": "scenes.py:204",
+   "code": "(K(9.0), v_sweep),"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 9.33,
+   "final_s": 10.22,
+   "frame": 307,
+   "kind": "schedule",
+   "source": "scenes.py:295",
+   "code": "cs.schedule(RECLAIM_I, RECLAIM_I, K(9.33), K(9.33))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 9.33,
+   "final_s": 10.22,
+   "frame": 307,
+   "kind": "keyframe",
+   "source": "scenes.py:328",
+   "code": "if now >= K(9.33):"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 9.33,
+   "final_s": 10.22,
+   "frame": 307,
+   "kind": "ramp",
+   "source": "scenes.py:329",
+   "code": "g = ease_out(ramp(now, K(9.33), 0.5))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 9.45,
+   "final_s": 10.34,
+   "frame": 310,
+   "kind": "rise",
+   "source": "scenes.py:339",
+   "code": "a, dy = rise(now, K(9.45))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 9.5,
+   "final_s": 10.39,
+   "frame": 312,
+   "kind": "schedule",
+   "source": "scenes.py:296",
+   "code": "cs.schedule(24, 34, K(9.50), K(10.90))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 9.7,
+   "final_s": 10.59,
+   "frame": 318,
+   "kind": "keyframe",
+   "source": "scenes.py:205",
+   "code": "(K(9.7), v_pan),"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 10.33,
+   "final_s": 11.22,
+   "frame": 337,
+   "kind": "rise",
+   "source": "scenes.py:392",
+   "code": "a, dy = rise(now, K(10.33))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 10.4,
+   "final_s": 11.29,
+   "frame": 339,
+   "kind": "rise",
+   "source": "scenes.py:351",
+   "code": "a, dy = rise(now, K(10.40))"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 10.9,
+   "final_s": 11.79,
+   "frame": 354,
+   "kind": "keyframe",
+   "source": "scenes.py:206",
+   "code": "(K(10.9), v_end),"
+  },
+  {
+   "scene": "Opening",
+   "layer": 0,
+   "ref_s": 10.9,
+   "final_s": 11.79,
+   "frame": 354,
+   "kind": "schedule",
+   "source": "scenes.py:296",
+   "code": "cs.schedule(24, 34, K(9.50), K(10.90))"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 11.67,
+   "final_s": 12.56,
+   "frame": 377,
+   "kind": "fade_in",
+   "source": "scenes2.py:205",
+   "code": "a = fade_in(now, K(t0), 0.25)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 11.67,
+   "final_s": 12.56,
+   "frame": 377,
+   "kind": "schedule",
+   "source": "scenes2.py:209",
+   "code": "s.schedule(0, len(bars) - 1, K(t0), K(t0) + 0.5)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 11.67,
+   "final_s": 12.56,
+   "frame": 377,
+   "kind": "rise",
+   "source": "scenes2.py:226",
+   "code": "a2, dy = rise(now, K(t0) + 0.3)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 12.0,
+   "final_s": 12.89,
+   "frame": 387,
+   "kind": "fade_in",
+   "source": "scenes2.py:205",
+   "code": "a = fade_in(now, K(t0), 0.25)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 12.0,
+   "final_s": 12.89,
+   "frame": 387,
+   "kind": "schedule",
+   "source": "scenes2.py:209",
+   "code": "s.schedule(0, len(bars) - 1, K(t0), K(t0) + 0.5)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 12.0,
+   "final_s": 12.89,
+   "frame": 387,
+   "kind": "rise",
+   "source": "scenes2.py:226",
+   "code": "a2, dy = rise(now, K(t0) + 0.3)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 12.4,
+   "final_s": 13.29,
+   "frame": 399,
+   "kind": "fade_in",
+   "source": "scenes2.py:205",
+   "code": "a = fade_in(now, K(t0), 0.25)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 12.4,
+   "final_s": 13.29,
+   "frame": 399,
+   "kind": "schedule",
+   "source": "scenes2.py:209",
+   "code": "s.schedule(0, len(bars) - 1, K(t0), K(t0) + 0.5)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 12.4,
+   "final_s": 13.29,
+   "frame": 399,
+   "kind": "rise",
+   "source": "scenes2.py:226",
+   "code": "a2, dy = rise(now, K(t0) + 0.3)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 12.95,
+   "final_s": 13.84,
+   "frame": 415,
+   "kind": "keyframe",
+   "source": "scenes2.py:250",
+   "code": "if now >= K(12.95):"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 12.95,
+   "final_s": 13.84,
+   "frame": 415,
+   "kind": "ramp",
+   "source": "scenes2.py:251",
+   "code": "p = ease_out(ramp(now, K(12.95), 1.05))"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 12.95,
+   "final_s": 13.84,
+   "frame": 415,
+   "kind": "fade_in",
+   "source": "scenes2.py:259",
+   "code": "fade_in(now, K(12.95), 0.35),"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 13.0,
+   "final_s": 13.89,
+   "frame": 417,
+   "kind": "fade_in",
+   "source": "scenes2.py:205",
+   "code": "a = fade_in(now, K(t0), 0.25)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 13.0,
+   "final_s": 13.89,
+   "frame": 417,
+   "kind": "schedule",
+   "source": "scenes2.py:209",
+   "code": "s.schedule(0, len(bars) - 1, K(t0), K(t0) + 0.5)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 13.0,
+   "final_s": 13.89,
+   "frame": 417,
+   "kind": "rise",
+   "source": "scenes2.py:226",
+   "code": "a2, dy = rise(now, K(t0) + 0.3)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 13.4,
+   "final_s": 14.29,
+   "frame": 429,
+   "kind": "fade_in",
+   "source": "scenes2.py:205",
+   "code": "a = fade_in(now, K(t0), 0.25)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 13.4,
+   "final_s": 14.29,
+   "frame": 429,
+   "kind": "schedule",
+   "source": "scenes2.py:209",
+   "code": "s.schedule(0, len(bars) - 1, K(t0), K(t0) + 0.5)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 13.4,
+   "final_s": 14.29,
+   "frame": 429,
+   "kind": "rise",
+   "source": "scenes2.py:226",
+   "code": "a2, dy = rise(now, K(t0) + 0.3)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 14.0,
+   "final_s": 14.89,
+   "frame": 447,
+   "kind": "fade_in",
+   "source": "scenes2.py:205",
+   "code": "a = fade_in(now, K(t0), 0.25)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 14.0,
+   "final_s": 14.89,
+   "frame": 447,
+   "kind": "schedule",
+   "source": "scenes2.py:209",
+   "code": "s.schedule(0, len(bars) - 1, K(t0), K(t0) + 0.5)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 14.0,
+   "final_s": 14.89,
+   "frame": 447,
+   "kind": "rise",
+   "source": "scenes2.py:226",
+   "code": "a2, dy = rise(now, K(t0) + 0.3)"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 14.3,
+   "final_s": 15.19,
+   "frame": 456,
+   "kind": "rise",
+   "source": "scenes2.py:262",
+   "code": "a, dy = rise(now, K(14.3))"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 15.0,
+   "final_s": 15.89,
+   "frame": 477,
+   "kind": "rise",
+   "source": "scenes2.py:283",
+   "code": "a, dy = rise(now, K(15.0))"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 15.5,
+   "final_s": 16.714,
+   "frame": 501,
+   "kind": "rise",
+   "source": "scenes2.py:265",
+   "code": "a, dy = rise(now, K(15.5))"
+  },
+  {
+   "scene": "YearGrid",
+   "layer": 1,
+   "ref_s": 15.5,
+   "final_s": 16.714,
+   "frame": 501,
+   "kind": "ramp",
+   "source": "scenes2.py:267",
+   "code": "[(253, 160), (253, 160 + 76 * ease_out(ramp(now, K(15.5), 0.4)))],"
+  },
+  {
+   "scene": "TradeIt",
+   "layer": 2,
+   "ref_s": 20.5,
+   "final_s": 18.614,
+   "frame": 558,
+   "kind": "keyframe",
+   "source": "scenes2.py:90",
+   "code": "[(\"WHAT HAPPENS\", T(20.5)), (\"WHEN YOU TRADE IT?\", T(21.0))],"
+  },
+  {
+   "scene": "TradeIt",
+   "layer": 2,
+   "ref_s": 21.0,
+   "final_s": 19.114,
+   "frame": 573,
+   "kind": "keyframe",
+   "source": "scenes2.py:90",
+   "code": "[(\"WHAT HAPPENS\", T(20.5)), (\"WHEN YOU TRADE IT?\", T(21.0))],"
+  },
+  {
+   "scene": "TradeIt",
+   "layer": 2,
+   "ref_s": 21.0,
+   "final_s": 19.114,
+   "frame": 573,
+   "kind": "ramp",
+   "source": "scenes2.py:98",
+   "code": "g = 1.0 if settled else ease_in_out(ramp(now, K(21.0), K(21.45) - K(21.0)))"
+  },
+  {
+   "scene": "TradeIt",
+   "layer": 2,
+   "ref_s": 21.1,
+   "final_s": 19.214,
+   "frame": 576,
+   "kind": "rise",
+   "source": "scenes2.py:95",
+   "code": "a, dy = rise(now, T(21.1))"
+  },
+  {
+   "scene": "TradeIt",
+   "layer": 2,
+   "ref_s": 21.45,
+   "final_s": 19.564,
+   "frame": 587,
+   "kind": "ramp",
+   "source": "scenes2.py:98",
+   "code": "g = 1.0 if settled else ease_in_out(ramp(now, K(21.0), K(21.45) - K(21.0)))"
+  },
+  {
+   "scene": "TradeIt",
+   "layer": 2,
+   "ref_s": 22.0,
+   "final_s": 20.114,
+   "frame": 603,
+   "kind": "ramp",
+   "source": "scenes2.py:115",
+   "code": "p = 1.0 if settled else ease_in_out(ramp(now, K(22.0), K(23.5) - K(22.0)))"
+  },
+  {
+   "scene": "TradeIt",
+   "layer": 2,
+   "ref_s": 23.5,
+   "final_s": 21.614,
+   "frame": 648,
+   "kind": "ramp",
+   "source": "scenes2.py:115",
+   "code": "p = 1.0 if settled else ease_in_out(ramp(now, K(22.0), K(23.5) - K(22.0)))"
+  },
+  {
+   "scene": "TradeIt",
+   "layer": 2,
+   "ref_s": 24.85,
+   "final_s": 22.964,
+   "frame": 689,
+   "kind": "rise",
+   "source": "scenes2.py:127",
+   "code": "a, dy = rise(now, T(t0 - 0.15))"
+  },
+  {
+   "scene": "TradeIt",
+   "layer": 2,
+   "ref_s": 25.0,
+   "final_s": 23.666,
+   "frame": 710,
+   "kind": "ramp",
+   "source": "scenes2.py:143",
+   "code": "gb = 1.0 if settled else ease_out(ramp(now, K(t0), 0.55))"
+  },
+  {
+   "scene": "TradeIt",
+   "layer": 2,
+   "ref_s": 28.85,
+   "final_s": 27.516,
+   "frame": 825,
+   "kind": "rise",
+   "source": "scenes2.py:127",
+   "code": "a, dy = rise(now, T(t0 - 0.15))"
+  },
+  {
+   "scene": "TradeIt",
+   "layer": 2,
+   "ref_s": 29.0,
+   "final_s": 27.666,
+   "frame": 830,
+   "kind": "ramp",
+   "source": "scenes2.py:143",
+   "code": "gb = 1.0 if settled else ease_out(ramp(now, K(t0), 0.55))"
+  },
+  {
+   "scene": "TradeIt",
+   "layer": 2,
+   "ref_s": 29.85,
+   "final_s": 28.516,
+   "frame": 855,
+   "kind": "rise",
+   "source": "scenes2.py:127",
+   "code": "a, dy = rise(now, T(t0 - 0.15))"
+  },
+  {
+   "scene": "TradeIt",
+   "layer": 2,
+   "ref_s": 30.0,
+   "final_s": 28.666,
+   "frame": 860,
+   "kind": "ramp",
+   "source": "scenes2.py:143",
+   "code": "gb = 1.0 if settled else ease_out(ramp(now, K(t0), 0.55))"
+  },
+  {
+   "scene": "CoinFlip",
+   "layer": 3,
+   "ref_s": 33.3,
+   "final_s": 32.064,
+   "frame": 962,
+   "kind": "rise",
+   "source": "scenes2.py:313",
+   "code": "a, dy = rise(now, K(33.3))"
+  },
+  {
+   "scene": "CoinFlip",
+   "layer": 3,
+   "ref_s": 33.6,
+   "final_s": 32.364,
+   "frame": 971,
+   "kind": "fade_in",
+   "source": "scenes2.py:342",
+   "code": "a2 = fade_in(now, K(33.6), 0.3)"
+  },
+  {
+   "scene": "CoinFlip",
+   "layer": 3,
+   "ref_s": 33.7,
+   "final_s": 32.464,
+   "frame": 974,
+   "kind": "ramp",
+   "source": "scenes2.py:357",
+   "code": "u = ramp(now, K(33.7), K(35.1) - K(33.7))"
+  },
+  {
+   "scene": "CoinFlip",
+   "layer": 3,
+   "ref_s": 35.1,
+   "final_s": 34.032,
+   "frame": 1021,
+   "kind": "ramp",
+   "source": "scenes2.py:357",
+   "code": "u = ramp(now, K(33.7), K(35.1) - K(33.7))"
+  },
+  {
+   "scene": "CoinFlip",
+   "layer": 3,
+   "ref_s": 35.5,
+   "final_s": 34.432,
+   "frame": 1033,
+   "kind": "rise",
+   "source": "scenes2.py:361",
+   "code": "a3, dy3 = rise(now, K(35.5))"
+  },
+  {
+   "scene": "CoinFlip",
+   "layer": 3,
+   "ref_s": 36.6,
+   "final_s": 35.532,
+   "frame": 1066,
+   "kind": "fade_in",
+   "source": "scenes2.py:373",
+   "code": "a4 = fade_in(now, K(36.6), 0.45)"
+  },
+  {
+   "scene": "CoinFlip",
+   "layer": 3,
+   "ref_s": 37.4,
+   "final_s": 36.332,
+   "frame": 1090,
+   "kind": "rise",
+   "source": "scenes2.py:384",
+   "code": "a5, dy5 = rise(now, K(37.4))"
+  },
+  {
+   "scene": "NetExpectancy",
+   "layer": 4,
+   "ref_s": 39.5,
+   "final_s": 38.432,
+   "frame": 1153,
+   "kind": "rise",
+   "source": "scenes2.py:396",
+   "code": "a, dy = rise(now, K(39.5))"
+  },
+  {
+   "scene": "NetExpectancy",
+   "layer": 4,
+   "ref_s": 40.0,
+   "final_s": 38.932,
+   "frame": 1168,
+   "kind": "rise",
+   "source": "scenes2.py:423",
+   "code": "a, dy = rise(now, K(t0))"
+  },
+  {
+   "scene": "NetExpectancy",
+   "layer": 4,
+   "ref_s": 40.5,
+   "final_s": 39.432,
+   "frame": 1183,
+   "kind": "rise",
+   "source": "scenes2.py:423",
+   "code": "a, dy = rise(now, K(t0))"
+  },
+  {
+   "scene": "NetExpectancy",
+   "layer": 4,
+   "ref_s": 41.0,
+   "final_s": 39.932,
+   "frame": 1198,
+   "kind": "rise",
+   "source": "scenes2.py:423",
+   "code": "a, dy = rise(now, K(t0))"
+  },
+  {
+   "scene": "NetExpectancy",
+   "layer": 4,
+   "ref_s": 41.5,
+   "final_s": 40.432,
+   "frame": 1213,
+   "kind": "rise",
+   "source": "scenes2.py:433",
+   "code": "a, dy = rise(now, K(41.5))"
+  },
+  {
+   "scene": "NetExpectancy",
+   "layer": 4,
+   "ref_s": 42.45,
+   "final_s": 41.382,
+   "frame": 1241,
+   "kind": "ramp",
+   "source": "scenes2.py:394",
+   "code": "out = 1 - ease_in_out(ramp(now, K(42.45), K(43.4) - K(42.45)))"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 42.45,
+   "final_s": 41.382,
+   "frame": 1241,
+   "kind": "ramp",
+   "source": "scenes2.py:513",
+   "code": "g = ease_in_out(ramp(now, K(42.45), K(43.5) - K(42.45)))"
+  },
+  {
+   "scene": "NetExpectancy",
+   "layer": 4,
+   "ref_s": 43.4,
+   "final_s": 42.597,
+   "frame": 1278,
+   "kind": "ramp",
+   "source": "scenes2.py:394",
+   "code": "out = 1 - ease_in_out(ramp(now, K(42.45), K(43.4) - K(42.45)))"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 43.5,
+   "final_s": 42.697,
+   "frame": 1281,
+   "kind": "ramp",
+   "source": "scenes2.py:513",
+   "code": "g = ease_in_out(ramp(now, K(42.45), K(43.5) - K(42.45)))"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 43.5,
+   "final_s": 42.697,
+   "frame": 1281,
+   "kind": "keyframe",
+   "source": "scenes2.py:529",
+   "code": "background_chart(cv, now, K(43.5), K(53.4), 0.22 * g)"
+  },
+  {
+   "scene": "Verdict",
+   "layer": 6,
+   "ref_s": 43.5,
+   "final_s": 42.697,
+   "frame": 1281,
+   "kind": "keyframe",
+   "source": "scenes2.py:630",
+   "code": "background_chart(cv, now, K(43.5), K(61.0), 0.20)"
+  },
+  {
+   "scene": "EndCard",
+   "layer": 7,
+   "ref_s": 43.5,
+   "final_s": 42.697,
+   "frame": 1281,
+   "kind": "keyframe",
+   "source": "scenes2.py:707",
+   "code": "background_chart(cv, now, K(43.5), K(61.0) + 6.0, 0.16)"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 44.5,
+   "final_s": 43.697,
+   "frame": 1311,
+   "kind": "keyframe",
+   "source": "scenes2.py:532",
+   "code": "cv, [(\"ARE PDH & PDL\", K(44.5)), (\"ACTUALLY SPECIAL?\", K(45.0))], now, size"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 45.0,
+   "final_s": 44.197,
+   "frame": 1326,
+   "kind": "keyframe",
+   "source": "scenes2.py:532",
+   "code": "cv, [(\"ARE PDH & PDL\", K(44.5)), (\"ACTUALLY SPECIAL?\", K(45.0))], now, size"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 47.0,
+   "final_s": 46.197,
+   "frame": 1386,
+   "kind": "rise",
+   "source": "scenes2.py:539",
+   "code": "a, dy = rise(now, K(t0))"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 47.0,
+   "final_s": 46.197,
+   "frame": 1386,
+   "kind": "level",
+   "source": "scenes2.py:562",
+   "code": "y = ch.level(cv, v, 100, lvl_col, now, K(t0), 0.95, wipe=0.5)"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 47.0,
+   "final_s": 46.197,
+   "frame": 1386,
+   "kind": "schedule",
+   "source": "scenes2.py:575",
+   "code": "s.schedule(0, len(bars) - 1, K(t0) + 0.1, K(t0) + 1.0)"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 48.0,
+   "final_s": 47.273,
+   "frame": 1418,
+   "kind": "rise",
+   "source": "scenes2.py:539",
+   "code": "a, dy = rise(now, K(t0))"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 48.0,
+   "final_s": 47.273,
+   "frame": 1418,
+   "kind": "level",
+   "source": "scenes2.py:562",
+   "code": "y = ch.level(cv, v, 100, lvl_col, now, K(t0), 0.95, wipe=0.5)"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 48.0,
+   "final_s": 47.273,
+   "frame": 1418,
+   "kind": "schedule",
+   "source": "scenes2.py:575",
+   "code": "s.schedule(0, len(bars) - 1, K(t0) + 0.1, K(t0) + 1.0)"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 49.5,
+   "final_s": 48.773,
+   "frame": 1463,
+   "kind": "rise",
+   "source": "scenes2.py:590",
+   "code": "a, dy = rise(now, K(49.5))"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 51.0,
+   "final_s": 50.288,
+   "frame": 1509,
+   "kind": "rise",
+   "source": "scenes2.py:612",
+   "code": "a, dy = rise(now, K(51.0))"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 51.5,
+   "final_s": 50.788,
+   "frame": 1524,
+   "kind": "rise",
+   "source": "scenes2.py:614",
+   "code": "a, dy = rise(now, K(51.5))"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 52.0,
+   "final_s": 51.288,
+   "frame": 1539,
+   "kind": "rise",
+   "source": "scenes2.py:616",
+   "code": "a, dy = rise(now, K(52.0))"
+  },
+  {
+   "scene": "Special",
+   "layer": 5,
+   "ref_s": 53.4,
+   "final_s": 53.163,
+   "frame": 1595,
+   "kind": "keyframe",
+   "source": "scenes2.py:529",
+   "code": "background_chart(cv, now, K(43.5), K(53.4), 0.22 * g)"
+  },
+  {
+   "scene": "Verdict",
+   "layer": 6,
+   "ref_s": 53.9,
+   "final_s": 53.663,
+   "frame": 1610,
+   "kind": "rise",
+   "source": "scenes2.py:631",
+   "code": "a, dy = rise(now, K(53.9))"
+  },
+  {
+   "scene": "Verdict",
+   "layer": 6,
+   "ref_s": 55.5,
+   "final_s": 55.263,
+   "frame": 1658,
+   "kind": "rise",
+   "source": "scenes2.py:646",
+   "code": "a, dy = rise(now, K(55.5))"
+  },
+  {
+   "scene": "Verdict",
+   "layer": 6,
+   "ref_s": 56.0,
+   "final_s": 55.763,
+   "frame": 1673,
+   "kind": "rise",
+   "source": "scenes2.py:648",
+   "code": "a, dy = rise(now, K(56.0))"
+  },
+  {
+   "scene": "Verdict",
+   "layer": 6,
+   "ref_s": 56.5,
+   "final_s": 56.567,
+   "frame": 1697,
+   "kind": "rise",
+   "source": "scenes2.py:654",
+   "code": "a, dy = rise(now, K(56.5))"
+  },
+  {
+   "scene": "Verdict",
+   "layer": 6,
+   "ref_s": 57.5,
+   "final_s": 57.567,
+   "frame": 1727,
+   "kind": "rise",
+   "source": "scenes2.py:650",
+   "code": "a, dy = rise(now, K(57.5))"
+  },
+  {
+   "scene": "Verdict",
+   "layer": 6,
+   "ref_s": 58.0,
+   "final_s": 58.098,
+   "frame": 1743,
+   "kind": "rise",
+   "source": "scenes2.py:652",
+   "code": "a, dy = rise(now, K(58.0))"
+  },
+  {
+   "scene": "Verdict",
+   "layer": 6,
+   "ref_s": 59.0,
+   "final_s": 59.27,
+   "frame": 1778,
+   "kind": "rise",
+   "source": "scenes2.py:675",
+   "code": "a, dy = rise(now, K(59.0))"
+  },
+  {
+   "scene": "Verdict",
+   "layer": 6,
+   "ref_s": 59.5,
+   "final_s": 59.77,
+   "frame": 1793,
+   "kind": "rise",
+   "source": "scenes2.py:679",
+   "code": "a, dy = rise(now, K(59.5))"
+  },
+  {
+   "scene": "Verdict",
+   "layer": 6,
+   "ref_s": 60.0,
+   "final_s": 60.27,
+   "frame": 1808,
+   "kind": "rise",
+   "source": "scenes2.py:681",
+   "code": "a, dy = rise(now, K(60.0))"
+  },
+  {
+   "scene": "Verdict",
+   "layer": 6,
+   "ref_s": 61.0,
+   "final_s": 61.27,
+   "frame": 1838,
+   "kind": "keyframe",
+   "source": "scenes2.py:630",
+   "code": "background_chart(cv, now, K(43.5), K(61.0), 0.20)"
+  },
+  {
+   "scene": "EndCard",
+   "layer": 7,
+   "ref_s": 61.0,
+   "final_s": 61.27,
+   "frame": 1838,
+   "kind": "keyframe",
+   "source": "scenes2.py:707",
+   "code": "background_chart(cv, now, K(43.5), K(61.0) + 6.0, 0.16)"
+  },
+  {
+   "scene": "EndCard",
+   "layer": 7,
+   "ref_s": 61.0,
+   "final_s": 61.27,
+   "frame": 1838,
+   "kind": "keyframe",
+   "source": "scenes2.py:708",
+   "code": "t0 = K(61.0)"
+  }
+ ],
+ "captions": [
+  {
+   "cue": "c01",
+   "start_frame": 10,
+   "end_frame": 94,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "It might be the most convincing setup in gold trading,"
+  },
+  {
+   "cue": "c02",
+   "start_frame": 98,
+   "end_frame": 140,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "and it may not have an edge at all."
+  },
+  {
+   "cue": "c03",
+   "start_frame": 154,
+   "end_frame": 220,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "When gold sweeps yesterday's high or low,"
+  },
+  {
+   "cue": "c04",
+   "start_frame": 230,
+   "end_frame": 297,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "**92.1 percent** of those sweeps"
+  },
+  {
+   "cue": "c05",
+   "start_frame": 301,
+   "end_frame": 346,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "end up back inside the range."
+  },
+  {
+   "cue": "c06",
+   "start_frame": 370,
+   "end_frame": 412,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "And at least one side is swept"
+  },
+  {
+   "cue": "c07",
+   "start_frame": 425,
+   "end_frame": 486,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "on **85 percent** of trading days."
+  },
+  {
+   "cue": "c08",
+   "start_frame": 489,
+   "end_frame": 530,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "That looks like a serious edge."
+  },
+  {
+   "cue": "c10",
+   "start_frame": 561,
+   "end_frame": 602,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "**QuantLab** put it to the test"
+  },
+  {
+   "cue": "c11",
+   "start_frame": 612,
+   "end_frame": 703,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "across **1,694** trading days of gold."
+  },
+  {
+   "cue": "c12",
+   "start_frame": 707,
+   "end_frame": 738,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "First, the reversal"
+  },
+  {
+   "cue": "c13",
+   "start_frame": 751,
+   "end_frame": 816,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "once price reclaimed yesterday's range."
+  },
+  {
+   "cue": "c14",
+   "start_frame": 826,
+   "end_frame": 849,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Then, the breakout."
+  },
+  {
+   "cue": "c15",
+   "start_frame": 859,
+   "end_frame": 943,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "And finally, the reversal with extra confirmation."
+  },
+  {
+   "cue": "c16",
+   "start_frame": 947,
+   "end_frame": 963,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "The result?"
+  },
+  {
+   "cue": "c17",
+   "start_frame": 973,
+   "end_frame": 1002,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "After the reclaim,"
+  },
+  {
+   "cue": "c18",
+   "start_frame": 1006,
+   "end_frame": 1053,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "the next move was a coin flip."
+  },
+  {
+   "cue": "c19",
+   "start_frame": 1073,
+   "end_frame": 1127,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "**49** to **51 percent**."
+  },
+  {
+   "cue": "c20",
+   "start_frame": 1136,
+   "end_frame": 1163,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "And after costs,"
+  },
+  {
+   "cue": "c21",
+   "start_frame": 1171,
+   "end_frame": 1247,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "all three strategies had negative expectancy."
+  },
+  {
+   "cue": "c22",
+   "start_frame": 1251,
+   "end_frame": 1300,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Then they asked a sharper question."
+  },
+  {
+   "cue": "c23",
+   "start_frame": 1308,
+   "end_frame": 1386,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Are yesterday's highs and lows actually special?"
+  },
+  {
+   "cue": "c24",
+   "start_frame": 1389,
+   "end_frame": 1461,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "They compared them with similar levels on gold,"
+  },
+  {
+   "cue": "c25",
+   "start_frame": 1465,
+   "end_frame": 1508,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "and none of the strategies showed"
+  },
+  {
+   "cue": "c26",
+   "start_frame": 1514,
+   "end_frame": 1590,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "a significant advantage over the control group."
+  },
+  {
+   "cue": "c27",
+   "start_frame": 1594,
+   "end_frame": 1612,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "So yes,"
+  },
+  {
+   "cue": "c28",
+   "start_frame": 1620,
+   "end_frame": 1688,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "gold does return inside yesterday's range"
+  },
+  {
+   "cue": "c29",
+   "start_frame": 1692,
+   "end_frame": 1730,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "surprisingly often."
+  },
+  {
+   "cue": "c30",
+   "start_frame": 1734,
+   "end_frame": 1768,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "But a high reclaim rate"
+  },
+  {
+   "cue": "c31",
+   "start_frame": 1771,
+   "end_frame": 1852,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "doesn't automatically mean a profitable strategy."
+  },
+  {
+   "cue": "c33",
+   "start_frame": 1867,
+   "end_frame": 1965,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Research by **QuantLab**. Not independently verified by Aurum."
+  }
+ ]
+}

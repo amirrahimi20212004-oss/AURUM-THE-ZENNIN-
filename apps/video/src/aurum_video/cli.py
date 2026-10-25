@@ -171,7 +171,9 @@ def main(argv: list[str] | None = None) -> int:
         "--variant", default="standard", choices=["short", "standard", "long"]
     )
     b.add_argument(
-        "--narration", default="auto", choices=["auto", "say", "espeak-ng", "none"]
+        "--narration",
+        default="auto",
+        choices=["auto", "festival", "espeak-ng", "say", "none"],
     )
     b.add_argument("--workers", type=int, default=2)
     b.add_argument("--ss", type=int, default=2, help="supersampling factor")
@@ -198,7 +200,9 @@ def main(argv: list[str] | None = None) -> int:
             "--variant", default="standard", choices=["short", "standard", "long"]
         )
         e.add_argument(
-            "--narration", default="auto", choices=["auto", "say", "espeak-ng", "none"]
+            "--narration",
+            default="auto",
+            choices=["auto", "festival", "espeak-ng", "say", "none"],
         )
         e.set_defaults(func=cmd_queue)
     w = sub.add_parser(

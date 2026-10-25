@@ -1,0 +1,11 @@
+shot,name,ref_start_s,ref_end_s,final_start_s,final_end_s,final_start_frame,final_end_frame,kept,aurum_changes,transition_out
+S01,Wide setup,0.0,4.2,0.0,4.802,0,144,yes,Aurum header; headline reworded ('IT LOOKS CONVINCING.' / 'BUT IS IT AN EDGE?'); levels in Aurum green; illustrative candles,camera reframe (push-in and pan) into S02
+S02,Sweep close-up and reclaim,4.2,11.3,4.802,12.19,144,366,yes,same layout and timing; illustrative candles; Aurum palette,dissolve through dark into S03
+S03,Yearly grid,11.3,20.4,12.19,18.514,366,555,yes,panel labels 'EX. 01-06' instead of years (paths are illustrative); headline 'LOOKS LIKE AN EDGE…'; promotional box removed,dissolve into S04
+S04,Trade it: three models,20.4,33.0,18.514,31.764,555,953,yes,headline 'WHAT HAPPENS / WHEN YOU TRADE IT?',dissolve into S05
+S05,Coin flip,33.0,38.6,31.764,37.532,953,1126,yes,label 'A COIN FLIP'; marker wobbles before settling,dissolve into S06
+S06,Net expectancy,38.6,42.6,37.532,41.797,1126,1254,yes,same figures and layout,chart push-in into S07
+S07,Are PDH and PDL special?,42.6,53.4,41.797,53.163,1254,1595,yes,"same question, panels and result",dissolve into S08
+S08,Verdict stack,53.4,61.0,53.163,61.27,1595,1838,yes,'EDGE? NOT FOUND.' instead of 'NO.' (no significant advantage is an absence of evidence),fade
+S09,Promotional outro (removed),61.0,63.8,61.27,66.607,1838,1998,no,removed: promotional outro; replaced by Aurum end card with attribution,cut
+S10,Platform end card (removed),63.8,67.87,61.27,66.607,1838,1998,no,removed: platform end card,-

@@ -81,10 +81,12 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e ".[de
 git fetch origin claude/eager-tesla-90orqs   # P812's evidence commit must be present locally
 ```
 
-For narration, macOS's built-in `say` is used automatically. It's free and
-offline. On Linux, `apt install espeak-ng` gives a robotic but working voice.
-With neither, videos are narration-free and the burned-in subtitles carry the
-script. Music and effects are synthesised by `audio.py`, so no third-party
+For narration, `auto` uses festival's CMU ARCTIC `slt` voice (EST/BSD
+licence, any purpose; `apt install festival festvox-us-slt-hts`, or `brew
+install festival` plus the voice), then `espeak-ng`. macOS `say` is used only
+with `--narration say`: Apple licenses its system voices for personal,
+non-commercial use, so it is not for published videos. With no voice, videos
+are narration-free and the burned-in subtitles carry the script. Music and effects are synthesised by `audio.py`, so no third-party
 audio is ever downloaded.
 
 ## Use
@@ -133,6 +135,6 @@ renders.
 - **The visual style was designed without the reference video.** The brief cites an example animation that is not in the repository, and I have not seen it. Matching it needs the file.
 - Only one experiment, P812, has an adapter. The other 53 with verdicts and JSON results each need one; the effort per experiment has not been measured.
 - There is one visual template, `aurum-dark-v1`. The template name is part of the video id, so a second template re-renders rather than overwrites, but no second template exists yet.
-- `espeak-ng` narration is intelligible but robotic. macOS `say` is better. No narration path has been listened to by a person.
+- Local voices are synthetic: festival `slt` is a trained statistical (HTS) voice and `espeak-ng` is formant synthesis; neither is a human voice. No narration has been listened to by a person. macOS `say` is not licensed for published use.
 - Render time on Apple Silicon is estimated, not measured.
 - The pinned evidence lives on an unmerged branch. If that branch is rewritten, the commit can disappear; QA checks that the commit is still on a remote branch and that the evidence is unchanged at the branch tip.

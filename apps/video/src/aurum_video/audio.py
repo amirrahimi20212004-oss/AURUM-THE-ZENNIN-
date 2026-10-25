@@ -2,10 +2,12 @@
 
 Nothing here is downloaded. The music and effects are synthesised from
 sine waves and seeded noise, so there is no licence to clear and the same
-storyboard always produces the same waveform. Narration uses whatever
-free, local text-to-speech the machine has: macOS's built-in `say`, or
-`espeak-ng` on Linux. With neither, the video is narration-free and the
-subtitles carry the script.
+storyboard always produces the same waveform. Narration uses a local voice
+whose licence permits commercial use: festival's CMU ARCTIC `slt` HTS voice
+(EST/BSD), else `espeak-ng`. macOS `say` is available only when asked for by
+name: Apple licenses its system voices for personal, non-commercial use, so
+it must not narrate a published video. With no voice, the video is
+narration-free and the subtitles carry the script.
 """
 
 from __future__ import annotations
@@ -46,7 +48,7 @@ def speakable(text: str) -> str:
 
 @dataclass(frozen=True)
 class Voice:
-    backend: str  # "say" | "espeak-ng" | "none"
+    backend: str  # "festival" | "espeak-ng" | "say" | "none"
     voice: str = ""
     rate: int = 0
 
@@ -54,11 +56,12 @@ class Voice:
     def detect(preference: str = "auto") -> Voice:
         if preference == "none":
             return Voice("none")
-        if (
-            preference in ("auto", "say")
-            and sys.platform == "darwin"
-            and shutil.which("say")
-        ):
+        if preference in ("auto", "festival") and shutil.which("text2wave"):
+            return Voice(
+                "festival", "cmu_us_slt_arctic_hts", 120
+            )  # rate in % of normal
+        if preference == "say" and sys.platform == "darwin" and shutil.which("say"):
+            # personal, non-commercial use only (Apple's licence); never chosen by "auto"
             return Voice("say", "Samantha", 182)
         if preference in ("auto", "espeak-ng") and shutil.which("espeak-ng"):
             return Voice("espeak-ng", "en-us", 178)
@@ -73,7 +76,24 @@ class Voice:
             raise RuntimeError("no narration backend")
         with tempfile.TemporaryDirectory() as tmp:
             raw = Path(tmp) / ("n.aiff" if self.backend == "say" else "n.wav")
-            if self.backend == "say":
+            if self.backend == "festival":
+                subprocess.run(
+                    [
+                        "text2wave",
+                        "-eval",
+                        f"(voice_{self.voice})",
+                        "-eval",
+                        "(set! hts_engine_params (append hts_engine_params "
+                        f'(list \'("-r" {self.rate / 100}))))',
+                        "-o",
+                        str(raw),
+                    ],
+                    input=speakable(text).encode(),
+                    check=True,
+                    capture_output=True,
+                )
+                cmd = []
+            elif self.backend == "say":
                 cmd = [
                     "say",
                     "-v",
@@ -95,7 +115,8 @@ class Voice:
                     str(raw),
                     speakable(text),
                 ]
-            subprocess.run(cmd, check=True, capture_output=True)
+            if cmd:
+                subprocess.run(cmd, check=True, capture_output=True)
             ffmpeg = shutil.which("ffmpeg")
             if ffmpeg is None:
                 raise RuntimeError("ffmpeg is required to resample narration")

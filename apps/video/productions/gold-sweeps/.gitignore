@@ -1,0 +1,13 @@
+# The reference is QuantLab's video. It and anything that reproduces its
+# frames stay on the local machine; only measurements and code are committed.
+reference/*.mp4
+reference_analysis/frames/
+reference_analysis/*.png
+quality_control/*comparison*.mp4
+quality_control/side_by_side/
+renders/
+.venv/
+# QA stills and comparisons contain reference frames; keep them local too
+quality_control/*.png
+quality_control/*.mp4
+final/*.zip

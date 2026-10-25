@@ -1,0 +1,126 @@
+{
+ "checks": [
+  {
+   "check": "resolution 1080x1920 (9:16)",
+   "pass": true,
+   "detail": "1080x1920"
+  },
+  {
+   "check": "30 fps, matching the reference",
+   "pass": true,
+   "detail": "30/1"
+  },
+  {
+   "check": "H.264 High, yuv420p",
+   "pass": true,
+   "detail": "h264 High yuv420p"
+  },
+  {
+   "check": "AAC 48 kHz stereo",
+   "pass": true,
+   "detail": "aac 48000 Hz 2 ch"
+  },
+  {
+   "check": "duration matches the timeline",
+   "pass": true,
+   "detail": "66.60 s vs 66.61 s"
+  },
+  {
+   "check": "frame count",
+   "pass": true,
+   "detail": "1998 frames"
+  },
+  {
+   "check": "no black frames",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "no frozen stretch longer than 2.5 s",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "integrated loudness -16 LUFS (±1)",
+   "pass": true,
+   "detail": "-16.0 LUFS"
+  },
+  {
+   "check": "true peak at most -1.0 dBTP (no clipping)",
+   "pass": true,
+   "detail": "-3.0 dBTP"
+  },
+  {
+   "check": "narration aligned with captions (cross-correlation)",
+   "pass": true,
+   "detail": "lag +0.00 s, r=0.41"
+  },
+  {
+   "check": "every held on-screen number is a reference figure",
+   "pass": true,
+   "detail": "26 distinct figures checked"
+  },
+  {
+   "check": "all text inside the platform-safe area",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no creator name, handle, platform or promotion in the picture",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "promotional narration removed (reference captions 9 and 32)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "research credited to QuantLab and marked unverified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "every scene animates",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no blank scenes",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "loudness_lufs": -16.0,
+ "true_peak_dbtp": -3.0,
+ "sync_lag_s": 0.0,
+ "sync_r": 0.40563123035265775,
+ "figures_held_on_screen": [
+  "0%",
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06",
+  "1,351",
+  "1,694",
+  "100%",
+  "15",
+  "2019",
+  "2026",
+  "49",
+  "49–51%",
+  "50%",
+  "51",
+  "745",
+  "85",
+  "85%",
+  "862",
+  "92.1",
+  "92.1%",
+  "−0.052R",
+  "−0.069R",
+  "−0.078R"
+ ]
+}
