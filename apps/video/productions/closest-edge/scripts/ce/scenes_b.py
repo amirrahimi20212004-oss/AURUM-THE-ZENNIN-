@@ -2,7 +2,9 @@
 
 Every chart here is drawn from committed backtest output (P912's repaired
 trades and P911's random-direction null, recomputed exactly), not from an
-illustration. Units are R per trade; nothing is converted to money.
+illustration. Charts are computed in R per trade (1R = the amount a trade
+risks) and labelled in dollars on a trade that risks $1,000, the unit
+conversion evidence.py records (`plain_language`).
 """
 
 from __future__ import annotations
@@ -75,16 +77,16 @@ class Curve:
         xh = X(c["first_ho"])
         cv.rect(xh, y0, xh + (x1 - xh) * ga, y1, GREEN, 0.06)
         a, dy = rise(now, T("c17", 0.2))
-        label(cv, xh + 5, y0 + 9 + dy, "HELD OUT", a, GREEN, 5.0, tracking=1.8, key="b")
+        label(cv, xh + 5, y0 + 9 + dy, "FINAL CHECK", a, GREEN, 5.0, tracking=1.8, key="b")
         # axis
         a0 = fade_in(now, t_in + 0.05, 0.3)
         cv.line([(x0, Y(0)), (x1, Y(0))], GREY, 0.45 * a0, 0.6)
-        label(cv, x0, Y(0) + 10, "0R", a0, GREY, 4.6, tracking=1.0)
+        label(cv, x0, Y(0) + 10, "$0", a0, GREY, 4.6, tracking=1.0)
         label(
             cv,
             x0,
             y0 - 6,
-            "CUMULATIVE R · BASE COSTS (ASSUMED) · BY TRADING DATE",
+            f"RUNNING TOTAL · EACH TRADE RISKING {E['stake_usd']} · NORMAL COSTS (ASSUMED)",
             a0,
             GREY,
             4.6,
@@ -109,16 +111,16 @@ class Curve:
             cv.dot(hx, hy, 1.7, GREEN if upto >= c["first_ho"] else WHITE, 1.0)
         # period results under the axis: positive in each
         rows = [
-            (E["disc_years"], "DISCOVERY", "disc_base", 0, c["first_val"]),
-            (E["val_years"], "VALIDATION", "val_base", c["first_val"], c["first_ho"]),
-            (E["ho_years"], "HOLDOUT", "ho_base", c["first_ho"], n - 1),
+            (E["disc_years"], "FIRST LOOK", "usd_disc", 0, c["first_val"]),
+            (E["val_years"], "SECOND LOOK", "usd_val", c["first_val"], c["first_ho"]),
+            (E["ho_years"], "FINAL CHECK", "usd_ho", c["first_ho"], n - 1),
         ]
         for k, (years, name, cid, i0, i1) in enumerate(rows):
-            a, dy = rise(now, T("c18", 0.05 + 0.35 * k))
+            a, dy = rise(now, T("c17", 1.2 + 0.3 * k))
             xm = (X(i0) + X(i1)) / 2
             cv.line(
                 [(X(i0) + 2, 566), (X(i1) - 2, 566)],
-                GREEN if cid == "ho_base" else GREY,
+                GREEN if cid == "usd_ho" else GREY,
                 0.6 * a,
                 0.7,
             )
@@ -131,7 +133,7 @@ class Curve:
             cv,
             L,
             158 + dy,
-            f"{E['n_trades']} BACKTEST TRADES · {E['first_year']}–{E['ho_last_year']}",
+            f"{E['n_trades']} TEST TRADES ON PAST DATA · {E['first_year']}–{E['ho_last_year']}",
             a,
             GREY,
             5.4,
@@ -139,8 +141,8 @@ class Curve:
         )
         if now >= T("c17", 0.5):
             p = ease_out(ramp(now, T("c17", 0.5), 1.25))
-            val = E.value("ho_base")
-            txt = E["ho_base"] if p >= 1 else f"+{val * p:.3f}R"
+            val = E.value("usd_ho")
+            txt = E["usd_ho"] if p >= 1 else f"${val * p:.0f}"
             cv.text(
                 L,
                 214,
@@ -156,13 +158,13 @@ class Curve:
                 cv,
                 L,
                 233 + dy,
-                f"PER TRADE · HELD-OUT YEARS {E['ho_years']} · BASE COSTS",
+                f"A TRADE · YEARS SAVED FOR A FINAL CHECK, {E['ho_years']}",
                 a,
                 GREY,
                 5.4,
                 tracking=2.0,
             )
-        meta(cv, now, t_in + 0.1, f"t {E['ho_base_t']} · HOLDOUT")
+        meta(cv, now, t_in + 0.1, "NOT USED TO BUILD THE RULE")
 
 
 # =========================================================================================
@@ -187,11 +189,11 @@ class Luck:
             T("c19", 0.2),
             f"{E['first_year']}–{E['dv_last_year']} · {E['dv_n']} TRADES",
         )
-        part_a = out_of(now, T("c23", -0.35), 0.45)
+        part_a = out_of(now, T("c23", -0.35), 1.3)  # a slow cross-fade
         if part_a > 0:
             self.null_part(cv, now, T, part_a)
         if now >= T("c23", -0.2):
-            self.tail_part(cv, now, T, fade_in(now, T("c23", -0.2), 0.45))
+            self.tail_part(cv, now, T, fade_in(now, T("c23", -0.2), 1.1))
 
     def null_part(self, cv: Canvas, now: float, T, a_all: float) -> None:  # noqa: N803
         nl = series("random_null")
@@ -216,15 +218,15 @@ class Luck:
             cv,
             L,
             278,
-            f"{E['rand_draws']} RANDOM-DIRECTION VERSIONS OF THE SAME TRADES",
+            f"{E['rand_draws']} COIN-FLIP VERSIONS OF THE SAME TRADES",
             a,
             GREY,
             4.8,
             tracking=1.3,
         )
-        label(cv, L, 288, "MEAN R PER TRADE, EACH VERSION", a, GREY, 4.4, tracking=1.2)
+        label(cv, L, 288, "AVERAGE RESULT PER TRADE, EACH VERSION", a, GREY, 4.4, tracking=1.2)
         cv.line([(x0, ybase), (x1, ybase)], GREY, 0.5 * a, 0.6)
-        label(cv, X(0), ybase + 11, "0R", a, GREY, 4.6, anchor="ms", tracking=1.0)
+        label(cv, X(0), ybase + 11, "$0", a, GREY, 4.6, anchor="ms", tracking=1.0)
         lit = now >= T("c21", 0.1)
         bw = (x1 - x0) / nb
         for b in range(nb):
@@ -257,7 +259,7 @@ class Luck:
                 cv,
                 xo - 6,
                 ytop - 2 + dy,
-                f"REAL DIRECTIONS {E['rand_obs']}",
+                f"THE REAL RULE {E['usd_base']}",
                 a2,
                 GREEN,
                 5.2,
@@ -277,17 +279,7 @@ class Luck:
                 tracking=1.6,
                 key="b",
             )
-            label(cv, xo + 6, ybase - 43 + dy, "AS GOOD", a3, WHITE, 4.8, tracking=1.4)
-            label(
-                cv,
-                xo + 6,
-                ybase - 34 + dy,
-                f"p {E['rand_p']}",
-                a3,
-                GREY,
-                4.8,
-                tracking=1.4,
-            )
+            label(cv, xo + 6, ybase - 43 + dy, "DID AS WELL", a3, WHITE, 4.8, tracking=1.4)
         a4, dy = rise(now, T("c22", 0.0))
         tsize = fit(cv, "BASICALLY A COIN FLIP", "b", 265, 2.6)
         label(
@@ -298,7 +290,7 @@ class Luck:
             cv,
             L,
             518 + dy,
-            "THE OPENING DIRECTION CARRIES INFORMATION",
+            "THE FIRST MOVE MEANS SOMETHING",
             a5,
             GREY,
             5.0,
@@ -326,14 +318,14 @@ class Luck:
             cv,
             L,
             278,
-            f"EVERY TRADE, SORTED BY RESULT · {E['dv_n']}",
+            f"ALL {E['dv_n']} TRADES, WORST TO BEST",
             1.0,
             GREY,
             4.8,
             tracking=1.3,
         )
         cv.line([(x0, Y(0)), (x1, Y(0))], GREY, 0.45, 0.6)
-        label(cv, x0, Y(0) - 4, "0R", 1.0, GREY, 4.6, tracking=1.0)
+        label(cv, x0, Y(0) - 4, "$0", 1.0, GREY, 4.6, tracking=1.0)
         g = ease_in_out(ramp(now, T("c23", -0.1), 0.9))
         m = int((n - top) * g)
         if m > 1:
@@ -350,7 +342,7 @@ class Luck:
                 cv,
                 X(n - 1) - 6,
                 Y(float(r[-1])) + 4 + dy,
-                f"BEST {E['top1_pct']} · {E['top1_n']} TRADES",
+                f"BEST {E['top1_n']} TRADES · {E['top1_pct']}",
                 a * (1 - lift),
                 GREEN,
                 5.0,
@@ -366,10 +358,10 @@ class Luck:
             return gx0 + (v - vlo) / (vhi - vlo) * (gx1 - gx0)
 
         ag = fade_in(now, T("c23", 0.3), 0.4)
-        label(cv, L, gy - 30, "AVERAGE R PER TRADE", ag, GREY, 4.8, tracking=1.4)
+        label(cv, L, gy - 30, "AVERAGE RESULT PER TRADE", ag, GREY, 4.8, tracking=1.4)
         cv.rect(gx0, gy - 2, gx1, gy + 2, DARK_TRACK, ag)
         cv.rect(GX(0) - 0.5, gy - 6, GX(0) + 0.5, gy + 6, GREY, ag)
-        label(cv, GX(0), gy + 14, "0R", ag, GREY, 4.6, anchor="ms", tracking=1.0)
+        label(cv, GX(0), gy + 14, "$0", ag, GREY, 4.6, anchor="ms", tracking=1.0)
         v0, v1 = E.value("dv_base"), E.value("ex_top1")
         s = ease_in_out(ramp(now, T("c24", 0.25), 0.9))
         xv = GX(v0 + (v1 - v0) * s)
@@ -380,7 +372,7 @@ class Luck:
             cv,
             xv,
             gy - 13,
-            f"ALL TRADES {E['dv_base']}",
+            f"ALL TRADES {E['usd_base']}",
             a1,
             WHITE,
             5.2,
@@ -393,7 +385,7 @@ class Luck:
             cv,
             xv,
             gy - 13 + dy,
-            f"WITHOUT THE BEST {E['top1_n']}: {E['ex_top1']}",
+            f"WITHOUT THE BEST {E['top1_n']}: {E['usd_ex_top1']}",
             a2,
             RED,
             5.2,
@@ -405,7 +397,7 @@ class Luck:
 
 
 # =========================================================================================
-# 7. Lessons: the significance bar, and the data it would take
+# 7. Lessons: the pass mark, and the data it would take
 # =========================================================================================
 
 
@@ -419,29 +411,30 @@ class Lessons:
             cv,
             L,
             158 + dy,
-            "PRE-REGISTERED TEST · HOLM-ADJUSTED p",
+            "THE PASS MARK, SET BEFORE TESTING",
             a,
             GREY,
             5.4,
             tracking=2.0,
         )
-        # log-scaled p axis, 0.01 .. 1; the bar is 0.05
+        # strength of evidence, -log10(p) of the Holm-adjusted p: a bar must reach
+        # the pass mark (p = alpha) to pass. Same test as before, drawn so longer is better.
         x0, x1 = L, R
 
         def X(p: float) -> float:  # noqa: N802
-            return x0 + (np.log10(p) + 2) / 2 * (x1 - x0)
+            return x0 + -np.log10(p) / 2 * (x1 - x0)
 
         xa = X(E.value("alpha"))
         g = ease_out(ramp(now, T("c25", 0.0), 0.5))
         for y in (206.0, 252.0):
             cv.rect(x0, y - 4, x1, y + 4, DARK_TRACK, a)
-        cv.rect(x0, 192, xa, 266, GREEN, 0.07 * g)
+        cv.rect(xa, 192, x1, 266, GREEN, 0.07 * g)
         cv.line([(xa, 186), (xa, 186 + 84 * g)], GREEN, 0.9 * g, 0.9)
         label(
             cv,
             xa + 4,
             192,
-            f"PASS: BELOW {E['alpha']}",
+            "PASS MARK",
             g,
             GREEN,
             4.8,
@@ -450,8 +443,8 @@ class Lessons:
         )
         for k, (cid, name, years) in enumerate(
             (
-                ("holm_disc", "DISCOVERY", "disc_years"),
-                ("holm_val", "VALIDATION", "val_years"),
+                ("holm_disc", "FIRST LOOK", "disc_years"),
+                ("holm_val", "SECOND LOOK", "val_years"),
             )
         ):
             y = 206.0 + 46 * k
@@ -472,17 +465,17 @@ class Lessons:
                 key="b",
             )
             if gb > 0.95:
-                cv.text(target + 4, y + 3.6, E[cid], "xb", 9.0, WHITE, a2)
+                label(cv, target + 5, y + 2.4, "SHORT", a2, RED, 5.0, tracking=1.6, key="b")
         a3, dy = rise(now, T("c25", 1.5))
         size = fit(cv, "NO SIGNIFICANT", "xb", 328) * 0.8
-        cv.text(L, 302 + dy, "BAR NOT CLEARED.", "xb", size, RED, a3)
+        cv.text(L, 302 + dy, "DIDN'T PASS.", "xb", size, RED, a3)
         # power: the data it would take
         a4, dy = rise(now, T("c26", -0.1))
         label(
             cv,
             L,
             360 + dy,
-            "TO CONFIRM AN EFFECT THIS SMALL (P912 POWER ANALYSIS)",
+            "TO BE SURE OF AN EFFECT THIS SMALL",
             a4,
             GREY,
             5.0,
@@ -494,13 +487,13 @@ class Lessons:
         for k, (txt, val, col, t0) in enumerate(
             (
                 (
-                    f"TESTED · {E['dv_dates']} TRADING DATES, {E['first_year']}–{E['dv_last_year']}",
+                    f"WE TESTED · {E['dv_dates']} TRADING DAYS, {E['first_year']}–{E['dv_last_year']}",
                     have,
                     BAR_FILL,
                     T("c26", 0.1),
                 ),
                 (
-                    f"NEEDED · ≈{E['dates_needed']} TRADING DATES",
+                    f"NEEDED · ABOUT {E['dates_needed']} TRADING DAYS",
                     need,
                     GREEN,
                     T("c26", 0.6),
@@ -518,7 +511,7 @@ class Lessons:
         cv.text(
             L,
             520 + dy,
-            f"≈{E['years_needed']} YEARS",
+            f"ABOUT {E['years_needed']} YEARS",
             "xb",
             big,
             WHITE,
@@ -529,7 +522,7 @@ class Lessons:
             cv,
             L,
             538 + dy,
-            "OF DATA, AT THE ESTIMATE · LIKELY OPTIMISTIC",
+            "OF DATA · PROBABLY MORE",
             a6,
             GREY,
             5.0,
@@ -554,7 +547,7 @@ class Verdict:
             cv,
             L,
             160 + dy,
-            f"OPENING DRIFT · {E['universe']}",
+            "THE FIRST-MOVE IDEA · US STOCKS",
             a,
             GREY,
             5.4,
@@ -563,7 +556,7 @@ class Verdict:
         cv.text(
             L,
             222 + dy,
-            E["dv_base"],
+            E["usd_base"],
             "xb",
             fit(cv, "+0.046R", "xb", 230),
             WHITE,
@@ -574,7 +567,7 @@ class Verdict:
             cv,
             L,
             242 + dy,
-            f"PER TRADE · BASE COSTS (ASSUMED) · {E['first_year']}–{E['dv_last_year']}",
+            f"A TRADE, RISKING {E['stake_usd']} · NORMAL COSTS (ASSUMED) · {E['first_year']}–{E['dv_last_year']}",
             a,
             GREY,
             5.4,
@@ -594,12 +587,8 @@ class Verdict:
         cv.line([(L, 374), (R, 374)], GREY, 0.18 * a, 0.5)
         for k, (what, state, t0) in enumerate(
             (
-                (
-                    f"BROKER COST AT {E['rule_entry_time']}",
-                    "NOT MEASURED",
-                    T("c29", 0.0),
-                ),
-                ("NEW, UNTOUCHED DATA", "NOT YET", T("c29", 0.9)),
+                ("OUR BROKER'S REAL COSTS", "NOT MEASURED", T("c29", 0.0)),
+                ("NEW DATA AGREES?", "NOT YET", T("c29", 0.9)),
             )
         ):
             a, dy = rise(now, t0)
@@ -612,12 +601,12 @@ class Verdict:
         tsize = fit(cv, "HIGH RECLAIM RATE", "b", 248, 3.2)
         a, dy = rise(now, T("c30", -0.45))
         label(
-            cv, L, 518 + dy, "POSITIVE BACKTEST", a, WHITE, tsize, tracking=3.2, key="b"
+            cv, L, 518 + dy, "GOOD PAST RESULTS", a, WHITE, tsize, tracking=3.2, key="b"
         )
         a, dy = rise(now, T("c30", -0.05))
         cv.text(L + 1, 562 + dy, "≠", "xb", 24.0, GREEN, a)
         a, dy = rise(now, T("c30", 0.3))
-        label(cv, L, 590 + dy, "PROVEN EDGE", a, WHITE, tsize, tracking=3.2, key="b")
+        label(cv, L, 590 + dy, "PROOF", a, WHITE, tsize, tracking=3.2, key="b")
 
 
 @dataclass
@@ -648,7 +637,7 @@ class EndCard:
             cv,
             L + 15,
             444 + dy2,
-            "STATUS: INCONCLUSIVE · NOT TRADING ADVICE",
+            "STATUS: INCONCLUSIVE · NOT PROVEN, NOT RULED OUT",
             a2,
             GREY,
             7.4,
@@ -658,7 +647,7 @@ class EndCard:
             cv,
             L + 15,
             458 + dy2,
-            "COSTS ASSUMED · RULE CHART ILLUSTRATIVE",
+            "NOT TRADING ADVICE · COSTS ASSUMED",
             a2,
             GREY,
             7.4,

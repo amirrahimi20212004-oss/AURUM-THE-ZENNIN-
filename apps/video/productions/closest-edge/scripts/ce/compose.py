@@ -42,13 +42,13 @@ SCENES = [
 ]
 
 CREDITS = {  # what each scene rests on, said on screen (episode 01's credit line)
-    "log": "SOURCE: AURUM RESEARCH INVENTORY (AREE) · STATUSES AS RECORDED",
-    "rule": "RULE: AURUM P911 · CHART: ILLUSTRATIVE SESSION",
-    "drift": f"P808: {E['p808_instrument']} {E['p808_years']} · TRADES: AURUM P912, BACKTEST",
-    "costs": "COSTS ARE ASSUMED SCENARIOS · NO BROKER COST MEASURED",
-    "curve": "AURUM P912 · BACKTEST, NOT LIVE TRADING · COSTS ASSUMED",
-    "luck": "AURUM P912 · RANDOM-DIRECTION TEST RECOMPUTED FROM COMMITTED TRADES",
-    "lessons": "AURUM P911 PRE-REGISTRATION · P912 POWER ANALYSIS",
+    "log": "SOURCE: AURUM RESEARCH LOG (AREE) · STATUSES AS RECORDED",
+    "rule": "RULE: AURUM P911 · CHART: AN EXAMPLE DAY, NOT REAL DATA",
+    "drift": f"MOVE: AURUM P808, {E['p808_instrument']} {E['p808_years']} · TRADES: AURUM P912, PAST DATA",
+    "costs": "COSTS ARE ASSUMED · OUR BROKER'S REAL COSTS NOT YET MEASURED",
+    "curve": "AURUM P912 · PAST DATA (BACKTEST), NOT LIVE TRADING · COSTS ASSUMED",
+    "luck": "AURUM P912 · COIN-FLIP TEST RECOMPUTED FROM THE SAVED TRADES",
+    "lessons": "AURUM P911 PASS MARK, SET IN ADVANCE · P912 DATA NEEDED",
     "verdict": "AURUM P808 · P911 · P912 · NOT TRADING ADVICE",
 }
 
@@ -62,7 +62,7 @@ def chrome(cv: Canvas, now: float, T, duration: float) -> None:  # noqa: N803
         cv,
         R,
         124,
-        f"{E['universe']} · M1",
+        "US STOCKS",
         a * out,
         GREY,
         7.4,

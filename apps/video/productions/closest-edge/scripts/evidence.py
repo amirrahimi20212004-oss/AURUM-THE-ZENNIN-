@@ -523,6 +523,7 @@ def build() -> dict[str, Any]:
         nd // 100,
         [],
         display=str(nd // 100),
+        speak=words(nd // 100),
         derivation="n // 100 (stats.describe)",
         inputs=("dv_n",),
     )
@@ -748,6 +749,7 @@ def build() -> dict[str, Any]:
         speak=say_year(int(max(t["date"] for t in ho)[:4])),
     )
 
+    plain_language(b)
     return {
         "pins": {
             "eager": {"branch": "claude/eager-tesla-90orqs", "commit": EAGER},
@@ -756,6 +758,111 @@ def build() -> dict[str, Any]:
         "claims": b.claims,
         "series": b.series,
     }
+
+
+def say_usd(v: float) -> str:
+    dollars, cents = divmod(round(abs(v) * 100), 100)
+    out = f"{words(dollars)} dollars" + (f" {words(cents)}" if cents else "")
+    return ("minus " if v < 0 else "") + out
+
+
+def fmt_usd(v: float) -> str:
+    """$69, $46; below $10 to the cent ($2.50); a loss carries a minus sign."""
+    s = f"${abs(v):,.0f}" if abs(v) >= 10 else f"${abs(v):.2f}"
+    return (MINUS if v < 0 else "") + s
+
+
+def plain_language(b: Book) -> None:
+    """The same results in units a viewer already knows. Each is a unit
+    conversion of a claim above, recorded as a derivation, never a new figure.
+
+    R is the amount a trade risks: the loss if the stop is hit (P911 sim.py).
+    The video gives that risk a size, $1,000, so a result in R reads as dollars
+    on a $1,000 trade: +0.046R is $46. Any stake scales the same way.
+
+    A basis point of $100 is one cent, so a move or a cost in basis points
+    reads as cents per $100 traded: 3.29 bp is 3.3 cents per $100.
+    """
+    _, ref = b.line(
+        "eager", P911_SIM, "R = initial monetary risk = |entry fill - stop| in price units."
+    )
+    stake = 1000
+    b.add(
+        "stake_usd",
+        "illustrative risk per trade: 1R, the loss at the stop, as $1,000",
+        stake,
+        [ref],
+        display=f"${stake:,}",
+        speak="a thousand dollars",
+        unit="dollars at risk per trade",
+        note="a presentation unit chosen for the video, not a recommendation; results scale with it",
+    )
+    for cid, src in (
+        ("usd_gross", "dv_gross"),
+        ("usd_opt", "dv_opt"),
+        ("usd_base", "dv_base"),
+        ("usd_cons", "dv_cons"),
+        ("usd_disc", "disc_base"),
+        ("usd_val", "val_base"),
+        ("usd_ho", "ho_base"),
+        ("usd_ex_top1", "ex_top1"),
+    ):
+        v = b.claims[src]["value"] * stake
+        b.add(
+            cid,
+            f"{b.claims[src]['label']}, per trade risking $1,000",
+            v,
+            [],
+            display=fmt_usd(v),
+            speak=say_usd(round(v) if abs(v) >= 10 else v),
+            unit="dollars per trade, $1,000 risked",
+            derivation=f"{src} × stake_usd",
+            inputs=(src, "stake_usd"),
+        )
+    b.add(
+        "usd_100",
+        "the $100 that cents are quoted against",
+        100,
+        [],
+        display="$100",
+        speak="a hundred dollars",
+        derivation="unit: a basis point is 1/100 of a percent, so 1 bp of $100 is 1 cent",
+        inputs=("p808_close_bp", "breakeven_bp"),
+    )
+    bp = b.claims["p808_close_bp"]["value"]
+    b.add(
+        "drift_cents",
+        "P808 mean move by the close, in cents per $100",
+        bp,
+        [],
+        display=f"{round(bp)}¢",
+        speak=f"{words(round(bp))} cents",
+        unit="cents per $100",
+        derivation="p808_close_bp, since 1 bp of $100 is 1 cent; rounded to a cent",
+        inputs=("p808_close_bp",),
+    )
+    be = b.claims["breakeven_bp"]["value"]
+    b.add(
+        "be_cents",
+        "break-even round-trip cost, in cents per $100 traded",
+        round(be, 1),
+        [],
+        display=f"{be:.1f}¢",
+        speak=say_decimal(be, 1) + " cents",
+        unit="cents per $100",
+        derivation="breakeven_bp, since 1 bp of $100 is 1 cent",
+        inputs=("breakeven_bp",),
+    )
+    b.add(
+        "rule_open_12h",
+        "opening time, 12-hour clock",
+        b.claims["rule_open"]["value"].lstrip("0"),
+        [],
+        display=b.claims["rule_open"]["value"].lstrip("0"),
+        speak=b.claims["rule_open"]["speak"],
+        derivation="rule_open without the leading zero",
+        inputs=("rule_open",),
+    )
 
 
 def main() -> None:

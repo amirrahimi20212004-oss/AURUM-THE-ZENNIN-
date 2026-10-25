@@ -299,12 +299,29 @@ def main() -> None:
         ffmpeg_filter(vf="freezedetect=n=0.0005:d=2.5"),
         re.S,
     )
-    # the end card is held by design (style bible, section 7); everything before it must move
+    # Frozen means nothing on screen visibly changes. Sampled 4 times a second, a
+    # sample "moves" when any 24 x 24 px block (1080 grid) changes its mean by more
+    # than 3 levels; no run of still samples may last 2.5 s. ffmpeg's freezedetect
+    # (whole-frame mean difference) is reported beside it: a counter ticking or a bar
+    # growing under the narration is motion, but too small a share of the frame for it.
+    # The end card is held by design (style bible, section 7).
+    still = longest = 0.0
+    where = 0.0
+    prev = None
+    for t_s in np.arange(0.0, tl.end_card_start - 0.5, 0.25):
+        f = decoded(float(t_s)).reshape(1920, 1080)
+        blocks = f[: 1920 // 24 * 24, :].reshape(80, 24, 45, 24).mean(axis=(1, 3))
+        if prev is not None:
+            still = 0.0 if np.abs(blocks - prev).max() > 3.0 else still + 0.25
+            if still > longest:
+                longest, where = still, t_s - still
+        prev = blocks
     frozen = [f for f in freezes if float(f[0]) < tl.end_card_start - 0.5]
     rep.add(
         "5. no frozen stretch longer than 2.5 s (the end card's designed hold excepted)",
-        not frozen,
-        str(frozen)
+        longest < 2.5,
+        f"longest stretch with no visible change {longest:.2f} s (from {where:.2f} s); "
+        f"freezedetect, whole-frame: {frozen or 'none'}"
         + (f"; end-card hold {freezes[-1]}" if len(freezes) > len(frozen) else ""),
     )
 
@@ -505,13 +522,13 @@ def main() -> None:
     )
     label_ok = all(
         any(
-            "ILLUSTRATIVE SESSION" in t
+            "EXAMPLE DAY · NOT A REAL TRADE" in t
             for t, _ in render_frame(prod, round(tt * FPS), 1)[1]
         )
         for tt in np.linspace(tl("c04", 0.6), tl.end("c10"), 8)
     )
     rep.add(
-        "11b. the illustrative session is labelled illustrative throughout", label_ok
+        "11b. the illustrative session is labelled as an example throughout", label_ok
     )
     prof = series("p808_profile")["rows"]
     rep.add(

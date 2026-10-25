@@ -266,6 +266,30 @@ encoders the most to work with.
 - No profit claims, no promotion, no handles, no watermarks.
 - The verdict is typography, not a sales line.
 
+## 11. Plain language (the viewer knows nothing about trading)
+
+Write every spoken line and every on-screen label for someone who has never
+traded. If a word needs a glossary, replace it.
+
+| instead of | say |
+|---|---|
+| R, expectancy, net R per trade | dollars on a trade that risks $1,000 (1R = $1,000; the loss if the safety exit is hit) |
+| basis points (bp) | cents per $100 traded (1 bp of $100 is 1 cent) |
+| stop, stop-loss | safety exit |
+| short, sell | bet on a fall |
+| sweep, reclaim | crosses, back inside |
+| holdout, out-of-sample | years saved for a final check |
+| discovery / validation | first look / second look |
+| random-direction null | coin-flip versions of the same trades |
+| Holm / Bonferroni / p-value, significance | the pass mark, set before testing |
+| control group | ordinary price levels |
+| edge, profitable | makes money (always negated unless proven) |
+| tickers (XAUUSD, US500, M1) | gold, US stocks |
+
+Unit conversions are recorded claims (episode 02: `evidence.py`
+`plain_language`), never typed. Statistics stay in the evidence map and the
+QA report, where a reviewer reads them; they do not go on screen.
+
 ---
 
 ## Appendix: what an episode may change

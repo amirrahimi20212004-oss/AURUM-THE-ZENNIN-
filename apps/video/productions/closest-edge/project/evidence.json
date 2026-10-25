@@ -699,7 +699,7 @@
    "label": "trades in the top 1%",
    "value": 29,
    "display": "29",
-   "speak": null,
+   "speak": "twenty-nine",
    "unit": "",
    "refs": [],
    "derivation": "n // 100 (stats.describe)",
@@ -1022,6 +1022,184 @@
    ],
    "derivation": null,
    "inputs": [],
+   "note": ""
+  },
+  "stake_usd": {
+   "label": "illustrative risk per trade: 1R, the loss at the stop, as $1,000",
+   "value": 1000,
+   "display": "$1,000",
+   "speak": "a thousand dollars",
+   "unit": "dollars at risk per trade",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:apps/core/scripts/research/p911/sim.py#L19"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": "a presentation unit chosen for the video, not a recommendation; results scale with it"
+  },
+  "usd_gross": {
+   "label": "disc+val 2015-22, gross, per trade risking $1,000",
+   "value": 69.49353590811234,
+   "display": "$69",
+   "speak": "sixty-nine dollars",
+   "unit": "dollars per trade, $1,000 risked",
+   "refs": [],
+   "derivation": "dv_gross × stake_usd",
+   "inputs": [
+    "dv_gross",
+    "stake_usd"
+   ],
+   "note": ""
+  },
+  "usd_opt": {
+   "label": "disc+val, optimistic costs, per trade risking $1,000",
+   "value": 63.66424635563605,
+   "display": "$64",
+   "speak": "sixty-four dollars",
+   "unit": "dollars per trade, $1,000 risked",
+   "refs": [],
+   "derivation": "dv_opt × stake_usd",
+   "inputs": [
+    "dv_opt",
+    "stake_usd"
+   ],
+   "note": ""
+  },
+  "usd_base": {
+   "label": "disc+val, base costs, per trade risking $1,000",
+   "value": 46.28737871391278,
+   "display": "$46",
+   "speak": "forty-six dollars",
+   "unit": "dollars per trade, $1,000 risked",
+   "refs": [],
+   "derivation": "dv_base × stake_usd",
+   "inputs": [
+    "dv_base",
+    "stake_usd"
+   ],
+   "note": ""
+  },
+  "usd_cons": {
+   "label": "disc+val, conservative costs, per trade risking $1,000",
+   "value": 21.34137508962593,
+   "display": "$21",
+   "speak": "twenty-one dollars",
+   "unit": "dollars per trade, $1,000 risked",
+   "refs": [],
+   "derivation": "dv_cons × stake_usd",
+   "inputs": [
+    "dv_cons",
+    "stake_usd"
+   ],
+   "note": ""
+  },
+  "usd_disc": {
+   "label": "discovery 2015-19, base, per trade risking $1,000",
+   "value": 62.91575158771808,
+   "display": "$63",
+   "speak": "sixty-three dollars",
+   "unit": "dollars per trade, $1,000 risked",
+   "refs": [],
+   "derivation": "disc_base × stake_usd",
+   "inputs": [
+    "disc_base",
+    "stake_usd"
+   ],
+   "note": ""
+  },
+  "usd_val": {
+   "label": "validation 2020-22, base, per trade risking $1,000",
+   "value": 27.221778624668634,
+   "display": "$27",
+   "speak": "twenty-seven dollars",
+   "unit": "dollars per trade, $1,000 risked",
+   "refs": [],
+   "derivation": "val_base × stake_usd",
+   "inputs": [
+    "val_base",
+    "stake_usd"
+   ],
+   "note": ""
+  },
+  "usd_ho": {
+   "label": "holdout 2023-26, base, per trade risking $1,000",
+   "value": 59.867668758698294,
+   "display": "$60",
+   "speak": "sixty dollars",
+   "unit": "dollars per trade, $1,000 risked",
+   "refs": [],
+   "derivation": "ho_base × stake_usd",
+   "inputs": [
+    "ho_base",
+    "stake_usd"
+   ],
+   "note": ""
+  },
+  "usd_ex_top1": {
+   "label": "disc+val mean without the top 1% of trades, per trade risking $1,000",
+   "value": -2.499486754645887,
+   "display": "−$2.50",
+   "speak": "minus two dollars fifty",
+   "unit": "dollars per trade, $1,000 risked",
+   "refs": [],
+   "derivation": "ex_top1 × stake_usd",
+   "inputs": [
+    "ex_top1",
+    "stake_usd"
+   ],
+   "note": ""
+  },
+  "usd_100": {
+   "label": "the $100 that cents are quoted against",
+   "value": 100,
+   "display": "$100",
+   "speak": "a hundred dollars",
+   "unit": "",
+   "refs": [],
+   "derivation": "unit: a basis point is 1/100 of a percent, so 1 bp of $100 is 1 cent",
+   "inputs": [
+    "p808_close_bp",
+    "breakeven_bp"
+   ],
+   "note": ""
+  },
+  "drift_cents": {
+   "label": "P808 mean move by the close, in cents per $100",
+   "value": 5.2959,
+   "display": "5¢",
+   "speak": "five cents",
+   "unit": "cents per $100",
+   "refs": [],
+   "derivation": "p808_close_bp, since 1 bp of $100 is 1 cent; rounded to a cent",
+   "inputs": [
+    "p808_close_bp"
+   ],
+   "note": ""
+  },
+  "be_cents": {
+   "label": "break-even round-trip cost, in cents per $100 traded",
+   "value": 3.3,
+   "display": "3.3¢",
+   "speak": "three point three cents",
+   "unit": "cents per $100",
+   "refs": [],
+   "derivation": "breakeven_bp, since 1 bp of $100 is 1 cent",
+   "inputs": [
+    "breakeven_bp"
+   ],
+   "note": ""
+  },
+  "rule_open_12h": {
+   "label": "opening time, 12-hour clock",
+   "value": "9:30",
+   "display": "9:30",
+   "speak": "nine thirty",
+   "unit": "",
+   "refs": [],
+   "derivation": "rule_open without the leading zero",
+   "inputs": [
+    "rule_open"
+   ],
    "note": ""
   }
  },

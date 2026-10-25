@@ -226,7 +226,7 @@ class Opening:
             cv,
             R,
             y_pdh - 10 + dy,
-            "PREVIOUS DAY HIGH",
+            "YESTERDAY'S HIGHEST PRICE",
             a * old_line * 0.9,
             GREY,
             5.0,
@@ -237,7 +237,7 @@ class Opening:
             cv,
             R,
             y_pdh - 3.5 + dy,
-            "PDH",
+            "HIGH",
             a * old_line,
             GREEN,
             6.0,
@@ -247,13 +247,13 @@ class Opening:
         )
         a, dy = rise(now, K(1.40))
         label(
-            cv, L, y_pdl + 10 - dy, "PDL", a * a_wide, GREEN, 6.0, tracking=1.6, key="b"
+            cv, L, y_pdl + 10 - dy, "LOW", a * a_wide, GREEN, 6.0, tracking=1.6, key="b"
         )
         label(
             cv,
             L,
             y_pdl + 18 - dy,
-            "PREVIOUS DAY LOW",
+            "YESTERDAY'S LOWEST PRICE",
             a * a_wide * 0.9,
             GREY,
             5.0,
@@ -300,7 +300,7 @@ class Opening:
             cv,
             L,
             y_new - 6.5 + dy,
-            "PREVIOUS DAY HIGH",
+            "YESTERDAY'S HIGHEST PRICE",
             a,
             GREEN,
             7.6,
@@ -317,7 +317,7 @@ class Opening:
             cv,
             xs,
             ys - 27 + dy,
-            "SWEEP",
+            "CROSSES",
             a,
             WHITE,
             9.4,
@@ -341,7 +341,7 @@ class Opening:
                 cv,
                 286,
                 y_new - 2.5 + dy,
-                "RECLAIM",
+                "BACK INSIDE",
                 a,
                 GREEN,
                 8.5,
@@ -369,7 +369,7 @@ class Opening:
             cv,
             R,
             173 + dy,
-            "XAUUSD · M5 · 2019 — 2026",
+            "GOLD PRICES · 2019 — 2026",
             a * out,
             GREY,
             5.0,
@@ -377,7 +377,7 @@ class Opening:
             tracking=1.6,
         )
         a, dy = rise(now, K(2.67))
-        cv.text(L, 202 + dy, "BUT IS IT AN EDGE?", "xb", 21.5, GREY, a * out)
+        cv.text(L, 202 + dy, "BUT DOES IT PAY?", "xb", 21.5, GREY, a * out)
 
         # ---- hero statistic (S02) ----
         if now >= K(7.0):
@@ -387,11 +387,11 @@ class Opening:
             cv.text(L, 204, f"{92.1 * p:.1f}%", "xb", 60.0, WHITE, a, tracking=-1.0)
             a, dy = rise(now, K(8.67))
             label(
-                cv, L, 223 + dy, "RETURNED INSIDE THE RANGE", a, GREY, 7.4, tracking=2.6
+                cv, L, 223 + dy, "CAME BACK INSIDE", a, GREY, 7.4, tracking=2.6
             )
         a, dy = rise(now, K(10.33))
         label(
-            cv, R, 160 + dy, "MEDIAN RECLAIM", a, GREY, 6.0, anchor="rs", tracking=2.2
+            cv, R, 160 + dy, "TYPICALLY BACK WITHIN", a, GREY, 6.0, anchor="rs", tracking=2.2
         )
         cv.text(
             R, 184 + dy, "15 MINUTES", "xb", 22.0, WHITE, a, anchor="rs", tracking=1.6
@@ -405,7 +405,7 @@ def frame_chrome(
     a = fade_in(now, K(0.33), 0.35)
     out = 1 - ramp(now, duration - 0.5, 0.5)
     label(cv, L, 124, "AURUM", a * out, WHITE, 7.4, tracking=3.4, key="b")
-    label(cv, R, 124, "XAUUSD · M5", a * out, GREY, 7.4, anchor="rs", tracking=3.2)
+    label(cv, R, 124, "GOLD", a * out, GREY, 7.4, anchor="rs", tracking=3.2)
 
 
 def credit(cv: Canvas, now: float, t_in: float, t_out: float) -> None:

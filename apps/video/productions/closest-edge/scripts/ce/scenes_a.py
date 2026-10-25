@@ -268,13 +268,13 @@ class ResearchLog:
         a, dy = rise(now, T("c01"))
         count = E["log_families"] if k >= n else str(k)
         cv.text(
-            L, 177 + dy, f"{count} STRATEGY FAMILIES.", "xb", HEAD_SIZE, WHITE, a * out
+            L, 177 + dy, f"{count} TRADING IDEAS.", "xb", HEAD_SIZE, WHITE, a * out
         )
         a, dy = rise(now, T("c02", 0.1))
         cv.text(
             L,
             177 + HEAD_SIZE * 1.16 + dy,
-            "NOT ONE PROVEN EDGE.",
+            "NONE PROVEN.",
             "xb",
             HEAD_SIZE,
             GREY,
@@ -346,12 +346,12 @@ PRE, DAY, INFO = _session()
 NPRE = len(PRE)
 
 STEPS = [  # (line, headline): the rule, step by step, as it is spoken
-    ("c04", f"{E['rule_open']} · NEW YORK OPEN"),
+    ("c04", f"{E['rule_open_12h']} · MARKET OPENS"),
     ("c05", f"WATCH {E['rule_window_min']} MINUTES"),
-    ("c06", f"UP? BUY AT {E['rule_entry_time']}"),
-    ("c07", "DOWN? SELL."),
-    ("c08", f"STOP: {E['rule_stop_mult']}"),
-    ("c09", f"NO TARGET. OUT {E['rule_exit_time']}"),
+    ("c06", f"UP? BUY AT {E['rule_entry_12h']}"),
+    ("c07", "DOWN? BET ON A FALL."),
+    ("c08", "SAFETY EXIT"),
+    ("c09", f"OUT AT {E['rule_exit_12h']}"),
     ("c10", "THE BET: IT KEEPS GOING"),
 ]
 
@@ -387,7 +387,6 @@ class TheRule:
     def draw(self, cv: Canvas, now: float, T) -> None:  # noqa: N803
         v = self.view(now, T)
         stop, entry = INFO["stop"], INFO["entry"]
-        r_unit = entry - stop
         # pre-open bars (dim) and the 09:30 line
         pre = ch.Series(PRE)
         pre.times = [T("c04", -0.9) + 0.03 * k for k in range(NPRE)]
@@ -411,7 +410,7 @@ class TheRule:
             cv,
             x_open + 4,
             v.y0 + 12,
-            f"{E['rule_open']} OPEN",
+            f"{E['rule_open_12h']} OPEN",
             a,
             GREY,
             5.0,
@@ -473,8 +472,8 @@ class TheRule:
         # legend: both directions of the rule
         for k, (cid, text, col, up) in enumerate(
             (
-                ("c06", "CLOSED HIGHER: BUY", GREEN, True),
-                ("c07", "CLOSED LOWER: SELL", RED, False),
+                ("c06", "WENT UP: BUY", GREEN, True),
+                ("c07", "WENT DOWN: BET ON A FALL", RED, False),
             )
         ):
             a, dy = rise(now, T(cid, 0.15))
@@ -504,14 +503,14 @@ class TheRule:
                 cv,
                 xe + 6,
                 v.Y(entry) + 12 + dy,
-                f"BUY {E['rule_entry_time']}",
+                f"BUY {E['rule_entry_12h']}",
                 a,
                 WHITE,
                 5.6,
                 tracking=1.8,
                 key="b",
             )
-        # the stop: half of D20 below the fill
+        # the safety exit (the stop): half a normal day's move below the fill
         if now >= T("c08", 0.4):
             ys = ch.level(
                 cv, v, stop, RED, now, T("c08", 0.9), 0.9, wipe=0.55, x_from=v.X(5)
@@ -521,14 +520,14 @@ class TheRule:
                 cv,
                 v.X(5) + 6,
                 ys + 11 + dy,
-                f"STOP · {E['rule_stop_mult']}",
+                f"SAFETY EXIT · LOSE ABOUT {E['stake_usd']}",
                 a,
                 RED,
                 5.6,
                 tracking=1.8,
                 key="b",
             )
-            # D20 bracket on the right: a typical day's range, and the half of it the stop uses
+            # bracket on the right: a normal day's move (D20), and the half of it the exit uses
             gb = ease_out(ramp(now, T("c08", 0.6), 0.6))
             xb = R - 22
             y_top, y_mid, y_bot = v.Y(stop + INFO["d20"]), v.Y(entry), ys
@@ -550,7 +549,7 @@ class TheRule:
                 cv,
                 xb - 4,
                 y_top - 4 + dy,
-                "D20 · AVERAGE DAILY RANGE",
+                "A NORMAL DAY'S MOVE",
                 a,
                 GREY,
                 4.6,
@@ -561,19 +560,26 @@ class TheRule:
                 cv,
                 xb - 4,
                 y_top + 4.5 + dy,
-                f"OF THE LAST {E['rule_lookback']} SESSIONS",
+                f"AVERAGE OF THE LAST {E['rule_lookback']} DAYS",
                 a,
                 GREY,
                 4.6,
                 anchor="rs",
                 tracking=1.2,
             )
-            # R scale: entry = 0R, stop = -1R
-            ar = fade_in(now, T("c08", 1.4), 0.4)
-            for mult, txt in ((0, "0R"), (-1, "−1R"), (1, "+1R")):
-                y = v.Y(entry + mult * r_unit)
-                if v.y0 < y < v.y1:
-                    label(cv, R, y + 2, txt, ar, GREY, 4.6, anchor="rs", tracking=1.0)
+            ah = fade_in(now, T("c08", 1.3), 0.4) * out_of(now, T("c09", 0.1), 0.4)
+            label(
+                cv,
+                xb - 4,
+                (y_mid + y_bot) / 2 + 2,
+                "HALF",
+                ah,
+                RED,
+                4.6,
+                anchor="rs",
+                tracking=1.2,
+                key="b",
+            )
         # time exit
         if now >= T("c09", 1.0):
             xx = v.X(INFO["exit_i"])
@@ -584,7 +590,7 @@ class TheRule:
                 cv,
                 xx - 4,
                 v.y0 + 30 + dy,
-                f"OUT {E['rule_exit_time']}",
+                f"OUT AT {E['rule_exit_12h']}",
                 a,
                 WHITE,
                 5.6,
@@ -596,7 +602,7 @@ class TheRule:
                 cv,
                 xx - 4,
                 v.y0 + 39 + dy,
-                "NO TARGET · TIME EXIT",
+                "NEAR THE CLOSE",
                 a,
                 GREY,
                 4.6,
@@ -620,7 +626,7 @@ class TheRule:
                 cv,
                 (x0 + x1) / 2,
                 v.Y(60.0) + dy,
-                "THE OPENING DIRECTION, HELD TO THE CLOSE",
+                "THE FIRST MOVE, HELD ALL DAY",
                 a,
                 GREEN,
                 5.2,
@@ -633,7 +639,7 @@ class TheRule:
             cv,
             L,
             614,
-            "ILLUSTRATIVE SESSION · NOT A RECORDED TRADE",
+            "EXAMPLE DAY · NOT A REAL TRADE",
             a,
             GREY,
             4.6,
@@ -644,7 +650,7 @@ class TheRule:
             cv,
             L,
             158 + rise(now, T("c04", -0.2))[1],
-            "THE RULE · FROZEN BEFORE TESTING (P911)",
+            "THE RULE · FIXED BEFORE ANY TESTING",
             rise(now, T("c04", -0.2))[0],
             GREY,
             5.4,
@@ -698,7 +704,7 @@ def drift_chart(
             cv,
             x0,
             Y(0) + 11,
-            f"{E['rule_entry_time']} ENTRY",
+            E["rule_entry_12h"],
             a * (1 - 2 * small),
             GREY,
             4.6,
@@ -708,7 +714,7 @@ def drift_chart(
             cv,
             x1,
             Y(0) + 11,
-            "CLOSE",
+            "THE CLOSE",
             a * (1 - 2 * small),
             GREY,
             4.6,
@@ -719,7 +725,7 @@ def drift_chart(
             cv,
             x0,
             y0 - 6,
-            f"MEAN MOVE IN THE OPENING DIRECTION, BP · {E['p808_ci']} INTERVAL",
+            f"AVERAGE MOVE IN THE FIRST DIRECTION, CENTS PER {E['usd_100']} · SHADED: LIKELY RANGE",
             a * (1 - 2 * small),
             GREY,
             4.6,
@@ -750,21 +756,22 @@ def drift_chart(
                 X(r["bar"]),
                 Y(r["mean"]),
                 1.5 - 0.6 * small,
-                GREEN if r["survives"] else GREY,
+                WHITE,
                 a,
             )
     last = rows[-1]
     return X(last["bar"]), Y(last["mean"])
 
 
-COST_ROWS = [  # (claim for the value, name, cost description)
-    ("dv_gross", "GROSS", "NO COSTS"),
-    ("dv_opt", "OPTIMISTIC", f"{E['cost_opt_rt']} BP"),
-    ("dv_base", "BASE", f"{E['cost_base_rt']} BP + {E['cost_base_stop']} ON STOPS"),
+PER_100 = f"¢ PER {E['usd_100']}"
+COST_ROWS = [  # (claim for the value, name, assumed cost: cents per $100 traded, round trip)
+    ("usd_gross", "BEFORE COSTS", ""),
+    ("usd_opt", "LOW COSTS", f"{E['cost_opt_rt']}{PER_100}"),
+    ("usd_base", "NORMAL COSTS", f"{E['cost_base_rt']}{PER_100} + EXTRA AT SAFETY EXITS"),
     (
-        "dv_cons",
-        "CONSERVATIVE",
-        f"{E['cost_cons_us500']}/{E['cost_cons_us100']} BP + {E['cost_cons_stop']} ON STOPS",
+        "usd_cons",
+        "HIGH COSTS",
+        f"{E['cost_cons_us500']}/{E['cost_cons_us100']}{PER_100} + MORE AT EXITS",
     ),
 ]
 COST_Y = [356.0, 396.0, 436.0, 476.0]
@@ -781,14 +788,14 @@ def cost_layout(
     cv.alpha *= a_all
     S = (lambda cid, off=0.0: -1e9) if settled else T  # noqa: N806 (a clock, like T)
     a, dy = rise(now, S("c13", 0.1))
-    label(cv, L, 244 + dy, "THE DRIFT · P808", a, GREY, 4.8, tracking=1.6)
+    label(cv, L, 244 + dy, "THE AVERAGE MOVE", a, GREY, 4.8, tracking=1.6)
     label(cv, 240, 262 + dy, "AS A TRADE", a, GREY, 5.4, tracking=2.0)
-    cv.text(240, 286 + dy, "US500 + US100", "b", 10.5, WHITE, a, tracking=1.4)
+    cv.text(240, 286 + dy, "US STOCK INDEXES", "b", 10.5, WHITE, a, tracking=1.4)
     label(
         cv,
         240,
         300 + dy,
-        f"{E['first_year']}–{E['dv_last_year']} · {E['dv_n']} BACKTEST TRADES",
+        f"{E['dv_n']} TEST TRADES ON PAST DATA · {E['first_year']}–{E['dv_last_year']}",
         a,
         GREY,
         5.0,
@@ -798,27 +805,27 @@ def cost_layout(
         cv,
         240,
         311 + dy,
-        "NET R PER TRADE · 1R = THE AMOUNT RISKED",
+        f"AVERAGE RESULT PER TRADE · EACH ONE RISKING {E['stake_usd']}",
         a,
         GREY,
         5.0,
         tracking=1.5,
     )
-    gross = E.value("dv_gross")
+    gross = E.value("usd_gross")
     size = fit(cv, "+0.069R", "xb", 82)
     starts = [S("c13", 0.4), S("c14", 0.0), S("c14", 0.45), S("c14", 1.5)]
     for (cid, name, cost), y, t0 in zip(COST_ROWS, COST_Y, starts, strict=True):
         a, dy = rise(now, t0)
         if a <= 0:
             continue
-        hi = cid == "dv_base"
+        hi = cid == "usd_base"
         label(
             cv,
             L,
             y + dy,
             name,
             a,
-            WHITE if hi or cid == "dv_gross" else GREY,
+            WHITE if hi or cid == "usd_gross" else GREY,
             7.0,
             tracking=2.4,
             key="b" if hi else "sb",
@@ -826,7 +833,9 @@ def cost_layout(
         label(cv, TRACK_X1, y + dy, cost, a, GREY, 4.8, anchor="rs", tracking=1.2)
         cv.rect(L, y + 6, TRACK_X1, y + 14, DARK_TRACK, a)
         w = (TRACK_X1 - L) * E.value(cid) / gross
-        gb = 1.0 if settled else ease_out(ramp(now, t0 + 0.1, 0.6))
+        # the first bar grows with its counter, through the line that names it
+        grow = 1.6 if cid == "usd_gross" else 0.6
+        gb = 1.0 if settled else ease_in_out(ramp(now, t0 + 0.1, grow))
         cv.rect(
             L,
             y + 6,
@@ -835,14 +844,14 @@ def cost_layout(
             GREEN if hi else BAR_FILL,
             a * (0.95 if hi else 0.8),
         )
-        if cid == "dv_gross" and gb >= 1:
+        if cid == "usd_gross" and gb >= 1:
             # hold sheen: a slow light sweep keeps the hold alive while the line is
             # spoken (motion design, not data; episode 01's hold shimmer)
             xs = L - 20 + ((now - t0) * 120.0) % (w + 40)
             x0s, x1s = max(L, xs - 13), min(L + w, xs + 13)
             if x1s > x0s:
                 cv.rect(x0s, y + 6, x1s, y + 14, WHITE, 0.22 * a)
-        if cid != "dv_gross" and gb > 0:  # what the costs took, in red
+        if cid != "usd_gross" and gb > 0:  # what the costs took, in red
             cv.rect(
                 L + w,
                 y + 6,
@@ -851,9 +860,9 @@ def cost_layout(
                 RED,
                 0.28 * a * fade_in(now, t0 + 0.5, 0.4),
             )
-        if cid == "dv_gross" and not settled:
-            p = ease_out(ramp(now, t0 + 0.1, 1.0))
-            txt = E[cid] if p >= 1 else f"+{gross * p:.3f}R"
+        if cid == "usd_gross" and not settled:
+            p = ease_in_out(ramp(now, t0 + 0.1, grow))
+            txt = E[cid] if p >= 1 else f"${gross * p:.0f}"
         else:
             txt = E[cid]
         cv.text(
@@ -862,7 +871,7 @@ def cost_layout(
             txt,
             "xb",
             size,
-            WHITE if (hi or cid == "dv_gross") else GREY,
+            WHITE if (hi or cid == "usd_gross") else GREY,
             a,
         )
     cv.alpha = old
@@ -895,7 +904,7 @@ class Drift:
             cv,
             now,
             T("c11", 0.2),
-            f"P808 · {E['p808_instrument']} · {E['p808_years']}",
+            f"{E['p808_instrument']} · {E['p808_years']}",
             out,
         )
         a, dy = rise(now, T("c11", 0.2))
@@ -903,14 +912,14 @@ class Drift:
             cv,
             R,
             184 + dy,
-            f"{E['p808_sessions']} SESSIONS",
+            f"{E['p808_sessions']} DAYS",
             a * out,
             GREY,
             5.0,
             anchor="rs",
             tracking=1.6,
         )
-        # the close: +5.3 bp
+        # the close: about 5 cents per $100 (+5.3 bp)
         if now >= T("c12", 0.0):
             ch.ring(cv, xc, yc, now, T("c12", 0.05), GREEN, out, r=4.5)
             a, dy = rise(now, T("c12", 0.1))
@@ -919,7 +928,7 @@ class Drift:
             cv.text(
                 R,
                 yl + dy,
-                f"{E['p808_close_bp']} BP",
+                E["drift_cents"],
                 "xb",
                 size,
                 WHITE,
@@ -932,7 +941,7 @@ class Drift:
                 cv,
                 R,
                 yl + 11 + dy,
-                f"BY THE CLOSE · t {E['p808_t']}",
+                f"PER {E['usd_100']}, BY THE CLOSE",
                 a * out,
                 GREY,
                 5.0,
@@ -943,7 +952,7 @@ class Drift:
                 cv,
                 R,
                 yl + 20 + dy,
-                f"{E['p808_survive']} OF {E['p808_horizons']} HORIZONS PASS BONFERRONI",
+                "ON AVERAGE · SMALL",
                 a * out,
                 GREEN,
                 4.6,
@@ -969,7 +978,7 @@ class Costs:
     def draw(self, cv: Canvas, now: float, T) -> None:  # noqa: N803
         drift_chart(cv, now, DRIFT_THUMB, -1e9, 1.0, 1.0, 1.0)
         cost_layout(cv, now, T, settled=False)
-        # break-even on a cost axis (bp per round trip)
+        # break-even on a cost ruler: cents per $100 traded, round trip (= bp)
         ax0, ax1, ay = L, R, 556.0
         bp_max = 4.0
 
@@ -978,23 +987,31 @@ class Costs:
 
         a = fade_in(now, T("c15", -0.1), 0.4)
         g = ease_out(ramp(now, T("c15", -0.1), 0.6))
-        label(cv, L, 520, "ROUND-TRIP COST, BP", a, GREY, 4.8, tracking=1.4)
+        label(cv, L, 520, f"COST PER TRADE · CENTS PER {E['usd_100']} TRADED", a, GREY, 4.8, tracking=1.4)
         cv.line([(ax0, ay), (ax0 + (ax1 - ax0) * g, ay)], GREY, 0.5 * a, 0.6)
         label(cv, ax0, ay + 11, "0", a, GREY, 4.6, tracking=1.0)
         be = E.value("breakeven_bp")
         xb = X(be)
         gz = ease_out(ramp(now, T("c15", 0.4), 0.5))
-        cv.rect(ax0, ay - 7, ax0 + (xb - ax0) * gz, ay - 1, GREEN, 0.16 * a)
-        cv.rect(xb, ay - 7, xb + (ax1 - xb) * gz, ay - 1, RED, 0.16 * a)
+        # on "wipe it out" the two zones rise into bands and say what they mean
+        gh = ease_out(ramp(now, T("c15", 1.7), 0.45))
+        top = ay - 7 - 30 * gh
+        cv.rect(ax0, top, ax0 + (xb - ax0) * gz, ay - 1, GREEN, (0.16 + 0.06 * gh) * a)
+        cv.rect(xb, top, xb + (ax1 - xb) * gz, ay - 1, RED, (0.16 + 0.10 * gh) * a)
+        az, dz = rise(now, T("c15", 1.95))
+        label(cv, ax0 + 5, ay - 12 + dz, "STILL AHEAD", az, GREEN, 5.4, tracking=1.6, key="b")
+        label(
+            cv, ax1 - 4, ay - 12 + dz, "WIPED OUT", az, RED, 5.4, anchor="rs", tracking=1.2, key="b"
+        )
         for cid, tag in (
-            ("cost_opt_rt", "OPT"),
-            ("cost_base_rt", "BASE"),
-            ("cost_cons_us500", "CONS"),
+            ("cost_opt_rt", "LOW"),
+            ("cost_base_rt", "NORMAL"),
+            ("cost_cons_us500", "HIGH"),
         ):
             x = X(E.value(cid))
             ta = fade_in(now, T("c15", 0.2), 0.3)
             cv.line([(x, ay - 3), (x, ay + 3)], WHITE, 0.8 * ta, 0.7)
-            label(cv, x, ay + 11, E[cid], ta, WHITE, 4.6, anchor="ms", tracking=1.0)
+            label(cv, x, ay + 11, f"{E[cid]}¢", ta, WHITE, 4.6, anchor="ms", tracking=1.0)
             label(cv, x, ay + 19, tag, ta, GREY, 3.9, anchor="ms", tracking=1.0)
         x2 = X(E.value("cost_cons_us100"))
         cv.line(
@@ -1007,7 +1024,7 @@ class Costs:
             cv,
             x2,
             ay + 11,
-            E["cost_cons_us100"],
+            f"{E['cost_cons_us100']}¢",
             fade_in(now, T("c15", 0.2), 0.3),
             WHITE,
             4.6,
@@ -1023,7 +1040,7 @@ class Costs:
                 cv,
                 xb - 6,
                 ay - 26 + dy,
-                f"BREAK-EVEN {E['breakeven_bp']} BP",
+                f"BREAK-EVEN {E['be_cents']}",
                 a2,
                 GREEN,
                 5.4,
@@ -1048,7 +1065,7 @@ class Costs:
                 cv,
                 R,
                 520 + dy,
-                f"BROKER AT {E['rule_entry_time']}: NOT MEASURED · {E['ftmo_sessions']} SESSIONS",
+                "OUR BROKER'S REAL COST: NOT MEASURED",
                 a4,
                 RED,
                 4.8,

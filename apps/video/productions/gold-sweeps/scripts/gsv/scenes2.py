@@ -55,10 +55,15 @@ STRIP = np.clip(
 )  # one bar per trading day (illustrative heights)
 
 MODELS = [  # (letter, name, trades, net expectancy R) - QuantLab's figures, as shown in the reference
-    ("A", "REVERSAL", 1351, -0.069),
-    ("B", "BREAKOUT", 862, -0.078),
-    ("C", "CONFIRMED REVERSAL", 745, -0.052),
+    ("A", "BET ON A TURN BACK", 1351, -0.069),
+    ("B", "BET ON A BREAK THROUGH", 862, -0.078),
+    ("C", "TURN BACK + EXTRA CHECK", 745, -0.052),
 ]
+def usd(er: float) -> str:
+    """QuantLab's R per trade, shown as dollars on a trade risking $1,000 (1R)."""
+    return ("−" if er < 0 else "+") + f"${abs(er) * 1000:.0f}"
+
+
 ROWS_Y = [401.0, 448.0, 495.0]  # label baselines; bars sit 12 px below
 TRACK_X1 = 371.0
 
@@ -93,7 +98,7 @@ def trade_layout(
         a_all,
     )
     a, dy = rise(now, T(21.1))
-    label(cv, L, 236 + dy, "ONE SWEEP", a * a_all, GREY, 5.6, tracking=2.0)
+    label(cv, L, 236 + dy, "ONE CROSSING", a * a_all, GREY, 5.6, tracking=2.0)
     # big chart shrinks into the thumbnail (reference pull-out 20.4-21.0)
     g = 1.0 if settled else ease_in_out(ramp(now, K(21.0), K(21.45) - K(21.0)))
     v = ch.lerp_view(BIG, THUMB, g)
@@ -238,7 +243,7 @@ class YearGrid:
                 cv,
                 x1,
                 lab + dy,
-                "PDH SWEPT" if side == "h" else "PDL SWEPT",
+                "HIGH CROSSED" if side == "h" else "LOW CROSSED",
                 a2,
                 GREEN,
                 4.8,
@@ -261,7 +266,7 @@ class YearGrid:
             )
             a, dy = rise(now, K(14.3))
             label(cv, L, 221 + dy, "OF DAYS: AT LEAST", a, GREY, 5.6, tracking=2.0)
-            label(cv, L, 231 + dy, "ONE SIDE SWEPT", a, GREY, 5.6, tracking=2.0)
+            label(cv, L, 231 + dy, "HIGH OR LOW CROSSED", a, GREY, 5.6, tracking=2.0)
         a, dy = rise(now, K(15.5))
         cv.line(
             [(253, 160), (253, 160 + 76 * ease_out(ramp(now, K(15.5), 0.4)))],
@@ -279,14 +284,14 @@ class YearGrid:
             a,
             tracking=-0.5,
         )
-        label(cv, 282, 221 + dy, "RETURNED TO THE RANGE", a, GREY, 5.6, tracking=2.0)
+        label(cv, 282, 221 + dy, "CAME BACK INSIDE", a, GREY, 5.6, tracking=2.0)
         a, dy = rise(now, K(15.0))
         cv.text(
             L,
             626 + dy,
-            "LOOKS LIKE AN EDGE…",
+            "LOOKS LIKE EASY MONEY…",
             "xb",
-            fit(cv, "SOUNDS LIKE AN EDGE...", "xb", 360),
+            fit(cv, "LOOKS LIKE EASY MONEY…", "xb", 400),
             WHITE,
             a,
         )
@@ -311,7 +316,7 @@ class CoinFlip:
 
     def draw(self, cv: Canvas, now: float, K: Mapper) -> None:  # noqa: N803
         a, dy = rise(now, K(33.3))
-        label(cv, L, 158 + dy, "RECLAIM RATE", a, GREY, 5.4, tracking=2.0)
+        label(cv, L, 158 + dy, "HOW OFTEN IT CAME BACK", a, GREY, 5.4, tracking=2.0)
         cv.text(
             L,
             185 + dy,
@@ -382,7 +387,7 @@ class CoinFlip:
             tracking=-0.8,
         )
         a5, dy5 = rise(now, K(37.4))
-        label(cv, L, 411 + dy5, "DIRECTIONAL OUTCOME", a5, GREY, 5.6, tracking=2.0)
+        label(cv, L, 411 + dy5, "WHICH WAY IT WENT NEXT", a5, GREY, 5.6, tracking=2.0)
 
 
 @dataclass
@@ -398,7 +403,7 @@ class NetExpectancy:
             cv,
             R,
             372 + dy,
-            "NET EXPECTANCY",
+            "AVERAGE PER TRADE",
             a * out,
             GREY,
             5.0,
@@ -409,7 +414,7 @@ class NetExpectancy:
             cv,
             R,
             382 + dy,
-            "AFTER COSTS",
+            "RISKING $1,000, AFTER COSTS",
             a * out,
             GREY,
             5.0,
@@ -424,7 +429,7 @@ class NetExpectancy:
             cv.text(
                 397,
                 y + 13 + dy,
-                f"{er:+.3f}R".replace("-", "−"),
+                usd(er),
                 "xb",
                 size,
                 WHITE,
@@ -435,7 +440,7 @@ class NetExpectancy:
             cv,
             L,
             551 + dy,
-            "BAR LENGTH = NUMBER OF TRADES PER MODEL",
+            "BAR LENGTH = NUMBER OF TRADES",
             a * out,
             GREY,
             4.8,
@@ -529,12 +534,12 @@ class Special:
         background_chart(cv, now, K(43.5), K(53.4), 0.22 * g)
         size = fit(cv, "BUT WHAT HAPPENS", "xb", 242.0)
         headline(
-            cv, [("ARE PDH & PDL", K(44.5)), ("ACTUALLY SPECIAL?", K(45.0))], now, size
+            cv, [("ARE YESTERDAY'S LEVELS", K(44.5)), ("ACTUALLY SPECIAL?", K(45.0))], now, size
         )
         # the two panels
         for x0, x1, bars, lvl_col, title, tag, t0 in (
-            (L, 251.0, PANEL_L, LEVEL, "PDH / PDL SWEEP", "PDH", 47.0),
-            (282.0, 482.0, PANEL_R, GREY, "MATCHED CONTROL LEVEL", "CONTROL", 48.0),
+            (L, 251.0, PANEL_L, LEVEL, "YESTERDAY'S HIGH / LOW", "PDH", 47.0),
+            (282.0, 482.0, PANEL_R, GREY, "AN ORDINARY PRICE LEVEL", "CONTROL", 48.0),
         ):
             a, dy = rise(now, K(t0))
             label(
@@ -592,7 +597,7 @@ class Special:
             cv,
             L,
             490 + dy,
-            "MATCHED FOR DISTANCE / VOLATILITY",
+            "SAME DISTANCE, SAME CONDITIONS",
             a,
             GREY,
             5.0,
@@ -610,12 +615,12 @@ class Special:
         )
         size2 = fit(cv, "NO SIGNIFICANT", "xb", 328)
         a, dy = rise(now, K(51.0))
-        cv.text(L, 552 + dy, "NO SIGNIFICANT", "xb", size2, WHITE, a)
+        cv.text(L, 552 + dy, "NO REAL", "xb", size2, WHITE, a)
         a, dy = rise(now, K(51.5))
         cv.text(L, 552 + size2 * 1.12 + dy, "ADVANTAGE", "xb", size2, WHITE, a)
         a, dy = rise(now, K(52.0))
-        label(cv, 330, 600 + dy, "NONE OF THE MODELS", a, GREY, 5.0, tracking=1.8)
-        label(cv, 330, 610 + dy, "BEAT THE CONTROL GROUP", a, GREY, 5.0, tracking=1.8)
+        label(cv, 330, 600 + dy, "NO STRATEGY CLEARLY", a, GREY, 5.0, tracking=1.8)
+        label(cv, 330, 610 + dy, "BEAT THE ORDINARY LEVELS", a, GREY, 5.0, tracking=1.8)
 
 
 # --- S08 ---------------------------------------------------------------------------------------
@@ -629,7 +634,7 @@ class Verdict:
     def draw(self, cv: Canvas, now: float, K: Mapper) -> None:  # noqa: N803
         background_chart(cv, now, K(43.5), K(61.0), 0.20)
         a, dy = rise(now, K(53.9))
-        label(cv, L, 160 + dy, "PDH / PDL SWEEPS", a, GREY, 5.4, tracking=2.0)
+        label(cv, L, 160 + dy, "CROSSING YESTERDAY'S HIGH OR LOW", a, GREY, 5.4, tracking=2.0)
         cv.text(
             L,
             222 + dy,
@@ -640,17 +645,17 @@ class Verdict:
             a,
             tracking=-0.8,
         )
-        label(cv, L, 242 + dy, "RECLAIMED", a, GREY, 5.4, tracking=2.0)
+        label(cv, L, 242 + dy, "CAME BACK INSIDE", a, GREY, 5.4, tracking=2.0)
         cv.line([(L, 265), (R, 265)], GREY, 0.18 * a, 0.5)
         q = fit(cv, "RECLAIM?", "xb", 152)
         a, dy = rise(now, K(55.5))
-        cv.text(L, 305 + dy, "RECLAIM?", "xb", q, GREY, a)
+        cv.text(L, 305 + dy, "BACK?", "xb", q, GREY, a)
         a, dy = rise(now, K(56.0))
         cv.text(282, 305 + dy, "YES.", "xb", q, GREEN, a)
         a, dy = rise(now, K(57.5))
-        cv.text(L, 344 + dy, "EDGE?", "xb", q, GREY, a)
+        cv.text(L, 344 + dy, "PAYS?", "xb", q, GREY, a)
         a, dy = rise(now, K(58.0))
-        cv.text(282, 344 + dy, "NOT FOUND.", "xb", q, RED, a)
+        cv.text(282, 344 + dy, "NO.", "xb", q, RED, a)
         a, dy = rise(now, K(56.5))
         cv.line([(L, 374), (R, 374)], GREY, 0.18 * a, 0.5)
         cv.text(
@@ -663,18 +668,18 @@ class Verdict:
             a,
             tracking=-0.3,
         )
-        label(cv, L, 426 + dy, "AFTER THE RECLAIM", a, GREY, 4.8, tracking=1.8)
+        label(cv, L, 426 + dy, "WHICH WAY NEXT, ONCE BACK", a, GREY, 4.8, tracking=1.8)
         for (letter, _, _, er), y in zip(MODELS, (396.0, 417.0, 438.0), strict=True):
             label(cv, 300, y + dy, letter, a, GREEN, 5.0, tracking=1.0, key="b")
-            cv.text(312, y + dy, f"{er:+.3f}R".replace("-", "−"), "xb", 9.5, WHITE, a)
+            cv.text(312, y + dy, usd(er), "xb", 9.5, WHITE, a)
         label(
-            cv, 300, 457 + dy, "ALL VALUES NET AFTER COSTS", a, GREY, 4.6, tracking=1.6
+            cv, 300, 457 + dy, "PER $1,000 RISKED, AFTER COSTS", a, GREY, 4.6, tracking=1.6
         )
         cv.line([(L, 484), (R, 484)], GREY, 0.18 * a, 0.5)
         tsize = fit(cv, "HIGH RECLAIM RATE", "b", 248, 3.2)
         a, dy = rise(now, K(59.0))
         label(
-            cv, L, 518 + dy, "HIGH RECLAIM RATE", a, WHITE, tsize, tracking=3.2, key="b"
+            cv, L, 518 + dy, "COMES BACK OFTEN", a, WHITE, tsize, tracking=3.2, key="b"
         )
         a, dy = rise(now, K(59.5))
         cv.text(L + 1, 562 + dy, "≠", "xb", 24.0, GREEN, a)
@@ -683,7 +688,7 @@ class Verdict:
             cv,
             L,
             590 + dy,
-            "PROFITABLE STRATEGY",
+            "A WAY TO MAKE MONEY",
             a,
             WHITE,
             tsize,
