@@ -14,7 +14,6 @@ from unittest.mock import patch
 from uuid import uuid4
 
 import pytest
-from support.verified_candles import prepare_verified_candles
 
 from aurum_core.marketdata.instrument_registry import (
     InstrumentMetadata,
@@ -28,6 +27,7 @@ from aurum_core.research_runner import (
 )
 from aurum_core.research_runner.db import session_scope
 from aurum_core.research_runner.models import ResearchRunEventRow, ResearchRunRow
+from support.verified_candles import prepare_verified_candles
 
 
 def _register_campaign(
