@@ -2,14 +2,22 @@
 
 If assets/audio/narration/human/<cue>.wav exists it is used as-is (drop in
 a recorded voice-over and re-render; timing follows it automatically).
-Otherwise the line is synthesised with festival's cmu_us_slt_arctic_hts
-voice (EST-2003 / BSD-3 licence: any purpose) at a uniform rate.
+Otherwise the line is synthesised locally by the engine the script names
+in `voice.engine`:
+
+* "festival": cmu_us_slt_arctic_hts (EST-2003 / BSD-3: any purpose), at a
+  uniform rate. Intelligible, but audibly synthetic.
+* "kokoro": Kokoro-82M (Apache-2.0 weights), a neural voice that sounds
+  natural, run on the CPU through kokoro-onnx. The model is not in the
+  repository; scripts/fetch_voice.py downloads it into productions/.models/
+  and records its hashes.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import wave
 from pathlib import Path
@@ -17,6 +25,11 @@ from pathlib import Path
 import numpy as np
 
 SR = 48_000
+MODELS = Path(
+    os.environ.get(
+        "AURUM_VOICE_MODELS", Path(__file__).resolve().parents[3] / ".models"
+    )
+)
 
 
 def _trim(a: np.ndarray, floor: float = 0.02, pad: float = 0.03) -> np.ndarray:
@@ -85,10 +98,64 @@ def synthesise(text: str, rate: float, out: Path) -> None:
     res.unlink()
 
 
+_KOKORO = None
+
+
+def _kokoro():
+    global _KOKORO
+    if _KOKORO is None:
+        from kokoro_onnx import Kokoro
+
+        model, voices = (
+            MODELS / "kokoro" / "model.onnx",
+            MODELS / "kokoro" / "voices.npz",
+        )
+        if not (model.exists() and voices.exists()):
+            raise SystemExit(
+                f"Kokoro voice model not found in {model.parent}. "
+                "Run gold-sweeps/scripts/fetch_voice.py (it needs access to huggingface.co)."
+            )
+        _KOKORO = Kokoro(str(model), str(voices))
+    return _KOKORO
+
+
+def synthesise_kokoro(text: str, voice: str, speed: float, out: Path) -> None:
+    samples, sr = _kokoro().create(text, voice=voice, speed=speed, lang="en-us")
+    raw = out.with_suffix(".raw.wav")
+    with wave.open(str(raw), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes())
+    res = out.with_suffix(".48k.wav")
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-y",
+            "-i",
+            str(raw),
+            "-ac",
+            "1",
+            "-ar",
+            str(SR),
+            "-af",
+            "aresample=resampler=soxr",
+            str(res),
+        ],
+        check=True,
+    )
+    write(out, _trim(read(res)))
+    raw.unlink()
+    res.unlink()
+
+
 def build(script_path: Path, audio_dir: Path) -> dict[str, dict]:
     """Return cue id -> {path, seconds, source}. Cached by text, voice and rate."""
     script = json.loads(script_path.read_text())
-    rate = script["voice"]["rate"]
+    v = script["voice"]
+    engine = v.get("engine", "festival")
     human = audio_dir / "human"
     audio_dir.mkdir(parents=True, exist_ok=True)
     out: dict[str, dict] = {}
@@ -99,16 +166,26 @@ def build(script_path: Path, audio_dir: Path) -> dict[str, dict]:
             a = read(h)
             out[cue["id"]] = {"path": str(h), "seconds": len(a) / SR, "source": "human"}
             continue
-        key = hashlib.sha256(f"{text}|slt_hts|{rate}".encode()).hexdigest()[:10]
+        if engine == "kokoro":
+            tag, source = (
+                f"kokoro|{v['voice']}|{v['speed']}",
+                f"kokoro-82m {v['voice']}",
+            )
+        else:
+            tag, source = f"slt_hts|{v['rate']}", "festival cmu_us_slt_arctic_hts"
+        key = hashlib.sha256(f"{text}|{tag}".encode()).hexdigest()[:10]
         path = audio_dir / f"{cue['id']}-{key}.wav"
         if not path.exists():
             for old in audio_dir.glob(f"{cue['id']}-*.wav"):
                 old.unlink()
-            synthesise(text, rate, path)
+            if engine == "kokoro":
+                synthesise_kokoro(text, v["voice"], float(v["speed"]), path)
+            else:
+                synthesise(text, v["rate"], path)
         a = read(path)
         out[cue["id"]] = {
             "path": str(path),
             "seconds": round(len(a) / SR, 4),
-            "source": "festival cmu_us_slt_arctic_hts",
+            "source": source,
         }
     return out

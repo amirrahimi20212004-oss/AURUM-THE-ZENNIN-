@@ -252,7 +252,11 @@ def main() -> None:
             ),
             float,
         )
-        for y0, y1 in ((420, 520), (2480, 2720)):  # header and caption text
+        # the header is always on screen; the caption band only counts while a caption is
+        crops = [(420, 520)]
+        if any(c.start <= k / FPS <= c.end for c in tl.all_cues()):
+            crops.append((2480, 2720))
+        for y0, y1 in crops:
             crop = (slice(y0, y1), slice(100, 2060))
             ratios.append(above_nyquist(big[crop]) / above_nyquist(up[crop]))
     rep.add(
@@ -295,7 +299,14 @@ def main() -> None:
         ffmpeg_filter(vf="freezedetect=n=0.0005:d=2.5"),
         re.S,
     )
-    rep.add("5. no frozen stretch longer than 2.5 s", not freezes, str(freezes))
+    # the end card is held by design (style bible, section 7); everything before it must move
+    frozen = [f for f in freezes if float(f[0]) < tl.end_card_start - 0.5]
+    rep.add(
+        "5. no frozen stretch longer than 2.5 s (the end card's designed hold excepted)",
+        not frozen,
+        str(frozen)
+        + (f"; end-card hold {freezes[-1]}" if len(freezes) > len(frozen) else ""),
+    )
 
     # 6, 16 loudness and clipping
     eb = ffmpeg_filter(af="ebur128=peak=true")

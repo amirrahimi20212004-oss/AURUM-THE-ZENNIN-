@@ -835,6 +835,13 @@ def cost_layout(
             GREEN if hi else BAR_FILL,
             a * (0.95 if hi else 0.8),
         )
+        if cid == "dv_gross" and gb >= 1:
+            # hold sheen: a slow light sweep keeps the hold alive while the line is
+            # spoken (motion design, not data; episode 01's hold shimmer)
+            xs = L - 20 + ((now - t0) * 120.0) % (w + 40)
+            x0s, x1s = max(L, xs - 13), min(L + w, xs + 13)
+            if x1s > x0s:
+                cv.rect(x0s, y + 6, x1s, y + 14, WHITE, 0.22 * a)
         if cid != "dv_gross" and gb > 0:  # what the costs took, in red
             cv.rect(
                 L + w,

@@ -1,5 +1,17 @@
 {
- "out": "renders/aurum_gold_sweeps.mp4",
+ "out": "final/AURUM_GOLD_SWEEPS_FINAL.mp4",
+ "resolution": "2160x3840",
  "frames": 1998,
- "frame_digest_sha256": "ffa123d3f4ff52e3cb2ae77a25fe992ac32c9b0c79c47f2592e1bf1b8b7da82a"
+ "frame_digest_sha256": "51c76e37f399b5083d1cdb5c4fbec3b707808caeb52d015ee09267def0fe110a",
+ "encoder": {
+  "codec": "libx264",
+  "profile": "high",
+  "level": "5.1",
+  "crf": 6,
+  "preset": "veryslow",
+  "x264_params": "aq-mode=3:vbv-maxrate=240000:vbv-bufsize=240000",
+  "pix_fmt": "yuv420p",
+  "colour": "BT.709 matrix, limited range, tagged BT.709",
+  "audio": "aac 320k 48 kHz"
+ }
 }

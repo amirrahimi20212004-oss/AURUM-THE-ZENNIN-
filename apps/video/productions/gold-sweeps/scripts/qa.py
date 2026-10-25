@@ -149,7 +149,14 @@ def main() -> None:
         ffmpeg_filter(vf="freezedetect=n=0.0005:d=2.5"),
         re.S,
     )
-    rep.add("no frozen stretch longer than 2.5 s", not freezes, str(freezes))
+    # the end card is held by design (style bible, section 7); everything before it must move
+    frozen = [f for f in freezes if float(f[0]) < tl.end_card_start - 0.5]
+    rep.add(
+        "no frozen stretch longer than 2.5 s (the end card's designed hold excepted)",
+        not frozen,
+        str(frozen)
+        + (f"; end-card hold {freezes[-1]}" if len(freezes) > len(frozen) else ""),
+    )
 
     # loudness and clipping
     eb = ffmpeg_filter(af="ebur128=peak=true")

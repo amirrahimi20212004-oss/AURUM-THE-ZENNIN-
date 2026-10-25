@@ -1,9 +1,9 @@
 {
  "checks": [
   {
-   "check": "resolution 1080x1920 (9:16)",
+   "check": "native Ultra HD 4K: 2160x3840 (9:16)",
    "pass": true,
-   "detail": "1080x1920"
+   "detail": "2160x3840, 10,171 kb/s"
   },
   {
    "check": "30 fps, matching the reference",
@@ -36,9 +36,9 @@
    "detail": "[]"
   },
   {
-   "check": "no frozen stretch longer than 2.5 s",
+   "check": "no frozen stretch longer than 2.5 s (the end card's designed hold excepted)",
    "pass": true,
-   "detail": "[]"
+   "detail": "[]; end-card hold ('62.4333', '3.13333')"
   },
   {
    "check": "integrated loudness -16 LUFS (±1)",
@@ -48,7 +48,7 @@
   {
    "check": "true peak at most -1.0 dBTP (no clipping)",
    "pass": true,
-   "detail": "-3.0 dBTP"
+   "detail": "-2.9 dBTP"
   },
   {
    "check": "narration aligned with captions (cross-correlation)",
@@ -92,9 +92,9 @@
   }
  ],
  "loudness_lufs": -16.0,
- "true_peak_dbtp": -3.0,
+ "true_peak_dbtp": -2.9,
  "sync_lag_s": 0.0,
- "sync_r": 0.40563123035265775,
+ "sync_r": 0.4058509543929065,
  "figures_held_on_screen": [
   "0%",
   "01",

@@ -203,6 +203,11 @@ the research and whether charts are illustrative.
   1.2, trimmed, 48 kHz. A recorded take dropped at
   `assets/audio/narration/human/<cue>.wav` replaces any line, and timing
   follows it.
+- **Next series voice (wired in, not yet active):** Kokoro-82M, a neural
+  voice that sounds natural, with Apache-2.0 weights, run locally (no paid
+  API). Setting `"engine": "kokoro"` in a script's `voice` switches to it,
+  once `gold-sweeps/scripts/fetch_voice.py` has downloaded the model. That
+  needs network access to `huggingface.co` and its file host `*.hf.co`.
 
 ## 9. Encoding: the master profile
 

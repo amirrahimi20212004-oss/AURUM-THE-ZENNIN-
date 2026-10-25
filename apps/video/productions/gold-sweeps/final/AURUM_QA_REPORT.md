@@ -6,20 +6,22 @@
 
 An Aurum production that rebuilds the visual language, pacing and narrative structure of QuantLab's gold PDH/PDL sweep video from scratch. Every graphic was drawn programmatically; no reference footage, audio or watermark is used in the final video. The research and its figures are QuantLab's and are credited as such and marked as not independently verified by Aurum.
 
+**Format:** the final is native Ultra HD 4K, 2160x3840, drawn at 4K (never upscaled), encoded with the series master profile: H.264 High CRF 6, veryslow, aq-mode 3, BT.709 matrix and tags, AAC 320 kb/s. It was re-rendered from the same frames as the first 1080p delivery; that delivery's RGB-to-YUV conversion used BT.601 under a BT.709 tag, which dulled Aurum green on BT.709 players. Fixed in the series encoder (see ../AURUM_VIDEO_STYLE_BIBLE.md, section 9).
+
 ## Checks (measured on the decoded final file)
 
 | check | result | detail |
 |---|---|---|
-| resolution 1080x1920 (9:16) | PASS | 1080x1920 |
+| native Ultra HD 4K: 2160x3840 (9:16) | PASS | 2160x3840, 10,171 kb/s |
 | 30 fps, matching the reference | PASS | 30/1 |
 | H.264 High, yuv420p | PASS | h264 High yuv420p |
 | AAC 48 kHz stereo | PASS | aac 48000 Hz 2 ch |
 | duration matches the timeline | PASS | 66.60 s vs 66.61 s |
 | frame count | PASS | 1998 frames |
 | no black frames | PASS | [] |
-| no frozen stretch longer than 2.5 s | PASS | [] |
+| no frozen stretch longer than 2.5 s (the end card's designed hold excepted) | PASS | []; end-card hold ('62.4333', '3.13333') |
 | integrated loudness -16 LUFS (±1) | PASS | -16.0 LUFS |
-| true peak at most -1.0 dBTP (no clipping) | PASS | -3.0 dBTP |
+| true peak at most -1.0 dBTP (no clipping) | PASS | -2.9 dBTP |
 | narration aligned with captions (cross-correlation) | PASS | lag +0.00 s, r=0.41 |
 | every held on-screen number is a reference figure | PASS | 26 distinct figures checked |
 | all text inside the platform-safe area | PASS |  |
@@ -29,7 +31,7 @@ An Aurum production that rebuilds the visual language, pacing and narrative stru
 | every scene animates | PASS |  |
 | no blank scenes | PASS |  |
 
-Loudness -16.0 LUFS integrated, true peak -3.0 dBTP. Narration/caption alignment: best lag +0.00 s, r = 0.41.
+Loudness -16.0 LUFS integrated, true peak -2.9 dBTP. Narration/caption alignment: best lag +0.00 s, r = 0.41.
 
 Figures held on screen (each matched against the reference's figures): `0%`, `01`, `02`, `03`, `04`, `05`, `06`, `1,351`, `1,694`, `100%`, `15`, `2019`, `2026`, `49`, `49–51%`, `50%`, `51`, `745`, `85`, `85%`, `862`, `92.1`, `92.1%`, `−0.052R`, `−0.069R`, `−0.078R`.
 
