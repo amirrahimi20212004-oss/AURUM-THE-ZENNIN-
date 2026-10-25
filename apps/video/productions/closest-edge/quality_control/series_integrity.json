@@ -1,0 +1,15 @@
+{
+ "what": "full re-renders after the engine hooks and the lint pass; raw RGB frame streams hashed",
+ "episode_01": {
+  "committed_digest": "ffa123d3f4ff52e3cb2ae77a25fe992ac32c9b0c79c47f2592e1bf1b8b7da82a",
+  "re_rendered_digest": "ffa123d3f4ff52e3cb2ae77a25fe992ac32c9b0c79c47f2592e1bf1b8b7da82a",
+  "identical": true,
+  "frames": 1998
+ },
+ "episode_02": {
+  "final_digest": "5f84100f4205ab7b67614ee3ed77c867e703d64a5ead683a87a0c3561c2ffa84",
+  "re_rendered_digest": "5f84100f4205ab7b67614ee3ed77c867e703d64a5ead683a87a0c3561c2ffa84",
+  "identical": true,
+  "frames": 2250
+ }
+}

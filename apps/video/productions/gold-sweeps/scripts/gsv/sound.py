@@ -99,7 +99,7 @@ def impact(rng: np.random.Generator) -> np.ndarray:
     return body + air
 
 
-def build(prod, out: Path, work: Path) -> dict:
+def build(prod, out: Path, work: Path, impacts: list[float] | None = None) -> dict:
     tl = prod.timeline
     n = int((tl.duration + 0.3) * SR)
     voice = np.zeros(n)
@@ -131,7 +131,8 @@ def build(prod, out: Path, work: Path) -> dict:
             fx[i0 : i0 + len(w)] += w[: n - i0]
             events.append({"t": round(t, 2), "kind": "whoosh"})
     K = prod.K
-    for t, kind in ((K(8.33), "impact"), (K(51.0), "impact"), (K(58.0), "impact")):
+    beats = impacts if impacts is not None else [K(8.33), K(51.0), K(58.0)]
+    for t, kind in ((b, "impact") for b in beats):
         h = impact(rng) * 0.22
         i0 = int(t * SR)
         fx[i0 : i0 + len(h)] += h[: n - i0]

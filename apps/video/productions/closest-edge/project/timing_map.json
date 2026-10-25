@@ -1,0 +1,318 @@
+{
+ "fps": 30,
+ "duration_s": 74.992,
+ "frames": 2250,
+ "clock": "narration: each line starts `pause` seconds after the previous line ends",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "log",
+   "pause_before_s": 0.33,
+   "start_s": 0.33,
+   "end_s": 2.96,
+   "start_frame": 10,
+   "end_frame": 89,
+   "caption": "Aurum has logged **27** strategy families."
+  },
+  {
+   "id": "c02",
+   "scene": "log",
+   "pause_before_s": 0.35,
+   "start_s": 3.31,
+   "end_s": 5.485,
+   "start_frame": 99,
+   "end_frame": 165,
+   "caption": "Not one is a proven, profitable edge."
+  },
+  {
+   "id": "c03",
+   "scene": "log",
+   "pause_before_s": 0.35,
+   "start_s": 5.835,
+   "end_s": 7.191,
+   "start_frame": 175,
+   "end_frame": 216,
+   "caption": "But one has not been ruled out."
+  },
+  {
+   "id": "c04",
+   "scene": "rule",
+   "pause_before_s": 0.65,
+   "start_s": 7.841,
+   "end_s": 9.214,
+   "start_frame": 235,
+   "end_frame": 276,
+   "caption": "It trades the New York open."
+  },
+  {
+   "id": "c05",
+   "scene": "rule",
+   "pause_before_s": 0.35,
+   "start_s": 9.564,
+   "end_s": 10.938,
+   "start_frame": 287,
+   "end_frame": 328,
+   "caption": "Watch the first **5 minutes**."
+  },
+  {
+   "id": "c06",
+   "scene": "rule",
+   "pause_before_s": 0.35,
+   "start_s": 11.288,
+   "end_s": 13.221,
+   "start_frame": 339,
+   "end_frame": 397,
+   "caption": "Up? Buy at **9:35**."
+  },
+  {
+   "id": "c07",
+   "scene": "rule",
+   "pause_before_s": 0.25,
+   "start_s": 13.471,
+   "end_s": 14.491,
+   "start_frame": 404,
+   "end_frame": 435,
+   "caption": "Down? Sell."
+  },
+  {
+   "id": "c08",
+   "scene": "rule",
+   "pause_before_s": 0.35,
+   "start_s": 14.841,
+   "end_s": 17.081,
+   "start_frame": 445,
+   "end_frame": 512,
+   "caption": "Stop: half the average daily range."
+  },
+  {
+   "id": "c09",
+   "scene": "rule",
+   "pause_before_s": 0.35,
+   "start_s": 17.431,
+   "end_s": 19.564,
+   "start_frame": 523,
+   "end_frame": 587,
+   "caption": "No target. Out at **3:55**."
+  },
+  {
+   "id": "c10",
+   "scene": "rule",
+   "pause_before_s": 0.35,
+   "start_s": 19.914,
+   "end_s": 21.863,
+   "start_frame": 597,
+   "end_frame": 656,
+   "caption": "The bet: the opening move keeps going."
+  },
+  {
+   "id": "c11",
+   "scene": "drift",
+   "pause_before_s": 0.65,
+   "start_s": 22.512,
+   "end_s": 24.391,
+   "start_frame": 675,
+   "end_frame": 732,
+   "caption": "Over **4,000** sessions, it did:"
+  },
+  {
+   "id": "c12",
+   "scene": "drift",
+   "pause_before_s": 0.25,
+   "start_s": 24.641,
+   "end_s": 27.322,
+   "start_frame": 739,
+   "end_frame": 820,
+   "caption": "**+5.3 basis points** by the close."
+  },
+  {
+   "id": "c13",
+   "scene": "drift",
+   "pause_before_s": 0.45,
+   "start_s": 27.772,
+   "end_s": 31.028,
+   "start_frame": 833,
+   "end_frame": 931,
+   "caption": "As a trade: **+0.069R** before costs."
+  },
+  {
+   "id": "c14",
+   "scene": "costs",
+   "pause_before_s": 0.65,
+   "start_s": 31.678,
+   "end_s": 34.542,
+   "start_frame": 950,
+   "end_frame": 1036,
+   "caption": "After base costs: **+0.046R**."
+  },
+  {
+   "id": "c15",
+   "scene": "costs",
+   "pause_before_s": 0.35,
+   "start_s": 34.892,
+   "end_s": 37.672,
+   "start_frame": 1047,
+   "end_frame": 1130,
+   "caption": "Break-even: about **3.3 basis points**."
+  },
+  {
+   "id": "c16",
+   "scene": "costs",
+   "pause_before_s": 0.35,
+   "start_s": 38.022,
+   "end_s": 40.206,
+   "start_frame": 1141,
+   "end_frame": 1206,
+   "caption": "The broker's real spread? Never measured."
+  },
+  {
+   "id": "c17",
+   "scene": "curve",
+   "pause_before_s": 1.0,
+   "start_s": 41.206,
+   "end_s": 44.024,
+   "start_frame": 1236,
+   "end_frame": 1321,
+   "caption": "In the held-out years: **+0.060R**."
+  },
+  {
+   "id": "c18",
+   "scene": "curve",
+   "pause_before_s": 0.35,
+   "start_s": 44.374,
+   "end_s": 46.261,
+   "start_frame": 1331,
+   "end_frame": 1388,
+   "caption": "Positive in every period tested."
+  },
+  {
+   "id": "c19",
+   "scene": "luck",
+   "pause_before_s": 0.5,
+   "start_s": 46.761,
+   "end_s": 47.516,
+   "start_frame": 1403,
+   "end_frame": 1425,
+   "caption": "Real, or luck?"
+  },
+  {
+   "id": "c20",
+   "scene": "luck",
+   "pause_before_s": 0.35,
+   "start_s": 47.866,
+   "end_s": 50.961,
+   "start_frame": 1436,
+   "end_frame": 1529,
+   "caption": "Flip each trade's direction at random, **1,000** times:"
+  },
+  {
+   "id": "c21",
+   "scene": "luck",
+   "pause_before_s": 0.25,
+   "start_s": 51.211,
+   "end_s": 52.306,
+   "start_frame": 1536,
+   "end_frame": 1569,
+   "caption": "only **8** do as well."
+  },
+  {
+   "id": "c22",
+   "scene": "luck",
+   "pause_before_s": 0.35,
+   "start_s": 52.656,
+   "end_s": 54.149,
+   "start_frame": 1580,
+   "end_frame": 1624,
+   "caption": "The direction isn't a coin flip."
+  },
+  {
+   "id": "c23",
+   "scene": "luck",
+   "pause_before_s": 0.45,
+   "start_s": 54.599,
+   "end_s": 56.53,
+   "start_frame": 1638,
+   "end_frame": 1696,
+   "caption": "But drop the best **1%** of trades,"
+  },
+  {
+   "id": "c24",
+   "scene": "luck",
+   "pause_before_s": 0.12,
+   "start_s": 56.65,
+   "end_s": 58.129,
+   "start_frame": 1700,
+   "end_frame": 1744,
+   "caption": "and the average turns negative."
+  },
+  {
+   "id": "c25",
+   "scene": "lessons",
+   "pause_before_s": 0.65,
+   "start_s": 58.779,
+   "end_s": 61.083,
+   "start_frame": 1763,
+   "end_frame": 1832,
+   "caption": "It misses the pre-registered significance bar."
+  },
+  {
+   "id": "c26",
+   "scene": "lessons",
+   "pause_before_s": 0.35,
+   "start_s": 61.433,
+   "end_s": 63.93,
+   "start_frame": 1843,
+   "end_frame": 1918,
+   "caption": "Confirming it would take about **15 years** of data."
+  },
+  {
+   "id": "c27",
+   "scene": "verdict",
+   "pause_before_s": 0.65,
+   "start_s": 64.58,
+   "end_s": 65.612,
+   "start_frame": 1937,
+   "end_frame": 1968,
+   "caption": "So: close."
+  },
+  {
+   "id": "c28",
+   "scene": "verdict",
+   "pause_before_s": 0.25,
+   "start_s": 65.862,
+   "end_s": 66.901,
+   "start_frame": 1976,
+   "end_frame": 2007,
+   "caption": "But close isn't proof."
+  },
+  {
+   "id": "c29",
+   "scene": "verdict",
+   "pause_before_s": 0.35,
+   "start_s": 67.251,
+   "end_s": 69.576,
+   "start_frame": 2018,
+   "end_frame": 2087,
+   "caption": "Until costs are measured and new data agrees,"
+  },
+  {
+   "id": "c30",
+   "scene": "verdict",
+   "pause_before_s": 0.12,
+   "start_s": 69.696,
+   "end_s": 71.06,
+   "start_frame": 2091,
+   "end_frame": 2132,
+   "caption": "it's still a hypothesis."
+  },
+  {
+   "id": "c31",
+   "scene": "end",
+   "pause_before_s": 1.0,
+   "start_s": 72.06,
+   "end_s": 73.992,
+   "start_frame": 2162,
+   "end_frame": 2220,
+   "caption": "Aurum research: **inconclusive**."
+  }
+ ]
+}

@@ -9,6 +9,7 @@ RGBA blending mode, so layers genuinely overlap during dissolves.
 from __future__ import annotations
 
 import math
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -16,8 +17,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 REF_W, REF_H = 576, 1024
-OUT_W, OUT_H = 1080, 1920
-SCALE = OUT_W / REF_W  # 1.875
+# AURUM_RES=2160 draws the same vectors natively at 2160x3840 (not an upscale).
+OUT_W = int(os.environ.get("AURUM_RES", "1080"))
+OUT_H = OUT_W * 16 // 9
+SCALE = OUT_W / REF_W  # 1.875 at 1080x1920
 FPS = 30
 
 FONT_DIR = Path(__file__).resolve().parents[2] / "assets" / "fonts"

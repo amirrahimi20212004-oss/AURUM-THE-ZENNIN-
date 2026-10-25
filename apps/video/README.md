@@ -129,6 +129,20 @@ For a price replay, the adapter must also provide `candles` (a
 `TradeLedger`. `replay.validate` must pass on them before a replay scene
 renders.
 
+## Productions: the research video series
+
+Hand-directed episodes live in `productions/`. They share one design system:
+episode 01's `productions/gold-sweeps/scripts/gsv`. Later episodes import it
+rather than copy it. Its rules are written down in
+`productions/AURUM_VIDEO_STYLE_BIBLE.md`.
+
+| episode | directory | subject |
+|---|---|---|
+| 01 · Gold Sweeps | `productions/gold-sweeps/` | QuantLab's PDH/PDL sweep study, rebuilt in Aurum's style, credited, not verified by Aurum |
+| 02 · The Closest Edge | `productions/closest-edge/` | Aurum's opening-drift strategy (P808 → P911 → P912): the closest it has come, and why that is still not proof |
+
+Each production has its own `README.md`, render, QA and report scripts.
+
 ## Remaining limitations
 
 - **There is no price replay in the first video.** No Aurum experiment on any branch has committed candles and a timestamped trade ledger (see `CATALOGUE.md`). P812's rows were built from LSE bars cached in a session scratchpad, and the LSE `/vault` endpoint that served them returned HTTP 410 on 2026-10-25. The replay engine is built and tested, but only against a labelled synthetic fixture.

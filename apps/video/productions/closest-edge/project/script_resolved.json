@@ -1,0 +1,275 @@
+{
+ "title": "Aurum Research 02: The Closest Edge",
+ "voice": {
+  "engine": "festival",
+  "voice": "cmu_us_slt_arctic_hts",
+  "licence": "EST-2003 / BSD-3 (CMU ARCTIC; permits use for any purpose)",
+  "rate": 1.2
+ },
+ "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "log",
+   "pause": 0.33,
+   "caption": "Aurum has logged **27** strategy families.",
+   "speak": "Aurum has logged twenty-seven strategy families.",
+   "visual": "27 tiles rise in, one per family of Aurum's research inventory, as the headline counts them; header and meta label fade in.",
+   "caption_template": "Aurum has logged **{log_families}** strategy families."
+  },
+  {
+   "id": "c02",
+   "scene": "log",
+   "pause": 0.35,
+   "caption": "Not one is a proven, profitable edge.",
+   "visual": "Each tile stamps its recorded status (REJECTED, DISPROVEN, UNTESTED...); second headline line rises in grey.",
+   "caption_template": "Not one is a proven, profitable edge."
+  },
+  {
+   "id": "c03",
+   "scene": "log",
+   "pause": 0.35,
+   "caption": "But one has not been ruled out.",
+   "visual": "Every tile dims except S14 OPENING DRIFT: green frame, ring pop, STILL OPEN; camera pushes in toward it.",
+   "caption_template": "But one has not been ruled out."
+  },
+  {
+   "id": "c04",
+   "scene": "rule",
+   "pause": 0.65,
+   "caption": "It trades the New York open.",
+   "visual": "Illustrative 1-minute session: pre-open bars dim, the 09:30 line and the open level wipe in.",
+   "caption_template": "It trades the New York open."
+  },
+  {
+   "id": "c05",
+   "scene": "rule",
+   "pause": 0.35,
+   "caption": "Watch the first **5 minutes**.",
+   "speak": "Watch the first five minutes.",
+   "visual": "The first five 1-minute candles develop one by one; FIRST 5 MINUTES bracket.",
+   "caption_template": "Watch the first **{rule_window_min} minutes**."
+  },
+  {
+   "id": "c06",
+   "scene": "rule",
+   "pause": 0.35,
+   "caption": "Up? Buy at **9:35**.",
+   "speak": "Up? Buy at nine thirty-five.",
+   "visual": "Green line from the 09:30 open to the 09:34 close; legend CLOSED HIGHER: BUY; camera eases right; entry ring and BUY 09:35 level.",
+   "caption_template": "Up? Buy at **{rule_entry_12h}**."
+  },
+  {
+   "id": "c07",
+   "scene": "rule",
+   "pause": 0.25,
+   "caption": "Down? Sell.",
+   "visual": "Legend adds CLOSED LOWER: SELL in red.",
+   "caption_template": "Down? Sell."
+  },
+  {
+   "id": "c08",
+   "scene": "rule",
+   "pause": 0.35,
+   "caption": "Stop: half the average daily range.",
+   "visual": "Camera pulls back; the stop wipes in at 0.5 x D20 below the fill; D20 bracket with its red half; R scale 0R / -1R / +1R.",
+   "caption_template": "Stop: {rule_stop_mult:speak} the average daily range."
+  },
+  {
+   "id": "c09",
+   "scene": "rule",
+   "pause": 0.35,
+   "caption": "No target. Out at **3:55**.",
+   "speak": "No target. Out at three fifty-five.",
+   "visual": "Camera pulls back to the whole session; the day's candles stream to 15:55; time-exit line, OUT 15:55, NO TARGET, exit ring.",
+   "caption_template": "No target. Out at **{rule_exit_12h}**."
+  },
+  {
+   "id": "c10",
+   "scene": "rule",
+   "pause": 0.35,
+   "caption": "The bet: the opening move keeps going.",
+   "visual": "Green line from entry to exit: THE OPENING DIRECTION, HELD TO THE CLOSE.",
+   "caption_template": "The bet: the opening move keeps going."
+  },
+  {
+   "id": "c11",
+   "scene": "drift",
+   "pause": 0.65,
+   "caption": "Over **4,000** sessions, it did:",
+   "speak": "Over four thousand sessions, it did.",
+   "visual": "P808's measured drift profile draws left to right with its 95% band; nodes green where they pass Bonferroni.",
+   "caption_template": "Over **{p808_sessions}** sessions, it did:"
+  },
+  {
+   "id": "c12",
+   "scene": "drift",
+   "pause": 0.25,
+   "caption": "**+5.3 basis points** by the close.",
+   "speak": "plus five point three basis points, by the close.",
+   "visual": "Ring at the close; +5.3 BP rises in the headroom with t and 12 OF 17 HORIZONS PASS BONFERRONI.",
+   "caption_template": "**{p808_close_bp} basis points** by the close."
+  },
+  {
+   "id": "c13",
+   "scene": "drift",
+   "pause": 0.45,
+   "caption": "As a trade: **+0.069R** before costs.",
+   "speak": "As a trade, zero point zero six nine R, before costs.",
+   "visual": "Chart shrinks to a thumbnail; AS A TRADE block; GROSS bar grows while +0.069R counts up.",
+   "caption_template": "As a trade: **{dv_gross}** before costs."
+  },
+  {
+   "id": "c14",
+   "scene": "costs",
+   "pause": 0.65,
+   "caption": "After base costs: **+0.046R**.",
+   "speak": "After base costs: zero point zero four six R.",
+   "visual": "OPTIMISTIC, then BASE (green) and CONSERVATIVE rows grow beside GROSS; red slices show what costs took.",
+   "caption_template": "After base costs: **{dv_base}**."
+  },
+  {
+   "id": "c15",
+   "scene": "costs",
+   "pause": 0.35,
+   "caption": "Break-even: about **3.3 basis points**.",
+   "speak": "Break-even: about three point three basis points.",
+   "visual": "Round-trip cost axis: scenario ticks, green and red zones, BREAK-EVEN 3.29 BP line and ring.",
+   "caption_template": "Break-even: about **{breakeven_bp1} basis points**."
+  },
+  {
+   "id": "c16",
+   "scene": "costs",
+   "pause": 0.35,
+   "caption": "The broker's real spread? Never measured.",
+   "visual": "A '?' marker for the broker's real cost wobbles along the axis and never settles; NOT MEASURED, 0 SESSIONS.",
+   "caption_template": "The broker's real spread? Never measured."
+  },
+  {
+   "id": "c17",
+   "scene": "curve",
+   "pause": 1.0,
+   "caption": "In the held-out years: **+0.060R**.",
+   "speak": "In the held-out years, zero point zero six zero R.",
+   "visual": "Genuine cumulative-R curve, 2015-2022 in white, then the held-out years drawn in green inside the HELD OUT band; +0.060R counts up.",
+   "caption_template": "In the held-out years: **{ho_base}**."
+  },
+  {
+   "id": "c18",
+   "scene": "curve",
+   "pause": 0.35,
+   "caption": "Positive in every period tested.",
+   "visual": "Under the axis, DISCOVERY, VALIDATION and HOLDOUT results rise in turn.",
+   "caption_template": "Positive in every period tested."
+  },
+  {
+   "id": "c19",
+   "scene": "luck",
+   "pause": 0.5,
+   "caption": "Real, or luck?",
+   "visual": "Headline REAL, / OR LUCK? in episode 01's two-tone style.",
+   "caption_template": "Real, or luck?"
+  },
+  {
+   "id": "c20",
+   "scene": "luck",
+   "pause": 0.35,
+   "caption": "Flip each trade's direction at random, **1,000** times:",
+   "speak": "Flip each trade's direction at random, one thousand times.",
+   "visual": "1,000 random-direction versions of the same trades fall into a histogram, in their recorded order.",
+   "caption_template": "Flip each trade's direction at random, **{rand_draws}** times:"
+  },
+  {
+   "id": "c21",
+   "scene": "luck",
+   "pause": 0.25,
+   "caption": "only **8** do as well.",
+   "speak": "Only eight do as well.",
+   "visual": "The real directions' line rises at +0.046R; the eight draws as good light white; 8 OF 1,000, p 0.009.",
+   "caption_template": "only **{rand_ge}** do as well."
+  },
+  {
+   "id": "c22",
+   "scene": "luck",
+   "pause": 0.35,
+   "caption": "The direction isn't a coin flip.",
+   "visual": "NOT A COIN FLIP; THE OPENING DIRECTION CARRIES INFORMATION.",
+   "caption_template": "The direction isn't a coin flip."
+  },
+  {
+   "id": "c23",
+   "scene": "luck",
+   "pause": 0.45,
+   "caption": "But drop the best **1%** of trades,",
+   "speak": "But drop the best one percent of trades,",
+   "visual": "Every trade sorted by result draws; the best 1% (29 trades) light green at the right edge; the average gauge appears.",
+   "caption_template": "But drop the best **{top1_pct}** of trades,"
+  },
+  {
+   "id": "c24",
+   "scene": "luck",
+   "pause": 0.12,
+   "caption": "and the average turns negative.",
+   "visual": "The 29 lift away; the average marker slides from +0.046R across zero to -0.0025R and turns red.",
+   "caption_template": "and the average turns negative."
+  },
+  {
+   "id": "c25",
+   "scene": "lessons",
+   "pause": 0.65,
+   "caption": "It misses the pre-registered significance bar.",
+   "visual": "Holm-adjusted p for discovery and validation slide along a log axis and stop short of the 0.05 pass zone; BAR NOT CLEARED.",
+   "caption_template": "It misses the pre-registered significance bar."
+  },
+  {
+   "id": "c26",
+   "scene": "lessons",
+   "pause": 0.35,
+   "caption": "Confirming it would take about **15 years** of data.",
+   "speak": "Confirming it would take about fifteen years of data.",
+   "visual": "TESTED vs NEEDED trading dates as bars; =15 YEARS rises.",
+   "caption_template": "Confirming it would take about **{years_needed} years** of data."
+  },
+  {
+   "id": "c27",
+   "scene": "verdict",
+   "pause": 0.65,
+   "caption": "So: close.",
+   "visual": "Verdict: +0.046R header, then CLOSE? YES.",
+   "caption_template": "So: close."
+  },
+  {
+   "id": "c28",
+   "scene": "verdict",
+   "pause": 0.25,
+   "caption": "But close isn't proof.",
+   "visual": "PROVEN? NO. in red; impact.",
+   "caption_template": "But close isn't proof."
+  },
+  {
+   "id": "c29",
+   "scene": "verdict",
+   "pause": 0.35,
+   "caption": "Until costs are measured and new data agrees,",
+   "visual": "BROKER COST AT 09:35: NOT MEASURED; NEW, UNTOUCHED DATA: NOT YET.",
+   "caption_template": "Until costs are measured and new data agrees,"
+  },
+  {
+   "id": "c30",
+   "scene": "verdict",
+   "pause": 0.12,
+   "caption": "it's still a hypothesis.",
+   "visual": "POSITIVE BACKTEST / not-equal / PROVEN EDGE, in episode 01's grammar.",
+   "caption_template": "it's still a hypothesis."
+  },
+  {
+   "id": "c31",
+   "scene": "end",
+   "pause": 1.0,
+   "caption": "Aurum research: **inconclusive**.",
+   "speak": "Aurum research: inconclusive.",
+   "visual": "Aurum end card: green bar grows, AURUM, QUANTITATIVE RESEARCH, source and status lines.",
+   "caption_template": "Aurum research: **inconclusive**."
+  }
+ ]
+}

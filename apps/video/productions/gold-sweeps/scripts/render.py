@@ -27,11 +27,19 @@ from gsv.core import FPS, OUT_H, OUT_W
 ROOT = Path(__file__).resolve().parents[1]
 _P: Production | None = None
 _SS = 2
+LOADER = "gsv.compose:load"
 
 
-def _init(ss: int) -> None:
+def _load(spec: str) -> Production:
+    import importlib
+
+    mod, fn = spec.split(":")
+    return getattr(importlib.import_module(mod), fn)()
+
+
+def _init(ss: int, loader: str = LOADER) -> None:
     global _P, _SS
-    _P = load()
+    _P = _load(loader)
     _SS = ss
 
 
@@ -42,7 +50,13 @@ def _one(i: int) -> tuple[int, bytes, list]:
 
 
 def encode(
-    first: int, last: int, out: Path, audio: Path | None, workers: int, ss: int
+    first: int,
+    last: int,
+    out: Path,
+    audio: Path | None,
+    workers: int,
+    ss: int,
+    loader: str = LOADER,
 ) -> dict:
     cmd = [
         "ffmpeg",
@@ -95,7 +109,7 @@ def encode(
     digest = hashlib.sha256()
     boxes_out: dict[int, list] = {}
     with ProcessPoolExecutor(
-        max_workers=workers, initializer=_init, initargs=(ss,)
+        max_workers=workers, initializer=_init, initargs=(ss, loader)
     ) as pool:
         for i, data, boxes in pool.map(_one, range(first, last), chunksize=4):
             digest.update(data)
@@ -136,7 +150,7 @@ def main() -> None:
     first = round(args.t0 * FPS)
     last = prod.frames if args.t1 is None else min(prod.frames, round(args.t1 * FPS))
     out = (
-        Path(args.out)
+        Path(args.out).resolve()
         if args.out
         else ROOT
         / "renders"

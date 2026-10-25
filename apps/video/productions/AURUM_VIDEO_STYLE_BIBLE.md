@@ -1,0 +1,232 @@
+# Aurum research video series — style bible
+
+The production standard set by **Episode 01, Aurum Gold Sweeps** (commit
+`f86e98c`, branch `claude/aurum-research-video-engine-ue4o7p`), which the
+creative director approved. It is recorded from the episode's source code,
+not from memory. The code is the canonical design system:
+`productions/gold-sweeps/scripts/gsv/`.
+
+**Rule zero:** later episodes **import** that package. They do not copy or
+re-implement it. Only content is new: charts specific to the strategy,
+narration, statistics, research diagrams, trade illustrations, and result
+visualisations.
+
+| module | owns |
+|---|---|
+| `gsv/core.py` | geometry, palette, fonts, background, easing, the Canvas (shapes, text, alpha) |
+| `gsv/chart.py` | candles, views (camera), levels, rings |
+| `gsv/captions.py` | burned-in captions |
+| `gsv/scenes.py`, `scenes2.py` | layout helpers (`label`, `rise`, `headline`, `fit`, `keyed`, `vw`, `background_chart`), chrome, credit, end card |
+| `gsv/compose.py` | frame composition: dissolves, chrome, credit, caption exclusivity |
+| `gsv/narration.py` | voice synthesis and the human-voice drop-in |
+| `gsv/sound.py` | music bed, effects, ducking, loudness |
+| `scripts/render.py` | encoder settings, parallel rendering, frame digest |
+
+---
+
+## 1. Canvas and geometry
+
+- **Design space:** 576 × 1024 px (portrait, 9:16). Every coordinate in a
+  scene is written in this space.
+- **Output:** 1080 × 1920 (`SCALE` 1.875). Episodes may render natively at
+  2160 × 3840 (`AURUM_RES=2160`, `SCALE` 3.75). This is the same vector
+  drawing at a higher scale, never an upscale.
+- **Anti-aliasing:** drawn at 2× (`ss=2`) and box-filtered down.
+- **Content margins:** `L = 52`, `R = 524`. Text and charts align to
+  these; right-aligned labels anchor on `R`.
+- **Platform-safe area:** x 30–546, y 100–735. QA fails a frame with any
+  text outside it.
+
+| band (y, design px) | use |
+|---|---|
+| 124 | header chrome: `AURUM` left, market tag right |
+| 158–245 | headline block or hero statistic |
+| 230–640 | charts, grids, bars |
+| 626 | bottom-of-chart statement (e.g. "LOOKS LIKE AN EDGE…") |
+| 650 | credit / attribution line |
+| 684, 709 | caption lines 1 and 2 |
+
+## 2. Colour
+
+| token | hex | use |
+|---|---|---|
+| `BG` | `#0B0D10` | background edge (vignette) |
+| `BG2` | `#15191E` | background centre |
+| `GREEN` | `#46E65B` | Aurum accent: key labels, rings, "YES", the green end-card bar |
+| `GREEN2` | `#269B43` | secondary accent |
+| `WHITE` | `#F5F7F8` | headlines, figures, bull candles (hollow) |
+| `GREY` | `#929AA3` | secondary text, second headline line, axes |
+| `RED` | `#E45858` | bear candles, "NOT FOUND", losses |
+| `LEVEL` | `#2E8A43` | price levels and quiet data marks (a muted green) |
+| `DIM` | `#5B626B` | receding text |
+| `DARK_TRACK` | `#262B33` | empty bar tracks |
+| `BAR_FILL` | `#9EA4AC` | neutral bar fill |
+
+**Background:** a radial vignette from `BG2` (centre at 50% / 44%) to `BG`,
+exponent 1.4. Three barely visible rings at radii 0.30, 0.47 and 0.64,
+plus seeded grain (σ 0.6) against banding. The faint, slowly drifting
+background chart (`background_chart`, alpha 0.16–0.22) sits behind
+verdict and end-card scenes.
+
+## 3. Typography
+
+Montserrat (SIL OFL), four weights: **xb** ExtraBold, **b** Bold,
+**sb** SemiBold, **m** Medium. Sizes are in design px.
+
+| element | weight | size | tracking | colour | notes |
+|---|---|---|---|---|---|
+| header `AURUM` | b | 7.4 | 3.4 | WHITE | y 124, x = L |
+| header market tag | sb | 7.4 | 3.2 | GREY | y 124, right on R |
+| headline | xb | 21.15–21.5 | 0 | WHITE line 1, GREY line 2 | baseline 175–177, line step 1.16 × size; `fit("BUT WHAT HAPPENS", 242 px)` |
+| hero statistic | xb | 60 | −1.0 | WHITE | baseline 204; counts up |
+| secondary statistic | xb | 24.9–36.4 | −0.4 to −0.5 | WHITE | e.g. `fit("92.1%", 104)` |
+| big result | xb | 54–66 | −0.8 | WHITE | e.g. `fit("49–51%", 253)` |
+| verdict rows | xb | 27.6 | 0 | GREY question, GREEN/RED answer | `fit("RECLAIM?", 152)`; answer at x 282 |
+| statement | xb | 26.9–36.9 | 0 | WHITE | e.g. `fit("NO SIGNIFICANT", 328)` |
+| labels | sb | 4.8–7.6 | 1.2–3.0 | GREY (or GREEN/WHITE, Bold, for emphasis) | uppercase, always tracked |
+| chart call-outs | b | 8.5–9.4 | 2.6–3.0 | WHITE / GREEN | "SWEEP", "RECLAIM" |
+| `≠` | xb | 24 | 0 | GREEN | between two Bold tracked lines |
+| captions | sb, figures xb | 21 | 0 | WHITE | centred on x 288, baseline 684, leading 25, max width 450, two lines max |
+| credit line | sb | 5.6 | 1.2 | GREY × 0.9 | centred, y 650 |
+
+- **Numbers:** the minus sign is `−` (U+2212). Ranges use an en dash
+  (`49–51%`). R-multiples are written `+0.046R`, three decimals.
+- **Uppercase** for every on-screen label and headline. Captions are in
+  sentence case, with `**figures**` in ExtraBold.
+
+## 4. Motion
+
+All motion is a pure function of time (bit-identical re-renders). Easing
+comes from `gsv/core.py`.
+
+| motion | definition |
+|---|---|
+| **text entrance** (`rise`) | opacity `ease_out` (cubic) over **0.32 s** + a **5 px** upward drift |
+| element fade (`fade_in`) | `ease_out` cubic, 0.15–0.45 s |
+| exits | `1 − ease_in_out(ramp(t, t0, 0.4–0.6 s))`, cubic in-out |
+| **counter** | value × `ease_out(ramp(t, t0, 1.05–1.45 s))`, fades in over 0.15–0.35 s |
+| **candle development** | each bar grows from open to close, wicks extending, over `develop` 0.04–0.10 s; fades in over 0.04–0.08 s; bars appear evenly spaced in time (`Series.schedule`) |
+| **level** | horizontal line wipes left to right, `ease_out` over 0.5–0.6 s |
+| **ring** | sweep marker pops in over 0.25 s with 35% overshoot, radius 2.2–5.0 px, stroke 0.9 px |
+| **camera** | `keyed()` views: (time, View) keyframes, interpolated with cubic `ease_in_out`; push-ins and pull-outs are `lerp_view` between measured views; scale changes always eased, never cut |
+| bar fill | grows left to right, `ease_out` over 0.55 s |
+| **hold shimmer** | a slow travelling sine (±16% height, 0.32 Hz) on dense data strips, so long holds never freeze; motion design, not data |
+| marker settle | damped cosine (`0.38·e^(−4.2u)·cos(7.5u + π)`) for a value that "wobbles then lands" |
+| connectors | lines draw from a source point to their label over 0.5 s, `ease_out` |
+
+**Stagger:** related items enter 0.4–0.5 s apart (headline line 2 after
+line 1; panel after panel 0.33–0.6 s apart). Nothing appears without
+motion, and no scene holds static longer than 2.5 s (QA:
+`freezedetect`).
+
+## 5. Transitions
+
+- **Scene dissolve:** a fade *through dark*. The outgoing scene starts
+  fading at `t_out − 0.8 × dout` and the incoming scene rises over `din`,
+  so only 20% of a dissolve overlaps.
+- **Durations:** `din`/`dout` 0.40–0.50 s. 0.01 s marks a scene whose
+  continuity is carried by a camera move instead (push-in /
+  thumbnail-grow).
+- **Continuity moves:** a chart shrinks into a thumbnail
+  (`lerp_view(BIG, THUMB)`) or grows back out. The next scene inherits the
+  object, not a cut.
+- A soft **whoosh** marks every dissolve.
+
+## 6. Charts
+
+- **Candles:** body width 0.62–0.72 of the slot. Bull candles are
+  **hollow** WHITE (frame 0.9 alpha, fill 0.12–0.25 alpha). Bear candles
+  are **filled** RED (0.92 alpha). Wicks are 0.5–1.15 px (WHITE 0.85 /
+  RED 0.95 alpha).
+- **Levels:** `LEVEL` green, 0.7–0.9 px, with a GREY tracked name label
+  and a GREEN Bold short tag (`PDH`).
+- **Marks:** rings at extremes, a GREEN connector line plus dot for a
+  reclaim, Bold tracked call-outs above the event.
+- **Data strips:** 0.34 px LEVEL-green lines at 0.85 alpha.
+- **Bars:** track `DARK_TRACK`, fill `BAR_FILL` 0.85 alpha; label left
+  (GREEN letter + WHITE name), count right in GREY, value at x 397 in
+  ExtraBold.
+- **Axes:** GREY 0.45 alpha, 0.6 px; tick labels sb 5.0, tracking 1.2.
+- **Illustrative data** is seeded and generated through waypoints
+  (`chart.path`, a Brownian bridge). It is **always labelled
+  illustrative** on screen.
+- **Genuine data** is drawn with the same marks and labelled with its
+  source.
+
+## 7. Scene conventions (the episode grammar)
+
+| beat | episode 01 | pattern |
+|---|---|---|
+| hook | wide day → push-in → close-up sweep; headline in two lines (white claim, grey question); hero counter | open on motion, never on a title card |
+| evidence grid | six mini-days, staggered, with rings; big counter | many small panels, then one number |
+| the test | headline + thumbnail + strip + model bars | the object shrinks to a thumbnail and the evidence builds beside it |
+| coin flip | axis with a wobbling marker that settles | a probability shown as motion that lands |
+| net result | values slide in beside the bars | the same layout reused, settled, with the figure added |
+| control | two side-by-side panels | real versus control, identical treatment |
+| verdict | stacked rows `QUESTION? ANSWER.` with thin GREY rules; `A ≠ B` | the conclusion as typography |
+| end card | GREEN bar grows, `AURUM` (xb 22, tracking 8), `QUANTITATIVE RESEARCH`, then source and status lines | held 5–6 s; the last spoken line is the attribution |
+
+**Pacing.** 60–75 s total; 8 scenes of 5–13 s. One caption phrase per cue
+(about 6 words). Gaps between cues:
+- 0.12 s within a sentence;
+- about 0.3 s between phrases;
+- 0.45–0.65 s between sentences;
+- about 1.0 s at a beat change.
+
+The first line starts at about 0.33 s.
+
+**Captions** fade in over 0.12 s and out over 0.14 s, and never overlap:
+each is gone 0.16 s before the next appears.
+
+**Credit line** on every frame from about 4.6 s to the end card: who did
+the research and whether charts are illustrative.
+
+## 8. Sound
+
+- **Bed:** an original synthesised pad, A minor (Am9 – Fmaj7 – Cadd9 –
+  G6), 3.2 s per chord, cross-faded, plus a sub an octave down. Level
+  0.16, **ducked** to 0.075 under speech (100 Hz envelope, Hann 41
+  smoothing).
+- **Whoosh:** 0.7 s, low-to-bright filtered noise, gain 0.11, centred
+  0.35 s before each dissolve.
+- **Impact:** 1.4 s, a sub sweep 80 → 34 Hz plus a short air burst, gain
+  0.22. It lands on **three** story beats only (episode 01: the hero
+  statistic, "no significant advantage", "edge? not found").
+- **Voice:** peak-normalised to 0.6. Width ±0.03 from a 300-sample-delayed
+  copy of the bed.
+- **Loudness:** two-pass `loudnorm` to **−16 LUFS** integrated, true
+  peak ≤ **−1.5 dBTP**, LRA 7.
+- **Narration:** festival `cmu_us_slt_arctic_hts` (BSD-style licence), rate
+  1.2, trimmed, 48 kHz. A recorded take dropped at
+  `assets/audio/narration/human/<cue>.wav` replaces any line, and timing
+  follows it.
+
+## 9. Encoding
+
+H.264 High, `yuv420p`, CRF 16, preset slow, GOP 60, BT.709 tags,
+`+faststart`; AAC 256 kb/s, 48 kHz stereo; 30 fps. The SHA-256 of the raw
+frame stream is recorded with every render.
+
+## 10. Honesty conventions (part of the style)
+
+- Every figure on screen comes from evidence. QA checks every held number
+  against the allowed set.
+- Illustrative charts say so on screen.
+- The source of the research is credited on screen and in the last
+  spoken line.
+- No profit claims, no promotion, no handles, no watermarks.
+- The verdict is typography, not a sales line.
+
+---
+
+## Appendix: what an episode may change
+
+| may change | must not change |
+|---|---|
+| strategy charts, diagrams, data | palette, fonts, sizes, tracking |
+| narration and captions (text) | caption geometry and fades |
+| statistics | counter, rise and level timings |
+| scene count and order within 6–9 | dissolve style and durations |
+| the market tag in the header | header and credit positions |
+| impact beats (three of them) | sound palette, loudness target |
+| end-card source and status lines | end-card layout |

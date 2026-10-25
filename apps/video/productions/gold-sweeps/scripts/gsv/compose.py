@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -32,6 +33,9 @@ class Production:
     narration: dict = field(default_factory=dict)
     placements: list[Placement] = field(default_factory=list)
     credit_span: tuple[float, float] = (0.0, 0.0)
+    # episode hooks; None keeps episode 01's header and credit line
+    chrome: Callable | None = None
+    credit_draw: Callable | None = None
 
     @property
     def K(self):  # noqa: N802
@@ -80,8 +84,11 @@ def render_frame(prod: Production, i: int, ss: int = 2) -> tuple[Image.Image, li
         cv.alpha = a
         p.scene.draw(cv, now, K)
     cv.alpha = 1.0
-    frame_chrome(cv, now, K, prod.timeline.duration)
-    credit(cv, now, *prod.credit_span)
+    (prod.chrome or frame_chrome)(cv, now, K, prod.timeline.duration)
+    if prod.credit_draw is not None:
+        prod.credit_draw(cv, now)
+    else:
+        credit(cv, now, *prod.credit_span)
     cues = prod.timeline.all_cues()
     for c, nxt in zip(cues, [*cues[1:], None], strict=True):
         # a caption is gone before the next one appears

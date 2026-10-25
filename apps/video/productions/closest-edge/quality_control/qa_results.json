@@ -1,0 +1,209 @@
+{
+ "file": "final/AURUM_RESEARCH_02_CLOSEST_EDGE.mp4",
+ "checks": [
+  {
+   "check": "1. resolution 1080x1920, 9:16",
+   "pass": true,
+   "detail": "1080x1920"
+  },
+  {
+   "check": "2. frame rate 30 fps",
+   "pass": true,
+   "detail": "30/1"
+  },
+  {
+   "check": "3. duration matches the narration timeline, within 60-75 s",
+   "pass": true,
+   "detail": "75.00 s (timeline 74.99 s, 2250 frames)"
+  },
+  {
+   "check": "   H.264 High yuv420p, AAC 48 kHz stereo",
+   "pass": true,
+   "detail": "h264 High yuv420p; aac 48000 Hz 2 ch"
+  },
+  {
+   "check": "   frame count",
+   "pass": true,
+   "detail": "2250 vs 2250"
+  },
+  {
+   "check": "4. no black frames",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "5. no frozen stretch longer than 2.5 s",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "6. no clipping: true peak at most -1.0 dBTP",
+   "pass": true,
+   "detail": "-1.5 dBTP"
+  },
+  {
+   "check": "16. integrated loudness -16 LUFS (±1), episode 01's target",
+   "pass": true,
+   "detail": "-16.0 LUFS"
+  },
+  {
+   "check": "9. narration aligned with captions (cross-correlation)",
+   "pass": true,
+   "detail": "lag +0.00 s, r=0.39"
+  },
+  {
+   "check": "10a. captions and narration contain no typed figures (every figure is a template)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "10b. each caption speaks the same figures it shows",
+   "pass": true,
+   "detail": "31 lines"
+  },
+  {
+   "check": "10c. each caption is on screen, word for word, while its line is spoken",
+   "pass": true,
+   "detail": "31 lines"
+  },
+  {
+   "check": "10d. captions never exceed two lines",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "7. all text inside the platform-safe area",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "8. every number held on screen is an evidence claim (or an axis label)",
+   "pass": true,
+   "detail": "53 distinct figures checked"
+  },
+  {
+   "check": "13. no unsupported profitability claim on screen or in narration (negated only)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "14. Aurum branding: header on every frame, Aurum end card",
+   "pass": true,
+   "detail": "header and end card present"
+  },
+  {
+   "check": "17-18. no creator watermark, handle, platform or promotion",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "11a. the illustrative session obeys the frozen rule (signal, entry bar, 0.5 x D20 stop, exit 15:55)",
+   "pass": true,
+   "detail": "signal up +6.1; entry bar 5; stop 30.0 = 0.5 x 60; exit bar 385 of 390"
+  },
+  {
+   "check": "11b. the illustrative session is labelled illustrative throughout",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "11c. drift chart is P808's measured profile; its close is the claim",
+   "pass": true,
+   "detail": "17 horizons, close 5.2959 bp"
+  },
+  {
+   "check": "12. no invented results: means, top-1% exclusion and the null recompute from committed trades",
+   "pass": true,
+   "detail": "max |diff| 1.2e-16; null: 8 of 1000 draws >= observed"
+  },
+  {
+   "check": "12b. evidence.json reproduces from the pinned commits",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "15a. same header geometry as episode 01 (AURUM at the identical position and size)",
+   "pass": true,
+   "detail": "ep01 (52.0, 118.67, 95.6, 124.0) / ep02 (52.0, 118.67, 95.6, 124.0)"
+  },
+  {
+   "check": "15b. colours on screen are the series palette (no more off-palette pixels than episode 01)",
+   "pass": true,
+   "detail": "8.53% of 84,400 saturated pixels off the palette's blend lines; episode 01 8.42%"
+  },
+  {
+   "check": "15c. scenes are built from episode 01's modules (fonts, captions, chart, compositor, sound)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "   every scene animates",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "   no blank scenes",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "loudness_lufs": -16.0,
+ "true_peak_dbtp": -1.5,
+ "sync_lag_s": 0.0,
+ "sync_r": 0.39190432664254593,
+ "figures_held_on_screen": [
+  "0",
+  "0.009",
+  "0.021R",
+  "0.027R",
+  "0.046R",
+  "0.05",
+  "0.060R",
+  "0.063R",
+  "0.064R",
+  "0.069R",
+  "0.11",
+  "0.3",
+  "0.5",
+  "0.72",
+  "09:30",
+  "09:35",
+  "0R",
+  "1%",
+  "1,000",
+  "1,922",
+  "1.0",
+  "1.71",
+  "1.9",
+  "12",
+  "15",
+  "15:55",
+  "17",
+  "1R",
+  "2,973",
+  "2.6",
+  "2.99",
+  "20",
+  "2008–2026",
+  "2015–2019",
+  "2015–2022",
+  "2015–2026",
+  "2020–2022",
+  "2023–2026",
+  "27",
+  "29",
+  "3,800",
+  "3.29",
+  "3.3",
+  "3:55",
+  "4,000",
+  "4,527",
+  "5",
+  "5.3",
+  "8",
+  "95%",
+  "9:35",
+  "−0.0025R",
+  "−1R"
+ ]
+}
