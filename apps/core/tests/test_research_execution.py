@@ -12,7 +12,13 @@ import pytest
 from aurum_contracts import CandleClosed, CandleId, DecimalValue, Price
 
 from aurum_core.common.eventbus import EventBus
-from aurum_core.research.execution import CostModel, ExecutionSimulator, TradeResult
+from aurum_core.research.execution import (
+    EXECUTION_MODEL_VERSION,
+    LEGACY_EXECUTION_MODEL_VERSION,
+    CostModel,
+    ExecutionSimulator,
+    TradeResult,
+)
 from aurum_core.risk import RiskApproval, compute_candidate_params_hash
 from aurum_core.strategies.framework import Direction, EntryType, SetupCandidate
 
@@ -97,9 +103,14 @@ def _run(
     candles: list[CandleClosed],
     *,
     cost_model: CostModel = _ZERO_COST,
+    execution_model_version: str = EXECUTION_MODEL_VERSION,
 ) -> tuple[TradeResult, ...]:
     bus = EventBus()
-    simulator = ExecutionSimulator(cost_model=cost_model, bus=bus)
+    simulator = ExecutionSimulator(
+        cost_model=cost_model,
+        bus=bus,
+        execution_model_version=execution_model_version,
+    )
     simulator.handle_approved_candidate(
         correlation_id="corr-1", candidate=candidate, risk_approval=_approve(candidate)
     )
@@ -363,3 +374,187 @@ def test_mae_mfe_track_running_extremes_while_open() -> None:
     trades = _run(candidate, [entry_candle, dip_candle, rally_candle])
     assert trades[0].mae == Decimal("10.00")  # entry(1900) - low(1890)
     assert trades[0].mfe == Decimal("20.00")  # high(1920) - entry(1900)
+
+
+# --- DOC-11 §4.5 / doc-11-v2: exits on the fill candle (docs/84 §9 F3) ---
+
+
+def _fill_and_stop_candle() -> CandleClosed:
+    # Trades through a long stop-entry at 1900 *and* the 1895 stop.
+    return _candle(
+        candle_id="c1",
+        open_="1898.00",
+        high="1901.00",
+        low="1894.00",
+        close="1896.00",
+        minutes_after=1,
+    )
+
+
+def test_current_version_is_v2() -> None:
+    assert EXECUTION_MODEL_VERSION == "doc-11-v2"
+    assert LEGACY_EXECUTION_MODEL_VERSION == "doc-11-v1"
+
+
+def test_stop_entry_stopped_out_on_its_own_fill_candle() -> None:
+    """The F3 defect: v1 let this trade survive its fill bar. Whether the
+    1894 low came before or after the 1900 fill is unknowable from OHLC,
+    so the stop is assumed hit after it, exiting at the stop level."""
+    candidate = _make_candidate(entry_type="stop", entry="1900.00")
+    trades = _run(candidate, [_fill_and_stop_candle()])
+    assert trades[0].outcome == "CLOSED_STOP"
+    assert trades[0].exit_price == Decimal("1895.00")
+    assert trades[0].r_multiple == Decimal("-1")
+    assert trades[0].source_candle_ids == ("c1",)
+
+
+def test_legacy_v1_replays_the_old_optimistic_behaviour() -> None:
+    """v1 stays reproducible so evidence already on record can be
+    compared with its v2 rerun; it is never the default."""
+    candidate = _make_candidate(entry_type="stop", entry="1900.00")
+    recovery = _candle(
+        candle_id="c2",
+        open_="1897.00",
+        high="1911.00",
+        low="1896.00",
+        close="1910.50",
+        minutes_after=2,
+    )
+    v1 = _run(
+        candidate,
+        [_fill_and_stop_candle(), recovery],
+        execution_model_version=LEGACY_EXECUTION_MODEL_VERSION,
+    )
+    v2 = _run(candidate, [_fill_and_stop_candle(), recovery])
+    assert v1[0].outcome == "CLOSED_TARGET"  # the optimistic v1 answer
+    assert v2[0].outcome == "CLOSED_STOP"
+
+
+def test_unknown_execution_model_version_is_refused() -> None:
+    with pytest.raises(ValueError, match="unknown execution model version"):
+        ExecutionSimulator(
+            cost_model=_ZERO_COST, bus=EventBus(), execution_model_version="doc-11-v9"
+        )
+
+
+def test_stop_entry_target_on_fill_candle_is_credited() -> None:
+    """For a stop entry the target lies beyond the entry level, so any path
+    that reached it crossed (filled) the entry first — provably post-fill."""
+    candidate = _make_candidate(entry_type="stop", entry="1900.00", target="1910.00")
+    runaway = _candle(
+        candle_id="c1",
+        open_="1899.00",
+        high="1912.00",
+        low="1898.50",
+        close="1911.00",
+        minutes_after=1,
+    )
+    trades = _run(candidate, [runaway])
+    assert trades[0].outcome == "CLOSED_TARGET"
+    assert trades[0].exit_price == Decimal("1910.00")
+
+
+def test_stop_priority_holds_on_the_fill_candle() -> None:
+    candidate = _make_candidate(entry_type="stop", entry="1900.00", target="1910.00")
+    both = _candle(
+        candle_id="c1",
+        open_="1899.00",
+        high="1912.00",
+        low="1894.00",
+        close="1905.00",
+        minutes_after=1,
+    )
+    trades = _run(candidate, [both])
+    assert trades[0].outcome == "CLOSED_STOP"
+
+
+def test_limit_entry_target_never_credited_on_fill_candle() -> None:
+    """A long limit at 1900 filled by a dip may have printed the 1910 high
+    *before* the dip, so the target is not credited on the fill candle."""
+    candidate = _make_candidate(entry_type="limit", entry="1900.00", target="1910.00")
+    up_then_down = _candle(
+        candle_id="c1",
+        open_="1905.00",
+        high="1911.00",
+        low="1899.00",
+        close="1901.00",
+        minutes_after=1,
+    )
+    trades = _run(candidate, [up_then_down])
+    assert trades[0].outcome == "UNRESOLVED_DATA_ENDED"
+    assert trades[0].entry_fill_price == Decimal("1900.00")
+    assert trades[0].mfe == Decimal("1.00")  # close only, not the pre-fill high
+    assert trades[0].mae == Decimal("1.00")
+
+
+def test_limit_entry_stop_on_fill_candle() -> None:
+    candidate = _make_candidate(entry_type="limit", entry="1900.00", stop="1895.00")
+    flush = _candle(
+        candle_id="c1",
+        open_="1902.00",
+        high="1902.50",
+        low="1893.00",
+        close="1894.00",
+        minutes_after=1,
+    )
+    trades = _run(candidate, [flush])
+    assert trades[0].outcome == "CLOSED_STOP"
+    assert trades[0].exit_price == Decimal("1895.00")
+
+
+def test_short_stop_entry_mirrors_long() -> None:
+    candidate = _make_candidate(
+        entry_type="stop",
+        direction="short",
+        entry="1900.00",
+        stop="1905.00",
+        target="1890.00",
+    )
+    whipsaw = _candle(
+        candle_id="c1",
+        open_="1902.00",
+        high="1906.00",
+        low="1899.00",
+        close="1903.00",
+        minutes_after=1,
+    )
+    trades = _run(candidate, [whipsaw])
+    assert trades[0].outcome == "CLOSED_STOP"
+    assert trades[0].exit_price == Decimal("1905.00")
+
+
+def test_market_entry_gapping_through_stop_exits_at_open() -> None:
+    """For a market entry the whole fill candle is post-fill, so §4
+    applies unchanged, including §4.2's gap rule."""
+    candidate = _make_candidate(entry_type="market", stop="1895.00")
+    trigger = _candle(
+        candle_id="trigger",
+        open_="1899.00",
+        high="1901.00",
+        low="1898.00",
+        close="1900.00",
+        minutes_after=0,
+    )
+    gap_down = _candle(
+        candle_id="c1",
+        open_="1893.00",
+        high="1894.00",
+        low="1890.00",
+        close="1891.00",
+        minutes_after=1,
+    )
+    trades = _run(candidate, [trigger, gap_down])
+    assert trades[0].outcome == "CLOSED_STOP"
+    assert trades[0].entry_fill_price == Decimal("1893.00")
+    assert trades[0].exit_price == Decimal("1893.00")
+
+
+def test_fill_candle_exit_pays_costs_both_sides() -> None:
+    cost = CostModel(
+        spread=DecimalValue.from_str("0.30"), slippage=DecimalValue.from_str("0.10")
+    )
+    candidate = _make_candidate(entry_type="stop", entry="1900.00")
+    trades = _run(candidate, [_fill_and_stop_candle()], cost_model=cost)
+    assert trades[0].entry_fill_price == Decimal("1900.40")
+    assert trades[0].exit_price == Decimal("1894.90")
+    assert trades[0].r_multiple == Decimal("-1.1")

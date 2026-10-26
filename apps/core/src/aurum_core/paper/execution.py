@@ -24,6 +24,7 @@ from aurum_core.research.execution import (
     apply_entry_cost,
     apply_exit_cost,
     price_decimal,
+    resolve_fill_candle,
     resolve_open_position,
     try_fill_entry,
 )
@@ -40,6 +41,7 @@ __all__ = [
     "cost_model_from_assumptions",
     "evaluate_order_acceptance",
     "price_decimal",
+    "resolve_fill_candle",
     "resolve_open_position",
     "try_fill_entry",
 ]

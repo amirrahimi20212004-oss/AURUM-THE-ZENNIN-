@@ -6,7 +6,7 @@
 |---|---|
 | Document ID | DOC-11 |
 | Status | APPROVED-DRAFT — **B-09 partially resolved** (see §11: policy and mechanism decided; concrete spread/slippage magnitudes remain unset, deferred to real bid/ask data, B-03) |
-| Version | 0.1.0 |
+| Version | 0.2.0 — `doc-11-v2` (§4.5 fill-candle rule, 2026-10-26, P836); `doc-11-v1` retained for replay only |
 | Resolves | B-09 (partially — mechanism and ambiguity policy; not numeric cost magnitudes) |
 | Informs | B-03 (spread data — this document defines how spread is *consumed*, not where it comes from) |
 | Written | 2026-07-11, during Milestone 4, as this milestone's task explicitly required ("create DOC-11 first if it is still missing") |
@@ -55,6 +55,20 @@ For each subsequent candle, in order:
 2. **Only the stop is within range**: exit at the stop price, unless the candle **gapped through** the stop (opened beyond it) — then exit at `candle.open` (worse than the nominal stop, §1), mirroring the entry gap rule (§3).
 3. **Only the target is within range**: exit at the target price exactly, **even if the candle traded further in the trade's favour** (e.g. gapped through the target). A target is modelled as a resting limit order to close; per §3's limit-order reasoning, a limit order does not receive positive slippage — it fills at its own price or not at all. This project never grants a better-than-planned exit.
 4. **Neither is within range**: position remains open; continue to the next candle.
+
+### 4.5 The fill candle (added in `doc-11-v2`)
+
+`doc-11-v1` started the loop above at the candle *after* the fill, so the fill candle itself was never checked. A stop-entry whose own candle also traded through the stop therefore survived that candle and could go on to reach its target: an optimistic gap in a model whose §1 requires every ambiguity to go against the trader (docs/84 §9 F3). `doc-11-v2` checks the fill candle, and resolves it as follows:
+
+| Entry type | Stop on the fill candle | Target on the fill candle |
+|---|---|---|
+| `market` | The fill is the candle's open, so the whole candle is post-fill: steps 1–4 apply unchanged, including step 2's gap rule. | As steps 1–4. |
+| `stop` | If the range reaches the stop, it is assumed hit **after** the fill (stop-priority), exiting at the stop level. The open preceded the fill, so step 2's gap rule cannot apply. | Credited if the range reaches it: the target lies beyond the entry level, so any path reaching it crossed — filled — the entry first. Step 1 still applies when both are in range. |
+| `limit` | As for `stop`. | **Never credited.** Price may have printed the target before coming back to fill the limit; OHLC cannot rule it out, so the conservative answer is no. |
+
+Excursions on the fill candle use the whole range for MAE (a pre-fill extreme can only overstate adverse excursion) and only provably post-fill levels for MFE (the whole range for `market`, the favourable extreme for `stop`, the close for `limit`).
+
+`research.ExecutionSimulator` and `paper.PaperBroker` share this rule through `research.execution.resolve_fill_candle`, so backtest and paper stay in parity. Every experiment records `execution_model_version`; rows written under `doc-11-v1` are left exactly as recorded (append-only), `ExecutionSimulator(execution_model_version="doc-11-v1")` replays them bit-for-bit, and `research.require_single_execution_model` refuses to pool a family whose trials span both versions.
 
 ## 5. Cost Model
 
@@ -107,7 +121,7 @@ The executor is structurally incapable of look-ahead: it is constructed with (a)
 ## 12. Acceptance Criteria for This Document
 
 - [x] AC-11-1: Every ambiguity type task scope item 3 lists (market/limit entry, candle-level ambiguity, stop/target ordering, spread, slippage, commissions, partial fills, rejected orders, missing data, gap behaviour, position states, no-look-ahead) is addressed above.
-- [x] AC-11-2: No rule resolves an ambiguity in the trader's favour (§1 self-audit: §3 gap-through entries are worse, §4.1 stop-priority is worse, §4.3 caps favourable gaps, §6 refuses to invent liquidity).
+- [x] AC-11-2: No rule resolves an ambiguity in the trader's favour (§1 self-audit: §3 gap-through entries are worse, §4.1 stop-priority is worse, §4.3 caps favourable gaps, §4.5 resolves the fill candle against the trader, §6 refuses to invent liquidity). *Corrected 2026-10-26:* this box was ticked under `doc-11-v1` while the fill candle was skipped, which did favour the trader; it is accurate only from `doc-11-v2`.
 - [x] AC-11-3: No concrete spread/slippage/commission magnitude is asserted as a fact about any market (§5, §11).
 - [ ] AC-11-4: Parity tolerance is fixed — **not done**, blocked on B-03 and the existence of at least one live/shadow run (§11).
 

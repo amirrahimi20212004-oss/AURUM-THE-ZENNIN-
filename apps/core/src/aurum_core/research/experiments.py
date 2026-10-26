@@ -206,6 +206,28 @@ def list_experiments_for_family(family_id: str) -> tuple[ExperimentRecord, ...]:
         return tuple(_row_to_record(row) for row in rows)
 
 
+class MixedExecutionModelError(ValueError):
+    """Raised instead of pooling trades simulated under different DOC-11
+    execution-model versions (docs/84 §9 F3): a `doc-11-v1` trade and a
+    `doc-11-v2` trade answer different questions about the same bar."""
+
+
+def require_single_execution_model(
+    experiments: tuple[ExperimentRecord, ...], *, family_id: str
+) -> str | None:
+    """The one execution-model version shared by `experiments`, `None`
+    if there are none. Never silently mixes versions: a family with both
+    must be compared per version, or rerun under the current one."""
+    versions = sorted({e.execution_model_version for e in experiments})
+    if len(versions) > 1:
+        raise MixedExecutionModelError(
+            f"family {family_id!r} mixes execution-model versions {versions}; "
+            "pooling its trades would combine incompatible fill rules — rerun the "
+            "older trials under the current version or report each version separately"
+        )
+    return versions[0] if versions else None
+
+
 def record_trade(*, experiment_id: str, trade: TradeResult) -> None:
     with session_scope() as session:
         session.add(

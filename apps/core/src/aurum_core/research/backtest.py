@@ -19,7 +19,12 @@ from aurum_contracts import DecimalValue
 from aurum_core.common.clock import SimulatedClock
 from aurum_core.common.eventbus import EventBus
 from aurum_core.pipeline import UltronCoordinator, run_replay
-from aurum_core.research.execution import CostModel, ExecutionSimulator, TradeResult
+from aurum_core.research.execution import (
+    EXECUTION_MODEL_VERSION,
+    CostModel,
+    ExecutionSimulator,
+    TradeResult,
+)
 from aurum_core.research.snapshots import assert_not_holdout
 from aurum_core.risk import RiskEvaluator
 from aurum_core.strategies.framework import StrategyInterface
@@ -34,6 +39,7 @@ class BacktestSummary:
     events_emitted: int
     stream_fingerprint: str
     trades: tuple[TradeResult, ...]
+    execution_model_version: str = EXECUTION_MODEL_VERSION
 
 
 def run_backtest(
@@ -47,12 +53,17 @@ def run_backtest(
     risk_evaluator: RiskEvaluator,
     cost_model: CostModel,
     strategy_parameters: Mapping[str, Mapping[str, DecimalValue]] | None = None,
+    execution_model_version: str = EXECUTION_MODEL_VERSION,
 ) -> BacktestSummary:
     assert_not_holdout(manifest_id=dataset_manifest_id, evaluation_time=end)
 
     clock = SimulatedClock()
     bus = EventBus()
-    execution_simulator = ExecutionSimulator(cost_model=cost_model, bus=bus)
+    execution_simulator = ExecutionSimulator(
+        cost_model=cost_model,
+        bus=bus,
+        execution_model_version=execution_model_version,
+    )
     coordinator = UltronCoordinator(
         clock=clock,
         bus=bus,
@@ -82,4 +93,5 @@ def run_backtest(
         events_emitted=replay_summary.events_emitted,
         stream_fingerprint=replay_summary.stream_fingerprint,
         trades=execution_simulator.completed_trades,
+        execution_model_version=execution_simulator.execution_model_version,
     )

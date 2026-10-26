@@ -145,7 +145,7 @@ def _run_partition_backtest(
         feature_vector_schema_version=versions.feature_vector_schema_version,
         regime_taxonomy_version=versions.regime_taxonomy_version,
         regime_engine_version=versions.regime_engine_version,
-        execution_model_version="doc-11-v1",
+        execution_model_version=summary.execution_model_version,
         risk_profile_version=versions.risk_profile_version,
         application_commit_hash=versions.application_commit_hash,
         random_seed=random_seed,

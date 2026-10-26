@@ -226,8 +226,8 @@ one process, so results are bit-identical whatever the worker count (tested:
 |---|---|---|---|
 | F1 | `/vault` API retired (410); injected credential 401 | LSE | Blocker, §5.1 |
 | F2 | `LSE_API_KEY` env var silently overrides `lse auth` key | `lse-data` CLI | Diagnosable with `lse-diagnose` |
-| F3 | `research.execution.ExecutionSimulator` never checks stop/target on the fill candle (it `continue`s after filling), so a stop-entry whose own bar reached the stop survives that bar — optimistic, in a module documented as conservative-by-construction | Aurum live research path | **Reported, not changed** (outside this milestone; needs its own DOC-11 amendment) |
-| F4 | `tests/test_intelligence_feature_view.py::test_feature_view_feature_vector_reassembles_all_entries` asks for `fv-v1` while the engine writes `fv-v4` (bumped in `c6bb8f0`); with `fv-v4` the entry count also differs | Aurum tests | **Pre-existing failure, reported, not changed** — the expected entry list is the owner's call |
+| F3 | `research.execution.ExecutionSimulator` never checks stop/target on the fill candle (it `continue`s after filling), so a stop-entry whose own bar reached the stop survives that bar — optimistic, in a module documented as conservative-by-construction | Aurum research + paper path | **Fixed in P836** as `doc-11-v2` (DOC-11 §4.5); v1 kept for replay; mixed-version pooling refused; 12 regression tests |
+| F4 | `tests/test_intelligence_feature_view.py::test_feature_view_feature_vector_reassembles_all_entries` asks for `fv-v1` while the engine writes `fv-v4` (bumped in `c6bb8f0`); with `fv-v4` the entry count also differs | Aurum tests | **Fixed in P836**: the test was stale (fv-v1 had 10 entries; fv-v4 has 13) and passed only against old rows left in a shared database. Now bound to the current schema with the exact ordered entry set, plus a superseded-schema test |
 | F5 | Two research-runner tests fail `ruff` I001 under ruff 0.17 (the `>=0.7,<1.0` range now resolves there) | Aurum tests | Fixed in a separate commit |
 | F6 | `barar_zenin/data/` (`lse.py`, `rates.py`, `sources.py`) was **never committed** in any revision: the `.gitignore` line `data/` matches the package | BARAR-ZENIN | `.gitignore` fixed; the files exist only on the owner's machine |
 | F7 | The lab's own look-ahead test could not detect a one-bar peek (it never let a decision happen on the truncated series' last bar) | this module | Fixed; a mutation test now proves a leaky generator is caught |
@@ -290,7 +290,7 @@ calls it.
 
 | # | Criterion | Status |
 |---|---|---|
-| 1 | Existing Aurum tests pass | **1 pre-existing failure (F4)**; 17,050 pass on `e1ff3f4` (two full runs, identical counts), see the completion report |
+| 1 | Existing Aurum tests pass | 17,050 pass on `e1ff3f4` (two full runs) with **1 pre-existing failure (F4)**, fixed in P836 (docs/85 §2) |
 | 2 | All research families registered | Done (119 entries) |
 | 3 | Website archive audited | **BLOCKED** (network policy); crawler implemented and tested offline |
 | 4 | Source provenance recorded | Done, including failed access attempts |
@@ -332,8 +332,8 @@ so no strategy has a research status other than UNTESTED or BLOCKED.
   live-grade until re-implemented through the Decimal pipeline.
 - The lab does not yet mirror into `research_registry`; its ledgers are
   self-contained.
-- F3 (fill-candle optimism in `research.execution`) is unaddressed in the
-  live research path.
+- F3 (fill-candle optimism in `research.execution`) was fixed in P836 as
+  `doc-11-v2`; see docs/85 §2.
 
 ## 14. Continuation checkpoint
 
@@ -349,7 +349,7 @@ Exactly where the next session starts:
    pages actually say.
 5. Port the LSE adapters to the successor API once its docs are read; then
    add GC, ES, NQ, FTSE, EURUSD, GBPUSD and silver datasets.
-6. Decide F3 and F4.
+6. ~~Decide F3 and F4.~~ Done in P836 (docs/85 §2).
 
 ## 15. Parameter register — every constant is UNVALIDATED
 

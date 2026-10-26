@@ -45,6 +45,7 @@ from aurum_core.research.execution import TradeResult
 from aurum_core.research.experiments import (
     list_experiments_for_family,
     list_trades_for_experiment,
+    require_single_execution_model,
 )
 from aurum_core.research.metrics import (
     ResearchMetrics,
@@ -90,7 +91,9 @@ def _family_trades_and_metrics(
     family_id: str,
 ) -> tuple[tuple[TradeResult, ...], ResearchMetrics]:
     all_trades: list[TradeResult] = []
-    for experiment in list_experiments_for_family(family_id):
+    experiments = list_experiments_for_family(family_id)
+    require_single_execution_model(experiments, family_id=family_id)
+    for experiment in experiments:
         all_trades.extend(list_trades_for_experiment(experiment.experiment_id))
     return tuple(all_trades), compute_metrics(all_trades)
 

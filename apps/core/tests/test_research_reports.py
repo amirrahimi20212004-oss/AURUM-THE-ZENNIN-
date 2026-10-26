@@ -200,3 +200,32 @@ def test_generate_family_validation_report_candidate_counts_honest_without_risk_
     )
     assert family_report.veto_counts_by_reason == {}
     assert "risk_evaluations" not in family_report.candidate_counts
+
+
+def test_family_report_refuses_to_pool_mixed_execution_model_versions() -> None:
+    """docs/84 §9 F3: once `doc-11-v2` exists, a family holding a
+    `doc-11-v1` trial must not have its trades silently pooled with v2."""
+    import pytest
+
+    from aurum_core.research import (
+        LEGACY_EXECUTION_MODEL_VERSION,
+        MixedExecutionModelError,
+    )
+
+    experiment = _experiment()
+    legacy = create_experiment(
+        hypothesis_id=experiment.hypothesis_id,
+        family_id=experiment.family_id,
+        partition="out_of_sample",
+        **{**_BASE_KWARGS, "execution_model_version": LEGACY_EXECUTION_MODEL_VERSION},
+    )
+    assert legacy.execution_model_version != experiment.execution_model_version
+    validation_report = run_validation_pipeline(
+        experiment=experiment, metrics=compute_metrics([])
+    )
+    with pytest.raises(MixedExecutionModelError, match="mixes execution-model"):
+        generate_family_validation_report(
+            family_id=experiment.family_id,
+            hypothesis_id=experiment.hypothesis_id,
+            validation_report=validation_report,
+        )

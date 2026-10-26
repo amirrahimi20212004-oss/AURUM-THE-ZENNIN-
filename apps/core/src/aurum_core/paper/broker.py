@@ -30,6 +30,7 @@ from aurum_core.paper.execution import (
     cost_model_from_assumptions,
     evaluate_order_acceptance,
     price_decimal,
+    resolve_fill_candle,
     resolve_open_position,
     try_fill_entry,
 )
@@ -207,6 +208,20 @@ class PaperBroker:
                 fill = try_fill_entry(pending.candidate, event)
                 if fill is not None:
                     self._on_entry_filled(params_hash, pending, fill, event)
+                    # DOC-11 §4.5 (doc-11-v2): the fill candle itself is
+                    # checked for stop/target, resolved against the trader.
+                    fill_resolution = resolve_fill_candle(pending.candidate, event)
+                    if fill_resolution is not None:
+                        outcome, raw_exit = fill_resolution
+                        self._close_position(
+                            params_hash,
+                            pending,
+                            outcome=outcome,
+                            exit_price=apply_exit_cost(
+                                pending.candidate.direction, raw_exit, self._cost_model
+                            ),
+                            closed_at=event.close_time,
+                        )
                 continue
 
             # OPEN

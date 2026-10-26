@@ -20,6 +20,7 @@ from aurum_core.research.experiments import (
     get_experiment_metrics_document,
     list_experiments_for_family,
     list_trades_for_experiment,
+    require_single_execution_model,
 )
 from aurum_core.research.metrics import (
     compute_r_multiple_distribution,
@@ -226,6 +227,7 @@ def generate_family_validation_report(
     means `veto_counts_by_reason`/the risk-side half of `candidate_counts`
     are honestly empty, never fabricated."""
     experiments = list_experiments_for_family(family_id)
+    require_single_execution_model(experiments, family_id=family_id)
 
     experiment_ids_by_partition: dict[str, list[str]] = {}
     metrics_documents_by_experiment: dict[str, dict[str, Any]] = {}

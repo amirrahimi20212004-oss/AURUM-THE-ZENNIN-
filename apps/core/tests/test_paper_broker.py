@@ -305,6 +305,58 @@ def test_cancel_order_is_a_no_op_for_an_unknown_hash() -> None:
     assert list_paper_events(session.session_id, kind="order_cancelled") == ()
 
 
+def test_position_closes_on_its_own_fill_candle() -> None:
+    """DOC-11 §4.5 (doc-11-v2, docs/84 §9 F3): paper keeps parity with the
+    backtest simulator — a market fill whose own candle reaches the stop
+    is stopped out on that candle, not carried to the next one."""
+    instrument = f"XAU/USD-BROKER-UNIT-{uuid4().hex[:8]}"
+    now = datetime(2026, 1, 8, 12, 0, tzinfo=UTC)
+    session = _new_session(label="fill-candle", start=now, instrument=instrument)
+    bus = EventBus()
+    broker = PaperBroker(
+        session_id=session.session_id,
+        provider="fixture",
+        instrument_metadata=_instrument_metadata(instrument),
+        cost_assumptions=_cost_assumptions(now),
+        max_staleness_seconds=600,
+        bus=bus,
+    )
+    bus.publish(
+        CandleClosed(
+            candle_id=CandleId("acceptance-candle"),
+            timeframe="5m",
+            open=Price.from_str("1900.00"),
+            high=Price.from_str("1900.01"),
+            low=Price.from_str("1899.99"),
+            close=Price.from_str("1900.00"),
+            close_time=now,
+        )
+    )
+    candidate = _candidate(strategy_id="strat-a", direction="long", evaluation_time=now)
+    broker.handle_approved_candidate(
+        correlation_id="corr-1",
+        candidate=candidate,
+        risk_approval=_risk_approval(candidate, evaluation_time=now),
+    )
+    bus.publish(
+        CandleClosed(
+            candle_id=CandleId("fill-and-stop-candle"),
+            timeframe="5m",
+            open=Price.from_str("1900.00"),
+            high=Price.from_str("1901.00"),
+            low=Price.from_str("1894.00"),
+            close=Price.from_str("1895.50"),
+            close_time=now + timedelta(minutes=5),
+        )
+    )
+    assert list_open_positions(session.session_id) == ()
+    closed = list_closed_positions(session.session_id)
+    assert len(closed) == 1
+    assert closed[0].outcome == "CLOSED_STOP"
+    assert closed[0].exit_price == Decimal("1894.90")  # stop 1895 less slippage
+    assert closed[0].holding_time_seconds == 0
+
+
 # ---------------------------------------------------------------------
 # Full-pipeline integration tests
 # ---------------------------------------------------------------------

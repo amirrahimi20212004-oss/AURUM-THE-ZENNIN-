@@ -9,6 +9,8 @@ Public interface — import from here, not the submodules directly.
 from aurum_core.research.backtest import BacktestSummary, run_backtest
 from aurum_core.research.execution import (
     EXECUTION_MODEL_VERSION,
+    LEGACY_EXECUTION_MODEL_VERSION,
+    SUPPORTED_EXECUTION_MODEL_VERSIONS,
     CostModel,
     ExecutionSimulator,
     PositionOutcome,
@@ -17,6 +19,7 @@ from aurum_core.research.execution import (
 )
 from aurum_core.research.experiments import (
     ExperimentRecord,
+    MixedExecutionModelError,
     OutcomeStatus,
     Partition,
     create_experiment,
@@ -26,6 +29,7 @@ from aurum_core.research.experiments import (
     list_trades_for_experiment,
     next_trial_number,
     record_trade,
+    require_single_execution_model,
 )
 from aurum_core.research.gates import (
     RESEARCH_VALIDATION_GATES_VERSION,
@@ -131,7 +135,9 @@ from aurum_core.research.walkforward import (
 
 __all__ = [
     "EXECUTION_MODEL_VERSION",
+    "LEGACY_EXECUTION_MODEL_VERSION",
     "RESEARCH_VALIDATION_GATES_VERSION",
+    "SUPPORTED_EXECUTION_MODEL_VERSIONS",
     "VALID_STATUSES",
     "WALK_FORWARD_EXPANDING_SCHEME_VERSION",
     "WALK_FORWARD_SCHEME_VERSION",
@@ -146,6 +152,7 @@ __all__ = [
     "HoldoutUnlockRecord",
     "HoldoutViolationError",
     "HypothesisError",
+    "MixedExecutionModelError",
     "MonteCarloDrawdownResult",
     "OutcomeStatus",
     "ParameterPerturbationResult",
@@ -216,6 +223,7 @@ __all__ = [
     "record_trade",
     "register_hypothesis",
     "render_markdown",
+    "require_single_execution_model",
     "research_validation_gates",
     "run_backtest",
     "run_validation_pipeline",

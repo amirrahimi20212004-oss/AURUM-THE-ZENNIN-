@@ -28,10 +28,24 @@ PositionOutcome = Literal[
     "CLOSED_TARGET", "CLOSED_STOP", "EXPIRED_UNFILLED", "UNRESOLVED_DATA_ENDED"
 ]
 
-EXECUTION_MODEL_VERSION = "doc-11-v1"
+EXECUTION_MODEL_VERSION = "doc-11-v2"
 """DOC-11's own version — recorded on every experiment (task scope item
 5: "execution-model version") and required before docs/15 §5.6 will
-count a run's costs as real (never frictionless-by-omission)."""
+count a run's costs as real (never frictionless-by-omission).
+
+`doc-11-v2` (DOC-11 §4.5) resolves stop/target on the fill candle
+itself; `doc-11-v1` skipped that candle entirely, so a stop-entry whose
+own bar also reached the stop survived it — an optimistic gap in a model
+documented as conservative by construction (docs/84 §9 F3)."""
+
+LEGACY_EXECUTION_MODEL_VERSION = "doc-11-v1"
+"""Kept only so a `doc-11-v1` experiment already on record can be replayed
+bit-for-bit and compared with its v2 rerun. Never the default."""
+
+SUPPORTED_EXECUTION_MODEL_VERSIONS = (
+    EXECUTION_MODEL_VERSION,
+    LEGACY_EXECUTION_MODEL_VERSION,
+)
 
 
 class ResolutionCandle(Protocol):
@@ -194,6 +208,44 @@ def resolve_open_position(
     return None
 
 
+def resolve_fill_candle(
+    candidate: SetupCandidate, candle: ResolutionCandle
+) -> tuple[Literal["CLOSED_STOP", "CLOSED_TARGET"], Decimal] | None:
+    """DOC-11 §4.5 (`doc-11-v2`). Exit resolution on the candle that
+    filled the entry. OHLC cannot say whether a level was touched before
+    or after the fill, so every case is resolved against the trader:
+
+    - `market`: the fill is the candle's open, so the whole candle is
+      post-fill and §4 applies unchanged (`resolve_open_position`).
+    - `stop` / `limit`: the stop is assumed hit *after* the fill whenever
+      the candle's range reaches it (stop-priority, §4.1), exiting at the
+      stop level — the candle's open preceded the fill, so §4.2's gap rule
+      cannot apply to it.
+    - The target is credited only where geometry proves it came after the
+      fill: for a `stop` entry the target lies beyond the entry level, so
+      any path reaching it crossed (filled) the entry first. For a `limit`
+      entry the target may have traded before price came back to fill,
+      so it is never credited on the fill candle.
+    """
+    if candidate.entry_type == "market":
+        return resolve_open_position(candidate, candle)
+    high = price_decimal(candle.high)
+    low = price_decimal(candle.low)
+    stop = _decimal(candidate.stop_price)
+    target = _decimal(candidate.target_price)
+    if candidate.direction == "long":
+        if low <= stop:
+            return "CLOSED_STOP", stop
+        if candidate.entry_type == "stop" and high >= target:
+            return "CLOSED_TARGET", target
+        return None
+    if high >= stop:
+        return "CLOSED_STOP", stop
+    if candidate.entry_type == "stop" and low <= target:
+        return "CLOSED_TARGET", target
+    return None
+
+
 def apply_entry_cost(
     direction: Direction, price: Decimal, cost_model: CostModel
 ) -> Decimal:
@@ -228,16 +280,48 @@ def _update_excursion(
     return new_mae, new_mfe
 
 
+def _update_excursion_fill_candle(
+    candidate: SetupCandidate, entry: Decimal, candle: ResolutionCandle
+) -> tuple[Decimal, Decimal]:
+    """Excursions on the fill candle (`doc-11-v2`). MAE uses the whole
+    range — a pre-fill extreme can only overstate adverse excursion,
+    which is the conservative side. MFE uses only levels provably reached
+    after the fill: the whole range for `market`, the favourable extreme
+    for `stop` (beyond the entry level), and only the close for `limit`."""
+    if candidate.entry_type != "limit":
+        return _update_excursion(candidate.direction, entry, candle, None, None)
+    mae, _ = _update_excursion(candidate.direction, entry, candle, None, None)
+    close = price_decimal(candle.close)
+    favourable = close - entry if candidate.direction == "long" else entry - close
+    return mae, favourable
+
+
 class ExecutionSimulator:
     """One instance per backtest run — holds exactly the pending/open
     trades that run has produced. Never shared across runs (no hidden
     global state, task scope item 2)."""
 
-    def __init__(self, *, cost_model: CostModel, bus: EventBus) -> None:
+    def __init__(
+        self,
+        *,
+        cost_model: CostModel,
+        bus: EventBus,
+        execution_model_version: str = EXECUTION_MODEL_VERSION,
+    ) -> None:
+        if execution_model_version not in SUPPORTED_EXECUTION_MODEL_VERSIONS:
+            raise ValueError(
+                f"unknown execution model version {execution_model_version!r}; "
+                f"supported: {SUPPORTED_EXECUTION_MODEL_VERSIONS}"
+            )
         self._cost_model = cost_model
+        self._execution_model_version = execution_model_version
         self._pending: dict[str, _PendingTrade] = {}
         self._completed: list[TradeResult] = []
         bus.subscribe(CandleClosed, self._on_candle_closed)
+
+    @property
+    def execution_model_version(self) -> str:
+        return self._execution_model_version
 
     @property
     def completed_trades(self) -> tuple[TradeResult, ...]:
@@ -271,6 +355,8 @@ class ExecutionSimulator:
                     )
                     pending.entry_time = event.close_time
                     pending.source_candle_ids.append(event.candle_id)
+                    if self._execution_model_version != LEGACY_EXECUTION_MODEL_VERSION:
+                        self._resolve_fill_candle(params_hash, pending, event)
                 continue
 
             # OPEN
@@ -296,6 +382,27 @@ class ExecutionSimulator:
                     exit_price=exit_price,
                     exit_time=event.close_time,
                 )
+
+    def _resolve_fill_candle(
+        self, params_hash: str, pending: _PendingTrade, event: CandleClosed
+    ) -> None:
+        assert pending.entry_fill_price is not None
+        pending.mae, pending.mfe = _update_excursion_fill_candle(
+            pending.candidate, pending.entry_fill_price, event
+        )
+        resolution = resolve_fill_candle(pending.candidate, event)
+        if resolution is None:
+            return
+        outcome, raw_exit = resolution
+        self._finish(
+            params_hash,
+            pending,
+            outcome=outcome,
+            exit_price=apply_exit_cost(
+                pending.candidate.direction, raw_exit, self._cost_model
+            ),
+            exit_time=event.close_time,
+        )
 
     def resolve_unresolved_at_end_of_data(self) -> None:
         """Call once the replay/backtest is over — any position still
