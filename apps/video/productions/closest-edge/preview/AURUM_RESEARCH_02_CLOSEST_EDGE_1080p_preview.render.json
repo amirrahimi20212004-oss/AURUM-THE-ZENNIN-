@@ -1,8 +1,8 @@
 {
  "out": "preview/AURUM_RESEARCH_02_CLOSEST_EDGE_1080p_preview.mp4",
  "resolution": "1080x1920",
- "frames": 2248,
- "frame_digest_sha256": "02a39a6e7d1fdecb80aee23bb7502d6c3e617e41d7d56f9b7c5fecf0e54d6489",
+ "frames": 2657,
+ "frame_digest_sha256": "dbcf849858522f6f5e65b0162355e20e593cc4910694c98b629b6cf267c21bcd",
  "encoder": {
   "codec": "libx264",
   "profile": "high",

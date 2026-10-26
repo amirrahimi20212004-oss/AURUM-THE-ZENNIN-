@@ -11,7 +11,6 @@
   {
    "id": "c01",
    "scene": "log",
-   "pause": 0.33,
    "caption": "Aurum has looked at **27** trading ideas.",
    "speak": "Aurum has looked at twenty-seven trading ideas.",
    "visual": "27 tiles rise in, one per idea in Aurum's research log, as the headline counts them: 27 TRADING IDEAS.",
@@ -20,23 +19,20 @@
   {
    "id": "c02",
    "scene": "log",
-   "pause": 0.3,
-   "caption": "None is proven to make money.",
+   "caption": "None of them is proven to make money.",
    "visual": "Each tile stamps its recorded status (REJECTED, DISPROVEN, UNTESTED...); NONE PROVEN. rises in grey.",
-   "caption_template": "None is proven to make money."
+   "caption_template": "None of them is proven to make money."
   },
   {
    "id": "c03",
    "scene": "log",
-   "pause": 0.3,
-   "caption": "But one hasn't been ruled out yet.",
+   "caption": "But one hasn't been ruled out — yet.",
    "visual": "Every tile dims except S14 OPENING DRIFT: green frame, ring pop, STILL OPEN; it grows as the rest recede.",
-   "caption_template": "But one hasn't been ruled out yet."
+   "caption_template": "But one hasn't been ruled out — yet."
   },
   {
    "id": "c04",
    "scene": "rule",
-   "pause": 0.5,
    "caption": "The US stock market opens at **9:30**.",
    "speak": "The US stock market opens at nine thirty.",
    "visual": "Example day, 1-minute candles: the early bars dim, the 9:30 line and the opening price wipe in. Headline 9:30 · THE MARKET OPENS.",
@@ -45,7 +41,6 @@
   {
    "id": "c05",
    "scene": "rule",
-   "pause": 0.3,
    "caption": "Watch the first **5 minutes**.",
    "speak": "Watch the first five minutes.",
    "visual": "The first five 1-minute candles develop one by one; FIRST 5 MINUTES bracket.",
@@ -54,15 +49,13 @@
   {
    "id": "c06",
    "scene": "rule",
-   "pause": 0.3,
-   "caption": "Price went up? Buy.",
+   "caption": "Price went up? Then buy.",
    "visual": "Green line from the 9:30 open to the 9:34 close; WENT UP: BUY; camera eases right; entry ring and BUY 9:35.",
-   "caption_template": "Price went up? Buy."
+   "caption_template": "Price went up? Then buy."
   },
   {
    "id": "c07",
    "scene": "rule",
-   "pause": 0.25,
    "caption": "Went down? Bet on it falling.",
    "visual": "Legend adds WENT DOWN: BET ON A FALL in red.",
    "caption_template": "Went down? Bet on it falling."
@@ -70,25 +63,22 @@
   {
    "id": "c08",
    "scene": "rule",
-   "pause": 0.25,
-   "caption": "A safety exit limits the loss to about **$1,000**.",
+   "caption": "A safety exit limits any loss, to about **$1,000**.",
    "visual": "Camera pulls back; the SAFETY EXIT line wipes in below the entry at half a normal day's move (bracket: A NORMAL DAY'S MOVE, red half); dollar scale: $0 at the entry, −$1,000 at the exit.",
-   "speak": "A safety exit limits the loss to about a thousand dollars.",
-   "caption_template": "A safety exit limits the loss to about **{stake_usd}**."
+   "speak": "A safety exit limits any loss, to about a thousand dollars.",
+   "caption_template": "A safety exit limits any loss, to about **{stake_usd}**."
   },
   {
    "id": "c09",
    "scene": "rule",
-   "pause": 0.3,
-   "caption": "Otherwise, out at **3:55**, near the close.",
-   "speak": "Otherwise, out at three fifty-five, near the close.",
+   "caption": "Otherwise, get out at **3:55**, near the close.",
+   "speak": "Otherwise, get out at three fifty-five, near the close.",
    "visual": "Camera pulls back to the whole day; candles stream to 3:55; OUT AT 3:55, JUST BEFORE THE CLOSE, exit ring.",
-   "caption_template": "Otherwise, out at **{rule_exit_12h}**, near the close."
+   "caption_template": "Otherwise, get out at **{rule_exit_12h}**, near the close."
   },
   {
    "id": "c10",
    "scene": "rule",
-   "pause": 0.25,
    "caption": "The bet: the first move keeps going.",
    "visual": "Green line from entry to exit: THE FIRST MOVE, HELD ALL DAY.",
    "caption_template": "The bet: the first move keeps going."
@@ -96,7 +86,6 @@
   {
    "id": "c11",
    "scene": "drift",
-   "pause": 0.5,
    "caption": "Over **4,000** past days, on average, it did.",
    "speak": "Over four thousand past days, on average, it did.",
    "visual": "P808's measured average move in the first direction draws left to right with its range of uncertainty.",
@@ -105,43 +94,38 @@
   {
    "id": "c12",
    "scene": "drift",
-   "pause": 0.25,
-   "caption": "Only by about **5¢** per hundred dollars.",
-   "speak": "Only by about five cents per hundred dollars.",
+   "caption": "Only a little: about **5¢** per hundred dollars.",
+   "speak": "Only a little: about five cents per hundred dollars.",
    "visual": "Ring at the close; ABOUT 5¢ / PER $100 BY THE CLOSE rises beside it.",
-   "caption_template": "Only by about **{drift_cents}** per hundred dollars."
+   "caption_template": "Only a little: about **{drift_cents}** per hundred dollars."
   },
   {
    "id": "c13",
    "scene": "drift",
-   "pause": 0.4,
-   "caption": "Tested: about **$69** a trade, before costs.",
-   "speak": "Tested, about sixty-nine dollars a trade, before costs.",
+   "caption": "As a trade: about **$69** each, before costs.",
+   "speak": "As a trade: about sixty-nine dollars each, before costs.",
    "visual": "Chart shrinks to a thumbnail; AVERAGE RESULT PER TRADE, RISKING $1,000; the BEFORE COSTS bar grows while $69 counts up.",
-   "caption_template": "Tested: about **{usd_gross}** a trade, before costs."
+   "caption_template": "As a trade: about **{usd_gross}** each, before costs."
   },
   {
    "id": "c14",
    "scene": "costs",
-   "pause": 0.5,
-   "caption": "After normal trading costs: **$46**.",
-   "speak": "After normal trading costs, forty-six dollars.",
+   "caption": "After normal trading costs, it's **$46**.",
+   "speak": "After normal trading costs, it's forty-six dollars.",
    "visual": "LOW COSTS, then NORMAL COSTS (green) and HIGH COSTS rows grow beside BEFORE COSTS; red shows what costs took.",
-   "caption_template": "After normal trading costs: **{usd_base}**."
+   "caption_template": "After normal trading costs, it's **{usd_base}**."
   },
   {
    "id": "c15",
    "scene": "costs",
-   "pause": 0.3,
-   "caption": "Costs over **3.3¢** per hundred dollars wipe it out.",
-   "speak": "Costs over three point three cents per hundred dollars wipe it out.",
+   "caption": "Above **3.3¢** per hundred dollars, costs wipe it out.",
+   "speak": "Above three point three cents per hundred dollars, costs wipe it out.",
    "visual": "A cost ruler in cents per $100 traded: the three cost levels, a green zone and a red zone, BREAK-EVEN 3.3¢ line and ring.",
-   "caption_template": "Costs over **{be_cents}** per hundred dollars wipe it out."
+   "caption_template": "Above **{be_cents}** per hundred dollars, costs wipe it out."
   },
   {
    "id": "c16",
    "scene": "costs",
-   "pause": 0.25,
    "caption": "Our broker's real costs? Not measured yet.",
    "visual": "A '?' for the broker's real cost wobbles along the ruler and never settles; OUR BROKER'S REAL COST: NOT MEASURED.",
    "caption_template": "Our broker's real costs? Not measured yet."
@@ -149,50 +133,44 @@
   {
    "id": "c17",
    "scene": "curve",
-   "pause": 0.7,
    "caption": "In years saved for a final check: **$60** a trade.",
-   "speak": "In years saved for a final check, sixty dollars a trade.",
+   "speak": "In years saved for a final check: sixty dollars a trade.",
    "visual": "The real running total of every test trade: 2015-2022 in white, then the final-check years in green inside the FINAL CHECK band; $60 counts up; under the chart FIRST LOOK, SECOND LOOK and FINAL CHECK results rise in turn, all above zero.",
    "caption_template": "In years saved for a final check: **{usd_ho}** a trade."
   },
   {
    "id": "c19",
    "scene": "luck",
-   "pause": 0.45,
-   "caption": "Real, or just luck?",
+   "caption": "So, is it real… or just luck?",
    "visual": "Headline REAL, / OR LUCK? in episode 01's two-tone style.",
-   "caption_template": "Real, or just luck?"
+   "caption_template": "So, is it real… or just luck?"
   },
   {
    "id": "c20",
    "scene": "luck",
-   "pause": 0.3,
-   "caption": "We let coin flips pick the direction, **1,000** times.",
-   "speak": "We let coin flips pick the direction, one thousand times.",
+   "caption": "We let a coin pick each direction, **1,000** times.",
+   "speak": "We let a coin pick each direction, one thousand times.",
    "visual": "1,000 coin-flip versions of the same trades fall into a histogram, in their recorded order.",
-   "caption_template": "We let coin flips pick the direction, **{rand_draws}** times."
+   "caption_template": "We let a coin pick each direction, **{rand_draws}** times."
   },
   {
    "id": "c21",
    "scene": "luck",
-   "pause": 0.25,
-   "caption": "Only **8** of those did as well.",
-   "speak": "Only eight of those did as well.",
+   "caption": "Only **8** of them did as well.",
+   "speak": "Only eight of them did as well.",
    "visual": "The real rule's line rises at $46; the eight versions as good light white; 8 OF 1,000 DID AS WELL.",
-   "caption_template": "Only **{rand_ge}** of those did as well."
+   "caption_template": "Only **{rand_ge}** of them did as well."
   },
   {
    "id": "c22",
    "scene": "luck",
-   "pause": 0.3,
-   "caption": "So the first move means something.",
+   "caption": "So, the first move does mean something.",
    "visual": "NOT A COIN FLIP; THE FIRST MOVE REALLY TELLS US SOMETHING.",
-   "caption_template": "So the first move means something."
+   "caption_template": "So, the first move does mean something."
   },
   {
    "id": "c23",
    "scene": "luck",
-   "pause": 0.45,
    "caption": "But remove its best **29** trades, just **1%**,",
    "speak": "But remove its best twenty-nine trades, just one percent,",
    "visual": "All 2,973 trades, worst to best; the best 1% (29 trades) light green at the right edge; the average gauge appears.",
@@ -201,7 +179,6 @@
   {
    "id": "c24",
    "scene": "luck",
-   "pause": 0.12,
    "caption": "and the rest lose a little, on average.",
    "visual": "The 29 lift away; the average marker slides from $46 across zero to −$2.50 and turns red.",
    "caption_template": "and the rest lose a little, on average."
@@ -209,15 +186,13 @@
   {
    "id": "c25",
    "scene": "lessons",
-   "pause": 0.5,
-   "caption": "It also missed the pass mark we set in advance.",
+   "caption": "It also missed the pass mark we set before testing.",
    "visual": "Two evidence bars, one per test period, grow toward a green PASS MARK line and stop short; DIDN'T PASS.",
-   "caption_template": "It also missed the pass mark we set in advance."
+   "caption_template": "It also missed the pass mark we set before testing."
   },
   {
    "id": "c26",
    "scene": "lessons",
-   "pause": 0.25,
    "caption": "To be sure, we'd need about **15 years** of data.",
    "speak": "To be sure, we'd need about fifteen years of data.",
    "visual": "WE TESTED vs NEEDED trading days as bars; ABOUT 15 YEARS rises.",
@@ -226,15 +201,13 @@
   {
    "id": "c27",
    "scene": "verdict",
-   "pause": 0.5,
-   "caption": "So: close.",
+   "caption": "So, it's close.",
    "visual": "Verdict: $46 header, then CLOSE? YES.",
-   "caption_template": "So: close."
+   "caption_template": "So, it's close."
   },
   {
    "id": "c28",
    "scene": "verdict",
-   "pause": 0.25,
    "caption": "But close isn't proof.",
    "visual": "PROVEN? NO. in red; impact.",
    "caption_template": "But close isn't proof."
@@ -242,15 +215,13 @@
   {
    "id": "c29",
    "scene": "verdict",
-   "pause": 0.3,
-   "caption": "Until real costs are known and new data agrees,",
+   "caption": "Until we know the real costs, and new data agrees,",
    "visual": "OUR BROKER'S REAL COSTS: NOT MEASURED; NEW DATA AGREES: NOT YET.",
-   "caption_template": "Until real costs are known and new data agrees,"
+   "caption_template": "Until we know the real costs, and new data agrees,"
   },
   {
    "id": "c30",
    "scene": "verdict",
-   "pause": 0.12,
    "caption": "it's still just an idea.",
    "visual": "GOOD PAST RESULTS / not-equal / PROOF, in episode 01's grammar.",
    "caption_template": "it's still just an idea."
@@ -258,12 +229,12 @@
   {
    "id": "c31",
    "scene": "end",
-   "pause": 0.7,
-   "caption": "Verdict: **not proven**, not ruled out.",
-   "speak": "Verdict: not proven, not ruled out.",
+   "caption": "The verdict: **not proven**… but not ruled out.",
+   "speak": "The verdict: not proven… but not ruled out.",
    "visual": "Aurum end card: green bar grows, AURUM, QUANTITATIVE RESEARCH, source and status lines.",
-   "caption_template": "Verdict: **not proven**, not ruled out."
+   "caption_template": "The verdict: **not proven**… but not ruled out."
   }
  ],
- "plain_language": "Written for a viewer with no trading background: results in dollars on a trade that risks $1,000 (the loss if the safety exit is hit), costs in cents per $100 traded, no statistics vocabulary. Each converted figure is a derivation recorded in evidence.json."
+ "plain_language": "Written for a viewer with no trading background: results in dollars on a trade that risks $1,000 (the loss if the safety exit is hit), costs in cents per $100 traded, no statistics vocabulary. Each converted figure is a derivation recorded in evidence.json.",
+ "pauses": "Not set by hand. scripts/ce/voice.py speaks whole sentences and rests at each punctuation mark (comma 0.22 s, colon or dash 0.32 s, full stop 0.45 s, question 0.50 s, ellipsis 0.50 s), plus 0.25 s at a scene change; those rests are the timeline's pauses."
 }

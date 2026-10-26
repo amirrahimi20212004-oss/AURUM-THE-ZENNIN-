@@ -19,13 +19,13 @@ if str(SERIES) not in sys.path:
 
 from gsv.compose import Placement, Production  # noqa: E402
 from gsv.core import GREY, WHITE, Canvas, fade_in, ramp, window  # noqa: E402
-from gsv.narration import build as build_narration  # noqa: E402
 from gsv.scenes import L, R, label  # noqa: E402
 
 from .data import E, resolved_script  # noqa: E402
 from .scenes_a import Costs, Drift, ResearchLog, TheRule  # noqa: E402
 from .scenes_b import Curve, EndCard, Lessons, Luck, Verdict  # noqa: E402
 from .timeline import Timeline  # noqa: E402
+from .voice import build as speak  # noqa: E402
 
 # (scene, dissolve in, dissolve out): episode 01's durations. 0.01 marks a
 # continuity cut, where the next scene inherits the object on screen.
@@ -96,10 +96,15 @@ def narration() -> tuple[dict, dict]:
     if not resolved.exists() or resolved.read_text() != text:
         resolved.write_text(text)
     audio = ROOT / "assets" / "audio" / "narration"
-    nar = build_narration(resolved, audio)
+    nar, pauses = speak(script, audio)
+    for c in script["cues"]:  # the rests the punctuation asked for are the timeline's pauses
+        c["pause"] = pauses[c["id"]]
     used = {Path(v["path"]).name for v in nar.values()}
     for f in audio.glob("c*.wav"):  # lines that no longer exist in the script
         if f.name not in used:
+            f.unlink()
+    for f in audio.glob("c*.rests.json"):
+        if not any(u.split("-")[1][:10] in f.name for u in used):
             f.unlink()
     return script, nar
 

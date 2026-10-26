@@ -542,7 +542,7 @@ class Verdict:
     def draw(self, cv: Canvas, now: float, T) -> None:  # noqa: N803
         t_in = T("c27", -0.55)
         background_chart(cv, now, t_in - 4.0, t_in + 12.0, 0.20)
-        a, dy = rise(now, t_in + 0.4)
+        a, dy = rise(now, t_in + 0.7)  # the verdict opens on its figure arriving
         label(
             cv,
             L,

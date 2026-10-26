@@ -268,8 +268,10 @@ def main() -> None:
     rep.add("2. frame rate 30 fps", v["r_frame_rate"] == "30/1", v["r_frame_rate"])
     dur = float(meta["format"]["duration"])
     rep.add(
-        "3. duration matches the narration timeline, within 60-75 s",
-        abs(dur - tl.duration) < 0.1 and 60 <= dur <= 75.05,
+        # the brief's 60-75 s was widened to 90 s on the owner's request for natural
+        # pauses at every punctuation mark (scripts/ce/voice.py)
+        "3. duration matches the narration timeline, within 60-90 s",
+        abs(dur - tl.duration) < 0.1 and 60 <= dur <= 90.05,
         f"{dur:.2f} s (timeline {tl.duration:.2f} s, {v['nb_frames']} frames)",
     )
     rep.add(

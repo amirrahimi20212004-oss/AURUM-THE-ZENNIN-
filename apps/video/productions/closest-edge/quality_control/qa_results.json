@@ -4,12 +4,12 @@
   {
    "check": "1. native Ultra HD 4K: 2160x3840, 9:16",
    "pass": true,
-   "detail": "2160x3840, H.264 level 51, 10,053 kb/s"
+   "detail": "2160x3840, H.264 level 51, 9,883 kb/s"
   },
   {
    "check": "1b. drawn at 4K, not upscaled: matches the 1080 drawing when reduced, with detail an upscale cannot have",
    "pass": true,
-   "detail": "reduced-to-1080 mean abs diff 0.64-1.46/255; above-Nyquist detail 15.6-20.7x a Lanczos upscale (8 frames)"
+   "detail": "reduced-to-1080 mean abs diff 0.67-1.46/255; above-Nyquist detail 15.6-20.7x a Lanczos upscale (8 frames)"
   },
   {
    "check": "2. frame rate 30 fps",
@@ -17,9 +17,9 @@
    "detail": "30/1"
   },
   {
-   "check": "3. duration matches the narration timeline, within 60-75 s",
+   "check": "3. duration matches the narration timeline, within 60-90 s",
    "pass": true,
-   "detail": "74.93 s (timeline 74.93 s, 2248 frames)"
+   "detail": "88.57 s (timeline 88.56 s, 2657 frames)"
   },
   {
    "check": "   H.264 High yuv420p, AAC 48 kHz stereo",
@@ -29,7 +29,7 @@
   {
    "check": "   frame count",
    "pass": true,
-   "detail": "2248 vs 2248"
+   "detail": "2657 vs 2657"
   },
   {
    "check": "4. no black frames",
@@ -39,12 +39,12 @@
   {
    "check": "5. no frozen stretch longer than 2.5 s (the end card's designed hold excepted)",
    "pass": true,
-   "detail": "longest stretch with no visible change 1.50 s (from 26.75 s); freezedetect, whole-frame: none"
+   "detail": "longest stretch with no visible change 2.00 s (from 31.50 s); freezedetect, whole-frame: [('30.7667', '2.9')]; end-card hold ('85.1333', '2.5')"
   },
   {
    "check": "6. no clipping: true peak at most -1.0 dBTP",
    "pass": true,
-   "detail": "-1.6 dBTP"
+   "detail": "-1.7 dBTP"
   },
   {
    "check": "16. integrated loudness -16 LUFS (±1), episode 01's target",
@@ -54,7 +54,7 @@
   {
    "check": "9. narration aligned with captions (cross-correlation)",
    "pass": true,
-   "detail": "lag +0.00 s, r=0.37"
+   "detail": "lag +0.00 s, r=0.38"
   },
   {
    "check": "10a. captions and narration contain no typed figures (every figure is a template)",
@@ -134,7 +134,7 @@
   {
    "check": "15b. colours on screen are the series palette (no more off-palette pixels than episode 01)",
    "pass": true,
-   "detail": "3.92% of 69,201 saturated pixels off the palette's blend lines; episode 01 4.05%"
+   "detail": "4.04% of 68,742 saturated pixels off the palette's blend lines; episode 01 4.05%"
   },
   {
    "check": "15c. scenes are built from episode 01's modules (fonts, captions, chart, compositor, sound)",
@@ -158,9 +158,9 @@
   }
  ],
  "loudness_lufs": -16.0,
- "true_peak_dbtp": -1.6,
+ "true_peak_dbtp": -1.7,
  "sync_lag_s": 0.0,
- "sync_r": 0.36919406019474654,
+ "sync_r": 0.38035478777139076,
  "figures_held_on_screen": [
   "0",
   "0.3",

@@ -1,8 +1,8 @@
 {
  "out": "final/AURUM_RESEARCH_02_CLOSEST_EDGE.mp4",
  "resolution": "2160x3840",
- "frames": 2248,
- "frame_digest_sha256": "cef6e28028a2a0870a80098ac1400c87fe57f716cc7d62619797faa469cec18a",
+ "frames": 2657,
+ "frame_digest_sha256": "85edab0d35e21ff193577bdaa579943d4718587678412eadc65c99d588826622",
  "encoder": {
   "codec": "libx264",
   "profile": "high",

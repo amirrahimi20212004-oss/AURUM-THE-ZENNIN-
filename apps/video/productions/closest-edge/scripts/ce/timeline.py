@@ -1,11 +1,11 @@
 """Narration time is the clock.
 
 Episode 01 was keyed to a reference video's clock. Episode 02 has no
-reference, so the narration itself is the clock: each line starts a set
-pause after the previous one ends (pauses follow episode 01's measured
-rhythm: 0.12 s inside a sentence, about 0.3 between phrases, 0.45-0.6
-between sentences, about 0.9 at a beat change), and every visual keyframe
-is written against the line it illustrates:
+reference, so the narration itself is the clock: each line starts a pause
+after the previous one ends, and that pause is the rest its punctuation
+asks for (ce/voice.py: a comma is a breath, a full stop a full stop, a new
+scene a little more). Every visual keyframe is written against the line it
+illustrates:
 
     T("c07")        the moment the narrator starts "Closed higher? Buy at 9:35."
     T("c07", 0.6)   0.6 s into that line

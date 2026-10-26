@@ -86,9 +86,9 @@ def script_doc() -> None:
         '`+0.046R`; `{dv_base:speak}` says "zero point zero four six R"), filled from `project/evidence.json`. '
         "QA fails a line with a typed digit.",
         '- **No profit language.** "Proven", "profitable", "edge" appear only negated or as a question (QA lint).',
-        "- **One phrase per caption**, episode 01's register and pace. The clock is the narration: each line starts a "
-        "set pause after the previous one (0.12 s inside a sentence, 0.25–0.35 s between phrases, 0.45–0.65 s "
-        "between sentences, 0.65–1.0 s at a beat change).",
+        "- **One phrase per caption; the punctuation sets the pauses.** Each sentence is spoken in one pass and "
+        "rests at every mark: comma 0.22 s, colon or dash 0.32 s, full stop 0.45 s, question or ellipsis 0.50 s, "
+        "plus 0.25 s when a new scene begins (`scripts/ce/voice.py`). Those rests are the timeline's pauses.",
         "",
         "## Voice",
         "",
@@ -396,10 +396,13 @@ def qa_doc() -> None:
         "Drop-in replacement is supported (see `VIDEO_02_SCRIPT.md`).",
         "- **'Positive in every period'** is true at every cost scenario in the repaired sample; it is not "
         "significance. The very next scene says so.",
-        f"- **Duration is {anim['duration_s']:.2f} s**, at the top of the 60–75 s target, because the research needs "
-        "its caveats said; the forward-fill defect was cut to get there.",
-        "- **Caption timing is per line, not per word**: festival does not return word times, so visuals key to "
-        "line starts and offsets within lines.",
+        f"- **Duration is {anim['duration_s']:.2f} s**, past the brief's 60–75 s: the narrator now rests at every "
+        "punctuation mark (comma, colon, full stop, question), at the owner's request for speech that flows. "
+        "Getting back under 75 s would mean cutting a story beat (the 4,000-day drift, about 6.5 s, is the "
+        "first candidate).",
+        "- **Pauses come from punctuation, not from hand-set numbers**: `scripts/ce/voice.py` speaks each "
+        "sentence in one pass and cuts it at word boundaries that festival reports, so a sentence split across "
+        "two captions keeps its intonation.",
         "",
     ]
     (ROOT / "final" / "VIDEO_02_QA_REPORT.md").write_text("\n".join(out))
