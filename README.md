@@ -190,7 +190,7 @@ old code. None raised an exception. Details: docs/85 §7.
 - Lab: **184 tests pass** (P835 143 + 41).
 - Targeted Aurum suites for the F3/F4 changes: 98 pass.
 - `make lint` clean; `mypy --strict` clean (818 source files); `lint-imports` 51 kept.
-- Full suite on the final code: recorded in the follow-up commit.
+- Full suite on the final code (`0d69a0e`, fresh test database): **17,106 passed, 2 skipped (opt-in live-LSE smoke tests), 0 failed** in 40m46s. P835 ended at 17,050 passed + 1 failed (F4); 17,051 + 41 lab + 14 Aurum tests = 17,106, and F4 now passes.
 
 ### Remaining limitations
 

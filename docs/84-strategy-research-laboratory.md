@@ -295,7 +295,7 @@ calls it.
 
 | # | Criterion | Status |
 |---|---|---|
-| 1 | Existing Aurum tests pass | 17,050 pass on `e1ff3f4` (two full runs) with **1 pre-existing failure (F4)**, fixed in P836 (docs/85 §2) |
+| 1 | Existing Aurum tests pass | 17,050 pass on `e1ff3f4` (two full runs) with **1 pre-existing failure (F4)**; after P836 (docs/85 §2): **17,106 pass, 0 fail** |
 | 2 | All research families registered | Done (119 entries) |
 | 3 | Website archive audited | **BLOCKED** (network policy); crawler implemented and tested offline |
 | 4 | Source provenance recorded | Done, including failed access attempts |

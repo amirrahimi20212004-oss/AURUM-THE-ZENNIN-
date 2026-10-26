@@ -359,7 +359,8 @@ real data can say whether any effect exists.
 - Aurum F3/F4: 14 new tests (execution 11, paper 1, reports 1, feature view 1) plus the corrected F4 test; 98 targeted tests pass.
 - `make lint` clean; `mypy --strict` clean (818 source files);
   `lint-imports` 51 contracts kept.
-- Full suite: see the follow-up commit.
+- Full suite on the final code (`0d69a0e`): **17,106 passed, 2 skipped (opt-in live-LSE smoke tests), 0 failed** (40m46s, fresh test database). The P835 baseline was 17,050 passed + 1 failed (F4); 17,051 + 41 + 14 new tests = 17,106.
+- Note for the next session: the shared test database accumulates fixture rows across full runs (~480k bars after three); a later run on it took more than twice as long. Recreate the `aurum_db_data` volume when it gets slow — it holds test fixtures only.
 
 ## 12. Deliverables (P836 "required deliverables")
 
