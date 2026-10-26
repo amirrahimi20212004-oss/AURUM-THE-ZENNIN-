@@ -1,9 +1,10 @@
 # Project Aurum
 
-> **Latest work — P835 Strategy Research Laboratory** (`aurum_core.strategy_lab`, ADR-0067, `docs/84`):
-> a quarantined, parallel, governed research system for intraday strategy families. Built and
-> verified; **no research has run on real market data yet** (data access blocked — see the P835
-> completion report below).
+> **Latest work — P836 Real-Market Activation** (`docs/85`, ADR-0068): execution model fixed
+> (`doc-11-v2`: stop/target resolved on the fill candle), stale feature-view test fixed, and the
+> conditional-edge, recency and P836-ORB workstreams built on the P835 lab (`docs/84`, ADR-0067).
+> **No experiment has run on real market data**: the four-year gold history is on the owner's
+> MacBook and unreachable from the build session — see the P836 completion report below.
 
 AI-assisted XAU/USD trading-signal platform. **Current phase: Phase 2 — Data Foundation (docs/05),
 Milestone 23 (Historical Market Data Import and Certification) implemented, not yet committed, and
@@ -154,6 +155,62 @@ milestone, twice, to confirm idempotency: 1986 `apps/core` tests (73 new this mi
 completion report for the full breakdown. docs/05 Phase 1 and Phase 2 exit-criteria checkboxes remain
 unchecked in docs/05 itself pending a documentation-owner sign-off pass, not because verification is
 outstanding.
+
+## P836 Real-Market Activation completion report
+
+Full account: [`docs/85-p836-real-market-activation.md`](docs/85-p836-real-market-activation.md).
+
+### What was asked, and what happened
+
+| Priority | Outcome |
+|---|---|
+| 1 Execution integrity | **F3 confirmed and fixed** as execution model `doc-11-v2` (DOC-11 §4.5, ADR-0068): the fill candle is now checked, ambiguity resolved against the trader, in both `research` and `paper`. v1 kept for replay only; no stored row rewritten; families mixing versions refuse to pool. **F4**: the test was stale (fv-v1) and passed only on old rows in a shared database; now pinned to the exact fv-v4 entry set. |
+| 2 Gold data | Located (MacBook Postgres, commit `67d497b`); **not reachable** from this session (container holds 15 fixture candles; network allows only GitHub/PyPI/LSE, LSE `/vault` retired). Audit, inventory and export paths built and tested. |
+| 3 Real strategy tests | **0 real-market experiments.** 32 families are eligible on the gold export (P836 priorities 1-6, 8-9); VWAP/volume families BLOCKED (no volume in the export). |
+| 4 Conditional edges | Built: walk-forward condition rules, ridge/regime models, NO TRADE, per-fold random-filter controls, BH, cost scaling, one frozen validation look. |
+| 5 Recency | Built: long vs rolling 3/6/12/24m vs regime-conditioned, nested window selection, Holm; abstaining never counts as winning. |
+| 6 NASDAQ ORB | P836-ORB built (5/15/30m; four entry modes; 1/1.5/2/3R and fixed holds; gap, range, ES-alignment conditions). **Execution BLOCKED**: no NQ data. Refuses gold. |
+| 7 Continuation | The research loop runs every workstream concurrently under budgets; `python -m aurum_core.strategy_lab p836 --config …` writes the twelve-section report. |
+
+### Engineering findings (the most useful part)
+
+Running the whole programme on synthetic random walks — where no strategy
+can have an edge — produced numbers that were too good, and each was traced
+to a defect: a **look-ahead in the P835 lab engine** (the one-position slot
+was freed only for resting orders that later filled, so future prices chose
+which signals were taken: RECON-FVG-CE showed +0.10R on a random walk),
+two flaws in the synthetic bars that handed limit orders and small stops a
+free edge, a recency comparison that let abstaining "win", controls that
+crashed signal-exit strategies, and two catalogue entries that could never
+be scheduled. All fixed, each with a regression test shown to fail on the
+old code. None raised an exception. Details: docs/85 §7.
+
+### Verification results
+
+- Lab: **184 tests pass** (P835 143 + 41).
+- Targeted Aurum suites for the F3/F4 changes: 98 pass.
+- `make lint` clean; `mypy --strict` clean (818 source files); `lint-imports` 51 kept.
+- Full suite on the final code: recorded in the follow-up commit.
+
+### Remaining limitations
+
+- Every real-market deliverable is BLOCKED on the gold export; nothing was substituted.
+- The export carries no volume and no bid/ask; VWAP and volume conditions stay unavailable on it.
+- Engineering numbers in docs/85 describe the procedure, never a market.
+- Existing Aurum strategies (Trend Pullback, Failed Breakout) run through `research.backtest`, not the lab; their only real campaign emitted zero candidates (docs/14).
+
+### Next step (on the MacBook)
+
+```bash
+cd apps/core
+.venv/bin/python scripts/strategy_lab_inventory.py                    # what is in the store
+.venv/bin/python scripts/strategy_lab_export.py --instrument "XAU/USD" --timeframe 5m \
+    --start 2022-01-01T00:00:00Z --end 2026-08-09T00:00:00Z --provider london_strategic_edge \
+    --source-origin real_market --contract-type spot --licence "LSE account terms (owner)" \
+    --out ~/Aurum-Research/data/xauusd_5m.csv
+.venv/bin/python -m aurum_core.strategy_lab audit-data ~/Aurum-Research/data/xauusd_5m.csv
+.venv/bin/python -m aurum_core.strategy_lab p836 --config ~/Aurum-Research/lab_config.json
+```
 
 ## P835 Strategy Research Laboratory completion report
 

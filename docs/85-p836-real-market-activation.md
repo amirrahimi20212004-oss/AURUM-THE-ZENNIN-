@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Document ID | DOC-85 |
-| Status | IN PROGRESS — execution integrity done; real-market execution BLOCKED (see §3) |
+| Status | Built and verified; **real-market execution BLOCKED** — the gold history is unreachable from the build session (§3) |
 | Written | 2026-10-26 |
 | Builds on | DOC-84 (strategy research laboratory), DOC-11 (execution model) |
 
@@ -325,3 +325,97 @@ synthetic bars *labelled* NQ (engineering only).
 
 Reused, not new: the 0.05R economic floor, 30 trades, α 0.05, BH q 0.10,
 1.5× stress (verdict-rules-v1).
+
+## 10. The whole programme, end to end, on data with no edge in it
+
+`python -m aurum_core.strategy_lab p836` on two synthetic random-walk
+datasets (420 weekdays of 5-minute bars, one labelled XAUUSD, one NQ, so
+the ORB branch is exercised), `engineering_mode`, 3 parallel workers,
+MLflow on. This is the test that found E3–E6; the numbers below are from
+the final code. **They describe the procedure, never a market.**
+
+| | Result |
+|---|---|
+| Experiments | 402 completed (279 strategy development, 1 validation, 61 conditional, 61 recency) + 20 pre-registered blocks (base strategy < 100 trades) |
+| Errors | 0 |
+| Strategy families | 74: **0 PROMISING**, 45 INCONCLUSIVE, 29 FAILED |
+| Validation looks | 1 (LAB-VOLUME-BREAKOUT@NQ, best development variant +0.675R on 85 trades): **FAILED** on validation at −0.193R — the gate doing its job |
+| Conditional studies | 61: **0 PROMISING** (3 filters passed the filter-level rule; the stricter verdict rules downgraded all three) |
+| Recency studies | 61: **no scheme beats long history**; nested selection picked long 231×, rolling 3m 64×, regime-conditioned 60×, rolling 6m 11× |
+| Blocked, reported | QUANT-02, QUANT-10 (no aux series configured); 20 conditional/recency studies (too few base trades) |
+| Records | 402 MLflow runs; 422 evidence-ledger and 467 memory records, both hash chains verified |
+| Report | all twelve sections rendered; "Real-market experiments: 0" stated in section 4 |
+
+A null world produced no false discovery at any stage. That is necessary,
+not sufficient: power on real effects is the calibration in §5, and only
+real data can say whether any effect exists.
+
+## 11. Verification
+
+- Lab tests: **184 pass** (P835: 143). New: conditional/recency 22, ORB 11,
+  engine E1–E3 3, orchestration P836 wiring + E5 2, registry E6 + gold
+  eligibility 2, causality now covering ORB annotations. Each fix's test
+  was confirmed to fail on the old code.
+- Aurum F3/F4: 14 new tests (execution 11, paper 1, reports 1, feature view 1) plus the corrected F4 test; 98 targeted tests pass.
+- `make lint` clean; `mypy --strict` clean (818 source files);
+  `lint-imports` 51 contracts kept.
+- Full suite: see the follow-up commit.
+
+## 12. Deliverables (P836 "required deliverables")
+
+| # | Deliverable | Status |
+|---|---|---|
+| 1 | Verified execution-model status | **Done**: `doc-11-v2` (Aurum) and `strategy-lab-engine-v2` (lab), both with regression tests |
+| 2 | F3/F4 resolution and regression results | **Done** (§2) |
+| 3 | Gold dataset audit | Tooling **done**; the audit itself **BLOCKED** (data unreachable, §3) |
+| 4 | Real-market experiments executed | **0** (§4) |
+| 5 | Strategy-by-strategy performance | **BLOCKED**; 32 families ready on the export |
+| 6 | Conditional performance findings | **BLOCKED**; programme built and calibrated (§5) |
+| 7 | Recent vs long-history comparisons | **BLOCKED**; study built (§6) |
+| 8 | Transaction-cost sensitivity | **BLOCKED** on real data; computed for every experiment (0.5×–3×) |
+| 9 | MLflow experiment records | Mirror **working** (402 engineering runs); no real runs |
+| 10 | Scientific verdicts | None on real data. No strategy is profitable on the evidence available, because there is no evidence |
+| 11 | Remaining data blockers | §13 |
+| 12 | Exact next research priorities | §14 |
+
+## 13. Remaining limitations and blockers
+
+- **The real gold history is on the MacBook.** Nothing in P836 that needs
+  it has run. This is the only thing between the lab and real results.
+- No NQ (or ES) data anywhere: P836-ORB, RECON-NQ-ORB, QUANT-11 and the NQ/ES
+  alignment condition are BLOCKED.
+- The export carries no volume (MarketView serves none) and no bid/ask
+  (none exists at any layer): VWAP strategies, VWAP distance and relative
+  volume conditions are BLOCKED on it; costs are declared constants.
+- Spot gold is not the GC future; any result transfers to futures only
+  after retesting on futures data.
+- Conditional cost sensitivity scales costs with fills held fixed (stated);
+  the base experiment re-simulates at each multiple.
+- Max and min of each synthetic bar are sampled independently (each
+  marginal exact, joint law approximate); it affects only engineering data.
+- `doc-11-v1` evidence on the MacBook database must be rerun before it is
+  pooled with anything new (the guard refuses otherwise).
+- LSE's `/vault` API is retired; the adapters need porting to the successor
+  API (docs/84 §5.1) before new data can be ingested at all.
+
+## 14. Next actions, in order
+
+On the MacBook (`cd apps/core`):
+
+1. `.venv/bin/python scripts/strategy_lab_inventory.py` — confirm what the
+   store holds (instrument, timeframes, date range, row counts).
+2. Export 5m and 1m (if present) with `scripts/strategy_lab_export.py`
+   (README "Next step" has the exact command). Spot, `real_market`, your
+   LSE licence terms.
+3. `.venv/bin/python -m aurum_core.strategy_lab audit-data <csv> --out audit.json`
+   and read it before anything else (P-03).
+4. Copy `docs/examples/strategy_lab_config.example.json` to
+   `~/Aurum-Research/lab_config.json`; replace the placeholder costs with
+   your broker's measured spread/slippage.
+5. `.venv/bin/python -m aurum_core.strategy_lab p836 --config ~/Aurum-Research/lab_config.json`
+   — runs every eligible workstream and writes
+   `lab_state/reports/p836_report.md`. Read section 4's error counts and
+   section 3's warnings before any R.
+6. Rerun any `doc-11-v1` family you rely on (§2.1 query).
+7. For the ORB branch: an NQ futures 1m/5m dataset with a declared roll
+   method, plus ES for the alignment condition.
