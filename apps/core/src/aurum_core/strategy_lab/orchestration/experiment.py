@@ -34,6 +34,9 @@ from typing import Any
 
 import numpy as np
 
+from aurum_core.strategy_lab.conditional.analysis import ANALYSIS_VERSION
+from aurum_core.strategy_lab.conditional.features import CONDITIONS_VERSION
+from aurum_core.strategy_lab.conditional.recency import RECENCY_VERSION
 from aurum_core.strategy_lab.data.bars import BarSeries
 from aurum_core.strategy_lab.data.manifest import (
     DatasetManifest,
@@ -58,6 +61,7 @@ from aurum_core.strategy_lab.regime.features import (
 )
 from aurum_core.strategy_lab.registry.catalog import CATALOG_BY_ID
 from aurum_core.strategy_lab.strategies import GENERATORS, StrategyContext
+from aurum_core.strategy_lab.strategies.base import InstrumentMismatchError
 from aurum_core.strategy_lab.validation import metrics as m
 from aurum_core.strategy_lab.validation.statistics import (
     break_even_multiplier,
@@ -77,6 +81,8 @@ PAIRS_GENERATOR = "pairs_spread"
 PAIRS_ENGINE_VERSION = "strategy-lab-pairs-v1"
 ML_META_GENERATOR = "ml_meta_filter"
 SELECTOR_GENERATOR = "adaptive_selector"
+CONDITIONAL_GENERATOR = "conditional_edge"
+RECENCY_GENERATOR = "recency_study"
 ENGINEERING_PREFIX = "ENGINEERING::"
 """Family ids of engineering (synthetic-data) experiments start with
 this, so their verdicts can never be mistaken for research evidence."""
@@ -134,6 +140,8 @@ class ExperimentSpec:
             PAIRS_GENERATOR,
             ML_META_GENERATOR,
             SELECTOR_GENERATOR,
+            CONDITIONAL_GENERATOR,
+            RECENCY_GENERATOR,
         ):
             for key in ("parent_experiment_id", "hypothesis_note", "design_stage"):
                 raw.pop(key)
@@ -154,6 +162,12 @@ class ExperimentSpec:
                 regime_version=REGIME_FEATURES_VERSION,
                 resolved_params=resolved,
             )
+            if self.generator_id in (CONDITIONAL_GENERATOR, RECENCY_GENERATOR):
+                raw["p836_versions"] = [
+                    CONDITIONS_VERSION,
+                    ANALYSIS_VERSION,
+                    RECENCY_VERSION,
+                ]
             raw.pop("params")
             return raw
         gen = GENERATORS[self.generator_id]
@@ -298,6 +312,15 @@ def run_experiment(
             else ml_runs.run_selector
         )
         return runner(spec, state_dir=state_dir, started=started, loader=_load)
+    if spec.generator_id in (CONDITIONAL_GENERATOR, RECENCY_GENERATOR):
+        from aurum_core.strategy_lab.orchestration import conditional_runs
+
+        p836_runner = (
+            conditional_runs.run_conditional
+            if spec.generator_id == CONDITIONAL_GENERATOR
+            else conditional_runs.run_recency
+        )
+        return p836_runner(spec, state_dir=state_dir, started=started, loader=_load)
     if spec.generator_id not in GENERATORS:
         raise ExperimentBlockedError(f"unknown generator {spec.generator_id}")
     gen = GENERATORS[spec.generator_id]
@@ -360,7 +383,10 @@ def run_experiment(
 
     ctx, regimes = _context_for(spec, view.bars, view.decision_start_index, aux)
     params = gen.resolve(spec.params)
-    signal_set = gen.fn(ctx, params)
+    try:
+        signal_set = gen.fn(ctx, params)
+    except InstrumentMismatchError as exc:
+        raise ExperimentBlockedError(str(exc)) from exc
     if spec.regime_filter:
         before = len(signal_set.signals)
         signal_set.signals = [
@@ -419,6 +445,8 @@ def run_experiment(
         base_cost,
         sim,
         view.decision_start_index,
+        exit_long=signal_set.exit_long,
+        exit_short=signal_set.exit_short,
     )
     year_bd = m.breakdown(trades, m.year_of, timeframe_seconds=tf)
     positive = {
@@ -537,10 +565,14 @@ def _controls(
     cost: CostModel,
     sim: Simulator,
     decision_start: int,
+    exit_long: Any = None,
+    exit_short: Any = None,
 ) -> dict[str, Any]:
     """Matched controls (directive §21). Random entry matches trade count,
     long share, median stop distance in ATR units and time-of-day
-    exposure. Direction-random keeps the strategy's own timing."""
+    exposure. Direction-random keeps the strategy's own timing. Both leave
+    the market by the strategy's own exit policy — including its signal
+    exits, so a signal-exit strategy is compared on its entries alone."""
     if not trades or spec.n_controls <= 0:
         return {"random_entry_p": None, "note": "no trades or controls disabled"}
     atr = ctx.atr(14)
@@ -580,6 +612,8 @@ def _controls(
             cost,
             max_concurrent=spec.max_concurrent,
             decision_start_index=decision_start,
+            exit_long=exit_long,
+            exit_short=exit_short,
         )
         if res.trades:
             rand_means.append(float(np.mean([t.r_net for t in res.trades])))
@@ -600,6 +634,8 @@ def _controls(
             cost,
             max_concurrent=spec.max_concurrent,
             decision_start_index=decision_start,
+            exit_long=exit_long,
+            exit_short=exit_short,
         )
         if res2.trades:
             dir_means.append(float(np.mean([t.r_net for t in res2.trades])))

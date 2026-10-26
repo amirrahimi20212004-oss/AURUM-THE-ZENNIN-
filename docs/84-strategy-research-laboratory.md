@@ -235,8 +235,11 @@ one process, so results are bit-identical whatever the worker count (tested:
 | F9 | ML model name differed from its registry key, so a development-selected model could not be rebuilt for validation | this module | Fixed and tested |
 | F10 | With fewer than 19 controls no permutation p can reach 0.05; with one calendar year, "one-year concentration" fired trivially | this module | Fixed: 39-control minimum, rule needs >= 2 years |
 | F11 | Three generators sized order validity by counting future bars | this module | Fixed: validity from the clock only |
+| F12 | *(found in P836)* The simulator released the concurrency slot only for resting orders that later **filled**, so whether a later signal was taken depended on future prices; a limit-entry strategy (RECON-FVG-CE) showed +0.10R gross on a random walk | this module | Fixed: engine v2, pending orders occupy the slot until fill or expiry; future-mutation property test (docs/85 §7, E3) |
+| F13 | *(found in P836)* Synthetic bars drew highs/lows as independent wicks beyond open/close, giving resting limits free fills | `synthetic.py` | Fixed: exact continuous Brownian-bridge extremes (docs/85 §7, E1/E2) |
+| F14 | *(found in P836)* Matched controls were simulated without the strategy's exit masks, so every signal-exit experiment (RASCHKE-B default plan) raised | `experiment._controls` | Fixed and tested |
 
-None of F7-F11 raised an exception; each produced plausible output — the
+None of F7-F13 raised an exception; each produced plausible output — the
 BARAR-ZENIN P-05 pattern again.
 
 ## 10. Verification
@@ -248,7 +251,9 @@ BARAR-ZENIN P-05 pattern again.
   dedup, budgets, cancellation, parallel = serial, MLflow; ML (purging,
   embargo, NO TRADE, calibration), pairs, portfolio, prop-firm, reporting.
 - **Engineering null/power test** (synthetic, never evidence): on a random
-  walk every strategy loses roughly its costs; with planted persistence
+  walk every strategy loses roughly its costs *(corrected in P836: false for
+  resting limit entries until F12/F13 were fixed — RECON-FVG-CE showed
+  +0.12R; docs/85 §7)*; with planted persistence
   momentum is found (dev +0.30R, family q = 0.001), reversal fails, the exit
   grid runs, exactly one validation look is taken, and the control refuses
   to credit an entry rule whose edge came from the exit.

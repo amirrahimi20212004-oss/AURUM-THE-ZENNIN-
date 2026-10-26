@@ -308,12 +308,99 @@ def test_loop_governance_flow_on_a_planted_effect(tmp_path: Path) -> None:
     store = ExperimentStore(cfg.state_dir)
     stages = [
         json.loads(r["spec_json"])["design_stage"]
-        for r in store.rows("family_id LIKE '%QUANT-03%'")
+        for r in store.rows(
+            "family_id=?", (f"{ENGINEERING_PREFIX}QUANT-03@{ref.instrument_key}",)
+        )
     ]
     assert "exit_grid" in stages and stages.count("validation") == 1
     mem = ResearchMemory(cfg.state_dir / "memory.jsonl")
     statuses = {k: v.status for k, v in mem.all_statuses().items()}
-    assert statuses[f"{ENGINEERING_PREFIX}QUANT-04@{ref.instrument_key}"] == "FAILED"
+    # The reversal family bets against the planted effect: every entry-grid
+    # variant loses, and it never earns belief. (With bridge-built bars a
+    # regime-filtered follow-up can land marginally above zero, which the
+    # pre-registered rule calls INCONCLUSIVE rather than FAILED.)
+    reversal = f"{ENGINEERING_PREFIX}QUANT-04@{ref.instrument_key}"
+    assert statuses[reversal] in ("FAILED", "INCONCLUSIVE")
+    for r in store.rows("family_id=? AND state='SUCCEEDED'", (reversal,)):
+        if json.loads(r["spec_json"])["design_stage"] == "entry_grid":
+            assert (store.result(r["experiment_id"]) or {})["summary"]["avg_r"] < 0
     assert all(k.startswith(ENGINEERING_PREFIX) for k in statuses)
-    assert report.validations_enqueued == 1 and mem.verify() > 0
+    base_validations = [
+        r
+        for r in store.rows("partition='validation'")
+        if "::COND::" not in r["family_id"]
+    ]
+    assert len(base_validations) == 1 and mem.verify() > 0
+    assert report.validations_enqueued >= len(base_validations)
     assert (cfg.state_dir / "checkpoint.json").exists()
+
+
+def test_p836_conditional_stages_and_report(tmp_path: Path) -> None:
+    """P836 wiring (engineering only): once a family's development stage
+    concludes, its best variant gets one conditional study and one recency
+    study in their own families, and the deliverables report renders all
+    twelve sections — with zero real-market experiments, said plainly."""
+    from aurum_core.strategy_lab.p836_report import collect_p836, render_p836
+
+    path, ref = _dataset(tmp_path, days=200, persistence=0.4, seed=12, name="p836")
+    entry = DatasetEntry(
+        file=path, instrument_key=ref.instrument_key, aliases=("ES",), cost=COST
+    )
+    cfg = LabConfig(
+        state_dir=tmp_path / "state",
+        datasets=(entry,),
+        engineering_mode=True,
+        n_controls=39,
+        budget=Budget(max_workers=2, max_experiments=60, max_wall_seconds=900),
+        strategies=("QUANT-03",),
+        max_cycles=3,
+    )
+    report = ResearchLoop(cfg, log=lambda s: None).run()
+    assert report.conditional_enqueued == 2
+    store = ExperimentStore(cfg.state_dir)
+    cond = store.rows("family_id LIKE ?", ("%::COND::QUANT-03@%",))
+    rec = store.rows("family_id LIKE ?", ("%::RECENCY::QUANT-03@%",))
+    assert cond and rec
+    assert all(
+        json.loads(r["spec_json"])["design_stage"] in ("conditional", "validation")
+        for r in cond
+    )
+    base_family = f"{ENGINEERING_PREFIX}QUANT-03@{ref.instrument_key}"
+    parent = json.loads(cond[0]["spec_json"])["parent_experiment_id"]
+    assert store.rows("experiment_id=? AND family_id=?", (parent, base_family))
+    mem = ResearchMemory(cfg.state_dir / "memory.jsonl")
+    assert (
+        mem.by_kind().get("recency_study", 0)
+        + sum("RECENCY" in k for k in mem.all_statuses())
+        >= 1
+    )
+    data = collect_p836(cfg)
+    assert data["real_market_experiments"] == 0
+    assert any(b["subject"] == "P836-ORB" for b in data["blockers"])
+    text = render_p836(data)
+    for n in range(1, 13):
+        assert f"## {n}." in text
+    assert "**Real-market experiments: 0.**" in text
+    assert "*(engineering)*" in text
+
+
+def test_signal_exit_strategies_run_with_matched_controls(tmp_path: Path) -> None:
+    """Regression (found by the P836 engineering run): the random-entry
+    controls were simulated without the strategy's exit masks, so every
+    signal-exit experiment (RASCHKE-B's default plan) raised instead of
+    running. Controls now leave the market by the same signal exits."""
+    from aurum_core.strategy_lab.orchestration.experiment import run_experiment
+
+    _, ref = _dataset(tmp_path, days=60, seed=5)
+    spec = _spec(
+        ref,
+        strategy_id="RASCHKE-B",
+        generator_id="raschke_b_momentum",
+        params={"entry_rule": "alignment_cross", "exit_rule": "osc_cross"},
+        exit_policy={"signal_exit": True, "session_close": "new_york"},
+        family_id=f"{ENGINEERING_PREFIX}RASCHKE-B@{ref.instrument_key}",
+    )
+    result = run_experiment(spec, state_dir=tmp_path / "state")
+    assert result["summary"]["n_trades"] > 0
+    assert result["controls"]["n_random_controls"] == spec.n_controls
+    assert result["summary"]["exit_reasons"].get("signal_exit", 0) > 0

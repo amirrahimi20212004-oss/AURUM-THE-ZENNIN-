@@ -41,6 +41,10 @@ class Signal:
     one-cancels-other bracket: the first to fill cancels the rest. If
     two fill on the same bar (OHLC cannot order them) the trade is
     marked ambiguous and the worse outcome is the conservative one."""
+    annotations: tuple[tuple[str, float], ...] = ()
+    """Facts the generator knew at the decision bar (e.g. opening-range
+    size), carried to the conditional study by `signal_number`. Never
+    read by the simulator."""
 
     def __post_init__(self) -> None:
         if self.direction not in (1, -1):

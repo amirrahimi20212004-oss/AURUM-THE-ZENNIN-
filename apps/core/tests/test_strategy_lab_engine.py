@@ -380,3 +380,86 @@ def test_frictionless_runs_are_flagged() -> None:
         ZERO.scaled(0.0),
     )
     assert res.frictionless
+
+
+# --- P836 engineering findings E1-E3 (docs/85 §7) ----------------------------
+
+
+def test_a_resting_order_blocks_later_signals_whether_or_not_it_fills() -> None:
+    """E3: a limit that never fills must still occupy the slot while it
+    rests. In engine v1 it did not, so a later signal was taken only when
+    the earlier order *later* failed to fill — a choice made with future
+    prices."""
+    up = [FLAT] * 3 + [(100.0, 101.0, 99.9, 100.8)] + [(100.8, 101.2, 100.6, 101.0)] * 8
+    bars = make_bars(up)
+    resting = Signal(1, 1, "limit", stop_price=98.0, entry_price=99.0, valid_bars=6)
+    later = Signal(3, 1, "market", stop_price=99.0)
+    res = Simulator(bars).run([resting, later], ExitPolicy(max_hold_bars=2), ZERO)
+    assert res.n_expired_unfilled == 1
+    assert res.n_skipped_overlap == 1 and res.trades == []
+    # Once the resting order has expired, a new decision is free again.
+    after = Signal(8, 1, "market", stop_price=99.0)
+    res = Simulator(bars).run([resting, after], ExitPolicy(max_hold_bars=2), ZERO)
+    assert [t.decision_index for t in res.trades] == [8]
+
+
+def test_simulator_never_uses_prices_after_a_decision_to_choose_trades() -> None:
+    """E3 as a property: rewrite every bar after `cut` and every trade that
+    closed before `cut` must be unchanged. Many cuts, long-resting orders:
+    the v1 rule fails this (checked when the test was written)."""
+    from aurum_core.strategy_lab.strategies import GENERATORS, StrategyContext
+    from aurum_core.strategy_lab.synthetic import SyntheticSpec, synthetic_bars
+
+    bars = synthetic_bars(SyntheticSpec(days=30, seed=8))
+    other = synthetic_bars(SyntheticSpec(days=30, seed=9, start_price=1500.0))
+    gen = GENERATORS["fvg_ce_entry"]
+    signals = gen.fn(StrategyContext(bars), gen.resolve({"valid_bars": 48})).signals
+    policy = ExitPolicy(target_r=2.0, max_hold_bars=48)
+
+    def closed_before(b: BarSeries, cut: int) -> list[tuple[int, int, int, float]]:
+        trades = Simulator(b).run(signals, policy, ZERO).trades
+        return [
+            (t.decision_index, t.fill_index, t.exit_index, round(t.r_net, 9))
+            for t in trades
+            if t.exit_index < cut
+        ]
+
+    for cut in range(600, len(bars) - 100, 40):
+        mutated = BarSeries(
+            instrument=bars.instrument,
+            contract_type=bars.contract_type,
+            timeframe_seconds=bars.timeframe_seconds,
+            open_ns=bars.open_ns,
+            open=np.r_[bars.open[:cut], other.open[cut:]],
+            high=np.r_[bars.high[:cut], other.high[cut:]],
+            low=np.r_[bars.low[:cut], other.low[cut:]],
+            close=np.r_[bars.close[:cut], other.close[cut:]],
+            volume=bars.volume,
+            volume_type=bars.volume_type,
+            price_decimals=bars.price_decimals,
+        )
+        assert closed_before(bars, cut) == closed_before(mutated, cut), cut
+
+
+def test_synthetic_bars_are_a_fair_game_for_every_entry_type() -> None:
+    """E1/E2: on a random walk, no entry type may show a frictionless edge.
+    Independent wicks (E1) gave resting limits free fills; a coarse
+    discrete bridge (E2) jumped through stops that then exited at their
+    level. Bars now carry exact continuous-bridge extremes."""
+    from aurum_core.strategy_lab.strategies import GENERATORS, StrategyContext
+    from aurum_core.strategy_lab.synthetic import SyntheticSpec, synthetic_bars
+
+    bars = synthetic_bars(SyntheticSpec(days=420, seed=42, start_price=15000.0))
+    assert (bars.high >= np.maximum(bars.open, bars.close)).all()
+    assert (bars.low <= np.minimum(bars.open, bars.close)).all()
+    gen = GENERATORS["fvg_ce_entry"]
+    signals = gen.fn(StrategyContext(bars), gen.resolve({})).signals
+    trades = (
+        Simulator(bars)
+        .run(signals, ExitPolicy(target_r=3.0, max_hold_bars=288), ZERO)
+        .trades
+    )
+    r = np.asarray([t.r_gross for t in trades])
+    se = r.std() / np.sqrt(len(r))
+    assert len(r) > 2000
+    assert abs(r.mean()) < 3 * se, (r.mean(), se)

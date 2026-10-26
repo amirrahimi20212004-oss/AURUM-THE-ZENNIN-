@@ -109,6 +109,8 @@ Every one of the 12 named v1 events (`docs/03` §5.2) now has a decided correlat
 
 `docs/84-strategy-research-laboratory.md` — **written, P835** (not a `docs/05` §8 checklist item): architecture, governance, findings, parameter register, operator guide and acceptance status of `aurum_core.strategy_lab` (ADR-0067). Example config: `docs/examples/strategy_lab_config.example.json`.
 
+`docs/85-p836-real-market-activation.md` — **written, P836**: F3/F4 resolution (execution model `doc-11-v2`, ADR-0068), gold-data location and audit, the conditional-edge and recency programmes, the P836-ORB branch, and the real-market blockers.
+
 ## Reading order for a new engineer
 
 01 → 02 → 03 → 04 → 05, then 16 (market knowledge), 17 → 18 (intelligence engines), 15 (research governance), 14 (first strategy proposal). See also `docs/adr/README.md` for approved and open architecture decisions.

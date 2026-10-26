@@ -116,4 +116,212 @@ are never served for a freshly computed instrument.
 
 Targeted suites: 98 passed (execution, paper broker/execution, backtest,
 challenger validation/comparison, research reports/experiments/
-validation, feature view). Full-suite results are in §8.
+validation, feature view). Full-suite results are in §11.
+
+## 3. The gold dataset: located, not reachable from here
+
+**Where it is.** Commit `67d497b` (2026-08-09, on the MacBook) records "four
+years of real XAU/USD history was ingested into the shared Postgres". It
+lives in the MacBook's `marketdata` schema (`raw_bars` → `normalised_bars`
+→ `candles`, vendor `london_strategic_edge`, 5m and 1h). No copy exists in
+either repository, by design (data is never committed).
+
+**What this session could see.** `scripts/strategy_lab_inventory.py` (new,
+read-only, SELECT only) against this container's database found **15
+candles in two series, both test fixtures** (13 synthetic bars from one
+day, 2 bars from another) — after hiding the ~480,000 fixture rows the test
+suite writes (`XAU/USD-PAPER-full-<hex>`, `TEST/RUNNER-…`). There is no real
+history here. The network policy allows only GitHub, PyPI and the LSE API
+host, and LSE's `/vault` path is retired (410, docs/84 §5.1), so the data
+cannot be fetched either. **No substitute data was used.**
+
+**The audit, as implemented** (`python -m aurum_core.strategy_lab audit-data
+<file> --out audit.json`; also section 3 of the P836 report):
+
+| P836 item | How it is measured |
+|---|---|
+| Date coverage | first/last bar UTC, span in days and years (`data.profile`) |
+| Instruments | manifest instrument + contract type; the inventory script lists every series in the store |
+| Timeframes | manifest timeframe; one dataset per timeframe |
+| Timezones | bar opens in UTC; sessions resolved DST-correct via IANA; a source timezone other than UTC is a warning |
+| Missing observations | expected bars under a stated 24x5 calendar (Sun 18:00 – Fri 17:00 New York, daily 17:00–18:00 break) vs present; by year, by New York hour; the ten longest holes with timestamps. Holidays are not modelled, so they show as missing — reported, not hidden |
+| Duplicates | `duplicate_timestamps` (FAIL) and non-monotonic times (FAIL) |
+| Provenance | provider, source origin, contract type, licence, lineage, certification, fingerprint |
+| OHLC consistency | low/high bracket open/close; finite, positive prices (FAIL) |
+| Execution-data limitations | no bid/ask (spread is a declared constant), volume type, bar-level intrabar ambiguity, spot/CFD is not the future, no depth |
+
+**What the export can and cannot carry.** `MarketView` serves no volume, so
+the export writes `volume_type="none"` rather than inventing one. Volume
+exists in the `candles.volume` column (LSE's own field, semantics for spot
+gold unverified — likely tick counts); exporting it needs `MarketView` to
+serve it, a separate change. Bid/ask does not exist at any layer (DOC-11
+§11).
+
+**What is eligible on that export** (computed by the loop's own rules on a
+dataset of the export's shape; pinned by
+`test_gold_shaped_dataset_runs_the_p836_priorities`): **32 families**, among
+them every P836 priority that the data supports —
+
+| P836 priority | Families |
+|---|---|
+| 1 momentum | QUANT-03, I5-A, RECON-MACD-TREND, RECON-ADX-TREND, RECON-MA-CROSS |
+| 2 mean reversion | QUANT-04, RECON-ZSCORE-MR, RECON-RSI-EXTREME, RECON-BB-BOUNCE, RECON-STOCH-CROSS, RECON-CCI |
+| 3 breakouts | I5-D, LAB-VOL-BREAKOUT, RECON-DONCHIAN-CHANNEL |
+| 4 previous-day high/low | RASCHKE-A (breakout), LAB-INTRADAY-REVERSAL-AFTER-SWEEP (failed break) |
+| 5 Raschke gold volatility expansion | RASCHKE-A's `vol_filter` grid (ATR, realised vol, range expansion) |
+| 6 trend pullbacks | LAB-MOMENTUM-PULLBACK, I5-C |
+| 7 VWAP | FLOW-A, FLOW-B — **BLOCKED: no volume in the export** |
+| 8 ICT/SMC (deterministic) | RECON-SILVER-BULLET, RECON-FVG-CE, RECON-SMC-CHOCH, RECON-PREMIUM-DISCOUNT |
+| 9 short holding periods | exit grids include 5- to 240-minute holds (RASCHKE-A 5–120 minutes) |
+| 10 existing Aurum strategies | run through `research.backtest`, not the lab (the lab cannot import Aurum modules); now under `doc-11-v2` |
+
+Registry scope changes made for this (Aurum's own class C/D definitions,
+so the scope is Aurum's decision): `XAUUSD` added beside `GC` to QUANT-03,
+QUANT-04, I5-A, I5-C, LAB-MOMENTUM-PULLBACK, FLOW-A, FLOW-B,
+LAB-VOLUME-BREAKOUT and RECON-SILVER-BULLET. Families carry the instrument
+key (`XAUUSD|spot|…`), so a spot-gold result can never be read as a GC
+futures result. Source-defined class-B entries (QUANT-11, RASCHKE-B, I5-B,
+FTSE-MON) were left as their sources scope them. Two P835 entries,
+QUANT-02 (`"NQ+ES"`) and QUANT-10 (`"GC/XAUUSD"`), named compound strings
+that matched no dataset, so they could never run; fixed, with a test.
+
+## 4. Real-market experiments executed: **0**
+
+Every real-market deliverable (strategy-by-strategy performance,
+conditional findings, recency comparisons, cost sensitivity on real
+data, MLflow records of real runs, verdicts) is **BLOCKED on §3**. None is
+estimated, simulated on substitute data, or carried over from elsewhere.
+The machinery that produces them is built, tested, and has run end to end
+on labelled engineering data (§7). One command produces all twelve
+deliverables once the export exists (§10).
+
+## 5. Conditional edge discovery (P836 priority 4)
+
+`strategy_lab.conditional`, run as the governed experiment kind
+`conditional_edge` in its own `COND::<strategy>@<instrument>` family (so it
+neither dilutes nor inflates the base family's multiple-testing count).
+The loop enqueues it for every family once its development stage
+concludes — **whether or not the family works unconditionally**.
+
+| P836 step | Implementation |
+|---|---|
+| A unconditional expectancy | mean net R, gross R, block-bootstrap CI, cost sensitivity |
+| B performance by condition | terciles / categories on the whole development sample — labelled DESCRIPTIVE, IN-SAMPLE, never evidence |
+| C do conditions predict? | 6-fold expanding walk-forward, purged (train trades must exit before the fold) with a 1-day embargo; bucket edges *and* the chosen bucket fitted on training trades only; out-of-sample rank IC with the sign learned in training |
+| D simple models | ridge regression of winsorised net R on all conditions; per-regime (trend × volatility) mean |
+| E NO TRADE | a fold whose best training bucket / prediction does not clear 0.05R takes nothing; recorded, never overridden |
+| F filtered vs unfiltered | same out-of-sample trades; control = random filter keeping the same number of trades *per fold* (500 draws) |
+| G chronological validation | the walk-forward, then one frozen look at the validation partition for a PROMISING filter (fitted on all development, applied unchanged) |
+| H cost sensitivity | every filtered figure at 0.5×–3× costs (fills held fixed — stated) |
+
+Conditions: momentum (12/48 bars, trade-aligned), trend slope, efficiency
+ratio, volatility percentile, range expansion (short/long vol, today's
+range / ATR), New York hour, session, previous-day position and
+direction, VWAP distance (**real volume only** — otherwise listed as
+unavailable), plus generator annotations (P836-ORB). Every condition is
+taken at the decision bar from bars 0..decision.
+
+A filter is PROMISING only if: filtered expectancy > 0 and ≥ 0.05R;
+improvement ≥ 0.05R; ≥ 30 filtered trades; BH q < 0.10 across the
+experiment's ~15 filters; helped in ≥ half the folds; positive at 1.5×
+costs; bootstrap CI above zero — **and** the lab's standard verdict rules
+agree (the stricter wins).
+
+**Engineering calibration** (hand-built trade tables; procedure
+properties, not market facts): on pure noise, 2 of 60 runs had any filter
+PROMISING at the development stage (3.3%, before the validation look); 0 of
+40 when the base strategy was already positive. Power: a planted
++0.2R-on-one-third edge was found 6/30 times; +0.35R and +0.5R 30/30.
+
+## 6. Recency-aware validation (P836 priority 5)
+
+`strategy_lab.conditional.recency`, experiment kind `recency_study`
+(development only; a methodology comparison that never promotes on its own).
+
+- Schemes: **long** (all history before the block), **rolling 3/6/12/24
+  months**, **regime-conditioned** (all history, same trend×volatility
+  regime only). Same model (ridge expectancy, NO TRADE below 0.05R) in all.
+- Outer loop: calendar-month test blocks after a 3-month warm-up; training
+  trades must have exited before the block minus a 1-day embargo.
+- **Nested selection**: a seventh row picks a scheme per block from the
+  previous 6 blocks' out-of-sample results, counting only trades already
+  closed when the block opens; `long` by default with < 3 inner blocks. Its
+  result is the honest estimate of "choose a lookback".
+- Repeated testing: per-block difference vs `long`, one-sided block
+  bootstrap, Holm across the six alternatives.
+- **Abstaining is not skill** (finding E4): "beats long" also needs ≥ 30
+  taken trades, filtered expectancy above 0.05R, and ≥ 12 test blocks. Each
+  scheme reports its abstention share.
+
+Holdout governance is untouched: both studies read development (and, for
+a PROMISING filter, one validation look); holdout requests are refused.
+
+## 7. Engineering findings made while building this
+
+| # | Finding | Effect | Fix |
+|---|---|---|---|
+| E1 | `synthetic_bars` drew highs/lows as independent wicks beyond open/close | a resting limit filled by a wick sat below a close that never revisited it: free edge for limit entries on a "random walk" | highs/lows from a Brownian bridge |
+| E2 | the first fix used a 16-step discrete bridge | paths jumped *through* stops, which then exited at their level: +0.10R on random market entries | exact continuous-bridge extremes (closed-form max/min distribution); verified E[close − L │ touched L] = 0 |
+| E3 | the lab simulator released the one-position slot only for resting orders that later **filled** | whether a later signal was taken depended on whether an earlier order eventually filled — future prices. RECON-FVG-CE: **+0.10 to +0.14R gross on a random walk, 4–5 SE** | engine v2: a resting order occupies the slot until it fills or expires; future-mutation property test (fails on v1, passes on v2) |
+| E4 | the recency comparison let a scheme that never traded "beat" long history on a losing strategy | false "rolling 3m beats long" on null data (Holm p < 0.05, abstention 100%) | the abstention rule in §6; two reproductions as regression tests |
+| E5 | matched controls were simulated without the strategy's exit masks | every signal-exit experiment (RASCHKE-B default plan) raised instead of running | masks passed through; regression test |
+| E6 | QUANT-02 / QUANT-10 scopes were compound strings | the two families could never be scheduled, silently | plain symbols + aux mapping; test |
+
+E3 is the important one: it is a genuine look-ahead in the P835 engine,
+found only because an engineering run produced a too-good number on data
+with no edge in it (BARAR-ZENIN P-05). P835's documented claim that "on a
+random walk every strategy loses roughly its costs" was false for resting
+limit entries until E1 and E3 were fixed (corrected in docs/84 §10). No
+real-market result was ever produced with the v1 engine, so none needs
+revisiting; experiment ids include the engine version, so v1 and v2 results
+can never be confused.
+
+## 8. P836-ORB — conditional opening-range breakout (priority 6)
+
+`strategies/orb.py`, catalogue entry `P836-ORB` (class D, NQ only), plan
+with 12 stage-1 variants:
+
+- opening range: first **5 / 15 / 30** minutes of the 09:30 New York cash
+  session (incomplete ranges skipped, never guessed);
+- entries: **immediate** (OCO stops through the range), **candle-close
+  confirmation** (market after a close beyond it), **break and retest**
+  (limit back at the broken level, strict trade-through), **momentum-
+  confirmed** (close beyond, body ≥ k × ATR, closing in its outer part) —
+  one trade per day;
+- exits: **1R, 1.5R, 2R, 3R** to the cash close, fixed **15/30/60/120-minute**
+  holds, cash close only;
+- conditions attached at the decision bar: range size / ATR, overnight gap
+  (09:30 open vs previous cash close), breakout minute, relative volume
+  over the range (real volume only), **NQ vs ES alignment** (ES log return
+  since 09:30, signed with the trade; optional ES aux series); previous-day
+  direction, volatility and VWAP distance come from the generic table.
+
+**Guard**: the generator refuses any instrument that is not Nasdaq-100
+(`InstrumentMismatchError` → BLOCKED); the catalogue scope keeps it off
+gold in the loop. **Execution: BLOCKED** — no NQ data is registered. Its
+look-ahead check (including annotations) and mechanics tests run on
+synthetic bars *labelled* NQ (engineering only).
+
+## 9. Parameter register (P836 additions) — every value UNVALIDATED
+
+| Constant | Value | Role |
+|---|---|---|
+| `conditional.analysis.N_BUCKETS` | 3 | terciles per numeric condition |
+| `MIN_BUCKET_TRAIN_TRADES` | 30 | a bucket must have this many training trades to be chosen |
+| `N_RANDOM_FILTERS` | 500 | random-filter control draws |
+| `RIDGE_ALPHA` | 10.0 | ridge penalty on standardised conditions |
+| `WINSOR_QUANTILES` | 1% / 99% | target clipping for the ridge fit |
+| `MIN_MODEL_TRAIN_TRADES` | 50 | fewer → NO TRADE for the fold |
+| `MIN_STABILITY` | 0.5 | share of folds where filtering helped |
+| `DEFAULT_FOLDS` / embargo | 6 / 1 day | walk-forward |
+| `conditional_runs.MIN_BASE_TRADES` | 100 | below → the study is BLOCKED |
+| `recency.ROLLING_MONTHS` | 3, 6, 12, 24 | candidate windows, not assumptions |
+| `recency.MIN_TRAIN_TRADES` | 50 | per scheme per block |
+| `recency.WARMUP_MONTHS` | 3 | before the first test block |
+| `recency.INNER_BLOCKS` / min | 6 / 3 | nested selection |
+| `recency.MIN_BLOCKS_FOR_COMPARISON` | 12 | below → no "beats long" |
+| `features.MOMENTUM_SHORT/LONG` | 12 / 48 bars | momentum conditions |
+| `orb` defaults | range 15, valid 120 min, retest 6 bars, body 0.15 ATR, close fraction 0.3 | ORB variants |
+
+Reused, not new: the 0.05R economic floor, 30 trades, α 0.05, BH q 0.10,
+1.5× stress (verdict-rules-v1).

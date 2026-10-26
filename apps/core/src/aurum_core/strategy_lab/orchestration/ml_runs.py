@@ -15,13 +15,14 @@ import numpy as np
 
 from aurum_core.strategy_lab.data.manifest import assert_research_eligible
 from aurum_core.strategy_lab.data.splits import HoldoutLedger, partition_view
-from aurum_core.strategy_lab.engine.orders import CostModel, ExitPolicy
+from aurum_core.strategy_lab.engine.orders import CostModel, ExitPolicy, Signal
 from aurum_core.strategy_lab.engine.simulator import Simulator, Trade
 from aurum_core.strategy_lab.ml.meta import run_meta, trade_features
 from aurum_core.strategy_lab.ml.models import build_models
 from aurum_core.strategy_lab.ml.selector import day_matrix, walk_forward_select
 from aurum_core.strategy_lab.regime.features import compute_regimes
 from aurum_core.strategy_lab.strategies import GENERATORS, StrategyContext
+from aurum_core.strategy_lab.strategies.base import InstrumentMismatchError
 from aurum_core.strategy_lab.validation import metrics as m
 from aurum_core.strategy_lab.validation.statistics import circular_block_bootstrap
 from aurum_core.strategy_lab.validation.verdict import Evidence, judge
@@ -57,11 +58,24 @@ def _gate(spec: Any, loader: Any) -> tuple[Any, Any, Any]:
 def _base_trades(
     ctx: StrategyContext, base: dict[str, Any], cost: CostModel, decision_start: int
 ) -> list[Trade]:
+    return base_trades_and_signals(ctx, base, cost, decision_start)[0]
+
+
+def base_trades_and_signals(
+    ctx: StrategyContext, base: dict[str, Any], cost: CostModel, decision_start: int
+) -> tuple[list[Trade], list[Signal]]:
     gen = GENERATORS[base["generator_id"]]
-    ss = gen.fn(ctx, gen.resolve(base.get("params", {})))
+    try:
+        ss = gen.fn(ctx, gen.resolve(base.get("params", {})))
+    except InstrumentMismatchError as exc:
+        from aurum_core.strategy_lab.orchestration.experiment import (
+            ExperimentBlockedError,
+        )
+
+        raise ExperimentBlockedError(str(exc)) from exc
     policy = ExitPolicy(**base["exit_policy"])
     sim = Simulator(ctx.bars)
-    return sim.run(
+    trades = sim.run(
         ss.signals,
         policy,
         cost,
@@ -69,6 +83,7 @@ def _base_trades(
         exit_long=ss.exit_long,
         exit_short=ss.exit_short,
     ).trades
+    return trades, ss.signals
 
 
 def _common(

@@ -14,7 +14,12 @@ Bounded by construction, never open-ended recursion:
 * the loop stops when a cycle produces no new experiment (no new
   information), when the budget is spent, or when cancelled;
 * it never touches a holdout — opening one needs a named human
-  (`data.splits.HoldoutLedger.record_unlock`).
+  (`data.splits.HoldoutLedger.record_unlock`);
+* P836: once a family's development stage concludes, its best variant
+  gets one conditional-edge study and one recency study, each in its own
+  `COND::` / `RECENCY::` family (so they never dilute or inflate the base
+  family's multiple-testing count); a PROMISING conditional filter gets
+  exactly one frozen validation look, like any other family.
 
 AI agents may *propose* hypotheses into research memory; nothing here
 executes a proposal without it passing the same data, provenance and
@@ -31,10 +36,16 @@ from pathlib import Path
 from typing import Any
 
 from aurum_core.strategy_lab.data.manifest import DatasetManifest, manifest_path
+from aurum_core.strategy_lab.orchestration.conditional_runs import (
+    CONDITIONAL_PREFIX,
+    RECENCY_PREFIX,
+)
 from aurum_core.strategy_lab.orchestration.config import DatasetEntry, LabConfig
 from aurum_core.strategy_lab.orchestration.experiment import (
+    CONDITIONAL_GENERATOR,
     ENGINEERING_PREFIX,
     PAIRS_GENERATOR,
+    RECENCY_GENERATOR,
     DatasetRef,
     ExperimentSpec,
 )
@@ -102,6 +113,7 @@ class LoopReport:
     blocked_pairs: list[dict[str, str]] = field(default_factory=list)
     follow_ups: int = 0
     validations_enqueued: int = 0
+    conditional_enqueued: int = 0
     stop_reason: str = ""
     cross_family_fdr: dict[str, Any] = field(default_factory=dict)
 
@@ -288,6 +300,8 @@ class ResearchLoop:
         self, plan: Plan, entry: DatasetEntry, tf: int
     ) -> tuple[tuple[str, DatasetRef], ...]:
         names = required_aux(plan)
+        if plan.generator_id in GENERATORS:
+            names = names + GENERATORS[plan.generator_id].optional_aux
         key = self._aux_key(plan, entry, tf) if names else None
         if key is None:
             return ()
@@ -384,6 +398,9 @@ class ResearchLoop:
                 evidence=[result["experiment_id"]],
             )
             return
+        if spec.generator_id in (CONDITIONAL_GENERATOR, RECENCY_GENERATOR):
+            self._on_p836_result(result, spec)
+            return
         if spec.partition == "development":
             self._advance_family(spec)
         elif spec.partition == "validation":
@@ -470,6 +487,7 @@ class ResearchLoop:
             self._enqueue_validation(
                 family, plan, max(eligible, key=net), results, qvals
             )
+            self._enqueue_conditional(max(eligible, key=net))
             return
         # Nothing cleared development. Classify and diagnose.
         n_trades = [results[i].get("summary", {}).get("n_trades") or 0 for i in ids]
@@ -504,6 +522,129 @@ class ResearchLoop:
             )
         if not has_follow_up:
             self._follow_ups(family, plan, results, best_id, diagnosis)
+        if n_trades and max(n_trades) >= 30:
+            self._enqueue_conditional(best_id)
+
+    # ---------------------------------------------- P836: conditional edges
+    def _enqueue_conditional(self, best: str) -> None:
+        """Ask *when* the family's best development variant works. Runs
+        whether or not the variant works unconditionally: P836 does not
+        require profitability across every regime, only evidence that an
+        observable condition predicts outcomes out of sample."""
+        if not self.cfg.conditional_research:
+            return
+        row = self.store.rows("experiment_id=?", (best,))[0]
+        base_spec = ExperimentSpec.from_json(row["spec_json"])
+        if base_spec.generator_id not in GENERATORS or base_spec.regime_filter:
+            return
+        base = {
+            "generator_id": base_spec.generator_id,
+            "params": base_spec.params,
+            "exit_policy": base_spec.exit_policy,
+        }
+        for gen_id, prefix, priority in (
+            (CONDITIONAL_GENERATOR, CONDITIONAL_PREFIX, 0.8),
+            (RECENCY_GENERATOR, RECENCY_PREFIX, 0.6),
+        ):
+            spec = ExperimentSpec(
+                strategy_id=base_spec.strategy_id,
+                generator_id=gen_id,
+                params={"base": base, "n_folds": 6, "embargo_minutes": 1440},
+                exit_policy=base_spec.exit_policy,
+                cost=base_spec.cost,
+                dataset=base_spec.dataset,
+                partition="development",
+                family_id=self.family(
+                    prefix + base_spec.strategy_id, base_spec.dataset.instrument_key
+                ),
+                n_controls=self.cfg.n_controls,
+                engineering_mode=self.cfg.engineering_mode,
+                parent_experiment_id=best,
+                hypothesis_note=(
+                    f"P836 {gen_id} on {base_spec.family_id}'s best development variant"
+                ),
+                design_stage="conditional",
+            )
+            if self.store.enqueue(
+                spec, priority=priority, depends_on=[best], enqueued_by="loop:p836"
+            ):
+                self.report.conditional_enqueued += 1
+
+    def _on_p836_result(self, result: dict[str, Any], spec: ExperimentSpec) -> None:
+        family = spec.family_id
+        eid = result["experiment_id"]
+        verdict = result.get("verdict") or {}
+        status = verdict.get("status", "INCONCLUSIVE")
+        reasons = "; ".join(verdict.get("reasons", []))
+        if spec.generator_id == RECENCY_GENERATOR:
+            study = result.get("recency") or {}
+            self.memory.append(
+                "recency_study",
+                {
+                    "subject": family,
+                    "experiment_id": eid,
+                    "blocked": study.get("blocked"),
+                    "n_blocks": study.get("n_blocks"),
+                    "nested_choice_counts": study.get("nested_choice_counts"),
+                    "beats_long": [
+                        name
+                        for name, r in (study.get("schemes") or {}).items()
+                        if r.get("beats_long")
+                    ],
+                },
+            )
+            return
+        if spec.partition == "development":
+            self._set_status(
+                family, status, reason=f"conditional: {reasons}", evidence=[eid]
+            )
+            if status == "FAILED":
+                self.memory.failure(
+                    family,
+                    explanation=f"no observable condition predicted outcomes: {reasons}",
+                    diagnosis=verdict.get("diagnosis", []),
+                    evidence=[eid],
+                )
+            best = (result.get("conditional") or {}).get("best")
+            if status != "PROMISING" or not best:
+                return
+            if self.store.rows("family_id=? AND partition='validation'", (family,)):
+                return  # one look per family, ever
+            es = replace(
+                spec,
+                params={**spec.params, "filter": best},
+                partition="validation",
+                design_stage="validation",
+                parent_experiment_id=eid,
+                hypothesis_note=f"single frozen validation look for {family}: {best}",
+            )
+            if self.store.enqueue(
+                es, priority=1.0, depends_on=[eid], enqueued_by="loop:validation"
+            ):
+                self.report.validations_enqueued += 1
+                self.memory.append(
+                    "candidate_selected",
+                    {"subject": family, "experiment_id": eid, "filter": best},
+                )
+            return
+        self._set_status(
+            family, status, reason=f"validation: {reasons}", evidence=[eid]
+        )
+        if status == "FAILED":
+            self.memory.failure(
+                family,
+                explanation=f"conditional filter did not hold on validation: {reasons}",
+                diagnosis=verdict.get("diagnosis", []),
+                evidence=[eid],
+            )
+        elif status == "PROMISING":
+            self.memory.follow_up(
+                family,
+                proposal="replicate the frozen filter on another instrument/timeframe",
+                reason="a conditional edge must replicate before belief; never re-fit",
+                parent_evidence=[eid],
+                priority=1.0,
+            )
 
     def _family_has_dev(self, family: str, fingerprint: str) -> bool:
         for row in self.store.rows(

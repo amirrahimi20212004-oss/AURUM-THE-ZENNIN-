@@ -5,6 +5,9 @@ for the live platform)."""
 
 from __future__ import annotations
 
+import math
+from dataclasses import replace
+
 import numpy as np
 import pytest
 
@@ -70,8 +73,14 @@ def test_regime_features_and_labels_are_causal() -> None:
             assert np.array_equal(full.codes[axis][:cut], codes), axis
 
 
+SYMBOL_FOR = {"orb_conditional": "NQ"}
+"""Generators defined for one instrument get bars labelled as it."""
+
+
 def _signals(bars: BarSeries, gid: str) -> set[tuple[object, ...]]:
     gen = GENERATORS[gid]
+    if gid in SYMBOL_FOR:
+        bars = replace(bars, instrument=SYMBOL_FOR[gid])
     ctx = StrategyContext(bars)
     # Decide on the final bar too, so a one-bar peek meets a missing future.
     ctx.decide_on_last_bar = True
@@ -85,6 +94,7 @@ def _signals(bars: BarSeries, gid: str) -> set[tuple[object, ...]]:
             s.stop_price,
             s.target_price,
             s.valid_bars,
+            tuple((k, round(v, 9)) for k, v in s.annotations if math.isfinite(v)),
         )
         for s in ss.signals
     }

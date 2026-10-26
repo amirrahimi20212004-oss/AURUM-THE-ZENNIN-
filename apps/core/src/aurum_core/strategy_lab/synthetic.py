@@ -61,9 +61,22 @@ def synthetic_bars(spec: SyntheticSpec, *, instrument: str = "SYNTH") -> BarSeri
         rets[i] = prev
     close = spec.start_price * np.exp(np.cumsum(rets))
     open_ = np.r_[spec.start_price, close[:-1]]
-    wiggle = np.abs(rng.standard_normal((2, n))) * spec.vol_per_bar * 0.6 * close
-    high = np.maximum(open_, close) + wiggle[0]
-    low = np.minimum(open_, close) - wiggle[1]
+    # High and low are the extremes of a *continuous* Brownian bridge from
+    # open to close (log price), drawn from their exact distribution:
+    #   P(max >= m) = exp(-2 m (m - b) / s^2),  m >= max(0, b)
+    # so M = (b + sqrt(b^2 - 2 s^2 ln U)) / 2, and the minimum mirrors it.
+    # Two earlier constructions each manufactured an edge on a random walk
+    # (docs/85 §7, engineering findings E1-E2): independent wicks beyond
+    # open/close gave limit orders free fills, and a 16-step discrete bridge
+    # jumped *through* stops, which then exited at the stop level. Max and
+    # min are sampled independently (their joint law is approximated); each
+    # marginal is exact, and any (max, min) pair bounding open and close is
+    # reachable by a continuous path.
+    s2 = spec.vol_per_bar**2
+    u = rng.random((2, n))
+    lift = np.sqrt(rets**2 - 2.0 * s2 * np.log1p(-u))
+    high = open_ * np.exp((rets + lift[0]) / 2.0)
+    low = open_ * np.exp((rets - lift[1]) / 2.0)
     q = 10.0**spec.price_decimals
 
     def rnd(x: np.ndarray) -> np.ndarray:

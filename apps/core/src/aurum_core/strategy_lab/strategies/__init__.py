@@ -5,6 +5,7 @@ from aurum_core.strategy_lab.strategies import (  # noqa: F401  (self-registrati
     baselines,
     breakouts,
     momentum,
+    orb,
     oscillators,
     patterns,
     smc,

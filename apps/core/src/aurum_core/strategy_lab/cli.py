@@ -123,12 +123,72 @@ def _cmd_import(args: argparse.Namespace) -> int:
 
 def _cmd_audit(args: argparse.Namespace) -> int:
     from aurum_core.strategy_lab.data.manifest import load_dataset
+    from aurum_core.strategy_lab.data.profile import (
+        coverage_profile,
+        execution_limitations,
+    )
     from aurum_core.strategy_lab.data.quality import audit
 
     bars, manifest = load_dataset(Path(args.file))
     report = audit(bars, manifest)
-    print(json.dumps(report.as_dict(), indent=1))
+    payload = {
+        "quality": report.as_dict(),
+        "provenance": {
+            "dataset_id": manifest.dataset_id,
+            "provider": manifest.provider,
+            "source_origin": manifest.source_origin,
+            "contract_type": manifest.contract_type,
+            "licence": manifest.licence,
+            "lineage": manifest.lineage,
+            "certification_status": manifest.certification_status,
+            "fingerprint": manifest.fingerprint,
+            "source_timezone": manifest.source_timezone,
+        },
+        "coverage": coverage_profile(bars),
+        "execution_limitations": execution_limitations(bars, manifest),
+    }
+    print(json.dumps(payload, indent=1))
+    if args.out:
+        Path(args.out).expanduser().write_text(
+            json.dumps(payload, indent=1), encoding="utf-8"
+        )
     return 0 if report.status != "FAIL" else 1
+
+
+def _cmd_p836(args: argparse.Namespace) -> int:
+    """P836: run (or resume) every eligible workstream, then write the
+    twelve-section report. `--report-only` just regenerates the report."""
+    from aurum_core.strategy_lab.orchestration.config import load_config
+    from aurum_core.strategy_lab.orchestration.loop import ResearchLoop
+    from aurum_core.strategy_lab.p836_report import write_p836_report
+    from aurum_core.strategy_lab.reporting import write_reports
+
+    cfg = load_config(Path(args.config))
+    if not args.report_only:
+        mirror = None
+        if cfg.mlflow:
+            try:
+                from aurum_core.strategy_lab.orchestration.tracking import MlflowMirror
+
+                mirror = MlflowMirror(cfg.state_dir)
+            except ImportError:
+                print("mlflow not installed; continuing with the evidence ledger only")
+        report = ResearchLoop(cfg, mirror=mirror).run()
+        print(
+            json.dumps(
+                {
+                    "stop_reason": report.stop_reason,
+                    "enqueued": report.enqueued,
+                    "conditional_enqueued": report.conditional_enqueued,
+                    "validations": report.validations_enqueued,
+                },
+                indent=1,
+            )
+        )
+    write_reports(cfg.state_dir)
+    paths = write_p836_report(cfg)
+    print(json.dumps({k: str(v) for k, v in paths.items()}, indent=1))
+    return 0
 
 
 def _cmd_run(args: argparse.Namespace) -> int:
@@ -425,12 +485,21 @@ def main(argv: list[str] | None = None) -> int:
     imp.set_defaults(fn=_cmd_import)
     a = sub.add_parser("audit-data", help="data-quality audit of a manifested dataset")
     a.add_argument("file")
+    a.add_argument("--out", help="also write the audit JSON here")
     a.set_defaults(fn=_cmd_audit)
     run = sub.add_parser(
         "run", help="run (or resume) the research loop under the config's budget"
     )
     run.add_argument("--config", required=True)
     run.set_defaults(fn=_cmd_run)
+    p836 = sub.add_parser(
+        "p836",
+        help="P836: run every eligible workstream (strategies, conditional edges, "
+        "recency study) and write the deliverables report",
+    )
+    p836.add_argument("--config", required=True)
+    p836.add_argument("--report-only", action="store_true")
+    p836.set_defaults(fn=_cmd_p836)
     st = sub.add_parser("status", help="progress, checkpoint and queue counts")
     st.add_argument("--state", required=True)
     st.set_defaults(fn=_cmd_status)

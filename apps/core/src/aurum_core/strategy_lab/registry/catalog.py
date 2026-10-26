@@ -540,7 +540,7 @@ RECONSTRUCTIONS: tuple[StrategySpec, ...] = (
             "which liquidity counts as swept",
             "gap selection",
         ),
-        instruments=("ES", "NQ", "GC"),
+        instruments=("ES", "NQ", "GC", "XAUUSD"),
         session="10:00-11:00 America/New_York (DST-correct)",
         dup=("DG-SILVER-BULLET", "variant"),
     ),
@@ -775,6 +775,41 @@ SOURCE_FAMILIES: tuple[StrategySpec, ...] = (
         ),
     ),
     _spec(
+        "P836-ORB",
+        "Conditional opening-range breakout (P836 research branch)",
+        "nasdaq_opening",
+        "SRC-AURUM-LAB",
+        cls="D",
+        verification="VERIFIED",
+        content="complete_strategy",
+        provenance=(
+            "Aurum research design for P836: 5/15/30-minute opening range of the "
+            "09:30 New York cash session; immediate, close-confirmation, "
+            "break-and-retest and momentum-confirmed entries; conditions studied by "
+            "the conditional-edge programme, not hand-tuned."
+        ),
+        description=(
+            "Opening-range breakout whose question is *when* it works: range size, "
+            "volatility, relative volume, overnight gap, previous-day direction, VWAP "
+            "distance, breakout time and NQ/ES alignment."
+        ),
+        instruments=("NQ",),
+        level="L1",
+        data="1m or 5m OHLC for NQ futures (ES optional, for alignment); real volume for the volume conditions",
+        timeframe="1m or 5m",
+        entry="Stop through the range, or market after a close beyond it, or a limit retest of the broken level",
+        exit_="1R, 1.5R, 2R, 3R targets; 15/30/60/120-minute holds; cash-session close",
+        stop="Opposite side of the range (or its midpoint)",
+        session="09:30-16:00 America/New_York",
+        impl="implemented",
+        ref="orb_conditional",
+        dup=("DG-OPENING", "variant"),
+        notes=(
+            "Runs only on genuine NQ data. Gold or any other instrument is refused, "
+            "never relabelled. BLOCKED until an NQ dataset is registered."
+        ),
+    ),
+    _spec(
         "FTSE-MON",
         "FTSE Monday reversal",
         "ftse_monday",
@@ -812,7 +847,7 @@ SOURCE_FAMILIES: tuple[StrategySpec, ...] = (
         content="complete_strategy",
         provenance="Standard VWAP: cumulative sum(typical price x volume)/sum(volume) from session open.",
         description="VWAP reversion and VWAP trend variants.",
-        instruments=("ES", "NQ", "GC"),
+        instruments=("ES", "NQ", "GC", "XAUUSD"),
         level="L1",
         data="Intraday OHLC with genuine volume",
         timeframe="1m-5m",
@@ -837,7 +872,7 @@ SOURCE_FAMILIES: tuple[StrategySpec, ...] = (
             "volume-weighted standard deviation. Not the proprietary Flow VWAP."
         ),
         description="Volatility-normalised VWAP deviation as a reversion signal.",
-        instruments=("ES", "NQ", "GC"),
+        instruments=("ES", "NQ", "GC", "XAUUSD"),
         level="L1",
         data="Intraday OHLC with genuine volume",
         timeframe="1m-5m",
@@ -947,7 +982,7 @@ SOURCE_FAMILIES: tuple[StrategySpec, ...] = (
             "only on data before t; trade |z| > entry; exit at |z| < exit."
         ),
         description="Two-leg spread reversion; correlation alone is not accepted as evidence.",
-        instruments=("NQ+ES", "GC+SI"),
+        instruments=("NQ", "GC", "XAUUSD"),
         level="L1",
         data="Two aligned intraday OHLC series on a common clock",
         timeframe="5m-1h",
@@ -957,7 +992,12 @@ SOURCE_FAMILIES: tuple[StrategySpec, ...] = (
         session="Common session overlap",
         impl="implemented",
         ref="pairs_spread",
-        notes="Reported per leg and net, with both legs' costs charged.",
+        notes=(
+            "Reported per leg and net, with both legs' costs charged. The listed "
+            "instruments are the primary leg; the second leg (ES for NQ, SI/XAGUSD "
+            "for gold) comes from the config's `aux` mapping. (P836: was "
+            "'NQ+ES'/'GC+SI', which matched no dataset, so it never ran.)"
+        ),
     ),
     _spec(
         "QUANT-03",
@@ -969,7 +1009,7 @@ SOURCE_FAMILIES: tuple[StrategySpec, ...] = (
         content="complete_strategy",
         provenance="Aurum definition: sign of the trailing k-bar return, held h bars.",
         description="Directional persistence and conditional continuation.",
-        instruments=("ES", "NQ", "GC", "EURUSD"),
+        instruments=("ES", "NQ", "GC", "XAUUSD", "EURUSD"),
         level="L1",
         data="Intraday OHLC",
         timeframe="5m-1h",
@@ -991,7 +1031,7 @@ SOURCE_FAMILIES: tuple[StrategySpec, ...] = (
         content="complete_strategy",
         provenance="Aurum definition: fade a k-bar move larger than threshold x ATR.",
         description="Short-horizon reversal after an outsized move.",
-        instruments=("ES", "NQ", "GC", "EURUSD"),
+        instruments=("ES", "NQ", "GC", "XAUUSD", "EURUSD"),
         level="L1",
         data="Intraday OHLC",
         timeframe="5m-1h",
@@ -1136,9 +1176,14 @@ SOURCE_FAMILIES: tuple[StrategySpec, ...] = (
         verification="VERIFIED",
         provenance="Aurum hypothesis: lagged DXY (or EURUSD as a proxy) returns predict gold returns.",
         description="Cross-market predictive relationship; tested for stability and executability.",
-        instruments=("GC/XAUUSD", "DXY or EURUSD"),
+        instruments=("GC", "XAUUSD"),
         level="L1",
         data="Two aligned intraday series",
+        notes=(
+            "Primary leg gold; DXY (or EURUSD as a proxy) arrives through the "
+            "config's `aux` mapping. (P836: the scope was 'GC/XAUUSD', which "
+            "matched no dataset, so it never ran.)"
+        ),
         timeframe="5m-1h",
         entry="Enter gold in the direction implied by the lagged dollar move",
         exit_="Time exit",
@@ -1186,7 +1231,7 @@ SOURCE_FAMILIES: tuple[StrategySpec, ...] = (
         content="complete_strategy",
         provenance="Implemented by QUANT-03's generator with acceleration filters; Aurum's rules.",
         description="Directional persistence, momentum acceleration, conditional continuation.",
-        instruments=("ES", "NQ", "GC"),
+        instruments=("ES", "NQ", "GC", "XAUUSD"),
         level="L1",
         data="Intraday OHLC",
         timeframe="1m-15m",
@@ -1242,7 +1287,7 @@ SOURCE_FAMILIES: tuple[StrategySpec, ...] = (
             "invalidation = close below the flag low."
         ),
         description="Flag pattern compared against the simpler LAB-MOMENTUM-PULLBACK baseline.",
-        instruments=("ES", "NQ", "GC"),
+        instruments=("ES", "NQ", "GC", "XAUUSD"),
         level="L1",
         data="Intraday OHLC",
         timeframe="1m-5m",
@@ -1264,7 +1309,7 @@ SOURCE_FAMILIES: tuple[StrategySpec, ...] = (
         content="complete_strategy",
         provenance="Aurum definition: after an N-bar rise >= k x ATR, buy the first close above the prior bar's high after a down bar.",
         description="Simpler baseline the bull flag must beat to justify its complexity.",
-        instruments=("ES", "NQ", "GC"),
+        instruments=("ES", "NQ", "GC", "XAUUSD"),
         level="L1",
         data="Intraday OHLC",
         timeframe="1m-5m",
@@ -1368,7 +1413,7 @@ SOURCE_FAMILIES: tuple[StrategySpec, ...] = (
         content="complete_strategy",
         provenance="Aurum definition: N-bar range breakout on a bar with volume > m x its time-of-day median.",
         description="Breakout taken only when the breakout bar's volume is unusual for its time of day.",
-        instruments=("ES", "NQ", "GC"),
+        instruments=("ES", "NQ", "GC", "XAUUSD"),
         level="L1",
         data="Intraday OHLC with genuine exchange volume",
         timeframe="1m-15m",

@@ -265,6 +265,8 @@ class GeneratorSpec:
     requires_real_volume: bool = False
     requires_aux: tuple[str, ...] = ()
     supports_signal_exit: bool = False
+    optional_aux: tuple[str, ...] = ()
+    """Aux series used when configured, never required (no BLOCK without)."""
 
     def resolve(self, params: Params | None) -> dict[str, Any]:
         merged = dict(self.defaults)
@@ -278,6 +280,21 @@ class GeneratorSpec:
 GENERATORS: dict[str, GeneratorSpec] = {}
 
 
+class InstrumentMismatchError(ValueError):
+    """A generator was handed bars of an instrument it is not defined for
+    (e.g. an NQ opening-range study given gold). Experiments turn this
+    into BLOCKED; nothing is relabelled."""
+
+
+def require_symbol(ctx: StrategyContext, accepted: frozenset[str], who: str) -> None:
+    symbol = "".join(ch for ch in ctx.bars.instrument.upper() if ch.isalnum())
+    if not any(symbol.startswith(a) for a in accepted):
+        raise InstrumentMismatchError(
+            f"{who} is defined only for {sorted(accepted)}; refusing "
+            f"{ctx.bars.instrument!r} (results would be mislabelled)"
+        )
+
+
 def register(
     generator_id: str,
     *,
@@ -288,6 +305,7 @@ def register(
     requires_real_volume: bool = False,
     requires_aux: tuple[str, ...] = (),
     supports_signal_exit: bool = False,
+    optional_aux: tuple[str, ...] = (),
 ) -> Callable[[Generator], Generator]:
     def wrap(fn: Generator) -> Generator:
         if generator_id in GENERATORS:
@@ -305,6 +323,7 @@ def register(
             requires_real_volume=requires_real_volume,
             requires_aux=requires_aux,
             supports_signal_exit=supports_signal_exit,
+            optional_aux=optional_aux,
         )
         return fn
 

@@ -173,6 +173,22 @@ PLANS: dict[str, Plan] = {
             timeframes_seconds=(60, 300),
         ),
         Plan(
+            "P836-ORB",
+            "orb_conditional",
+            default_exit=ExitSpec(target_r=2.0, session_close="ny_cash"),
+            exit_grid=(
+                *(
+                    ExitSpec(target_r=r, session_close="ny_cash")
+                    for r in (1.0, 1.5, 2.0, 3.0)
+                ),
+                *(ExitSpec(hold_minutes=m) for m in (15, 30, 60, 120)),
+                ExitSpec(session_close="ny_cash"),
+            ),
+            mechanism_prior=0.5,
+            timeframes_seconds=(60, 300),
+            notes="P836 conditional ORB; NQ only (docs/85 §6).",
+        ),
+        Plan(
             "FTSE-MON",
             "ftse_monday_reversal",
             default_exit=ExitSpec(target_r=2.0, hold_minutes=DAY),

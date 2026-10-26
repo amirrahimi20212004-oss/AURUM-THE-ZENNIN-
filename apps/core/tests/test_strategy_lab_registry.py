@@ -201,3 +201,84 @@ def test_example_config_loads_and_declares_costs_for_every_dataset() -> None:
     assert cfg.datasets and all(d.cost.spread > 0 for d in cfg.datasets)
     assert cfg.n_controls >= 39 and cfg.budget.max_workers == 4
     assert all("UNVALIDATED" in d.cost.assumption_source for d in cfg.datasets)
+
+
+def test_planned_entries_name_matchable_instruments() -> None:
+    """P836: QUANT-02 ('NQ+ES') and QUANT-10 ('GC/XAUUSD') listed compound
+    strings that normalise to no real symbol, so neither ever ran — silently.
+    Every planned entry must name plain symbols (second legs come from the
+    config's aux mapping)."""
+    from aurum_core.strategy_lab.orchestration.loop import normalise_symbol
+    from aurum_core.strategy_lab.orchestration.plans import PLANS
+
+    for sid in PLANS:
+        for inst in CATALOG_BY_ID[sid].required_instruments:
+            assert "+" not in inst and " or " not in inst, (sid, inst)
+            if "/" in inst:
+                assert len(normalise_symbol(inst)) == 6, (sid, inst)  # a currency pair
+
+
+def test_gold_shaped_dataset_runs_the_p836_priorities(tmp_path: Path) -> None:
+    """Spot XAU/USD, L1, no volume (the shape of the MacBook export): the
+    P836 priority families are eligible, volume families are BLOCKED rather
+    than skipped, and NQ-only branches never run on gold."""
+    from dataclasses import replace
+
+    from aurum_core.strategy_lab.data.bars import load_csv
+    from aurum_core.strategy_lab.data.manifest import write_manifest
+    from aurum_core.strategy_lab.engine.orders import CostModel
+    from aurum_core.strategy_lab.orchestration.config import DatasetEntry, LabConfig
+    from aurum_core.strategy_lab.orchestration.loop import ResearchLoop
+    from aurum_core.strategy_lab.synthetic import (
+        SyntheticSpec,
+        synthetic_bars,
+        synthetic_manifest,
+        write_csv,
+    )
+
+    bars = synthetic_bars(SyntheticSpec(days=5), instrument="XAU/USD")
+    path = write_csv(bars, tmp_path / "x.csv")
+    loaded = load_csv(
+        path,
+        instrument="XAU/USD",
+        contract_type="spot",
+        timeframe_seconds=300,
+        volume_type="none",
+        allow_missing_volume=True,
+    )
+    write_manifest(
+        path,
+        loaded,
+        replace(
+            synthetic_manifest(loaded, dataset_id="x", file=path.name),
+            volume_type="none",
+        ),
+    )
+    cost = CostModel(
+        name="c", spread=0.3, slippage_per_side=0.05, commission_per_side=0.0
+    )
+    entry = DatasetEntry(
+        file=path, instrument_key="XAUUSD|spot|x", aliases=("XAUUSD",), cost=cost
+    )
+    loop = ResearchLoop(
+        LabConfig(state_dir=tmp_path / "s", datasets=(entry,), engineering_mode=True),
+        log=lambda s: None,
+    )
+    loop.observe()
+    eligible, blocked = set(), set()
+    for _, plan, _, bd in loop.candidates():
+        (blocked if isinstance(bd, dict) and bd.get("blocked") else eligible).add(
+            plan.strategy_id
+        )
+    assert {
+        "QUANT-03",  # momentum
+        "QUANT-04",  # mean reversion
+        "I5-D",  # session breakout
+        "RASCHKE-A",  # previous-day levels / gold volatility expansion
+        "LAB-MOMENTUM-PULLBACK",  # trend pullbacks
+        "RECON-SILVER-BULLET",
+        "RECON-FVG-CE",
+        "RECON-SMC-CHOCH",  # deterministic ICT/SMC reconstructions
+    } <= eligible
+    assert {"FLOW-A", "FLOW-B", "LAB-VOLUME-BREAKOUT"} <= blocked  # no volume
+    assert not {"P836-ORB", "RECON-NQ-ORB", "QUANT-11"} & (eligible | blocked)

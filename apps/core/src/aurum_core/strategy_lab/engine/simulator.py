@@ -45,7 +45,10 @@ from aurum_core.strategy_lab.data.bars import (
 from aurum_core.strategy_lab.engine.orders import CostModel, ExitPolicy, Signal
 from aurum_core.strategy_lab.indicators import atr as wilder_atr
 
-ENGINE_VERSION = "strategy-lab-engine-v1"
+ENGINE_VERSION = "strategy-lab-engine-v2"
+"""v2 (P836): resting orders occupy the concurrency slot until they fill or
+expire (finding E3). v1 released it for orders that later failed to fill,
+which let future prices decide which later signals were taken."""
 DEFAULT_ENTRY_GAP_TOLERANCE_BARS = 3
 """A market order placed at bar d's close fills on the next bar only if
 that bar opens within this many timeframes of d's close; otherwise it
@@ -187,6 +190,7 @@ class Simulator:
         self._atr: FloatArray | None = None
         self._session_ends: dict[str, IntArray] = {}
         self._exit_masks: dict[int, BoolArray | None] = {}
+        self._pending_until: int | None = None
 
     # ------------------------------------------------------------------ setup
     def _atr_array(self) -> FloatArray:
@@ -283,7 +287,17 @@ class Simulator:
             scratch = SimulationResult()
             trade, until = self._simulate(number, sig, policy, hs, slip, comm, scratch)
             outcomes.append((trade, until, scratch))
-        filled = [o for o in outcomes if o[1] is not None]
+        # A leg "filled" if it produced a trade or filled and ran past the
+        # data; an unfilled leg reports only how long it rested.
+        filled = [o for o in outcomes if o[0] is not None or o[1] == self._n]
+        pending = max(
+            (
+                o[1]
+                for o in outcomes
+                if o[0] is None and o[1] is not None and o[1] != self._n
+            ),
+            default=None,
+        )
         if not filled:
             # Every leg expired, was gap-expired or was rejected: count the
             # bracket once, by its first leg's reason.
@@ -296,7 +310,7 @@ class Simulator:
                 if getattr(first, name):
                     setattr(result, name, getattr(result, name) + 1)
                     break
-            return None, None
+            return None, pending
         earliest = min(
             (o[0].fill_index if o[0] is not None else self._n) for o in filled
         )
@@ -328,18 +342,26 @@ class Simulator:
         result: SimulationResult,
     ) -> tuple[Trade | None, int | None]:
         """Returns the trade (or None) and the bar index until which the
-        position occupies a concurrency slot (None if it never filled)."""
+        signal occupies a concurrency slot.
+
+        A resting stop/limit order occupies the slot from its decision bar
+        until it fills (then until the position exits) or expires —
+        whether or not it eventually fills. Releasing the slot only for
+        orders that later turn out to fill would make a later signal's
+        inclusion depend on future prices (docs/85 §7, engineering finding
+        E3: it manufactured +0.1R on a random walk for resting limits)."""
         s = sig.direction
         book = self._books[s]
+        self._pending_until = None
         fill = self._find_entry(sig, s, book, hs, slip, result)
         if fill is None:
-            return None, None
+            return None, self._pending_until
         stop0 = s * sig.stop_price
         risk = fill.price - stop0
         gross_risk = fill.gross_price - stop0
         if not (risk > 0 and gross_risk > 0):
             result.n_rejected_geometry += 1
-            return None, None
+            return None, fill.index
 
         if policy.target_r is not None:
             target = fill.price + policy.target_r * risk
@@ -472,6 +494,8 @@ class Simulator:
             result.n_expired_unfilled += 1
             return None
         window = slice(first, last)
+        # Pending through bar last - 1: a later decision before it is blocked.
+        self._pending_until = last - 1
         if sig.entry_type == "stop":
             hits = np.flatnonzero(book.h[window] + hs[window] >= level)
             if len(hits) == 0:

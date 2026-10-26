@@ -43,6 +43,9 @@ class LabConfig:
     """strategy_id -> {primary instrument_key: aux instrument_key}."""
     max_cycles: int = 4
     engineering_mode: bool = False
+    conditional_research: bool = True
+    """P836: after a family's development stage concludes, also ask *when*
+    its best variant works (conditional edge + recency study)."""
 
 
 def load_config(path: Path) -> LabConfig:
@@ -87,4 +90,5 @@ def load_config(path: Path) -> LabConfig:
         aux=raw.get("aux", {}),
         max_cycles=int(raw.get("max_cycles", 4)),
         engineering_mode=bool(raw.get("engineering_mode", False)),
+        conditional_research=bool(raw.get("conditional_research", True)),
     )
