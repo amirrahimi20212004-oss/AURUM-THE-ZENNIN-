@@ -1,0 +1,184 @@
+{
+ "title": "Aurum Research 03: The Seatbelt",
+ "voice": {
+  "engine": "festival",
+  "voice": "cmu_us_slt_arctic_hts",
+  "licence": "EST-2003 / BSD-3 (CMU ARCTIC; permits use for any purpose)",
+  "rate": 1.2
+ },
+ "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
+ "plain_language": "Written for a viewer with no trading background (style bible section 11): the Sharpe ratio is 'the score: what you earn for the bumps you sit through'; drawdown is 'the worst fall'; volatility targeting is 'the seatbelt'; costs are cents per $100.",
+ "pauses": "Not set by hand: closest-edge/scripts/ce/voice.py speaks whole sentences and rests at each punctuation mark; those rests are the timeline's pauses.",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "board",
+   "caption": "We tried **{n_ideas}** ideas for beating the market.",
+   "speak": "We tried {n_ideas:speak} ideas for beating the market.",
+   "visual": "Five tiles rise: RANDOM GUESS, TREND, MOMENTUM, CARRY and BUY & HOLD; headline 3 IDEAS. 1 RIVAL."
+  },
+  {
+   "id": "c02",
+   "scene": "board",
+   "caption": "Just buying and holding beat every one.",
+   "visual": "Each idea's tile stamps BEATEN in red; BUY & HOLD's frame turns green: WINNER."
+  },
+  {
+   "id": "c03",
+   "scene": "board",
+   "caption": "But one thing did hold up. And it predicts nothing.",
+   "visual": "Every tile dims; a sixth tile, SEATBELT, rises in green: HELD UP."
+  },
+  {
+   "id": "c04",
+   "scene": "fair",
+   "caption": "Every test used real market prices.",
+   "visual": "Headline A FAIR TEST; first check row ticks: REAL CRYPTO PRICES · 2,785 DAYS · 2019–2026."
+  },
+  {
+   "id": "c05",
+   "scene": "fair",
+   "caption": "Trading costs were charged on every trade.",
+   "visual": "Second check row ticks: COSTS CHARGED ON EVERY TRADE."
+  },
+  {
+   "id": "c06",
+   "scene": "fair",
+   "caption": "And each idea had to beat a random guesser.",
+   "visual": "Third check row ticks: A RANDOM GUESSER TO BEAT."
+  },
+  {
+   "id": "c07",
+   "scene": "scores",
+   "caption": "The score: what you earn for the bumps you sit through.",
+   "visual": "Scoreboard header: THE SCORE · RETURN FOR THE BUMPS (SHARPE RATIO) · HIGHER IS BETTER; four empty tracks."
+  },
+  {
+   "id": "c08",
+   "scene": "scores",
+   "caption": "A random guesser scored **{c_null_hi}**.",
+   "speak": "A random guesser scored {c_null_hi:speak}.",
+   "visual": "RANDOM GUESS bar grows to 0.57."
+  },
+  {
+   "id": "c09",
+   "scene": "scores",
+   "caption": "Both trend ideas? About the same.",
+   "visual": "TREND and MOMENTUM bars grow to 0.57 each."
+  },
+  {
+   "id": "c10",
+   "scene": "scores",
+   "caption": "Just buying and holding? **{c_bh_hi}**.",
+   "speak": "Just buying and holding? {c_bh_hi:speak}.",
+   "visual": "BUY & HOLD bar grows in green to 0.75, longer than the rest."
+  },
+  {
+   "id": "c13",
+   "scene": "fees",
+   "caption": "Momentum looked better at first: **{c_mom_lo}**.",
+   "speak": "Momentum looked better at first: {c_mom_lo:speak}.",
+   "visual": "Momentum's score on a cost axis: two columns, 5¢ and 20¢ per $100, and the random-guess line; momentum's dot at 5¢ rises to 0.63, above the line."
+  },
+  {
+   "id": "c14",
+   "scene": "fees",
+   "caption": "With higher costs, it fell to **{c_mom_hi}**: the same as guessing.",
+   "speak": "With higher costs, it fell to {c_mom_hi:speak}: the same as guessing.",
+   "visual": "The dot slides to 20¢ and down onto the guessing line: SAME AS GUESSING."
+  },
+  {
+   "id": "c15",
+   "scene": "fees",
+   "caption": "There was no edge: just a guess about costs.",
+   "visual": "NOT AN EDGE. / A GUESS ABOUT COSTS."
+  },
+  {
+   "id": "c16",
+   "scene": "belt",
+   "caption": "So we stopped predicting, and changed how much we hold.",
+   "visual": "Illustration: a market line with calm and wild stretches; under it, a HOW MUCH WE HOLD bar."
+  },
+  {
+   "id": "c17",
+   "scene": "belt",
+   "caption": "When the market gets wild, hold less. When it's calm, hold more.",
+   "visual": "As the line turns wild the bar shrinks (HOLD LESS); as it calms the bar grows (HOLD MORE)."
+  },
+  {
+   "id": "c18",
+   "scene": "belt",
+   "caption": "Like a seatbelt, it doesn't steer. It only softens the crash.",
+   "visual": "Headline IT DOESN'T STEER. / IT SOFTENS THE CRASH."
+  },
+  {
+   "id": "c19",
+   "scene": "crash",
+   "caption": "In the first period, the worst fall was **{w1_dd_none}**.",
+   "speak": "In the first period, the worst fall was {w1_dd_none:speak}.",
+   "visual": "Period 1 panel: a red fall bar drops to 79%: WORST FALL, NO SEATBELT."
+  },
+  {
+   "id": "c20",
+   "scene": "crash",
+   "caption": "With the seatbelt: **{w1_dd_vt}**.",
+   "speak": "With the seatbelt, {w1_dd_vt:speak}.",
+   "visual": "Beside it a green bar drops only to 30%: WITH THE SEATBELT."
+  },
+  {
+   "id": "c21",
+   "scene": "crash",
+   "caption": "In the second: **{w2_dd_none}**, down to **{w2_dd_vt}**.",
+   "speak": "In the second, {w2_dd_none:speak}, down to {w2_dd_vt:speak}.",
+   "visual": "Period 2 panel: 60% red, then 34% green."
+  },
+  {
+   "id": "c22",
+   "scene": "crash",
+   "caption": "Two separate periods. The same result.",
+   "visual": "SAME RESULT, TWICE ticks under both panels."
+  },
+  {
+   "id": "c23",
+   "scene": "check",
+   "caption": "It also seemed to raise the score.",
+   "visual": "Score check, period 1: 0.53 to 0.57, green arrow up."
+  },
+  {
+   "id": "c24",
+   "scene": "check",
+   "caption": "But in the second period, the score fell.",
+   "visual": "Period 2: 0.49 to 0.36, red arrow down: REVERSED."
+  },
+  {
+   "id": "c25",
+   "scene": "check",
+   "caption": "Test it once, and we'd have fooled ourselves.",
+   "visual": "ONE TEST ≠ PROOF."
+  },
+  {
+   "id": "c26",
+   "scene": "verdict",
+   "caption": "So: predicting the market? Nothing worked.",
+   "visual": "BEAT THE MARKET? NO."
+  },
+  {
+   "id": "c27",
+   "scene": "verdict",
+   "caption": "Controlling risk? It held up, twice.",
+   "visual": "FALL LESS? YES."
+  },
+  {
+   "id": "c28",
+   "scene": "verdict",
+   "caption": "It doesn't boost returns; it shrinks the worst falls.",
+   "visual": "BOOSTS RETURNS: NO · SMALLER WORST FALLS: YES · IN CALM TIMES IT HOLDS MORE, SO SHOCKS STILL HURT."
+  },
+  {
+   "id": "c30",
+   "scene": "end",
+   "caption": "Verdict: no way to beat the market. One way to fall less.",
+   "visual": "Aurum end card: green bar grows, AURUM, QUANTITATIVE RESEARCH, source and status lines."
+  }
+ ]
+}
