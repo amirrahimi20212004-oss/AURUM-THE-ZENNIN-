@@ -1,0 +1,1106 @@
+{
+ "fps": 30,
+ "frames": 2687,
+ "duration_s": 89.565,
+ "clock": "keyframes are offsets into narration lines: T(line, offset)",
+ "placements": [
+  {
+   "layer": 0,
+   "scene": "Hook",
+   "key": "hook",
+   "in_s": 0.0,
+   "out_s": 10.155,
+   "in_frame": 0,
+   "out_frame": 305,
+   "dissolve_in_s": 0.01,
+   "dissolve_out_s": 0.4
+  },
+  {
+   "layer": 1,
+   "scene": "Maker",
+   "key": "maker",
+   "in_s": 10.055,
+   "out_s": 18.42,
+   "in_frame": 302,
+   "out_frame": 553,
+   "dissolve_in_s": 0.4,
+   "dissolve_out_s": 0.45
+  },
+  {
+   "layer": 2,
+   "scene": "Stops",
+   "key": "stops",
+   "in_s": 18.32,
+   "out_s": 36.815,
+   "in_frame": 550,
+   "out_frame": 1104,
+   "dissolve_in_s": 0.45,
+   "dissolve_out_s": 0.4
+  },
+  {
+   "layer": 3,
+   "scene": "Glitch",
+   "key": "glitch",
+   "in_s": 36.715,
+   "out_s": 48.05,
+   "in_frame": 1101,
+   "out_frame": 1442,
+   "dissolve_in_s": 0.4,
+   "dissolve_out_s": 0.45
+  },
+  {
+   "layer": 4,
+   "scene": "Spread",
+   "key": "spread",
+   "in_s": 47.95,
+   "out_s": 62.08,
+   "in_frame": 1438,
+   "out_frame": 1862,
+   "dissolve_in_s": 0.45,
+   "dissolve_out_s": 0.4
+  },
+  {
+   "layer": 5,
+   "scene": "Toll",
+   "key": "toll",
+   "in_s": 61.98,
+   "out_s": 75.43,
+   "in_frame": 1859,
+   "out_frame": 2263,
+   "dissolve_in_s": 0.4,
+   "dissolve_out_s": 0.45
+  },
+  {
+   "layer": 6,
+   "scene": "Verdict",
+   "key": "verdict",
+   "in_s": 75.33,
+   "out_s": 85.325,
+   "in_frame": 2260,
+   "out_frame": 2560,
+   "dissolve_in_s": 0.45,
+   "dissolve_out_s": 0.5
+  },
+  {
+   "layer": 7,
+   "scene": "EndCard",
+   "key": "end",
+   "in_s": 85.225,
+   "out_s": 90.565,
+   "in_frame": 2557,
+   "out_frame": 2717,
+   "dissolve_in_s": 0.5,
+   "dissolve_out_s": 0.01
+  }
+ ],
+ "keyframes": [
+  {
+   "scene": "hook",
+   "cue": "c01",
+   "offset_s": 1.1,
+   "kind": "start+",
+   "final_s": 1.43,
+   "frame": 43,
+   "source": "scenes.py:94",
+   "code": "for text, t0, col, y in ((\"IS THE MARKET\", 0.2, WHITE, 268.0), (\"A SCAM?\", T(\"c01\", 1.1), RED, 268.0 + big * 1.12)):"
+  },
+  {
+   "scene": "hook",
+   "cue": "c02",
+   "offset_s": 0.1,
+   "kind": "start+",
+   "final_s": 3.885,
+   "frame": 117,
+   "source": "scenes.py:99",
+   "code": "t0 = T(\"c02\", 0.1 + 0.35 * k)"
+  },
+  {
+   "scene": "hook",
+   "cue": "c02",
+   "offset_s": 0.44999999999999996,
+   "kind": "start+",
+   "final_s": 4.235,
+   "frame": 127,
+   "source": "scenes.py:99",
+   "code": "t0 = T(\"c02\", 0.1 + 0.35 * k)"
+  },
+  {
+   "scene": "hook",
+   "cue": "c02",
+   "offset_s": 0.7999999999999999,
+   "kind": "start+",
+   "final_s": 4.585,
+   "frame": 138,
+   "source": "scenes.py:99",
+   "code": "t0 = T(\"c02\", 0.1 + 0.35 * k)"
+  },
+  {
+   "scene": "hook",
+   "cue": "c03",
+   "offset_s": 1.4,
+   "kind": "start+",
+   "final_s": 7.08,
+   "frame": 212,
+   "source": "scenes.py:109",
+   "code": "if now >= T(\"c03\", 1.4):"
+  },
+  {
+   "scene": "hook",
+   "cue": "c03",
+   "offset_s": 1.4,
+   "kind": "start+",
+   "final_s": 7.08,
+   "frame": 212,
+   "source": "scenes.py:110",
+   "code": "g = ease_out(ramp(now, T(\"c03\", 1.4), 1.6))"
+  },
+  {
+   "scene": "hook",
+   "cue": "c03",
+   "offset_s": 1.4,
+   "kind": "start+",
+   "final_s": 7.08,
+   "frame": 212,
+   "source": "scenes.py:113",
+   "code": "a = fade_in(now, T(\"c03\", 1.4), 0.2)"
+  },
+  {
+   "scene": "hook",
+   "cue": "c03",
+   "offset_s": 2.0,
+   "kind": "start+",
+   "final_s": 7.68,
+   "frame": 230,
+   "source": "scenes.py:115",
+   "code": "a2, dy = rise(now, T(\"c03\", 2.0))"
+  },
+  {
+   "scene": "maker",
+   "cue": null,
+   "offset_s": 0.0,
+   "kind": "scene_in",
+   "final_s": 10.055,
+   "frame": 302,
+   "source": "scenes.py:129",
+   "code": "t_in = T.scene_in(\"maker\")"
+  },
+  {
+   "scene": "maker",
+   "cue": "c04",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 10.605,
+   "frame": 318,
+   "source": "scenes.py:130",
+   "code": "headline(cv, now, [(\"TWO PRICES.\", T(\"c04\", 0.0), WHITE), (\"ONE GAP.\", T(\"c05\", 0.0), GREY)])"
+  },
+  {
+   "scene": "maker",
+   "cue": "c04",
+   "offset_s": 0.9,
+   "kind": "start+",
+   "final_s": 11.505,
+   "frame": 345,
+   "source": "scenes.py:135",
+   "code": "ga = ease_out(ramp(now, T(\"c04\", 0.9), 0.6))"
+  },
+  {
+   "scene": "maker",
+   "cue": "c04",
+   "offset_s": 1.0,
+   "kind": "start+",
+   "final_s": 11.605,
+   "frame": 348,
+   "source": "scenes.py:144",
+   "code": "a, dy = rise(now, T(\"c04\", 1.0))"
+  },
+  {
+   "scene": "maker",
+   "cue": "c04",
+   "offset_s": 2.4,
+   "kind": "start+",
+   "final_s": 13.005,
+   "frame": 390,
+   "source": "scenes.py:136",
+   "code": "gb = ease_out(ramp(now, T(\"c04\", 2.4), 0.6))"
+  },
+  {
+   "scene": "maker",
+   "cue": "c04",
+   "offset_s": 2.5,
+   "kind": "start+",
+   "final_s": 13.105,
+   "frame": 393,
+   "source": "scenes.py:140",
+   "code": "a, dy = rise(now, T(\"c04\", 2.5))"
+  },
+  {
+   "scene": "maker",
+   "cue": "c05",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 15.315,
+   "frame": 459,
+   "source": "scenes.py:130",
+   "code": "headline(cv, now, [(\"TWO PRICES.\", T(\"c04\", 0.0), WHITE), (\"ONE GAP.\", T(\"c05\", 0.0), GREY)])"
+  },
+  {
+   "scene": "maker",
+   "cue": "c05",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 15.515,
+   "frame": 465,
+   "source": "scenes.py:146",
+   "code": "if now >= T(\"c05\", 0.2):"
+  },
+  {
+   "scene": "maker",
+   "cue": "c05",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 15.515,
+   "frame": 465,
+   "source": "scenes.py:147",
+   "code": "g = ease_out(ramp(now, T(\"c05\", 0.2), 0.5))"
+  },
+  {
+   "scene": "maker",
+   "cue": "c05",
+   "offset_s": 0.4,
+   "kind": "start+",
+   "final_s": 15.715,
+   "frame": 471,
+   "source": "scenes.py:153",
+   "code": "a, dy = rise(now, T(\"c05\", 0.4))"
+  },
+  {
+   "scene": "maker",
+   "cue": "c05",
+   "offset_s": 1.8,
+   "kind": "start+",
+   "final_s": 17.115,
+   "frame": 513,
+   "source": "scenes.py:155",
+   "code": "a, dy = rise(now, T(\"c05\", 1.8))"
+  },
+  {
+   "scene": "stops",
+   "cue": "c06",
+   "offset_s": -0.2,
+   "kind": "start+",
+   "final_s": 18.67,
+   "frame": 560,
+   "source": "scenes.py:172",
+   "code": "a, dy = rise(now, T(\"c06\", -0.2))"
+  },
+  {
+   "scene": "stops",
+   "cue": "c06",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 18.87,
+   "frame": 566,
+   "source": "scenes.py:174",
+   "code": "headline(cv, now, [(\"DO THEY HUNT\", T(\"c06\", 0.0), WHITE), (\"YOUR STOPS?\", T(\"c06\", 0.3), GREY)])"
+  },
+  {
+   "scene": "stops",
+   "cue": "c06",
+   "offset_s": 0.3,
+   "kind": "start+",
+   "final_s": 19.17,
+   "frame": 575,
+   "source": "scenes.py:174",
+   "code": "headline(cv, now, [(\"DO THEY HUNT\", T(\"c06\", 0.0), WHITE), (\"YOUR STOPS?\", T(\"c06\", 0.3), GREY)])"
+  },
+  {
+   "scene": "stops",
+   "cue": "c06",
+   "offset_s": 1.2,
+   "kind": "start+",
+   "final_s": 20.07,
+   "frame": 602,
+   "source": "scenes.py:176",
+   "code": "a, dy = rise(now, T(\"c06\", off))"
+  },
+  {
+   "scene": "stops",
+   "cue": "c06",
+   "offset_s": 2.3,
+   "kind": "start+",
+   "final_s": 21.17,
+   "frame": 635,
+   "source": "scenes.py:176",
+   "code": "a, dy = rise(now, T(\"c06\", off))"
+  },
+  {
+   "scene": "stops",
+   "cue": "c07",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 22.675,
+   "frame": 680,
+   "source": "scenes.py:177",
+   "code": "label(cv, L, 226 + 13 * k + dy, text, a * out_of(now, T(\"c07\", 0.0), 0.4), RED, 6.4, tracking=1.8, key=\"b\")"
+  },
+  {
+   "scene": "stops",
+   "cue": "c07",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 22.875,
+   "frame": 686,
+   "source": "scenes.py:182",
+   "code": "t_fill = T(\"c07\", 0.2)"
+  },
+  {
+   "scene": "stops",
+   "cue": "c07",
+   "offset_s": 0.6,
+   "kind": "start+",
+   "final_s": 23.275,
+   "frame": 698,
+   "source": "scenes.py:193",
+   "code": "a, dy = rise(now, T(\"c07\", 0.6))"
+  },
+  {
+   "scene": "stops",
+   "cue": "c08",
+   "offset_s": 0.1,
+   "kind": "start+",
+   "final_s": 27.055,
+   "frame": 812,
+   "source": "scenes.py:184",
+   "code": "t_col = T(\"c08\", 0.1)"
+  },
+  {
+   "scene": "stops",
+   "cue": "c08",
+   "offset_s": 0.6,
+   "kind": "start+",
+   "final_s": 27.555,
+   "frame": 827,
+   "source": "scenes.py:196",
+   "code": "a, dy = rise(now, T(\"c08\", 0.6))"
+  },
+  {
+   "scene": "stops",
+   "cue": "c09",
+   "offset_s": 1.5,
+   "kind": "start+",
+   "final_s": 31.58,
+   "frame": 947,
+   "source": "scenes.py:203",
+   "code": "a, dy = rise(now, T(\"c09\", off))"
+  },
+  {
+   "scene": "stops",
+   "cue": "c09",
+   "offset_s": 3.8,
+   "kind": "start+",
+   "final_s": 33.88,
+   "frame": 1016,
+   "source": "scenes.py:203",
+   "code": "a, dy = rise(now, T(\"c09\", off))"
+  },
+  {
+   "scene": "glitch",
+   "cue": null,
+   "offset_s": 0.0,
+   "kind": "scene_in",
+   "final_s": 36.715,
+   "frame": 1101,
+   "source": "scenes.py:220",
+   "code": "t_in = T.scene_in(\"glitch\")"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c10",
+   "offset_s": -0.1,
+   "kind": "start+",
+   "final_s": 37.165,
+   "frame": 1115,
+   "source": "scenes.py:221",
+   "code": "headline(cv, now, [(\"A CRASH\", T(\"c10\", -0.1), WHITE), (\"IN ONE SECOND?\", T(\"c10\", 0.3), GREY)])"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c10",
+   "offset_s": 0.3,
+   "kind": "start+",
+   "final_s": 37.565,
+   "frame": 1127,
+   "source": "scenes.py:221",
+   "code": "headline(cv, now, [(\"A CRASH\", T(\"c10\", -0.1), WHITE), (\"IN ONE SECOND?\", T(\"c10\", 0.3), GREY)])"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c10",
+   "offset_s": 0.9,
+   "kind": "start+",
+   "final_s": 38.165,
+   "frame": 1145,
+   "source": "scenes.py:238",
+   "code": "if now >= T(\"c10\", 0.9):"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c10",
+   "offset_s": 0.9,
+   "kind": "start+",
+   "final_s": 38.165,
+   "frame": 1145,
+   "source": "scenes.py:239",
+   "code": "gd = ease_in_out(ramp(now, T(\"c10\", 0.9), 0.35))"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c10",
+   "offset_s": 1.0,
+   "kind": "start+",
+   "final_s": 38.265,
+   "frame": 1148,
+   "source": "scenes.py:230",
+   "code": "label(cv, x0 - 6, Y(E.value(cid)) + 2, E[cid], a0 if cid != \"bad_open\" else fade_in(now, T(\"c10\", 1.0), 0.3), GREY, 4.8, anchor=\"rs\", tracking=0.8)"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c10",
+   "offset_s": 1.3,
+   "kind": "start+",
+   "final_s": 38.565,
+   "frame": 1157,
+   "source": "scenes.py:244",
+   "code": "ch.ring(cv, xs, ys, now, T(\"c10\", 1.3), RED, 1.0, r=6.0)"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c10",
+   "offset_s": 1.4,
+   "kind": "start+",
+   "final_s": 38.665,
+   "frame": 1160,
+   "source": "scenes.py:245",
+   "code": "a, dy = rise(now, T(\"c10\", 1.4))"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c10",
+   "offset_s": 2.4,
+   "kind": "start+",
+   "final_s": 39.665,
+   "frame": 1190,
+   "source": "scenes.py:247",
+   "code": "if now >= T(\"c10\", 2.4):  # where it was a second before"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c10",
+   "offset_s": 2.4,
+   "kind": "start+",
+   "final_s": 39.665,
+   "frame": 1190,
+   "source": "scenes.py:248",
+   "code": "g = ease_out(ramp(now, T(\"c10\", 2.4), 0.6))"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c10",
+   "offset_s": 2.6,
+   "kind": "start+",
+   "final_s": 39.865,
+   "frame": 1196,
+   "source": "scenes.py:251",
+   "code": "a, dy = rise(now, T(\"c10\", 2.6))"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c11",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 42.135,
+   "frame": 1264,
+   "source": "scenes.py:253",
+   "code": "if now >= T(\"c11\", 0.2):"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c11",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 42.135,
+   "frame": 1264,
+   "source": "scenes.py:254",
+   "code": "a, dy = rise(now, T(\"c11\", 0.2))"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c11",
+   "offset_s": 1.6,
+   "kind": "start+",
+   "final_s": 43.535,
+   "frame": 1306,
+   "source": "scenes.py:257",
+   "code": "a, dy = rise(now, T(\"c11\", 1.6))"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c12",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 45.55,
+   "frame": 1366,
+   "source": "scenes.py:259",
+   "code": "if now >= T(\"c12\", 0.0):"
+  },
+  {
+   "scene": "glitch",
+   "cue": "c12",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 45.55,
+   "frame": 1366,
+   "source": "scenes.py:260",
+   "code": "unequal(cv, now, \"LOOKED LIKE A CRIME\", \"WAS A GLITCH\", T(\"c12\", 0.0), 520.0)"
+  },
+  {
+   "scene": "spread",
+   "cue": "c13",
+   "offset_s": -0.2,
+   "kind": "start+",
+   "final_s": 48.3,
+   "frame": 1449,
+   "source": "scenes.py:276",
+   "code": "a, dy = rise(now, T(\"c13\", -0.2))"
+  },
+  {
+   "scene": "spread",
+   "cue": "c13",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 48.5,
+   "frame": 1455,
+   "source": "scenes.py:278",
+   "code": "headline(cv, now, [(\"DO THEY CHARGE\", T(\"c13\", 0.0), WHITE), (\"MORE WHEN THEY CAN?\", T(\"c13\", 0.3), GREY)])"
+  },
+  {
+   "scene": "spread",
+   "cue": "c13",
+   "offset_s": 0.3,
+   "kind": "start+",
+   "final_s": 48.8,
+   "frame": 1464,
+   "source": "scenes.py:278",
+   "code": "headline(cv, now, [(\"DO THEY CHARGE\", T(\"c13\", 0.0), WHITE), (\"MORE WHEN THEY CAN?\", T(\"c13\", 0.3), GREY)])"
+  },
+  {
+   "scene": "spread",
+   "cue": "c14",
+   "offset_s": -0.2,
+   "kind": "start+",
+   "final_s": 51.125,
+   "frame": 1534,
+   "source": "scenes.py:285",
+   "code": "a0 = fade_in(now, T(\"c14\", -0.2), 0.4)"
+  },
+  {
+   "scene": "spread",
+   "cue": "c14",
+   "offset_s": 0.4,
+   "kind": "start+",
+   "final_s": 51.725,
+   "frame": 1552,
+   "source": "scenes.py:293",
+   "code": "gm = fade_in(now, T(\"c14\", 0.4 + 0.15 * k), 0.3)"
+  },
+  {
+   "scene": "spread",
+   "cue": "c14",
+   "offset_s": 0.55,
+   "kind": "start+",
+   "final_s": 51.875,
+   "frame": 1556,
+   "source": "scenes.py:293",
+   "code": "gm = fade_in(now, T(\"c14\", 0.4 + 0.15 * k), 0.3)"
+  },
+  {
+   "scene": "spread",
+   "cue": "c14",
+   "offset_s": 0.7,
+   "kind": "start+",
+   "final_s": 52.025,
+   "frame": 1561,
+   "source": "scenes.py:293",
+   "code": "gm = fade_in(now, T(\"c14\", 0.4 + 0.15 * k), 0.3)"
+  },
+  {
+   "scene": "spread",
+   "cue": "c14",
+   "offset_s": 0.85,
+   "kind": "start+",
+   "final_s": 52.175,
+   "frame": 1565,
+   "source": "scenes.py:293",
+   "code": "gm = fade_in(now, T(\"c14\", 0.4 + 0.15 * k), 0.3)"
+  },
+  {
+   "scene": "spread",
+   "cue": "c14",
+   "offset_s": 1.6,
+   "kind": "start+",
+   "final_s": 52.925,
+   "frame": 1588,
+   "source": "scenes.py:304",
+   "code": "a, dy = rise(now, T(\"c14\", 1.6))"
+  },
+  {
+   "scene": "spread",
+   "cue": "c15",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 55.415,
+   "frame": 1662,
+   "source": "scenes.py:305",
+   "code": "label(cv, R, 282 + dy, f\"DOTS: THE TYPICAL GAP, ABOUT {E['med']}\", a * out_of(now, T(\"c15\", 0.0), 0.3), WHITE, 5.4, anchor=\"rs\", tracking=1.4, key=\"b\""
+  },
+  {
+   "scene": "spread",
+   "cue": "c15",
+   "offset_s": 0.3,
+   "kind": "start+",
+   "final_s": 55.715,
+   "frame": 1671,
+   "source": "scenes.py:296",
+   "code": "t0 = T(\"c15\", 0.3 + (0.5 if cid == \"jun\" else 0.0))"
+  },
+  {
+   "scene": "spread",
+   "cue": "c15",
+   "offset_s": 0.3,
+   "kind": "start+",
+   "final_s": 55.715,
+   "frame": 1671,
+   "source": "scenes.py:306",
+   "code": "a, dy = rise(now, T(\"c15\", 0.3))"
+  },
+  {
+   "scene": "spread",
+   "cue": "c15",
+   "offset_s": 0.8,
+   "kind": "start+",
+   "final_s": 56.215,
+   "frame": 1686,
+   "source": "scenes.py:296",
+   "code": "t0 = T(\"c15\", 0.3 + (0.5 if cid == \"jun\" else 0.0))"
+  },
+  {
+   "scene": "spread",
+   "cue": "c16",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 59.56,
+   "frame": 1787,
+   "source": "scenes.py:310",
+   "code": "a1 = fade_in(now, T(\"c16\", 0.0), 0.3)"
+  },
+  {
+   "scene": "spread",
+   "cue": "c16",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 59.76,
+   "frame": 1793,
+   "source": "scenes.py:314",
+   "code": "t0 = T(\"c16\", 0.2 + 0.3 * k)"
+  },
+  {
+   "scene": "spread",
+   "cue": "c16",
+   "offset_s": 0.5,
+   "kind": "start+",
+   "final_s": 60.06,
+   "frame": 1802,
+   "source": "scenes.py:314",
+   "code": "t0 = T(\"c16\", 0.2 + 0.3 * k)"
+  },
+  {
+   "scene": "spread",
+   "cue": "c16",
+   "offset_s": 0.8,
+   "kind": "start+",
+   "final_s": 60.36,
+   "frame": 1811,
+   "source": "scenes.py:314",
+   "code": "t0 = T(\"c16\", 0.2 + 0.3 * k)"
+  },
+  {
+   "scene": "toll",
+   "cue": null,
+   "offset_s": 0.0,
+   "kind": "scene_in",
+   "final_s": 61.98,
+   "frame": 1859,
+   "source": "scenes.py:336",
+   "code": "t_in = T.scene_in(\"toll\")"
+  },
+  {
+   "scene": "toll",
+   "cue": "c17",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 62.53,
+   "frame": 1876,
+   "source": "scenes.py:338",
+   "code": "headline(cv, now, [(\"IT COSTS MORE AT TIMES.\", T(\"c17\", 0.0), WHITE), (\"IN PLAIN SIGHT.\", T(\"c17\", 2.2), GREY)])"
+  },
+  {
+   "scene": "toll",
+   "cue": "c17",
+   "offset_s": 2.2,
+   "kind": "start+",
+   "final_s": 64.73,
+   "frame": 1942,
+   "source": "scenes.py:338",
+   "code": "headline(cv, now, [(\"IT COSTS MORE AT TIMES.\", T(\"c17\", 0.0), WHITE), (\"IN PLAIN SIGHT.\", T(\"c17\", 2.2), GREY)])"
+  },
+  {
+   "scene": "toll",
+   "cue": "c18",
+   "offset_s": -0.1,
+   "kind": "start+",
+   "final_s": 67.96,
+   "frame": 2039,
+   "source": "scenes.py:339",
+   "code": "unequal(cv, now, \"A TOLL\", \"A TRAP\", T(\"c18\", -0.1), 300.0)"
+  },
+  {
+   "scene": "toll",
+   "cue": "c19",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 70.125,
+   "frame": 2104,
+   "source": "scenes.py:340",
+   "code": "a, dy = rise(now, T(\"c19\", 0.0))"
+  },
+  {
+   "scene": "toll",
+   "cue": "c19",
+   "offset_s": 0.6,
+   "kind": "start+",
+   "final_s": 70.725,
+   "frame": 2122,
+   "source": "scenes.py:348",
+   "code": "a, dy = rise(now, T(\"c19\", off))"
+  },
+  {
+   "scene": "toll",
+   "cue": "c19",
+   "offset_s": 0.6,
+   "kind": "start+",
+   "final_s": 70.725,
+   "frame": 2122,
+   "source": "scenes.py:352",
+   "code": "g = ease_in_out(ramp(now, T(\"c19\", off), 0.8))"
+  },
+  {
+   "scene": "toll",
+   "cue": "c19",
+   "offset_s": 2.6,
+   "kind": "start+",
+   "final_s": 72.725,
+   "frame": 2182,
+   "source": "scenes.py:348",
+   "code": "a, dy = rise(now, T(\"c19\", off))"
+  },
+  {
+   "scene": "toll",
+   "cue": "c19",
+   "offset_s": 2.6,
+   "kind": "start+",
+   "final_s": 72.725,
+   "frame": 2182,
+   "source": "scenes.py:352",
+   "code": "g = ease_in_out(ramp(now, T(\"c19\", off), 0.8))"
+  },
+  {
+   "scene": "toll",
+   "cue": "c19",
+   "offset_s": 3.6,
+   "kind": "start+",
+   "final_s": 73.725,
+   "frame": 2212,
+   "source": "scenes.py:356",
+   "code": "a, dy = rise(now, T(\"c19\", 3.6))"
+  },
+  {
+   "scene": "verdict",
+   "cue": null,
+   "offset_s": 0.0,
+   "kind": "scene_in",
+   "final_s": 75.33,
+   "frame": 2260,
+   "source": "scenes.py:370",
+   "code": "t_in = T.scene_in(\"verdict\")"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c20",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 75.88,
+   "frame": 2276,
+   "source": "scenes.py:375",
+   "code": "pair(cv, now, \"RIGGED?\", \"NO SIGN.\", T(\"c20\", 0.0), 230.0, GREEN, q)"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c21",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 80.315,
+   "frame": 2409,
+   "source": "scenes.py:376",
+   "code": "pair(cv, now, \"EXPENSIVE?\", \"YES.\", T(\"c21\", 0.0), 272.0, RED, q)"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c21",
+   "offset_s": 1.4,
+   "kind": "start+",
+   "final_s": 81.715,
+   "frame": 2451,
+   "source": "scenes.py:377",
+   "code": "a, dy = rise(now, T(\"c21\", 1.4))"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c21",
+   "offset_s": 1.6,
+   "kind": "start+",
+   "final_s": 81.915,
+   "frame": 2457,
+   "source": "scenes.py:384",
+   "code": "a, dy = rise(now, T(\"c21\", 1.6 + 0.4 * k))"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c21",
+   "offset_s": 2.0,
+   "kind": "start+",
+   "final_s": 82.315,
+   "frame": 2469,
+   "source": "scenes.py:384",
+   "code": "a, dy = rise(now, T(\"c21\", 1.6 + 0.4 * k))"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c21",
+   "offset_s": 2.0,
+   "kind": "start+",
+   "final_s": 82.315,
+   "frame": 2469,
+   "source": "scenes.py:388",
+   "code": "unequal(cv, now, \"COSTS\", \"CHEATS\", T(\"c21\", 2.0), 440.0)"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c21",
+   "offset_s": 2.4000000000000004,
+   "kind": "start+",
+   "final_s": 82.715,
+   "frame": 2481,
+   "source": "scenes.py:384",
+   "code": "a, dy = rise(now, T(\"c21\", 1.6 + 0.4 * k))"
+  },
+  {
+   "scene": "end",
+   "cue": "c22",
+   "offset_s": -0.55,
+   "kind": "start+",
+   "final_s": 85.225,
+   "frame": 2557,
+   "source": "scenes.py:396",
+   "code": "t0 = T(\"c22\", -0.55)"
+  }
+ ],
+ "captions": [
+  {
+   "cue": "c01",
+   "start_frame": 10,
+   "end_frame": 99,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Are the markets a scam, set up by market makers?"
+  },
+  {
+   "cue": "c02",
+   "start_frame": 114,
+   "end_frame": 157,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Plenty of traders think so."
+  },
+  {
+   "cue": "c03",
+   "start_frame": 170,
+   "end_frame": 297,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "So we checked our own data: **9.55 million** real gold prices."
+  },
+  {
+   "cue": "c04",
+   "start_frame": 318,
+   "end_frame": 446,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "A market maker always shows two prices: one to buy, one to sell."
+  },
+  {
+   "cue": "c05",
+   "start_frame": 459,
+   "end_frame": 545,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "The gap between them is their fee. It's called the spread."
+  },
+  {
+   "cue": "c06",
+   "start_frame": 566,
+   "end_frame": 667,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Claim one: they fill your safety exits at a worse price."
+  },
+  {
+   "cue": "c07",
+   "start_frame": 680,
+   "end_frame": 795,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "We checked **347** real exits, second by second."
+  },
+  {
+   "cue": "c08",
+   "start_frame": 809,
+   "end_frame": 889,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "**5 in 8**: you got exactly your price."
+  },
+  {
+   "cue": "c09",
+   "start_frame": 902,
+   "end_frame": 1097,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "The typical extra cost? Zero. On average: about **$8**, on a **$1,000** trade."
+  },
+  {
+   "cue": "c10",
+   "start_frame": 1118,
+   "end_frame": 1245,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "We did find a crash: gold falling **6.7%** in one second."
+  },
+  {
+   "cue": "c11",
+   "start_frame": 1258,
+   "end_frame": 1353,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "It never happened. It was a bad price in the data feed."
+  },
+  {
+   "cue": "c12",
+   "start_frame": 1366,
+   "end_frame": 1434,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "It looked like a crime. It was a glitch."
+  },
+  {
+   "cue": "c13",
+   "start_frame": 1455,
+   "end_frame": 1526,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Claim two: they charge more when they can."
+  },
+  {
+   "cue": "c14",
+   "start_frame": 1540,
+   "end_frame": 1649,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Most of the time, the gap on gold was about **60¢** an ounce."
+  },
+  {
+   "cue": "c15",
+   "start_frame": 1662,
+   "end_frame": 1773,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "But for one whole month, the costly quotes ran near **$2.87**."
+  },
+  {
+   "cue": "c16",
+   "start_frame": 1787,
+   "end_frame": 1855,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "And New York hours were the expensive ones."
+  },
+  {
+   "cue": "c17",
+   "start_frame": 1876,
+   "end_frame": 2028,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "So yes: at times, it costs more. But it's in plain sight, in every quote."
+  },
+  {
+   "cue": "c18",
+   "start_frame": 2042,
+   "end_frame": 2090,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "That's a toll, not a trap."
+  },
+  {
+   "cue": "c19",
+   "start_frame": 2104,
+   "end_frame": 2255,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "The real surprise? We'd assumed **25¢**. The real gap was **60¢**."
+  },
+  {
+   "cue": "c20",
+   "start_frame": 2276,
+   "end_frame": 2396,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "So, are markets rigged? In our data, we found no sign of it."
+  },
+  {
+   "cue": "c21",
+   "start_frame": 2409,
+   "end_frame": 2552,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Expensive? Yes. Costs, not cheats, are what beat our strategies."
+  },
+  {
+   "cue": "c22",
+   "start_frame": 2573,
+   "end_frame": 2657,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Verdict: not rigged. Just expensive."
+  }
+ ]
+}

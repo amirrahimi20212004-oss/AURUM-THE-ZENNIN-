@@ -1,0 +1,447 @@
+{
+ "pins": {
+  "eager": {
+   "branch": "claude/eager-tesla-90orqs",
+   "commit": "db00d8cc47cb192cf2f742b93d3718bfaebe4394"
+  }
+ },
+ "claims": {
+  "ticks": {
+   "label": "usable XAU/USD quotes (ticks)",
+   "value": 9554056,
+   "display": "9,554,056",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-a-quote-corpus-audit.md#L7"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "ticks_m": {
+   "label": "the same, in millions",
+   "value": 9.554056,
+   "display": "9.55 million",
+   "speak": "over nine and a half million",
+   "unit": "",
+   "refs": [],
+   "derivation": "ticks / 1e6, two places",
+   "inputs": [
+    "ticks"
+   ],
+   "note": ""
+  },
+  "ticks_short": {
+   "label": "the same, for the title",
+   "value": 9554056,
+   "display": "9.5 million",
+   "speak": null,
+   "unit": "",
+   "refs": [],
+   "derivation": "ticks / 1e6, truncated to one place",
+   "inputs": [
+    "ticks"
+   ],
+   "note": ""
+  },
+  "span": {
+   "label": "quote window",
+   "value": "2026-05 to 2026-08",
+   "display": "MAY–AUG 2026",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-a-quote-corpus-audit.md#L8"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "med": {
+   "label": "median spread, whole sample",
+   "value": 0.6,
+   "display": "60¢",
+   "speak": "sixty cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L11"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "p95": {
+   "label": "95th-percentile spread, whole sample",
+   "value": 2.75,
+   "display": "$2.75",
+   "speak": "two dollars seventy-five",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L15"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "may_med": {
+   "label": "median spread, 2026-05",
+   "value": 0.61,
+   "display": "61¢",
+   "speak": "sixty-one cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L32"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "may_p90": {
+   "label": "90th-percentile spread, 2026-05 (the widest 1 quote in 10 starts here)",
+   "value": 0.64,
+   "display": "64¢",
+   "speak": "sixty-four cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L32"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "jun_med": {
+   "label": "median spread, 2026-06",
+   "value": 0.66,
+   "display": "66¢",
+   "speak": "sixty-six cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L33"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "jun_p90": {
+   "label": "90th-percentile spread, 2026-06 (the widest 1 quote in 10 starts here)",
+   "value": 2.87,
+   "display": "$2.87",
+   "speak": "nearly three dollars",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L33"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "jul_med": {
+   "label": "median spread, 2026-07",
+   "value": 0.58,
+   "display": "58¢",
+   "speak": "fifty-eight cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L34"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "jul_p90": {
+   "label": "90th-percentile spread, 2026-07 (the widest 1 quote in 10 starts here)",
+   "value": 0.637,
+   "display": "64¢",
+   "speak": "sixty-four cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L34"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "aug_med": {
+   "label": "median spread, 2026-08",
+   "value": 0.542,
+   "display": "54¢",
+   "speak": "fifty-four cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L35"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "aug_p90": {
+   "label": "90th-percentile spread, 2026-08 (the widest 1 quote in 10 starts here)",
+   "value": 0.712,
+   "display": "71¢",
+   "speak": "seventy-one cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L35"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "asia_p90": {
+   "label": "90th-percentile spread, asia session",
+   "value": 0.86,
+   "display": "86¢",
+   "speak": "eighty-six cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L49"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "london_p90": {
+   "label": "90th-percentile spread, london session",
+   "value": 0.769,
+   "display": "77¢",
+   "speak": "seventy-seven cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L50"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "ny_p90": {
+   "label": "90th-percentile spread, new_york session",
+   "value": 2.1,
+   "display": "$2.10",
+   "speak": "two dollars ten",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L52"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "assumed": {
+   "label": "the spread Aurum's cost model had assumed",
+   "value": 0.25,
+   "display": "25¢",
+   "speak": "twenty-five cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/README.md#L29"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "ratio": {
+   "label": "measured median over the assumed spread",
+   "value": 2.4,
+   "display": "2.4×",
+   "speak": "two point four times",
+   "unit": "",
+   "refs": [],
+   "derivation": "med / assumed",
+   "inputs": [
+    "med",
+    "assumed"
+   ],
+   "note": ""
+  },
+  "friction_verdict": {
+   "label": "M82-M86: nothing came close to paying trading costs",
+   "value": "M82 to M86 found that nothing came close to paying friction, using 0.25. At 0.60",
+   "display": "NOTHING PAID ITS COSTS",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/README.md#L54"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "exits": {
+   "label": "real afternoon stop exits measured on the one-second tape",
+   "value": 347,
+   "display": "347",
+   "speak": "three hundred and forty-seven",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p833/p833_atlas.json#/01_the_hole/afternoon_stop_exits"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "at_price": {
+   "label": "share of stop exits where price traded through the stop (filled at the level)",
+   "value": 0.625,
+   "display": "5 in 8",
+   "speak": "five times in eight",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p833/p833_atlas.json#/02_three_prices/distribution/traded_through/share"
+   ],
+   "derivation": "0.625 = 5/8 exactly",
+   "inputs": [
+    "exits"
+   ],
+   "note": ""
+  },
+  "at_price_n": {
+   "label": "those exits, counted",
+   "value": 217,
+   "display": "217",
+   "speak": null,
+   "unit": "",
+   "refs": [],
+   "derivation": "at_price × exits",
+   "inputs": [
+    "at_price",
+    "exits"
+   ],
+   "note": ""
+  },
+  "gap_median": {
+   "label": "median gap beyond the stop, bp",
+   "value": 0.0,
+   "display": "ZERO",
+   "speak": "zero",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p833/p833_atlas.json#/02_three_prices/distribution/gap_bp/median"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": "committed as -0.0 (a signed zero)"
+  },
+  "cost_r": {
+   "label": "mean total stop-exit cost (gap + half spread), in R",
+   "value": 0.008183944476506375,
+   "display": "0.0082R",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p833/p833_atlas.json#/02_three_prices/raw_tables/total_r/mean",
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:apps/core/scripts/research/p833/stopfill.py#L103"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "stake_usd": {
+   "label": "illustrative risk per trade: 1R as $1,000",
+   "value": 1000,
+   "display": "$1,000",
+   "speak": "a thousand dollars",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:apps/core/scripts/research/p833/stopfill.py#L103"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": "a presentation unit; P833 measures cost as a fraction of the trade's risk"
+  },
+  "cost_usd": {
+   "label": "mean stop-exit cost on a trade risking $1,000",
+   "value": 8.183944476506374,
+   "display": "$8",
+   "speak": "about eight dollars",
+   "unit": "",
+   "refs": [],
+   "derivation": "cost_r × stake_usd, to the dollar",
+   "inputs": [
+    "cost_r",
+    "stake_usd"
+   ],
+   "note": ""
+  },
+  "bad_open": {
+   "label": "the bad print's one-second open",
+   "value": 4536.0,
+   "display": "$4,536",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p833/p833_atlas.json#/03_two_defects/bad_print/below_session_low_bp"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "bad_prev": {
+   "label": "the previous close",
+   "value": 4861.7,
+   "display": "$4,862",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p833/p833_atlas.json#/03_two_defects/bad_print/below_session_low_bp"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "bad_low": {
+   "label": "that day's lowest five-minute price",
+   "value": 4803.0,
+   "display": "$4,803",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p833/p833_atlas.json#/03_two_defects/bad_print/five_minute_session_range"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "bad_high": {
+   "label": "that day's highest five-minute price",
+   "value": 4870.0,
+   "display": "$4,870",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p833/p833_atlas.json#/03_two_defects/bad_print/five_minute_session_range"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "bad_drop": {
+   "label": "the fall the bad print implies, %",
+   "value": 6.699302713042759,
+   "display": "6.7%",
+   "speak": "six point seven percent",
+   "unit": "",
+   "refs": [],
+   "derivation": "(previous_close − one_second_open) / previous_close",
+   "inputs": [
+    "bad_open",
+    "bad_prev"
+   ],
+   "note": ""
+  },
+  "bad_day": {
+   "label": "date of the bad print",
+   "value": "2026-04-14",
+   "display": "2026-04-14",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p833/p833_atlas.json#/03_two_defects/bad_print/below_session_low_bp"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  }
+ },
+ "series": {}
+}

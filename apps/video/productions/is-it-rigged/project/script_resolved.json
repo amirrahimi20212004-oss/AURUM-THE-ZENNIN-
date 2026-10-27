@@ -1,0 +1,176 @@
+{
+ "title": "Aurum Research 04: Is the Market a Scam? We Checked 9.5 Million Prices",
+ "voice": {
+  "engine": "festival",
+  "voice": "cmu_us_slt_arctic_hts",
+  "licence": "EST-2003 / BSD-3 (CMU ARCTIC; permits use for any purpose)",
+  "rate": 1.2
+ },
+ "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
+ "plain_language": "Style bible section 11: the spread is 'the gap between the buy and sell price, their fee'; stop-loss is 'safety exit'; costs are dollars an ounce or dollars on a trade risking $1,000.",
+ "pauses": "Not set by hand: closest-edge/scripts/ce/voice.py rests at each punctuation mark.",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "hook",
+   "caption": "Are the markets a scam, set up by market makers?",
+   "visual": "Title card: IS THE MARKET / A SCAM? in the two-tone headline; a live-looking price line wobbles behind it.",
+   "caption_template": "Are the markets a scam, set up by market makers?"
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "caption": "Plenty of traders think so.",
+   "visual": "Three claim cards stamp in: THEY HUNT YOUR STOPS · THEY FAKE CRASHES · THEY CHARGE MORE WHEN THEY CAN.",
+   "caption_template": "Plenty of traders think so."
+  },
+  {
+   "id": "c03",
+   "scene": "hook",
+   "caption": "So we checked our own data: **9.55 million** real gold prices.",
+   "speak": "So we checked our own data: over nine and a half million real gold prices.",
+   "visual": "The counter runs to 9,554,056 REAL GOLD QUOTES · MAY–AUG 2026.",
+   "caption_template": "So we checked our own data: **{ticks_m}** real gold prices."
+  },
+  {
+   "id": "c04",
+   "scene": "maker",
+   "caption": "A market maker always shows two prices: one to buy, one to sell.",
+   "visual": "Two price tags rise: SELL TO THEM and BUY FROM THEM, a ladder of quotes between.",
+   "caption_template": "A market maker always shows two prices: one to buy, one to sell."
+  },
+  {
+   "id": "c05",
+   "scene": "maker",
+   "caption": "The gap between them is their fee. It's called the spread.",
+   "visual": "A bracket opens between the two prices: THE SPREAD = THEIR FEE; typical gap 60¢ an ounce.",
+   "caption_template": "The gap between them is their fee. It's called the spread."
+  },
+  {
+   "id": "c06",
+   "scene": "stops",
+   "caption": "Claim one: they fill your safety exits at a worse price.",
+   "visual": "Card CLAIM 1 · THEY HUNT YOUR STOPS; a safety-exit line on a price path.",
+   "caption_template": "Claim one: they fill your safety exits at a worse price."
+  },
+  {
+   "id": "c07",
+   "scene": "stops",
+   "caption": "We checked **347** real exits, second by second.",
+   "speak": "We checked three hundred and forty-seven real exits, second by second.",
+   "visual": "347 dots fill a grid, one per measured exit.",
+   "caption_template": "We checked **{exits}** real exits, second by second."
+  },
+  {
+   "id": "c08",
+   "scene": "stops",
+   "caption": "**5 in 8**: you got exactly your price.",
+   "speak": "five times in eight, you got exactly your price.",
+   "visual": "Five of every eight dots turn green: EXACTLY AT THE STOP.",
+   "caption_template": "**{at_price}**: you got exactly your price."
+  },
+  {
+   "id": "c09",
+   "scene": "stops",
+   "caption": "The typical extra cost? Zero. On average: about **$8**, on a **$1,000** trade.",
+   "speak": "The typical extra cost? Zero. On average, about about eight dollars, on a a thousand dollars trade.",
+   "visual": "TYPICAL SLIP: ZERO; AVERAGE: $8 PER $1,000 RISKED.",
+   "caption_template": "The typical extra cost? Zero. On average: about **{cost_usd}**, on a **{stake_usd}** trade."
+  },
+  {
+   "id": "c10",
+   "scene": "glitch",
+   "caption": "We did find a crash: gold falling **6.7%** in one second.",
+   "speak": "We did find a crash: gold falling six point seven percent in one second.",
+   "visual": "That day's real price band, $4,803 to $4,870; a dot plunges to $4,536: −6.7% IN ONE SECOND.",
+   "caption_template": "We did find a crash: gold falling **{bad_drop}** in one second."
+  },
+  {
+   "id": "c11",
+   "scene": "glitch",
+   "caption": "It never happened. It was a bad price in the data feed.",
+   "visual": "The band holds; NEVER TRADED HERE stamps on the dot: A DATA ERROR, NOT A MARKET.",
+   "caption_template": "It never happened. It was a bad price in the data feed."
+  },
+  {
+   "id": "c12",
+   "scene": "glitch",
+   "caption": "It looked like a crime. It was a glitch.",
+   "visual": "LOOKED LIKE MANIPULATION ≠ WAS MANIPULATION.",
+   "caption_template": "It looked like a crime. It was a glitch."
+  },
+  {
+   "id": "c13",
+   "scene": "spread",
+   "caption": "Claim two: they charge more when they can.",
+   "visual": "Card CLAIM 2 · THEY CHARGE MORE WHEN THEY CAN.",
+   "caption_template": "Claim two: they charge more when they can."
+  },
+  {
+   "id": "c14",
+   "scene": "spread",
+   "caption": "Most of the time, the gap on gold was about **60¢** an ounce.",
+   "speak": "Most of the time, the gap on gold was about sixty cents an ounce.",
+   "visual": "Four months of typical gaps, all near 60¢: a flat line.",
+   "caption_template": "Most of the time, the gap on gold was about **{med}** an ounce."
+  },
+  {
+   "id": "c15",
+   "scene": "spread",
+   "caption": "But for one whole month, the costly quotes ran near **$2.87**.",
+   "speak": "But for one whole month, the costly quotes ran near nearly three dollars.",
+   "visual": "THE WIDEST 1 QUOTE IN 10, by month: May 64¢, June $2.87, July 64¢, August 71¢; June towers.",
+   "caption_template": "But for one whole month, the costly quotes ran near **{jun_p90}**."
+  },
+  {
+   "id": "c16",
+   "scene": "spread",
+   "caption": "And New York hours were the expensive ones.",
+   "visual": "By session: Asia 86¢, London 77¢, New York $2.10.",
+   "caption_template": "And New York hours were the expensive ones."
+  },
+  {
+   "id": "c17",
+   "scene": "toll",
+   "caption": "So yes: at times, it costs more. But it's in plain sight, in every quote.",
+   "visual": "Headline IT COSTS MORE AT TIMES. / IN PLAIN SIGHT.",
+   "caption_template": "So yes: at times, it costs more. But it's in plain sight, in every quote."
+  },
+  {
+   "id": "c18",
+   "scene": "toll",
+   "caption": "That's a toll, not a trap.",
+   "visual": "A TOLL ≠ A TRAP.",
+   "caption_template": "That's a toll, not a trap."
+  },
+  {
+   "id": "c19",
+   "scene": "toll",
+   "caption": "The real surprise? We'd assumed **25¢**. The real gap was **60¢**.",
+   "speak": "The real surprise? We'd assumed twenty-five cents. The real gap was sixty cents.",
+   "visual": "WE ASSUMED 25¢ bar, then MEASURED 60¢ bar: 2.4× MORE.",
+   "caption_template": "The real surprise? We'd assumed **{assumed}**. The real gap was **{med}**."
+  },
+  {
+   "id": "c20",
+   "scene": "verdict",
+   "caption": "So, are markets rigged? In our data, we found no sign of it.",
+   "visual": "RIGGED? NO SIGN.",
+   "caption_template": "So, are markets rigged? In our data, we found no sign of it."
+  },
+  {
+   "id": "c21",
+   "scene": "verdict",
+   "caption": "Expensive? Yes. Costs, not cheats, are what beat our strategies.",
+   "visual": "EXPENSIVE? YES. · rows: STOPS FILLED AT YOUR PRICE 5 IN 8 · THE CRASH A DATA ERROR · THE COST REAL, AND VISIBLE.",
+   "caption_template": "Expensive? Yes. Costs, not cheats, are what beat our strategies."
+  },
+  {
+   "id": "c22",
+   "scene": "end",
+   "caption": "Verdict: not rigged. Just expensive.",
+   "visual": "Aurum end card: green bar grows, AURUM, QUANTITATIVE RESEARCH, source and status lines.",
+   "caption_template": "Verdict: not rigged. Just expensive."
+  }
+ ]
+}

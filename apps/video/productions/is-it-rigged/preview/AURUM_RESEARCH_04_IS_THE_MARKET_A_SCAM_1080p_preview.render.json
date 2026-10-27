@@ -1,0 +1,17 @@
+{
+ "out": "preview/AURUM_RESEARCH_04_IS_THE_MARKET_A_SCAM_1080p_preview.mp4",
+ "resolution": "1080x1920",
+ "frames": 2687,
+ "frame_digest_sha256": "c489d75a353524c9a8f530e7825b61affa6c6c32c177c5b1cef19fb6d4805d2f",
+ "encoder": {
+  "codec": "libx264",
+  "profile": "high",
+  "level": "5.1",
+  "crf": 6,
+  "preset": "veryslow",
+  "x264_params": "aq-mode=3:vbv-maxrate=240000:vbv-bufsize=240000",
+  "pix_fmt": "yuv420p",
+  "colour": "BT.709 matrix, limited range, tagged BT.709",
+  "audio": "aac 320k 48 kHz"
+ }
+}
