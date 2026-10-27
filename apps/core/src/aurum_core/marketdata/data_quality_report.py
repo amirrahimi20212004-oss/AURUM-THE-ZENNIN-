@@ -1,6 +1,10 @@
 """Data-quality report generator (Milestone 65 deliverable).
 
-Read-only: queries already-persisted L0 (`raw_bars`)/L1 (`normalised_bars`)/
+Not strictly read-only (corrected 2026-10-27, docs/86): the integrity
+step calls `integrity.run_integrity_checks`, which appends a
+`data_quality_states` row whenever the window's verdict changes — and that
+state decides what `MarketView` serves. Otherwise it only reads: it
+queries already-persisted L0 (`raw_bars`)/L1 (`normalised_bars`)/
 L2 (`candles`) rows and `import_rejections` for a given `(instrument,
 timeframe, window)`, and independently re-verifies what ingestion already
 claimed rather than merely re-printing `ImportBatchSummary`/

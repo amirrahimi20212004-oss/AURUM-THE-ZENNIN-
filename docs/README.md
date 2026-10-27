@@ -111,6 +111,10 @@ Every one of the 12 named v1 events (`docs/03` §5.2) now has a decided correlat
 
 `docs/85-p836-real-market-activation.md` — **written, P836**: F3/F4 resolution (execution model `doc-11-v2`, ADR-0068), gold-data location and audit, the conditional-edge and recency programmes, the P836-ORB branch, and the real-market blockers.
 
+`docs/86-p836-macbook-activation-runbook.md` — **written, P836 activation**: the numbered MacBook workflow from repository checkout to the first real-market P836 campaign, with expected outputs, error handling and what to send back.
+
+`docs/87-p837-negative-rr-prop-firm-spec.md` — **SPECIFICATION ONLY, P837**: negative-RR exits on existing entries and prop-account lifecycle economics; activation gated on a completed real-data P836 campaign.
+
 ## Reading order for a new engineer
 
 01 → 02 → 03 → 04 → 05, then 16 (market knowledge), 17 → 18 (intelligence engines), 15 (research governance), 14 (first strategy proposal). See also `docs/adr/README.md` for approved and open architecture decisions.

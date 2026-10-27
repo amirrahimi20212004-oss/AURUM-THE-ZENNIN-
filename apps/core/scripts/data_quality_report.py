@@ -7,8 +7,14 @@ market data (Milestone 65 deliverable).
         --timeframe 5m --timeframe 1h \\
         --start 2026-06-30T20:00:00 --end 2026-07-15T00:00:00
 
-Prints a machine-readable JSON report to stdout. Read-only — makes no
-database writes and calls no external vendor. See
+Prints a machine-readable JSON report to stdout. Calls no external
+vendor. **Not read-only** (corrected 2026-10-27, docs/86): it runs
+`marketdata.integrity.run_integrity_checks`, which writes a new
+`data_quality_states` row whenever the verdict for the window changes, and
+one missing interval marks the whole window `bad`. `MarketView` (and so the
+strategy-lab export) serves only candles whose latest state is `verified`,
+so running this over a long window can withdraw verified history. Use short
+windows, or the read-only query in docs/86 step 5 to inspect states. See
 `aurum_core.marketdata.data_quality_report` for what each field means.
 """
 
