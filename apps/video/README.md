@@ -142,6 +142,7 @@ rather than copy it. Its rules are written down in
 | 02 · The Closest Edge | `productions/closest-edge/` | Aurum's opening-drift strategy (P808 → P911 → P912): the closest it has come, and why that is still not proof |
 | 03 · The Seatbelt | `productions/seatbelt/` | BARAR-ZENIN: buy-and-hold beat every idea tested; volatility targeting halved the worst fall in two periods, its score gain did not repeat |
 | 04 · Is the Market a Scam? | `productions/is-it-rigged/` | Aurum M90 and P833: 347 real stop exits and 9.5 million gold quotes; no sign of rigging, but costs are real, visible and higher than assumed |
+| 05 · Found an Edge? | `productions/is-it-real/` | The method: seven checks for telling a real edge from a fake one, each shown with one of Aurum's own results |
 
 Every final video is **native Ultra HD 4K (2160×3840)** with the series master profile; 1080p copies are previews only.
 Each production has its own `README.md`, render, QA and report scripts.

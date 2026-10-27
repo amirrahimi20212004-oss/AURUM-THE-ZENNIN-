@@ -1,0 +1,1070 @@
+{
+ "fps": 30,
+ "frames": 2335,
+ "duration_s": 77.835,
+ "clock": "keyframes are offsets into narration lines: T(line, offset)",
+ "placements": [
+  {
+   "layer": 0,
+   "scene": "Hook",
+   "key": "hook",
+   "in_s": 0.0,
+   "out_s": 8.975,
+   "in_frame": 0,
+   "out_frame": 269,
+   "dissolve_in_s": 0.01,
+   "dissolve_out_s": 0.4
+  },
+  {
+   "layer": 1,
+   "scene": "Rules",
+   "key": "rules",
+   "in_s": 8.875,
+   "out_s": 16.075,
+   "in_frame": 266,
+   "out_frame": 482,
+   "dissolve_in_s": 0.4,
+   "dissolve_out_s": 0.4
+  },
+  {
+   "layer": 2,
+   "scene": "Rivals",
+   "key": "rivals",
+   "in_s": 15.975,
+   "out_s": 23.85,
+   "in_frame": 479,
+   "out_frame": 716,
+   "dissolve_in_s": 0.4,
+   "dissolve_out_s": 0.4
+  },
+  {
+   "layer": 3,
+   "scene": "Costs",
+   "key": "costs",
+   "in_s": 23.75,
+   "out_s": 32.135,
+   "in_frame": 712,
+   "out_frame": 964,
+   "dissolve_in_s": 0.4,
+   "dissolve_out_s": 0.4
+  },
+  {
+   "layer": 4,
+   "scene": "Unseen",
+   "key": "unseen",
+   "in_s": 32.035,
+   "out_s": 39.445,
+   "in_frame": 961,
+   "out_frame": 1183,
+   "dissolve_in_s": 0.4,
+   "dissolve_out_s": 0.4
+  },
+  {
+   "layer": 5,
+   "scene": "Luck",
+   "key": "luck",
+   "in_s": 39.345,
+   "out_s": 47.18,
+   "in_frame": 1180,
+   "out_frame": 1415,
+   "dissolve_in_s": 0.4,
+   "dissolve_out_s": 0.4
+  },
+  {
+   "layer": 6,
+   "scene": "Tail",
+   "key": "tail",
+   "in_s": 47.08,
+   "out_s": 53.765,
+   "in_frame": 1412,
+   "out_frame": 1613,
+   "dissolve_in_s": 0.4,
+   "dissolve_out_s": 0.4
+  },
+  {
+   "layer": 7,
+   "scene": "Bug",
+   "key": "bug",
+   "in_s": 53.665,
+   "out_s": 65.83,
+   "in_frame": 1610,
+   "out_frame": 1975,
+   "dissolve_in_s": 0.4,
+   "dissolve_out_s": 0.45
+  },
+  {
+   "layer": 8,
+   "scene": "Verdict",
+   "key": "verdict",
+   "in_s": 65.73,
+   "out_s": 73.545,
+   "in_frame": 1972,
+   "out_frame": 2206,
+   "dissolve_in_s": 0.45,
+   "dissolve_out_s": 0.5
+  },
+  {
+   "layer": 9,
+   "scene": "EndCard",
+   "key": "end",
+   "in_s": 73.445,
+   "out_s": 78.835,
+   "in_frame": 2203,
+   "out_frame": 2365,
+   "dissolve_in_s": 0.5,
+   "dissolve_out_s": 0.01
+  }
+ ],
+ "keyframes": [
+  {
+   "scene": "hook",
+   "cue": "c02",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 1.475,
+   "frame": 44,
+   "source": "scenes.py:80",
+   "code": "a, dy = rise(now, T(\"c02\", 0.0))"
+  },
+  {
+   "scene": "hook",
+   "cue": "c02",
+   "offset_s": 1.6,
+   "kind": "start+",
+   "final_s": 3.075,
+   "frame": 92,
+   "source": "scenes.py:83",
+   "code": "a, dy = rise(now, T(\"c02\", 1.6 + 0.12 * k))"
+  },
+  {
+   "scene": "hook",
+   "cue": "c02",
+   "offset_s": 1.7200000000000002,
+   "kind": "start+",
+   "final_s": 3.195,
+   "frame": 96,
+   "source": "scenes.py:83",
+   "code": "a, dy = rise(now, T(\"c02\", 1.6 + 0.12 * k))"
+  },
+  {
+   "scene": "hook",
+   "cue": "c02",
+   "offset_s": 1.84,
+   "kind": "start+",
+   "final_s": 3.315,
+   "frame": 99,
+   "source": "scenes.py:83",
+   "code": "a, dy = rise(now, T(\"c02\", 1.6 + 0.12 * k))"
+  },
+  {
+   "scene": "hook",
+   "cue": "c02",
+   "offset_s": 1.96,
+   "kind": "start+",
+   "final_s": 3.435,
+   "frame": 103,
+   "source": "scenes.py:83",
+   "code": "a, dy = rise(now, T(\"c02\", 1.6 + 0.12 * k))"
+  },
+  {
+   "scene": "hook",
+   "cue": "c02",
+   "offset_s": 2.08,
+   "kind": "start+",
+   "final_s": 3.555,
+   "frame": 107,
+   "source": "scenes.py:83",
+   "code": "a, dy = rise(now, T(\"c02\", 1.6 + 0.12 * k))"
+  },
+  {
+   "scene": "hook",
+   "cue": "c02",
+   "offset_s": 2.2,
+   "kind": "start+",
+   "final_s": 3.675,
+   "frame": 110,
+   "source": "scenes.py:83",
+   "code": "a, dy = rise(now, T(\"c02\", 1.6 + 0.12 * k))"
+  },
+  {
+   "scene": "hook",
+   "cue": "c02",
+   "offset_s": 2.3200000000000003,
+   "kind": "start+",
+   "final_s": 3.795,
+   "frame": 114,
+   "source": "scenes.py:83",
+   "code": "a, dy = rise(now, T(\"c02\", 1.6 + 0.12 * k))"
+  },
+  {
+   "scene": "hook",
+   "cue": "c03",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 5.46,
+   "frame": 164,
+   "source": "scenes.py:87",
+   "code": "a, dy = rise(now, T(\"c03\", 0.2))"
+  },
+  {
+   "scene": "hook",
+   "cue": "c03",
+   "offset_s": 1.8,
+   "kind": "start+",
+   "final_s": 7.06,
+   "frame": 212,
+   "source": "scenes.py:89",
+   "code": "a, dy = rise(now, T(\"c03\", 1.8))"
+  },
+  {
+   "scene": "rules",
+   "cue": "c04",
+   "offset_s": -0.25,
+   "kind": "start+",
+   "final_s": 9.175,
+   "frame": 275,
+   "source": "scenes.py:42",
+   "code": "a, dy = rise(now, T(cue, -0.25))"
+  },
+  {
+   "scene": "rules",
+   "cue": "c04",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 9.425,
+   "frame": 283,
+   "source": "scenes.py:44",
+   "code": "headline(cv, now, [(line1, T(cue, 0.0), WHITE), (line2, T(cue, 0.5), GREY)])"
+  },
+  {
+   "scene": "rules",
+   "cue": "c04",
+   "offset_s": 0.5,
+   "kind": "start+",
+   "final_s": 9.925,
+   "frame": 298,
+   "source": "scenes.py:44",
+   "code": "headline(cv, now, [(line1, T(cue, 0.0), WHITE), (line2, T(cue, 0.5), GREY)])"
+  },
+  {
+   "scene": "rules",
+   "cue": "c04",
+   "offset_s": 0.8,
+   "kind": "start+",
+   "final_s": 10.225,
+   "frame": 307,
+   "source": "scenes.py:100",
+   "code": "for j, (x0, title, col, t0) in enumerate(((L, \"FIXED BEFORE TESTING\", GREEN, T(\"c04\", 0.8)),"
+  },
+  {
+   "scene": "rules",
+   "cue": "c04",
+   "offset_s": 1.0,
+   "kind": "start+",
+   "final_s": 10.425,
+   "frame": 313,
+   "source": "scenes.py:127",
+   "code": "fade_in(now, T(\"c04\", 1.0), 0.4), GREY, 4.6, tracking=1.2)"
+  },
+  {
+   "scene": "rules",
+   "cue": "c05",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 12.46,
+   "frame": 374,
+   "source": "scenes.py:101",
+   "code": "(300.0, \"TWEAKED AFTER\", RED, T(\"c05\", 0.2)))):"
+  },
+  {
+   "scene": "rules",
+   "cue": "c05",
+   "offset_s": 2.4,
+   "kind": "start+",
+   "final_s": 14.66,
+   "frame": 440,
+   "source": "scenes.py:121",
+   "code": "a, dy = rise(now, T(\"c05\", 2.4))"
+  },
+  {
+   "scene": "rules",
+   "cue": "c05",
+   "offset_s": 2.8,
+   "kind": "start+",
+   "final_s": 15.06,
+   "frame": 452,
+   "source": "scenes.py:123",
+   "code": "if now >= T(\"c05\", 2.8):"
+  },
+  {
+   "scene": "rules",
+   "cue": "c05",
+   "offset_s": 2.8,
+   "kind": "start+",
+   "final_s": 15.06,
+   "frame": 452,
+   "source": "scenes.py:124",
+   "code": "g = ease_out(ramp(now, T(\"c05\", 2.8), 0.3))"
+  },
+  {
+   "scene": "rivals",
+   "cue": "c06",
+   "offset_s": -0.25,
+   "kind": "start+",
+   "final_s": 16.275,
+   "frame": 488,
+   "source": "scenes.py:42",
+   "code": "a, dy = rise(now, T(cue, -0.25))"
+  },
+  {
+   "scene": "rivals",
+   "cue": "c06",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 16.525,
+   "frame": 496,
+   "source": "scenes.py:44",
+   "code": "headline(cv, now, [(line1, T(cue, 0.0), WHITE), (line2, T(cue, 0.5), GREY)])"
+  },
+  {
+   "scene": "rivals",
+   "cue": "c06",
+   "offset_s": 0.5,
+   "kind": "start+",
+   "final_s": 17.025,
+   "frame": 511,
+   "source": "scenes.py:44",
+   "code": "headline(cv, now, [(line1, T(cue, 0.0), WHITE), (line2, T(cue, 0.5), GREY)])"
+  },
+  {
+   "scene": "rivals",
+   "cue": "c06",
+   "offset_s": 1.2,
+   "kind": "start+",
+   "final_s": 17.725,
+   "frame": 532,
+   "source": "scenes.py:136",
+   "code": "a, dy = rise(now, T(\"c06\", 1.2))"
+  },
+  {
+   "scene": "rivals",
+   "cue": "c06",
+   "offset_s": 1.6,
+   "kind": "start+",
+   "final_s": 18.125,
+   "frame": 544,
+   "source": "scenes.py:139",
+   "code": "bar_row(cv, now, 316, \"RANDOM GUESS\", \"e3_c_null_hi\", vmax, T(\"c06\", 1.6), BAR_FILL)"
+  },
+  {
+   "scene": "rivals",
+   "cue": "c07",
+   "offset_s": 0.4,
+   "kind": "start+",
+   "final_s": 20.81,
+   "frame": 624,
+   "source": "scenes.py:140",
+   "code": "bar_row(cv, now, 364, \"BEST IDEA (MOMENTUM)\", \"e3_c_mom_hi\", vmax, T(\"c07\", 0.4), BAR_FILL)"
+  },
+  {
+   "scene": "rivals",
+   "cue": "c07",
+   "offset_s": 1.4,
+   "kind": "start+",
+   "final_s": 21.81,
+   "frame": 654,
+   "source": "scenes.py:141",
+   "code": "bar_row(cv, now, 412, \"JUST BUY AND HOLD\", \"e3_c_bh_hi\", vmax, T(\"c07\", 1.4), GREEN)"
+  },
+  {
+   "scene": "rivals",
+   "cue": "c07",
+   "offset_s": 2.4,
+   "kind": "start+",
+   "final_s": 22.81,
+   "frame": 684,
+   "source": "scenes.py:142",
+   "code": "a, dy = rise(now, T(\"c07\", 2.4))"
+  },
+  {
+   "scene": "costs",
+   "cue": "c08",
+   "offset_s": -0.25,
+   "kind": "start+",
+   "final_s": 24.05,
+   "frame": 722,
+   "source": "scenes.py:42",
+   "code": "a, dy = rise(now, T(cue, -0.25))"
+  },
+  {
+   "scene": "costs",
+   "cue": "c08",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 24.3,
+   "frame": 729,
+   "source": "scenes.py:44",
+   "code": "headline(cv, now, [(line1, T(cue, 0.0), WHITE), (line2, T(cue, 0.5), GREY)])"
+  },
+  {
+   "scene": "costs",
+   "cue": "c08",
+   "offset_s": 0.5,
+   "kind": "start+",
+   "final_s": 24.8,
+   "frame": 744,
+   "source": "scenes.py:44",
+   "code": "headline(cv, now, [(line1, T(cue, 0.0), WHITE), (line2, T(cue, 0.5), GREY)])"
+  },
+  {
+   "scene": "costs",
+   "cue": "c08",
+   "offset_s": 1.2,
+   "kind": "start+",
+   "final_s": 25.5,
+   "frame": 765,
+   "source": "scenes.py:152",
+   "code": "a, dy = rise(now, T(\"c08\", 1.2))"
+  },
+  {
+   "scene": "costs",
+   "cue": "c09",
+   "offset_s": 0.4,
+   "kind": "start+",
+   "final_s": 27.995,
+   "frame": 840,
+   "source": "scenes.py:155",
+   "code": "bar_row(cv, now, 316, \"WE GUESSED\", \"e4_assumed\", vmax, T(\"c09\", 0.4), BAR_FILL)"
+  },
+  {
+   "scene": "costs",
+   "cue": "c09",
+   "offset_s": 2.6,
+   "kind": "start+",
+   "final_s": 30.195,
+   "frame": 906,
+   "source": "scenes.py:156",
+   "code": "bar_row(cv, now, 364, \"WE MEASURED\", \"e4_med\", vmax, T(\"c09\", 2.6), RED)"
+  },
+  {
+   "scene": "costs",
+   "cue": "c09",
+   "offset_s": 3.6,
+   "kind": "start+",
+   "final_s": 31.195,
+   "frame": 936,
+   "source": "scenes.py:157",
+   "code": "a, dy = rise(now, T(\"c09\", 3.6))"
+  },
+  {
+   "scene": "unseen",
+   "cue": "c10",
+   "offset_s": -0.25,
+   "kind": "start+",
+   "final_s": 32.335,
+   "frame": 970,
+   "source": "scenes.py:42",
+   "code": "a, dy = rise(now, T(cue, -0.25))"
+  },
+  {
+   "scene": "unseen",
+   "cue": "c10",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 32.585,
+   "frame": 978,
+   "source": "scenes.py:44",
+   "code": "headline(cv, now, [(line1, T(cue, 0.0), WHITE), (line2, T(cue, 0.5), GREY)])"
+  },
+  {
+   "scene": "unseen",
+   "cue": "c10",
+   "offset_s": 0.5,
+   "kind": "start+",
+   "final_s": 33.085,
+   "frame": 993,
+   "source": "scenes.py:44",
+   "code": "headline(cv, now, [(line1, T(cue, 0.0), WHITE), (line2, T(cue, 0.5), GREY)])"
+  },
+  {
+   "scene": "unseen",
+   "cue": "c11",
+   "offset_s": 0.6,
+   "kind": "start+",
+   "final_s": 36.355,
+   "frame": 1091,
+   "source": "scenes.py:171",
+   "code": "t0 = T(\"c11\", off)"
+  },
+  {
+   "scene": "unseen",
+   "cue": "c11",
+   "offset_s": 2.0,
+   "kind": "start+",
+   "final_s": 37.755,
+   "frame": 1133,
+   "source": "scenes.py:171",
+   "code": "t0 = T(\"c11\", off)"
+  },
+  {
+   "scene": "luck",
+   "cue": "c12",
+   "offset_s": -0.25,
+   "kind": "start+",
+   "final_s": 39.645,
+   "frame": 1189,
+   "source": "scenes.py:42",
+   "code": "a, dy = rise(now, T(cue, -0.25))"
+  },
+  {
+   "scene": "luck",
+   "cue": "c12",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 39.895,
+   "frame": 1197,
+   "source": "scenes.py:44",
+   "code": "headline(cv, now, [(line1, T(cue, 0.0), WHITE), (line2, T(cue, 0.5), GREY)])"
+  },
+  {
+   "scene": "luck",
+   "cue": "c12",
+   "offset_s": 0.5,
+   "kind": "start+",
+   "final_s": 40.395,
+   "frame": 1212,
+   "source": "scenes.py:44",
+   "code": "headline(cv, now, [(line1, T(cue, 0.0), WHITE), (line2, T(cue, 0.5), GREY)])"
+  },
+  {
+   "scene": "luck",
+   "cue": "c12",
+   "offset_s": 0.8,
+   "kind": "start+",
+   "final_s": 40.695,
+   "frame": 1221,
+   "source": "scenes.py:204",
+   "code": "k_shown = int(n * ease_in_out(ramp(now, T(\"c12\", 0.8), 2.4)))"
+  },
+  {
+   "scene": "luck",
+   "cue": "c12",
+   "offset_s": 1.0,
+   "kind": "start+",
+   "final_s": 40.895,
+   "frame": 1227,
+   "source": "scenes.py:212",
+   "code": "a, dy = rise(now, T(\"c12\", 1.0))"
+  },
+  {
+   "scene": "luck",
+   "cue": "c13",
+   "offset_s": 2.4,
+   "kind": "start+",
+   "final_s": 44.47,
+   "frame": 1334,
+   "source": "scenes.py:205",
+   "code": "dim = ease_in_out(ramp(now, T(\"c13\", 2.4), 0.9))"
+  },
+  {
+   "scene": "luck",
+   "cue": "c13",
+   "offset_s": 3.0,
+   "kind": "start+",
+   "final_s": 45.07,
+   "frame": 1352,
+   "source": "scenes.py:214",
+   "code": "a, dy = rise(now, T(\"c13\", 3.0))"
+  },
+  {
+   "scene": "tail",
+   "cue": "c14",
+   "offset_s": -0.25,
+   "kind": "start+",
+   "final_s": 47.38,
+   "frame": 1421,
+   "source": "scenes.py:42",
+   "code": "a, dy = rise(now, T(cue, -0.25))"
+  },
+  {
+   "scene": "tail",
+   "cue": "c14",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 47.63,
+   "frame": 1429,
+   "source": "scenes.py:44",
+   "code": "headline(cv, now, [(line1, T(cue, 0.0), WHITE), (line2, T(cue, 0.5), GREY)])"
+  },
+  {
+   "scene": "tail",
+   "cue": "c14",
+   "offset_s": 0.5,
+   "kind": "start+",
+   "final_s": 48.13,
+   "frame": 1444,
+   "source": "scenes.py:44",
+   "code": "headline(cv, now, [(line1, T(cue, 0.0), WHITE), (line2, T(cue, 0.5), GREY)])"
+  },
+  {
+   "scene": "tail",
+   "cue": "c14",
+   "offset_s": 1.0,
+   "kind": "start+",
+   "final_s": 48.63,
+   "frame": 1459,
+   "source": "scenes.py:231",
+   "code": "ag = fade_in(now, T(\"c14\", 1.0), 0.4)"
+  },
+  {
+   "scene": "tail",
+   "cue": "c15",
+   "offset_s": 0.5,
+   "kind": "start+",
+   "final_s": 50.83,
+   "frame": 1525,
+   "source": "scenes.py:241",
+   "code": "a1 = ag * (1 - ease_in_out(ramp(now, T(\"c15\", 0.5), 0.3)))"
+  },
+  {
+   "scene": "tail",
+   "cue": "c15",
+   "offset_s": 0.6,
+   "kind": "start+",
+   "final_s": 50.93,
+   "frame": 1528,
+   "source": "scenes.py:237",
+   "code": "s = ease_in_out(ramp(now, T(\"c15\", 0.6), 1.2))"
+  },
+  {
+   "scene": "tail",
+   "cue": "c15",
+   "offset_s": 1.9,
+   "kind": "start+",
+   "final_s": 52.23,
+   "frame": 1567,
+   "source": "scenes.py:243",
+   "code": "a2, dy = rise(now, T(\"c15\", 1.9))"
+  },
+  {
+   "scene": "tail",
+   "cue": "c15",
+   "offset_s": 2.5,
+   "kind": "start+",
+   "final_s": 52.83,
+   "frame": 1585,
+   "source": "scenes.py:245",
+   "code": "a3, dy = rise(now, T(\"c15\", 2.5))"
+  },
+  {
+   "scene": "bug",
+   "cue": "c16",
+   "offset_s": -0.25,
+   "kind": "start+",
+   "final_s": 53.965,
+   "frame": 1619,
+   "source": "scenes.py:42",
+   "code": "a, dy = rise(now, T(cue, -0.25))"
+  },
+  {
+   "scene": "bug",
+   "cue": "c16",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 54.215,
+   "frame": 1626,
+   "source": "scenes.py:44",
+   "code": "headline(cv, now, [(line1, T(cue, 0.0), WHITE), (line2, T(cue, 0.5), GREY)])"
+  },
+  {
+   "scene": "bug",
+   "cue": "c16",
+   "offset_s": 0.5,
+   "kind": "start+",
+   "final_s": 54.715,
+   "frame": 1641,
+   "source": "scenes.py:44",
+   "code": "headline(cv, now, [(line1, T(cue, 0.0), WHITE), (line2, T(cue, 0.5), GREY)])"
+  },
+  {
+   "scene": "bug",
+   "cue": "c17",
+   "offset_s": 0.5,
+   "kind": "start+",
+   "final_s": 57.98,
+   "frame": 1739,
+   "source": "scenes.py:255",
+   "code": "a, dy = rise(now, T(\"c17\", 0.5))"
+  },
+  {
+   "scene": "bug",
+   "cue": "c17",
+   "offset_s": 1.6,
+   "kind": "start+",
+   "final_s": 59.08,
+   "frame": 1772,
+   "source": "scenes.py:258",
+   "code": "a2, dy2 = rise(now, T(\"c17\", 1.6))"
+  },
+  {
+   "scene": "bug",
+   "cue": "c17",
+   "offset_s": 3.6,
+   "kind": "start+",
+   "final_s": 61.08,
+   "frame": 1832,
+   "source": "scenes.py:257",
+   "code": "cv.text(L, 380 + dy, E[\"bug_pct\"], \"xb\", big, GREEN if now < T(\"c17\", 3.6) else GREY, a)"
+  },
+  {
+   "scene": "bug",
+   "cue": "c17",
+   "offset_s": 3.6,
+   "kind": "start+",
+   "final_s": 61.08,
+   "frame": 1832,
+   "source": "scenes.py:260",
+   "code": "if now >= T(\"c17\", 3.6):"
+  },
+  {
+   "scene": "bug",
+   "cue": "c17",
+   "offset_s": 3.6,
+   "kind": "start+",
+   "final_s": 61.08,
+   "frame": 1832,
+   "source": "scenes.py:261",
+   "code": "g = ease_out(ramp(now, T(\"c17\", 3.6), 0.3))"
+  },
+  {
+   "scene": "bug",
+   "cue": "c17",
+   "offset_s": 3.7,
+   "kind": "start+",
+   "final_s": 61.18,
+   "frame": 1835,
+   "source": "scenes.py:263",
+   "code": "ch.ring(cv, L + 330, 330, now, T(\"c17\", 3.7), RED, 1.0, r=5.0)"
+  },
+  {
+   "scene": "bug",
+   "cue": "c17",
+   "offset_s": 3.7,
+   "kind": "start+",
+   "final_s": 61.18,
+   "frame": 1835,
+   "source": "scenes.py:264",
+   "code": "a3, dy3 = rise(now, T(\"c17\", 3.7))"
+  },
+  {
+   "scene": "bug",
+   "cue": "c18",
+   "offset_s": 0.3,
+   "kind": "start+",
+   "final_s": 63.895,
+   "frame": 1917,
+   "source": "scenes.py:267",
+   "code": "a, dy = rise(now, T(\"c18\", off))"
+  },
+  {
+   "scene": "bug",
+   "cue": "c18",
+   "offset_s": 1.2,
+   "kind": "start+",
+   "final_s": 64.795,
+   "frame": 1944,
+   "source": "scenes.py:267",
+   "code": "a, dy = rise(now, T(\"c18\", off))"
+  },
+  {
+   "scene": "verdict",
+   "cue": null,
+   "offset_s": 0.0,
+   "kind": "scene_in",
+   "final_s": 65.73,
+   "frame": 1972,
+   "source": "scenes.py:286",
+   "code": "t_in = T.scene_in(\"verdict\")"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c19",
+   "offset_s": -0.1,
+   "kind": "start+",
+   "final_s": 66.18,
+   "frame": 1985,
+   "source": "scenes.py:288",
+   "code": "headline(cv, now, [(\"OUR CLOSEST IDEA,\", T(\"c19\", -0.1), WHITE), (\"CHECKED.\", T(\"c19\", 0.5), GREY)])"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c19",
+   "offset_s": 0.3,
+   "kind": "start+",
+   "final_s": 66.58,
+   "frame": 1997,
+   "source": "scenes.py:289",
+   "code": "a, dy = rise(now, T(\"c19\", 0.3))"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c19",
+   "offset_s": 0.5,
+   "kind": "start+",
+   "final_s": 66.78,
+   "frame": 2003,
+   "source": "scenes.py:288",
+   "code": "headline(cv, now, [(\"OUR CLOSEST IDEA,\", T(\"c19\", -0.1), WHITE), (\"CHECKED.\", T(\"c19\", 0.5), GREY)])"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c19",
+   "offset_s": 0.8,
+   "kind": "start+",
+   "final_s": 67.08,
+   "frame": 2012,
+   "source": "scenes.py:292",
+   "code": "a, dy = rise(now, T(\"c19\", 0.8 + 0.35 * k))"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c19",
+   "offset_s": 1.15,
+   "kind": "start+",
+   "final_s": 67.43,
+   "frame": 2023,
+   "source": "scenes.py:292",
+   "code": "a, dy = rise(now, T(\"c19\", 0.8 + 0.35 * k))"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c19",
+   "offset_s": 1.5,
+   "kind": "start+",
+   "final_s": 67.78,
+   "frame": 2033,
+   "source": "scenes.py:292",
+   "code": "a, dy = rise(now, T(\"c19\", 0.8 + 0.35 * k))"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c19",
+   "offset_s": 1.8499999999999999,
+   "kind": "start+",
+   "final_s": 68.13,
+   "frame": 2044,
+   "source": "scenes.py:292",
+   "code": "a, dy = rise(now, T(\"c19\", 0.8 + 0.35 * k))"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c19",
+   "offset_s": 2.2,
+   "kind": "start+",
+   "final_s": 68.48,
+   "frame": 2054,
+   "source": "scenes.py:292",
+   "code": "a, dy = rise(now, T(\"c19\", 0.8 + 0.35 * k))"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c19",
+   "offset_s": 2.55,
+   "kind": "start+",
+   "final_s": 68.83,
+   "frame": 2065,
+   "source": "scenes.py:292",
+   "code": "a, dy = rise(now, T(\"c19\", 0.8 + 0.35 * k))"
+  },
+  {
+   "scene": "verdict",
+   "cue": "c20",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 70.18,
+   "frame": 2105,
+   "source": "scenes.py:297",
+   "code": "unequal(cv, now, \"PASSED SOME\", \"PROVEN\", T(\"c20\", 0.0), 470.0)"
+  },
+  {
+   "scene": "end",
+   "cue": "c21",
+   "offset_s": -0.55,
+   "kind": "start+",
+   "final_s": 73.445,
+   "frame": 2203,
+   "source": "scenes.py:305",
+   "code": "t0 = T(\"c21\", -0.55)"
+  }
+ ],
+ "captions": [
+  {
+   "cue": "c01",
+   "start_frame": 10,
+   "end_frame": 29,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Found an edge?"
+  },
+  {
+   "cue": "c02",
+   "start_frame": 44,
+   "end_frame": 144,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Most aren't real. Here's how to tell, in seven checks."
+  },
+  {
+   "cue": "c03",
+   "start_frame": 158,
+   "end_frame": 262,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Aurum has looked at **27** ideas. Not one is proven."
+  },
+  {
+   "cue": "c04",
+   "start_frame": 283,
+   "end_frame": 354,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "One: write your rules down before you test."
+  },
+  {
+   "cue": "c05",
+   "start_frame": 368,
+   "end_frame": 475,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Change them after seeing results, and you'll always find something."
+  },
+  {
+   "cue": "c06",
+   "start_frame": 496,
+   "end_frame": 599,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Two: beat a coin flip, and beat just buying and holding."
+  },
+  {
+   "cue": "c07",
+   "start_frame": 612,
+   "end_frame": 708,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "In our tests, simply holding beat every idea we tried."
+  },
+  {
+   "cue": "c08",
+   "start_frame": 729,
+   "end_frame": 814,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Three: measure your costs. Don't guess them."
+  },
+  {
+   "cue": "c09",
+   "start_frame": 828,
+   "end_frame": 957,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "We guessed **25¢** an ounce on gold. The real cost was **60¢**."
+  },
+  {
+   "cue": "c10",
+   "start_frame": 978,
+   "end_frame": 1059,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Four: test on data the idea has never seen."
+  },
+  {
+   "cue": "c11",
+   "start_frame": 1073,
+   "end_frame": 1176,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "One fix raised our score in one period, then cut it in the next."
+  },
+  {
+   "cue": "c12",
+   "start_frame": 1197,
+   "end_frame": 1249,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Five: check it isn't luck."
+  },
+  {
+   "cue": "c13",
+   "start_frame": 1262,
+   "end_frame": 1408,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Our best idea beat **992** of **1,000** coin-flip copies of itself."
+  },
+  {
+   "cue": "c14",
+   "start_frame": 1429,
+   "end_frame": 1496,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Six: take away your few best trades."
+  },
+  {
+   "cue": "c15",
+   "start_frame": 1510,
+   "end_frame": 1605,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Without its best **1%**, that same idea lost money."
+  },
+  {
+   "cue": "c16",
+   "start_frame": 1626,
+   "end_frame": 1711,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Seven: if it looks amazing, look for the bug."
+  },
+  {
+   "cue": "c17",
+   "start_frame": 1724,
+   "end_frame": 1894,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "One test made **+245%**, on prices with no trend at all. It was a bug."
+  },
+  {
+   "cue": "c18",
+   "start_frame": 1908,
+   "end_frame": 1967,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "And none of our **8** bugs ever showed an error."
+  },
+  {
+   "cue": "c19",
+   "start_frame": 1988,
+   "end_frame": 2092,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Our closest idea passed some of these checks, and failed others."
+  },
+  {
+   "cue": "c20",
+   "start_frame": 2105,
+   "end_frame": 2199,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "That's the point: whatever survives is worth a closer look."
+  },
+  {
+   "cue": "c21",
+   "start_frame": 2220,
+   "end_frame": 2305,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "The rule: try to prove yourself wrong, first."
+  }
+ ]
+}

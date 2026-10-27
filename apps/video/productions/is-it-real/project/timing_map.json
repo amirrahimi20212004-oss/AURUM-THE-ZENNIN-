@@ -1,0 +1,218 @@
+{
+ "fps": 30,
+ "duration_s": 77.835,
+ "frames": 2335,
+ "clock": "narration: each line starts `pause` seconds after the previous line ends",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "hook",
+   "pause_before_s": 0.33,
+   "start_s": 0.33,
+   "end_s": 0.975,
+   "start_frame": 10,
+   "end_frame": 29,
+   "caption": "Found an edge?"
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "pause_before_s": 0.5,
+   "start_s": 1.475,
+   "end_s": 4.81,
+   "start_frame": 44,
+   "end_frame": 144,
+   "caption": "Most aren't real. Here's how to tell, in seven checks."
+  },
+  {
+   "id": "c03",
+   "scene": "hook",
+   "pause_before_s": 0.45,
+   "start_s": 5.26,
+   "end_s": 8.725,
+   "start_frame": 158,
+   "end_frame": 262,
+   "caption": "Aurum has looked at **27** ideas. Not one is proven."
+  },
+  {
+   "id": "c04",
+   "scene": "rules",
+   "pause_before_s": 0.7,
+   "start_s": 9.425,
+   "end_s": 11.81,
+   "start_frame": 283,
+   "end_frame": 354,
+   "caption": "One: write your rules down before you test."
+  },
+  {
+   "id": "c05",
+   "scene": "rules",
+   "pause_before_s": 0.45,
+   "start_s": 12.26,
+   "end_s": 15.825,
+   "start_frame": 368,
+   "end_frame": 475,
+   "caption": "Change them after seeing results, and you'll always find something."
+  },
+  {
+   "id": "c06",
+   "scene": "rivals",
+   "pause_before_s": 0.7,
+   "start_s": 16.525,
+   "end_s": 19.96,
+   "start_frame": 496,
+   "end_frame": 599,
+   "caption": "Two: beat a coin flip, and beat just buying and holding."
+  },
+  {
+   "id": "c07",
+   "scene": "rivals",
+   "pause_before_s": 0.45,
+   "start_s": 20.41,
+   "end_s": 23.6,
+   "start_frame": 612,
+   "end_frame": 708,
+   "caption": "In our tests, simply holding beat every idea we tried."
+  },
+  {
+   "id": "c08",
+   "scene": "costs",
+   "pause_before_s": 0.7,
+   "start_s": 24.3,
+   "end_s": 27.145,
+   "start_frame": 729,
+   "end_frame": 814,
+   "caption": "Three: measure your costs. Don't guess them."
+  },
+  {
+   "id": "c09",
+   "scene": "costs",
+   "pause_before_s": 0.45,
+   "start_s": 27.595,
+   "end_s": 31.885,
+   "start_frame": 828,
+   "end_frame": 957,
+   "caption": "We guessed **25¢** an ounce on gold. The real cost was **60¢**."
+  },
+  {
+   "id": "c10",
+   "scene": "unseen",
+   "pause_before_s": 0.7,
+   "start_s": 32.585,
+   "end_s": 35.305,
+   "start_frame": 978,
+   "end_frame": 1059,
+   "caption": "Four: test on data the idea has never seen."
+  },
+  {
+   "id": "c11",
+   "scene": "unseen",
+   "pause_before_s": 0.45,
+   "start_s": 35.755,
+   "end_s": 39.195,
+   "start_frame": 1073,
+   "end_frame": 1176,
+   "caption": "One fix raised our score in one period, then cut it in the next."
+  },
+  {
+   "id": "c12",
+   "scene": "luck",
+   "pause_before_s": 0.7,
+   "start_s": 39.895,
+   "end_s": 41.62,
+   "start_frame": 1197,
+   "end_frame": 1249,
+   "caption": "Five: check it isn't luck."
+  },
+  {
+   "id": "c13",
+   "scene": "luck",
+   "pause_before_s": 0.45,
+   "start_s": 42.07,
+   "end_s": 46.93,
+   "start_frame": 1262,
+   "end_frame": 1408,
+   "caption": "Our best idea beat **992** of **1,000** coin-flip copies of itself."
+  },
+  {
+   "id": "c14",
+   "scene": "tail",
+   "pause_before_s": 0.7,
+   "start_s": 47.63,
+   "end_s": 49.88,
+   "start_frame": 1429,
+   "end_frame": 1496,
+   "caption": "Six: take away your few best trades."
+  },
+  {
+   "id": "c15",
+   "scene": "tail",
+   "pause_before_s": 0.45,
+   "start_s": 50.33,
+   "end_s": 53.515,
+   "start_frame": 1510,
+   "end_frame": 1605,
+   "caption": "Without its best **1%**, that same idea lost money."
+  },
+  {
+   "id": "c16",
+   "scene": "bug",
+   "pause_before_s": 0.7,
+   "start_s": 54.215,
+   "end_s": 57.03,
+   "start_frame": 1626,
+   "end_frame": 1711,
+   "caption": "Seven: if it looks amazing, look for the bug."
+  },
+  {
+   "id": "c17",
+   "scene": "bug",
+   "pause_before_s": 0.45,
+   "start_s": 57.48,
+   "end_s": 63.145,
+   "start_frame": 1724,
+   "end_frame": 1894,
+   "caption": "One test made **+245%**, on prices with no trend at all. It was a bug."
+  },
+  {
+   "id": "c18",
+   "scene": "bug",
+   "pause_before_s": 0.45,
+   "start_s": 63.595,
+   "end_s": 65.58,
+   "start_frame": 1908,
+   "end_frame": 1967,
+   "caption": "And none of our **8** bugs ever showed an error."
+  },
+  {
+   "id": "c19",
+   "scene": "verdict",
+   "pause_before_s": 0.7,
+   "start_s": 66.28,
+   "end_s": 69.73,
+   "start_frame": 1988,
+   "end_frame": 2092,
+   "caption": "Our closest idea passed some of these checks, and failed others."
+  },
+  {
+   "id": "c20",
+   "scene": "verdict",
+   "pause_before_s": 0.45,
+   "start_s": 70.18,
+   "end_s": 73.295,
+   "start_frame": 2105,
+   "end_frame": 2199,
+   "caption": "That's the point: whatever survives is worth a closer look."
+  },
+  {
+   "id": "c21",
+   "scene": "end",
+   "pause_before_s": 0.7,
+   "start_s": 73.995,
+   "end_s": 76.835,
+   "start_frame": 2220,
+   "end_frame": 2305,
+   "caption": "The rule: try to prove yourself wrong, first."
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "title": "Aurum Research 05: Found an Edge? How to Know if It's Real",
+ "voice": {
+  "engine": "festival",
+  "voice": "cmu_us_slt_arctic_hts",
+  "licence": "EST-2003 / BSD-3 (CMU ARCTIC; permits use for any purpose)",
+  "rate": 1.2
+ },
+ "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
+ "plain_language": "Style bible section 11. Every check is illustrated by one of Aurum's own results.",
+ "pauses": "Not set by hand: closest-edge/scripts/ce/voice.py rests at each punctuation mark.",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "hook",
+   "caption": "Found an edge?",
+   "visual": "Title: FOUND AN EDGE? / HOW TO KNOW IF IT'S REAL."
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "caption": "Most aren't real. Here's how to tell, in seven checks.",
+   "visual": "Seven empty check boxes line up."
+  },
+  {
+   "id": "c03",
+   "scene": "hook",
+   "caption": "Aurum has looked at **{e2_log_families}** ideas. Not one is proven.",
+   "speak": "Aurum has looked at {e2_log_families:speak} ideas. Not one is proven.",
+   "visual": "27 IDEAS · NONE PROVEN."
+  },
+  {
+   "id": "c04",
+   "scene": "rules",
+   "caption": "One: write your rules down before you test.",
+   "visual": "CHECK ONE · A rule card locks: FIXED BEFORE TESTING."
+  },
+  {
+   "id": "c05",
+   "scene": "rules",
+   "caption": "Change them after seeing results, and you'll always find something.",
+   "visual": "A second card keeps changing its rule lines: TWEAKED AFTER → ALWAYS FINDS SOMETHING, crossed out in red."
+  },
+  {
+   "id": "c06",
+   "scene": "rivals",
+   "caption": "Two: beat a coin flip, and beat just buying and holding.",
+   "visual": "CHECK TWO · three score bars: RANDOM GUESS, BEST IDEA, BUY & HOLD."
+  },
+  {
+   "id": "c07",
+   "scene": "rivals",
+   "caption": "In our tests, simply holding beat every idea we tried.",
+   "visual": "Bars: random 0.57, best idea 0.57, buy & hold 0.75 in green."
+  },
+  {
+   "id": "c08",
+   "scene": "costs",
+   "caption": "Three: measure your costs. Don't guess them.",
+   "visual": "CHECK THREE · cost bars."
+  },
+  {
+   "id": "c09",
+   "scene": "costs",
+   "caption": "We guessed **{e4_assumed}** an ounce on gold. The real cost was **{e4_med}**.",
+   "speak": "We guessed {e4_assumed:speak} an ounce on gold. The real cost was {e4_med:speak}.",
+   "visual": "WE GUESSED 25¢ · WE MEASURED 60¢ · 2.4×."
+  },
+  {
+   "id": "c10",
+   "scene": "unseen",
+   "caption": "Four: test on data the idea has never seen.",
+   "visual": "CHECK FOUR · two periods side by side."
+  },
+  {
+   "id": "c11",
+   "scene": "unseen",
+   "caption": "One fix raised our score in one period, then cut it in the next.",
+   "visual": "Period 1: 0.53 → 0.57 up in green; period 2: 0.49 → 0.36 down in red."
+  },
+  {
+   "id": "c12",
+   "scene": "luck",
+   "caption": "Five: check it isn't luck.",
+   "visual": "CHECK FIVE · 1,000 coin-flip copies as dots."
+  },
+  {
+   "id": "c13",
+   "scene": "luck",
+   "caption": "Our best idea beat **{e2_rand_beat}** of **{e2_rand_draws}** coin-flip copies of itself.",
+   "speak": "Our best idea beat {e2_rand_beat:speak} of {e2_rand_draws:speak} coin-flip copies of itself.",
+   "visual": "992 dots dim; 8 stay lit: BEAT 992 OF 1,000."
+  },
+  {
+   "id": "c14",
+   "scene": "tail",
+   "caption": "Six: take away your few best trades.",
+   "visual": "CHECK SIX · the average gauge."
+  },
+  {
+   "id": "c15",
+   "scene": "tail",
+   "caption": "Without its best **{e2_top1_pct}**, that same idea lost money.",
+   "speak": "Without its best {e2_top1_pct:speak}, that same idea lost money.",
+   "visual": "Average slides from $46 to −$2.50 per $1,000 risked."
+  },
+  {
+   "id": "c16",
+   "scene": "bug",
+   "caption": "Seven: if it looks amazing, look for the bug.",
+   "visual": "CHECK SEVEN · +245% stamps in."
+  },
+  {
+   "id": "c17",
+   "scene": "bug",
+   "caption": "One test made **{bug_pct}**, on prices with no trend at all. It was a bug.",
+   "speak": "One test made {bug_pct:speak}, on prices with no trend at all. It was a bug.",
+   "visual": "+245% ON PRICES WITH NO TREND · BUG."
+  },
+  {
+   "id": "c18",
+   "scene": "bug",
+   "caption": "And none of our **{bugs}** bugs ever showed an error.",
+   "speak": "And none of our {bugs:speak} bugs ever showed an error.",
+   "visual": "8 BUGS · NO ERROR MESSAGES."
+  },
+  {
+   "id": "c19",
+   "scene": "verdict",
+   "caption": "Our closest idea passed some of these checks, and failed others.",
+   "visual": "Scorecard for the opening-drift idea: rules fixed ✓, beat the coin ✓, unseen years ✓, costs measured ?, best trades removed ✗."
+  },
+  {
+   "id": "c20",
+   "scene": "verdict",
+   "caption": "That's the point: whatever survives is worth a closer look.",
+   "visual": "WHAT SURVIVES IS WORTH A CLOSER LOOK."
+  },
+  {
+   "id": "c21",
+   "scene": "end",
+   "caption": "The rule: try to prove yourself wrong, first.",
+   "visual": "Aurum end card."
+  }
+ ]
+}

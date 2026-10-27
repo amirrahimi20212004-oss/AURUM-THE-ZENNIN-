@@ -1,0 +1,383 @@
+{
+ "pins": {
+  "eager": {
+   "branch": "claude/eager-tesla-90orqs",
+   "commit": "db00d8cc47cb192cf2f742b93d3718bfaebe4394"
+  },
+  "aree": {
+   "branch": "claude/aurum-research-engine-yn3nnr",
+   "commit": "06ab549899f6432fb4a6a5fa012f9ef6913f9455"
+  },
+  "barar_zenin": {
+   "repo": "BARAR-ZENIN",
+   "commit": "e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b"
+  }
+ },
+ "claims": {
+  "e2_log_families": {
+   "label": "strategy families in Aurum's research log",
+   "value": 27,
+   "display": "27",
+   "speak": "twenty-seven",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@06ab549899f6432fb4a6a5fa012f9ef6913f9455:docs/evidence/aree/inventory.json#/rows"
+   ],
+   "derivation": "len(rows)",
+   "inputs": [
+    "e2_inventory_rows"
+   ],
+   "note": ""
+  },
+  "e2_rand_draws": {
+   "label": "random-direction draws",
+   "value": 1000,
+   "display": "1,000",
+   "speak": "one thousand",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:apps/core/scripts/research/p911/run.py#code:RAND_DRAWS"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "e2_rand_ge": {
+   "label": "random draws at least as good as the real directions",
+   "value": 8,
+   "display": "8",
+   "speak": "eight",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/repair_results.json#/hypotheses/H1_OPEN_DRIFT/random_direction/p",
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:apps/core/scripts/research/p911/run.py#code:RAND_DRAWS"
+   ],
+   "derivation": "p = (ge + 1) / (draws + 1)",
+   "inputs": [
+    "e2_rand_p",
+    "e2_rand_draws"
+   ],
+   "note": ""
+  },
+  "e2_top1_pct": {
+   "label": "top share removed",
+   "value": 1,
+   "display": "1%",
+   "speak": "one percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/repair_results.json#/hypotheses/H1_OPEN_DRIFT/disc_val/describe_base/mean_ex_top1pct"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "e2_top1_n": {
+   "label": "trades in the top 1%",
+   "value": 29,
+   "display": "29",
+   "speak": "twenty-nine",
+   "unit": "",
+   "refs": [],
+   "derivation": "n // 100 (stats.describe)",
+   "inputs": [
+    "e2_dv_n"
+   ],
+   "note": ""
+  },
+  "e2_usd_base": {
+   "label": "disc+val, base costs, per trade risking $1,000",
+   "value": 46.28737871391278,
+   "display": "$46",
+   "speak": "forty-six dollars",
+   "unit": "dollars per trade, $1,000 risked",
+   "refs": [],
+   "derivation": "dv_base × stake_usd",
+   "inputs": [
+    "e2_dv_base",
+    "e2_stake_usd"
+   ],
+   "note": ""
+  },
+  "e2_usd_ex_top1": {
+   "label": "disc+val mean without the top 1% of trades, per trade risking $1,000",
+   "value": -2.499486754645887,
+   "display": "−$2.50",
+   "speak": "minus two dollars fifty",
+   "unit": "dollars per trade, $1,000 risked",
+   "refs": [],
+   "derivation": "ex_top1 × stake_usd",
+   "inputs": [
+    "e2_ex_top1",
+    "e2_stake_usd"
+   ],
+   "note": ""
+  },
+  "e2_usd_ho": {
+   "label": "holdout 2023-26, base, per trade risking $1,000",
+   "value": 59.867668758698294,
+   "display": "$60",
+   "speak": "sixty dollars",
+   "unit": "dollars per trade, $1,000 risked",
+   "refs": [],
+   "derivation": "ho_base × stake_usd",
+   "inputs": [
+    "e2_ho_base",
+    "e2_stake_usd"
+   ],
+   "note": ""
+  },
+  "e2_years_needed": {
+   "label": "years of data for 80% power at the repaired estimate",
+   "value": 15,
+   "display": "15",
+   "speak": "fifteen",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/07-evidence-gate-and-next-step.md#L52"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": "P912: the repaired estimate is 'likely inflated by selection'"
+  },
+  "e2_stake_usd": {
+   "label": "illustrative risk per trade: 1R, the loss at the stop, as $1,000",
+   "value": 1000,
+   "display": "$1,000",
+   "speak": "a thousand dollars",
+   "unit": "dollars at risk per trade",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:apps/core/scripts/research/p911/sim.py#L19"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": "a presentation unit chosen for the video, not a recommendation; results scale with it"
+  },
+  "e2_rule_open_12h": {
+   "label": "opening time, 12-hour clock",
+   "value": "9:30",
+   "display": "9:30",
+   "speak": "nine thirty",
+   "unit": "",
+   "refs": [],
+   "derivation": "rule_open without the leading zero",
+   "inputs": [
+    "e2_rule_open"
+   ],
+   "note": ""
+  },
+  "e3_c_null_hi": {
+   "label": "crypto Sharpe, random-walk (null), at 20 bp",
+   "value": 0.566,
+   "display": "0.57",
+   "speak": "zero point five seven",
+   "unit": "Sharpe ratio (return per unit of volatility)",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L22"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "e3_c_mom_hi": {
+   "label": "crypto Sharpe, ts-momentum, at 20 bp",
+   "value": 0.568,
+   "display": "0.57",
+   "speak": "zero point five seven",
+   "unit": "Sharpe ratio (return per unit of volatility)",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L24"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "e3_c_bh_hi": {
+   "label": "crypto Sharpe, buy & hold, at 20 bp",
+   "value": 0.748,
+   "display": "0.75",
+   "speak": "zero point seven five",
+   "unit": "Sharpe ratio (return per unit of volatility)",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L25"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "e3_w1_s_none": {
+   "label": "Sharpe without volatility targeting, 2019–2022",
+   "value": 0.525,
+   "display": "0.53",
+   "speak": "zero point five three",
+   "unit": "Sharpe ratio",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L56"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "e3_w1_s_vt": {
+   "label": "Sharpe with volatility targeting (EWMA), 2019–2022",
+   "value": 0.565,
+   "display": "0.57",
+   "speak": "zero point five seven",
+   "unit": "Sharpe ratio",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L56"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "e3_w2_s_none": {
+   "label": "Sharpe without volatility targeting, 2022–2026",
+   "value": 0.492,
+   "display": "0.49",
+   "speak": "zero point four nine",
+   "unit": "Sharpe ratio",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L57"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "e3_w2_s_vt": {
+   "label": "Sharpe with volatility targeting (EWMA), 2022–2026",
+   "value": 0.355,
+   "display": "0.36",
+   "speak": "zero point three six",
+   "unit": "Sharpe ratio",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L57"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "e3_w1_years": {
+   "label": "window 1",
+   "value": "2019–2022",
+   "display": "2019–2022",
+   "speak": "twenty nineteen to twenty twenty-two",
+   "unit": "",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L56",
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L51"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "e3_w2_years": {
+   "label": "window 2",
+   "value": "2022–2026",
+   "display": "2022–2026",
+   "speak": "twenty twenty-two to twenty twenty-six",
+   "unit": "",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L57",
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L51"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "e4_assumed": {
+   "label": "the spread Aurum's cost model had assumed",
+   "value": 0.25,
+   "display": "25¢",
+   "speak": "twenty-five cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/README.md#L29"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "e4_med": {
+   "label": "median spread, whole sample",
+   "value": 0.6,
+   "display": "60¢",
+   "speak": "sixty cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L11"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "e4_ratio": {
+   "label": "measured median over the assumed spread",
+   "value": 2.4,
+   "display": "2.4×",
+   "speak": "two point four times",
+   "unit": "",
+   "refs": [],
+   "derivation": "med / assumed",
+   "inputs": [
+    "e4_med",
+    "e4_assumed"
+   ],
+   "note": ""
+  },
+  "e2_rand_beat": {
+   "label": "random-direction versions the real directions beat",
+   "value": 992,
+   "display": "992",
+   "speak": "nine hundred and ninety-two",
+   "unit": "",
+   "refs": [],
+   "derivation": "rand_draws - rand_ge",
+   "inputs": [
+    "e2_rand_draws",
+    "e2_rand_ge"
+   ],
+   "note": ""
+  },
+  "bugs": {
+   "label": "bugs in BARAR-ZENIN's table of bugs found by real data",
+   "value": 8,
+   "display": "8",
+   "speak": "eight",
+   "unit": "",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L97-L106"
+   ],
+   "derivation": "rows of the 'Bugs found by real data' table",
+   "inputs": [],
+   "note": ""
+  },
+  "bug_pct": {
+   "label": "the return a margin-equity bug produced on a drift-free synthetic series",
+   "value": 245,
+   "display": "+245%",
+   "speak": "plus two hundred and forty-five percent",
+   "unit": "%",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L103"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "bugs_silent": {
+   "label": "none of the bugs raised an error",
+   "value": "**Pattern:** none of these threw an exception. They produced plausible",
+   "display": "NO ERROR MESSAGES",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L108"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  }
+ },
+ "series": {}
+}

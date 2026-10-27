@@ -1,0 +1,17 @@
+{
+ "out": "preview/AURUM_RESEARCH_05_IS_IT_REAL_1080p_preview.mp4",
+ "resolution": "1080x1920",
+ "frames": 2335,
+ "frame_digest_sha256": "53cc08e73340a857715ed1037023f3e9fbc47dd0fe247dbd31654516044913a5",
+ "encoder": {
+  "codec": "libx264",
+  "profile": "high",
+  "level": "5.1",
+  "crf": 6,
+  "preset": "veryslow",
+  "x264_params": "aq-mode=3:vbv-maxrate=240000:vbv-bufsize=240000",
+  "pix_fmt": "yuv420p",
+  "colour": "BT.709 matrix, limited range, tagged BT.709",
+  "audio": "aac 320k 48 kHz"
+ }
+}
