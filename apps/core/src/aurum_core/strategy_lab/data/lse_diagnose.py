@@ -1,5 +1,11 @@
 """London Strategic Edge credential and endpoint diagnosis (directive §12).
 
+**Superseded for the current API (2026-10-27):** this probes the retired
+`/vault` generation on `api.londonstrategicedge.com`, which now answers 410.
+LSE Data 3.0 lives at `https://download.londonstrategicedge.com/v3`; use
+`apps/core/scripts/lse_v3_sync.py diagnose` (docs/86 §0). Kept because it
+still answers the env-vs-config key-precedence question for `lse-data` 0.x.
+
 Run on the machine that holds the key:
 
     python -m aurum_core.strategy_lab lse-diagnose

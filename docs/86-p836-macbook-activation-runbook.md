@@ -34,6 +34,45 @@ Facts this runbook relies on (read from the code, not assumed):
 
 ---
 
+## 0. Preferred route — Aurum fetches directly from LSE Data 3.0
+
+LSE retired the `/vault` API (410). The current one is
+`https://download.londonstrategicedge.com/v3` with the key in an
+`X-API-Key` header (ADR-0069). When this works, it replaces steps 3–6
+(no Postgres, no manual export). Do steps 1–2 first, then:
+
+```bash
+cd "$AURUM/apps/core"
+read -rs AURUM_MARKETDATA_LSE_API_KEY && export AURUM_MARKETDATA_LSE_API_KEY   # paste the key; it is not echoed or saved
+.venv/bin/python scripts/lse_v3_sync.py diagnose --out ~/Aurum-Research/evidence/lse_diagnose.json
+```
+
+Expect `"verdict": "CONNECTED: ..."`, a `usage` block (your plan, markets,
+history depth, weekly allowance) and `instrument_candidates` listing gold
+(e.g. `{"market": "commodities", "symbol": "XAU_USD", ...}`; the real code
+comes from this output, never from this page) and any NQ/ES contracts.
+If the verdict is `BLOCKED at <code>`, the line names the fix
+(`key-unknown` → create a new key on the LSE Data page; `plan-ended` →
+renew; `plan-required` → that market is a paid feed — an owner decision).
+
+Then download, build and audit the datasets (gold, 5m and 1m, from 2022):
+
+```bash
+.venv/bin/python scripts/lse_v3_sync.py sync --market <MARKET from diagnose> --symbol <SYMBOL from diagnose> \
+  --instrument "XAU/USD" --timeframe 5m --timeframe 1m --start 2022-01-01 \
+  --licence "LSE Data terms (owner account)" --data-dir ~/Aurum-Research/data \
+  --summary-out ~/Aurum-Research/evidence/lse_sync_summary.json
+```
+
+Expect per timeframe: an estimate line (rows, MiB), one line per year with
+its SHA-256, then a JSON summary (`bars`, `first`, `last`, `quality`,
+`warnings`, `normalisation`). Files: `~/Aurum-Research/data/xauusd_5m_lse_<first>_<last>.csv`
+(+ `.manifest.json`) and raw vendor files under `data/lse_raw/`. Then
+continue at step 7 (audit — `sync` already ran it; step 7 prints the
+details), and in step 10 point `"file"` at the new `xauusd_5m_lse_…csv`.
+The free plan allows 12.5 GiB a week; `--max-gib` (default 4) stops a
+larger download before it starts.
+
 ## 1. Find the repository and get the P836 code
 
 ```bash
