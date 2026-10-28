@@ -1,0 +1,143 @@
+{
+ "title": "Aurum Research 08: Our Best Idea Failed. Here's Why That's Good News",
+ "voice": {
+  "engine": "festival",
+  "voice": "cmu_us_slt_arctic_hts",
+  "licence": "EST-2003 / BSD-3 (CMU ARCTIC; permits use for any purpose)",
+  "rate": 1.2
+ },
+ "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
+ "plain_language": "Style bible section 11: Sharpe is 'scored'; the null is 'a random guesser'; the open experiment is said to be not yet run.",
+ "pauses": "Not set by hand: closest-edge/scripts/ce/voice.py rests at each punctuation mark.",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "hook",
+   "caption": "Our best trading idea failed.",
+   "visual": "Title: OUR BEST IDEA FAILED."
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "caption": "And that's good news. Here's why.",
+   "visual": "GOOD NEWS? builds in green."
+  },
+  {
+   "id": "c03",
+   "scene": "idea",
+   "caption": "The idea is called carry.",
+   "visual": "CARRY: hold the currency that pays more interest."
+  },
+  {
+   "id": "c04",
+   "scene": "idea",
+   "caption": "Hold the currency that pays more interest. Pocket the difference.",
+   "visual": "Two coins: high rate vs low rate; the gap flows."
+  },
+  {
+   "id": "c05",
+   "scene": "idea",
+   "caption": "We tested it on **{fx_years}**, after costs.",
+   "speak": "We tested it on {fx_years:speak}, after costs.",
+   "visual": "{fx_years}, 20 bp costs."
+  },
+  {
+   "id": "c06",
+   "scene": "idea",
+   "caption": "Simply holding scored **{f_bh_hi}**. Carry scored **{f_carry_hi}**.",
+   "speak": "Simply holding scored {f_bh_hi:speak}. Carry scored {f_carry_hi:speak}.",
+   "visual": "Score bars: hold vs carry vs random."
+  },
+  {
+   "id": "c07",
+   "scene": "idea",
+   "caption": "It barely beat a random guesser, by **{carry_edge}**.",
+   "speak": "It barely beat a random guesser, by {carry_edge:speak}.",
+   "visual": "Random-guess bar; tiny gap labelled +0.046."
+  },
+  {
+   "id": "c08",
+   "scene": "clue1",
+   "caption": "But it didn't fail at random. Clue one:",
+   "visual": "CLUE ONE."
+  },
+  {
+   "id": "c09",
+   "scene": "clue1",
+   "caption": "all **{n_pairs}** currency pairs were priced against the dollar.",
+   "speak": "all {n_pairs:speak} currency pairs were priced against the dollar.",
+   "visual": "Six pairs, each wired to USD."
+  },
+  {
+   "id": "c10",
+   "scene": "clue1",
+   "caption": "So every bet pointed the same way. One bet, not **{n_pairs}**.",
+   "speak": "So every bet pointed the same way. One bet, not {n_pairs:speak}.",
+   "visual": "All arrows swing to one direction."
+  },
+  {
+   "id": "c11",
+   "scene": "clue2",
+   "caption": "Clue two: real carry funds hold **{real_books}** pairs.",
+   "speak": "Clue two: real carry funds hold {real_books:speak} pairs.",
+   "visual": "CLUE TWO. 6 vs 20+."
+  },
+  {
+   "id": "c12",
+   "scene": "clue2",
+   "caption": "Because the signal is tiny: rate gaps of **{diff_range}** a year,",
+   "speak": "Because the signal is tiny: rate gaps of {diff_range:speak} a year,",
+   "visual": "Small green bar: 0–2.5%."
+  },
+  {
+   "id": "c13",
+   "scene": "clue2",
+   "caption": "against price swings of **{vol_range}**.",
+   "speak": "against price swings of {vol_range:speak}.",
+   "visual": "Big red band: 8–10%."
+  },
+  {
+   "id": "c14",
+   "scene": "clue2",
+   "caption": "Only many pairs together can lift it above the noise.",
+   "visual": "Many small bars stack up."
+  },
+  {
+   "id": "c15",
+   "scene": "fix",
+   "caption": "Both clues point to the same fix.",
+   "visual": "THE FIX."
+  },
+  {
+   "id": "c16",
+   "scene": "fix",
+   "caption": "Next test: **{next_pairs}** pairs, including ones without the dollar.",
+   "speak": "Next test: {next_pairs:speak} pairs, including ones without the dollar.",
+   "visual": "24 pairs, crosses lit. NOT YET RUN."
+  },
+  {
+   "id": "c17",
+   "scene": "fix",
+   "caption": "If rates still sit close together, carry has nothing to trade.",
+   "visual": "Decision gauge: spread small → stop; wide → test."
+  },
+  {
+   "id": "c18",
+   "scene": "verdict",
+   "caption": "Either way, we learn something real.",
+   "visual": "EITHER WAY, WE LEARN."
+  },
+  {
+   "id": "c19",
+   "scene": "verdict",
+   "caption": "The hope: a failure you can explain is a map, not a dead end.",
+   "visual": "A FAILURE YOU CAN EXPLAIN IS A MAP."
+  },
+  {
+   "id": "c20",
+   "scene": "end",
+   "caption": "Aurum research. Ask why it failed.",
+   "visual": "End card."
+  }
+ ]
+}

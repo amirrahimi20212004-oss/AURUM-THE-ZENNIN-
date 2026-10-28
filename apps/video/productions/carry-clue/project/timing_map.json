@@ -1,0 +1,208 @@
+{
+ "fps": 30,
+ "duration_s": 69.225,
+ "frames": 2077,
+ "clock": "narration: each line starts `pause` seconds after the previous line ends",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "hook",
+   "pause_before_s": 0.33,
+   "start_s": 0.33,
+   "end_s": 1.8,
+   "start_frame": 10,
+   "end_frame": 54,
+   "caption": "Our best trading idea failed."
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "pause_before_s": 0.45,
+   "start_s": 2.25,
+   "end_s": 4.185,
+   "start_frame": 68,
+   "end_frame": 126,
+   "caption": "And that's good news. Here's why."
+  },
+  {
+   "id": "c03",
+   "scene": "idea",
+   "pause_before_s": 0.7,
+   "start_s": 4.885,
+   "end_s": 6.11,
+   "start_frame": 147,
+   "end_frame": 183,
+   "caption": "The idea is called carry."
+  },
+  {
+   "id": "c04",
+   "scene": "idea",
+   "pause_before_s": 0.45,
+   "start_s": 6.56,
+   "end_s": 10.1,
+   "start_frame": 197,
+   "end_frame": 303,
+   "caption": "Hold the currency that pays more interest. Pocket the difference."
+  },
+  {
+   "id": "c05",
+   "scene": "idea",
+   "pause_before_s": 0.45,
+   "start_s": 10.55,
+   "end_s": 14.465,
+   "start_frame": 316,
+   "end_frame": 434,
+   "caption": "We tested it on **2015–2026**, after costs."
+  },
+  {
+   "id": "c06",
+   "scene": "idea",
+   "pause_before_s": 0.45,
+   "start_s": 14.915,
+   "end_s": 20.275,
+   "start_frame": 447,
+   "end_frame": 608,
+   "caption": "Simply holding scored **−0.25**. Carry scored **−0.39**."
+  },
+  {
+   "id": "c07",
+   "scene": "idea",
+   "pause_before_s": 0.45,
+   "start_s": 20.725,
+   "end_s": 24.02,
+   "start_frame": 622,
+   "end_frame": 721,
+   "caption": "It barely beat a random guesser, by **+0.046**."
+  },
+  {
+   "id": "c08",
+   "scene": "clue1",
+   "pause_before_s": 0.7,
+   "start_s": 24.72,
+   "end_s": 27.13,
+   "start_frame": 742,
+   "end_frame": 814,
+   "caption": "But it didn't fail at random. Clue one:"
+  },
+  {
+   "id": "c09",
+   "scene": "clue1",
+   "pause_before_s": 0.32,
+   "start_s": 27.45,
+   "end_s": 30.255,
+   "start_frame": 824,
+   "end_frame": 908,
+   "caption": "all **6** currency pairs were priced against the dollar."
+  },
+  {
+   "id": "c10",
+   "scene": "clue1",
+   "pause_before_s": 0.45,
+   "start_s": 30.705,
+   "end_s": 34.3,
+   "start_frame": 921,
+   "end_frame": 1029,
+   "caption": "So every bet pointed the same way. One bet, not **6**."
+  },
+  {
+   "id": "c11",
+   "scene": "clue2",
+   "pause_before_s": 0.7,
+   "start_s": 35.0,
+   "end_s": 38.25,
+   "start_frame": 1050,
+   "end_frame": 1148,
+   "caption": "Clue two: real carry funds hold **20+** pairs."
+  },
+  {
+   "id": "c12",
+   "scene": "clue2",
+   "pause_before_s": 0.45,
+   "start_s": 38.7,
+   "end_s": 43.125,
+   "start_frame": 1161,
+   "end_frame": 1294,
+   "caption": "Because the signal is tiny: rate gaps of **0–2.5%** a year,"
+  },
+  {
+   "id": "c13",
+   "scene": "clue2",
+   "pause_before_s": 0.22,
+   "start_s": 43.345,
+   "end_s": 45.535,
+   "start_frame": 1300,
+   "end_frame": 1366,
+   "caption": "against price swings of **8–10%**."
+  },
+  {
+   "id": "c14",
+   "scene": "clue2",
+   "pause_before_s": 0.45,
+   "start_s": 45.985,
+   "end_s": 48.625,
+   "start_frame": 1380,
+   "end_frame": 1459,
+   "caption": "Only many pairs together can lift it above the noise."
+  },
+  {
+   "id": "c15",
+   "scene": "fix",
+   "pause_before_s": 0.7,
+   "start_s": 49.325,
+   "end_s": 51.02,
+   "start_frame": 1480,
+   "end_frame": 1531,
+   "caption": "Both clues point to the same fix."
+  },
+  {
+   "id": "c16",
+   "scene": "fix",
+   "pause_before_s": 0.45,
+   "start_s": 51.47,
+   "end_s": 55.175,
+   "start_frame": 1544,
+   "end_frame": 1655,
+   "caption": "Next test: **24** pairs, including ones without the dollar."
+  },
+  {
+   "id": "c17",
+   "scene": "fix",
+   "pause_before_s": 0.45,
+   "start_s": 55.625,
+   "end_s": 58.845,
+   "start_frame": 1669,
+   "end_frame": 1765,
+   "caption": "If rates still sit close together, carry has nothing to trade."
+  },
+  {
+   "id": "c18",
+   "scene": "verdict",
+   "pause_before_s": 0.7,
+   "start_s": 59.545,
+   "end_s": 61.565,
+   "start_frame": 1786,
+   "end_frame": 1847,
+   "caption": "Either way, we learn something real."
+  },
+  {
+   "id": "c19",
+   "scene": "verdict",
+   "pause_before_s": 0.45,
+   "start_s": 62.015,
+   "end_s": 65.295,
+   "start_frame": 1860,
+   "end_frame": 1959,
+   "caption": "The hope: a failure you can explain is a map, not a dead end."
+  },
+  {
+   "id": "c20",
+   "scene": "end",
+   "pause_before_s": 0.7,
+   "start_s": 65.995,
+   "end_s": 68.225,
+   "start_frame": 1980,
+   "end_frame": 2047,
+   "caption": "Aurum research. Ask why it failed."
+  }
+ ]
+}

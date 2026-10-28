@@ -1,0 +1,141 @@
+{
+ "pins": {
+  "barar_zenin": {
+   "repo": "BARAR-ZENIN",
+   "commit": "e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b"
+  }
+ },
+ "claims": {
+  "fx_years": {
+   "label": "FX period",
+   "value": "2015–2026",
+   "display": "2015–2026",
+   "speak": "twenty fifteen to twenty twenty-six",
+   "unit": "",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L27"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "f_null_hi": {
+   "label": "FX Sharpe, random-walk (null), at 20 bp",
+   "value": -0.435,
+   "display": "−0.44",
+   "speak": "minus zero point four four",
+   "unit": "Sharpe ratio",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L31"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "f_carry_hi": {
+   "label": "FX Sharpe, carry, at 20 bp",
+   "value": -0.388,
+   "display": "−0.39",
+   "speak": "minus zero point three nine",
+   "unit": "Sharpe ratio",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L34"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "f_bh_hi": {
+   "label": "FX Sharpe, buy & hold, at 20 bp",
+   "value": -0.248,
+   "display": "−0.25",
+   "speak": "minus zero point two five",
+   "unit": "Sharpe ratio",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L35"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "carry_edge": {
+   "label": "carry's edge over the random-walk null, FX, 20 bp",
+   "value": 0.046,
+   "display": "+0.046",
+   "speak": "zero point zero four six",
+   "unit": "Sharpe",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L34"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "n_pairs": {
+   "label": "FX pairs in the carry test, all quoted against USD",
+   "value": 6,
+   "display": "6",
+   "speak": "six",
+   "unit": "",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L76"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "real_books": {
+   "label": "instruments a real carry book runs",
+   "value": 20,
+   "display": "20+",
+   "speak": "twenty or more",
+   "unit": "",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L79"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "diff_range": {
+   "label": "interest-rate differentials, annualised",
+   "value": "0–2.5%",
+   "display": "0–2.5%",
+   "speak": "zero to two point five percent",
+   "unit": "",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L82"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "vol_range": {
+   "label": "FX volatility, annualised",
+   "value": "8–10%",
+   "display": "8–10%",
+   "speak": "eight to ten percent",
+   "unit": "",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L83"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "next_pairs": {
+   "label": "pairs in the open (not yet run) carry experiment, crosses included",
+   "value": 24,
+   "display": "24",
+   "speak": "twenty-four",
+   "unit": "",
+   "refs": [
+    "git+BARAR-ZENIN@e6dded9dd3cd1d7c5a5b2a855aa38317a0bf295b:research-notes/findings.md#L86"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  }
+ },
+ "series": {}
+}

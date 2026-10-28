@@ -1,0 +1,163 @@
+{
+ "title": "Aurum Research 08: Our Best Idea Failed. Here's Why That's Good News",
+ "voice": {
+  "engine": "festival",
+  "voice": "cmu_us_slt_arctic_hts",
+  "licence": "EST-2003 / BSD-3 (CMU ARCTIC; permits use for any purpose)",
+  "rate": 1.2
+ },
+ "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
+ "plain_language": "Style bible section 11: Sharpe is 'scored'; the null is 'a random guesser'; the open experiment is said to be not yet run.",
+ "pauses": "Not set by hand: closest-edge/scripts/ce/voice.py rests at each punctuation mark.",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "hook",
+   "caption": "Our best trading idea failed.",
+   "visual": "Title: OUR BEST IDEA FAILED.",
+   "caption_template": "Our best trading idea failed."
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "caption": "And that's good news. Here's why.",
+   "visual": "GOOD NEWS? builds in green.",
+   "caption_template": "And that's good news. Here's why."
+  },
+  {
+   "id": "c03",
+   "scene": "idea",
+   "caption": "The idea is called carry.",
+   "visual": "CARRY: hold the currency that pays more interest.",
+   "caption_template": "The idea is called carry."
+  },
+  {
+   "id": "c04",
+   "scene": "idea",
+   "caption": "Hold the currency that pays more interest. Pocket the difference.",
+   "visual": "Two coins: high rate vs low rate; the gap flows.",
+   "caption_template": "Hold the currency that pays more interest. Pocket the difference."
+  },
+  {
+   "id": "c05",
+   "scene": "idea",
+   "caption": "We tested it on **2015–2026**, after costs.",
+   "speak": "We tested it on twenty fifteen to twenty twenty-six, after costs.",
+   "visual": "{fx_years}, 20 bp costs.",
+   "caption_template": "We tested it on **{fx_years}**, after costs."
+  },
+  {
+   "id": "c06",
+   "scene": "idea",
+   "caption": "Simply holding scored **−0.25**. Carry scored **−0.39**.",
+   "speak": "Simply holding scored minus zero point two five. Carry scored minus zero point three nine.",
+   "visual": "Score bars: hold vs carry vs random.",
+   "caption_template": "Simply holding scored **{f_bh_hi}**. Carry scored **{f_carry_hi}**."
+  },
+  {
+   "id": "c07",
+   "scene": "idea",
+   "caption": "It barely beat a random guesser, by **+0.046**.",
+   "speak": "It barely beat a random guesser, by zero point zero four six.",
+   "visual": "Random-guess bar; tiny gap labelled +0.046.",
+   "caption_template": "It barely beat a random guesser, by **{carry_edge}**."
+  },
+  {
+   "id": "c08",
+   "scene": "clue1",
+   "caption": "But it didn't fail at random. Clue one:",
+   "visual": "CLUE ONE.",
+   "caption_template": "But it didn't fail at random. Clue one:"
+  },
+  {
+   "id": "c09",
+   "scene": "clue1",
+   "caption": "all **6** currency pairs were priced against the dollar.",
+   "speak": "all six currency pairs were priced against the dollar.",
+   "visual": "Six pairs, each wired to USD.",
+   "caption_template": "all **{n_pairs}** currency pairs were priced against the dollar."
+  },
+  {
+   "id": "c10",
+   "scene": "clue1",
+   "caption": "So every bet pointed the same way. One bet, not **6**.",
+   "speak": "So every bet pointed the same way. One bet, not six.",
+   "visual": "All arrows swing to one direction.",
+   "caption_template": "So every bet pointed the same way. One bet, not **{n_pairs}**."
+  },
+  {
+   "id": "c11",
+   "scene": "clue2",
+   "caption": "Clue two: real carry funds hold **20+** pairs.",
+   "speak": "Clue two: real carry funds hold twenty or more pairs.",
+   "visual": "CLUE TWO. 6 vs 20+.",
+   "caption_template": "Clue two: real carry funds hold **{real_books}** pairs."
+  },
+  {
+   "id": "c12",
+   "scene": "clue2",
+   "caption": "Because the signal is tiny: rate gaps of **0–2.5%** a year,",
+   "speak": "Because the signal is tiny: rate gaps of zero to two point five percent a year,",
+   "visual": "Small green bar: 0–2.5%.",
+   "caption_template": "Because the signal is tiny: rate gaps of **{diff_range}** a year,"
+  },
+  {
+   "id": "c13",
+   "scene": "clue2",
+   "caption": "against price swings of **8–10%**.",
+   "speak": "against price swings of eight to ten percent.",
+   "visual": "Big red band: 8–10%.",
+   "caption_template": "against price swings of **{vol_range}**."
+  },
+  {
+   "id": "c14",
+   "scene": "clue2",
+   "caption": "Only many pairs together can lift it above the noise.",
+   "visual": "Many small bars stack up.",
+   "caption_template": "Only many pairs together can lift it above the noise."
+  },
+  {
+   "id": "c15",
+   "scene": "fix",
+   "caption": "Both clues point to the same fix.",
+   "visual": "THE FIX.",
+   "caption_template": "Both clues point to the same fix."
+  },
+  {
+   "id": "c16",
+   "scene": "fix",
+   "caption": "Next test: **24** pairs, including ones without the dollar.",
+   "speak": "Next test: twenty-four pairs, including ones without the dollar.",
+   "visual": "24 pairs, crosses lit. NOT YET RUN.",
+   "caption_template": "Next test: **{next_pairs}** pairs, including ones without the dollar."
+  },
+  {
+   "id": "c17",
+   "scene": "fix",
+   "caption": "If rates still sit close together, carry has nothing to trade.",
+   "visual": "Decision gauge: spread small → stop; wide → test.",
+   "caption_template": "If rates still sit close together, carry has nothing to trade."
+  },
+  {
+   "id": "c18",
+   "scene": "verdict",
+   "caption": "Either way, we learn something real.",
+   "visual": "EITHER WAY, WE LEARN.",
+   "caption_template": "Either way, we learn something real."
+  },
+  {
+   "id": "c19",
+   "scene": "verdict",
+   "caption": "The hope: a failure you can explain is a map, not a dead end.",
+   "visual": "A FAILURE YOU CAN EXPLAIN IS A MAP.",
+   "caption_template": "The hope: a failure you can explain is a map, not a dead end."
+  },
+  {
+   "id": "c20",
+   "scene": "end",
+   "caption": "Aurum research. Ask why it failed.",
+   "visual": "End card.",
+   "caption_template": "Aurum research. Ask why it failed."
+  }
+ ]
+}
