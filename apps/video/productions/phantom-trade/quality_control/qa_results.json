@@ -1,0 +1,163 @@
+{
+ "file": "final/AURUM_RESEARCH_07_PHANTOM_TRADE.mp4",
+ "checks": [
+  {
+   "check": "1. native Ultra HD 4K: 2160x3840, 9:16",
+   "pass": true,
+   "detail": "2160x3840, H.264 level 51, 114,031 kb/s"
+  },
+  {
+   "check": "1b. drawn at 4K, not upscaled: matches the 1080 drawing when reduced, with detail an upscale cannot have",
+   "pass": true,
+   "detail": "reduced-to-1080 mean abs diff 0.96-1.22/255; above-Nyquist detail 14.1-21.1x a Lanczos upscale (8 frames)"
+  },
+  {
+   "check": "2. frame rate 30 fps",
+   "pass": true,
+   "detail": "30/1"
+  },
+  {
+   "check": "3. duration matches the narration timeline, within 60-90 s",
+   "pass": true,
+   "detail": "63.83 s (timeline 63.84 s, 1915 frames)"
+  },
+  {
+   "check": "   H.264 High yuv420p, AAC 48 kHz stereo",
+   "pass": true,
+   "detail": "h264 High yuv420p; aac 48000 Hz 2 ch"
+  },
+  {
+   "check": "   frame count",
+   "pass": true,
+   "detail": "1915 vs 1915"
+  },
+  {
+   "check": "4. no black frames",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "5. no frozen stretch longer than 2.5 s (the end card's designed hold excepted)",
+   "pass": true,
+   "detail": "longest stretch with no visible change 0.25 s (from 9.50 s); freezedetect, whole-frame: none"
+  },
+  {
+   "check": "6. no clipping: true peak at most -1.0 dBTP",
+   "pass": true,
+   "detail": "-1.5 dBTP"
+  },
+  {
+   "check": "16. integrated loudness -16 LUFS (±1), episode 01's target",
+   "pass": true,
+   "detail": "-16.0 LUFS"
+  },
+  {
+   "check": "9. narration aligned with captions (cross-correlation)",
+   "pass": true,
+   "detail": "lag +0.00 s, r=0.39"
+  },
+  {
+   "check": "10a. captions and narration contain no typed figures (every figure is a template)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "10b. each caption speaks the same figures it shows",
+   "pass": true,
+   "detail": "31 lines"
+  },
+  {
+   "check": "10c. each caption is on screen, word for word, while its line is spoken",
+   "pass": true,
+   "detail": "19 lines"
+  },
+  {
+   "check": "10d. captions never exceed two lines",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "7. all text inside the platform-safe area",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "8. every number held on screen is an evidence claim (or an axis label)",
+   "pass": true,
+   "detail": "12 distinct figures checked"
+  },
+  {
+   "check": "13. no unsupported profitability claim on screen or in narration (negated only)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "14. Aurum branding: header on every frame, Aurum end card",
+   "pass": true,
+   "detail": "header and end card present"
+  },
+  {
+   "check": "17-18. no creator watermark, handle, platform or promotion",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "11. the joined price line and the drawn layouts are labelled illustrations throughout",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "12. evidence.json reproduces from P911 and P912 at the pinned commit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "15a. same header geometry as episode 01 (AURUM at the identical position and size)",
+   "pass": true,
+   "detail": "ep01 (52.0, 118.67, 95.6, 124.0) / ep02 (52.0, 118.67, 95.6, 124.0)"
+  },
+  {
+   "check": "15b. colours on screen are the series palette (no more off-palette pixels than episode 01)",
+   "pass": true,
+   "detail": "1.17% of 489,726 saturated pixels off the palette's blend lines; episode 01 4.05%"
+  },
+  {
+   "check": "15c. scenes are built from episode 01's modules (fonts, captions, chart, compositor, sound)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "15d. colours display as designed on a BT.709 player (solid palette pixels)",
+   "pass": true,
+   "detail": "#46E65B median off by 1 (40 solid samples); #E45858 median off by 2 (40 solid samples); #F5F7F8 median off by 2 (40 solid samples)"
+  },
+  {
+   "check": "   every scene animates",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "   no blank scenes",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "loudness_lufs": -16.0,
+ "true_peak_dbtp": -1.5,
+ "sync_lag_s": 0.0,
+ "sync_r": 0.39122284408514035,
+ "figures_held_on_screen": [
+  "1,000",
+  "1,836.25",
+  "1,857.50",
+  "1,871.00",
+  "2015",
+  "24",
+  "3,492",
+  "34.75",
+  "35",
+  "545",
+  "6",
+  "−3.49R"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "out": "preview/AURUM_RESEARCH_07_PHANTOM_TRADE_1080p_preview.mp4",
+ "resolution": "1080x1920",
+ "frames": 1915,
+ "frame_digest_sha256": "65f98165055648ad9bf751329c669e2d5d4a262fec03a0f74e893f0460ba890e",
+ "encoder": {
+  "note": "re-encoded for the repository: H.264 CRF 20, max 6 Mb/s (the motion upgrade's moving grid made the master-profile preview too large for git); frame digest is of the raw render"
+ }
+}

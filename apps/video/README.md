@@ -144,6 +144,7 @@ rather than copy it. Its rules are written down in
 | 04 · Is the Market a Scam? | `productions/is-it-rigged/` | Aurum M90 and P833: 347 real stop exits and 9.5 million gold quotes; no sign of rigging, but costs are real, visible and higher than assumed |
 | 05 · Found an Edge? | `productions/is-it-real/` | The method: seven checks for telling a real edge from a fake one, each shown with one of Aurum's own results |
 | 06 · Beat the Prop Firms With Maths? | `productions/prop-maths/` | Aurum P910's 5,000-trader simulation of a prop challenge: positive on paper at zero skill, yet most lose the fee; real pay rates far lower |
+| 07 · Our Worst Trade Never Happened | `productions/phantom-trade/` | 60-second fact: P911's worst trade filled at a copied (forward-filled) price; find the prices that never happened |
 
 Every final video is **native Ultra HD 4K (2160×3840)** with the series master profile; 1080p copies are previews only.
 Each production has its own `README.md`, render, QA and report scripts.

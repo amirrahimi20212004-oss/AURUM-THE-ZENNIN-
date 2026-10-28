@@ -1,0 +1,198 @@
+{
+ "fps": 30,
+ "duration_s": 63.835,
+ "frames": 1915,
+ "clock": "narration: each line starts `pause` seconds after the previous line ends",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "hook",
+   "pause_before_s": 0.33,
+   "start_s": 0.33,
+   "end_s": 2.01,
+   "start_frame": 10,
+   "end_frame": 60,
+   "caption": "Our worst trade ever never happened."
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "pause_before_s": 0.45,
+   "start_s": 2.46,
+   "end_s": 3.675,
+   "start_frame": 74,
+   "end_frame": 110,
+   "caption": "Here's how we found out."
+  },
+  {
+   "id": "c03",
+   "scene": "crash",
+   "pause_before_s": 0.7,
+   "start_s": 4.375,
+   "end_s": 8.235,
+   "start_frame": 131,
+   "end_frame": 247,
+   "caption": "**AUG 24, 2015**: a crash at the New York open."
+  },
+  {
+   "id": "c03b",
+   "scene": "crash",
+   "pause_before_s": 0.45,
+   "start_s": 8.685,
+   "end_s": 11.85,
+   "start_frame": 261,
+   "end_frame": 356,
+   "caption": "Prices fell fast, and our system bet they would keep falling."
+  },
+  {
+   "id": "c04",
+   "scene": "crash",
+   "pause_before_s": 0.45,
+   "start_s": 12.3,
+   "end_s": 17.245,
+   "start_frame": 369,
+   "end_frame": 517,
+   "caption": "Our test trade lost **−$3,492** on a **$1,000** risk."
+  },
+  {
+   "id": "c05",
+   "scene": "crash",
+   "pause_before_s": 0.45,
+   "start_s": 17.695,
+   "end_s": 20.59,
+   "start_frame": 531,
+   "end_frame": 618,
+   "caption": "Our worst result, ever. But look closer."
+  },
+  {
+   "id": "c06",
+   "scene": "hole",
+   "pause_before_s": 0.7,
+   "start_s": 21.29,
+   "end_s": 23.905,
+   "start_frame": 639,
+   "end_frame": 717,
+   "caption": "**6** minutes of prices were missing from the data."
+  },
+  {
+   "id": "c07",
+   "scene": "hole",
+   "pause_before_s": 0.45,
+   "start_s": 24.355,
+   "end_s": 27.175,
+   "start_frame": 731,
+   "end_frame": 815,
+   "caption": "The software filled the hole by copying the last price."
+  },
+  {
+   "id": "c07b",
+   "scene": "hole",
+   "pause_before_s": 0.45,
+   "start_s": 27.625,
+   "end_s": 30.72,
+   "start_frame": 829,
+   "end_frame": 922,
+   "caption": "Over and over, the same price. A flat line."
+  },
+  {
+   "id": "c08",
+   "scene": "hole",
+   "pause_before_s": 0.45,
+   "start_s": 31.17,
+   "end_s": 33.85,
+   "start_frame": 935,
+   "end_frame": 1016,
+   "caption": "So our trade sold at a price that never existed."
+  },
+  {
+   "id": "c08b",
+   "scene": "hole",
+   "pause_before_s": 0.45,
+   "start_s": 34.3,
+   "end_s": 36.795,
+   "start_frame": 1029,
+   "end_frame": 1104,
+   "caption": "In the real market, nobody could have sold there."
+  },
+  {
+   "id": "c09",
+   "scene": "hole",
+   "pause_before_s": 0.45,
+   "start_s": 37.245,
+   "end_s": 40.63,
+   "start_frame": 1117,
+   "end_frame": 1219,
+   "caption": "When real prices came back, they were **35** points higher."
+  },
+  {
+   "id": "c10",
+   "scene": "lesson",
+   "pause_before_s": 0.7,
+   "start_s": 41.33,
+   "end_s": 43.03,
+   "start_frame": 1240,
+   "end_frame": 1291,
+   "caption": "A fake price made a fake loss."
+  },
+  {
+   "id": "c11",
+   "scene": "lesson",
+   "pause_before_s": 0.45,
+   "start_s": 43.48,
+   "end_s": 47.825,
+   "start_frame": 1304,
+   "end_frame": 1435,
+   "caption": "And it wasn't alone: **545** trades crossed copied minutes."
+  },
+  {
+   "id": "c11b",
+   "scene": "lesson",
+   "pause_before_s": 0.45,
+   "start_s": 48.275,
+   "end_s": 51.35,
+   "start_frame": 1448,
+   "end_frame": 1540,
+   "caption": "Copied prices look calm, so they hide in plain sight."
+  },
+  {
+   "id": "c12",
+   "scene": "verdict",
+   "pause_before_s": 0.7,
+   "start_s": 52.05,
+   "end_s": 55.115,
+   "start_frame": 1562,
+   "end_frame": 1653,
+   "caption": "The lesson for any quant: before you trust a backtest,"
+  },
+  {
+   "id": "c13",
+   "scene": "verdict",
+   "pause_before_s": 0.22,
+   "start_s": 55.335,
+   "end_s": 57.105,
+   "start_frame": 1660,
+   "end_frame": 1713,
+   "caption": "find the prices that never happened."
+  },
+  {
+   "id": "c13b",
+   "scene": "verdict",
+   "pause_before_s": 0.45,
+   "start_s": 57.555,
+   "end_s": 60.09,
+   "start_frame": 1727,
+   "end_frame": 1803,
+   "caption": "Count the copied minutes, then test without them."
+  },
+  {
+   "id": "c14",
+   "scene": "end",
+   "pause_before_s": 0.7,
+   "start_s": 60.79,
+   "end_s": 62.835,
+   "start_frame": 1824,
+   "end_frame": 1885,
+   "caption": "Aurum research. Check your gaps."
+  }
+ ]
+}

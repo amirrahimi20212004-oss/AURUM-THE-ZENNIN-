@@ -1,0 +1,236 @@
+{
+ "pins": {
+  "eager": {
+   "branch": "claude/eager-tesla-90orqs",
+   "commit": "db00d8cc47cb192cf2f742b93d3718bfaebe4394"
+  }
+ },
+ "claims": {
+  "defect_r": {
+   "label": "P911's worst trade, base R",
+   "value": -3.4916323987538895,
+   "display": "−3.49R",
+   "speak": "minus three point four nine R",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/ffill_audit.json#/disc_val/worst_10/0"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "defect_minutes": {
+   "label": "forward-filled minutes in that session's path",
+   "value": 6,
+   "display": "6",
+   "speak": "six",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/ffill_audit.json#/disc_val/worst_10/0"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "defect_date": {
+   "label": "date",
+   "value": "2015-08-24",
+   "display": "2015-08-24",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/ffill_audit.json#/disc_val/worst_10/0"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "defect_inst": {
+   "label": "instrument",
+   "value": "US500",
+   "display": "US500",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/ffill_audit.json#/disc_val/worst_10/0"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "defect_risk": {
+   "label": "stop distance that day, points",
+   "value": 10.03,
+   "display": "10.03",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/06-tail-risk-investigation.md#L14"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "date_text": {
+   "label": "the date, written out",
+   "value": "2015-08-24",
+   "display": "AUG 24, 2015",
+   "speak": "August twenty-four, twenty fifteen",
+   "unit": "",
+   "refs": [],
+   "derivation": "defect_date, formatted",
+   "inputs": [
+    "defect_date"
+   ],
+   "note": ""
+  },
+  "filled_px": {
+   "label": "the copied (forward-filled) price, 09:35-09:40",
+   "value": 1836.25,
+   "display": "1,836.25",
+   "speak": null,
+   "unit": "index points",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/06-tail-risk-investigation.md#L25"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": "| **5–10 (09:35–09:40)** | **1836.25** | **1836.25** | **1836.25** | **1836.25** | **no: forward-filled by `tape.hd_sessions`** |"
+  },
+  "next_open": {
+   "label": "the first real price after the hole, 09:41 open",
+   "value": 1871.0,
+   "display": "1,871.00",
+   "speak": null,
+   "unit": "index points",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/06-tail-risk-investigation.md#L26"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": "| 11 (09:41) | **1871.00** | 1878.25 | 1870.00 | 1877.75 | yes |"
+  },
+  "open_px": {
+   "label": "the 09:30 open",
+   "value": 1857.5,
+   "display": "1,857.50",
+   "speak": null,
+   "unit": "index points",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/06-tail-risk-investigation.md#L23"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": "| 0 (09:30) | 1857.50 | 1857.75 | 1850.00 | 1850.00 | yes |"
+  },
+  "gap_pts": {
+   "label": "jump from the copied price to the first real price, points",
+   "value": 34.75,
+   "display": "34.75",
+   "speak": "thirty-four point seven five",
+   "unit": "index points",
+   "refs": [],
+   "derivation": "next_open - filled_px",
+   "inputs": [
+    "next_open",
+    "filled_px"
+   ],
+   "note": ""
+  },
+  "gap_round": {
+   "label": "the same, rounded",
+   "value": 35,
+   "display": "35",
+   "speak": "thirty-five",
+   "unit": "index points",
+   "refs": [],
+   "derivation": "round(gap_pts)",
+   "inputs": [
+    "gap_pts"
+   ],
+   "note": ""
+  },
+  "loss_usd": {
+   "label": "the loss on a trade risking $1,000",
+   "value": -3491.6323987538894,
+   "display": "−$3,492",
+   "speak": "three thousand four hundred and ninety-two dollars",
+   "unit": "dollars",
+   "refs": [],
+   "derivation": "defect_r × 1000",
+   "inputs": [
+    "defect_r"
+   ],
+   "note": ""
+  },
+  "stake_usd": {
+   "label": "illustrative risk per trade: 1R, the loss at the stop, as $1,000",
+   "value": 1000,
+   "display": "$1,000",
+   "speak": "a thousand dollars",
+   "unit": "dollars at risk per trade",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:apps/core/scripts/research/p911/sim.py#L19"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": "a presentation unit chosen for the video, not a recommendation; results scale with it"
+  },
+  "path_trades": {
+   "label": "other trades held across forward-filled minutes (2015-2022)",
+   "value": 545,
+   "display": "545",
+   "speak": "five hundred and forty-five",
+   "unit": "trades",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/06-tail-risk-investigation.md#L65"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  }
+ },
+ "series": {
+  "defect_bars": {
+   "bar0": {
+    "prices": [
+     1857.5,
+     1857.75,
+     1850.0,
+     1850.0
+    ],
+    "ref": "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/06-tail-risk-investigation.md#L23",
+    "row": "| 0 (09:30) | 1857.50 | 1857.75 | 1850.00 | 1850.00 | yes |"
+   },
+   "bar1_4": {
+    "prices": [
+     1832.0,
+     1830.5,
+     1836.25
+    ],
+    "ref": "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/06-tail-risk-investigation.md#L24",
+    "row": "| 1–4 (09:31–09:34) | … 1832.00 | … | … 1830.50 | 1836.25 | yes |"
+   },
+   "filled": {
+    "prices": [
+     1836.25,
+     1836.25,
+     1836.25,
+     1836.25
+    ],
+    "ref": "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/06-tail-risk-investigation.md#L25",
+    "row": "| **5–10 (09:35–09:40)** | **1836.25** | **1836.25** | **1836.25** | **1836.25** | **no: forward-filled by `tape.hd_sessions`** |"
+   },
+   "bar11": {
+    "prices": [
+     1871.0,
+     1878.25,
+     1870.0,
+     1877.75
+    ],
+    "ref": "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p912/06-tail-risk-investigation.md#L26",
+    "row": "| 11 (09:41) | **1871.00** | 1878.25 | 1870.00 | 1877.75 | yes |"
+   }
+  }
+ }
+}

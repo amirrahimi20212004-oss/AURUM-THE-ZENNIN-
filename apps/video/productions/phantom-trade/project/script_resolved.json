@@ -1,0 +1,152 @@
+{
+ "title": "Aurum Research 07: Our Worst Trade Never Happened",
+ "voice": {
+  "engine": "festival",
+  "voice": "cmu_us_slt_arctic_hts",
+  "licence": "EST-2003 / BSD-3 (CMU ARCTIC; permits use for any purpose)",
+  "rate": 1.2
+ },
+ "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
+ "plain_language": "Style bible section 11: forward-filled is 'copied'; the vendor is not named on screen.",
+ "pauses": "Not set by hand: closest-edge/scripts/ce/voice.py rests at each punctuation mark.",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "hook",
+   "caption": "Our worst trade ever never happened.",
+   "visual": "Title: OUR WORST TRADE / NEVER HAPPENED.",
+   "caption_template": "Our worst trade ever never happened."
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "caption": "Here's how we found out.",
+   "visual": "The title holds; a red flash on WORST.",
+   "caption_template": "Here's how we found out."
+  },
+  {
+   "id": "c03",
+   "scene": "crash",
+   "caption": "**AUG 24, 2015**: a crash at the New York open.",
+   "speak": "August twenty-four, twenty fifteen: a crash at the New York open.",
+   "visual": "Date chip; US500; the price line falls from the open.",
+   "caption_template": "**{date_text}**: a crash at the New York open."
+  },
+  {
+   "id": "c03b",
+   "scene": "crash",
+   "caption": "Prices fell fast, and our system bet they would keep falling.",
+   "visual": "The line keeps falling; a SELL marker appears.",
+   "caption_template": "Prices fell fast, and our system bet they would keep falling."
+  },
+  {
+   "id": "c04",
+   "scene": "crash",
+   "caption": "Our test trade lost **−$3,492** on a **$1,000** risk.",
+   "speak": "Our test trade lost three thousand four hundred and ninety-two dollars on a a thousand dollars risk.",
+   "visual": "A red counter runs to −$3,492; −3.49R underneath.",
+   "caption_template": "Our test trade lost **{loss_usd}** on a **{stake_usd}** risk."
+  },
+  {
+   "id": "c05",
+   "scene": "crash",
+   "caption": "Our worst result, ever. But look closer.",
+   "visual": "WORST TRADE chip; the camera pushes toward the chart.",
+   "caption_template": "Our worst result, ever. But look closer."
+  },
+  {
+   "id": "c06",
+   "scene": "hole",
+   "caption": "**6** minutes of prices were missing from the data.",
+   "speak": "six minutes of prices were missing from the data.",
+   "visual": "A gap opens in the minute bars: six empty slots.",
+   "caption_template": "**{defect_minutes}** minutes of prices were missing from the data."
+  },
+  {
+   "id": "c07",
+   "scene": "hole",
+   "caption": "The software filled the hole by copying the last price.",
+   "visual": "The last real price is stamped into each empty slot: COPIED.",
+   "caption_template": "The software filled the hole by copying the last price."
+  },
+  {
+   "id": "c07b",
+   "scene": "hole",
+   "caption": "Over and over, the same price. A flat line.",
+   "visual": "The copied segment draws flat and dashed.",
+   "caption_template": "Over and over, the same price. A flat line."
+  },
+  {
+   "id": "c08",
+   "scene": "hole",
+   "caption": "So our trade sold at a price that never existed.",
+   "visual": "The entry marker lands on the flat copied line at 1,836.25: NEVER TRADED.",
+   "caption_template": "So our trade sold at a price that never existed."
+  },
+  {
+   "id": "c08b",
+   "scene": "hole",
+   "caption": "In the real market, nobody could have sold there.",
+   "visual": "NO REAL TRADE AT THIS PRICE.",
+   "caption_template": "In the real market, nobody could have sold there."
+  },
+  {
+   "id": "c09",
+   "scene": "hole",
+   "caption": "When real prices came back, they were **35** points higher.",
+   "speak": "When real prices came back, they were thirty-five points higher.",
+   "visual": "The line jumps to 1,871.00; spark on the jump; +34.75 POINTS.",
+   "caption_template": "When real prices came back, they were **{gap_round}** points higher."
+  },
+  {
+   "id": "c10",
+   "scene": "lesson",
+   "caption": "A fake price made a fake loss.",
+   "visual": "FAKE PRICE = FAKE LOSS.",
+   "caption_template": "A fake price made a fake loss."
+  },
+  {
+   "id": "c11",
+   "scene": "lesson",
+   "caption": "And it wasn't alone: **545** trades crossed copied minutes.",
+   "speak": "And it wasn't alone: five hundred and forty-five trades crossed copied minutes.",
+   "visual": "A counter runs to 545; a field of small dots.",
+   "caption_template": "And it wasn't alone: **{path_trades}** trades crossed copied minutes."
+  },
+  {
+   "id": "c11b",
+   "scene": "lesson",
+   "caption": "Copied prices look calm, so they hide in plain sight.",
+   "visual": "Flat segments glint along a long price line.",
+   "caption_template": "Copied prices look calm, so they hide in plain sight."
+  },
+  {
+   "id": "c12",
+   "scene": "verdict",
+   "caption": "The lesson for any quant: before you trust a backtest,",
+   "visual": "BEFORE YOU TRUST A BACKTEST,",
+   "caption_template": "The lesson for any quant: before you trust a backtest,"
+  },
+  {
+   "id": "c13",
+   "scene": "verdict",
+   "caption": "find the prices that never happened.",
+   "visual": "FIND THE PRICES THAT NEVER HAPPENED.",
+   "caption_template": "find the prices that never happened."
+  },
+  {
+   "id": "c13b",
+   "scene": "verdict",
+   "caption": "Count the copied minutes, then test without them.",
+   "visual": "COUNT · TEST WITHOUT.",
+   "caption_template": "Count the copied minutes, then test without them."
+  },
+  {
+   "id": "c14",
+   "scene": "end",
+   "caption": "Aurum research. Check your gaps.",
+   "visual": "End card.",
+   "caption_template": "Aurum research. Check your gaps."
+  }
+ ]
+}
