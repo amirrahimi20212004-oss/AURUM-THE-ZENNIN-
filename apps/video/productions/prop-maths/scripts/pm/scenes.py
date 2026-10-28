@@ -15,17 +15,18 @@ import numpy as np
 from gsv import chart as ch
 from gsv.core import GREEN, GREY, RED, WHITE, Canvas, ease_in_out, ease_out, fade_in, ramp
 from gsv.scenes import L, R, label, rise
+from gsv.fx import kinetic, spark
 from gsv.scenes2 import BAR_FILL, DARK_TRACK, background_chart, fit
 
 from .data import E
 
-HEAD_SIZE = 21.15
+HEAD_SIZE = 26.0  # larger than the series' 21.15: the upgrade's kinetic headlines
 
 
 def headline(cv: Canvas, now: float, lines: list[tuple[str, float, str]], y: float = 177.0, size: float = HEAD_SIZE) -> None:
+    """The series headline, built word by word with a light streak (gsv/fx.kinetic)."""
     for text, t0, col in lines:
-        a, dy = rise(now, t0)
-        cv.text(L, y + dy, text, "xb", size, col, a)
+        kinetic(cv, now, L, y, text, t0, size, col, GREEN)
         y += size * 1.16
 
 
@@ -67,10 +68,8 @@ class Hook:
     def draw(self, cv: Canvas, now: float, T) -> None:  # noqa: N803
         background_chart(cv, now, -4.0, 14.0, 0.22)
         big = fit(cv, "BEAT THE PROP FIRMS", "xb", 490)
-        a, dy = rise(now, 0.2)
-        cv.text(L, 262 + dy, "BEAT THE PROP FIRMS", "xb", big, WHITE, a)
-        a, dy = rise(now, T("c01", 1.0))
-        cv.text(L, 262 + big * 1.15 + dy, "WITH MATHS?", "xb", big, GREEN, a)
+        kinetic(cv, now, L, 262, "BEAT THE PROP FIRMS", 0.15, big, WHITE, GREEN, per_word=0.16)
+        kinetic(cv, now, L, 262 + big * 1.15, "WITH MATHS?", T("c01", 1.0), big, GREEN, WHITE, per_word=0.2)
         if now >= T("c02", 0.8):
             g = ease_out(ramp(now, T("c02", 0.8), 1.8))
             n = E.value("n_sims")
@@ -114,12 +113,14 @@ class Deal:
         g1 = ease_in_out(ramp(now, T("c05", 0.3), 1.0))
         if g1 > 0:
             cv.line([(x0, yf), (x0 + (xk - x0) * g1, yf)], RED, 0.95, 1.6)
+            spark(cv, x0 + (xk - x0) * g1, yf, 1.0 - ramp(now, T("c05", 1.3), 0.4), now)
             a, dy = rise(now, T("c05", 0.8))
             label(cv, x0, yf + 16 + dy, f"WORST CASE: LOSE THE FEE ({E['fee']})", a, RED, 6.0, tracking=1.4, key="b")
         g2 = ease_in_out(ramp(now, T("c05", 2.0), 1.2))
         if g2 > 0:
             xe = xk + (x1 - xk) * g2
             cv.line([(xk, yf), (xe, yf - (yf - top) * g2)], GREEN, 0.95, 1.6)
+            spark(cv, xe, yf - (yf - top) * g2, 1.0 - ramp(now, T("c05", 3.2), 0.4), now, 1.2)
             a, dy = rise(now, T("c05", 2.6))
             label(cv, x1, top + 14 + dy, "PAYOUTS: NO CAP", a, GREEN, 6.0, anchor="rs", tracking=1.4, key="b")
 
@@ -152,6 +153,8 @@ class Risk:
             v = E.value(f"{cid}_ev")
             hh = h * abs(v) / vmax * g
             col = GREEN if v > 0 else RED
+            if 0 < g < 1:
+                spark(cv, xc, yz - hh if v > 0 else yz + hh, 1.0, now, 1.1)
             if v > 0:
                 cv.rect(xc - 34, yz - hh, xc + 34, yz, col, 0.9)
                 if cid == "r140" and now >= T("c10", 0.6):  # a slow light sweep holds the beat (motion design, not data)

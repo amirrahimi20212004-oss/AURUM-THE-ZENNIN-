@@ -161,7 +161,9 @@ def sentences(cues: list[dict]) -> list[list[int]]:
     return groups
 
 
-def speak_group(texts: list[str], rate: float, tmp: Path) -> tuple[list[np.ndarray], list[float]]:
+def speak_group(
+    texts: list[str], rate: float, tmp: Path
+) -> tuple[list[np.ndarray], list[float], list[list[float]]]:
     """One sentence, spoken once. Returns each cue's audio (48 kHz) and the rest
     that follows each cue inside the sentence (the last is unused)."""
     tokens_per = [tokenize(t) for t in texts]
@@ -174,12 +176,13 @@ def speak_group(texts: list[str], rate: float, tmp: Path) -> tuple[list[np.ndarr
     spans = align(tokens, words)
     # rebuild: each word's sound; where the text has a mark, festival's gap is
     # replaced by the rest the mark asks for; elsewhere festival's join is kept as is
-    cue_audio, rests = [], []
+    cue_audio, rests, starts = [], [], []
     fade = max(1, int(0.004 * sr))  # 4 ms at every splice, so no cut clicks
     ramp_in = np.linspace(0.0, 1.0, fade)
     t_i = 0
     for ts in tokens_per:
         parts = []
+        word_at: list[float] = []  # each spoken word's start, seconds into the cue
         after_cut = True  # the cue's first word starts at a cut
         for j, tok in enumerate(ts):
             s, e = spans[t_i]
@@ -192,6 +195,7 @@ def speak_group(texts: list[str], rate: float, tmp: Path) -> tuple[list[np.ndarr
                 piece = a[int(s * sr) : int(spans[t_i + 1][0] * sr)].copy()
             if after_cut:
                 piece[:fade] *= ramp_in[: len(piece[:fade])]
+            word_at.append(round(sum(len(x) for x in parts) / sr, 3))
             parts.append(piece)
             after_cut = bool(m or last_of_cue)
             if m and not last_of_cue:
@@ -199,7 +203,8 @@ def speak_group(texts: list[str], rate: float, tmp: Path) -> tuple[list[np.ndarr
             t_i += 1
         cue_audio.append(np.concatenate(parts))
         rests.append(REST.get(mark(ts[-1]), NO_MARK))
-    return [resample(x, sr, tmp) for x in cue_audio], rests
+        starts.append(word_at)
+    return [resample(x, sr, tmp) for x in cue_audio], rests, starts
 
 
 def build(script: dict, audio_dir: Path) -> tuple[dict[str, dict], dict[str, float]]:
@@ -218,16 +223,18 @@ def build(script: dict, audio_dir: Path) -> tuple[dict[str, dict], dict[str, flo
         key = hashlib.sha256(f"{VERSION}|{rate}|{'|'.join(texts)}".encode()).hexdigest()[:10]
         paths = [audio_dir / f"{cues[i]['id']}-{key}.wav" for i in group]
         rests_file = audio_dir / f"{cues[group[0]]['id']}-{key}.rests.json"
-        if not (all(p.exists() for p in paths) and rests_file.exists()):
+        fresh = rests_file.exists() and isinstance(json.loads(rests_file.read_text()), dict)
+        if not (all(p.exists() for p in paths) and fresh):
             for i in group:
                 for old in audio_dir.glob(f"{cues[i]['id']}-*"):
                     old.unlink()
             with tempfile.TemporaryDirectory() as td:
-                audio, rests = speak_group(texts, rate, Path(td))
+                audio, rests, starts = speak_group(texts, rate, Path(td))
             for p, x in zip(paths, audio, strict=True):
                 write(p, x)
-            rests_file.write_text(json.dumps(rests))
-        rests = json.loads(rests_file.read_text())
+            rests_file.write_text(json.dumps({"rests": rests, "word_starts": starts}))
+        saved = json.loads(rests_file.read_text())
+        rests, starts = saved["rests"], saved["word_starts"]
         for k, i in enumerate(group):
             c = cues[i]
             h = human / f"{c['id']}.wav"
@@ -237,6 +244,7 @@ def build(script: dict, audio_dir: Path) -> tuple[dict[str, dict], dict[str, flo
                 "path": str(path),
                 "seconds": round(len(x) / SR, 4),
                 "source": "human" if h.exists() else "festival cmu_us_slt_arctic_hts, sentence-level, punctuation rests",
+                "word_starts": [] if h.exists() else starts[k],
             }
             if i == 0:
                 pause[c["id"]] = FIRST

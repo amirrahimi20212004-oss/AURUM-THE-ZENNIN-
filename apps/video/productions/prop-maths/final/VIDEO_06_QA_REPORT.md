@@ -1,17 +1,17 @@
 # Aurum Research 06: Beat the Prop Firms With Maths? — QA report
 
-**ALL PASS.** Final: `final/AURUM_RESEARCH_06_PROP_FIRM_MATHS.mp4`, 2160x3840, 2584 frames, raw-frame digest `1adb5bfb57c93b6d…`, series master profile (H.264 High 5.1, CRF 6, veryslow, BT.709).
+**ALL PASS.** Final: `final/AURUM_RESEARCH_06_PROP_FIRM_MATHS.mp4`, 2160x3840, 2584 frames, raw-frame digest `18b33b7de23c7994…`, series master profile (H.264 High 5.1, CRF 6, veryslow, BT.709).
 
 | check | result | detail |
 |---|---|---|
-| 1. native Ultra HD 4K: 2160x3840, 9:16 | PASS | 2160x3840, H.264 level 51, 9,311 kb/s |
-| 1b. drawn at 4K, not upscaled: matches the 1080 drawing when reduced, with detail an upscale cannot have | PASS | reduced-to-1080 mean abs diff 0.69-0.93/255; above-Nyquist detail 15.5-21.4x a Lanczos upscale (8 frames) |
+| 1. native Ultra HD 4K: 2160x3840, 9:16 | PASS | 2160x3840, H.264 level 51, 112,214 kb/s |
+| 1b. drawn at 4K, not upscaled: matches the 1080 drawing when reduced, with detail an upscale cannot have | PASS | reduced-to-1080 mean abs diff 1.07-1.35/255; above-Nyquist detail 16.1-22.8x a Lanczos upscale (8 frames) |
 | 2. frame rate 30 fps | PASS | 30/1 |
 | 3. duration matches the narration timeline, within 60-90 s | PASS | 86.13 s (timeline 86.15 s, 2584 frames) |
 |    H.264 High yuv420p, AAC 48 kHz stereo | PASS | h264 High yuv420p; aac 48000 Hz 2 ch |
 |    frame count | PASS | 2584 vs 2584 |
 | 4. no black frames | PASS | [] |
-| 5. no frozen stretch longer than 2.5 s (the end card's designed hold excepted) | PASS | longest stretch with no visible change 2.25 s (from 34.25 s); freezedetect, whole-frame: [('25.8667', '3.46667'), ('50', '2.56667')]; end-card hold ('81.5333', '3.66667') |
+| 5. no frozen stretch longer than 2.5 s (the end card's designed hold excepted) | PASS | longest stretch with no visible change 0.50 s (from 35.00 s); freezedetect, whole-frame: none |
 | 6. no clipping: true peak at most -1.0 dBTP | PASS | -2.4 dBTP |
 | 16. integrated loudness -16 LUFS (±1), episode 01's target | PASS | -16.0 LUFS |
 | 9. narration aligned with captions (cross-correlation) | PASS | lag +0.00 s, r=0.32 |
@@ -27,7 +27,7 @@
 | 11. the payoff shape is labelled an illustration throughout | PASS |  |
 | 12. evidence.json reproduces from P909 and P910 at the pinned commit | PASS |  |
 | 15a. same header geometry as episode 01 (AURUM at the identical position and size) | PASS | ep01 (52.0, 118.67, 95.6, 124.0) / ep02 (52.0, 118.67, 95.6, 124.0) |
-| 15b. colours on screen are the series palette (no more off-palette pixels than episode 01) | PASS | 4.73% of 383,881 saturated pixels off the palette's blend lines; episode 01 4.05% |
+| 15b. colours on screen are the series palette (no more off-palette pixels than episode 01) | PASS | 4.32% of 401,000 saturated pixels off the palette's blend lines; episode 01 4.05% |
 | 15c. scenes are built from episode 01's modules (fonts, captions, chart, compositor, sound) | PASS |  |
 | 15d. colours display as designed on a BT.709 player (solid palette pixels) | PASS | #46E65B median off by 1 (40 solid samples); #E45858 median off by 2 (40 solid samples); #F5F7F8 median off by 2 (40 solid samples) |
 |    every scene animates | PASS |  |

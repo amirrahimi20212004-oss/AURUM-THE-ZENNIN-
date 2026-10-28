@@ -30,7 +30,11 @@ def parse(caption: str) -> list[tuple[str, bool]]:
     return out
 
 
-def draw(cv: Canvas, caption: str, now: float, t_in: float, t_out: float) -> None:
+def draw(
+    cv: Canvas, caption: str, now: float, t_in: float, t_out: float, lit: float | None = None
+) -> None:
+    """`lit`, when given, is how many words have been spoken: those draw in full,
+    the rest dimmed, so the caption fills in with the voice (karaoke)."""
     a = window(now, t_in, t_out - 0.14, 0.12, 0.14)
     if a <= 0:
         return
@@ -45,9 +49,12 @@ def draw(cv: Canvas, caption: str, now: float, t_in: float, t_out: float) -> Non
             width = 0.0
         width += (space if lines[-1] else 0) + ww
         lines[-1].append((w, bold, ww))
+    k = 0
     for n, line in enumerate(lines[:2]):
         total = sum(ww for _, _, ww in line) + space * (len(line) - 1)
         x = CX - total / 2
         for w, bold, ww in line:
-            cv.text(x, BASE + n * LEADING, w, "xb" if bold else "sb", SIZE, WHITE, a)
+            on = 1.0 if lit is None else 0.38 + 0.62 * max(0.0, min(1.0, lit - k))
+            cv.text(x, BASE + n * LEADING, w, "xb" if bold else "sb", SIZE, WHITE, a * on)
             x += ww + space
+            k += 1

@@ -96,6 +96,7 @@ def load() -> Production:
         t_in = tl.scene_in(scene.key)
         t_out = tl.scene_in(keys[k + 1]) + 0.1 if k + 1 < len(SCENES) else tl.duration + 1.0
         prod.placements.append(Placement(scene, t_in, t_out, din, dout))
+    prod.fx = True  # the motion upgrade (gsv/fx.py)
     prod.chrome = chrome
     prod.credit_draw = make_credit(prod)
     return prod

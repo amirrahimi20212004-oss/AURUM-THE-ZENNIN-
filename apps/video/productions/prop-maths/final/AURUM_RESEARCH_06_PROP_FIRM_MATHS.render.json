@@ -2,7 +2,7 @@
  "out": "final/AURUM_RESEARCH_06_PROP_FIRM_MATHS.mp4",
  "resolution": "2160x3840",
  "frames": 2584,
- "frame_digest_sha256": "1adb5bfb57c93b6d39c3c05c66c38d052cbd8fade6f6a0ebfd9bb42033756791",
+ "frame_digest_sha256": "18b33b7de23c7994623638f2461fa33f1c4d0df2d188991b51e9f29f7d67a6ab",
  "encoder": {
   "codec": "libx264",
   "profile": "high",

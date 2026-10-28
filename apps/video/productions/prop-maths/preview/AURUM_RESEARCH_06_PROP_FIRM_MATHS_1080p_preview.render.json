@@ -2,16 +2,8 @@
  "out": "preview/AURUM_RESEARCH_06_PROP_FIRM_MATHS_1080p_preview.mp4",
  "resolution": "1080x1920",
  "frames": 2584,
- "frame_digest_sha256": "e018a1cf5d0fa13986855f81966b38d5cb1fa61d80b6a08619b9b998659df9be",
+ "frame_digest_sha256": "a5c9d111e4e540620438459eb7db2b163750586d28e286a8e03b6fa92e2552af",
  "encoder": {
-  "codec": "libx264",
-  "profile": "high",
-  "level": "5.1",
-  "crf": 6,
-  "preset": "veryslow",
-  "x264_params": "aq-mode=3:vbv-maxrate=240000:vbv-bufsize=240000",
-  "pix_fmt": "yuv420p",
-  "colour": "BT.709 matrix, limited range, tagged BT.709",
-  "audio": "aac 320k 48 kHz"
+  "note": "re-encoded for the repository: H.264 CRF 20, max 6 Mb/s (the motion upgrade's moving grid made the master-profile preview too large for git); frame digest is of the raw render"
  }
 }

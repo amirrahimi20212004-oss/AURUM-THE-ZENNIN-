@@ -292,6 +292,26 @@ QA report, where a reviewer reads them; they do not go on screen.
 
 ---
 
+## 12. The motion upgrade (`gsv/fx.py`, opt-in: `prod.fx = True`)
+
+Studied from a reference motion piece (a camera that never stops, a lit grid
+set, glow, kinetic type) and rebuilt in the series' palette and fonts. The
+reference's violet, its 3D renders and its branding were not copied.
+
+| element | rule |
+|---|---|
+| set | blueprint grid every 32 px (grey, 16%) and a perspective floor under the captions whose rungs scroll toward the viewer |
+| camera | each scene arrives at 0.93 zoom, settles to 0.975 in 0.7 s, pushes to 1.0 by its end; drift scales with the margin left. Never past 1.0, so the safe area holds |
+| light | bloom on the scene layer (bright parts blurred, added at 0.6) |
+| transitions | echo trails: the outgoing scene lifts away leaving ghost copies; the incoming one rises in |
+| headlines | `kinetic()`: word by word, a small overshoot, a green light streak with a spark under the line |
+| sparks | `spark()` at the head of any line or bar while it draws |
+| captions | karaoke: each word lights as the narrator says it (word times from `ce/voice.py`); the rest at 38% |
+
+Episodes without the flag render exactly as before. First used on episode 06.
+
+---
+
 ## Appendix: what an episode may change
 
 | may change | must not change |

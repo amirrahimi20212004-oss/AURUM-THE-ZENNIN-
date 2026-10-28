@@ -36,6 +36,8 @@ class Production:
     # episode hooks; None keeps episode 01's header and credit line
     chrome: Callable | None = None
     credit_draw: Callable | None = None
+    # the motion upgrade (gsv/fx.py): camera, set, light, echo transitions, karaoke
+    fx: bool = False
 
     @property
     def K(self):  # noqa: N802
@@ -72,6 +74,10 @@ def load(scene_list: list[tuple[object, float, float]] | None = None) -> Product
 
 
 def render_frame(prod: Production, i: int, ss: int = 2) -> tuple[Image.Image, list]:
+    if prod.fx:
+        from .fx import render_frame as fx_frame
+
+        return fx_frame(prod, i, ss)
     now = i / FPS
     cv = Canvas(ss)
     K = prod.K
