@@ -1,0 +1,17 @@
+{
+ "out": "final/AURUM_RESEARCH_06_PROP_FIRM_MATHS.mp4",
+ "resolution": "2160x3840",
+ "frames": 2584,
+ "frame_digest_sha256": "1adb5bfb57c93b6d39c3c05c66c38d052cbd8fade6f6a0ebfd9bb42033756791",
+ "encoder": {
+  "codec": "libx264",
+  "profile": "high",
+  "level": "5.1",
+  "crf": 6,
+  "preset": "veryslow",
+  "x264_params": "aq-mode=3:vbv-maxrate=240000:vbv-bufsize=240000",
+  "pix_fmt": "yuv420p",
+  "colour": "BT.709 matrix, limited range, tagged BT.709",
+  "audio": "aac 320k 48 kHz"
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "title": "Aurum Research 06: Beat the Prop Firms With Maths? We Simulated 5,000 Traders",
+ "voice": {
+  "engine": "festival",
+  "voice": "cmu_us_slt_arctic_hts",
+  "licence": "EST-2003 / BSD-3 (CMU ARCTIC; permits use for any purpose)",
+  "rate": 1.2
+ },
+ "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
+ "plain_language": "Style bible section 11: expected value is 'on average'; net edge is 'skill'; the firm is not named on screen.",
+ "pauses": "Not set by hand: closest-edge/scripts/ce/voice.py rests at each punctuation mark.",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "hook",
+   "caption": "Can you beat the prop firms with maths?",
+   "visual": "Title: BEAT THE PROP FIRMS / WITH MATHS?",
+   "caption_template": "Can you beat the prop firms with maths?"
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "caption": "We simulated **5,000** traders taking a **$100,000** challenge.",
+   "speak": "We simulated five thousand traders taking a a hundred thousand dollar challenge.",
+   "visual": "5,000 SIMULATED TRADERS · PER SETTING · A $100,000 CHALLENGE.",
+   "caption_template": "We simulated **{n_sims}** traders taking a **{account}** challenge."
+  },
+  {
+   "id": "c03",
+   "scene": "deal",
+   "caption": "Here's the deal. You pay a fee: **$579**.",
+   "speak": "Here's the deal. You pay a fee: five hundred and seventy-nine dollars.",
+   "visual": "A ticket: FEE $579.",
+   "caption_template": "Here's the deal. You pay a fee: **{fee}**."
+  },
+  {
+   "id": "c04",
+   "scene": "deal",
+   "caption": "Reach the target before you hit the loss limit, and they pay you a share.",
+   "visual": "Rules: TARGET +10% · MAX LOSS 10% · DAILY LOSS 3%.",
+   "caption_template": "Reach the target before you hit the loss limit, and they pay you a share."
+  },
+  {
+   "id": "c05",
+   "scene": "deal",
+   "caption": "The trick: your loss is capped at the fee. Your payouts aren't.",
+   "visual": "The shape of the deal: flat at −$579 on the left, rising without limit on the right (illustration).",
+   "caption_template": "The trick: your loss is capped at the fee. Your payouts aren't."
+  },
+  {
+   "id": "c06",
+   "scene": "risk",
+   "caption": "So, how much should you risk on each trade?",
+   "visual": "Four risk levels: 0.25%, 0.5%, 1%, 1.4%.",
+   "caption_template": "So, how much should you risk on each trade?"
+  },
+  {
+   "id": "c07",
+   "scene": "risk",
+   "caption": "Play it safe, at **0.25%**, and **97%** are still short of the target a year later.",
+   "speak": "Play it safe, at a quarter of a percent, and ninety-seven percent are still short of the target a year later.",
+   "visual": "0.25% column: 97% STILL SHORT AFTER A YEAR.",
+   "caption_template": "Play it safe, at **{r025_risk}**, and **{r025_open}** are still short of the target a year later."
+  },
+  {
+   "id": "c08",
+   "scene": "risk",
+   "caption": "You just lose the fee.",
+   "visual": "Its bar: −$574 average.",
+   "caption_template": "You just lose the fee."
+  },
+  {
+   "id": "c09",
+   "scene": "risk",
+   "caption": "Risk **1.4%** a trade, the most the rules allow, and on paper, you come out ahead.",
+   "speak": "Risk one point four percent a trade, the most the rules allow, and on paper, you come out ahead.",
+   "visual": "Bars at zero skill: −$574, −$85, +$1,861, +$1,981.",
+   "caption_template": "Risk **{r140_risk}** a trade, the most the rules allow, and on paper, you come out ahead."
+  },
+  {
+   "id": "c10",
+   "scene": "risk",
+   "caption": "Even with zero skill: **+$1,981** a ticket, on average.",
+   "speak": "Even with zero skill: plus one thousand nine hundred and eighty-one dollars a ticket, on average.",
+   "visual": "+$1,981 · ZERO SKILL · ON PAPER.",
+   "caption_template": "Even with zero skill: **{r140_ev}** a ticket, on average."
+  },
+  {
+   "id": "c11",
+   "scene": "lottery",
+   "caption": "But that average hides something: **74%** still lose their fee.",
+   "speak": "But that average hides something: seventy-four percent still lose their fee.",
+   "visual": "100 traders as dots: 74 turn red, LOST THE FEE.",
+   "caption_template": "But that average hides something: **{r140_loss}** still lose their fee."
+  },
+  {
+   "id": "c12",
+   "scene": "lottery",
+   "caption": "A few big payouts carry everyone else. It's a lottery ticket, with good odds, on paper.",
+   "visual": "THE LUCKIEST TENTH: +$9,501 OR MORE.",
+   "caption_template": "A few big payouts carry everyone else. It's a lottery ticket, with good odds, on paper."
+  },
+  {
+   "id": "c13",
+   "scene": "real",
+   "caption": "And the paper is too kind.",
+   "visual": "Headline: ON PAPER. / IN REALITY?",
+   "caption_template": "And the paper is too kind."
+  },
+  {
+   "id": "c14",
+   "scene": "real",
+   "caption": "It assumes every trade is independent.",
+   "visual": "ASSUMED: EVERY TRADE INDEPENDENT · REAL: STREAKS AND GAPS.",
+   "caption_template": "It assumes every trade is independent."
+  },
+  {
+   "id": "c14b",
+   "scene": "real",
+   "caption": "Real markets have losing streaks, and gaps.",
+   "visual": "REAL MARKETS: LOSING STREAKS, GAPS.",
+   "caption_template": "Real markets have losing streaks, and gaps."
+  },
+  {
+   "id": "c15",
+   "scene": "real",
+   "caption": "And firms can refuse a payout. Nobody measures how often.",
+   "visual": "PAYOUTS REFUSED: NOT MEASURED.",
+   "caption_template": "And firms can refuse a payout. Nobody measures how often."
+  },
+  {
+   "id": "c16",
+   "scene": "real",
+   "caption": "Real industry data: only **14%** of traders pass, and just **7%** ever get paid.",
+   "speak": "Real industry data: only fourteen percent of traders pass, and just seven percent ever get paid.",
+   "visual": "SIMULATED vs REAL: pass 34% vs 14%; paid 26% vs 7%.",
+   "caption_template": "Real industry data: only **{ind_pass}** of traders pass, and just **{ind_paid}** ever get paid."
+  },
+  {
+   "id": "c17",
+   "scene": "verdict",
+   "caption": "So, can maths beat them? It can tilt the odds, a little, on paper.",
+   "visual": "BEAT THEM WITH MATHS? ON PAPER.",
+   "caption_template": "So, can maths beat them? It can tilt the odds, a little, on paper."
+  },
+  {
+   "id": "c18",
+   "scene": "verdict",
+   "caption": "Maths is no substitute for an edge.",
+   "visual": "SKILL MEASURED ABOVE ZERO: NONE YET.",
+   "caption_template": "Maths is no substitute for an edge."
+  },
+  {
+   "id": "c18b",
+   "scene": "verdict",
+   "caption": "And our research hasn't measured one above zero.",
+   "visual": "SKILL MEASURED ABOVE ZERO IN OUR RESEARCH: NONE YET.",
+   "caption_template": "And our research hasn't measured one above zero."
+  },
+  {
+   "id": "c19",
+   "scene": "end",
+   "caption": "Verdict: a lottery ticket, priced well. Still a lottery ticket.",
+   "visual": "Aurum end card.",
+   "caption_template": "Verdict: a lottery ticket, priced well. Still a lottery ticket."
+  }
+ ]
+}

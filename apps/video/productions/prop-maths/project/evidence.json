@@ -1,0 +1,518 @@
+{
+ "pins": {
+  "eager": {
+   "branch": "claude/eager-tesla-90orqs",
+   "commit": "db00d8cc47cb192cf2f742b93d3718bfaebe4394"
+  }
+ },
+ "claims": {
+  "n_sims": {
+   "label": "simulated traders per setting",
+   "value": 5000,
+   "display": "5,000",
+   "speak": "five thousand",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/config/N"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "fee": {
+   "label": "challenge fee, US dollars",
+   "value": 578.8399999999999,
+   "display": "$579",
+   "speak": "five hundred and seventy-nine dollars",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/config/fee"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "account": {
+   "label": "the challenge simulated (named in the evidence, not on screen)",
+   "value": "1-Step 100K",
+   "display": "$100,000",
+   "speak": "a hundred thousand dollar",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/06-account-rule-and-risk-audit.md#L1"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "target": {
+   "label": "profit target, % of the account",
+   "value": 10,
+   "display": "10%",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/06-account-rule-and-risk-audit.md#L99"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "max_loss": {
+   "label": "maximum loss limit, % of the account",
+   "value": 10,
+   "display": "10%",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/06-account-rule-and-risk-audit.md#L28"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "daily_loss": {
+   "label": "daily loss limit, % of the account",
+   "value": 3,
+   "display": "3%",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/06-account-rule-and-risk-audit.md#L41"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r025_risk": {
+   "label": "risk per trade, 0.25%",
+   "value": 0.25,
+   "display": "0.25%",
+   "speak": "a quarter of a percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/3"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r025_ev": {
+   "label": "expected net $ per ticket after fees, zero edge, 0.25%",
+   "value": -574.0699999999869,
+   "display": "−$574",
+   "speak": "minus five hundred and seventy-four dollars",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/3"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r025_loss": {
+   "label": "share of traders who lose money, zero edge, 0.25%",
+   "value": 0.997,
+   "display": "100%",
+   "speak": "one hundred percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/3"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r025_open": {
+   "label": "share still short of the target after 12 months, zero edge, 0.25%",
+   "value": 0.9686,
+   "display": "97%",
+   "speak": "ninety-seven percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/3"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r025_pass": {
+   "label": "share passing the first evaluation, zero edge, 0.25%",
+   "value": 0.0106,
+   "display": "1%",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/3"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r025_paid": {
+   "label": "share with a first payout within 12 months, zero edge, 0.25%",
+   "value": 0.0072,
+   "display": "1%",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/3"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r025_p90": {
+   "label": "the luckiest tenth's net result (p90), zero edge, 0.25%",
+   "value": -578.8399999999999,
+   "display": "−$579",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/3"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r050_risk": {
+   "label": "risk per trade, 0.50%",
+   "value": 0.5,
+   "display": "0.5%",
+   "speak": "half a percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/10"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r050_ev": {
+   "label": "expected net $ per ticket after fees, zero edge, 0.50%",
+   "value": -84.65000000000593,
+   "display": "−$85",
+   "speak": "minus eighty-five dollars",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/10"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r050_loss": {
+   "label": "share of traders who lose money, zero edge, 0.50%",
+   "value": 0.868,
+   "display": "87%",
+   "speak": "eighty-seven percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/10"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r050_open": {
+   "label": "share still short of the target after 12 months, zero edge, 0.50%",
+   "value": 0.415,
+   "display": "42%",
+   "speak": "forty-two percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/10"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r050_pass": {
+   "label": "share passing the first evaluation, zero edge, 0.50%",
+   "value": 0.2136,
+   "display": "21%",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/10"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r050_paid": {
+   "label": "share with a first payout within 12 months, zero edge, 0.50%",
+   "value": 0.162,
+   "display": "16%",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/10"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r050_p90": {
+   "label": "the luckiest tenth's net result (p90), zero edge, 0.50%",
+   "value": 1221.16,
+   "display": "+$1,221",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/10"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r100_risk": {
+   "label": "risk per trade, 1.00%",
+   "value": 1.0,
+   "display": "1%",
+   "speak": "one percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/17"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r100_ev": {
+   "label": "expected net $ per ticket after fees, zero edge, 1.00%",
+   "value": 1861.4200000001053,
+   "display": "+$1,861",
+   "speak": "plus one thousand eight hundred and sixty-one dollars",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/17"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r100_loss": {
+   "label": "share of traders who lose money, zero edge, 1.00%",
+   "value": 0.703,
+   "display": "70%",
+   "speak": "seventy percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/17"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r100_open": {
+   "label": "share still short of the target after 12 months, zero edge, 1.00%",
+   "value": 0.004,
+   "display": "0%",
+   "speak": "zero percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/17"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r100_pass": {
+   "label": "share passing the first evaluation, zero edge, 1.00%",
+   "value": 0.3766,
+   "display": "38%",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/17"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r100_paid": {
+   "label": "share with a first payout within 12 months, zero edge, 1.00%",
+   "value": 0.3194,
+   "display": "32%",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/17"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r100_p90": {
+   "label": "the luckiest tenth's net result (p90), zero edge, 1.00%",
+   "value": 8421.160000000002,
+   "display": "+$8,421",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/17"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r140_risk": {
+   "label": "risk per trade, 1.40%",
+   "value": 1.4,
+   "display": "1.4%",
+   "speak": "one point four percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/24"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r140_ev": {
+   "label": "expected net $ per ticket after fees, zero edge, 1.40%",
+   "value": 1980.508000000104,
+   "display": "+$1,981",
+   "speak": "plus one thousand nine hundred and eighty-one dollars",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/24"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r140_loss": {
+   "label": "share of traders who lose money, zero edge, 1.40%",
+   "value": 0.7426,
+   "display": "74%",
+   "speak": "seventy-four percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/24"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r140_open": {
+   "label": "share still short of the target after 12 months, zero edge, 1.40%",
+   "value": 0.0,
+   "display": "0%",
+   "speak": "zero percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/24"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r140_pass": {
+   "label": "share passing the first evaluation, zero edge, 1.40%",
+   "value": 0.3428,
+   "display": "34%",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/24"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r140_paid": {
+   "label": "share with a first payout within 12 months, zero edge, 1.40%",
+   "value": 0.263,
+   "display": "26%",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/24"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r140_p90": {
+   "label": "the luckiest tenth's net result (p90), zero edge, 1.40%",
+   "value": 9501.16,
+   "display": "+$9,501",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/24"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "r140_lose_n": {
+   "label": "the same, of every 100 traders",
+   "value": 74,
+   "display": "74",
+   "speak": null,
+   "unit": "",
+   "refs": [],
+   "derivation": "round(r140_loss × 100)",
+   "inputs": [
+    "r140_loss"
+   ],
+   "note": ""
+  },
+  "r140_neg_ev": {
+   "label": "expected net $ at 1.4% risk and an edge of −0.10R (a losing trader)",
+   "value": -300.5888000000236,
+   "display": "−$301",
+   "speak": "minus three hundred and one dollars",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/risk_audit.json#/rows/21"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "ind_pass": {
+   "label": "industry: share of challenge traders who pass (FPFX, 2024)",
+   "value": 14,
+   "display": "14%",
+   "speak": "fourteen percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p909/00-capital-acquisition-reality-check.md#L15"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "ind_paid": {
+   "label": "industry: share of traders ever paid (FPFX, 2024)",
+   "value": 7,
+   "display": "7%",
+   "speak": "seven percent",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p909/00-capital-acquisition-reality-check.md#L15"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "no_edge": {
+   "label": "no measured net edge above zero in P800-P910",
+   "value": "none measured above zero",
+   "display": "NONE MEASURED ABOVE ZERO",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p910/06-account-rule-and-risk-audit.md#L170"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  }
+ },
+ "series": {}
+}

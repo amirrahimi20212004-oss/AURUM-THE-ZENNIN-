@@ -1,0 +1,218 @@
+{
+ "fps": 30,
+ "duration_s": 86.15,
+ "frames": 2584,
+ "clock": "narration: each line starts `pause` seconds after the previous line ends",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "hook",
+   "pause_before_s": 0.33,
+   "start_s": 0.33,
+   "end_s": 2.32,
+   "start_frame": 10,
+   "end_frame": 70,
+   "caption": "Can you beat the prop firms with maths?"
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "pause_before_s": 0.5,
+   "start_s": 2.82,
+   "end_s": 6.92,
+   "start_frame": 85,
+   "end_frame": 208,
+   "caption": "We simulated **5,000** traders taking a **$100,000** challenge."
+  },
+  {
+   "id": "c03",
+   "scene": "deal",
+   "pause_before_s": 0.7,
+   "start_s": 7.62,
+   "end_s": 11.855,
+   "start_frame": 229,
+   "end_frame": 356,
+   "caption": "Here's the deal. You pay a fee: **$579**."
+  },
+  {
+   "id": "c04",
+   "scene": "deal",
+   "pause_before_s": 0.45,
+   "start_s": 12.305,
+   "end_s": 15.585,
+   "start_frame": 369,
+   "end_frame": 468,
+   "caption": "Reach the target before you hit the loss limit, and they pay you a share."
+  },
+  {
+   "id": "c05",
+   "scene": "deal",
+   "pause_before_s": 0.45,
+   "start_s": 16.035,
+   "end_s": 19.685,
+   "start_frame": 481,
+   "end_frame": 591,
+   "caption": "The trick: your loss is capped at the fee. Your payouts aren't."
+  },
+  {
+   "id": "c06",
+   "scene": "risk",
+   "pause_before_s": 0.7,
+   "start_s": 20.385,
+   "end_s": 22.775,
+   "start_frame": 612,
+   "end_frame": 683,
+   "caption": "So, how much should you risk on each trade?"
+  },
+  {
+   "id": "c07",
+   "scene": "risk",
+   "pause_before_s": 0.5,
+   "start_s": 23.275,
+   "end_s": 29.245,
+   "start_frame": 698,
+   "end_frame": 877,
+   "caption": "Play it safe, at **0.25%**, and **97%** are still short of the target a year later."
+  },
+  {
+   "id": "c08",
+   "scene": "risk",
+   "pause_before_s": 0.45,
+   "start_s": 29.695,
+   "end_s": 30.73,
+   "start_frame": 891,
+   "end_frame": 922,
+   "caption": "You just lose the fee."
+  },
+  {
+   "id": "c09",
+   "scene": "risk",
+   "pause_before_s": 0.45,
+   "start_s": 31.18,
+   "end_s": 36.48,
+   "start_frame": 935,
+   "end_frame": 1094,
+   "caption": "Risk **1.4%** a trade, the most the rules allow, and on paper, you come out ahead."
+  },
+  {
+   "id": "c10",
+   "scene": "risk",
+   "pause_before_s": 0.45,
+   "start_s": 36.93,
+   "end_s": 42.145,
+   "start_frame": 1108,
+   "end_frame": 1264,
+   "caption": "Even with zero skill: **+$1,981** a ticket, on average."
+  },
+  {
+   "id": "c11",
+   "scene": "lottery",
+   "pause_before_s": 0.7,
+   "start_s": 42.845,
+   "end_s": 46.65,
+   "start_frame": 1285,
+   "end_frame": 1400,
+   "caption": "But that average hides something: **74%** still lose their fee."
+  },
+  {
+   "id": "c12",
+   "scene": "lottery",
+   "pause_before_s": 0.45,
+   "start_s": 47.1,
+   "end_s": 52.555,
+   "start_frame": 1413,
+   "end_frame": 1577,
+   "caption": "A few big payouts carry everyone else. It's a lottery ticket, with good odds, on paper."
+  },
+  {
+   "id": "c13",
+   "scene": "real",
+   "pause_before_s": 0.7,
+   "start_s": 53.255,
+   "end_s": 54.59,
+   "start_frame": 1598,
+   "end_frame": 1638,
+   "caption": "And the paper is too kind."
+  },
+  {
+   "id": "c14",
+   "scene": "real",
+   "pause_before_s": 0.45,
+   "start_s": 55.04,
+   "end_s": 56.95,
+   "start_frame": 1651,
+   "end_frame": 1708,
+   "caption": "It assumes every trade is independent."
+  },
+  {
+   "id": "c14b",
+   "scene": "real",
+   "pause_before_s": 0.45,
+   "start_s": 57.4,
+   "end_s": 59.85,
+   "start_frame": 1722,
+   "end_frame": 1796,
+   "caption": "Real markets have losing streaks, and gaps."
+  },
+  {
+   "id": "c15",
+   "scene": "real",
+   "pause_before_s": 0.45,
+   "start_s": 60.3,
+   "end_s": 63.8,
+   "start_frame": 1809,
+   "end_frame": 1914,
+   "caption": "And firms can refuse a payout. Nobody measures how often."
+  },
+  {
+   "id": "c16",
+   "scene": "real",
+   "pause_before_s": 0.45,
+   "start_s": 64.25,
+   "end_s": 69.92,
+   "start_frame": 1928,
+   "end_frame": 2098,
+   "caption": "Real industry data: only **14%** of traders pass, and just **7%** ever get paid."
+  },
+  {
+   "id": "c17",
+   "scene": "verdict",
+   "pause_before_s": 0.7,
+   "start_s": 70.62,
+   "end_s": 75.19,
+   "start_frame": 2119,
+   "end_frame": 2256,
+   "caption": "So, can maths beat them? It can tilt the odds, a little, on paper."
+  },
+  {
+   "id": "c18",
+   "scene": "verdict",
+   "pause_before_s": 0.45,
+   "start_s": 75.64,
+   "end_s": 77.495,
+   "start_frame": 2269,
+   "end_frame": 2325,
+   "caption": "Maths is no substitute for an edge."
+  },
+  {
+   "id": "c18b",
+   "scene": "verdict",
+   "pause_before_s": 0.45,
+   "start_s": 77.945,
+   "end_s": 80.05,
+   "start_frame": 2338,
+   "end_frame": 2402,
+   "caption": "And our research hasn't measured one above zero."
+  },
+  {
+   "id": "c19",
+   "scene": "end",
+   "pause_before_s": 0.7,
+   "start_s": 80.75,
+   "end_s": 85.15,
+   "start_frame": 2422,
+   "end_frame": 2554,
+   "caption": "Verdict: a lottery ticket, priced well. Still a lottery ticket."
+  }
+ ]
+}
