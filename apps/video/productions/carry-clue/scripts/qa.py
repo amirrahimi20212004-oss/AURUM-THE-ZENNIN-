@@ -508,7 +508,7 @@ def main() -> None:
     # the drawings of ideas say so whenever they are on screen
     drawn = {p.scene.key: p for p in prod.placements}
     times = [*np.linspace(tl("c04", 0.4), tl("c05", 0.5), 3), *np.linspace(tl("c09", 1.0), drawn["clue1"].t_out - 0.6, 4),
-             *np.linspace(tl("c14", 0.5), drawn["clue2"].t_out - 0.6, 3), *np.linspace(tl("c16", 0.6), drawn["fix"].t_out - 0.6, 3)]
+             *np.linspace(tl("c13b", 0.5), drawn["clue2"].t_out - 0.6, 3), *np.linspace(tl("c16", 0.6), drawn["fix"].t_out - 0.6, 3)]
     label_ok = all(any("ILLUSTRATION" in t for t, _ in render_frame(prod, round(tt * FPS), 1)[1]) for tt in times)
     rep.add("11. the drawings of ideas are labelled illustrations throughout", label_ok)
 

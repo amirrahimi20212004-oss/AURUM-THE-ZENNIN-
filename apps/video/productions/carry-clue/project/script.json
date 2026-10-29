@@ -7,7 +7,7 @@
   "rate": 1.2
  },
  "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
- "plain_language": "Style bible section 11: Sharpe is 'scored'; the null is 'a random guesser'; the open experiment is said to be not yet run.",
+ "plain_language": "Written for a 14-15 year old: Sharpe is 'scored'; the null is 'a coin flip'; volatility is 'prices jump around'; signal vs noise is a whisper at a party; the open experiment is said to be not yet run.",
  "pauses": "Not set by hand: closest-edge/scripts/ce/voice.py rests at each punctuation mark.",
  "cues": [
   {
@@ -19,124 +19,142 @@
   {
    "id": "c02",
    "scene": "hook",
-   "caption": "And that's good news. Here's why.",
+   "caption": "But that's actually good news. Here's why.",
    "visual": "GOOD NEWS? builds in green."
   },
   {
    "id": "c03",
    "scene": "idea",
    "caption": "The idea is called carry.",
-   "visual": "CARRY: hold the currency that pays more interest."
+   "visual": "THE IDEA: CARRY."
   },
   {
    "id": "c04",
    "scene": "idea",
-   "caption": "Hold the currency that pays more interest. Pocket the difference.",
-   "visual": "Two coins: high rate vs low rate; the gap flows."
+   "caption": "Some countries pay more interest on savings than others.",
+   "visual": "Two coins: high interest, low interest."
+  },
+  {
+   "id": "c04b",
+   "scene": "idea",
+   "caption": "Keep your money where it pays more, and collect the extra.",
+   "visual": "The extra flows to the coin you hold."
   },
   {
    "id": "c05",
    "scene": "idea",
-   "caption": "We tested it on **{fx_years}**, after costs.",
-   "speak": "We tested it on {fx_years:speak}, after costs.",
-   "visual": "{fx_years}, 20 bp costs."
+   "caption": "We tested it on real prices from **{fx_years}**, fees included.",
+   "speak": "We tested it on real prices from {fx_years:speak}, fees included.",
+   "visual": "REAL PRICES 2015–2026 · FEES PAID."
   },
   {
    "id": "c06",
    "scene": "idea",
-   "caption": "Simply holding scored **{f_bh_hi}**. Carry scored **{f_carry_hi}**.",
-   "speak": "Simply holding scored {f_bh_hi:speak}. Carry scored {f_carry_hi:speak}.",
-   "visual": "Score bars: hold vs carry vs random."
+   "caption": "Just holding scored **{f_bh_hi}**. Carry did worse: **{f_carry_hi}**.",
+   "speak": "Just holding scored {f_bh_hi:speak}. Carry did worse: {f_carry_hi:speak}.",
+   "visual": "Score bars: holding vs carry."
   },
   {
    "id": "c07",
    "scene": "idea",
-   "caption": "It barely beat a random guesser, by **{carry_edge}**.",
-   "speak": "It barely beat a random guesser, by {carry_edge:speak}.",
-   "visual": "Random-guess bar; tiny gap labelled +0.046."
+   "caption": "A coin flip did nearly as well. Carry led by just **{carry_edge}**.",
+   "speak": "A coin flip did nearly as well. Carry led by just {carry_edge:speak}.",
+   "visual": "Coin-flip bar; CARRY WAS AHEAD BY JUST +0.046."
   },
   {
    "id": "c08",
    "scene": "clue1",
-   "caption": "But it didn't fail at random. Clue one:",
+   "caption": "But we know why it failed. Clue one:",
    "visual": "CLUE ONE."
   },
   {
    "id": "c09",
    "scene": "clue1",
-   "caption": "all **{n_pairs}** currency pairs were priced against the dollar.",
-   "speak": "all {n_pairs:speak} currency pairs were priced against the dollar.",
-   "visual": "Six pairs, each wired to USD."
+   "caption": "all **{n_pairs}** currencies we tested were tied to the US dollar.",
+   "speak": "all {n_pairs:speak} currencies we tested were tied to the US dollar.",
+   "visual": "Six currencies, each wired to USD."
   },
   {
    "id": "c10",
    "scene": "clue1",
-   "caption": "So every bet pointed the same way. One bet, not **{n_pairs}**.",
-   "speak": "So every bet pointed the same way. One bet, not {n_pairs:speak}.",
-   "visual": "All arrows swing to one direction."
+   "caption": "So it was really one bet on the dollar, not **{n_pairs}** bets.",
+   "speak": "So it was really one bet on the dollar, not {n_pairs:speak} bets.",
+   "visual": "All arrows swing one way. ONE BET, NOT 6."
   },
   {
    "id": "c11",
    "scene": "clue2",
-   "caption": "Clue two: real carry funds hold **{real_books}** pairs.",
-   "speak": "Clue two: real carry funds hold {real_books:speak} pairs.",
+   "caption": "Clue two: big carry funds use **{real_books}** currency pairs at once.",
+   "speak": "Clue two: big carry funds use {real_books:speak} currency pairs at once.",
    "visual": "CLUE TWO. 6 vs 20+."
   },
   {
    "id": "c12",
    "scene": "clue2",
-   "caption": "Because the signal is tiny: rate gaps of **{diff_range}** a year,",
-   "speak": "Because the signal is tiny: rate gaps of {diff_range:speak} a year,",
+   "caption": "Because the extra interest is tiny: **{diff_range}** a year.",
+   "speak": "Because the extra interest is tiny: {diff_range:speak} a year.",
    "visual": "Small green bar: 0–2.5%."
   },
   {
    "id": "c13",
    "scene": "clue2",
-   "caption": "against price swings of **{vol_range}**.",
-   "speak": "against price swings of {vol_range:speak}.",
-   "visual": "Big red band: 8–10%."
+   "caption": "But prices jump around by **{vol_range}** a year.",
+   "speak": "But prices jump around by {vol_range:speak} a year.",
+   "visual": "Big red bar: 8–10%."
+  },
+  {
+   "id": "c13b",
+   "scene": "clue2",
+   "caption": "It's like trying to hear a whisper at a loud party.",
+   "visual": "THE PARTY NOISE line."
   },
   {
    "id": "c14",
    "scene": "clue2",
-   "caption": "Only many pairs together can lift it above the noise.",
-   "visual": "Many small bars stack up."
+   "caption": "Lots of whispers together are easier to hear.",
+   "visual": "Whispers stack above the noise line (illustration)."
   },
   {
    "id": "c15",
    "scene": "fix",
-   "caption": "Both clues point to the same fix.",
-   "visual": "THE FIX."
+   "caption": "So the fix is clear.",
+   "visual": "THE FIX: MORE PAIRS."
   },
   {
    "id": "c16",
    "scene": "fix",
-   "caption": "Next test: **{next_pairs}** pairs, including ones without the dollar.",
-   "speak": "Next test: {next_pairs:speak} pairs, including ones without the dollar.",
-   "visual": "24 pairs, crosses lit. NOT YET RUN."
+   "caption": "Next test: **{next_pairs}** pairs, not all tied to the dollar.",
+   "speak": "Next test: {next_pairs:speak} pairs, not all tied to the dollar.",
+   "visual": "24 squares light up. NOT YET RUN."
   },
   {
    "id": "c17",
    "scene": "fix",
-   "caption": "If rates still sit close together, carry has nothing to trade.",
-   "visual": "Decision gauge: spread small → stop; wide → test."
+   "caption": "We haven't run it yet.",
+   "visual": "THE TEST: ARE THE RATES DIFFERENT ENOUGH?"
+  },
+  {
+   "id": "c17b",
+   "scene": "fix",
+   "caption": "If the rates are too similar, there's nothing to trade.",
+   "visual": "TOO SIMILAR: NOTHING TO TRADE / DIFFERENT ENOUGH: WORTH TESTING."
   },
   {
    "id": "c18",
    "scene": "verdict",
-   "caption": "Either way, we learn something real.",
+   "caption": "Either way, we'll learn something.",
    "visual": "EITHER WAY, WE LEARN."
   },
   {
    "id": "c19",
    "scene": "verdict",
-   "caption": "The hope: a failure you can explain is a map, not a dead end.",
-   "visual": "A FAILURE YOU CAN EXPLAIN IS A MAP."
+   "caption": "The hope: know why it failed, and you know what to try next.",
+   "visual": "IF YOU KNOW WHY IT FAILED, YOU KNOW WHAT TO TRY NEXT."
   },
   {
    "id": "c20",
    "scene": "end",
-   "caption": "Aurum research. Ask why it failed.",
+   "caption": "Aurum research. Always ask why.",
    "visual": "End card."
   }
  ]

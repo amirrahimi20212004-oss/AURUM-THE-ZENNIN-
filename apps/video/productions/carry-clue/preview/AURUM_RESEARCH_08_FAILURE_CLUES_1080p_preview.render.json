@@ -1,8 +1,8 @@
 {
  "out": "preview/AURUM_RESEARCH_08_FAILURE_CLUES_1080p_preview.mp4",
  "resolution": "1080x1920",
- "frames": 2077,
- "frame_digest_sha256": "1308ae1ab9e611ec8c57db1ef40b67fc3e837baaa625af753b4923323b58269c",
+ "frames": 2343,
+ "frame_digest_sha256": "2dfff212c7b34a818134524a2f3ae45a78a03d28e4d89795249ec4a143f312b6",
  "encoder": {
   "note": "re-encoded for the repository: H.264 CRF 20, max 6 Mb/s (the motion upgrade's moving grid made the master-profile preview too large for git); frame digest is of the raw render"
  }

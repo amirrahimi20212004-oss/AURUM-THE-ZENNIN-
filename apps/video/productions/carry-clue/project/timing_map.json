@@ -1,7 +1,7 @@
 {
  "fps": 30,
- "duration_s": 69.225,
- "frames": 2077,
+ "duration_s": 78.105,
+ "frames": 2343,
  "clock": "narration: each line starts `pause` seconds after the previous line ends",
  "cues": [
   {
@@ -19,190 +19,220 @@
    "scene": "hook",
    "pause_before_s": 0.45,
    "start_s": 2.25,
-   "end_s": 4.185,
+   "end_s": 4.68,
    "start_frame": 68,
-   "end_frame": 126,
-   "caption": "And that's good news. Here's why."
+   "end_frame": 140,
+   "caption": "But that's actually good news. Here's why."
   },
   {
    "id": "c03",
    "scene": "idea",
    "pause_before_s": 0.7,
-   "start_s": 4.885,
-   "end_s": 6.11,
-   "start_frame": 147,
-   "end_frame": 183,
+   "start_s": 5.38,
+   "end_s": 6.605,
+   "start_frame": 161,
+   "end_frame": 198,
    "caption": "The idea is called carry."
   },
   {
    "id": "c04",
    "scene": "idea",
    "pause_before_s": 0.45,
-   "start_s": 6.56,
-   "end_s": 10.1,
-   "start_frame": 197,
-   "end_frame": 303,
-   "caption": "Hold the currency that pays more interest. Pocket the difference."
+   "start_s": 7.055,
+   "end_s": 9.915,
+   "start_frame": 212,
+   "end_frame": 297,
+   "caption": "Some countries pay more interest on savings than others."
+  },
+  {
+   "id": "c04b",
+   "scene": "idea",
+   "pause_before_s": 0.45,
+   "start_s": 10.365,
+   "end_s": 13.3,
+   "start_frame": 311,
+   "end_frame": 399,
+   "caption": "Keep your money where it pays more, and collect the extra."
   },
   {
    "id": "c05",
    "scene": "idea",
    "pause_before_s": 0.45,
-   "start_s": 10.55,
-   "end_s": 14.465,
-   "start_frame": 316,
-   "end_frame": 434,
-   "caption": "We tested it on **2015–2026**, after costs."
+   "start_s": 13.75,
+   "end_s": 18.735,
+   "start_frame": 412,
+   "end_frame": 562,
+   "caption": "We tested it on real prices from **2015–2026**, fees included."
   },
   {
    "id": "c06",
    "scene": "idea",
    "pause_before_s": 0.45,
-   "start_s": 14.915,
-   "end_s": 20.275,
-   "start_frame": 447,
-   "end_frame": 608,
-   "caption": "Simply holding scored **−0.25**. Carry scored **−0.39**."
+   "start_s": 19.185,
+   "end_s": 24.82,
+   "start_frame": 576,
+   "end_frame": 745,
+   "caption": "Just holding scored **−0.25**. Carry did worse: **−0.39**."
   },
   {
    "id": "c07",
    "scene": "idea",
    "pause_before_s": 0.45,
-   "start_s": 20.725,
-   "end_s": 24.02,
-   "start_frame": 622,
-   "end_frame": 721,
-   "caption": "It barely beat a random guesser, by **+0.046**."
+   "start_s": 25.27,
+   "end_s": 29.58,
+   "start_frame": 758,
+   "end_frame": 887,
+   "caption": "A coin flip did nearly as well. Carry led by just **+0.046**."
   },
   {
    "id": "c08",
    "scene": "clue1",
    "pause_before_s": 0.7,
-   "start_s": 24.72,
-   "end_s": 27.13,
-   "start_frame": 742,
-   "end_frame": 814,
-   "caption": "But it didn't fail at random. Clue one:"
+   "start_s": 30.28,
+   "end_s": 32.44,
+   "start_frame": 908,
+   "end_frame": 973,
+   "caption": "But we know why it failed. Clue one:"
   },
   {
    "id": "c09",
    "scene": "clue1",
    "pause_before_s": 0.32,
-   "start_s": 27.45,
-   "end_s": 30.255,
-   "start_frame": 824,
-   "end_frame": 908,
-   "caption": "all **6** currency pairs were priced against the dollar."
+   "start_s": 32.76,
+   "end_s": 35.865,
+   "start_frame": 983,
+   "end_frame": 1076,
+   "caption": "all **6** currencies we tested were tied to the US dollar."
   },
   {
    "id": "c10",
    "scene": "clue1",
    "pause_before_s": 0.45,
-   "start_s": 30.705,
-   "end_s": 34.3,
-   "start_frame": 921,
-   "end_frame": 1029,
-   "caption": "So every bet pointed the same way. One bet, not **6**."
+   "start_s": 36.315,
+   "end_s": 39.2,
+   "start_frame": 1089,
+   "end_frame": 1176,
+   "caption": "So it was really one bet on the dollar, not **6** bets."
   },
   {
    "id": "c11",
    "scene": "clue2",
    "pause_before_s": 0.7,
-   "start_s": 35.0,
-   "end_s": 38.25,
-   "start_frame": 1050,
-   "end_frame": 1148,
-   "caption": "Clue two: real carry funds hold **20+** pairs."
+   "start_s": 39.9,
+   "end_s": 44.015,
+   "start_frame": 1197,
+   "end_frame": 1320,
+   "caption": "Clue two: big carry funds use **20+** currency pairs at once."
   },
   {
    "id": "c12",
    "scene": "clue2",
    "pause_before_s": 0.45,
-   "start_s": 38.7,
-   "end_s": 43.125,
-   "start_frame": 1161,
-   "end_frame": 1294,
-   "caption": "Because the signal is tiny: rate gaps of **0–2.5%** a year,"
+   "start_s": 44.465,
+   "end_s": 48.525,
+   "start_frame": 1334,
+   "end_frame": 1456,
+   "caption": "Because the extra interest is tiny: **0–2.5%** a year."
   },
   {
    "id": "c13",
    "scene": "clue2",
-   "pause_before_s": 0.22,
-   "start_s": 43.345,
-   "end_s": 45.535,
-   "start_frame": 1300,
-   "end_frame": 1366,
-   "caption": "against price swings of **8–10%**."
+   "pause_before_s": 0.45,
+   "start_s": 48.975,
+   "end_s": 51.79,
+   "start_frame": 1469,
+   "end_frame": 1554,
+   "caption": "But prices jump around by **8–10%** a year."
+  },
+  {
+   "id": "c13b",
+   "scene": "clue2",
+   "pause_before_s": 0.45,
+   "start_s": 52.24,
+   "end_s": 54.925,
+   "start_frame": 1567,
+   "end_frame": 1648,
+   "caption": "It's like trying to hear a whisper at a loud party."
   },
   {
    "id": "c14",
    "scene": "clue2",
    "pause_before_s": 0.45,
-   "start_s": 45.985,
-   "end_s": 48.625,
-   "start_frame": 1380,
-   "end_frame": 1459,
-   "caption": "Only many pairs together can lift it above the noise."
+   "start_s": 55.375,
+   "end_s": 57.505,
+   "start_frame": 1661,
+   "end_frame": 1725,
+   "caption": "Lots of whispers together are easier to hear."
   },
   {
    "id": "c15",
    "scene": "fix",
    "pause_before_s": 0.7,
-   "start_s": 49.325,
-   "end_s": 51.02,
-   "start_frame": 1480,
-   "end_frame": 1531,
-   "caption": "Both clues point to the same fix."
+   "start_s": 58.205,
+   "end_s": 59.42,
+   "start_frame": 1746,
+   "end_frame": 1783,
+   "caption": "So the fix is clear."
   },
   {
    "id": "c16",
    "scene": "fix",
    "pause_before_s": 0.45,
-   "start_s": 51.47,
-   "end_s": 55.175,
-   "start_frame": 1544,
-   "end_frame": 1655,
-   "caption": "Next test: **24** pairs, including ones without the dollar."
+   "start_s": 59.87,
+   "end_s": 63.33,
+   "start_frame": 1796,
+   "end_frame": 1900,
+   "caption": "Next test: **24** pairs, not all tied to the dollar."
   },
   {
    "id": "c17",
    "scene": "fix",
    "pause_before_s": 0.45,
-   "start_s": 55.625,
-   "end_s": 58.845,
-   "start_frame": 1669,
-   "end_frame": 1765,
-   "caption": "If rates still sit close together, carry has nothing to trade."
+   "start_s": 63.78,
+   "end_s": 64.825,
+   "start_frame": 1913,
+   "end_frame": 1945,
+   "caption": "We haven't run it yet."
+  },
+  {
+   "id": "c17b",
+   "scene": "fix",
+   "pause_before_s": 0.45,
+   "start_s": 65.275,
+   "end_s": 67.915,
+   "start_frame": 1958,
+   "end_frame": 2037,
+   "caption": "If the rates are too similar, there's nothing to trade."
   },
   {
    "id": "c18",
    "scene": "verdict",
    "pause_before_s": 0.7,
-   "start_s": 59.545,
-   "end_s": 61.565,
-   "start_frame": 1786,
-   "end_frame": 1847,
-   "caption": "Either way, we learn something real."
+   "start_s": 68.615,
+   "end_s": 70.49,
+   "start_frame": 2058,
+   "end_frame": 2115,
+   "caption": "Either way, we'll learn something."
   },
   {
    "id": "c19",
    "scene": "verdict",
    "pause_before_s": 0.45,
-   "start_s": 62.015,
-   "end_s": 65.295,
-   "start_frame": 1860,
-   "end_frame": 1959,
-   "caption": "The hope: a failure you can explain is a map, not a dead end."
+   "start_s": 70.94,
+   "end_s": 74.16,
+   "start_frame": 2128,
+   "end_frame": 2225,
+   "caption": "The hope: know why it failed, and you know what to try next."
   },
   {
    "id": "c20",
    "scene": "end",
    "pause_before_s": 0.7,
-   "start_s": 65.995,
-   "end_s": 68.225,
-   "start_frame": 1980,
-   "end_frame": 2047,
-   "caption": "Aurum research. Ask why it failed."
+   "start_s": 74.86,
+   "end_s": 77.105,
+   "start_frame": 2246,
+   "end_frame": 2313,
+   "caption": "Aurum research. Always ask why."
   }
  ]
 }
