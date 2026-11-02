@@ -1,0 +1,218 @@
+{
+ "fps": 30,
+ "duration_s": 69.49,
+ "frames": 2085,
+ "clock": "narration: each line starts `pause` seconds after the previous line ends",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "hook",
+   "pause_before_s": 0.33,
+   "start_s": 0.33,
+   "end_s": 2.065,
+   "start_frame": 10,
+   "end_frame": 62,
+   "caption": "How does the market actually work?"
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "pause_before_s": 0.5,
+   "start_s": 2.565,
+   "end_s": 6.13,
+   "start_frame": 77,
+   "end_frame": 184,
+   "caption": "We watched **9.55 million** real gold prices to find out."
+  },
+  {
+   "id": "c03",
+   "scene": "shop",
+   "pause_before_s": 0.7,
+   "start_s": 6.83,
+   "end_s": 9.23,
+   "start_frame": 205,
+   "end_frame": 277,
+   "caption": "Think of the market as a shop that never closes."
+  },
+  {
+   "id": "c04",
+   "scene": "shop",
+   "pause_before_s": 0.45,
+   "start_s": 9.68,
+   "end_s": 13.475,
+   "start_frame": 290,
+   "end_frame": 404,
+   "caption": "Dealers show two prices: one to buy from you, one to sell to you."
+  },
+  {
+   "id": "c05",
+   "scene": "shop",
+   "pause_before_s": 0.45,
+   "start_s": 13.925,
+   "end_s": 16.37,
+   "start_frame": 418,
+   "end_frame": 491,
+   "caption": "The gap between them is the toll you pay to trade."
+  },
+  {
+   "id": "c06",
+   "scene": "shop",
+   "pause_before_s": 0.45,
+   "start_s": 16.82,
+   "end_s": 20.22,
+   "start_frame": 505,
+   "end_frame": 607,
+   "caption": "For gold, the usual toll was about **60¢** an ounce."
+  },
+  {
+   "id": "c07",
+   "scene": "relay",
+   "pause_before_s": 0.7,
+   "start_s": 20.92,
+   "end_s": 23.815,
+   "start_frame": 628,
+   "end_frame": 714,
+   "caption": "And the shop is passed around the world, like a relay race."
+  },
+  {
+   "id": "c08",
+   "scene": "relay",
+   "pause_before_s": 0.45,
+   "start_s": 24.265,
+   "end_s": 27.135,
+   "start_frame": 728,
+   "end_frame": 814,
+   "caption": "Asia goes first: **3.4 million** prices."
+  },
+  {
+   "id": "c09",
+   "scene": "relay",
+   "pause_before_s": 0.45,
+   "start_s": 27.585,
+   "end_s": 29.19,
+   "start_frame": 828,
+   "end_frame": 876,
+   "caption": "Then London: **2 million**."
+  },
+  {
+   "id": "c10",
+   "scene": "relay",
+   "pause_before_s": 0.45,
+   "start_s": 29.64,
+   "end_s": 33.27,
+   "start_frame": 889,
+   "end_frame": 998,
+   "caption": "Then London and New York, both awake: **1.8 million**."
+  },
+  {
+   "id": "c11",
+   "scene": "relay",
+   "pause_before_s": 0.45,
+   "start_s": 33.72,
+   "end_s": 37.09,
+   "start_frame": 1012,
+   "end_frame": 1113,
+   "caption": "Then New York: **2.1 million**. Then Asia again."
+  },
+  {
+   "id": "c12",
+   "scene": "toll",
+   "pause_before_s": 0.7,
+   "start_s": 37.79,
+   "end_s": 41.565,
+   "start_frame": 1134,
+   "end_frame": 1247,
+   "caption": "Here's the surprise: the usual toll was the same in every city."
+  },
+  {
+   "id": "c13",
+   "scene": "toll",
+   "pause_before_s": 0.45,
+   "start_s": 42.015,
+   "end_s": 44.54,
+   "start_frame": 1260,
+   "end_frame": 1336,
+   "caption": "About **60¢**, from Asia to New York."
+  },
+  {
+   "id": "c14",
+   "scene": "nervous",
+   "pause_before_s": 0.7,
+   "start_s": 45.24,
+   "end_s": 47.51,
+   "start_frame": 1357,
+   "end_frame": 1425,
+   "caption": "But sometimes, the dealers get nervous."
+  },
+  {
+   "id": "c15",
+   "scene": "nervous",
+   "pause_before_s": 0.45,
+   "start_s": 47.96,
+   "end_s": 51.03,
+   "start_frame": 1439,
+   "end_frame": 1531,
+   "caption": "Then the toll can jump to **$2.75** an ounce."
+  },
+  {
+   "id": "c16",
+   "scene": "nervous",
+   "pause_before_s": 0.45,
+   "start_s": 51.48,
+   "end_s": 53.28,
+   "start_frame": 1544,
+   "end_frame": 1598,
+   "caption": "New York had the most nervous moments."
+  },
+  {
+   "id": "c17",
+   "scene": "nervous",
+   "pause_before_s": 0.45,
+   "start_s": 53.73,
+   "end_s": 55.99,
+   "start_frame": 1612,
+   "end_frame": 1680,
+   "caption": "And nearly all of them came in a single month."
+  },
+  {
+   "id": "c18",
+   "scene": "lesson",
+   "pause_before_s": 0.7,
+   "start_s": 56.69,
+   "end_s": 59.01,
+   "start_frame": 1701,
+   "end_frame": 1770,
+   "caption": "So the price you see isn't always the price you get."
+  },
+  {
+   "id": "c19",
+   "scene": "lesson",
+   "pause_before_s": 0.45,
+   "start_s": 59.46,
+   "end_s": 63.075,
+   "start_frame": 1784,
+   "end_frame": 1892,
+   "caption": "The market is just people, quoting prices, around the clock."
+  },
+  {
+   "id": "c20",
+   "scene": "lesson",
+   "pause_before_s": 0.45,
+   "start_s": 63.525,
+   "end_s": 65.805,
+   "start_frame": 1906,
+   "end_frame": 1974,
+   "caption": "Know when the toll is high, before you trade."
+  },
+  {
+   "id": "c21",
+   "scene": "end",
+   "pause_before_s": 0.7,
+   "start_s": 66.505,
+   "end_s": 68.49,
+   "start_frame": 1995,
+   "end_frame": 2055,
+   "caption": "Aurum research. Watch the toll."
+  }
+ ]
+}

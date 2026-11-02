@@ -1,0 +1,284 @@
+{
+ "pins": {
+  "eager": {
+   "branch": "claude/eager-tesla-90orqs",
+   "commit": "db00d8cc47cb192cf2f742b93d3718bfaebe4394"
+  }
+ },
+ "claims": {
+  "ticks": {
+   "label": "usable XAU/USD quotes (ticks)",
+   "value": 9554056,
+   "display": "9,554,056",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-a-quote-corpus-audit.md#L7"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "ticks_m": {
+   "label": "the same, in millions",
+   "value": 9.554056,
+   "display": "9.55 million",
+   "speak": "over nine and a half million",
+   "unit": "",
+   "refs": [],
+   "derivation": "ticks / 1e6, two places",
+   "inputs": [
+    "ticks"
+   ],
+   "note": ""
+  },
+  "ticks_short": {
+   "label": "the same, for the title",
+   "value": 9554056,
+   "display": "9.5 million",
+   "speak": null,
+   "unit": "",
+   "refs": [],
+   "derivation": "ticks / 1e6, truncated to one place",
+   "inputs": [
+    "ticks"
+   ],
+   "note": ""
+  },
+  "span": {
+   "label": "quote window",
+   "value": "2026-05 to 2026-08",
+   "display": "MAY–AUG 2026",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-a-quote-corpus-audit.md#L8"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "med": {
+   "label": "median spread, whole sample",
+   "value": 0.6,
+   "display": "60¢",
+   "speak": "sixty cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L11"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "p95": {
+   "label": "95th-percentile spread, whole sample",
+   "value": 2.75,
+   "display": "$2.75",
+   "speak": "two dollars seventy-five",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L15"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "may_p90": {
+   "label": "90th-percentile spread, 2026-05 (the widest 1 quote in 10 starts here)",
+   "value": 0.64,
+   "display": "64¢",
+   "speak": "sixty-four cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L32"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "jun_p90": {
+   "label": "90th-percentile spread, 2026-06 (the widest 1 quote in 10 starts here)",
+   "value": 2.87,
+   "display": "$2.87",
+   "speak": "nearly three dollars",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L33"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "jul_p90": {
+   "label": "90th-percentile spread, 2026-07 (the widest 1 quote in 10 starts here)",
+   "value": 0.637,
+   "display": "64¢",
+   "speak": "sixty-four cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L34"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "aug_p90": {
+   "label": "90th-percentile spread, 2026-08 (the widest 1 quote in 10 starts here)",
+   "value": 0.712,
+   "display": "71¢",
+   "speak": "seventy-one cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L35"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "asia_p90": {
+   "label": "90th-percentile spread, asia session",
+   "value": 0.86,
+   "display": "86¢",
+   "speak": "eighty-six cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L49"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "london_p90": {
+   "label": "90th-percentile spread, london session",
+   "value": 0.769,
+   "display": "77¢",
+   "speak": "seventy-seven cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L50"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "ny_p90": {
+   "label": "90th-percentile spread, new_york session",
+   "value": 2.1,
+   "display": "$2.10",
+   "speak": "two dollars ten",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L52"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "asia_n": {
+   "label": "quotes in the asia session",
+   "value": 3357557,
+   "display": "3.4 million",
+   "speak": "three point four million",
+   "unit": "quotes",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L49"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "asia_med": {
+   "label": "median spread, asia session",
+   "value": 0.61,
+   "display": "61¢",
+   "speak": "sixty-one cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L49"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "london_n": {
+   "label": "quotes in the london session",
+   "value": 2026854,
+   "display": "2 million",
+   "speak": "two million",
+   "unit": "quotes",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L50"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "london_med": {
+   "label": "median spread, london session",
+   "value": 0.6,
+   "display": "60¢",
+   "speak": "sixty cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L50"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "overlap_n": {
+   "label": "quotes in the london_ny_overlap session",
+   "value": 1833390,
+   "display": "1.8 million",
+   "speak": "one point eight million",
+   "unit": "quotes",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L51"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "overlap_med": {
+   "label": "median spread, london_ny_overlap session",
+   "value": 0.6,
+   "display": "60¢",
+   "speak": "sixty cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L51"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "ny_n": {
+   "label": "quotes in the new_york session",
+   "value": 2116672,
+   "display": "2.1 million",
+   "speak": "two point one million",
+   "unit": "quotes",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L52"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "ny_med": {
+   "label": "median spread, new_york session",
+   "value": 0.6,
+   "display": "60¢",
+   "speak": "sixty cents",
+   "unit": "US dollars an ounce",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/m90/section-b-spread-distributions.md#L52"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  }
+ },
+ "series": {}
+}

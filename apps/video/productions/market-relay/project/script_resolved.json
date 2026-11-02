@@ -1,0 +1,169 @@
+{
+ "title": "Aurum Research 09: How Does the Market Actually Work? We Watched 9.5 Million Prices",
+ "voice": {
+  "engine": "festival",
+  "voice": "cmu_us_slt_arctic_hts",
+  "licence": "EST-2003 / BSD-3 (CMU ARCTIC; permits use for any purpose)",
+  "rate": 1.2
+ },
+ "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
+ "plain_language": "Written for a 14-15 year old: the spread is 'the toll'; dealers 'show two prices'; sessions are a relay; the 95th percentile is 'can jump to'; the 90th percentile is 'the priciest tenth' on screen.",
+ "pauses": "Not set by hand: closest-edge/scripts/ce/voice.py rests at each punctuation mark.",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "hook",
+   "caption": "How does the market actually work?",
+   "visual": "Title: HOW DOES THE MARKET ACTUALLY WORK?",
+   "caption_template": "How does the market actually work?"
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "caption": "We watched **9.55 million** real gold prices to find out.",
+   "speak": "We watched over nine and a half million real gold prices to find out.",
+   "visual": "A counter runs to 9.55 million.",
+   "caption_template": "We watched **{ticks_m}** real gold prices to find out."
+  },
+  {
+   "id": "c03",
+   "scene": "shop",
+   "caption": "Think of the market as a shop that never closes.",
+   "visual": "A shop counter, lights always on.",
+   "caption_template": "Think of the market as a shop that never closes."
+  },
+  {
+   "id": "c04",
+   "scene": "shop",
+   "caption": "Dealers show two prices: one to buy from you, one to sell to you.",
+   "visual": "Two price tags: WE BUY / WE SELL.",
+   "caption_template": "Dealers show two prices: one to buy from you, one to sell to you."
+  },
+  {
+   "id": "c05",
+   "scene": "shop",
+   "caption": "The gap between them is the toll you pay to trade.",
+   "visual": "The gap glows: THE TOLL.",
+   "caption_template": "The gap between them is the toll you pay to trade."
+  },
+  {
+   "id": "c06",
+   "scene": "shop",
+   "caption": "For gold, the usual toll was about **60¢** an ounce.",
+   "speak": "For gold, the usual toll was about sixty cents an ounce.",
+   "visual": "60¢ AN OUNCE · THE USUAL TOLL.",
+   "caption_template": "For gold, the usual toll was about **{med}** an ounce."
+  },
+  {
+   "id": "c07",
+   "scene": "relay",
+   "caption": "And the shop is passed around the world, like a relay race.",
+   "visual": "A world strip; a baton travels east to west.",
+   "caption_template": "And the shop is passed around the world, like a relay race."
+  },
+  {
+   "id": "c08",
+   "scene": "relay",
+   "caption": "Asia goes first: **3.4 million** prices.",
+   "speak": "Asia goes first: three point four million prices.",
+   "visual": "ASIA lights: 3.4 million.",
+   "caption_template": "Asia goes first: **{asia_n}** prices."
+  },
+  {
+   "id": "c09",
+   "scene": "relay",
+   "caption": "Then London: **2 million**.",
+   "speak": "Then London: two million.",
+   "visual": "LONDON: 2 million.",
+   "caption_template": "Then London: **{london_n}**."
+  },
+  {
+   "id": "c10",
+   "scene": "relay",
+   "caption": "Then London and New York, both awake: **1.8 million**.",
+   "speak": "Then London and New York, both awake: one point eight million.",
+   "visual": "BOTH: 1.8 million.",
+   "caption_template": "Then London and New York, both awake: **{overlap_n}**."
+  },
+  {
+   "id": "c11",
+   "scene": "relay",
+   "caption": "Then New York: **2.1 million**. Then Asia again.",
+   "speak": "Then New York: two point one million. Then Asia again.",
+   "visual": "NEW YORK: 2.1 million; the baton loops.",
+   "caption_template": "Then New York: **{ny_n}**. Then Asia again."
+  },
+  {
+   "id": "c12",
+   "scene": "toll",
+   "caption": "Here's the surprise: the usual toll was the same in every city.",
+   "visual": "Four tolls line up level.",
+   "caption_template": "Here's the surprise: the usual toll was the same in every city."
+  },
+  {
+   "id": "c13",
+   "scene": "toll",
+   "caption": "About **60¢**, from Asia to New York.",
+   "speak": "About sixty cents, from Asia to New York.",
+   "visual": "60¢ · 60¢ · 60¢ · 61¢.",
+   "caption_template": "About **{med}**, from Asia to New York."
+  },
+  {
+   "id": "c14",
+   "scene": "nervous",
+   "caption": "But sometimes, the dealers get nervous.",
+   "visual": "The tags start to shake.",
+   "caption_template": "But sometimes, the dealers get nervous."
+  },
+  {
+   "id": "c15",
+   "scene": "nervous",
+   "caption": "Then the toll can jump to **$2.75** an ounce.",
+   "speak": "Then the toll can jump to two dollars seventy-five an ounce.",
+   "visual": "The gap stretches: $2.75.",
+   "caption_template": "Then the toll can jump to **{p95}** an ounce."
+  },
+  {
+   "id": "c16",
+   "scene": "nervous",
+   "caption": "New York had the most nervous moments.",
+   "visual": "Bars: NEW YORK $2.10 vs LONDON 77¢ (the priciest tenth).",
+   "caption_template": "New York had the most nervous moments."
+  },
+  {
+   "id": "c17",
+   "scene": "nervous",
+   "caption": "And nearly all of them came in a single month.",
+   "visual": "Month strip: JUNE lit red.",
+   "caption_template": "And nearly all of them came in a single month."
+  },
+  {
+   "id": "c18",
+   "scene": "lesson",
+   "caption": "So the price you see isn't always the price you get.",
+   "visual": "PRICE YOU SEE ≠ PRICE YOU GET.",
+   "caption_template": "So the price you see isn't always the price you get."
+  },
+  {
+   "id": "c19",
+   "scene": "lesson",
+   "caption": "The market is just people, quoting prices, around the clock.",
+   "visual": "Many small price tags across the world.",
+   "caption_template": "The market is just people, quoting prices, around the clock."
+  },
+  {
+   "id": "c20",
+   "scene": "lesson",
+   "caption": "Know when the toll is high, before you trade.",
+   "visual": "CHECK THE TOLL FIRST.",
+   "caption_template": "Know when the toll is high, before you trade."
+  },
+  {
+   "id": "c21",
+   "scene": "end",
+   "caption": "Aurum research. Watch the toll.",
+   "visual": "End card.",
+   "caption_template": "Aurum research. Watch the toll."
+  }
+ ]
+}

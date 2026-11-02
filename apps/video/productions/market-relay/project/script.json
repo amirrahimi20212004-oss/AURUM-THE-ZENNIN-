@@ -1,0 +1,148 @@
+{
+ "title": "Aurum Research 09: How Does the Market Actually Work? We Watched 9.5 Million Prices",
+ "voice": {
+  "engine": "festival",
+  "voice": "cmu_us_slt_arctic_hts",
+  "licence": "EST-2003 / BSD-3 (CMU ARCTIC; permits use for any purpose)",
+  "rate": 1.2
+ },
+ "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
+ "plain_language": "Written for a 14-15 year old: the spread is 'the toll'; dealers 'show two prices'; sessions are a relay; the 95th percentile is 'can jump to'; the 90th percentile is 'the priciest tenth' on screen.",
+ "pauses": "Not set by hand: closest-edge/scripts/ce/voice.py rests at each punctuation mark.",
+ "cues": [
+  {
+   "id": "c01",
+   "scene": "hook",
+   "caption": "How does the market actually work?",
+   "visual": "Title: HOW DOES THE MARKET ACTUALLY WORK?"
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "caption": "We watched **{ticks_m}** real gold prices to find out.",
+   "speak": "We watched {ticks_m:speak} real gold prices to find out.",
+   "visual": "A counter runs to 9.55 million."
+  },
+  {
+   "id": "c03",
+   "scene": "shop",
+   "caption": "Think of the market as a shop that never closes.",
+   "visual": "A shop counter, lights always on."
+  },
+  {
+   "id": "c04",
+   "scene": "shop",
+   "caption": "Dealers show two prices: one to buy from you, one to sell to you.",
+   "visual": "Two price tags: WE BUY / WE SELL."
+  },
+  {
+   "id": "c05",
+   "scene": "shop",
+   "caption": "The gap between them is the toll you pay to trade.",
+   "visual": "The gap glows: THE TOLL."
+  },
+  {
+   "id": "c06",
+   "scene": "shop",
+   "caption": "For gold, the usual toll was about **{med}** an ounce.",
+   "speak": "For gold, the usual toll was about {med:speak} an ounce.",
+   "visual": "60¢ AN OUNCE · THE USUAL TOLL."
+  },
+  {
+   "id": "c07",
+   "scene": "relay",
+   "caption": "And the shop is passed around the world, like a relay race.",
+   "visual": "A world strip; a baton travels east to west."
+  },
+  {
+   "id": "c08",
+   "scene": "relay",
+   "caption": "Asia goes first: **{asia_n}** prices.",
+   "speak": "Asia goes first: {asia_n:speak} prices.",
+   "visual": "ASIA lights: 3.4 million."
+  },
+  {
+   "id": "c09",
+   "scene": "relay",
+   "caption": "Then London: **{london_n}**.",
+   "speak": "Then London: {london_n:speak}.",
+   "visual": "LONDON: 2 million."
+  },
+  {
+   "id": "c10",
+   "scene": "relay",
+   "caption": "Then London and New York, both awake: **{overlap_n}**.",
+   "speak": "Then London and New York, both awake: {overlap_n:speak}.",
+   "visual": "BOTH: 1.8 million."
+  },
+  {
+   "id": "c11",
+   "scene": "relay",
+   "caption": "Then New York: **{ny_n}**. Then Asia again.",
+   "speak": "Then New York: {ny_n:speak}. Then Asia again.",
+   "visual": "NEW YORK: 2.1 million; the baton loops."
+  },
+  {
+   "id": "c12",
+   "scene": "toll",
+   "caption": "Here's the surprise: the usual toll was the same in every city.",
+   "visual": "Four tolls line up level."
+  },
+  {
+   "id": "c13",
+   "scene": "toll",
+   "caption": "About **{med}**, from Asia to New York.",
+   "speak": "About {med:speak}, from Asia to New York.",
+   "visual": "60¢ · 60¢ · 60¢ · 61¢."
+  },
+  {
+   "id": "c14",
+   "scene": "nervous",
+   "caption": "But sometimes, the dealers get nervous.",
+   "visual": "The tags start to shake."
+  },
+  {
+   "id": "c15",
+   "scene": "nervous",
+   "caption": "Then the toll can jump to **{p95}** an ounce.",
+   "speak": "Then the toll can jump to {p95:speak} an ounce.",
+   "visual": "The gap stretches: $2.75."
+  },
+  {
+   "id": "c16",
+   "scene": "nervous",
+   "caption": "New York had the most nervous moments.",
+   "visual": "Bars: NEW YORK $2.10 vs LONDON 77¢ (the priciest tenth)."
+  },
+  {
+   "id": "c17",
+   "scene": "nervous",
+   "caption": "And nearly all of them came in a single month.",
+   "visual": "Month strip: JUNE lit red."
+  },
+  {
+   "id": "c18",
+   "scene": "lesson",
+   "caption": "So the price you see isn't always the price you get.",
+   "visual": "PRICE YOU SEE ≠ PRICE YOU GET."
+  },
+  {
+   "id": "c19",
+   "scene": "lesson",
+   "caption": "The market is just people, quoting prices, around the clock.",
+   "visual": "Many small price tags across the world."
+  },
+  {
+   "id": "c20",
+   "scene": "lesson",
+   "caption": "Know when the toll is high, before you trade.",
+   "visual": "CHECK THE TOLL FIRST."
+  },
+  {
+   "id": "c21",
+   "scene": "end",
+   "caption": "Aurum research. Watch the toll.",
+   "visual": "End card."
+  }
+ ]
+}
