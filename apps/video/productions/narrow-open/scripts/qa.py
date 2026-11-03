@@ -144,7 +144,8 @@ def decoded(
             "-v",
             "error",
             "-ss",
-            f"{t:.3f}",
+            # a little before the frame: a time rounded up to the millisecond can land on the next frame
+            f"{max(0.0, t - 0.4 / FPS):.3f}",
             "-i",
             str(path),
             "-frames:v",

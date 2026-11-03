@@ -3,8 +3,8 @@
  "voice": {
   "engine": "kokoro",
   "voice": "bm_daniel",
-  "speed": 1.12,
-  "rest_scale": 0.55,
+  "speed": 1.2,
+  "rest_scale": 0.45,
   "model": "Kokoro-82M v1.0 via kokoro-onnx",
   "licence": "Apache-2.0 (model and voices; permits commercial use)"
  },
@@ -24,17 +24,6 @@
    "keys": [
     "AURUM",
     "smartest"
-   ]
-  },
-  {
-   "id": "c00b",
-   "scene": "intro",
-   "caption": "Here's what it found.",
-   "head": "",
-   "tone": "white",
-   "mood": "none",
-   "keys": [
-    "found"
    ]
   },
   {
@@ -108,8 +97,8 @@
   {
    "id": "c07",
    "scene": "target",
-   "caption": "Out of **{trades}** trades, only **{hits}** ever got there.",
-   "speak": "Out of {trades:speak} trades, only {hits:speak} ever got there.",
+   "caption": "Of **{trades}** trades, only **{hits}** got there.",
+   "speak": "Of {trades:speak} trades, only {hits:speak} got there.",
    "head": "ONLY {hits}",
    "tone": "amber",
    "mood": "green",
@@ -213,7 +202,7 @@
   {
    "id": "c16",
    "scene": "geometry",
-   "caption": "A narrow box means a small risk, so the target sits closer.",
+   "caption": "A narrow box means small risk, so the target sits closer.",
    "head": "CLOSER TARGET",
    "tone": "mint",
    "mood": "green",
@@ -246,7 +235,7 @@
   {
    "id": "c19",
    "scene": "lesson",
-   "caption": "Before you trust a pattern, check your own rule did not create it.",
+   "caption": "Before you trust a pattern, check your rule did not create it.",
    "head": "CHECK YOUR RULE",
    "tone": "white",
    "mood": "none",

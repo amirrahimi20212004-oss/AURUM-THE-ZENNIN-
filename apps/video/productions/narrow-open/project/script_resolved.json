@@ -3,8 +3,8 @@
  "voice": {
   "engine": "kokoro",
   "voice": "bm_daniel",
-  "speed": 1.12,
-  "rest_scale": 0.55,
+  "speed": 1.2,
+  "rest_scale": 0.45,
   "model": "Kokoro-82M v1.0 via kokoro-onnx",
   "licence": "Apache-2.0 (model and voices; permits commercial use)"
  },
@@ -26,18 +26,6 @@
     "smartest"
    ],
    "caption_template": "This is AURUM, the world's smartest market research engine."
-  },
-  {
-   "id": "c00b",
-   "scene": "intro",
-   "caption": "Here's what it found.",
-   "head": "",
-   "tone": "white",
-   "mood": "none",
-   "keys": [
-    "found"
-   ],
-   "caption_template": "Here's what it found."
   },
   {
    "id": "c01",
@@ -116,15 +104,15 @@
   {
    "id": "c07",
    "scene": "target",
-   "caption": "Out of **4,328** trades, only **109** ever got there.",
-   "speak": "Out of four thousand three hundred and twenty-eight trades, only one hundred and nine ever got there.",
+   "caption": "Of **4,328** trades, only **109** got there.",
+   "speak": "Of four thousand three hundred and twenty-eight trades, only one hundred and nine got there.",
    "head": "ONLY 109",
    "tone": "amber",
    "mood": "green",
    "keys": [
     "only"
    ],
-   "caption_template": "Out of **{trades}** trades, only **{hits}** ever got there."
+   "caption_template": "Of **{trades}** trades, only **{hits}** got there."
   },
   {
    "id": "c08",
@@ -230,14 +218,14 @@
   {
    "id": "c16",
    "scene": "geometry",
-   "caption": "A narrow box means a small risk, so the target sits closer.",
+   "caption": "A narrow box means small risk, so the target sits closer.",
    "head": "CLOSER TARGET",
    "tone": "mint",
    "mood": "green",
    "keys": [
     "closer"
    ],
-   "caption_template": "A narrow box means a small risk, so the target sits closer."
+   "caption_template": "A narrow box means small risk, so the target sits closer."
   },
   {
    "id": "c17",
@@ -266,14 +254,14 @@
   {
    "id": "c19",
    "scene": "lesson",
-   "caption": "Before you trust a pattern, check your own rule did not create it.",
+   "caption": "Before you trust a pattern, check your rule did not create it.",
    "head": "CHECK YOUR RULE",
    "tone": "white",
    "mood": "none",
    "keys": [
     "rule"
    ],
-   "caption_template": "Before you trust a pattern, check your own rule did not create it."
+   "caption_template": "Before you trust a pattern, check your rule did not create it."
   },
   {
    "id": "c20",

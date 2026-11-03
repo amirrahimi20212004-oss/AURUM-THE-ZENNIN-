@@ -415,16 +415,17 @@ a full frame interval (2-14 samples by speed), as the references' whip frames ar
 
 Every episode opens with the house intro, before the hook:
 
-- **Voice** (cues `c00`, `c00b`, scene `intro`): "This is Aurum, the world's
-  smartest market research engine. Here's what it found." The caption writes
-  AURUM in capitals (it stays capitalised and amber); the voice says the word.
+- **Voice** (cue `c00`, scene `intro`): "This is Aurum, the world's smartest
+  market research engine." The caption writes AURUM in capitals (it stays
+  capitalised and amber); the voice says the word.
 - **Picture** (`gsv.stage.intro`, drawn over the dimmed world): a scan line
   passes once, HUD corners draw in, AURUM builds letter by letter (the
   headline's ghost-in and rise), an amber rule sweeps out from the centre, the
   tagline types on in mono with a cursor. At the end it lifts away while the
   camera punches from the whole world into the hook framing.
-- **Length**: about 5 s. Keep the line as written: it is the brand line, and
-  the hook must follow it immediately.
+- **Length**: about 3 s, and it counts inside the episode's length: a
+  60-second episode is 60 seconds with the intro. Keep the line as written: it
+  is the brand line, and the hook follows it immediately.
 - Wiring: `prod.intro = (0.0, T("c01", -0.15))`; the camera starts on a wide,
   dim framing of the world and its first move is a `punch` at `c01 - 0.4`.
 - The tagline is a brand statement, not an evidence claim, and is not drawn
