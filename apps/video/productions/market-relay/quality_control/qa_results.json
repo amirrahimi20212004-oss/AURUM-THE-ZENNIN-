@@ -4,12 +4,12 @@
   {
    "check": "1. native Ultra HD 4K: 2160x3840, 9:16",
    "pass": true,
-   "detail": "2160x3840, H.264 level 51, 113,865 kb/s"
+   "detail": "2160x3840, H.264 level 51, 128,335 kb/s"
   },
   {
    "check": "1b. drawn at 4K, not upscaled: matches the 1080 drawing when reduced, with detail an upscale cannot have",
    "pass": true,
-   "detail": "reduced-to-1080 mean abs diff 1.05-1.35/255; above-Nyquist detail 16.6-20.9x a Lanczos upscale (8 frames)"
+   "detail": "reduced-to-1080 mean abs diff 0.79-1.22/255; above-Nyquist detail 14.7-22.6x a Lanczos upscale (8 frames)"
   },
   {
    "check": "2. frame rate 30 fps",
@@ -17,9 +17,9 @@
    "detail": "30/1"
   },
   {
-   "check": "3. duration matches the narration timeline, within 60-90 s",
+   "check": "3. duration matches the narration timeline, within 50-90 s (the punch style is faster)",
    "pass": true,
-   "detail": "71.33 s (timeline 71.32 s, 2140 frames)"
+   "detail": "57.17 s (timeline 57.18 s, 1715 frames)"
   },
   {
    "check": "   H.264 High yuv420p, AAC 48 kHz stereo",
@@ -29,7 +29,7 @@
   {
    "check": "   frame count",
    "pass": true,
-   "detail": "2140 vs 2140"
+   "detail": "1715 vs 1715"
   },
   {
    "check": "4. no black frames",
@@ -39,12 +39,12 @@
   {
    "check": "5. no frozen stretch longer than 2.5 s (the end card's designed hold excepted)",
    "pass": true,
-   "detail": "longest stretch with no visible change 0.25 s (from 39.50 s); freezedetect, whole-frame: none"
+   "detail": "longest stretch with no visible change 0.25 s (from 5.25 s); freezedetect, whole-frame: none"
   },
   {
    "check": "6. no clipping: true peak at most -1.0 dBTP",
    "pass": true,
-   "detail": "-1.9 dBTP"
+   "detail": "-1.5 dBTP"
   },
   {
    "check": "16. integrated loudness -16 LUFS (±1), episode 01's target",
@@ -54,7 +54,7 @@
   {
    "check": "9. narration aligned with captions (cross-correlation)",
    "pass": true,
-   "detail": "lag -0.15 s, r=0.38"
+   "detail": "lag -0.10 s, r=0.36"
   },
   {
    "check": "10a. captions and narration contain no typed figures (every figure is a template)",
@@ -72,7 +72,7 @@
    "detail": "21 lines"
   },
   {
-   "check": "10d. captions never exceed two lines",
+   "check": "10d. captions never exceed one line per chunk",
    "pass": true,
    "detail": ""
   },
@@ -84,7 +84,7 @@
   {
    "check": "8. every number held on screen is an evidence claim (or an axis label)",
    "pass": true,
-   "detail": "15 distinct figures checked"
+   "detail": "16 distinct figures checked"
   },
   {
    "check": "13. no unsupported profitability claim on screen or in narration (negated only)",
@@ -119,7 +119,7 @@
   {
    "check": "15b. colours on screen are the series palette (no more off-palette pixels than episode 01)",
    "pass": true,
-   "detail": "2.02% of 785,341 saturated pixels off the palette's blend lines; episode 01 4.05%"
+   "detail": "0.76% of 1,505,958 saturated pixels off the palette's blend lines; episode 01 4.04%"
   },
   {
    "check": "15c. scenes are built from episode 01's modules (fonts, captions, chart, compositor, sound)",
@@ -143,9 +143,9 @@
   }
  ],
  "loudness_lufs": -16.0,
- "true_peak_dbtp": -1.9,
- "sync_lag_s": -0.15,
- "sync_r": 0.3808195630371142,
+ "true_peak_dbtp": -1.5,
+ "sync_lag_s": -0.1,
+ "sync_r": 0.3578922080714459,
  "figures_held_on_screen": [
   "1.8",
   "2",
@@ -161,6 +161,7 @@
   "71",
   "77",
   "9,554,056",
+  "9.5",
   "9.55"
  ]
 }

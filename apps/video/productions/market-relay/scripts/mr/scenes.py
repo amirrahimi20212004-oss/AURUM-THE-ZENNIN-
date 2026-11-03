@@ -15,16 +15,25 @@ from dataclasses import dataclass
 import numpy as np
 from gsv.core import GREEN, GREY, RED, WHITE, Canvas, ease_in_out, ease_out, fade_in, ramp
 from gsv.fx import kinetic, spark
-from gsv.scenes import L, R, label, rise
+from gsv.punch import AMBER
+from gsv.scenes import L, R, rise
+from gsv.scenes import label as _label
 from gsv.scenes2 import DARK_TRACK, background_chart, fit
 
 from .data import E
 
 HEAD_SIZE = 26.0
+BIG = 1.4  # the punch style reads at phone size: bold labels and figures are drawn larger
+
+
+def label(cv: Canvas, x: float, y: float, s: str, a: float, col: str = GREY, size: float = 5.6,
+          anchor: str = "ls", tracking: float = 1.7, key: str = "sb"):
+    return _label(cv, x, y, s, a, col, size * BIG if key == "b" else size, anchor, tracking, key)
 SESSIONS = [("ASIA", "asia"), ("LONDON", "london"), ("BOTH", "overlap"), ("NEW YORK", "ny")]
 
 
 def headline(cv: Canvas, now: float, lines: list[tuple[str, float, str]], y: float = 177.0, size: float = HEAD_SIZE) -> None:
+    return  # the punch style's headline band (gsv/punch.py) carries the beat's words
     for text, t0, col in lines:
         kinetic(cv, now, L, y, text, t0, size, col, GREEN if col != GREEN else WHITE)
         y += size * 1.16
@@ -57,17 +66,13 @@ class Hook:
 
     def draw(self, cv: Canvas, now: float, T) -> None:  # noqa: N803
         background_chart(cv, now, -4.0, 10.0, 0.22)
-        big = fit(cv, "ACTUALLY WORK?", "xb", 490)
-        kinetic(cv, now, L, 250, "HOW DOES THE", 0.15, big, WHITE, GREEN, per_word=0.14)
-        kinetic(cv, now, L, 250 + big * 1.15, "MARKET", 0.5, big, WHITE, GREEN, per_word=0.14)
-        kinetic(cv, now, L, 250 + big * 2.3, "ACTUALLY WORK?", T("c01", 0.9), big, GREEN, WHITE, per_word=0.2)
         g = ease_out(ramp(now, T("c02", 0.5), 1.8))
         if g > 0:
             v = E.value("ticks")
             txt = E["ticks"] if g >= 1 else f"{int(v * g):,}"
-            cv.text(L, 470, txt, "xb", 34.0, WHITE, fade_in(now, T("c02", 0.5), 0.2), tracking=-0.5)
+            cv.text(288, 400, txt, "xb", 48.0, WHITE, fade_in(now, T("c02", 0.5), 0.2), anchor="ms", tracking=-0.6)
             a, dy = rise(now, T("c02", 1.4))
-            label(cv, L, 490 + dy, f"REAL GOLD PRICES · {E['span']} · AURUM M90", a, GREY, 6.0, tracking=1.6, key="b")
+            label(cv, 288, 426 + dy, f"REAL GOLD PRICES · {E['span']} · AURUM M90", a, GREY, 7.0, anchor="ms", tracking=1.6, key="b")
 
 
 @dataclass
@@ -133,7 +138,7 @@ class Relay:
                 cv.rect(x - 26, yt - 10 - h, x + 26, yt - 10, GREEN, 0.9)
                 if g < 1:
                     spark(cv, x, yt - 10 - h, 1.0, now)
-                cv.text(x, yt - 18 - h, E[f"{cid}_n"], "xb", 8.0, WHITE, fade_in(now, on + 1.1, 0.2), anchor="ms")
+                cv.text(x, yt - 18 - h, E[f"{cid}_n"], "xb", 12.0, WHITE, fade_in(now, on + 1.1, 0.2), anchor="ms")
         # the baton runs the stages as the narrator names them, then loops
         t0, t1 = T("c08", 0.0), T("c11", 0.0)
         if now >= t0:
@@ -165,7 +170,7 @@ class Toll:
             cv.rect(x - 30, yb - 150, x + 30, yb, DARK_TRACK, a)
             h = 150 * E.value(f"{cid}_med") / 1.0 * g
             cv.rect(x - 30, yb - h, x + 30, yb, GREEN, 0.92 * a)
-            cv.text(x, yb - h - 8, E[f"{cid}_med"], "xb", 10.0, WHITE, fade_in(now, T("c13", 0.3 + 0.2 * k), 0.2), anchor="ms")
+            cv.text(x, yb - h - 8, E[f"{cid}_med"], "xb", 14.0, WHITE, fade_in(now, T("c13", 0.3 + 0.2 * k), 0.2), anchor="ms")
         gl = ease_in_out(ramp(now, T("c13", 1.0), 1.0))
         if gl > 0:  # a level line runs across all four
             y = yb - 150 * E.value("med")
@@ -193,7 +198,7 @@ class Nervous:
             spark(cv, L + w, 280, 1.0, now, 1.3)
         dx = shake * (1 - stretch) * 1.5 * np.sin(29 * now)
         label(cv, L + dx, 262, "THE TOLL", a0, WHITE, 6.0, tracking=1.4, key="b")
-        cv.text(L + w + 6, 288, E["p95"] if stretch >= 1 else E["med"], "xb", 12.0, WHITE, a0)
+        cv.text(L + w + 6, 288, E["p95"] if stretch >= 1 else E["med"], "xb", 16.0, WHITE, a0)
         # the priciest tenth of prices, by city
         a1 = fade_in(now, T("c16", 0.0), 0.4)
         label(cv, L, 336, "WHERE THE PRICIEST TENTH OF TOLLS STARTS · AN OUNCE", a1, GREY, 5.0, tracking=1.2)
@@ -203,7 +208,7 @@ class Nervous:
             label(cv, L, y + 10, name, a1, WHITE, 6.4, tracking=1.4, key="b")
             cv.rect(L + 90, y, R - 50, y + 14, DARK_TRACK, a1)
             cv.rect(L + 90, y, L + 90 + (R - 140 - L) * E.value(cid) / 3.0 * g, y + 14, col, 0.92 * a1)
-            cv.text(R, y + 12, E[cid], "xb", 9.0, WHITE, fade_in(now, T("c16", 0.9 + 0.5 * k), 0.2), anchor="rs")
+            cv.text(R, y + 12, E[cid], "xb", 13.0, WHITE, fade_in(now, T("c16", 0.9 + 0.5 * k), 0.2), anchor="rs")
         # by month: one month holds nearly all of it
         a2 = fade_in(now, T("c17", 0.0), 0.4)
         label(cv, L, 448, "THE SAME, MONTH BY MONTH", a2, GREY, 5.0, tracking=1.2)
@@ -215,7 +220,7 @@ class Nervous:
             h = 110 * v / 3.0 * g
             cv.rect(x - 26, 600 - h, x + 26, 600, col, 0.92 * a2)
             label(cv, x, 614, name, a2, WHITE, 6.0, anchor="ms", tracking=1.2, key="b")
-            cv.text(x, 600 - h - 6, E[cid], "xb", 8.0, WHITE, fade_in(now, T("c17", 1.0 + 0.2 * k), 0.2), anchor="ms")
+            cv.text(x, 600 - h - 6, E[cid], "xb", 12.0, WHITE, fade_in(now, T("c17", 1.0 + 0.2 * k), 0.2), anchor="ms")
 
 
 @dataclass
@@ -223,11 +228,11 @@ class Lesson:
     key: str = "lesson"
 
     def draw(self, cv: Canvas, now: float, T) -> None:  # noqa: N803
-        size = fit(cv, "THE PRICE YOU GET.", "xb", 460)
-        kinetic(cv, now, L, 220, "THE PRICE YOU SEE", T("c18", 0.0), size, WHITE, GREEN)
-        a, dy = rise(now, T("c18", 1.0))
-        cv.text(L, 220 + size * 1.2 + dy, "≠", "xb", size, RED, a)
-        kinetic(cv, now, L, 220 + size * 2.4, "THE PRICE YOU GET.", T("c18", 1.2), size, GREEN, WHITE)
+        # the gap, one more time: the two tags drift apart (the punch headline says it)
+        g = ease_in_out(ramp(now, T("c18", 0.2), 1.2))
+        for side, word in ((-1, "THE PRICE YOU SEE"), (1, "THE PRICE YOU GET")):
+            x = 288 + side * (8 + 30 * g) - (170 if side < 0 else 0)
+            price_tag(cv, x, 300, 170, word, WHITE if side < 0 else AMBER, fade_in(now, T("c18", 0.0), 0.3), 0.0, now)
         a0 = fade_in(now, T("c19", 0.0), 0.5)
         if a0 > 0:
             label(cv, R, 380, "PEOPLE QUOTING PRICES · ILLUSTRATION", a0, GREY, 4.6, anchor="rs", tracking=1.2)

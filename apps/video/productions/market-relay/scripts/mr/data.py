@@ -55,6 +55,8 @@ def resolved_script() -> dict[str, Any]:
     for c in script["cues"]:
         c["caption_template"] = c["caption"]
         c["caption"] = resolve(c["caption"])
+        if c.get("head"):
+            c["head"] = resolve(c["head"]).upper()
         if "speak" in c:
             c["speak"] = resolve(c["speak"])
     return script

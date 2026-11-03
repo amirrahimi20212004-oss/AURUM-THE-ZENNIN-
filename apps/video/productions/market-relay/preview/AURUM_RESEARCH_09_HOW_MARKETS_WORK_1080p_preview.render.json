@@ -1,8 +1,8 @@
 {
  "out": "preview/AURUM_RESEARCH_09_HOW_MARKETS_WORK_1080p_preview.mp4",
  "resolution": "1080x1920",
- "frames": 2140,
- "frame_digest_sha256": "1bd8781e5e3b6e8bbb84aba1c66ea278f703150674758870d563447e369be885",
+ "frames": 1715,
+ "frame_digest_sha256": "b4a4ad82608398a31603a1461eb9b0abf353dde1b8afacb6cb1afb2fc152aa23",
  "encoder": {
   "note": "re-encoded for the repository: H.264 CRF 20, max 6 Mb/s (the motion upgrade's moving grid made the master-profile preview too large for git); frame digest is of the raw render"
  }

@@ -3,9 +3,10 @@
  "voice": {
   "engine": "kokoro",
   "voice": "bm_daniel",
-  "speed": 1.0,
+  "speed": 1.12,
   "model": "Kokoro-82M v1.0 via kokoro-onnx",
-  "licence": "Apache-2.0 (model and voices; permits commercial use)"
+  "licence": "Apache-2.0 (model and voices; permits commercial use)",
+  "rest_scale": 0.55
  },
  "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
  "plain_language": "Written for a 14-15 year old: the spread is 'the toll'; dealers 'show two prices'; sessions are a relay; the 95th percentile is 'can jump to'; the 90th percentile is 'the priciest tenth' on screen.",
@@ -15,156 +16,199 @@
    "id": "c01",
    "scene": "hook",
    "caption": "How does the market actually work?",
-   "visual": "Title: HOW DOES THE MARKET ACTUALLY WORK?",
+   "head": "HOW MARKETS WORK",
+   "tone": "white",
+   "mood": "none",
    "caption_template": "How does the market actually work?"
   },
   {
    "id": "c02",
    "scene": "hook",
-   "caption": "We watched **9.55 million** real gold prices to find out.",
-   "speak": "We watched over nine and a half million real gold prices to find out.",
-   "visual": "A counter runs to 9.55 million.",
-   "caption_template": "We watched **{ticks_m}** real gold prices to find out."
+   "caption": "We watched **9.55 million** real gold prices.",
+   "speak": "We watched over nine and a half million real gold prices.",
+   "head": "9.5 MILLION PRICES",
+   "tone": "green",
+   "mood": "green",
+   "caption_template": "We watched **{ticks_m}** real gold prices."
   },
   {
    "id": "c03",
    "scene": "shop",
-   "caption": "Think of the market as a shop that never closes.",
-   "visual": "A shop counter, lights always on.",
-   "caption_template": "Think of the market as a shop that never closes."
+   "caption": "The market is a shop that never closes.",
+   "head": "A SHOP",
+   "tone": "white",
+   "mood": "green",
+   "caption_template": "The market is a shop that never closes."
   },
   {
    "id": "c04",
    "scene": "shop",
-   "caption": "Dealers show two prices: one to buy from you, one to sell to you.",
-   "visual": "Two price tags: WE BUY / WE SELL.",
-   "caption_template": "Dealers show two prices: one to buy from you, one to sell to you."
+   "caption": "Dealers show two prices: one to buy, one to sell.",
+   "head": "TWO PRICES",
+   "tone": "green",
+   "mood": "green",
+   "caption_template": "Dealers show two prices: one to buy, one to sell."
   },
   {
    "id": "c05",
    "scene": "shop",
-   "caption": "The gap between them is the toll you pay to trade.",
-   "visual": "The gap glows: THE TOLL.",
-   "caption_template": "The gap between them is the toll you pay to trade."
+   "caption": "The gap between them is your toll.",
+   "head": "THE GAP = THE TOLL",
+   "tone": "amber",
+   "mood": "green",
+   "caption_template": "The gap between them is your toll."
   },
   {
    "id": "c06",
    "scene": "shop",
-   "caption": "For gold, the usual toll was about **60¢** an ounce.",
-   "speak": "For gold, the usual toll was about sixty cents an ounce.",
-   "visual": "60¢ AN OUNCE · THE USUAL TOLL.",
-   "caption_template": "For gold, the usual toll was about **{med}** an ounce."
+   "caption": "For gold, it's usually about **60¢** an ounce.",
+   "speak": "For gold, it's usually about sixty cents an ounce.",
+   "head": "60¢ AN OUNCE",
+   "tone": "green",
+   "mood": "green",
+   "caption_template": "For gold, it's usually about **{med}** an ounce."
   },
   {
    "id": "c07",
    "scene": "relay",
-   "caption": "And the shop is passed around the world, like a relay race.",
-   "visual": "A world strip; a baton travels east to west.",
-   "caption_template": "And the shop is passed around the world, like a relay race."
+   "caption": "And the shop runs like a relay, around the world.",
+   "head": "A WORLD RELAY",
+   "tone": "white",
+   "mood": "green",
+   "caption_template": "And the shop runs like a relay, around the world."
   },
   {
    "id": "c08",
    "scene": "relay",
-   "caption": "Asia goes first: **3.4 million** prices.",
-   "speak": "Asia goes first: three point four million prices.",
-   "visual": "ASIA lights: 3.4 million.",
-   "caption_template": "Asia goes first: **{asia_n}** prices."
+   "caption": "Asia first: **3.4 million** prices.",
+   "speak": "Asia first: three point four million prices.",
+   "head": "ASIA",
+   "tone": "green",
+   "mood": "green",
+   "caption_template": "Asia first: **{asia_n}** prices."
   },
   {
    "id": "c09",
    "scene": "relay",
    "caption": "Then London: **2 million**.",
    "speak": "Then London: two million.",
-   "visual": "LONDON: 2 million.",
+   "head": "LONDON",
+   "tone": "green",
+   "mood": "green",
    "caption_template": "Then London: **{london_n}**."
   },
   {
    "id": "c10",
    "scene": "relay",
-   "caption": "Then London and New York, both awake: **1.8 million**.",
-   "speak": "Then London and New York, both awake: one point eight million.",
-   "visual": "BOTH: 1.8 million.",
-   "caption_template": "Then London and New York, both awake: **{overlap_n}**."
+   "caption": "London and New York together: **1.8 million**.",
+   "speak": "London and New York together: one point eight million.",
+   "head": "BOTH AWAKE",
+   "tone": "green",
+   "mood": "green",
+   "caption_template": "London and New York together: **{overlap_n}**."
   },
   {
    "id": "c11",
    "scene": "relay",
    "caption": "Then New York: **2.1 million**. Then Asia again.",
    "speak": "Then New York: two point one million. Then Asia again.",
-   "visual": "NEW YORK: 2.1 million; the baton loops.",
+   "head": "NEW YORK",
+   "tone": "green",
+   "mood": "green",
    "caption_template": "Then New York: **{ny_n}**. Then Asia again."
   },
   {
    "id": "c12",
    "scene": "toll",
-   "caption": "Here's the surprise: the usual toll was the same in every city.",
-   "visual": "Four tolls line up level.",
-   "caption_template": "Here's the surprise: the usual toll was the same in every city."
+   "caption": "The surprise? The usual toll was the same everywhere.",
+   "head": "SAME TOLL",
+   "tone": "amber",
+   "mood": "green",
+   "caption_template": "The surprise? The usual toll was the same everywhere."
   },
   {
    "id": "c13",
    "scene": "toll",
-   "caption": "About **60¢**, from Asia to New York.",
-   "speak": "About sixty cents, from Asia to New York.",
-   "visual": "60¢ · 60¢ · 60¢ · 61¢.",
-   "caption_template": "About **{med}**, from Asia to New York."
+   "caption": "About **60¢**, in every city.",
+   "speak": "About sixty cents, in every city.",
+   "head": "EVERY CITY",
+   "tone": "green",
+   "mood": "green",
+   "caption_template": "About **{med}**, in every city."
   },
   {
    "id": "c14",
    "scene": "nervous",
-   "caption": "But sometimes, the dealers get nervous.",
-   "visual": "The tags start to shake.",
-   "caption_template": "But sometimes, the dealers get nervous."
+   "caption": "But sometimes, dealers get nervous.",
+   "head": "DEALERS GET NERVOUS",
+   "tone": "red",
+   "mood": "red",
+   "caption_template": "But sometimes, dealers get nervous."
   },
   {
    "id": "c15",
    "scene": "nervous",
-   "caption": "Then the toll can jump to **$2.75** an ounce.",
-   "speak": "Then the toll can jump to two dollars seventy-five an ounce.",
-   "visual": "The gap stretches: $2.75.",
-   "caption_template": "Then the toll can jump to **{p95}** an ounce."
+   "caption": "Then the toll jumps to **$2.75**.",
+   "speak": "Then the toll jumps to two dollars seventy-five.",
+   "head": "THE TOLL JUMPS",
+   "tone": "red",
+   "mood": "red",
+   "caption_template": "Then the toll jumps to **{p95}**."
   },
   {
    "id": "c16",
    "scene": "nervous",
    "caption": "New York had the most nervous moments.",
-   "visual": "Bars: NEW YORK $2.10 vs LONDON 77¢ (the priciest tenth).",
+   "head": "NEW YORK",
+   "tone": "red",
+   "mood": "red",
    "caption_template": "New York had the most nervous moments."
   },
   {
    "id": "c17",
    "scene": "nervous",
-   "caption": "And nearly all of them came in a single month.",
-   "visual": "Month strip: JUNE lit red.",
-   "caption_template": "And nearly all of them came in a single month."
+   "caption": "And nearly all of them came in one month: June.",
+   "head": "ALL IN JUNE",
+   "tone": "amber",
+   "mood": "red",
+   "caption_template": "And nearly all of them came in one month: June."
   },
   {
    "id": "c18",
    "scene": "lesson",
    "caption": "So the price you see isn't always the price you get.",
-   "visual": "PRICE YOU SEE ≠ PRICE YOU GET.",
+   "head": "SEE ≠ GET",
+   "tone": "amber",
+   "mood": "none",
    "caption_template": "So the price you see isn't always the price you get."
   },
   {
    "id": "c19",
    "scene": "lesson",
-   "caption": "The market is just people, quoting prices, around the clock.",
-   "visual": "Many small price tags across the world.",
-   "caption_template": "The market is just people, quoting prices, around the clock."
+   "caption": "The market is just people, quoting prices, day and night.",
+   "head": "JUST PEOPLE",
+   "tone": "white",
+   "mood": "none",
+   "caption_template": "The market is just people, quoting prices, day and night."
   },
   {
    "id": "c20",
    "scene": "lesson",
-   "caption": "Know when the toll is high, before you trade.",
-   "visual": "CHECK THE TOLL FIRST.",
-   "caption_template": "Know when the toll is high, before you trade."
+   "caption": "Check the toll before you trade.",
+   "head": "CHECK THE TOLL",
+   "tone": "green",
+   "mood": "green",
+   "caption_template": "Check the toll before you trade."
   },
   {
    "id": "c21",
    "scene": "end",
    "caption": "Aurum research. Watch the toll.",
-   "visual": "End card.",
+   "head": "",
+   "tone": "white",
+   "mood": "none",
    "caption_template": "Aurum research. Watch the toll."
   }
- ]
+ ],
+ "style": "punch (gsv/punch.py): head = the headline band per beat, tone = its colour, mood = the frame wash."
 }

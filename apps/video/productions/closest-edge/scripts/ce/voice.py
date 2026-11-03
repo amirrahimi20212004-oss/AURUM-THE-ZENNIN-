@@ -314,11 +314,11 @@ def build(script: dict, audio_dir: Path) -> tuple[dict[str, dict], dict[str, flo
             if i == 0:
                 pause[c["id"]] = FIRST
             elif k > 0:  # inside a sentence: the rest its punctuation asked for
-                pause[c["id"]] = round(rests[k - 1], 3)
+                pause[c["id"]] = round(rests[k - 1] * v.get("rest_scale", 1.0), 3)
             else:  # a new sentence: the closing mark of the last one, and a breath at a scene change
                 prev = cues[i - 1]
                 p = REST.get(mark(prev["_text"]), NO_MARK)
-                pause[c["id"]] = round(p + (SCENE_BREATH if prev["scene"] != c["scene"] else 0.0), 3)
+                pause[c["id"]] = round((p + (SCENE_BREATH if prev["scene"] != c["scene"] else 0.0)) * v.get("rest_scale", 1.0), 3)
     for c in cues:
         del c["_text"]
     return nar, pause

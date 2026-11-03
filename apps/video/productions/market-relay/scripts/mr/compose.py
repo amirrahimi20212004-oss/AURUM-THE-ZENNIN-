@@ -29,10 +29,10 @@ from .scenes import EndCard, Hook, Lesson, Nervous, Relay, Shop, Toll  # noqa: E
 # (scene, dissolve in, dissolve out): episode 01's durations
 SCENES = [
     (Hook(), 0.01, 0.40),
-    (Shop(), 0.40, 0.45),
-    (Relay(), 0.45, 0.45),
-    (Toll(), 0.45, 0.45),
-    (Nervous(), 0.45, 0.45),
+    (Shop(), 0.25, 0.25),
+    (Relay(), 0.25, 0.25),
+    (Toll(), 0.25, 0.25),
+    (Nervous(), 0.25, 0.25),
     (Lesson(), 0.45, 0.50),
     (EndCard(), 0.50, 0.01),
 ]
@@ -94,9 +94,18 @@ def load() -> Production:
     keys = [s.key for s, _, _ in SCENES]
     for k, (scene, din, dout) in enumerate(SCENES):
         t_in = tl.scene_in(scene.key)
-        t_out = tl.scene_in(keys[k + 1]) + 0.1 if k + 1 < len(SCENES) else tl.duration + 1.0
+        t_out = tl.scene_in(keys[k + 1]) + 0.7 if k + 1 < len(SCENES) else tl.duration + 1.0
         prod.placements.append(Placement(scene, t_in, t_out, din, dout))
     prod.fx = True  # the motion upgrade (gsv/fx.py)
+    prod.punch = True  # the punch style (gsv/punch.py): headline band, chunked captions, mood wash
+    cues = {c["id"]: c for c in script["cues"]}
+    order = tl.all_cues()
+    prod.heads = []
+    for c, nxt in zip(order, [*order[1:], None], strict=True):
+        if cues[c.id].get("head"):
+            t1 = nxt.start - 0.12 if nxt is not None else tl.duration
+            prod.heads.append((c.start - 0.1, t1, cues[c.id]["head"], cues[c.id]["tone"]))
+    prod.moods = [(c.start - 0.2, cues[c.id]["mood"]) for c in order]
     prod.chrome = chrome
     prod.credit_draw = make_credit(prod)
     return prod

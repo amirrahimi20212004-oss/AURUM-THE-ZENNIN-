@@ -323,3 +323,26 @@ Episodes without the flag render exactly as before. First used on episode 06.
 | the market tag in the header | header and credit positions |
 | impact beats (three of them) | sound palette, loudness target |
 | end-card source and status lines | end-card layout |
+
+## 13. The punch style (house style from episode 09 on)
+
+Studied from a reference short-form trading video (kept local, not committed).
+What it does, and how the engine does it (`gold-sweeps/scripts/gsv/punch.py`,
+opt-in with `prod.punch = True` on top of `prod.fx = True`):
+
+| reference | ours |
+|---|---|
+| One huge 2-4 word headline per beat, top centre, changing every 1-3 s | cue field `head`; drawn in the headline band, fitted to 470 px, lands from dim |
+| Headline colour carries meaning | cue field `tone`: green = good/normal, red = danger, amber = the reveal, white = neutral |
+| Captions 2-4 words at a time, large, bold, key word in amber | `punch.draw_caption`: chunks of at most 4 words, broken at punctuation; claim figures (**bold**) in amber; unspoken words dimmed |
+| The whole frame turns green, then red, as the story turns | cue field `mood` (green, red, none): a darkness-weighted wash, strongest at the top |
+| Fast, nearly continuous voice over a music bed | Kokoro voice at speed 1.12, punctuation rests scaled by `rest_scale` 0.55 |
+| No dead air between beats | scene transitions 0.25 s, outgoing scene held 0.7 s into the next |
+| Big, readable labels on the chart | bold labels and figures drawn 1.4× (episode 09's `BIG`) |
+
+Kept from the series: the AURUM header, the credit line, evidence-only figures,
+illustration labels. Not copied: platform watermarks and handles.
+
+Rules: headlines are at most four words and never a figure that is not a claim;
+a beat should last 1.5-3 s; the mood changes at most twice per episode, at the
+story's turn; amber is for the reveal and for figures, nothing else.

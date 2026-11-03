@@ -30,7 +30,7 @@ from __future__ import annotations
 import numpy as np
 from PIL import Image, ImageFilter
 
-from . import captions
+from . import captions, punch
 from .core import FPS, GREY, OUT_H, OUT_W, SCALE, WHITE, Canvas, clamp, ease_in_out, ease_out, ramp, window
 from .scenes import credit, frame_chrome
 
@@ -185,6 +185,14 @@ def _overlay(prod, now: float, ss: int, cv_bg: str) -> tuple[Image.Image, list]:
     else:
         credit(cv, now, *prod.credit_span)
     cues = prod.timeline.all_cues()
+    if getattr(prod, "punch", False):  # the punch style (gsv/punch.py): headline band and chunked captions
+        for t0, t1, text, tone in prod.heads:
+            punch.draw_head(cv, now, text, tone, t0, t1)
+        for c in cues:
+            if c.start - 0.1 <= now <= c.end + 0.3:
+                starts = prod.narration.get(c.id, {}).get("word_starts") or []
+                punch.draw_caption(cv, now, c.caption, c.start, c.end, starts)
+        return cv.finish(), cv.boxes
     for c, nxt in zip(cues, [*cues[1:], None], strict=True):
         t_out = c.end + 0.16 if nxt is None else min(c.end + 0.16, nxt.start - 0.16)
         if c.start - 0.15 <= now <= t_out + 0.2:
@@ -235,6 +243,8 @@ def render_frame(prod, i: int, ss: int = 2) -> tuple[Image.Image, list]:
         boxes += [(t, move_box(b, z, dx, dy)) for t, b in bx] if w > 0.02 else []
     base = dominant[1] if dominant else np.asarray(base_set, np.float32)
     frame = base + (acc if acc is not None else 0.0)
+    if getattr(prod, "punch", False):
+        frame = punch.wash(frame, punch.mood_at(now, prod.moods))
     img = bloom(Image.fromarray(np.clip(frame, 0, 255).astype(np.uint8)))
     # header, credit line and captions: exact coverage from a black and a white pass
     on_black, ob = _overlay(prod, now, ss, "#000000")
