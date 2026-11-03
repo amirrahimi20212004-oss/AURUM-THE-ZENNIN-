@@ -207,10 +207,68 @@ def speak_group(
     return [resample(x, sr, tmp) for x in cue_audio], rests, starts
 
 
+KOKORO_DIR = Path(__file__).resolve().parents[4] / ".cache" / "kokoro"  # apps/video/.cache/kokoro
+KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+_kokoro = None
+
+
+def kokoro():
+    """Kokoro-82M (Apache-2.0), run locally through kokoro-onnx. The model files
+    are fetched once from the kokoro-onnx GitHub release into apps/video/.cache."""
+    global _kokoro
+    if _kokoro is None:
+        from kokoro_onnx import Kokoro
+
+        KOKORO_DIR.mkdir(parents=True, exist_ok=True)
+        for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
+            if not (KOKORO_DIR / f).exists():
+                subprocess.run(["curl", "-sSLf", "-o", str(KOKORO_DIR / f), KOKORO_URL + f], check=True)
+        _kokoro = Kokoro(str(KOKORO_DIR / "kokoro-v1.0.onnx"), str(KOKORO_DIR / "voices-v1.0.bin"))
+    return _kokoro
+
+
+def trim(a: np.ndarray, sr: int, keep: float = 0.03) -> np.ndarray:
+    """Cut leading and trailing silence, keeping a short margin."""
+    loud = np.flatnonzero(np.abs(a) > 0.01)
+    if not len(loud):
+        return a
+    k = int(keep * sr)
+    return a[max(0, loud[0] - k) : loud[-1] + k]
+
+
+def speak_group_kokoro(
+    texts: list[str], v: dict, tmp: Path
+) -> tuple[list[np.ndarray], list[float], list[list[float]]]:
+    """The neural narrator. Each cue is spoken on its own (Kokoro phrases a
+    sentence naturally inside a line and reports no word times), so a cue's
+    audio starts and ends exactly at the cue. Word starts, used only to light
+    caption words, are spread by letter count across the spoken line."""
+    k = kokoro()
+    lang = v.get("lang") or ("en-gb" if v["voice"].startswith("b") else "en-us")
+    cue_audio, rests, starts = [], [], []
+    for t in texts:
+        a, sr = k.create(t.replace("—", ","), voice=v["voice"], speed=v.get("speed", 1.0), lang=lang)
+        a = trim(np.asarray(a, float), sr)
+        fade = int(0.004 * sr)
+        a[:fade] *= np.linspace(0, 1, fade)
+        a[-fade:] *= np.linspace(1, 0, fade)
+        toks = tokenize(t)
+        sizes = [max(1, len(letters(x))) + 1 for x in toks]
+        dur = len(a) / sr
+        acc, at = 0, []
+        for n in sizes:
+            at.append(round(dur * acc / sum(sizes), 3))
+            acc += n
+        cue_audio.append(resample(a, sr, tmp))
+        rests.append(REST.get(mark(toks[-1]), NO_MARK))
+        starts.append(at)
+    return cue_audio, rests, starts
+
+
 def build(script: dict, audio_dir: Path) -> tuple[dict[str, dict], dict[str, float]]:
     """cue id -> {path, seconds, source}, and cue id -> pause before it (s)."""
     v = script["voice"]
-    rate = v["rate"]
+    rate = v.get("rate")
     cues = script["cues"]
     for c in cues:
         c["_text"] = c.get("speak") or c["caption"].replace("**", "")
@@ -220,7 +278,9 @@ def build(script: dict, audio_dir: Path) -> tuple[dict[str, dict], dict[str, flo
     pause: dict[str, float] = {}
     for gi, group in enumerate(sentences(cues)):
         texts = [cues[i]["_text"] for i in group]
-        key = hashlib.sha256(f"{VERSION}|{rate}|{'|'.join(texts)}".encode()).hexdigest()[:10]
+        neural = v.get("engine") == "kokoro"
+        tag = f"kokoro|{v['voice']}|{v.get('speed', 1.0)}" if neural else f"{VERSION}|{rate}"
+        key = hashlib.sha256(f"{tag}|{'|'.join(texts)}".encode()).hexdigest()[:10]
         paths = [audio_dir / f"{cues[i]['id']}-{key}.wav" for i in group]
         rests_file = audio_dir / f"{cues[group[0]]['id']}-{key}.rests.json"
         fresh = rests_file.exists() and isinstance(json.loads(rests_file.read_text()), dict)
@@ -229,7 +289,10 @@ def build(script: dict, audio_dir: Path) -> tuple[dict[str, dict], dict[str, flo
                 for old in audio_dir.glob(f"{cues[i]['id']}-*"):
                     old.unlink()
             with tempfile.TemporaryDirectory() as td:
-                audio, rests, starts = speak_group(texts, rate, Path(td))
+                if neural:
+                    audio, rests, starts = speak_group_kokoro(texts, v, Path(td))
+                else:
+                    audio, rests, starts = speak_group(texts, rate, Path(td))
             for p, x in zip(paths, audio, strict=True):
                 write(p, x)
             rests_file.write_text(json.dumps({"rests": rests, "word_starts": starts}))
@@ -243,7 +306,9 @@ def build(script: dict, audio_dir: Path) -> tuple[dict[str, dict], dict[str, flo
             nar[c["id"]] = {
                 "path": str(path),
                 "seconds": round(len(x) / SR, 4),
-                "source": "human" if h.exists() else "festival cmu_us_slt_arctic_hts, sentence-level, punctuation rests",
+                "source": "human" if h.exists() else (
+                    f"kokoro-82m {v['voice']}, line-level, punctuation rests" if neural
+                    else "festival cmu_us_slt_arctic_hts, sentence-level, punctuation rests"),
                 "word_starts": [] if h.exists() else starts[k],
             }
             if i == 0:

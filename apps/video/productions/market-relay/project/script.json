@@ -1,10 +1,11 @@
 {
  "title": "Aurum Research 09: How Does the Market Actually Work? We Watched 9.5 Million Prices",
  "voice": {
-  "engine": "festival",
-  "voice": "cmu_us_slt_arctic_hts",
-  "licence": "EST-2003 / BSD-3 (CMU ARCTIC; permits use for any purpose)",
-  "rate": 1.2
+  "engine": "kokoro",
+  "voice": "bm_daniel",
+  "speed": 1.0,
+  "model": "Kokoro-82M v1.0 via kokoro-onnx",
+  "licence": "Apache-2.0 (model and voices; permits commercial use)"
  },
  "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
  "plain_language": "Written for a 14-15 year old: the spread is 'the toll'; dealers 'show two prices'; sessions are a relay; the 95th percentile is 'can jump to'; the 90th percentile is 'the priciest tenth' on screen.",

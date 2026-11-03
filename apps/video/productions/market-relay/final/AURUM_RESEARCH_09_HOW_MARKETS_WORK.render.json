@@ -1,8 +1,8 @@
 {
  "out": "renders/aurum_research_09.mp4",
  "resolution": "2160x3840",
- "frames": 2085,
- "frame_digest_sha256": "7244cb0fcd62616e959821dad62f80e806f17fc48959d7636a366fd2bdcf4a07",
+ "frames": 2140,
+ "frame_digest_sha256": "8e56fa4900f2cd94bd2ff377f594cddfb7eea7ca659ddfbd87701e8e0f30f62a",
  "encoder": {
   "codec": "libx264",
   "profile": "high",

@@ -82,8 +82,8 @@ def main() -> None:
         "the most nervous moments' is read from the session 90th percentiles ($2.10 vs London 77¢).",
         "- **Dealer quotes, not fills.** The spread is what was quoted; what a trader actually pays can differ.",
         "- **The price tags, relay track and tag field are drawings**, labelled on screen.",
-        "- **The voice is synthetic** (festival HTS) with punctuation-paced rests; a natural neural voice needs "
-        "network access to huggingface.co.",
+        "- **The voice is synthetic** (Kokoro-82M, voice bm_daniel, Apache-2.0, run locally; each line spoken on its own, punctuation-paced rests between lines). Caption words light by letter count, not measured word times. "
+        "",
         f"- **Duration is {load('project/timing_map.json')['duration_s']:.1f} s**, inside the series' 60–90 s.",
         "",
     ]
