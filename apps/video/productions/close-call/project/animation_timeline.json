@@ -1,0 +1,769 @@
+{
+ "fps": 30,
+ "frames": 1800,
+ "duration_s": 60.007,
+ "clock": "keyframes are offsets into narration lines: T(line, offset)",
+ "placements": [
+  {
+   "layer": 0,
+   "scene": "World",
+   "key": "stage",
+   "in_s": 0.0,
+   "out_s": 61.007,
+   "in_frame": 0,
+   "out_frame": 1830,
+   "dissolve_in_s": 0.01,
+   "dissolve_out_s": 0.01
+  }
+ ],
+ "keyframes": [
+  {
+   "scene": "stage",
+   "cue": "c01",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 3.766,
+   "frame": 113,
+   "source": "scenes.py:117",
+   "code": "g = ease_out(ramp(now, T(\"c01\", 0.2) + 0.04 * k, 0.25)) if now < T(\"c17\", 0.0) else 1.0"
+  },
+  {
+   "scene": "stage",
+   "cue": "c02",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 6.261,
+   "frame": 188,
+   "source": "scenes.py:114",
+   "code": "lit = ease_out(ramp(now, T(\"c02\", 0.0), 0.4))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c02",
+   "offset_s": 0.1,
+   "kind": "start+",
+   "final_s": 6.361,
+   "frame": 191,
+   "source": "scenes.py:137",
+   "code": "focus_ring(v, x + ICW / 2, y + ICH / 2, now, T(\"c02\", 0.1), MINT, 20, 110, 0.9)"
+  },
+  {
+   "scene": "stage",
+   "cue": "c02",
+   "offset_s": 0.3,
+   "kind": "start+",
+   "final_s": 6.561,
+   "frame": 197,
+   "source": "scenes.py:138",
+   "code": "chip(v, x + ICW / 2, y - 26, E[\"open_lead_status\"], E[\"open_lead\"], MINT, now, T(\"c02\", 0.3), 11)"
+  },
+  {
+   "scene": "stage",
+   "cue": "c03",
+   "offset_s": -0.5,
+   "kind": "start+",
+   "final_s": 9.842,
+   "frame": 295,
+   "source": "scenes.py:142",
+   "code": "if not v.visible(0, 280, 580, 900) or now < T(\"c03\", -0.5):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c03",
+   "offset_s": -0.3,
+   "kind": "start+",
+   "final_s": 10.042,
+   "frame": 301,
+   "source": "scenes.py:144",
+   "code": "a0 = ease_out(ramp(now, T(\"c03\", -0.3), 0.4))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c03",
+   "offset_s": 0.6,
+   "kind": "start+",
+   "final_s": 10.942,
+   "frame": 328,
+   "source": "scenes.py:152",
+   "code": "g = ease_out(ramp(now, T(\"c03\", 0.6), 0.5))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c03",
+   "offset_s": 0.9,
+   "kind": "start+",
+   "final_s": 11.242,
+   "frame": 337,
+   "source": "scenes.py:99",
+   "code": "for zone, t_end in ((self.zone_i, T(\"c03\", 0.9)), (self.zone_c, T(\"c07\", 0.9)), (self.zone_money, T(\"c09\", 0.9)),"
+  },
+  {
+   "scene": "stage",
+   "cue": "c03",
+   "offset_s": 0.9,
+   "kind": "start+",
+   "final_s": 11.242,
+   "frame": 337,
+   "source": "scenes.py:160",
+   "code": "focus_ring(v, (CX0 + x5) / 2, BP0 - 15, now, T(\"c03\", 0.9), CYAN, 10, 90, 0.7)"
+  },
+  {
+   "scene": "stage",
+   "cue": "c03",
+   "offset_s": 1.4,
+   "kind": "start+",
+   "final_s": 11.742,
+   "frame": 352,
+   "source": "scenes.py:158",
+   "code": "time_box(v, CX0 + 17, BP0 - 84, E[\"rule_open_12h\"], now, T(\"c03\", 1.4), 15)"
+  },
+  {
+   "scene": "stage",
+   "cue": "c04",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 13.433,
+   "frame": 403,
+   "source": "scenes.py:161",
+   "code": "if T(\"c04\", 0.0) <= now < T(\"c06\", 0.0):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c04",
+   "offset_s": 0.1,
+   "kind": "start+",
+   "final_s": 13.533,
+   "frame": 406,
+   "source": "scenes.py:162",
+   "code": "gu = ease_out(ramp(now, T(\"c04\", 0.1), 0.3))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c04",
+   "offset_s": 0.7,
+   "kind": "start+",
+   "final_s": 14.133,
+   "frame": 424,
+   "source": "scenes.py:163",
+   "code": "gd = ease_out(ramp(now, T(\"c04\", 0.7), 0.3))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c05",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 14.878,
+   "frame": 446,
+   "source": "scenes.py:168",
+   "code": "if T(\"c05\", 0.0) <= now < T(\"c06\", 0.4):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c05",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 15.078,
+   "frame": 452,
+   "source": "scenes.py:169",
+   "code": "ge = ease_out(ramp(now, T(\"c05\", 0.2), 0.8))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c05",
+   "offset_s": 1.0,
+   "kind": "start+",
+   "final_s": 15.878,
+   "frame": 476,
+   "source": "scenes.py:174",
+   "code": "time_box(v, xe, BP0 - 56, E[\"rule_exit_12h\"], now, T(\"c05\", 1.0), 15)"
+  },
+  {
+   "scene": "stage",
+   "cue": "c06",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 17.27,
+   "frame": 518,
+   "source": "scenes.py:176",
+   "code": "if now >= T(\"c06\", 0.0):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c06",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 17.27,
+   "frame": 518,
+   "source": "scenes.py:161",
+   "code": "if T(\"c04\", 0.0) <= now < T(\"c06\", 0.0):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c06",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 17.47,
+   "frame": 524,
+   "source": "scenes.py:177",
+   "code": "gp = ease_out(ramp(now, T(\"c06\", 0.2), 2.6)) if now < T(\"c17\", 0.0) else 1.0"
+  },
+  {
+   "scene": "stage",
+   "cue": "c06",
+   "offset_s": 0.3,
+   "kind": "start+",
+   "final_s": 17.57,
+   "frame": 527,
+   "source": "scenes.py:188",
+   "code": "v.text(CX0, BP0 + 90, f\"AVERAGE OF {E['p808_sessions']} DAYS, IN THE FIRST MOVE'S DIRECTION\", \"monox\", 10, INK, 0.85 * ease_out(ramp(now, T(\"c06\", 0.3"
+  },
+  {
+   "scene": "stage",
+   "cue": "c06",
+   "offset_s": 0.4,
+   "kind": "start+",
+   "final_s": 17.67,
+   "frame": 530,
+   "source": "scenes.py:168",
+   "code": "if T(\"c05\", 0.0) <= now < T(\"c06\", 0.4):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c06",
+   "offset_s": 1.0,
+   "kind": "start+",
+   "final_s": 18.27,
+   "frame": 548,
+   "source": "scenes.py:189",
+   "code": "v.text(CX0, BP0 + 108, \"SHADED: WHERE THE TRUE AVERAGE LIKELY SITS\", \"mono\", 9, CYAN, 0.75 * ease_out(ramp(now, T(\"c06\", 1.0), 0.4)))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c06b",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 20.287,
+   "frame": 609,
+   "source": "scenes.py:190",
+   "code": "if now >= T(\"c06b\", 0.2):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c06b",
+   "offset_s": 0.3,
+   "kind": "start+",
+   "final_s": 20.387,
+   "frame": 612,
+   "source": "scenes.py:192",
+   "code": "chip(v, xc - 40, yc - 40, \"BY THE CLOSE\", f\"{E['drift_cents']} PER {E['usd_100']}\", AMBER, now, T(\"c06b\", 0.3), 12)"
+  },
+  {
+   "scene": "stage",
+   "cue": "c07",
+   "offset_s": -0.4,
+   "kind": "start+",
+   "final_s": 22.841,
+   "frame": 685,
+   "source": "scenes.py:196",
+   "code": "if not v.visible(620, 280, 1200, 900) or now < T(\"c07\", -0.4):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c07",
+   "offset_s": 0.6,
+   "kind": "start+",
+   "final_s": 23.841,
+   "frame": 715,
+   "source": "scenes.py:200",
+   "code": "rows = ((\"BEFORE COSTS\", \"usd_gross\", MINT, T(\"c07\", 0.6)), (\"NORMAL COSTS\", \"usd_base\", AMBER, T(\"c08\", 0.2)),"
+  },
+  {
+   "scene": "stage",
+   "cue": "c07",
+   "offset_s": 0.9,
+   "kind": "start+",
+   "final_s": 24.141,
+   "frame": 724,
+   "source": "scenes.py:99",
+   "code": "for zone, t_end in ((self.zone_i, T(\"c03\", 0.9)), (self.zone_c, T(\"c07\", 0.9)), (self.zone_money, T(\"c09\", 0.9)),"
+  },
+  {
+   "scene": "stage",
+   "cue": "c08",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 26.643,
+   "frame": 799,
+   "source": "scenes.py:200",
+   "code": "rows = ((\"BEFORE COSTS\", \"usd_gross\", MINT, T(\"c07\", 0.6)), (\"NORMAL COSTS\", \"usd_base\", AMBER, T(\"c08\", 0.2)),"
+  },
+  {
+   "scene": "stage",
+   "cue": "c08",
+   "offset_s": 1.9,
+   "kind": "start+",
+   "final_s": 28.343,
+   "frame": 850,
+   "source": "scenes.py:201",
+   "code": "(\"HIGHER COSTS\", \"usd_cons\", ROSE, T(\"c08\", 1.9)))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c08b",
+   "offset_s": 0.1,
+   "kind": "start+",
+   "final_s": 30.624,
+   "frame": 919,
+   "source": "scenes.py:213",
+   "code": "if now >= T(\"c08b\", 0.1):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c08b",
+   "offset_s": 0.3,
+   "kind": "start+",
+   "final_s": 30.824,
+   "frame": 925,
+   "source": "scenes.py:214",
+   "code": "chip(v, 908, 780, \"OUR BROKER'S REAL COSTS\", E[\"ftmo_decision\"], AMBER, now, T(\"c08b\", 0.3), 17)"
+  },
+  {
+   "scene": "stage",
+   "cue": "c09",
+   "offset_s": -0.4,
+   "kind": "start+",
+   "final_s": 32.686,
+   "frame": 981,
+   "source": "scenes.py:218",
+   "code": "if not v.visible(620, 960, 1200, 1340) or now < T(\"c09\", -0.4):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c09",
+   "offset_s": 0.5,
+   "kind": "start+",
+   "final_s": 33.586,
+   "frame": 1008,
+   "source": "scenes.py:220",
+   "code": "g = ramp(now, T(\"c09\", 0.5), 1.6)"
+  },
+  {
+   "scene": "stage",
+   "cue": "c09",
+   "offset_s": 0.9,
+   "kind": "start+",
+   "final_s": 33.986,
+   "frame": 1020,
+   "source": "scenes.py:99",
+   "code": "for zone, t_end in ((self.zone_i, T(\"c03\", 0.9)), (self.zone_c, T(\"c07\", 0.9)), (self.zone_money, T(\"c09\", 0.9)),"
+  },
+  {
+   "scene": "stage",
+   "cue": "c09",
+   "offset_s": 2.0,
+   "kind": "start+",
+   "final_s": 35.086,
+   "frame": 1053,
+   "source": "scenes.py:228",
+   "code": "if now >= T(\"c09\", 2.0):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c09",
+   "offset_s": 2.0,
+   "kind": "start+",
+   "final_s": 35.086,
+   "frame": 1053,
+   "source": "scenes.py:229",
+   "code": "a = ease_out(ramp(now, T(\"c09\", 2.0), 0.4))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c10",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 36.353,
+   "frame": 1091,
+   "source": "scenes.py:222",
+   "code": "hot = ease_out(ramp(now, T(\"c10\", 0.2), 0.4))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c10",
+   "offset_s": 0.3,
+   "kind": "start+",
+   "final_s": 36.453,
+   "frame": 1094,
+   "source": "scenes.py:232",
+   "code": "if now >= T(\"c10\", 0.3):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c10",
+   "offset_s": 0.4,
+   "kind": "start+",
+   "final_s": 36.553,
+   "frame": 1097,
+   "source": "scenes.py:233",
+   "code": "chip(v, OBS_X + 10, RBASE - 120, \"AS GOOD OR BETTER\", f\"{E['rand_ge']} OF {E['rand_draws']}\", MINT, now, T(\"c10\", 0.4), 12)"
+  },
+  {
+   "scene": "stage",
+   "cue": "c12",
+   "offset_s": -0.4,
+   "kind": "start+",
+   "final_s": 39.684,
+   "frame": 1191,
+   "source": "scenes.py:237",
+   "code": "if not v.visible(0, 1380, 580, 1840) or now < T(\"c12\", -0.4):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c12",
+   "offset_s": 0.9,
+   "kind": "start+",
+   "final_s": 40.984,
+   "frame": 1230,
+   "source": "scenes.py:100",
+   "code": "(self.zone_r, T(\"c12\", 0.9)), (self.zone_t, T(\"c14\", 0.9)), (self.zone_p, 1e9)):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c12",
+   "offset_s": 1.2,
+   "kind": "start+",
+   "final_s": 41.284,
+   "frame": 1239,
+   "source": "scenes.py:240",
+   "code": "lift = ease_out(ramp(now, T(\"c12\", 1.2), 1.0))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c13",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 43.298,
+   "frame": 1299,
+   "source": "scenes.py:256",
+   "code": "avg = E.value(\"usd_base\") + (E.value(\"usd_ex_top1\") - E.value(\"usd_base\")) * ease_out(ramp(now, T(\"c13\", 0.2), 1.0))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c13",
+   "offset_s": 0.2,
+   "kind": "start+",
+   "final_s": 43.298,
+   "frame": 1299,
+   "source": "scenes.py:263",
+   "code": "label = E[\"usd_base\"] if now < T(\"c13\", 0.2) else (E[\"usd_ex_top1\"] if now >= T(\"c13\", 1.2) else \"\")"
+  },
+  {
+   "scene": "stage",
+   "cue": "c13",
+   "offset_s": 1.2,
+   "kind": "start+",
+   "final_s": 44.298,
+   "frame": 1329,
+   "source": "scenes.py:263",
+   "code": "label = E[\"usd_base\"] if now < T(\"c13\", 0.2) else (E[\"usd_ex_top1\"] if now >= T(\"c13\", 1.2) else \"\")"
+  },
+  {
+   "scene": "stage",
+   "cue": "c14",
+   "offset_s": -0.4,
+   "kind": "start+",
+   "final_s": 45.692,
+   "frame": 1371,
+   "source": "scenes.py:269",
+   "code": "if not v.visible(620, 1380, 1200, 1840) or now < T(\"c14\", -0.4):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c14",
+   "offset_s": 0.4,
+   "kind": "start+",
+   "final_s": 46.492,
+   "frame": 1395,
+   "source": "scenes.py:278",
+   "code": "g = ease_out(ramp(now, T(\"c14\", 0.4), 1.0))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c14",
+   "offset_s": 0.9,
+   "kind": "start+",
+   "final_s": 46.992,
+   "frame": 1410,
+   "source": "scenes.py:100",
+   "code": "(self.zone_r, T(\"c12\", 0.9)), (self.zone_t, T(\"c14\", 0.9)), (self.zone_p, 1e9)):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c14",
+   "offset_s": 1.4,
+   "kind": "start+",
+   "final_s": 47.492,
+   "frame": 1425,
+   "source": "scenes.py:286",
+   "code": "v.text(x0 + 245, yg + 12, \"OURS: SHORT\", \"monox\", 14, ROSE, ease_out(ramp(now, T(\"c14\", 1.4), 0.3)))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c15",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 48.327,
+   "frame": 1450,
+   "source": "scenes.py:274",
+   "code": "v.cv.alpha = outer * (1 - ramp(now, T(\"c15\", 0.0), 0.5))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c15",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 48.327,
+   "frame": 1450,
+   "source": "scenes.py:289",
+   "code": "if now >= T(\"c15\", 0.0):"
+  },
+  {
+   "scene": "stage",
+   "cue": "c15",
+   "offset_s": 0.3,
+   "kind": "start+",
+   "final_s": 48.627,
+   "frame": 1459,
+   "source": "scenes.py:293",
+   "code": "gy = ease_out(ramp(now, T(\"c15\", 0.3), 0.8))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c15",
+   "offset_s": 1.0,
+   "kind": "start+",
+   "final_s": 49.327,
+   "frame": 1480,
+   "source": "scenes.py:296",
+   "code": "gn = ease_out(ramp(now, T(\"c15\", 1.0), 0.9))"
+  },
+  {
+   "scene": "stage",
+   "cue": "c16",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 51.043,
+   "frame": 1531,
+   "source": "scenes.py:98",
+   "code": "every = T(\"c16\", 0.0)"
+  },
+  {
+   "scene": "stage",
+   "cue": "c16",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 51.043,
+   "frame": 1531,
+   "source": "scenes.py:273",
+   "code": "if now < T(\"c16\", 0.0):  # the gauge steps aside for the years"
+  },
+  {
+   "scene": "stage",
+   "cue": "c17",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 56.786,
+   "frame": 1704,
+   "source": "scenes.py:117",
+   "code": "g = ease_out(ramp(now, T(\"c01\", 0.2) + 0.04 * k, 0.25)) if now < T(\"c17\", 0.0) else 1.0"
+  },
+  {
+   "scene": "stage",
+   "cue": "c17",
+   "offset_s": 0.0,
+   "kind": "start+",
+   "final_s": 56.786,
+   "frame": 1704,
+   "source": "scenes.py:177",
+   "code": "gp = ease_out(ramp(now, T(\"c06\", 0.2), 2.6)) if now < T(\"c17\", 0.0) else 1.0"
+  }
+ ],
+ "captions": [
+  {
+   "cue": "c00",
+   "start_frame": 10,
+   "end_frame": 98,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "This is AURUM, the world's smartest market research engine."
+  },
+  {
+   "cue": "c01",
+   "start_frame": 107,
+   "end_frame": 182,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Aurum has looked at **27** trading ideas."
+  },
+  {
+   "cue": "c02",
+   "start_frame": 188,
+   "end_frame": 228,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "This one came closest."
+  },
+  {
+   "cue": "c02b",
+   "start_frame": 234,
+   "end_frame": 301,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "A simple bet on the first move of the day."
+  },
+  {
+   "cue": "c03",
+   "start_frame": 310,
+   "end_frame": 397,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Watch the first **5** minutes after the **9:30** open."
+  },
+  {
+   "cue": "c04",
+   "start_frame": 403,
+   "end_frame": 440,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Up? Buy. Down? Sell."
+  },
+  {
+   "cue": "c05",
+   "start_frame": 446,
+   "end_frame": 509,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Then hold it until **3:55**."
+  },
+  {
+   "cue": "c06",
+   "start_frame": 518,
+   "end_frame": 597,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Over **4,000** days, the first move kept going."
+  },
+  {
+   "cue": "c06b",
+   "start_frame": 603,
+   "end_frame": 688,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "By the close, about **5¢** for every **$100**."
+  },
+  {
+   "cue": "c07",
+   "start_frame": 697,
+   "end_frame": 787,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "But only a little: **$69** a trade, before costs."
+  },
+  {
+   "cue": "c08",
+   "start_frame": 793,
+   "end_frame": 910,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "After normal costs, **$46**. At higher costs, **$21**."
+  },
+  {
+   "cue": "c08b",
+   "start_frame": 916,
+   "end_frame": 983,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Our broker's real costs? Not measured yet."
+  },
+  {
+   "cue": "c09",
+   "start_frame": 993,
+   "end_frame": 1079,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Luck? We let a coin pick the direction **1,000** times."
+  },
+  {
+   "cue": "c10",
+   "start_frame": 1085,
+   "end_frame": 1136,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Only **8** coins did as well."
+  },
+  {
+   "cue": "c11",
+   "start_frame": 1142,
+   "end_frame": 1193,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "So the first move means something."
+  },
+  {
+   "cue": "c12",
+   "start_frame": 1203,
+   "end_frame": 1290,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "But remove its best **29** trades, just **1%**,"
+  },
+  {
+   "cue": "c13",
+   "start_frame": 1293,
+   "end_frame": 1373,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "and the rest average **−$2.50** a trade."
+  },
+  {
+   "cue": "c14",
+   "start_frame": 1383,
+   "end_frame": 1447,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "It missed the pass mark we set before testing,"
+  },
+  {
+   "cue": "c15",
+   "start_frame": 1450,
+   "end_frame": 1522,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "and proof would need about **15** years of data."
+  },
+  {
+   "cue": "c16",
+   "start_frame": 1531,
+   "end_frame": 1585,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "So it's close. But close isn't proof."
+  },
+  {
+   "cue": "c16b",
+   "start_frame": 1591,
+   "end_frame": 1694,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Until costs are measured and new data agrees, it's just an idea."
+  },
+  {
+   "cue": "c17",
+   "start_frame": 1704,
+   "end_frame": 1770,
+   "fade_in_s": 0.12,
+   "fade_out_s": 0.14,
+   "text": "Aurum research. Not proven. Not ruled out."
+  }
+ ]
+}

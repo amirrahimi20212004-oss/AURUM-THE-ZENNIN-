@@ -1,0 +1,168 @@
+{
+ "file": "final/AURUM_RESEARCH_11_CLOSE_CALL.mp4",
+ "checks": [
+  {
+   "check": "1. native Ultra HD 4K: 2160x3840, 9:16",
+   "pass": true,
+   "detail": "2160x3840, H.264 level 51, 24,018 kb/s"
+  },
+  {
+   "check": "1b. drawn at 4K, not upscaled: matches the 1080 drawing when reduced, with detail an upscale cannot have",
+   "pass": true,
+   "detail": "reduced-to-1080 mean abs diff 0.56-0.86/255; above-Nyquist detail 8.2-28.0x a Lanczos upscale (8 frames)"
+  },
+  {
+   "check": "2. frame rate 30 fps",
+   "pass": true,
+   "detail": "30/1"
+  },
+  {
+   "check": "3. duration matches the narration timeline, within 50-90 s (the punch style is faster)",
+   "pass": true,
+   "detail": "60.00 s (timeline 60.01 s, 1800 frames)"
+  },
+  {
+   "check": "   H.264 High yuv420p, AAC 48 kHz stereo",
+   "pass": true,
+   "detail": "h264 High yuv420p; aac 48000 Hz 2 ch"
+  },
+  {
+   "check": "   frame count",
+   "pass": true,
+   "detail": "1800 vs 1800"
+  },
+  {
+   "check": "4. no black frames",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "5. no frozen stretch longer than 2.5 s (the end card's designed hold excepted)",
+   "pass": true,
+   "detail": "longest stretch with no visible change 0.25 s (from 5.75 s); freezedetect, whole-frame: none"
+  },
+  {
+   "check": "6. no clipping: true peak at most -1.0 dBTP",
+   "pass": true,
+   "detail": "-1.6 dBTP"
+  },
+  {
+   "check": "16. integrated loudness -16 LUFS (±1), episode 01's target",
+   "pass": true,
+   "detail": "-16.0 LUFS"
+  },
+  {
+   "check": "9. narration aligned with captions (cross-correlation)",
+   "pass": true,
+   "detail": "lag +0.05 s, r=0.33"
+  },
+  {
+   "check": "10a. captions and narration contain no typed figures (every figure is a template)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "10b. each caption speaks the same figures it shows",
+   "pass": true,
+   "detail": "31 lines"
+  },
+  {
+   "check": "10c. each caption is on screen, word for word, while its line is spoken",
+   "pass": true,
+   "detail": "22 lines"
+  },
+  {
+   "check": "10d. captions never exceed one line per chunk",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "7. all screen text inside the platform-safe area (world text moves with the picture)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "8. every number held on screen is an evidence claim (or an axis label)",
+   "pass": true,
+   "detail": "17 distinct figures checked"
+  },
+  {
+   "check": "13. no unsupported profitability claim on screen or in narration (negated only)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "14. Aurum branding: header on every frame, Aurum end card",
+   "pass": true,
+   "detail": "header and end card present"
+  },
+  {
+   "check": "17-18. no creator watermark, handle, platform or promotion",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "11. the rule's diagram is labelled an illustration whenever it is on screen",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "12. evidence.json reproduces from P808, P911 and P912 at the pinned commits (episode 02's extraction)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "15a. same header geometry as episode 01 (AURUM at the identical position and size)",
+   "pass": true,
+   "detail": "ep01 (52.0, 118.67, 95.6, 124.0) / ep02 (52.0, 118.67, 95.6, 124.0)"
+  },
+  {
+   "check": "15b. colours on screen are the stage palette (no more off-palette pixels than episode 01 has off its own)",
+   "pass": true,
+   "detail": "0.13% of 14,013,818 saturated pixels off the palette's blend lines; episode 01 4.05%"
+  },
+  {
+   "check": "15c. scenes are built from episode 01's modules (fonts, captions, chart, compositor, sound)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "15d. colours display as designed on a BT.709 player (solid palette pixels)",
+   "pass": true,
+   "detail": "#26FCA1 median off by 2 (40 solid samples); #FA3259 median off by 1 (40 solid samples); #F5F7F8 median off by 2 (40 solid samples)"
+  },
+  {
+   "check": "   every scene animates",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "   no blank scenes",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "loudness_lufs": -16.0,
+ "true_peak_dbtp": -1.6,
+ "sync_lag_s": 0.05,
+ "sync_r": 0.3298075746958485,
+ "figures_held_on_screen": [
+  "1%",
+  "1,000",
+  "100",
+  "15",
+  "2,973",
+  "2.50",
+  "2015–2026",
+  "21",
+  "27",
+  "29",
+  "3:55",
+  "4,000",
+  "46",
+  "5",
+  "69",
+  "8",
+  "9:30"
+ ]
+}

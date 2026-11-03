@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "duration_s": 60.007,
+ "frames": 1800,
+ "clock": "narration: each line starts `pause` seconds after the previous line ends",
+ "cues": [
+  {
+   "id": "c00",
+   "scene": "intro",
+   "pause_before_s": 0.33,
+   "start_s": 0.33,
+   "end_s": 3.251,
+   "start_frame": 10,
+   "end_frame": 98,
+   "caption": "This is AURUM, the world's smartest market research engine."
+  },
+  {
+   "id": "c01",
+   "scene": "log",
+   "pause_before_s": 0.315,
+   "start_s": 3.566,
+   "end_s": 6.058,
+   "start_frame": 107,
+   "end_frame": 182,
+   "caption": "Aurum has looked at **27** trading ideas."
+  },
+  {
+   "id": "c02",
+   "scene": "log",
+   "pause_before_s": 0.203,
+   "start_s": 6.261,
+   "end_s": 7.613,
+   "start_frame": 188,
+   "end_frame": 228,
+   "caption": "This one came closest."
+  },
+  {
+   "id": "c02b",
+   "scene": "log",
+   "pause_before_s": 0.203,
+   "start_s": 7.816,
+   "end_s": 10.027,
+   "start_frame": 234,
+   "end_frame": 301,
+   "caption": "A simple bet on the first move of the day."
+  },
+  {
+   "id": "c03",
+   "scene": "rule",
+   "pause_before_s": 0.315,
+   "start_s": 10.342,
+   "end_s": 13.23,
+   "start_frame": 310,
+   "end_frame": 397,
+   "caption": "Watch the first **5** minutes after the **9:30** open."
+  },
+  {
+   "id": "c04",
+   "scene": "rule",
+   "pause_before_s": 0.203,
+   "start_s": 13.433,
+   "end_s": 14.675,
+   "start_frame": 403,
+   "end_frame": 440,
+   "caption": "Up? Buy. Down? Sell."
+  },
+  {
+   "id": "c05",
+   "scene": "rule",
+   "pause_before_s": 0.203,
+   "start_s": 14.878,
+   "end_s": 16.955,
+   "start_frame": 446,
+   "end_frame": 509,
+   "caption": "Then hold it until **3:55**."
+  },
+  {
+   "id": "c06",
+   "scene": "drift",
+   "pause_before_s": 0.315,
+   "start_s": 17.27,
+   "end_s": 19.884,
+   "start_frame": 518,
+   "end_frame": 597,
+   "caption": "Over **4,000** days, the first move kept going."
+  },
+  {
+   "id": "c06b",
+   "scene": "drift",
+   "pause_before_s": 0.203,
+   "start_s": 20.087,
+   "end_s": 22.926,
+   "start_frame": 603,
+   "end_frame": 688,
+   "caption": "By the close, about **5¢** for every **$100**."
+  },
+  {
+   "id": "c07",
+   "scene": "money",
+   "pause_before_s": 0.315,
+   "start_s": 23.241,
+   "end_s": 26.24,
+   "start_frame": 697,
+   "end_frame": 787,
+   "caption": "But only a little: **$69** a trade, before costs."
+  },
+  {
+   "id": "c08",
+   "scene": "money",
+   "pause_before_s": 0.203,
+   "start_s": 26.443,
+   "end_s": 30.321,
+   "start_frame": 793,
+   "end_frame": 910,
+   "caption": "After normal costs, **$46**. At higher costs, **$21**."
+  },
+  {
+   "id": "c08b",
+   "scene": "money",
+   "pause_before_s": 0.203,
+   "start_s": 30.524,
+   "end_s": 32.771,
+   "start_frame": 916,
+   "end_frame": 983,
+   "caption": "Our broker's real costs? Not measured yet."
+  },
+  {
+   "id": "c09",
+   "scene": "luck",
+   "pause_before_s": 0.315,
+   "start_s": 33.086,
+   "end_s": 35.95,
+   "start_frame": 993,
+   "end_frame": 1079,
+   "caption": "Luck? We let a coin pick the direction **1,000** times."
+  },
+  {
+   "id": "c10",
+   "scene": "luck",
+   "pause_before_s": 0.203,
+   "start_s": 36.153,
+   "end_s": 37.866,
+   "start_frame": 1085,
+   "end_frame": 1136,
+   "caption": "Only **8** coins did as well."
+  },
+  {
+   "id": "c11",
+   "scene": "luck",
+   "pause_before_s": 0.203,
+   "start_s": 38.069,
+   "end_s": 39.769,
+   "start_frame": 1142,
+   "end_frame": 1193,
+   "caption": "So the first move means something."
+  },
+  {
+   "id": "c12",
+   "scene": "catch",
+   "pause_before_s": 0.315,
+   "start_s": 40.084,
+   "end_s": 42.999,
+   "start_frame": 1203,
+   "end_frame": 1290,
+   "caption": "But remove its best **29** trades, just **1%**,"
+  },
+  {
+   "id": "c13",
+   "scene": "catch",
+   "pause_before_s": 0.099,
+   "start_s": 43.098,
+   "end_s": 45.777,
+   "start_frame": 1293,
+   "end_frame": 1373,
+   "caption": "and the rest average **−$2.50** a trade."
+  },
+  {
+   "id": "c14",
+   "scene": "proof",
+   "pause_before_s": 0.315,
+   "start_s": 46.092,
+   "end_s": 48.228,
+   "start_frame": 1383,
+   "end_frame": 1447,
+   "caption": "It missed the pass mark we set before testing,"
+  },
+  {
+   "id": "c15",
+   "scene": "proof",
+   "pause_before_s": 0.099,
+   "start_s": 48.327,
+   "end_s": 50.728,
+   "start_frame": 1450,
+   "end_frame": 1522,
+   "caption": "and proof would need about **15** years of data."
+  },
+  {
+   "id": "c16",
+   "scene": "verdict",
+   "pause_before_s": 0.315,
+   "start_s": 51.043,
+   "end_s": 52.834,
+   "start_frame": 1531,
+   "end_frame": 1585,
+   "caption": "So it's close. But close isn't proof."
+  },
+  {
+   "id": "c16b",
+   "scene": "verdict",
+   "pause_before_s": 0.203,
+   "start_s": 53.037,
+   "end_s": 56.471,
+   "start_frame": 1591,
+   "end_frame": 1694,
+   "caption": "Until costs are measured and new data agrees, it's just an idea."
+  },
+  {
+   "id": "c17",
+   "scene": "end",
+   "pause_before_s": 0.315,
+   "start_s": 56.786,
+   "end_s": 59.007,
+   "start_frame": 1704,
+   "end_frame": 1770,
+   "caption": "Aurum research. Not proven. Not ruled out."
+  }
+ ]
+}

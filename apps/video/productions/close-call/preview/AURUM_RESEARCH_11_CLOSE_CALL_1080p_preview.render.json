@@ -1,0 +1,9 @@
+{
+ "out": "preview/AURUM_RESEARCH_11_CLOSE_CALL_1080p_preview.mp4",
+ "resolution": "1080x1920",
+ "frames": 1800,
+ "frame_digest_sha256": "e43b4d56c7ed83e491eaa3f0281b5caa9f36366def08dc905f5aa9b5dd74c1c8",
+ "encoder": {
+  "note": "re-encoded for the repository: H.264 CRF 20, max 6 Mb/s; frame digest is of the raw render"
+ }
+}

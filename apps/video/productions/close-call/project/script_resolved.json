@@ -1,0 +1,295 @@
+{
+ "title": "Aurum Research 11: The Closest Aurum Has Come",
+ "voice": {
+  "engine": "kokoro",
+  "voice": "bm_daniel",
+  "speed": 1.2,
+  "rest_scale": 0.45,
+  "model": "Kokoro-82M v1.0 via kokoro-onnx",
+  "licence": "Apache-2.0 (model and voices; permits commercial use)"
+ },
+ "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
+ "plain_language": "Written for a 14-15 year old: R is 'per trade, risking $1,000'; the random-direction test is 'a coin picks the direction'; the Holm-adjusted p against the preregistered alpha is 'the pass mark we set before testing'; power is 'proof would need'.",
+ "style": "stage (gsv/stage.py) with the house intro (style bible 14-15).",
+ "intro": "Every episode opens with the house intro (style bible section 15): cue c00, drawn by gsv.stage.intro.",
+ "pauses": "Not set by hand: closest-edge/scripts/ce/voice.py rests at each punctuation mark, scaled by rest_scale.",
+ "cues": [
+  {
+   "id": "c00",
+   "scene": "intro",
+   "caption": "This is AURUM, the world's smartest market research engine.",
+   "speak": "This is Aurum, the world's smartest market research engine.",
+   "head": "",
+   "tone": "white",
+   "mood": "none",
+   "keys": [
+    "AURUM",
+    "smartest"
+   ],
+   "caption_template": "This is AURUM, the world's smartest market research engine."
+  },
+  {
+   "id": "c01",
+   "scene": "log",
+   "caption": "Aurum has looked at **27** trading ideas.",
+   "speak": "Aurum has looked at twenty-seven trading ideas.",
+   "head": "27 IDEAS",
+   "tone": "white",
+   "mood": "none",
+   "keys": [
+    "ideas"
+   ],
+   "caption_template": "Aurum has looked at **{log_families}** trading ideas."
+  },
+  {
+   "id": "c02",
+   "scene": "log",
+   "caption": "This one came closest.",
+   "head": "THE CLOSEST",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "closest"
+   ],
+   "caption_template": "This one came closest."
+  },
+  {
+   "id": "c02b",
+   "scene": "log",
+   "caption": "A simple bet on the first move of the day.",
+   "head": "ONE SIMPLE BET",
+   "tone": "white",
+   "mood": "green",
+   "keys": [
+    "first"
+   ],
+   "caption_template": "A simple bet on the first move of the day."
+  },
+  {
+   "id": "c03",
+   "scene": "rule",
+   "caption": "Watch the first **5** minutes after the **9:30** open.",
+   "speak": "Watch the first five minutes after the nine thirty open.",
+   "head": "THE FIRST 5 MINUTES",
+   "tone": "cyan",
+   "mood": "green",
+   "keys": [
+    "first"
+   ],
+   "caption_template": "Watch the first **{rule_window_min}** minutes after the **{rule_open_12h}** open."
+  },
+  {
+   "id": "c04",
+   "scene": "rule",
+   "caption": "Up? Buy. Down? Sell.",
+   "head": "UP? BUY. DOWN? SELL.",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "buy",
+    "sell"
+   ],
+   "caption_template": "Up? Buy. Down? Sell."
+  },
+  {
+   "id": "c05",
+   "scene": "rule",
+   "caption": "Then hold it until **3:55**.",
+   "speak": "Then hold it until 3:55.",
+   "head": "HOLD TO 3:55",
+   "tone": "cyan",
+   "mood": "green",
+   "keys": [
+    "hold"
+   ],
+   "caption_template": "Then hold it until **{rule_exit_12h}**."
+  },
+  {
+   "id": "c06",
+   "scene": "drift",
+   "caption": "Over **4,000** days, the first move kept going.",
+   "speak": "Over four thousand days, the first move kept going.",
+   "head": "IT KEPT GOING",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "kept"
+   ],
+   "caption_template": "Over **{p808_sessions}** days, the first move kept going."
+  },
+  {
+   "id": "c06b",
+   "scene": "drift",
+   "caption": "By the close, about **5¢** for every **$100**.",
+   "speak": "By the close, about five cents for every a hundred dollars.",
+   "head": "5¢ PER $100",
+   "tone": "amber",
+   "mood": "green",
+   "keys": [
+    "close"
+   ],
+   "caption_template": "By the close, about **{drift_cents}** for every **{usd_100}**."
+  },
+  {
+   "id": "c07",
+   "scene": "money",
+   "caption": "But only a little: **$69** a trade, before costs.",
+   "speak": "But only a little: sixty-nine dollars a trade, before costs.",
+   "head": "$69 A TRADE",
+   "tone": "amber",
+   "mood": "green",
+   "keys": [
+    "little"
+   ],
+   "caption_template": "But only a little: **{usd_gross}** a trade, before costs."
+  },
+  {
+   "id": "c08",
+   "scene": "money",
+   "caption": "After normal costs, **$46**. At higher costs, **$21**.",
+   "speak": "After normal costs, forty-six dollars. At higher costs, twenty-one dollars.",
+   "head": "COSTS SHRINK IT",
+   "tone": "red",
+   "mood": "green",
+   "keys": [
+    "costs"
+   ],
+   "caption_template": "After normal costs, **{usd_base}**. At higher costs, **{usd_cons}**."
+  },
+  {
+   "id": "c08b",
+   "scene": "money",
+   "caption": "Our broker's real costs? Not measured yet.",
+   "head": "REAL COSTS: UNKNOWN",
+   "tone": "amber",
+   "mood": "green",
+   "keys": [
+    "real"
+   ],
+   "caption_template": "Our broker's real costs? Not measured yet."
+  },
+  {
+   "id": "c09",
+   "scene": "luck",
+   "caption": "Luck? We let a coin pick the direction **1,000** times.",
+   "speak": "Luck? We let a coin pick the direction one thousand times.",
+   "head": "COIN FLIP TEST",
+   "tone": "cyan",
+   "mood": "green",
+   "keys": [
+    "coin"
+   ],
+   "caption_template": "Luck? We let a coin pick the direction **{rand_draws}** times."
+  },
+  {
+   "id": "c10",
+   "scene": "luck",
+   "caption": "Only **8** coins did as well.",
+   "speak": "Only eight coins did as well.",
+   "head": "ONLY 8 OF 1,000",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "only"
+   ],
+   "caption_template": "Only **{rand_ge}** coins did as well."
+  },
+  {
+   "id": "c11",
+   "scene": "luck",
+   "caption": "So the first move means something.",
+   "head": "NOT JUST LUCK",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "means"
+   ],
+   "caption_template": "So the first move means something."
+  },
+  {
+   "id": "c12",
+   "scene": "catch",
+   "caption": "But remove its best **29** trades, just **1%**,",
+   "speak": "But remove its best twenty-nine trades, just one percent,",
+   "head": "THE CATCH",
+   "tone": "red",
+   "mood": "red",
+   "keys": [
+    "best"
+   ],
+   "caption_template": "But remove its best **{top1_n}** trades, just **{top1_pct}**,"
+  },
+  {
+   "id": "c13",
+   "scene": "catch",
+   "caption": "and the rest average **−$2.50** a trade.",
+   "speak": "and the rest average minus two dollars fifty a trade.",
+   "head": "THE REST LOSE",
+   "tone": "red",
+   "mood": "red",
+   "keys": [
+    "rest"
+   ],
+   "caption_template": "and the rest average **{usd_ex_top1}** a trade."
+  },
+  {
+   "id": "c14",
+   "scene": "proof",
+   "caption": "It missed the pass mark we set before testing,",
+   "head": "MISSED THE BAR",
+   "tone": "red",
+   "mood": "red",
+   "keys": [
+    "missed"
+   ],
+   "caption_template": "It missed the pass mark we set before testing,"
+  },
+  {
+   "id": "c15",
+   "scene": "proof",
+   "caption": "and proof would need about **15** years of data.",
+   "speak": "and proof would need about fifteen years of data.",
+   "head": "15 YEARS NEEDED",
+   "tone": "amber",
+   "mood": "red",
+   "keys": [
+    "years"
+   ],
+   "caption_template": "and proof would need about **{years_needed}** years of data."
+  },
+  {
+   "id": "c16",
+   "scene": "verdict",
+   "caption": "So it's close. But close isn't proof.",
+   "head": "CLOSE ≠ PROOF",
+   "tone": "white",
+   "mood": "none",
+   "keys": [
+    "close"
+   ],
+   "caption_template": "So it's close. But close isn't proof."
+  },
+  {
+   "id": "c16b",
+   "scene": "verdict",
+   "caption": "Until costs are measured and new data agrees, it's just an idea.",
+   "head": "STILL AN IDEA",
+   "tone": "white",
+   "mood": "none",
+   "keys": [
+    "idea"
+   ],
+   "caption_template": "Until costs are measured and new data agrees, it's just an idea."
+  },
+  {
+   "id": "c17",
+   "scene": "end",
+   "caption": "Aurum research. Not proven. Not ruled out.",
+   "head": "",
+   "tone": "white",
+   "mood": "none",
+   "keys": [],
+   "caption_template": "Aurum research. Not proven. Not ruled out."
+  }
+ ]
+}

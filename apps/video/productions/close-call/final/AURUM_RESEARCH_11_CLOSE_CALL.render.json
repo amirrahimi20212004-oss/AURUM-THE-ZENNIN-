@@ -1,0 +1,17 @@
+{
+ "out": "renders/aurum_research_11.mp4",
+ "resolution": "2160x3840",
+ "frames": 1800,
+ "frame_digest_sha256": "48a97643a47b2468c69a1072aeb57e987ff5a22967e47763cece0d7eddabd14e",
+ "encoder": {
+  "codec": "libx264",
+  "profile": "high",
+  "level": "5.1",
+  "crf": 6,
+  "preset": "veryslow",
+  "x264_params": "aq-mode=3:vbv-maxrate=240000:vbv-bufsize=240000",
+  "pix_fmt": "yuv420p",
+  "colour": "BT.709 matrix, limited range, tagged BT.709",
+  "audio": "aac 320k 48 kHz"
+ }
+}
