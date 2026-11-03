@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "duration_s": 66.472,
+ "frames": 1994,
+ "clock": "narration: each line starts `pause` seconds after the previous line ends",
+ "cues": [
+  {
+   "id": "c00",
+   "scene": "intro",
+   "pause_before_s": 0.33,
+   "start_s": 0.33,
+   "end_s": 3.446,
+   "start_frame": 10,
+   "end_frame": 103,
+   "caption": "This is AURUM, the world's smartest market research engine."
+  },
+  {
+   "id": "c00b",
+   "scene": "intro",
+   "pause_before_s": 0.248,
+   "start_s": 3.694,
+   "end_s": 5.002,
+   "start_frame": 111,
+   "end_frame": 150,
+   "caption": "Here's what it found."
+  },
+  {
+   "id": "c01",
+   "scene": "hook",
+   "pause_before_s": 0.385,
+   "start_s": 5.387,
+   "end_s": 8.687,
+   "start_frame": 162,
+   "end_frame": 261,
+   "caption": "A famous trading rule's biggest trades all shared one secret."
+  },
+  {
+   "id": "c02",
+   "scene": "rule",
+   "pause_before_s": 0.385,
+   "start_s": 9.072,
+   "end_s": 12.753,
+   "start_frame": 272,
+   "end_frame": 383,
+   "caption": "Here's the rule: at **9:30** in New York, mark the first **5** minutes."
+  },
+  {
+   "id": "c03",
+   "scene": "rule",
+   "pause_before_s": 0.248,
+   "start_s": 13.001,
+   "end_s": 14.637,
+   "start_frame": 390,
+   "end_frame": 439,
+   "caption": "That candle draws a box."
+  },
+  {
+   "id": "c04",
+   "scene": "rule",
+   "pause_before_s": 0.248,
+   "start_s": 14.885,
+   "end_s": 17.127,
+   "start_frame": 447,
+   "end_frame": 514,
+   "caption": "Price breaks out of the box, and you go with it."
+  },
+  {
+   "id": "c05",
+   "scene": "rule",
+   "pause_before_s": 0.248,
+   "start_s": 17.375,
+   "end_s": 19.266,
+   "start_frame": 521,
+   "end_frame": 578,
+   "caption": "Your stop sits on the other side."
+  },
+  {
+   "id": "c06",
+   "scene": "target",
+   "pause_before_s": 0.385,
+   "start_s": 19.651,
+   "end_s": 22.112,
+   "start_frame": 590,
+   "end_frame": 663,
+   "caption": "And the target? **10×** your risk, way up here."
+  },
+  {
+   "id": "c07",
+   "scene": "target",
+   "pause_before_s": 0.248,
+   "start_s": 22.36,
+   "end_s": 27.127,
+   "start_frame": 671,
+   "end_frame": 814,
+   "caption": "Out of **4,328** trades, only **109** ever got there."
+  },
+  {
+   "id": "c08",
+   "scene": "suspects",
+   "pause_before_s": 0.385,
+   "start_s": 27.512,
+   "end_s": 30.137,
+   "start_frame": 825,
+   "end_frame": 904,
+   "caption": "So we tested **53** things about those days."
+  },
+  {
+   "id": "c09",
+   "scene": "suspects",
+   "pause_before_s": 0.248,
+   "start_s": 30.385,
+   "end_s": 33.215,
+   "start_frame": 912,
+   "end_frame": 996,
+   "caption": "Trend. Volatility. Gaps. Even the day of the week."
+  },
+  {
+   "id": "c10",
+   "scene": "suspects",
+   "pause_before_s": 0.248,
+   "start_s": 33.463,
+   "end_s": 34.713,
+   "start_frame": 1004,
+   "end_frame": 1041,
+   "caption": "None of them mattered."
+  },
+  {
+   "id": "c11",
+   "scene": "suspects",
+   "pause_before_s": 0.248,
+   "start_s": 34.961,
+   "end_s": 37.656,
+   "start_frame": 1049,
+   "end_frame": 1130,
+   "caption": "Only one thing did: the first **5** minutes were narrow."
+  },
+  {
+   "id": "c12",
+   "scene": "reveal",
+   "pause_before_s": 0.385,
+   "start_s": 38.041,
+   "end_s": 41.97,
+   "start_frame": 1141,
+   "end_frame": 1259,
+   "caption": "On the narrowest days, **4.96%** of trades hit the target."
+  },
+  {
+   "id": "c13",
+   "scene": "reveal",
+   "pause_before_s": 0.248,
+   "start_s": 42.218,
+   "end_s": 44.662,
+   "start_frame": 1267,
+   "end_frame": 1340,
+   "caption": "On the widest, just **0.69%**."
+  },
+  {
+   "id": "c14",
+   "scene": "reveal",
+   "pause_before_s": 0.248,
+   "start_s": 44.91,
+   "end_s": 46.981,
+   "start_frame": 1347,
+   "end_frame": 1409,
+   "caption": "That's **7.15×** as often."
+  },
+  {
+   "id": "c15",
+   "scene": "geometry",
+   "pause_before_s": 0.385,
+   "start_s": 47.366,
+   "end_s": 49.264,
+   "start_frame": 1421,
+   "end_frame": 1478,
+   "caption": "Not a secret. Just geometry."
+  },
+  {
+   "id": "c16",
+   "scene": "geometry",
+   "pause_before_s": 0.248,
+   "start_s": 49.512,
+   "end_s": 52.932,
+   "start_frame": 1485,
+   "end_frame": 1588,
+   "caption": "A narrow box means a small risk, so the target sits closer."
+  },
+  {
+   "id": "c17",
+   "scene": "catch",
+   "pause_before_s": 0.385,
+   "start_s": 53.317,
+   "end_s": 56.1,
+   "start_frame": 1600,
+   "end_frame": 1683,
+   "caption": "But here's the catch: more hits did not mean more profit."
+  },
+  {
+   "id": "c18",
+   "scene": "catch",
+   "pause_before_s": 0.248,
+   "start_s": 56.348,
+   "end_s": 59.414,
+   "start_frame": 1690,
+   "end_frame": 1782,
+   "caption": "Small risk means fees eat a bigger slice of every trade."
+  },
+  {
+   "id": "c19",
+   "scene": "lesson",
+   "pause_before_s": 0.385,
+   "start_s": 59.799,
+   "end_s": 63.022,
+   "start_frame": 1794,
+   "end_frame": 1891,
+   "caption": "Before you trust a pattern, check your own rule did not create it."
+  },
+  {
+   "id": "c20",
+   "scene": "end",
+   "pause_before_s": 0.385,
+   "start_s": 63.407,
+   "end_s": 65.472,
+   "start_frame": 1902,
+   "end_frame": 1964,
+   "caption": "Aurum research. Mind the geometry."
+  }
+ ]
+}

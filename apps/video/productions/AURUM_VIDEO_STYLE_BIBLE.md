@@ -346,3 +346,86 @@ illustration labels. Not copied: platform watermarks and handles.
 Rules: headlines are at most four words and never a figure that is not a claim;
 a beat should last 1.5-3 s; the mood changes at most twice per episode, at the
 story's turn; amber is for the reveal and for figures, nothing else.
+
+## 14. The stage style (measured from two reference shorts; house style from episode 10)
+
+Two reference trading shorts (kept local, never committed) were measured frame by
+frame: camera motion by ORB feature tracking between consecutive frames
+(similarity transform: zoom, pan), editing rhythm from the headline and caption
+bands, type geometry and colour from native 576x1024 frames. The engine is
+`gold-sweeps/scripts/gsv/stage.py`; episode 10 (`narrow-open/`) is the first
+built on it.
+
+### What the references do
+
+| | reference A (a breakout on a 1-minute chart) | reference B (the London gold auction) |
+|---|---|---|
+| length | 26.6 s, no cuts | 29.6 s, no cuts; 4 smear frames at whips |
+| world | one chart, a crowd of glyphs (triangles = buyers, rings = waiters) | one chart above a gold balance scale; the camera travels between them |
+| headlines | 13 in 26.6 s (one per ~2 s) | 22 in 29.6 s (one per ~1.35 s) |
+| captions | 36 chunks, median 0.83 s, 2-3 words | 48 chunks, median 0.50 s, 2-3 words |
+| mood | green wash, turns red at the twist | dark navy throughout |
+
+### The camera, measured (content motion; zoom >1 = push in)
+
+| move | measured | ours (`Move.kind`) |
+|---|---|---|
+| A push | x1.07-1.14 over 0.8-1.2 s, ~50 px diagonal drift, speed peaks 60-70% in | `drift`: in-out ease (power 2.4) |
+| A pull | x0.84-0.91 over 0.5-1.0 s, peak ~55% in | `pull`: same ease, outward |
+| B tilt | 94-150 px vertical over 1.1 s, accelerating to a hard landing (peak at the end) | `tilt`: ease-in (power 2.6) + smear |
+| B whip | 260-295 px pan (or x1.26 zoom) in 0.33-0.6 s, peak mid, speed to 88 px/frame | `whip`: in-out (power 4) + smear |
+| B punch | x2.0 in 0.33 s | `punch`: in-out (power 3) |
+| B reveal | x0.44 over 1.8 s, peak 23% in (fast start, slow settle) | `reveal`: ease-out (power 3.2) |
+| B loop | x0.33 over 1.3 s back to the opening framing | `loop`: ease-out; the last framing is the first |
+| holds | never fully still | breathing: ±1.2% zoom, a few px of drift |
+
+Smear: when the camera moves faster than 4 px/frame the frame is averaged over
+a full frame interval (2-14 samples by speed), as the references' whip frames are.
+
+### Type, colour, layout (576x1024 design px)
+
+| element | measured | ours |
+|---|---|---|
+| headline | Inter-like black grotesk, cap height 25-42 px, centred, baseline ~132-192 | Inter Black, up to 54 px fitted to 470 px, baseline 192 |
+| headline motion | ghost (≈15% opacity) to full in 0.27 s, rising ~8 px; dims to a ghost before the swap | same (`stage.head`) |
+| caption | black grotesk, "half the traders" = 353 px wide, baseline 797, lower case, no punctuation | Inter Black at the size that measures the same; baseline 797 |
+| caption colour | chunk shown slate; each word white when spoken; the key word amber | same; `keys` per cue, claim figures amber |
+| labels | monospaced; neon-edged chips (gold, cyan, red), filled axis tags, cyan time boxes | JetBrains Mono; `chip`, `tag`, `time_box` |
+| focus | a ring grows from the subject and dissolves (~0.8 s) | `focus_ring` |
+| palette | mint #26FCA1, rose #FA3259, amber #FCBE33, cyan #41E6FB, navy #060C14 | the same values (`stage.PALETTE`) |
+| set | blueprint grid moving with the world, faint specks, vignette, glow | `grid`, `specks`, vignette, the fx bloom |
+
+### Rules
+
+- One world per episode, laid out in zones; nothing cuts; the camera moves on
+  the beat it illustrates.
+- A headline per beat (≤4 words, 1.3-2.5 s); captions three words at most.
+- Colour means the same thing everywhere: mint = it works / normal, rose =
+  danger or rejected, amber = the reveal and the figures, cyan = time and
+  labels.
+- End where you began (the loop), then the Aurum end card.
+- Kept from the series: the AURUM header, evidence-only figures, illustration
+  labels, the credit line. Never copied: the references' assets, watermarks,
+  handles or wording.
+- The caption band sits at 797, so the stage style's safe area runs to 850
+  (inside the platforms' lower interface margin); world text moves with the
+  picture and is exempt.
+
+## 15. The Aurum intro (every episode, from episode 10)
+
+Every episode opens with the house intro, before the hook:
+
+- **Voice** (cues `c00`, `c00b`, scene `intro`): "This is Aurum, the world's
+  smartest market research engine. Here's what it found." The caption writes
+  AURUM in capitals (it stays capitalised and amber); the voice says the word.
+- **Picture** (`gsv.stage.intro`, drawn over the dimmed world): a scan line
+  passes once, HUD corners draw in, AURUM builds letter by letter (the
+  headline's ghost-in and rise), an amber rule sweeps out from the centre, the
+  tagline types on in mono with a cursor. At the end it lifts away while the
+  camera punches from the whole world into the hook framing.
+- **Length**: about 5 s. Keep the line as written: it is the brand line, and
+  the hook must follow it immediately.
+- Wiring: `prod.intro = (0.0, T("c01", -0.15))`; the camera starts on a wide,
+  dim framing of the world and its first move is a `punch` at `c01 - 0.4`.
+- The tagline is a brand statement, not an evidence claim, and is not drawn
+  from the research: it carries no figure.

@@ -147,6 +147,7 @@ rather than copy it. Its rules are written down in
 | 07 · Our Worst Trade Never Happened | `productions/phantom-trade/` | 60-second fact: P911's worst trade filled at a copied (forward-filled) price; find the prices that never happened |
 | 08 · Our Best Idea Failed. Here's Why That's Good News | `productions/carry-clue/` | Carry failed for two named causes (all pairs vs USD; too few pairs); the fix is a 24-pair test, not yet run |
 | 09 · How Does the Market Actually Work? | `productions/market-relay/` | M90's 9.5 million gold quotes as a shop that never closes and a relay around the world; the toll is the same everywhere until dealers get nervous |
+| 10 · The Narrow Open | `productions/narrow-open/` | First on the stage style (one world, measured camera) with the Aurum intro: P805, a famous rule's target hits are geometry, not a secret, and not profit |
 
 Every final video is **native Ultra HD 4K (2160×3840)** with the series master profile; 1080p copies are previews only.
 Each production has its own `README.md`, render, QA and report scripts.

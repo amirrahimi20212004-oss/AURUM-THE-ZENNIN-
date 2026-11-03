@@ -1,0 +1,268 @@
+{
+ "title": "Aurum Research 10: The Narrow Open: Why a Famous Rule's Biggest Trades Were Just Geometry",
+ "voice": {
+  "engine": "kokoro",
+  "voice": "bm_daniel",
+  "speed": 1.12,
+  "rest_scale": 0.55,
+  "model": "Kokoro-82M v1.0 via kokoro-onnx",
+  "licence": "Apache-2.0 (model and voices; permits commercial use)"
+ },
+ "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
+ "plain_language": "Written for a 14-15 year old: the opening range is 'the box'; R is 'your risk'; a quintile is 'the narrowest days' / 'the widest'; a target hit is 'got there'.",
+ "style": "stage (gsv/stage.py): one world, a measured camera; head = headline per beat, tone = its colour, mood = the wash, keys = the amber word.",
+ "pauses": "Not set by hand: closest-edge/scripts/ce/voice.py rests at each punctuation mark, scaled by rest_scale.",
+ "cues": [
+  {
+   "id": "c00",
+   "scene": "intro",
+   "caption": "This is AURUM, the world's smartest market research engine.",
+   "speak": "This is Aurum, the world's smartest market research engine.",
+   "head": "",
+   "tone": "white",
+   "mood": "none",
+   "keys": [
+    "AURUM",
+    "smartest"
+   ]
+  },
+  {
+   "id": "c00b",
+   "scene": "intro",
+   "caption": "Here's what it found.",
+   "head": "",
+   "tone": "white",
+   "mood": "none",
+   "keys": [
+    "found"
+   ]
+  },
+  {
+   "id": "c01",
+   "scene": "hook",
+   "caption": "A famous trading rule's biggest trades all shared one secret.",
+   "head": "ONE SECRET",
+   "tone": "white",
+   "mood": "green",
+   "keys": [
+    "secret"
+   ]
+  },
+  {
+   "id": "c02",
+   "scene": "rule",
+   "caption": "Here's the rule: at **{open_start}** in New York, mark the first **{open_min}** minutes.",
+   "speak": "Here's the rule: at {open_start:speak} in New York, mark the first {open_min:speak} minutes.",
+   "head": "THE FIRST {open_min} MINUTES",
+   "tone": "cyan",
+   "mood": "green",
+   "keys": [
+    "first"
+   ]
+  },
+  {
+   "id": "c03",
+   "scene": "rule",
+   "caption": "That candle draws a box.",
+   "head": "THE BOX",
+   "tone": "cyan",
+   "mood": "green",
+   "keys": [
+    "box"
+   ]
+  },
+  {
+   "id": "c04",
+   "scene": "rule",
+   "caption": "Price breaks out of the box, and you go with it.",
+   "head": "BREAKOUT",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "breaks"
+   ]
+  },
+  {
+   "id": "c05",
+   "scene": "rule",
+   "caption": "Your stop sits on the other side.",
+   "head": "STOP",
+   "tone": "red",
+   "mood": "green",
+   "keys": [
+    "stop"
+   ]
+  },
+  {
+   "id": "c06",
+   "scene": "target",
+   "caption": "And the target? **{target_x}** your risk, way up here.",
+   "speak": "And the target? {target_x:speak} your risk, way up here.",
+   "head": "TARGET: {target_x}",
+   "tone": "amber",
+   "mood": "green",
+   "keys": [
+    "target"
+   ]
+  },
+  {
+   "id": "c07",
+   "scene": "target",
+   "caption": "Out of **{trades}** trades, only **{hits}** ever got there.",
+   "speak": "Out of {trades:speak} trades, only {hits:speak} ever got there.",
+   "head": "ONLY {hits}",
+   "tone": "amber",
+   "mood": "green",
+   "keys": [
+    "only"
+   ]
+  },
+  {
+   "id": "c08",
+   "scene": "suspects",
+   "caption": "So we tested **{features}** things about those days.",
+   "speak": "So we tested {features:speak} things about those days.",
+   "head": "{features} SUSPECTS",
+   "tone": "white",
+   "mood": "green",
+   "keys": [
+    "tested"
+   ]
+  },
+  {
+   "id": "c09",
+   "scene": "suspects",
+   "caption": "Trend. Volatility. Gaps. Even the day of the week.",
+   "head": "TREND? VOLATILITY?",
+   "tone": "white",
+   "mood": "green",
+   "keys": [
+    "trend",
+    "volatility",
+    "gaps"
+   ]
+  },
+  {
+   "id": "c10",
+   "scene": "suspects",
+   "caption": "None of them mattered.",
+   "head": "NONE MATTERED",
+   "tone": "red",
+   "mood": "red",
+   "keys": [
+    "none"
+   ]
+  },
+  {
+   "id": "c11",
+   "scene": "suspects",
+   "caption": "Only one thing did: the first **{open_min}** minutes were narrow.",
+   "speak": "Only one thing did: the first {open_min:speak} minutes were narrow.",
+   "head": "A NARROW OPEN",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "narrow"
+   ]
+  },
+  {
+   "id": "c12",
+   "scene": "reveal",
+   "caption": "On the narrowest days, **{q1_rate}** of trades hit the target.",
+   "speak": "On the narrowest days, {q1_rate:speak} of trades hit the target.",
+   "head": "{q1_rate}",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "narrowest"
+   ]
+  },
+  {
+   "id": "c13",
+   "scene": "reveal",
+   "caption": "On the widest, just **{q5_rate}**.",
+   "speak": "On the widest, just {q5_rate:speak}.",
+   "head": "{q5_rate}",
+   "tone": "red",
+   "mood": "green",
+   "keys": [
+    "widest"
+   ]
+  },
+  {
+   "id": "c14",
+   "scene": "reveal",
+   "caption": "That's **{ratio}** as often.",
+   "speak": "That's {ratio:speak} as often.",
+   "head": "{ratio} AS OFTEN",
+   "tone": "amber",
+   "mood": "green",
+   "keys": []
+  },
+  {
+   "id": "c15",
+   "scene": "geometry",
+   "caption": "Not a secret. Just geometry.",
+   "head": "JUST GEOMETRY",
+   "tone": "amber",
+   "mood": "green",
+   "keys": [
+    "geometry"
+   ]
+  },
+  {
+   "id": "c16",
+   "scene": "geometry",
+   "caption": "A narrow box means a small risk, so the target sits closer.",
+   "head": "CLOSER TARGET",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "closer"
+   ]
+  },
+  {
+   "id": "c17",
+   "scene": "catch",
+   "caption": "But here's the catch: more hits did not mean more profit.",
+   "head": "THE CATCH",
+   "tone": "red",
+   "mood": "red",
+   "keys": [
+    "catch"
+   ]
+  },
+  {
+   "id": "c18",
+   "scene": "catch",
+   "caption": "Small risk means fees eat a bigger slice of every trade.",
+   "head": "FEES BITE",
+   "tone": "red",
+   "mood": "red",
+   "keys": [
+    "fees"
+   ]
+  },
+  {
+   "id": "c19",
+   "scene": "lesson",
+   "caption": "Before you trust a pattern, check your own rule did not create it.",
+   "head": "CHECK YOUR RULE",
+   "tone": "white",
+   "mood": "none",
+   "keys": [
+    "rule"
+   ]
+  },
+  {
+   "id": "c20",
+   "scene": "end",
+   "caption": "Aurum research. Mind the geometry.",
+   "head": "",
+   "tone": "white",
+   "mood": "none",
+   "keys": []
+  }
+ ],
+ "intro": "Every episode opens with the house intro (style bible section 15): cues c00/c00b, drawn by gsv.stage.intro."
+}

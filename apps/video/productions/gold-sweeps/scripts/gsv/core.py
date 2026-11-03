@@ -29,6 +29,11 @@ FONTS = {
     "b": "Montserrat-Bold.otf",
     "sb": "Montserrat-SemiBold.otf",
     "m": "Montserrat-Medium.otf",
+    # the stage style (gsv/stage.py), measured from its references: a heavy grotesk and a mono
+    "ib": "Inter-Black.ttf",
+    "ix": "Inter-ExtraBold.ttf",
+    "mono": "JetBrainsMono-Bold.ttf",
+    "monox": "JetBrainsMono-ExtraBold.ttf",
 }
 
 # Aurum identity (brief, section 2)

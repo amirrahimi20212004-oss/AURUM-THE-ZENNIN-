@@ -1,0 +1,9 @@
+{
+ "out": "preview/AURUM_RESEARCH_10_NARROW_OPEN_1080p_preview.mp4",
+ "resolution": "1080x1920",
+ "frames": 1994,
+ "frame_digest_sha256": "af818fd663812f59c036fbecc5044b4f8ea5ab3d0b016e442b9db99d81e290b9",
+ "encoder": {
+  "note": "re-encoded for the repository: H.264 CRF 20, max 6 Mb/s; frame digest is of the raw render"
+ }
+}

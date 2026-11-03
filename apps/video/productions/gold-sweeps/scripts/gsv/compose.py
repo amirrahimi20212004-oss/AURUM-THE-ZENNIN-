@@ -74,6 +74,10 @@ def load(scene_list: list[tuple[object, float, float]] | None = None) -> Product
 
 
 def render_frame(prod: Production, i: int, ss: int = 2) -> tuple[Image.Image, list]:
+    if getattr(prod, "stage", None) is not None:  # the stage style (gsv/stage.py)
+        from .stage import render_frame as stage_frame
+
+        return stage_frame(prod, i, ss)
     if prod.fx:
         from .fx import render_frame as fx_frame
 

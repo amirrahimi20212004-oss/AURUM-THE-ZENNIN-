@@ -1,0 +1,330 @@
+{
+ "pins": {
+  "eager": {
+   "branch": "claude/eager-tesla-90orqs",
+   "commit": "db00d8cc47cb192cf2f742b93d3718bfaebe4394"
+  }
+ },
+ "claims": {
+  "open_start": {
+   "label": "the opening range starts (New York time)",
+   "value": "9:30",
+   "display": "9:30",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p804/00-orb-validation.md#L28"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "open_end": {
+   "label": "the opening range ends",
+   "value": "9:35",
+   "display": "9:35",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p804/00-orb-validation.md#L28"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "open_min": {
+   "label": "length of the opening range, minutes",
+   "value": 5,
+   "display": "5",
+   "speak": "five",
+   "unit": "",
+   "refs": [],
+   "derivation": "open_end - open_start",
+   "inputs": [
+    "open_start",
+    "open_end"
+   ],
+   "note": ""
+  },
+  "target_x": {
+   "label": "the target, in multiples of the entry-to-stop distance",
+   "value": 10,
+   "display": "10×",
+   "speak": "ten times",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p804/00-orb-validation.md#L30"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "candles": {
+   "label": "five-minute candles measured",
+   "value": 2391926,
+   "display": "2,391,926",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/00-tail-trade-intelligence.md#L295"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "years": {
+   "label": "period",
+   "value": "2008–2026",
+   "display": "2008–2026",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/00-tail-trade-intelligence.md#L295"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "trades": {
+   "label": "trades analysed",
+   "value": 4328,
+   "display": "4,328",
+   "speak": "four thousand three hundred and twenty-eight",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/tail-intelligence.json#/tail_definition/trades_analysed"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "hits": {
+   "label": "trades that reached the 10x target",
+   "value": 109,
+   "display": "109",
+   "speak": "one hundred and nine",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/tail-intelligence.json#/tail_definition/trades_exiting_at_the_target"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "features": {
+   "label": "conditions measured around every trade",
+   "value": 53,
+   "display": "53",
+   "speak": "fifty-three",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/tail-intelligence.json#/family_wise_test/features"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "rej_trend": {
+   "label": "rejected condition: trend duration",
+   "value": "TREND",
+   "display": "TREND",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/00-tail-trade-intelligence.md#L131"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "rej_vol": {
+   "label": "rejected condition: realised volatility percentile",
+   "value": "VOLATILITY",
+   "display": "VOLATILITY",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/00-tail-trade-intelligence.md#L127"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "rej_gap": {
+   "label": "rejected condition: absolute overnight gap",
+   "value": "GAPS",
+   "display": "GAPS",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/00-tail-trade-intelligence.md#L134"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "rej_day": {
+   "label": "rejected condition: day of week",
+   "value": "DAY OF THE WEEK",
+   "display": "DAY OF THE WEEK",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/00-tail-trade-intelligence.md#L207"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "q1_rate": {
+   "label": "share of trades reaching the target, opening-range quintile Q1 (Q1 narrowest)",
+   "value": 0.04965,
+   "display": "4.96%",
+   "speak": "almost five in every hundred",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/tail-intelligence.json#/tail_rate_by_opening_range_quintile/Q1/tail_rate",
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/00-tail-trade-intelligence.md#L188"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "q1_cost": {
+   "label": "median trading cost as a share of the risk (R), quintile Q1",
+   "value": 0.03478,
+   "display": "0.035R",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/tail-intelligence.json#/tail_rate_by_opening_range_quintile/Q1/median_cost_r"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "q2_rate": {
+   "label": "share of trades reaching the target, opening-range quintile Q2 (Q1 narrowest)",
+   "value": 0.03349,
+   "display": "3.35%",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/tail-intelligence.json#/tail_rate_by_opening_range_quintile/Q2/tail_rate",
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/00-tail-trade-intelligence.md#L189"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "q2_cost": {
+   "label": "median trading cost as a share of the risk (R), quintile Q2",
+   "value": 0.0248,
+   "display": "0.025R",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/tail-intelligence.json#/tail_rate_by_opening_range_quintile/Q2/median_cost_r"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "q3_rate": {
+   "label": "share of trades reaching the target, opening-range quintile Q3 (Q1 narrowest)",
+   "value": 0.01965,
+   "display": "1.97%",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/tail-intelligence.json#/tail_rate_by_opening_range_quintile/Q3/tail_rate",
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/00-tail-trade-intelligence.md#L190"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "q3_cost": {
+   "label": "median trading cost as a share of the risk (R), quintile Q3",
+   "value": 0.01951,
+   "display": "0.020R",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/tail-intelligence.json#/tail_rate_by_opening_range_quintile/Q3/median_cost_r"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "q4_rate": {
+   "label": "share of trades reaching the target, opening-range quintile Q4 (Q1 narrowest)",
+   "value": 0.01617,
+   "display": "1.62%",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/tail-intelligence.json#/tail_rate_by_opening_range_quintile/Q4/tail_rate",
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/00-tail-trade-intelligence.md#L191"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "q4_cost": {
+   "label": "median trading cost as a share of the risk (R), quintile Q4",
+   "value": 0.01509,
+   "display": "0.015R",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/tail-intelligence.json#/tail_rate_by_opening_range_quintile/Q4/median_cost_r"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "q5_rate": {
+   "label": "share of trades reaching the target, opening-range quintile Q5 (Q1 narrowest)",
+   "value": 0.00694,
+   "display": "0.69%",
+   "speak": "less than one in a hundred",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/tail-intelligence.json#/tail_rate_by_opening_range_quintile/Q5/tail_rate",
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/00-tail-trade-intelligence.md#L192"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "q5_cost": {
+   "label": "median trading cost as a share of the risk (R), quintile Q5",
+   "value": 0.01027,
+   "display": "0.010R",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/tail-intelligence.json#/tail_rate_by_opening_range_quintile/Q5/median_cost_r"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "ratio": {
+   "label": "target-hit rate, narrowest quintile over widest",
+   "value": 7.15,
+   "display": "7.15×",
+   "speak": "more than seven times",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/tail-intelligence.json#/tail_rate_by_opening_range_quintile/concentration_ratio_Q1_over_Q5",
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p805/00-tail-trade-intelligence.md#L194"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  }
+ },
+ "series": {}
+}

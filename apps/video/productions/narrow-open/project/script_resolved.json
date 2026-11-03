@@ -1,0 +1,290 @@
+{
+ "title": "Aurum Research 10: The Narrow Open: Why a Famous Rule's Biggest Trades Were Just Geometry",
+ "voice": {
+  "engine": "kokoro",
+  "voice": "bm_daniel",
+  "speed": 1.12,
+  "rest_scale": 0.55,
+  "model": "Kokoro-82M v1.0 via kokoro-onnx",
+  "licence": "Apache-2.0 (model and voices; permits commercial use)"
+ },
+ "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
+ "plain_language": "Written for a 14-15 year old: the opening range is 'the box'; R is 'your risk'; a quintile is 'the narrowest days' / 'the widest'; a target hit is 'got there'.",
+ "style": "stage (gsv/stage.py): one world, a measured camera; head = headline per beat, tone = its colour, mood = the wash, keys = the amber word.",
+ "pauses": "Not set by hand: closest-edge/scripts/ce/voice.py rests at each punctuation mark, scaled by rest_scale.",
+ "cues": [
+  {
+   "id": "c00",
+   "scene": "intro",
+   "caption": "This is AURUM, the world's smartest market research engine.",
+   "speak": "This is Aurum, the world's smartest market research engine.",
+   "head": "",
+   "tone": "white",
+   "mood": "none",
+   "keys": [
+    "AURUM",
+    "smartest"
+   ],
+   "caption_template": "This is AURUM, the world's smartest market research engine."
+  },
+  {
+   "id": "c00b",
+   "scene": "intro",
+   "caption": "Here's what it found.",
+   "head": "",
+   "tone": "white",
+   "mood": "none",
+   "keys": [
+    "found"
+   ],
+   "caption_template": "Here's what it found."
+  },
+  {
+   "id": "c01",
+   "scene": "hook",
+   "caption": "A famous trading rule's biggest trades all shared one secret.",
+   "head": "ONE SECRET",
+   "tone": "white",
+   "mood": "green",
+   "keys": [
+    "secret"
+   ],
+   "caption_template": "A famous trading rule's biggest trades all shared one secret."
+  },
+  {
+   "id": "c02",
+   "scene": "rule",
+   "caption": "Here's the rule: at **9:30** in New York, mark the first **5** minutes.",
+   "speak": "Here's the rule: at 9:30 in New York, mark the first five minutes.",
+   "head": "THE FIRST 5 MINUTES",
+   "tone": "cyan",
+   "mood": "green",
+   "keys": [
+    "first"
+   ],
+   "caption_template": "Here's the rule: at **{open_start}** in New York, mark the first **{open_min}** minutes."
+  },
+  {
+   "id": "c03",
+   "scene": "rule",
+   "caption": "That candle draws a box.",
+   "head": "THE BOX",
+   "tone": "cyan",
+   "mood": "green",
+   "keys": [
+    "box"
+   ],
+   "caption_template": "That candle draws a box."
+  },
+  {
+   "id": "c04",
+   "scene": "rule",
+   "caption": "Price breaks out of the box, and you go with it.",
+   "head": "BREAKOUT",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "breaks"
+   ],
+   "caption_template": "Price breaks out of the box, and you go with it."
+  },
+  {
+   "id": "c05",
+   "scene": "rule",
+   "caption": "Your stop sits on the other side.",
+   "head": "STOP",
+   "tone": "red",
+   "mood": "green",
+   "keys": [
+    "stop"
+   ],
+   "caption_template": "Your stop sits on the other side."
+  },
+  {
+   "id": "c06",
+   "scene": "target",
+   "caption": "And the target? **10×** your risk, way up here.",
+   "speak": "And the target? ten times your risk, way up here.",
+   "head": "TARGET: 10×",
+   "tone": "amber",
+   "mood": "green",
+   "keys": [
+    "target"
+   ],
+   "caption_template": "And the target? **{target_x}** your risk, way up here."
+  },
+  {
+   "id": "c07",
+   "scene": "target",
+   "caption": "Out of **4,328** trades, only **109** ever got there.",
+   "speak": "Out of four thousand three hundred and twenty-eight trades, only one hundred and nine ever got there.",
+   "head": "ONLY 109",
+   "tone": "amber",
+   "mood": "green",
+   "keys": [
+    "only"
+   ],
+   "caption_template": "Out of **{trades}** trades, only **{hits}** ever got there."
+  },
+  {
+   "id": "c08",
+   "scene": "suspects",
+   "caption": "So we tested **53** things about those days.",
+   "speak": "So we tested fifty-three things about those days.",
+   "head": "53 SUSPECTS",
+   "tone": "white",
+   "mood": "green",
+   "keys": [
+    "tested"
+   ],
+   "caption_template": "So we tested **{features}** things about those days."
+  },
+  {
+   "id": "c09",
+   "scene": "suspects",
+   "caption": "Trend. Volatility. Gaps. Even the day of the week.",
+   "head": "TREND? VOLATILITY?",
+   "tone": "white",
+   "mood": "green",
+   "keys": [
+    "trend",
+    "volatility",
+    "gaps"
+   ],
+   "caption_template": "Trend. Volatility. Gaps. Even the day of the week."
+  },
+  {
+   "id": "c10",
+   "scene": "suspects",
+   "caption": "None of them mattered.",
+   "head": "NONE MATTERED",
+   "tone": "red",
+   "mood": "red",
+   "keys": [
+    "none"
+   ],
+   "caption_template": "None of them mattered."
+  },
+  {
+   "id": "c11",
+   "scene": "suspects",
+   "caption": "Only one thing did: the first **5** minutes were narrow.",
+   "speak": "Only one thing did: the first five minutes were narrow.",
+   "head": "A NARROW OPEN",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "narrow"
+   ],
+   "caption_template": "Only one thing did: the first **{open_min}** minutes were narrow."
+  },
+  {
+   "id": "c12",
+   "scene": "reveal",
+   "caption": "On the narrowest days, **4.96%** of trades hit the target.",
+   "speak": "On the narrowest days, almost five in every hundred of trades hit the target.",
+   "head": "4.96%",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "narrowest"
+   ],
+   "caption_template": "On the narrowest days, **{q1_rate}** of trades hit the target."
+  },
+  {
+   "id": "c13",
+   "scene": "reveal",
+   "caption": "On the widest, just **0.69%**.",
+   "speak": "On the widest, just less than one in a hundred.",
+   "head": "0.69%",
+   "tone": "red",
+   "mood": "green",
+   "keys": [
+    "widest"
+   ],
+   "caption_template": "On the widest, just **{q5_rate}**."
+  },
+  {
+   "id": "c14",
+   "scene": "reveal",
+   "caption": "That's **7.15×** as often.",
+   "speak": "That's more than seven times as often.",
+   "head": "7.15× AS OFTEN",
+   "tone": "amber",
+   "mood": "green",
+   "keys": [],
+   "caption_template": "That's **{ratio}** as often."
+  },
+  {
+   "id": "c15",
+   "scene": "geometry",
+   "caption": "Not a secret. Just geometry.",
+   "head": "JUST GEOMETRY",
+   "tone": "amber",
+   "mood": "green",
+   "keys": [
+    "geometry"
+   ],
+   "caption_template": "Not a secret. Just geometry."
+  },
+  {
+   "id": "c16",
+   "scene": "geometry",
+   "caption": "A narrow box means a small risk, so the target sits closer.",
+   "head": "CLOSER TARGET",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "closer"
+   ],
+   "caption_template": "A narrow box means a small risk, so the target sits closer."
+  },
+  {
+   "id": "c17",
+   "scene": "catch",
+   "caption": "But here's the catch: more hits did not mean more profit.",
+   "head": "THE CATCH",
+   "tone": "red",
+   "mood": "red",
+   "keys": [
+    "catch"
+   ],
+   "caption_template": "But here's the catch: more hits did not mean more profit."
+  },
+  {
+   "id": "c18",
+   "scene": "catch",
+   "caption": "Small risk means fees eat a bigger slice of every trade.",
+   "head": "FEES BITE",
+   "tone": "red",
+   "mood": "red",
+   "keys": [
+    "fees"
+   ],
+   "caption_template": "Small risk means fees eat a bigger slice of every trade."
+  },
+  {
+   "id": "c19",
+   "scene": "lesson",
+   "caption": "Before you trust a pattern, check your own rule did not create it.",
+   "head": "CHECK YOUR RULE",
+   "tone": "white",
+   "mood": "none",
+   "keys": [
+    "rule"
+   ],
+   "caption_template": "Before you trust a pattern, check your own rule did not create it."
+  },
+  {
+   "id": "c20",
+   "scene": "end",
+   "caption": "Aurum research. Mind the geometry.",
+   "head": "",
+   "tone": "white",
+   "mood": "none",
+   "keys": [],
+   "caption_template": "Aurum research. Mind the geometry."
+  }
+ ],
+ "intro": "Every episode opens with the house intro (style bible section 15): cues c00/c00b, drawn by gsv.stage.intro."
+}
