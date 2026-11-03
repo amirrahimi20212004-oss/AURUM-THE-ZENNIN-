@@ -396,6 +396,9 @@ def caption(cv: Canvas, now: float, text: str, start: float, end: float, starts:
         if not (c0 <= now < c1):
             continue
         size = cap_size()
+        full = sum(cv.measure(w, "ib", size) for w, _, _ in grp) + cv.measure(" ", "ib", size) * (len(grp) - 1)
+        if full > 516:  # a long chunk shrinks to the platform-safe width rather than overflow
+            size *= 516 / full
         space = cv.measure(" ", "ib", size)
         widths = [cv.measure(w, "ib", size) for w, _, _ in grp]
         x = 288 - (sum(widths) + space * (len(grp) - 1)) / 2

@@ -1,0 +1,291 @@
+{
+ "title": "Aurum Research 12: The Cost Wall: Why Aurum Can't Find an Edge, and How to Build One",
+ "voice": {
+  "engine": "kokoro",
+  "voice": "bm_daniel",
+  "speed": 1.2,
+  "rest_scale": 0.45,
+  "model": "Kokoro-82M v1.0 via kokoro-onnx",
+  "licence": "Apache-2.0 (model and voices; permits commercial use)"
+ },
+ "template_rules": "{claim} inserts evidence.json claims[claim].display; {claim:speak} inserts its spoken form. No figure is typed in this file.",
+ "plain_language": "Written for a 14-15 year old: basis points are cents per $100; break-even friction is 'what it survives'; the gap filter is 'only on mornings after a big overnight gap'; walk-forward is 'test every step on data it has never seen'.",
+ "style": "stage (gsv/stage.py) with the house intro (style bible 14-15).",
+ "intro": "Every episode opens with the house intro (style bible section 15): cue c00, drawn by gsv.stage.intro.",
+ "pauses": "Not set by hand: closest-edge/scripts/ce/voice.py rests at each punctuation mark, scaled by rest_scale.",
+ "cues": [
+  {
+   "id": "c00",
+   "scene": "intro",
+   "caption": "This is AURUM, the world's smartest market research engine.",
+   "speak": "This is Aurum, the world's smartest market research engine.",
+   "head": "",
+   "tone": "white",
+   "mood": "none",
+   "keys": [
+    "AURUM",
+    "smartest"
+   ],
+   "caption_template": "This is AURUM, the world's smartest market research engine."
+  },
+  {
+   "id": "c01",
+   "scene": "hook",
+   "caption": "Aurum found something real in the market.",
+   "head": "SOMETHING REAL",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "real"
+   ],
+   "caption_template": "Aurum found something real in the market."
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "caption": "It's still not an edge. Here's why.",
+   "head": "NOT AN EDGE",
+   "tone": "red",
+   "mood": "green",
+   "keys": [
+    "why"
+   ],
+   "caption_template": "It's still not an edge. Here's why."
+  },
+  {
+   "id": "c03",
+   "scene": "signal",
+   "caption": "A famous opening rule held steady for **19** years,",
+   "speak": "A famous opening rule held steady for nineteen years,",
+   "head": "19 YEARS STEADY",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "steady"
+   ],
+   "caption_template": "A famous opening rule held steady for **{years}** years,"
+  },
+  {
+   "id": "c04",
+   "scene": "signal",
+   "caption": "and came out positive in **14** of **15** markets.",
+   "speak": "and came out positive in fourteen of fifteen markets.",
+   "head": "14 OF 15 MARKETS",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "positive"
+   ],
+   "caption_template": "and came out positive in **{mkts_pos}** of **{mkts}** markets."
+  },
+  {
+   "id": "c05",
+   "scene": "wall",
+   "caption": "But trading it costs about **3¢** for every **$100**.",
+   "speak": "But trading it costs about about three cents for every a hundred dollars.",
+   "head": "COST: 3¢",
+   "tone": "red",
+   "mood": "green",
+   "keys": [
+    "costs"
+   ],
+   "caption_template": "But trading it costs about **{cost_c}** for every **{usd_100}**."
+  },
+  {
+   "id": "c06",
+   "scene": "wall",
+   "caption": "The signal only survives costs up to **0.9¢**.",
+   "speak": "The signal only survives costs up to under one cent.",
+   "head": "IT SURVIVES 0.9¢",
+   "tone": "amber",
+   "mood": "red",
+   "keys": [
+    "survives"
+   ],
+   "caption_template": "The signal only survives costs up to **{tol_all_c}**."
+  },
+  {
+   "id": "c07",
+   "scene": "wall",
+   "caption": "The signal is smaller than the cost. That's the wall.",
+   "head": "THE WALL",
+   "tone": "red",
+   "mood": "red",
+   "keys": [
+    "wall"
+   ],
+   "caption_template": "The signal is smaller than the cost. That's the wall."
+  },
+  {
+   "id": "c08",
+   "scene": "fake",
+   "caption": "Our strongest result? The week of the month.",
+   "head": "WEEK OF THE MONTH?",
+   "tone": "white",
+   "mood": "red",
+   "keys": [
+    "strongest"
+   ],
+   "caption_template": "Our strongest result? The week of the month."
+  },
+  {
+   "id": "c09",
+   "scene": "fake",
+   "caption": "On new data, it failed. A fake.",
+   "head": "A FAKE",
+   "tone": "red",
+   "mood": "red",
+   "keys": [
+    "fake"
+   ],
+   "caption_template": "On new data, it failed. A fake."
+  },
+  {
+   "id": "c09b",
+   "scene": "fake",
+   "caption": "Of **80** things we tested, the best-looking one was luck.",
+   "speak": "Of eighty things we tested, the best-looking one was luck.",
+   "head": "LUCK, NOT SIGNAL",
+   "tone": "red",
+   "mood": "red",
+   "keys": [
+    "luck"
+   ],
+   "caption_template": "Of **{features}** things we tested, the best-looking one was luck."
+  },
+  {
+   "id": "c10",
+   "scene": "build",
+   "caption": "So what would it take to build an edge?",
+   "head": "HOW TO BUILD ONE?",
+   "tone": "amber",
+   "mood": "green",
+   "keys": [
+    "build"
+   ],
+   "caption_template": "So what would it take to build an edge?"
+  },
+  {
+   "id": "c11",
+   "scene": "build",
+   "caption": "First, start with a real signal. This one is.",
+   "head": "A REAL SIGNAL",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "real"
+   ],
+   "caption_template": "First, start with a real signal. This one is."
+  },
+  {
+   "id": "c12",
+   "scene": "build",
+   "caption": "Second, use it only on mornings after a big overnight gap.",
+   "head": "ONLY BIG GAPS",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "gap"
+   ],
+   "caption_template": "Second, use it only on mornings after a big overnight gap."
+  },
+  {
+   "id": "c12b",
+   "scene": "build",
+   "caption": "That held up in **16 of 18** years.",
+   "speak": "That held up in sixteen of eighteen years.",
+   "head": "16 OF 18 YEARS",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "held"
+   ],
+   "caption_template": "That held up in **{gap_years}** years."
+  },
+  {
+   "id": "c13",
+   "scene": "build",
+   "caption": "That nearly doubles what it survives, to **1.9¢**.",
+   "speak": "That nearly doubles what it survives, to almost two cents.",
+   "head": "UP TO 1.9¢",
+   "tone": "mint",
+   "mood": "green",
+   "keys": [
+    "doubles"
+   ],
+   "caption_template": "That nearly doubles what it survives, to **{tol_gap_c}**."
+  },
+  {
+   "id": "c14",
+   "scene": "build",
+   "caption": "Third, test every step on data it has never seen.",
+   "head": "TEST ON NEW DATA",
+   "tone": "cyan",
+   "mood": "green",
+   "keys": [
+    "never"
+   ],
+   "caption_template": "Third, test every step on data it has never seen."
+  },
+  {
+   "id": "c14b",
+   "scene": "build",
+   "caption": "The gap filter passed that test in **13 of 14** years.",
+   "speak": "The gap filter passed that test in thirteen of fourteen years.",
+   "head": "PASSED: 13 OF 14",
+   "tone": "cyan",
+   "mood": "green",
+   "keys": [
+    "passed"
+   ],
+   "caption_template": "The gap filter passed that test in **{wf_years}** years."
+  },
+  {
+   "id": "c15",
+   "scene": "build",
+   "caption": "Fourth, get the cost under that line.",
+   "head": "CUT THE COST",
+   "tone": "amber",
+   "mood": "green",
+   "keys": [
+    "cost"
+   ],
+   "caption_template": "Fourth, get the cost under that line."
+  },
+  {
+   "id": "c16",
+   "scene": "gapmiss",
+   "caption": "We have the first three.",
+   "head": "THREE OF FOUR",
+   "tone": "mint",
+   "mood": "none",
+   "keys": [
+    "three"
+   ],
+   "caption_template": "We have the first three."
+  },
+  {
+   "id": "c16b",
+   "scene": "gapmiss",
+   "caption": "The missing piece: about **1.1¢** per **$100**.",
+   "speak": "The missing piece: about about one cent per a hundred dollars.",
+   "head": "THE MISSING 1.1¢",
+   "tone": "amber",
+   "mood": "none",
+   "keys": [
+    "missing"
+   ],
+   "caption_template": "The missing piece: about **{missing_c}** per **{usd_100}**."
+  },
+  {
+   "id": "c17",
+   "scene": "end",
+   "caption": "Aurum research. The signal is real. Cost is the wall.",
+   "head": "",
+   "tone": "white",
+   "mood": "none",
+   "keys": [],
+   "caption_template": "Aurum research. The signal is real. Cost is the wall."
+  }
+ ]
+}

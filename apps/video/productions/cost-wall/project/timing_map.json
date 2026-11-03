@@ -1,0 +1,228 @@
+{
+ "fps": 30,
+ "duration_s": 59.739,
+ "frames": 1792,
+ "clock": "narration: each line starts `pause` seconds after the previous line ends",
+ "cues": [
+  {
+   "id": "c00",
+   "scene": "intro",
+   "pause_before_s": 0.33,
+   "start_s": 0.33,
+   "end_s": 3.251,
+   "start_frame": 10,
+   "end_frame": 98,
+   "caption": "This is AURUM, the world's smartest market research engine."
+  },
+  {
+   "id": "c01",
+   "scene": "hook",
+   "pause_before_s": 0.315,
+   "start_s": 3.566,
+   "end_s": 5.582,
+   "start_frame": 107,
+   "end_frame": 167,
+   "caption": "Aurum found something real in the market."
+  },
+  {
+   "id": "c02",
+   "scene": "hook",
+   "pause_before_s": 0.203,
+   "start_s": 5.785,
+   "end_s": 7.524,
+   "start_frame": 174,
+   "end_frame": 226,
+   "caption": "It's still not an edge. Here's why."
+  },
+  {
+   "id": "c03",
+   "scene": "signal",
+   "pause_before_s": 0.315,
+   "start_s": 7.839,
+   "end_s": 10.639,
+   "start_frame": 235,
+   "end_frame": 319,
+   "caption": "A famous opening rule held steady for **19** years,"
+  },
+  {
+   "id": "c04",
+   "scene": "signal",
+   "pause_before_s": 0.099,
+   "start_s": 10.738,
+   "end_s": 13.322,
+   "start_frame": 322,
+   "end_frame": 400,
+   "caption": "and came out positive in **14** of **15** markets."
+  },
+  {
+   "id": "c05",
+   "scene": "wall",
+   "pause_before_s": 0.315,
+   "start_s": 13.637,
+   "end_s": 17.073,
+   "start_frame": 409,
+   "end_frame": 512,
+   "caption": "But trading it costs about **3¢** for every **$100**."
+  },
+  {
+   "id": "c06",
+   "scene": "wall",
+   "pause_before_s": 0.203,
+   "start_s": 17.276,
+   "end_s": 19.969,
+   "start_frame": 518,
+   "end_frame": 599,
+   "caption": "The signal only survives costs up to **0.9¢**."
+  },
+  {
+   "id": "c07",
+   "scene": "wall",
+   "pause_before_s": 0.203,
+   "start_s": 20.172,
+   "end_s": 22.658,
+   "start_frame": 605,
+   "end_frame": 680,
+   "caption": "The signal is smaller than the cost. That's the wall."
+  },
+  {
+   "id": "c08",
+   "scene": "fake",
+   "pause_before_s": 0.315,
+   "start_s": 22.973,
+   "end_s": 25.1,
+   "start_frame": 689,
+   "end_frame": 753,
+   "caption": "Our strongest result? The week of the month."
+  },
+  {
+   "id": "c09",
+   "scene": "fake",
+   "pause_before_s": 0.203,
+   "start_s": 25.303,
+   "end_s": 27.05,
+   "start_frame": 759,
+   "end_frame": 812,
+   "caption": "On new data, it failed. A fake."
+  },
+  {
+   "id": "c09b",
+   "scene": "fake",
+   "pause_before_s": 0.203,
+   "start_s": 27.253,
+   "end_s": 29.936,
+   "start_frame": 818,
+   "end_frame": 898,
+   "caption": "Of **80** things we tested, the best-looking one was luck."
+  },
+  {
+   "id": "c10",
+   "scene": "build",
+   "pause_before_s": 0.315,
+   "start_s": 30.251,
+   "end_s": 32.012,
+   "start_frame": 908,
+   "end_frame": 960,
+   "caption": "So what would it take to build an edge?"
+  },
+  {
+   "id": "c11",
+   "scene": "build",
+   "pause_before_s": 0.225,
+   "start_s": 32.237,
+   "end_s": 34.538,
+   "start_frame": 967,
+   "end_frame": 1036,
+   "caption": "First, start with a real signal. This one is."
+  },
+  {
+   "id": "c12",
+   "scene": "build",
+   "pause_before_s": 0.203,
+   "start_s": 34.742,
+   "end_s": 37.709,
+   "start_frame": 1042,
+   "end_frame": 1131,
+   "caption": "Second, use it only on mornings after a big overnight gap."
+  },
+  {
+   "id": "c12b",
+   "scene": "build",
+   "pause_before_s": 0.203,
+   "start_s": 37.912,
+   "end_s": 40.145,
+   "start_frame": 1137,
+   "end_frame": 1204,
+   "caption": "That held up in **16 of 18** years."
+  },
+  {
+   "id": "c13",
+   "scene": "build",
+   "pause_before_s": 0.203,
+   "start_s": 40.348,
+   "end_s": 42.972,
+   "start_frame": 1210,
+   "end_frame": 1289,
+   "caption": "That nearly doubles what it survives, to **1.9¢**."
+  },
+  {
+   "id": "c14",
+   "scene": "build",
+   "pause_before_s": 0.203,
+   "start_s": 43.175,
+   "end_s": 45.87,
+   "start_frame": 1295,
+   "end_frame": 1376,
+   "caption": "Third, test every step on data it has never seen."
+  },
+  {
+   "id": "c14b",
+   "scene": "build",
+   "pause_before_s": 0.203,
+   "start_s": 46.073,
+   "end_s": 48.987,
+   "start_frame": 1382,
+   "end_frame": 1470,
+   "caption": "The gap filter passed that test in **13 of 14** years."
+  },
+  {
+   "id": "c15",
+   "scene": "build",
+   "pause_before_s": 0.203,
+   "start_s": 49.19,
+   "end_s": 51.03,
+   "start_frame": 1476,
+   "end_frame": 1531,
+   "caption": "Fourth, get the cost under that line."
+  },
+  {
+   "id": "c16",
+   "scene": "gapmiss",
+   "pause_before_s": 0.315,
+   "start_s": 51.345,
+   "end_s": 52.603,
+   "start_frame": 1540,
+   "end_frame": 1578,
+   "caption": "We have the first three."
+  },
+  {
+   "id": "c16b",
+   "scene": "gapmiss",
+   "pause_before_s": 0.203,
+   "start_s": 52.806,
+   "end_s": 55.671,
+   "start_frame": 1584,
+   "end_frame": 1670,
+   "caption": "The missing piece: about **1.1¢** per **$100**."
+  },
+  {
+   "id": "c17",
+   "scene": "end",
+   "pause_before_s": 0.315,
+   "start_s": 55.986,
+   "end_s": 58.739,
+   "start_frame": 1680,
+   "end_frame": 1762,
+   "caption": "Aurum research. The signal is real. Cost is the wall."
+  }
+ ]
+}

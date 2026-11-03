@@ -1,0 +1,9 @@
+# working renders, mixes and per-frame layout dumps
+renders/
+.venv/
+# the editable-project archive is a delivery copy of this directory
+final/*.zip
+# the final video is the native 4K master: too large for git, rebuilt exactly by
+# `scripts/render.py`; its frame digest is committed in final/*.render.json.
+# A 1080p preview is committed in preview/ for browsing the repository.
+final/*.mp4

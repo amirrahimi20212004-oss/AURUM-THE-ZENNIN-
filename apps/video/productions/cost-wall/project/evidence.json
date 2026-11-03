@@ -1,0 +1,457 @@
+{
+ "pins": {
+  "eager": {
+   "branch": "claude/eager-tesla-90orqs",
+   "commit": "db00d8cc47cb192cf2f742b93d3718bfaebe4394"
+  }
+ },
+ "claims": {
+  "years": {
+   "label": "years of QQQ data in the stability test",
+   "value": 19,
+   "display": "19",
+   "speak": "nineteen",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p810/00-durability.md#L8",
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p810/durability.json#/time_stability/gross/annual"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "year_span": {
+   "label": "the years",
+   "value": "2008–2026",
+   "display": "2008–2026",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p810/durability.json#/time_stability/gross/annual"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "mkts_pos": {
+   "label": "markets where the rule's average trade is positive (gross)",
+   "value": 14,
+   "display": "14",
+   "speak": "fourteen",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p810/durability.json#/instruments/positive"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "mkts": {
+   "label": "markets tested",
+   "value": 15,
+   "display": "15",
+   "speak": "fifteen",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p810/durability.json#/instruments/count"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "tol_all_bp": {
+   "label": "friction the rule survives, all trades (break-even round trip, bp)",
+   "value": 0.89,
+   "display": "0.89 bps",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p812/00-atlas.md#L550"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "tol_all_c": {
+   "label": "the same, in cents per $100 (1 bp of $100 is 1 cent)",
+   "value": 0.89,
+   "display": "0.9¢",
+   "speak": "under one cent",
+   "unit": "",
+   "refs": [],
+   "derivation": "tol_all_bp, as cents per $100",
+   "inputs": [
+    "tol_all_bp"
+   ],
+   "note": ""
+  },
+  "tol_gap_bp": {
+   "label": "friction it survives on mornings after a large overnight gap (bp)",
+   "value": 1.87,
+   "display": "1.87 bps",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p812/00-atlas.md#L551"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "tol_gap_c": {
+   "label": "the same, in cents per $100 (1 bp of $100 is 1 cent)",
+   "value": 1.87,
+   "display": "1.9¢",
+   "speak": "almost two cents",
+   "unit": "",
+   "refs": [],
+   "derivation": "tol_gap_bp, as cents per $100",
+   "inputs": [
+    "tol_gap_bp"
+   ],
+   "note": ""
+  },
+  "cost_bp": {
+   "label": "a realistic retail round trip (bp), as measured by P810",
+   "value": 3.0,
+   "display": "3 bps",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p812/00-atlas.md#L60"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "cost_c": {
+   "label": "the same, in cents per $100 (1 bp of $100 is 1 cent)",
+   "value": 3.0,
+   "display": "3¢",
+   "speak": "about three cents",
+   "unit": "",
+   "refs": [],
+   "derivation": "cost_bp, as cents per $100",
+   "inputs": [
+    "cost_bp"
+   ],
+   "note": ""
+  },
+  "missing_c": {
+   "label": "the gap between what it survives (gap mornings) and what trading costs, cents per $100",
+   "value": 1.13,
+   "display": "1.1¢",
+   "speak": "about one cent",
+   "unit": "",
+   "refs": [],
+   "derivation": "cost_bp - tol_gap_bp",
+   "inputs": [
+    "cost_bp",
+    "tol_gap_bp"
+   ],
+   "note": ""
+  },
+  "usd_100": {
+   "label": "the $100 that cents are quoted against",
+   "value": 100,
+   "display": "$100",
+   "speak": "a hundred dollars",
+   "unit": "",
+   "refs": [],
+   "derivation": "unit: 1 bp of $100 is 1 cent",
+   "inputs": [
+    "cost_c"
+   ],
+   "note": ""
+  },
+  "gap_years": {
+   "label": "years the gap condition is positive",
+   "value": "16 of 18",
+   "display": "16 of 18",
+   "speak": "sixteen of eighteen",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p812/00-atlas.md#L404"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "wf_years": {
+   "label": "walk-forward years positive (re-derived each year from the past)",
+   "value": "13 of 14",
+   "display": "13 of 14",
+   "speak": "thirteen of fourteen",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p812/00-atlas.md#L404"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "wf_n": {
+   "label": "walk-forward years",
+   "value": 14,
+   "display": "14",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p812/00-atlas.md#L404"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "features": {
+   "label": "features tested in P812",
+   "value": 80,
+   "display": "80",
+   "speak": "eighty",
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p812/00-atlas.md#L47"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  },
+  "trades": {
+   "label": "trades in P812",
+   "value": 58459,
+   "display": "58,459",
+   "speak": null,
+   "unit": "",
+   "refs": [
+    "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p812/00-atlas.md#L15"
+   ],
+   "derivation": null,
+   "inputs": [],
+   "note": ""
+  }
+ },
+ "series": {
+  "annual": {
+   "ref": "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p810/durability.json#/time_stability/gross/annual",
+   "rows": [
+    {
+     "year": "2008",
+     "mean": 0.327623,
+     "ci95": [
+      -0.064988,
+      0.770278
+     ]
+    },
+    {
+     "year": "2009",
+     "mean": 0.233212,
+     "ci95": [
+      -0.09734,
+      0.589482
+     ]
+    },
+    {
+     "year": "2010",
+     "mean": -0.117739,
+     "ci95": [
+      -0.396573,
+      0.197484
+     ]
+    },
+    {
+     "year": "2011",
+     "mean": 0.006106,
+     "ci95": [
+      -0.269324,
+      0.299237
+     ]
+    },
+    {
+     "year": "2012",
+     "mean": -0.136799,
+     "ci95": [
+      -0.406611,
+      0.155325
+     ]
+    },
+    {
+     "year": "2013",
+     "mean": 0.252244,
+     "ci95": [
+      -0.082201,
+      0.60727
+     ]
+    },
+    {
+     "year": "2014",
+     "mean": 0.30723,
+     "ci95": [
+      -0.021327,
+      0.670658
+     ]
+    },
+    {
+     "year": "2015",
+     "mean": -0.073406,
+     "ci95": [
+      -0.355545,
+      0.22354
+     ]
+    },
+    {
+     "year": "2016",
+     "mean": 0.434095,
+     "ci95": [
+      0.095761,
+      0.795499
+     ]
+    },
+    {
+     "year": "2017",
+     "mean": 0.009918,
+     "ci95": [
+      -0.252042,
+      0.295336
+     ]
+    },
+    {
+     "year": "2018",
+     "mean": 0.299198,
+     "ci95": [
+      -0.039044,
+      0.666927
+     ]
+    },
+    {
+     "year": "2019",
+     "mean": 0.172526,
+     "ci95": [
+      -0.135072,
+      0.519412
+     ]
+    },
+    {
+     "year": "2020",
+     "mean": 0.007789,
+     "ci95": [
+      -0.277311,
+      0.296361
+     ]
+    },
+    {
+     "year": "2021",
+     "mean": 0.028698,
+     "ci95": [
+      -0.219912,
+      0.286227
+     ]
+    },
+    {
+     "year": "2022",
+     "mean": 0.131319,
+     "ci95": [
+      -0.152394,
+      0.447098
+     ]
+    },
+    {
+     "year": "2023",
+     "mean": -0.001859,
+     "ci95": [
+      -0.286906,
+      0.303996
+     ]
+    },
+    {
+     "year": "2024",
+     "mean": 0.066335,
+     "ci95": [
+      -0.214766,
+      0.369799
+     ]
+    },
+    {
+     "year": "2025",
+     "mean": 0.210092,
+     "ci95": [
+      -0.10143,
+      0.545055
+     ]
+    },
+    {
+     "year": "2026",
+     "mean": -0.046664,
+     "ci95": [
+      -0.330314,
+      0.260341
+     ]
+    }
+   ]
+  },
+  "markets": {
+   "ref": "git+AURUM-THE-ZENNIN-@db00d8cc47cb192cf2f742b93d3718bfaebe4394:docs/evidence/p810/durability.json#/instruments/per_symbol",
+   "rows": [
+    {
+     "symbol": "DIA",
+     "mean": 0.022184
+    },
+    {
+     "symbol": "EEM",
+     "mean": 0.089877
+    },
+    {
+     "symbol": "GDX",
+     "mean": 0.038851
+    },
+    {
+     "symbol": "GLD",
+     "mean": 0.077935
+    },
+    {
+     "symbol": "HYG",
+     "mean": 0.092822
+    },
+    {
+     "symbol": "IWM",
+     "mean": 0.095758
+    },
+    {
+     "symbol": "QQQ",
+     "mean": 0.110711
+    },
+    {
+     "symbol": "SLV",
+     "mean": 0.002861
+    },
+    {
+     "symbol": "SMH",
+     "mean": 0.152912
+    },
+    {
+     "symbol": "SOXL",
+     "mean": 0.216037
+    },
+    {
+     "symbol": "SPY",
+     "mean": 0.006253
+    },
+    {
+     "symbol": "TLT",
+     "mean": 0.089277
+    },
+    {
+     "symbol": "TQQQ",
+     "mean": 0.132959
+    },
+    {
+     "symbol": "XLE",
+     "mean": 0.02702
+    },
+    {
+     "symbol": "XLF",
+     "mean": -0.018039
+    }
+   ]
+  }
+ }
+}

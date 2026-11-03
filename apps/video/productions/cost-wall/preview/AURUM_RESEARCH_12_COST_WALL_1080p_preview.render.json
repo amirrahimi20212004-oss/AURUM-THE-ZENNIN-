@@ -1,0 +1,9 @@
+{
+ "out": "preview/AURUM_RESEARCH_12_COST_WALL_1080p_preview.mp4",
+ "resolution": "1080x1920",
+ "frames": 1792,
+ "frame_digest_sha256": "31940d02f86f419098045c964c505e5f2770aaac84093a6a7a13fd7a54ffc80c",
+ "encoder": {
+  "note": "re-encoded for the repository: H.264 CRF 20, max 6 Mb/s; frame digest is of the raw render"
+ }
+}
