@@ -292,13 +292,32 @@ def _stop_fill(O, spk, idx, level, c: Costs):
     return px
 
 
+REF_PRICE = 25_000.0
+
+
+def scale_factor(m, s):
+    """Trader-era geometry (hypothesis N1): prior RTH close / 25,000. Causal (prior session only)."""
+    prior_close = np.full(m.S, np.nan)
+    prior_close[1:] = m.C[:-1, -1]
+    return prior_close[s] / REF_PRICE
+
+
+def _pts(x):
+    return np.maximum(np.round(x / TICK) * TICK, 2 * TICK)
+
+
 def simulate_a(m: Market, s, k, dirn, stop=25.0, target=40.0, c: Costs = BASE, optimistic=False,
-               batch=20000):
+               batch=20000, scale=False):
     """Model A bracket: stop, break-even on +1R touch (next-bar effective), through-fill target."""
+    stop = np.broadcast_to(np.asarray(stop, float), (len(s),)).copy()
+    target = np.broadcast_to(np.asarray(target, float), (len(s),)).copy()
+    if scale:
+        f = scale_factor(m, s)
+        stop, target = _pts(stop * f), _pts(target * f)
     res = {key: [] for key in ("r", "exit_k", "reason", "event")}
     for a in range(0, len(s), batch):
         sl_ = slice(a, a + batch)
-        r, ek, why, ev = _sim_a(m, s[sl_], k[sl_], dirn[sl_], stop, target, c, optimistic)
+        r, ek, why, ev = _sim_a(m, s[sl_], k[sl_], dirn[sl_], stop[sl_], target[sl_], c, optimistic)
         res["r"].append(r); res["exit_k"].append(ek); res["reason"].append(why); res["event"].append(ev)
     return {key: np.concatenate(v) if v else np.array([]) for key, v in res.items()}
 
@@ -309,9 +328,10 @@ def _sim_a(m, s, k, dirn, S, T, c, optimistic):
     rows = np.arange(len(s))
     e = O[rows, k] + c.entry_ticks * TICK
     E = e[:, None]
-    s0 = _first(live & (L <= E - S))
-    b = _first(live & (H >= E + S))
-    t = _first(live & (H >= E + T + TICK))
+    Sm, Tm = S[:, None], T[:, None]
+    s0 = _first(live & (L <= E - Sm))
+    b = _first(live & (H >= E + Sm))
+    t = _first(live & (H >= E + Tm + TICK))
     cols = np.arange(TE + 1)[None, :]
     s1 = _first(live & (cols > b[:, None]) & (L <= E))
     n = len(s)
@@ -340,11 +360,14 @@ def _sim_a(m, s, k, dirn, S, T, c, optimistic):
 
 
 def simulate_b(m: Market, s, k, dirn, stop=12.5, runner="vwap", c: Costs = BASE, optimistic=False,
-               batch=20000):
+               batch=20000, scale=False):
+    stop = np.broadcast_to(np.asarray(stop, float), (len(s),)).copy()
+    if scale:
+        stop = _pts(stop * scale_factor(m, s))
     res = {key: [] for key in ("r", "exit_k", "reason", "event")}
     for a in range(0, len(s), batch):
         sl_ = slice(a, a + batch)
-        r, ek, why, ev = _sim_b(m, s[sl_], k[sl_], dirn[sl_], stop, runner, c, optimistic)
+        r, ek, why, ev = _sim_b(m, s[sl_], k[sl_], dirn[sl_], stop[sl_], runner, c, optimistic)
         res["r"].append(r); res["exit_k"].append(ek); res["reason"].append(why); res["event"].append(ev)
     return {key: np.concatenate(v) if v else np.array([]) for key, v in res.items()}
 
@@ -356,9 +379,10 @@ def _sim_b(m, s, k, dirn, S, runner, c, optimistic):
     n = len(s)
     e = O[rows, k] + c.entry_ticks * TICK
     E = e[:, None]
-    s0 = _first(live & (L <= E - S))
-    p = _first(live & (H >= E + S + TICK))
-    touch = _first(live & (H >= E + S))
+    Sm = S[:, None]
+    s0 = _first(live & (L <= E - Sm))
+    p = _first(live & (H >= E + Sm + TICK))
+    touch = _first(live & (H >= E + Sm))
     cols = np.arange(TE + 1)[None, :]
     timepx = O[rows, TE] - c.time_exit_ticks * TICK
     sp = _stop_fill(O, spk, s0, e - S, c)

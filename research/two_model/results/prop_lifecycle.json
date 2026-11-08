@@ -1,0 +1,460 @@
+{
+ "note": "GENERIC TEMPLATES - not verified rules of any firm; fees not assumed.",
+ "templates": [
+  {
+   "name": "T1 50K EOD-trailing, 50% consistency",
+   "balance": 50000,
+   "target": 3000,
+   "mll": 2000,
+   "trailing": "eod",
+   "lock_at_start": true,
+   "dll": null,
+   "consistency": 0.5,
+   "min_days": 2,
+   "max_eval_days": 60,
+   "funded_days": 250,
+   "payout_every_wins": 5,
+   "win_day_usd": 150,
+   "payout_frac": 0.5,
+   "payout_cap": 5000,
+   "split": 0.9,
+   "max_contracts_mnq": 50
+  },
+  {
+   "name": "T2 50K closed-trade trailing, no consistency",
+   "balance": 50000,
+   "target": 3000,
+   "mll": 2000,
+   "trailing": "trade",
+   "lock_at_start": true,
+   "dll": null,
+   "consistency": null,
+   "min_days": 2,
+   "max_eval_days": 60,
+   "funded_days": 250,
+   "payout_every_wins": 5,
+   "win_day_usd": 150,
+   "payout_frac": 0.5,
+   "payout_cap": 5000,
+   "split": 0.9,
+   "max_contracts_mnq": 50
+  },
+  {
+   "name": "T3 50K EOD-trailing, $1,000 daily loss limit",
+   "balance": 50000,
+   "target": 3000,
+   "mll": 2000,
+   "trailing": "eod",
+   "lock_at_start": true,
+   "dll": 1000,
+   "consistency": 0.5,
+   "min_days": 2,
+   "max_eval_days": 60,
+   "funded_days": 250,
+   "payout_every_wins": 5,
+   "win_day_usd": 150,
+   "payout_frac": 0.5,
+   "payout_cap": 5000,
+   "split": 0.9,
+   "max_contracts_mnq": 50
+  }
+ ],
+ "results": {
+  "A1|MNQx4|T1 50K EOD-trailing, 50% consistency": {
+   "p_pass": 0.0003333333333333333,
+   "p_payout": 0.0003333333333333333,
+   "exp_paid_per_attempt": 0.07590000000000001,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 0.07590000000000001
+  },
+  "A1|MNQx4|T2 50K closed-trade trailing, no consistency": {
+   "p_pass": 0.0003333333333333333,
+   "p_payout": 0.0003333333333333333,
+   "exp_paid_per_attempt": 0.07590000000000001,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 0.07590000000000001
+  },
+  "A1|MNQx4|T3 50K EOD-trailing, $1,000 daily loss limit": {
+   "p_pass": 0.0003333333333333333,
+   "p_payout": 0.0003333333333333333,
+   "exp_paid_per_attempt": 0.07590000000000001,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 0.07590000000000001
+  },
+  "A1|MNQx6|T1 50K EOD-trailing, 50% consistency": {
+   "p_pass": 0.012666666666666666,
+   "p_payout": 0.007333333333333333,
+   "exp_paid_per_attempt": 4.404375,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 4.404375
+  },
+  "A1|MNQx6|T2 50K closed-trade trailing, no consistency": {
+   "p_pass": 0.012333333333333333,
+   "p_payout": 0.007,
+   "exp_paid_per_attempt": 4.144725000000001,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 4.144725000000001
+  },
+  "A1|MNQx6|T3 50K EOD-trailing, $1,000 daily loss limit": {
+   "p_pass": 0.012666666666666666,
+   "p_payout": 0.007333333333333333,
+   "exp_paid_per_attempt": 4.404375,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 4.404375
+  },
+  "A1|MNQx10|T1 50K EOD-trailing, 50% consistency": {
+   "p_pass": 0.093,
+   "p_payout": 0.03933333333333333,
+   "exp_paid_per_attempt": 44.84034375,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 35.0,
+   "breakeven_fee_per_attempt": 44.84034375
+  },
+  "A1|MNQx10|T2 50K closed-trade trailing, no consistency": {
+   "p_pass": 0.09533333333333334,
+   "p_payout": 0.039,
+   "exp_paid_per_attempt": 43.85428125,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 35.0,
+   "breakeven_fee_per_attempt": 43.85428125
+  },
+  "A1|MNQx10|T3 50K EOD-trailing, $1,000 daily loss limit": {
+   "p_pass": 0.093,
+   "p_payout": 0.03933333333333333,
+   "exp_paid_per_attempt": 44.84034375,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 35.0,
+   "breakeven_fee_per_attempt": 44.84034375
+  },
+  "A3|MNQx4|T1 50K EOD-trailing, 50% consistency": {
+   "p_pass": 0.003,
+   "p_payout": 0.0016666666666666668,
+   "exp_paid_per_attempt": 1.8484874999999998,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 1.8484874999999998
+  },
+  "A3|MNQx4|T2 50K closed-trade trailing, no consistency": {
+   "p_pass": 0.003,
+   "p_payout": 0.0016666666666666668,
+   "exp_paid_per_attempt": 1.8484874999999998,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 1.8484874999999998
+  },
+  "A3|MNQx4|T3 50K EOD-trailing, $1,000 daily loss limit": {
+   "p_pass": 0.003,
+   "p_payout": 0.0016666666666666668,
+   "exp_paid_per_attempt": 1.8484874999999998,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 1.8484874999999998
+  },
+  "A3|MNQx6|T1 50K EOD-trailing, 50% consistency": {
+   "p_pass": 0.026,
+   "p_payout": 0.016666666666666666,
+   "exp_paid_per_attempt": 17.70905390625,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 17.70905390625
+  },
+  "A3|MNQx6|T2 50K closed-trade trailing, no consistency": {
+   "p_pass": 0.026,
+   "p_payout": 0.016666666666666666,
+   "exp_paid_per_attempt": 17.70905390625,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 17.70905390625
+  },
+  "A3|MNQx6|T3 50K EOD-trailing, $1,000 daily loss limit": {
+   "p_pass": 0.026,
+   "p_payout": 0.016666666666666666,
+   "exp_paid_per_attempt": 17.70905390625,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 17.70905390625
+  },
+  "A3|MNQx10|T1 50K EOD-trailing, 50% consistency": {
+   "p_pass": 0.15466666666666667,
+   "p_payout": 0.06666666666666667,
+   "exp_paid_per_attempt": 92.04423046875,
+   "exp_paid_ci": [
+    0.0,
+    353.58749999999816
+   ],
+   "median_eval_days": 31.0,
+   "breakeven_fee_per_attempt": 92.04423046875
+  },
+  "A3|MNQx10|T2 50K closed-trade trailing, no consistency": {
+   "p_pass": 0.15566666666666668,
+   "p_payout": 0.06733333333333333,
+   "exp_paid_per_attempt": 92.13310546875,
+   "exp_paid_ci": [
+    0.0,
+    360.2249999999988
+   ],
+   "median_eval_days": 31.0,
+   "breakeven_fee_per_attempt": 92.13310546875
+  },
+  "A3|MNQx10|T3 50K EOD-trailing, $1,000 daily loss limit": {
+   "p_pass": 0.15466666666666667,
+   "p_payout": 0.06666666666666667,
+   "exp_paid_per_attempt": 92.04423046875,
+   "exp_paid_ci": [
+    0.0,
+    353.58749999999816
+   ],
+   "median_eval_days": 31.0,
+   "breakeven_fee_per_attempt": 92.04423046875
+  },
+  "A4|MNQx4|T1 50K EOD-trailing, 50% consistency": {
+   "p_pass": 0.043333333333333335,
+   "p_payout": 0.027666666666666666,
+   "exp_paid_per_attempt": 19.64911875,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 53.0,
+   "breakeven_fee_per_attempt": 19.64911875
+  },
+  "A4|MNQx4|T2 50K closed-trade trailing, no consistency": {
+   "p_pass": 0.043666666666666666,
+   "p_payout": 0.027333333333333334,
+   "exp_paid_per_attempt": 20.2745953125,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 51.0,
+   "breakeven_fee_per_attempt": 20.2745953125
+  },
+  "A4|MNQx4|T3 50K EOD-trailing, $1,000 daily loss limit": {
+   "p_pass": 0.043333333333333335,
+   "p_payout": 0.027666666666666666,
+   "exp_paid_per_attempt": 19.64911875,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 53.0,
+   "breakeven_fee_per_attempt": 19.64911875
+  },
+  "A4|MNQx6|T1 50K EOD-trailing, 50% consistency": {
+   "p_pass": 0.13266666666666665,
+   "p_payout": 0.07733333333333334,
+   "exp_paid_per_attempt": 68.654942578125,
+   "exp_paid_ci": [
+    0.0,
+    342.8662499999965
+   ],
+   "median_eval_days": 27.0,
+   "breakeven_fee_per_attempt": 68.654942578125
+  },
+  "A4|MNQx6|T2 50K closed-trade trailing, no consistency": {
+   "p_pass": 0.12966666666666668,
+   "p_payout": 0.07633333333333334,
+   "exp_paid_per_attempt": 67.584090234375,
+   "exp_paid_ci": [
+    0.0,
+    342.225
+   ],
+   "median_eval_days": 26.0,
+   "breakeven_fee_per_attempt": 67.584090234375
+  },
+  "A4|MNQx6|T3 50K EOD-trailing, $1,000 daily loss limit": {
+   "p_pass": 0.13266666666666665,
+   "p_payout": 0.07733333333333334,
+   "exp_paid_per_attempt": 68.654942578125,
+   "exp_paid_ci": [
+    0.0,
+    342.8662499999965
+   ],
+   "median_eval_days": 27.0,
+   "breakeven_fee_per_attempt": 68.654942578125
+  },
+  "A4|MNQx10|T1 50K EOD-trailing, 50% consistency": {
+   "p_pass": 0.20066666666666666,
+   "p_payout": 0.08266666666666667,
+   "exp_paid_per_attempt": 113.121849609375,
+   "exp_paid_ci": [
+    0.0,
+    700.6499999999951
+   ],
+   "median_eval_days": 12.0,
+   "breakeven_fee_per_attempt": 113.121849609375
+  },
+  "A4|MNQx10|T2 50K closed-trade trailing, no consistency": {
+   "p_pass": 0.20633333333333334,
+   "p_payout": 0.082,
+   "exp_paid_per_attempt": 110.552466796875,
+   "exp_paid_ci": [
+    0.0,
+    697.6124999999994
+   ],
+   "median_eval_days": 11.0,
+   "breakeven_fee_per_attempt": 110.552466796875
+  },
+  "A4|MNQx10|T3 50K EOD-trailing, $1,000 daily loss limit": {
+   "p_pass": 0.20066666666666666,
+   "p_payout": 0.08266666666666667,
+   "exp_paid_per_attempt": 113.121849609375,
+   "exp_paid_ci": [
+    0.0,
+    700.6499999999951
+   ],
+   "median_eval_days": 12.0,
+   "breakeven_fee_per_attempt": 113.121849609375
+  },
+  "RANDOM-ENTRY(A1 frequency)|MNQx4|T1 50K EOD-trailing, 50% consistency": {
+   "p_pass": 0.005333333333333333,
+   "p_payout": 0.005,
+   "exp_paid_per_attempt": 6.22595625,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 6.22595625
+  },
+  "RANDOM-ENTRY(A1 frequency)|MNQx4|T2 50K closed-trade trailing, no consistency": {
+   "p_pass": 0.005333333333333333,
+   "p_payout": 0.005,
+   "exp_paid_per_attempt": 6.17053125,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 6.17053125
+  },
+  "RANDOM-ENTRY(A1 frequency)|MNQx4|T3 50K EOD-trailing, $1,000 daily loss limit": {
+   "p_pass": 0.005333333333333333,
+   "p_payout": 0.005,
+   "exp_paid_per_attempt": 6.22595625,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 6.22595625
+  },
+  "RANDOM-ENTRY(A1 frequency)|MNQx6|T1 50K EOD-trailing, 50% consistency": {
+   "p_pass": 0.050333333333333334,
+   "p_payout": 0.03266666666666666,
+   "exp_paid_per_attempt": 46.19930625000001,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 46.19930625000001
+  },
+  "RANDOM-ENTRY(A1 frequency)|MNQx6|T2 50K closed-trade trailing, no consistency": {
+   "p_pass": 0.05,
+   "p_payout": 0.032,
+   "exp_paid_per_attempt": 46.629506250000006,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 46.629506250000006
+  },
+  "RANDOM-ENTRY(A1 frequency)|MNQx6|T3 50K EOD-trailing, $1,000 daily loss limit": {
+   "p_pass": 0.050333333333333334,
+   "p_payout": 0.03266666666666666,
+   "exp_paid_per_attempt": 46.19930625000001,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 60.0,
+   "breakeven_fee_per_attempt": 46.19930625000001
+  },
+  "RANDOM-ENTRY(A1 frequency)|MNQx10|T1 50K EOD-trailing, 50% consistency": {
+   "p_pass": 0.20033333333333334,
+   "p_payout": 0.098,
+   "exp_paid_per_attempt": 196.798412109375,
+   "exp_paid_ci": [
+    0.0,
+    1296.1124999999993
+   ],
+   "median_eval_days": 38.0,
+   "breakeven_fee_per_attempt": 196.798412109375
+  },
+  "RANDOM-ENTRY(A1 frequency)|MNQx10|T2 50K closed-trade trailing, no consistency": {
+   "p_pass": 0.20733333333333334,
+   "p_payout": 0.10166666666666667,
+   "exp_paid_per_attempt": 204.940998046875,
+   "exp_paid_ci": [
+    0.0,
+    1321.649999999995
+   ],
+   "median_eval_days": 37.0,
+   "breakeven_fee_per_attempt": 204.940998046875
+  },
+  "RANDOM-ENTRY(A1 frequency)|MNQx10|T3 50K EOD-trailing, $1,000 daily loss limit": {
+   "p_pass": 0.20033333333333334,
+   "p_payout": 0.098,
+   "exp_paid_per_attempt": 196.798412109375,
+   "exp_paid_ci": [
+    0.0,
+    1296.1124999999993
+   ],
+   "median_eval_days": 38.0,
+   "breakeven_fee_per_attempt": 196.798412109375
+  }
+ }
+}

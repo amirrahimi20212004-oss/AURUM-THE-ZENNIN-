@@ -1,0 +1,265 @@
+{
+ "rows": [
+  {
+   "day": "2017-06-22",
+   "trades": 52230,
+   "vol_ticks": 134631.0,
+   "vol_1m": 134631.0,
+   "exact_poc": 5787.75,
+   "exact_vah": 5797.75,
+   "exact_val": 5777.25,
+   "approx_poc": 5788.5,
+   "approx_vah": 5798.0,
+   "approx_val": 5777.0
+  },
+  {
+   "day": "2017-10-23",
+   "trades": 54463,
+   "vol_ticks": 145006.0,
+   "vol_1m": 145006.0,
+   "exact_poc": 6096.0,
+   "exact_vah": 6109.0,
+   "exact_val": 6077.5,
+   "approx_poc": 6095.25,
+   "approx_vah": 6116.25,
+   "approx_val": 6084.25
+  },
+  {
+   "day": "2017-12-04",
+   "trades": 124168,
+   "vol_ticks": 280838.0,
+   "vol_1m": 280838.0,
+   "exact_poc": 6323.0,
+   "exact_vah": 6330.0,
+   "exact_val": 6283.0,
+   "approx_poc": 6323.75,
+   "approx_vah": 6327.75,
+   "approx_val": 6282.25
+  },
+  {
+   "day": "2018-06-07",
+   "trades": 122046,
+   "vol_ticks": 232635.0,
+   "vol_1m": 232635.0,
+   "exact_poc": 7157.0,
+   "exact_vah": 7168.5,
+   "exact_val": 7129.5,
+   "approx_poc": 7157.75,
+   "approx_vah": 7168.75,
+   "approx_val": 7129.25
+  },
+  {
+   "day": "2019-04-10",
+   "trades": 85246,
+   "vol_ticks": 185358.0,
+   "vol_1m": 185358.0,
+   "exact_poc": 7620.75,
+   "exact_vah": 7628.75,
+   "exact_val": 7605.25,
+   "approx_poc": 7605.75,
+   "approx_vah": 7624.75,
+   "approx_val": 7601.75
+  },
+  {
+   "day": "2019-08-13",
+   "trades": 201665,
+   "vol_ticks": 353583.0,
+   "vol_1m": 353583.0,
+   "exact_poc": 7738.0,
+   "exact_vah": 7769.0,
+   "exact_val": 7715.0,
+   "approx_poc": 7738.75,
+   "approx_vah": 7769.75,
+   "approx_val": 7715.25
+  },
+  {
+   "day": "2019-08-30",
+   "trades": 115348,
+   "vol_ticks": 218740.0,
+   "vol_1m": 218740.0,
+   "exact_poc": 7678.0,
+   "exact_vah": 7707.5,
+   "exact_val": 7645.75,
+   "approx_poc": 7677.0,
+   "approx_vah": 7708.0,
+   "approx_val": 7646.0
+  },
+  {
+   "day": "2019-09-24",
+   "trades": 203692,
+   "vol_ticks": 374216.0,
+   "vol_1m": 374216.0,
+   "exact_poc": 7731.5,
+   "exact_vah": 7823.5,
+   "exact_val": 7702.0,
+   "approx_poc": 7731.5,
+   "approx_vah": 7824.0,
+   "approx_val": 7701.5
+  },
+  {
+   "day": "2020-05-19",
+   "trades": 123789,
+   "vol_ticks": 183686.0,
+   "vol_1m": 183686.0,
+   "exact_poc": 9390.0,
+   "exact_vah": 9408.0,
+   "exact_val": 9358.5,
+   "approx_poc": 9389.75,
+   "approx_vah": 9407.75,
+   "approx_val": 9358.25
+  },
+  {
+   "day": "2021-07-19",
+   "trades": 241228,
+   "vol_ticks": 390139.0,
+   "vol_1m": 390139.0,
+   "exact_poc": 14495.0,
+   "exact_vah": 14517.5,
+   "exact_val": 14462.0,
+   "approx_poc": 14492.25,
+   "approx_vah": 14518.25,
+   "approx_val": 14462.25
+  },
+  {
+   "day": "2021-08-03",
+   "trades": 189497,
+   "vol_ticks": 320680.0,
+   "vol_1m": 320680.0,
+   "exact_poc": 15027.0,
+   "exact_vah": 15048.5,
+   "exact_val": 14914.5,
+   "approx_poc": 15025.75,
+   "approx_vah": 15050.25,
+   "approx_val": 14914.75
+  },
+  {
+   "day": "2021-08-30",
+   "trades": 132270,
+   "vol_ticks": 249028.0,
+   "vol_1m": 249028.0,
+   "exact_poc": 15607.75,
+   "exact_vah": 15616.25,
+   "exact_val": 15565.75,
+   "approx_poc": 15607.75,
+   "approx_vah": 15616.25,
+   "approx_val": 15565.25
+  },
+  {
+   "day": "2022-01-06",
+   "trades": 287159,
+   "vol_ticks": 432756.0,
+   "vol_1m": 432756.0,
+   "exact_poc": 15815.0,
+   "exact_vah": 15852.0,
+   "exact_val": 15749.5,
+   "approx_poc": 15821.0,
+   "approx_vah": 15850.0,
+   "approx_val": 15749.0
+  },
+  {
+   "day": "2022-02-11",
+   "trades": 324992,
+   "vol_ticks": 473797.0,
+   "vol_1m": 473797.0,
+   "exact_poc": 14250.25,
+   "exact_vah": 14599.25,
+   "exact_val": 14181.5,
+   "approx_poc": 14263.75,
+   "approx_vah": 14600.75,
+   "approx_val": 14184.75
+  },
+  {
+   "day": "2022-07-28",
+   "trades": 209860,
+   "vol_ticks": 333423.0,
+   "vol_1m": 333423.0,
+   "exact_poc": 12660.0,
+   "exact_vah": 12753.0,
+   "exact_val": 12561.0,
+   "approx_poc": 12662.0,
+   "approx_vah": 12763.5,
+   "approx_val": 12566.0
+  },
+  {
+   "day": "2022-10-28",
+   "trades": 230415,
+   "vol_ticks": 367022.0,
+   "vol_1m": 367022.0,
+   "exact_poc": 11586.25,
+   "exact_vah": 11605.5,
+   "exact_val": 11369.25,
+   "approx_poc": 11581.75,
+   "approx_vah": 11605.5,
+   "approx_val": 11368.75
+  },
+  {
+   "day": "2022-12-01",
+   "trades": 210780,
+   "vol_ticks": 332262.0,
+   "vol_1m": 332262.0,
+   "exact_poc": 12066.75,
+   "exact_vah": 12093.75,
+   "exact_val": 12020.25,
+   "approx_poc": 12065.25,
+   "approx_vah": 12092.75,
+   "approx_val": 12019.25
+  },
+  {
+   "day": "2023-01-18",
+   "trades": 213943,
+   "vol_ticks": 345834.0,
+   "vol_1m": 345834.0,
+   "exact_poc": 11524.75,
+   "exact_vah": 11662.25,
+   "exact_val": 11470.5,
+   "approx_poc": 11525.25,
+   "approx_vah": 11662.25,
+   "approx_val": 11470.5
+  },
+  {
+   "day": "2023-05-01",
+   "trades": 176510,
+   "vol_ticks": 303244.0,
+   "vol_1m": 303244.0,
+   "exact_poc": 13311.75,
+   "exact_vah": 13323.25,
+   "exact_val": 13277.75,
+   "approx_poc": 13309.5,
+   "approx_vah": 13323.5,
+   "approx_val": 13278.5
+  },
+  {
+   "day": "2023-12-12",
+   "trades": 42195,
+   "vol_ticks": 65425.0,
+   "vol_1m": 65425.0,
+   "exact_poc": 16289.0,
+   "exact_vah": 16309.0,
+   "exact_val": 16204.0,
+   "approx_poc": 16288.25,
+   "approx_vah": 16308.75,
+   "approx_val": 16205.75
+  }
+ ],
+ "summary": {
+  "poc": {
+   "median_abs_err": 0.875,
+   "p90_abs_err": 6.750000000000011,
+   "max_abs_err": 15.0,
+   "share_within_5pts": 0.85
+  },
+  "vah": {
+   "median_abs_err": 0.625,
+   "p90_abs_err": 4.325000000000005,
+   "max_abs_err": 10.5,
+   "share_within_5pts": 0.9
+  },
+  "val": {
+   "median_abs_err": 0.5,
+   "p90_abs_err": 3.650000000000002,
+   "max_abs_err": 6.75,
+   "share_within_5pts": 0.95
+  },
+  "volume_ratio_1m_over_ticks_median": 1.0
+ }
+}

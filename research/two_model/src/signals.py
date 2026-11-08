@@ -94,6 +94,8 @@ def model_b_candidates(m: Market, variant: str, tol: float = 5.0) -> pd.DataFram
     long_ &= have
     short &= have
 
+    tol = np.broadcast_to(np.asarray(tol, float), (m.S,))[:, None] if np.ndim(tol) else tol
+
     def near(x, levels):
         return np.any([np.abs(x - levels[k]) <= tol for k in ("poc", "vah", "val")], axis=0)
 
