@@ -108,3 +108,40 @@ def test_tpo_poc():
     h[:30] = 105
     poc, vah, val = tpo_profile(h, l)
     assert 100.0 <= poc <= 101.0
+
+
+# ---- v2 (interview) Model B exits
+from engine import simulate_b2  # noqa: E402
+
+
+def run_b2(path, **kw):
+    m = mk(path)
+    return simulate_b2(m, np.array([0]), np.array([1]), np.array([1]), c=ZERO, **kw)
+
+
+def test_b2_full_stop():
+    r = run_b2([(100, 100, 100, 100), (100, 101, 87.5, 88)])
+    assert r["reason"][0] == "stop" and abs(r["r"][0] + 1) < 1e-9
+
+
+def test_b2_breakeven_before_4r():
+    r = run_b2([(100, 100, 100, 100), (100, 113, 100.5, 112), (112, 112, 99, 99)])
+    assert r["reason"][0] == "breakeven" and abs(r["r"][0]) < 1e-9
+
+
+def test_b2_main_target_then_runner_time():
+    # +4R = 150; through-fill needs 150.25; runner held to time exit at last close 160
+    r = run_b2([(100, 100, 100, 100), (100, 113, 100.5, 112), (112, 150.25, 111, 150), (150, 160, 150, 160)])
+    assert r["reason"][0] == "main+runner_time" and r["hit4r"][0]
+    assert abs(r["r"][0] - (0.8 * 50 + 0.2 * 60) / 12.5) < 1e-9
+
+
+def test_b2_main_target_then_runner_be():
+    r = run_b2([(100, 100, 100, 100), (100, 113, 100.5, 112), (112, 150.25, 111, 150), (150, 150, 99, 99)])
+    assert r["reason"][0] == "main+runner_be" and abs(r["r"][0] - 0.8 * 50 / 12.5) < 1e-9
+
+
+def test_b2_vwap_target():
+    r = run_b2([(100, 100, 100, 100), (100, 113, 100.5, 112), (112, 120.5, 111, 120), (120, 120, 99, 99)],
+               main_target=20.0)
+    assert r["reason"][0] == "main+runner_be" and abs(r["r"][0] - 0.8 * 20 / 12.5) < 1e-9

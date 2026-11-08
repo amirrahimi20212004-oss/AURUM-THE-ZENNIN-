@@ -432,3 +432,72 @@ def sequence(m: Market, cands: pd.DataFrame, sim, max_trades: int, **kw) -> pd.D
             keep[i] = True
             last_exit, count = ek, count + 1
     return c[keep].reset_index(drop=True)
+
+
+# --------------------------------------------------------------------------------------------
+# v2 (interview addendum, 2026-11-08). Original functions above are unchanged.
+# --------------------------------------------------------------------------------------------
+def range_grid(m: Market):
+    """Last confirmed 15m swing high (SH2) and swing low (SL2) known at each RTH bar close."""
+    base = (m.days + pd.Timedelta(minutes=571)).tz_localize("America/New_York")
+    T = (base.values[:, None] + (np.arange(NBAR) * np.timedelta64(1, "m"))[None, :]).astype(m.sh_t.dtype)
+    a = np.searchsorted(m.sh_t, T, side="right")
+    b = np.searchsorted(m.sl_t, T, side="right")
+    sh2 = np.where(a >= 1, m.sh_p[np.clip(a - 1, 0, None)], np.nan)
+    sl2 = np.where(b >= 1, m.sl_p[np.clip(b - 1, 0, None)], np.nan)
+    return sh2, sl2
+
+
+def simulate_b2(m: Market, s, k, dirn, stop=12.5, main_target=None, main_frac=0.8, be_r=1.0,
+                c: Costs = BASE, optimistic=False, batch=20000):
+    """Model B v2 (interview exits): fixed stop; break-even once +be_r*R is touched (next-bar effective);
+    `main_frac` of the position exits at `main_target` points (default 4R) on a through-fill; the
+    remainder runs to the break-even stop or the 15:55 time exit."""
+    n = len(s)
+    stop = np.broadcast_to(np.asarray(stop, float), (n,)).copy()
+    mt = 4.0 * stop if main_target is None else np.broadcast_to(np.asarray(main_target, float), (n,)).copy()
+    res = {key: [] for key in ("r", "exit_k", "reason", "event", "hit4r")}
+    for a in range(0, n, batch):
+        sl_ = slice(a, a + batch)
+        out = _sim_b2(m, s[sl_], k[sl_], dirn[sl_], stop[sl_], mt[sl_], main_frac, be_r, c, np.bool_(optimistic))
+        for key, v in zip(res, out):
+            res[key].append(v)
+    return {key: np.concatenate(v) if v else np.array([]) for key, v in res.items()}
+
+
+def _sim_b2(m, s, k, dirn, S, MT, frac, be_r, c, optimistic):
+    O, H, L, spk, live = _gather(m, s, k, dirn)
+    rows = np.arange(len(s))
+    n = len(s)
+    e = O[rows, k] + c.entry_ticks * TICK
+    E = e[:, None]
+    cols = np.arange(TE + 1)[None, :]
+    s0 = _first(live & (L <= E - S[:, None]))
+    b = _first(live & (H >= E + be_r * S[:, None]))
+    p = _first(live & (H >= E + MT[:, None] + TICK))
+    s1 = _first(live & (cols > b[:, None]) & (L <= E))
+    timepx = O[rows, TE] - c.time_exit_ticks * TICK
+    sp = _stop_fill(O, spk, s0, e - S, c)
+    bp = _stop_fill(O, spk, s1, e, c)
+    # phase 1: original stop active through bar b
+    stop1 = (s0 < b) | ((s0 == b) & (s0 < INF) & ~(optimistic & (p == b)))
+    part_then_stop = (s0 == b) & (s0 < INF) & optimistic & (p == b)
+    alive = (b < INF) & ~stop1 & ~part_then_stop
+    # phase 2: break-even active from b+1; main target vs BE stop
+    part = alive & (p < INF) & ((p == b) | (p < s1) | ((p == s1) & optimistic))
+    be_full = alive & ~part & (s1 < INF)
+    # runner after partial: BE stop after max(p, b) or time
+    after = np.maximum(p, b)
+    s2 = _first(live & (cols > after[:, None]) & (L <= E))
+    rp = _stop_fill(O, spk, s2, e, c)
+    run_be = part & (s2 < INF)
+    h_main = np.where(stop1, sp, np.where(part_then_stop | part, e + MT, np.where(be_full, bp, timepx)))
+    h_run = np.where(stop1 | part_then_stop, sp,
+                     np.where(part, np.where(run_be, rp, timepx), np.where(be_full, bp, timepx)))
+    exit_k = np.where(stop1 | part_then_stop, s0, np.where(part, np.where(run_be, s2, TE), np.where(be_full, s1, TE)))
+    reason = np.full(n, "time", dtype=object)
+    reason[stop1] = "stop"; reason[part_then_stop] = "main+stop"; reason[be_full] = "breakeven"
+    reason[part & run_be] = "main+runner_be"; reason[part & ~run_be] = "main+runner_time"
+    r = (frac * (h_main - e) + (1 - frac) * (h_run - e) - c.commission_pts) / S
+    event = np.where((b < INF) | (s0 < INF), np.where(b < s0, 1, 0), -1)
+    return r, exit_k, reason, event, part | part_then_stop

@@ -125,3 +125,63 @@ def model_b_signal_flags(m: Market, tol: float = 5.0) -> pd.DataFrame:
         key = set(zip(f.s, f.k, f.dir))
         base[v] = [(a, b, d) in key for a, b, d in zip(base.s, base.k, base.dir)]
     return base
+
+
+# --------------------------------------------------------------------------------------------
+# v2 (interview addendum, 2026-11-08). Original definitions above are unchanged.
+# --------------------------------------------------------------------------------------------
+def model_a2_candidates(m: Market, variant: str, bias: np.ndarray, sh2: np.ndarray, sl2: np.ndarray) -> pd.DataFrame:
+    """AV2-S: SHORT-ONLY sweep-and-reclaim of a sweepable high (prior-day RTH high, overnight high, or 60-min
+    consolidation high) that lies inside the current 15m swing range [SL2, SH2] at decision time.
+    AV2-SD: AV2-S and 15m swing bias DOWN. The QQQ options-level condition is NOT implemented (BLOCKED)."""
+    rows = []
+    pdh = m.prior(m.rth_high)
+    for si in np.flatnonzero(m.tradeable):
+        events = []
+        for lvl in (pdh[si], m.on_high[si]):
+            r = _reclaim_fixed(m, si, lvl, -1)
+            if r is not None:
+                events.append((r, lvl))
+        chi, _ = _cons_levels(m, si)
+        H, C = m.H[si], m.C[si]
+        for j in np.flatnonzero(~np.isnan(chi) & (H >= chi + TICK)):
+            ok = np.flatnonzero(C[j:j + RECLAIM_BARS + 1] < chi[j])
+            if len(ok):
+                events.append((int(j + ok[0]), chi[j]))
+                break
+        for dec, lvl in events:
+            k = dec + 1
+            if not (ENTRY_FIRST <= k <= ENTRY_LAST):
+                continue
+            if not (sl2[si, dec] <= lvl <= sh2[si, dec]):
+                continue
+            if variant == "AV2-SD" and bias[si, dec] != -1:
+                continue
+            rows.append((si, k, -1))
+    c = pd.DataFrame(rows, columns=["s", "k", "dir"]).drop_duplicates(["s", "k"])
+    return c.sort_values(["s", "k"]).reset_index(drop=True)
+
+
+def model_b2_candidates(m: Market, level: str) -> pd.DataFrame:
+    """Failed auctions on 5m RTH bars closing 09:45-15:00 (no 60-min-extreme or candle-shape condition).
+    level='VA': trades beyond prior-day volume VAL (VAH) and closes back inside the value area -> long (short).
+    level='PD': trades beyond prior-day RTH low (high) and closes back inside the prior range -> long (short).
+    Order-flow / absorption confirmation is NOT implemented (BLOCKED)."""
+    F = m.F
+    h, l, c = F["high"], F["low"], F["close"]
+    q = np.arange(78)[None, :]
+    base = (q >= 2) & (q <= 65) & m.tradeable[:, None]
+    vah, val = m.prior(m.vp["vah"])[:, None], m.prior(m.vp["val"])[:, None]
+    pdh, pdl = m.prior(m.rth_high)[:, None], m.prior(m.rth_low)[:, None]
+    have = ~np.isnan(vah) & ~np.isnan(pdh)
+    base &= have
+    if level == "VA":
+        lo = base & (l < val) & (c >= val) & (c <= vah)
+        sh = base & (h > vah) & (c <= vah) & (c >= val)
+    else:
+        lo = base & (l < pdl) & (c >= pdl)
+        sh = base & (h > pdh) & (c <= pdh)
+    rows = [(int(a), int(5 * (b + 1)), side) for side, mask in ((1, lo), (-1, sh)) for a, b in zip(*np.nonzero(mask))]
+    d = pd.DataFrame(rows, columns=["s", "k", "dir"])
+    d = d[(d.k >= ENTRY_FIRST) & (d.k <= ENTRY_LAST)]
+    return d.sort_values(["s", "k", "dir"]).drop_duplicates(["s", "k"]).reset_index(drop=True)
