@@ -19,7 +19,11 @@ def features(df: pd.DataFrame, level: float, direction: int, start_ns: int, deci
     ts = _ns(df["ts_event"])
     w = df[(ts >= start_ns) & (ts < decision_ns)]
     tw = _ns(w["ts_event"])
-    t = w[w["action"] == "T"]
+    t = w[w["action"] == "T"].copy()
+    # Databento sizes are uint32: cast before any subtraction (unsigned wraparound bug found in the pilot)
+    for col in ("size", "bid_sz_00", "ask_sz_00"):
+        if col in t:
+            t[col] = t[col].astype("int64")
     tt = _ns(t["ts_event"])
     side = t["side"].values
     n = len(t)
@@ -44,7 +48,9 @@ def features(df: pd.DataFrame, level: float, direction: int, start_ns: int, deci
     ar = vol / med if med and med > 0 else 0.0
     # report-only: top-of-book replenishment = displayed size increases at an unchanged best price
     # on the defended side, in book-update (non-trade) records
-    b = w[w["action"] != "T"]
+    b = w[w["action"] != "T"].copy()
+    for col in ("bid_sz_00", "ask_sz_00"):
+        b[col] = b[col].astype("int64")
     px, sz = (("bid_px_00", "bid_sz_00") if direction > 0 else ("ask_px_00", "ask_sz_00"))
     same = (b[px].values[1:] == b[px].values[:-1]) & (np.abs(b[px].values[1:] - level) <= 0.5)
     rep = int(((b[sz].values[1:] > b[sz].values[:-1]) & same).sum()) if len(b) > 1 else 0

@@ -1,0 +1,20 @@
+{
+ "signals": 159,
+ "v12_fixed": {
+  "prevalence": 0.1949685534591195,
+  "AR_ge5": 0.9685534591194969,
+  "PEN_le2": 0.31446540880503143,
+  "LASTMIN_ge0": 0.6792452830188679
+ },
+ "v13_level_ratio_quantiles": {
+  "0.1": 2.29,
+  "0.25": 3.75,
+  "0.5": 9.2,
+  "0.75": 36.95,
+  "0.9": 125.73
+ },
+ "v13_level_ratio_ge5": 0.660377358490566,
+ "v13_level_ratio_ge5_and_PEN_le2_and_LASTMIN_ge0": 0.11949685534591195,
+ "v13_no_defended_level_share": 0.006289308176100629,
+ "level_disp_median": 11.0
+}

@@ -45,3 +45,14 @@ def test_short_mirror_and_side_none():
     rows += [rec(100, "T", "A", 199.75, 5, 199.75, 9, 200.0, 10)]
     f = features(pd.DataFrame(rows), level=200.0, direction=-1, start_ns=0, decision_ns=120 * S)
     assert f["AR"] == 5.0 and f["absorbed"] and abs(f["side_none_share"] - 1 / 7) < 1e-9
+
+
+def test_uint32_sizes_do_not_wrap():
+    import numpy as np
+    rows = [rec(i, "T", "A", 100.0, 10, 100.0, 10, 100.25, 8) for i in range(6)]
+    rows += [rec(70, "T", "A", 100.0, 50, 100.0, 10, 100.25, 8), rec(71, "T", "B", 100.25, 5, 100.0, 10, 100.25, 8)]
+    df = pd.DataFrame(rows)
+    for c in ("size", "bid_sz_00", "ask_sz_00"):
+        df[c] = df[c].astype(np.uint32)
+    f = features(df, level=100.0, direction=1, start_ns=0, decision_ns=120 * S)
+    assert f["LASTMIN"] == -45 and not f["absorbed"]
