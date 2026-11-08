@@ -33,3 +33,7 @@ brief's bullet lists only. Where a rule was ambiguous, competing readings became
   at +1R, runner to VWAP.
 
 Results: see STATISTICAL_VALIDATION.md and FINAL_RESEARCH_VERDICT.md.
+
+**Addendum 2026-11-08.** The interview was supplied after the v1 runs. §2 above describes the v1 basis and is
+kept as written. The interview-to-code traceability, the materiality assessment, and the versioned v2 hypotheses are
+in ORIGINAL_INTERVIEW_RECONSTRUCTION_AUDIT.md, MODEL_A_SPECIFICATION_v2.md and MODEL_B_SPECIFICATION_v2.md.

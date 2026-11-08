@@ -54,3 +54,14 @@ cd research/two_model/src && python3 -c "import pickle,numpy as np; from engine 
 python3 run.py && python3 regime.py && python3 execution.py && python3 n1.py && python3 profile_check.py && python3 prop.py && python3 holdout.py && python3 report.py && python3 render_docs.py
 python3 -m pytest -q ../tests
 ```
+
+## Addendum 2026-11-08 — original interview supplied
+
+The owner later supplied the interview (see ORIGINAL_INTERVIEW_RECONSTRUCTION_AUDIT.md). The results above are
+**unchanged and remain valid for the hypotheses they tested**, but the audit shows those hypotheses were
+**simplified substitutes**: both models lacked the trader's central component (QQQ options level; order-flow
+absorption), Model A traded an undescribed long side, and Model B used an invented trigger and 50%-at-1R exits instead
+of 80% at 4R. New preregistered interview-conforming skeletons (V2: short-only range-contained sweeps; failed
+auctions with 80%-at-4R/VWAP exits) also fail G1. A zero-edge coin flip with the trader's Model A bracket and sizing
+passes 12–30% of generic evaluations, so his reported ~4/10 is not distinguishable from no edge. The central
+mechanisms remain **BLOCKED, not refuted**. All the data that could test them start inside the unopened holdout.

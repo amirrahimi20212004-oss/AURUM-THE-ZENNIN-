@@ -1,0 +1,464 @@
+{
+ "note": "GENERIC TEMPLATES (UNVERIFIED); zero-edge random entries with the trader's Model A bracket.",
+ "L1_ladder": {
+  "model_a_bracket": {
+   "n": 28380,
+   "p_plus1R_first": 0.4995266374042517,
+   "p_target_given_1R": 0.6343085106382979,
+   "share_time_exit": 0.21923890063424947,
+   "gross_mean_r": -0.0004566596194503099,
+   "theory": {
+    "p_plus1R_first": 0.5,
+    "p_target_given_1R": 0.625,
+    "gross_mean_r": 0.0
+   }
+  },
+  "model_b_v2_bracket": {
+   "n": 28380,
+   "p_plus1R_first": 0.49810493460166466,
+   "p_4R_given_1R": 0.24092750624946124,
+   "share_reaching_4R": 0.09848484848484848,
+   "gross_mean_r": 0.023391966173361506,
+   "theory": {
+    "p_plus1R_first": 0.5,
+    "p_4R_given_1R": 0.25,
+    "gross_mean_r": 0.0
+   }
+  },
+  "note": "0.590 share not stopped before +1R"
+ },
+ "P2": {
+  "zero_cost|1/session|1 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss": {
+   "p_pass": 0.2936666666666667,
+   "p_payout": 0.16433333333333333,
+   "exp_paid_per_attempt": 301.38422662353514,
+   "exp_paid_ci": [
+    0.0,
+    1983.768749999998
+   ],
+   "median_eval_days": 15.0,
+   "breakeven_fee_per_attempt": 301.38422662353514,
+   "gamblers_ruin_driftless": 0.4,
+   "feasible": true
+  },
+  "zero_cost|1/session|1 NQ|G100: $6,000 / $3,000": {
+   "p_pass": 0.23966666666666667,
+   "p_payout": 0.17733333333333334,
+   "exp_paid_per_attempt": 379.7645853681564,
+   "exp_paid_ci": [
+    0.0,
+    2590.9312499999996
+   ],
+   "median_eval_days": 38.0,
+   "breakeven_fee_per_attempt": 379.7645853681564,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "zero_cost|1/session|1 NQ|G150: $9,000 / $4,500": {
+   "p_pass": 0.235,
+   "p_payout": 0.19366666666666665,
+   "exp_paid_per_attempt": 650.0839516468048,
+   "exp_paid_ci": [
+    0.0,
+    4612.444189453125
+   ],
+   "median_eval_days": 81.0,
+   "breakeven_fee_per_attempt": 650.0839516468048,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "zero_cost|1/session|2 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss": {
+   "p_pass": 0.30233333333333334,
+   "p_payout": 0.08633333333333333,
+   "exp_paid_per_attempt": 356.8338999023438,
+   "exp_paid_ci": [
+    0.0,
+    2173.9499999999975
+   ],
+   "median_eval_days": 5.0,
+   "breakeven_fee_per_attempt": 356.8338999023438,
+   "gamblers_ruin_driftless": 0.4,
+   "feasible": true
+  },
+  "zero_cost|1/session|2 NQ|G100: $6,000 / $3,000": {
+   "p_pass": 0.23366666666666666,
+   "p_payout": 0.10466666666666667,
+   "exp_paid_per_attempt": 358.4750830078125,
+   "exp_paid_ci": [
+    0.0,
+    2128.5
+   ],
+   "median_eval_days": 11.0,
+   "breakeven_fee_per_attempt": 358.4750830078125,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "zero_cost|1/session|2 NQ|G150: $9,000 / $4,500": {
+   "p_pass": 0.24866666666666667,
+   "p_payout": 0.154,
+   "exp_paid_per_attempt": 569.3229030761719,
+   "exp_paid_ci": [
+    0.0,
+    3785.9062499999923
+   ],
+   "median_eval_days": 24.0,
+   "breakeven_fee_per_attempt": 569.3229030761719,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "zero_cost|1/session|5 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss": {
+   "feasible": false,
+   "reason": "one stop (~$2,500) >= max loss or > contract limit"
+  },
+  "zero_cost|1/session|5 NQ|G100: $6,000 / $3,000": {
+   "p_pass": 0.274,
+   "p_payout": 0.06866666666666667,
+   "exp_paid_per_attempt": 694.86375,
+   "exp_paid_ci": [
+    0.0,
+    3409.312499999997
+   ],
+   "median_eval_days": 4.0,
+   "breakeven_fee_per_attempt": 694.86375,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "zero_cost|1/session|5 NQ|G150: $9,000 / $4,500": {
+   "p_pass": 0.25866666666666666,
+   "p_payout": 0.07466666666666667,
+   "exp_paid_per_attempt": 762.5775,
+   "exp_paid_ci": [
+    0.0,
+    3377.2499999999877
+   ],
+   "median_eval_days": 5.0,
+   "breakeven_fee_per_attempt": 762.5775,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "zero_cost|2/session|1 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss": {
+   "p_pass": 0.282,
+   "p_payout": 0.128,
+   "exp_paid_per_attempt": 249.0862822265625,
+   "exp_paid_ci": [
+    0.0,
+    1546.0874999999983
+   ],
+   "median_eval_days": 9.0,
+   "breakeven_fee_per_attempt": 249.0862822265625,
+   "gamblers_ruin_driftless": 0.4,
+   "feasible": true
+  },
+  "zero_cost|2/session|1 NQ|G100: $6,000 / $3,000": {
+   "p_pass": 0.21166666666666667,
+   "p_payout": 0.13766666666666666,
+   "exp_paid_per_attempt": 311.41721008300783,
+   "exp_paid_ci": [
+    0.0,
+    2089.2093749999995
+   ],
+   "median_eval_days": 19.0,
+   "breakeven_fee_per_attempt": 311.41721008300783,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "zero_cost|2/session|1 NQ|G150: $9,000 / $4,500": {
+   "p_pass": 0.18966666666666668,
+   "p_payout": 0.14866666666666667,
+   "exp_paid_per_attempt": 444.4053153076172,
+   "exp_paid_ci": [
+    0.0,
+    3341.390624999984
+   ],
+   "median_eval_days": 37.0,
+   "breakeven_fee_per_attempt": 444.4053153076172,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "zero_cost|2/session|2 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss": {
+   "p_pass": 0.21066666666666667,
+   "p_payout": 0.04833333333333333,
+   "exp_paid_per_attempt": 218.7934833984375,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 3.0,
+   "breakeven_fee_per_attempt": 218.7934833984375,
+   "gamblers_ruin_driftless": 0.4,
+   "feasible": true
+  },
+  "zero_cost|2/session|2 NQ|G100: $6,000 / $3,000": {
+   "p_pass": 0.224,
+   "p_payout": 0.07866666666666666,
+   "exp_paid_per_attempt": 310.04082421875,
+   "exp_paid_ci": [
+    0.0,
+    1723.5
+   ],
+   "median_eval_days": 6.0,
+   "breakeven_fee_per_attempt": 310.04082421875,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "zero_cost|2/session|2 NQ|G150: $9,000 / $4,500": {
+   "p_pass": 0.225,
+   "p_payout": 0.122,
+   "exp_paid_per_attempt": 474.999755859375,
+   "exp_paid_ci": [
+    0.0,
+    2972.3624999999993
+   ],
+   "median_eval_days": 12.0,
+   "breakeven_fee_per_attempt": 474.999755859375,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "zero_cost|2/session|5 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss": {
+   "feasible": false,
+   "reason": "one stop (~$2,500) >= max loss or > contract limit"
+  },
+  "zero_cost|2/session|5 NQ|G100: $6,000 / $3,000": {
+   "p_pass": 0.2,
+   "p_payout": 0.04466666666666667,
+   "exp_paid_per_attempt": 423.8053125,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 3.0,
+   "breakeven_fee_per_attempt": 423.8053125,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "zero_cost|2/session|5 NQ|G150: $9,000 / $4,500": {
+   "p_pass": 0.19733333333333333,
+   "p_payout": 0.046,
+   "exp_paid_per_attempt": 440.1571875,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 3.0,
+   "breakeven_fee_per_attempt": 440.1571875,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "base_costs|1/session|1 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss": {
+   "p_pass": 0.25833333333333336,
+   "p_payout": 0.128,
+   "exp_paid_per_attempt": 211.65023728637692,
+   "exp_paid_ci": [
+    0.0,
+    1327.2637499999987
+   ],
+   "median_eval_days": 15.0,
+   "breakeven_fee_per_attempt": 211.65023728637692,
+   "gamblers_ruin_driftless": 0.4,
+   "feasible": true
+  },
+  "base_costs|1/session|1 NQ|G100: $6,000 / $3,000": {
+   "p_pass": 0.18333333333333332,
+   "p_payout": 0.13066666666666665,
+   "exp_paid_per_attempt": 245.38983189697265,
+   "exp_paid_ci": [
+    0.0,
+    1679.4956249999966
+   ],
+   "median_eval_days": 35.0,
+   "breakeven_fee_per_attempt": 245.38983189697265,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "base_costs|1/session|1 NQ|G150: $9,000 / $4,500": {
+   "p_pass": 0.154,
+   "p_payout": 0.12,
+   "exp_paid_per_attempt": 319.4564869823456,
+   "exp_paid_ci": [
+    0.0,
+    2306.9172656249984
+   ],
+   "median_eval_days": 71.5,
+   "breakeven_fee_per_attempt": 319.4564869823456,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "base_costs|1/session|2 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss": {
+   "p_pass": 0.27566666666666667,
+   "p_payout": 0.073,
+   "exp_paid_per_attempt": 287.20971547851565,
+   "exp_paid_ci": [
+    0.0,
+    1672.2224999999926
+   ],
+   "median_eval_days": 5.0,
+   "breakeven_fee_per_attempt": 287.20971547851565,
+   "gamblers_ruin_driftless": 0.4,
+   "feasible": true
+  },
+  "base_costs|1/session|2 NQ|G100: $6,000 / $3,000": {
+   "p_pass": 0.20633333333333334,
+   "p_payout": 0.08333333333333333,
+   "exp_paid_per_attempt": 266.4837193359375,
+   "exp_paid_ci": [
+    0.0,
+    1598.129999999999
+   ],
+   "median_eval_days": 11.0,
+   "breakeven_fee_per_attempt": 266.4837193359375,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "base_costs|1/session|2 NQ|G150: $9,000 / $4,500": {
+   "p_pass": 0.19433333333333333,
+   "p_payout": 0.112,
+   "exp_paid_per_attempt": 379.50666254882816,
+   "exp_paid_ci": [
+    0.0,
+    2568.15
+   ],
+   "median_eval_days": 22.0,
+   "breakeven_fee_per_attempt": 379.50666254882816,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "base_costs|1/session|5 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss": {
+   "feasible": false,
+   "reason": "one stop (~$2,573) >= max loss or > contract limit"
+  },
+  "base_costs|1/session|5 NQ|G100: $6,000 / $3,000": {
+   "p_pass": 0.25066666666666665,
+   "p_payout": 0.059666666666666666,
+   "exp_paid_per_attempt": 583.8815625,
+   "exp_paid_ci": [
+    0.0,
+    2373.356249999996
+   ],
+   "median_eval_days": 4.0,
+   "breakeven_fee_per_attempt": 583.8815625,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "base_costs|1/session|5 NQ|G150: $9,000 / $4,500": {
+   "p_pass": 0.235,
+   "p_payout": 0.066,
+   "exp_paid_per_attempt": 634.3730625,
+   "exp_paid_ci": [
+    0.0,
+    2825.437499999997
+   ],
+   "median_eval_days": 5.0,
+   "breakeven_fee_per_attempt": 634.3730625,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "base_costs|2/session|1 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss": {
+   "p_pass": 0.229,
+   "p_payout": 0.097,
+   "exp_paid_per_attempt": 170.06780976562501,
+   "exp_paid_ci": [
+    0.0,
+    1119.6112499999988
+   ],
+   "median_eval_days": 8.0,
+   "breakeven_fee_per_attempt": 170.06780976562501,
+   "gamblers_ruin_driftless": 0.4,
+   "feasible": true
+  },
+  "base_costs|2/session|1 NQ|G100: $6,000 / $3,000": {
+   "p_pass": 0.146,
+   "p_payout": 0.08366666666666667,
+   "exp_paid_per_attempt": 158.193287109375,
+   "exp_paid_ci": [
+    0.0,
+    942.5587499999999
+   ],
+   "median_eval_days": 17.0,
+   "breakeven_fee_per_attempt": 158.193287109375,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "base_costs|2/session|1 NQ|G150: $9,000 / $4,500": {
+   "p_pass": 0.11533333333333333,
+   "p_payout": 0.08366666666666667,
+   "exp_paid_per_attempt": 208.30633652343752,
+   "exp_paid_ci": [
+    0.0,
+    1336.362187499998
+   ],
+   "median_eval_days": 33.0,
+   "breakeven_fee_per_attempt": 208.30633652343752,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "base_costs|2/session|2 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss": {
+   "p_pass": 0.17833333333333334,
+   "p_payout": 0.042,
+   "exp_paid_per_attempt": 161.2964923828125,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 3.0,
+   "breakeven_fee_per_attempt": 161.2964923828125,
+   "gamblers_ruin_driftless": 0.4,
+   "feasible": true
+  },
+  "base_costs|2/session|2 NQ|G100: $6,000 / $3,000": {
+   "p_pass": 0.18266666666666667,
+   "p_payout": 0.06633333333333333,
+   "exp_paid_per_attempt": 246.2833546875,
+   "exp_paid_ci": [
+    0.0,
+    1298.8349999999896
+   ],
+   "median_eval_days": 6.0,
+   "breakeven_fee_per_attempt": 246.2833546875,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "base_costs|2/session|2 NQ|G150: $9,000 / $4,500": {
+   "p_pass": 0.17,
+   "p_payout": 0.083,
+   "exp_paid_per_attempt": 272.2333265625,
+   "exp_paid_ci": [
+    0.0,
+    1812.7574999999892
+   ],
+   "median_eval_days": 11.0,
+   "breakeven_fee_per_attempt": 272.2333265625,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "base_costs|2/session|5 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss": {
+   "feasible": false,
+   "reason": "one stop (~$2,573) >= max loss or > contract limit"
+  },
+  "base_costs|2/session|5 NQ|G100: $6,000 / $3,000": {
+   "p_pass": 0.16733333333333333,
+   "p_payout": 0.037333333333333336,
+   "exp_paid_per_attempt": 322.4300625,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 3.0,
+   "breakeven_fee_per_attempt": 322.4300625,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  },
+  "base_costs|2/session|5 NQ|G150: $9,000 / $4,500": {
+   "p_pass": 0.16033333333333333,
+   "p_payout": 0.03833333333333333,
+   "exp_paid_per_attempt": 316.1443125,
+   "exp_paid_ci": [
+    0.0,
+    0.0
+   ],
+   "median_eval_days": 3.0,
+   "breakeven_fee_per_attempt": 316.1443125,
+   "gamblers_ruin_driftless": 0.3333333333333333,
+   "feasible": true
+  }
+ }
+}

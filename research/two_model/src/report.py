@@ -66,6 +66,37 @@ if __name__ == "__main__":
            "N1_VAL": main_table(n1, "VAL", "N1-"),
            "N1_GATES": gate_table(n1["gates"], "holm18_p_dev", "holm18_p_val", "N1-"),
            "EXEC": exec_table(json.load(open(R / "execution_sensitivity.json")))}
+    if (R / "v2_results.json").exists():
+        v2 = json.load(open(R / "v2_results.json"))
+        out["V2_DEV"] = main_table(v2, "DEV")
+        out["V2_VAL"] = main_table(v2, "VAL")
+        out["V2_GATES"] = gate_table(v2["gates"], "holm6_p_dev", "holm6_p_val")
+        out["V2_EXITS"] = "\n".join(["| Split | ID | stop | break-even | 80% target hit (any) | time |", "|---|---|---|---|---|---|"] + [
+            f"| {sp} | {k} | {x['reasons'].get('stop', 0):.3f} | {x['reasons'].get('breakeven', 0):.3f} | "
+            f"{x.get('share_reaching_main_target', float('nan')):.3f} | {x['reasons'].get('time', 0):.3f} |"
+            for sp in ("DEV", "VAL") for k, x in v2[sp].items() if k.startswith("BV2")])
+    if (R / "p2_results.json").exists():
+        p2 = json.load(open(R / "p2_results.json"))
+        a, b = p2["L1_ladder"]["model_a_bracket"], p2["L1_ladder"]["model_b_v2_bracket"]
+        out["L1"] = "\n".join([
+            "| Bracket (random entries, zero cost, DEV+VAL, n = %d) | Measured | Driftless theory |" % a["n"], "|---|---|---|",
+            f"| A: P(+1R before -1R) | {a['p_plus1R_first']:.4f} | 0.5000 |",
+            f"| A: P(+1.6R before BE, given +1R; resolved trades) | {a['p_target_given_1R']:.4f} | 0.6250 |",
+            f"| A: gross mean R per trade | {a['gross_mean_r']:+.4f} | 0.0000 |",
+            f"| A: share ending at the 15:55 time exit | {a['share_time_exit']:.3f} | — |",
+            f"| B v2: P(+1R before -1R) | {b['p_plus1R_first']:.4f} | 0.5000 |",
+            f"| B v2: P(+4R before BE, given +1R) | {b['p_4R_given_1R']:.4f} | 0.2500 |",
+            f"| B v2: gross mean R per trade | {b['gross_mean_r']:+.4f} | 0.0000 |"])
+        rows = ["| Costs | Trades/session | Size | Template | P(pass) | Gambler's-ruin P (driftless, no trailing) | P(≥1 payout) | E[cash to trader]/attempt | median eval days |",
+                "|---|---|---|---|---|---|---|---|---|"]
+        for k, x in p2["P2"].items():
+            c, per, size, tpl = k.split("|")
+            if not x.get("feasible"):
+                rows.append(f"| {c} | {per} | {size} | {tpl.split(':')[0]} | infeasible: {x['reason']} | | | | |")
+            else:
+                rows.append(f"| {c} | {per} | {size} | {tpl.split(':')[0]} | {x['p_pass']:.3f} | {x['gamblers_ruin_driftless']:.3f} | "
+                            f"{x['p_payout']:.3f} | ${x['exp_paid_per_attempt']:,.0f} | {x['median_eval_days']:.0f} |")
+        out["P2"] = "\n".join(rows)
     if (R / "prop_lifecycle.json").exists():
         out["PROP"] = prop_table(json.load(open(R / "prop_lifecycle.json")))
     json.dump(out, open(R / "tables.json", "w"), indent=1)

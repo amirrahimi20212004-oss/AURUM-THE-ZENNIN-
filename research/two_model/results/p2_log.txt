@@ -1,0 +1,59 @@
+{
+ "model_a_bracket": {
+  "n": 28380,
+  "p_plus1R_first": 0.4995266374042517,
+  "p_target_given_1R": 0.6343085106382979,
+  "share_time_exit": 0.21923890063424947,
+  "gross_mean_r": -0.0004566596194503099,
+  "theory": {
+   "p_plus1R_first": 0.5,
+   "p_target_given_1R": 0.625,
+   "gross_mean_r": 0.0
+  }
+ },
+ "model_b_v2_bracket": {
+  "n": 28380,
+  "p_plus1R_first": 0.49810493460166466,
+  "p_4R_given_1R": 0.24092750624946124,
+  "share_reaching_4R": 0.09848484848484848,
+  "gross_mean_r": 0.023391966173361506,
+  "theory": {
+   "p_plus1R_first": 0.5,
+   "p_4R_given_1R": 0.25,
+   "gross_mean_r": 0.0
+  }
+ },
+ "note": "0.590 share not stopped before +1R"
+}
+zero_cost|1/session|1 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss {'p_pass': 0.294, 'p_payout': np.float64(0.164), 'exp_paid_per_attempt': 301.384, 'exp_paid_ci': [0.0, 1983.768749999998], 'median_eval_days': 15.0, 'breakeven_fee_per_attempt': 301.384, 'gamblers_ruin_driftless': 0.4, 'feasible': True}
+zero_cost|1/session|1 NQ|G100: $6,000 / $3,000 {'p_pass': 0.24, 'p_payout': np.float64(0.177), 'exp_paid_per_attempt': 379.765, 'exp_paid_ci': [0.0, 2590.9312499999996], 'median_eval_days': 38.0, 'breakeven_fee_per_attempt': 379.765, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+zero_cost|1/session|1 NQ|G150: $9,000 / $4,500 {'p_pass': 0.235, 'p_payout': np.float64(0.194), 'exp_paid_per_attempt': 650.084, 'exp_paid_ci': [0.0, 4612.444189453125], 'median_eval_days': 81.0, 'breakeven_fee_per_attempt': 650.084, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+zero_cost|1/session|2 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss {'p_pass': 0.302, 'p_payout': np.float64(0.086), 'exp_paid_per_attempt': 356.834, 'exp_paid_ci': [0.0, 2173.9499999999975], 'median_eval_days': 5.0, 'breakeven_fee_per_attempt': 356.834, 'gamblers_ruin_driftless': 0.4, 'feasible': True}
+zero_cost|1/session|2 NQ|G100: $6,000 / $3,000 {'p_pass': 0.234, 'p_payout': np.float64(0.105), 'exp_paid_per_attempt': 358.475, 'exp_paid_ci': [0.0, 2128.5], 'median_eval_days': 11.0, 'breakeven_fee_per_attempt': 358.475, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+zero_cost|1/session|2 NQ|G150: $9,000 / $4,500 {'p_pass': 0.249, 'p_payout': np.float64(0.154), 'exp_paid_per_attempt': 569.323, 'exp_paid_ci': [0.0, 3785.9062499999923], 'median_eval_days': 24.0, 'breakeven_fee_per_attempt': 569.323, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+zero_cost|1/session|5 NQ|G100: $6,000 / $3,000 {'p_pass': 0.274, 'p_payout': np.float64(0.069), 'exp_paid_per_attempt': 694.864, 'exp_paid_ci': [0.0, 3409.312499999997], 'median_eval_days': 4.0, 'breakeven_fee_per_attempt': 694.864, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+zero_cost|1/session|5 NQ|G150: $9,000 / $4,500 {'p_pass': 0.259, 'p_payout': np.float64(0.075), 'exp_paid_per_attempt': 762.577, 'exp_paid_ci': [0.0, 3377.2499999999877], 'median_eval_days': 5.0, 'breakeven_fee_per_attempt': 762.577, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+zero_cost|2/session|1 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss {'p_pass': 0.282, 'p_payout': np.float64(0.128), 'exp_paid_per_attempt': 249.086, 'exp_paid_ci': [0.0, 1546.0874999999983], 'median_eval_days': 9.0, 'breakeven_fee_per_attempt': 249.086, 'gamblers_ruin_driftless': 0.4, 'feasible': True}
+zero_cost|2/session|1 NQ|G100: $6,000 / $3,000 {'p_pass': 0.212, 'p_payout': np.float64(0.138), 'exp_paid_per_attempt': 311.417, 'exp_paid_ci': [0.0, 2089.2093749999995], 'median_eval_days': 19.0, 'breakeven_fee_per_attempt': 311.417, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+zero_cost|2/session|1 NQ|G150: $9,000 / $4,500 {'p_pass': 0.19, 'p_payout': np.float64(0.149), 'exp_paid_per_attempt': 444.405, 'exp_paid_ci': [0.0, 3341.390624999984], 'median_eval_days': 37.0, 'breakeven_fee_per_attempt': 444.405, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+zero_cost|2/session|2 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss {'p_pass': 0.211, 'p_payout': np.float64(0.048), 'exp_paid_per_attempt': 218.793, 'exp_paid_ci': [0.0, 0.0], 'median_eval_days': 3.0, 'breakeven_fee_per_attempt': 218.793, 'gamblers_ruin_driftless': 0.4, 'feasible': True}
+zero_cost|2/session|2 NQ|G100: $6,000 / $3,000 {'p_pass': 0.224, 'p_payout': np.float64(0.079), 'exp_paid_per_attempt': 310.041, 'exp_paid_ci': [0.0, 1723.5], 'median_eval_days': 6.0, 'breakeven_fee_per_attempt': 310.041, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+zero_cost|2/session|2 NQ|G150: $9,000 / $4,500 {'p_pass': 0.225, 'p_payout': np.float64(0.122), 'exp_paid_per_attempt': 475.0, 'exp_paid_ci': [0.0, 2972.3624999999993], 'median_eval_days': 12.0, 'breakeven_fee_per_attempt': 475.0, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+zero_cost|2/session|5 NQ|G100: $6,000 / $3,000 {'p_pass': 0.2, 'p_payout': np.float64(0.045), 'exp_paid_per_attempt': 423.805, 'exp_paid_ci': [0.0, 0.0], 'median_eval_days': 3.0, 'breakeven_fee_per_attempt': 423.805, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+zero_cost|2/session|5 NQ|G150: $9,000 / $4,500 {'p_pass': 0.197, 'p_payout': np.float64(0.046), 'exp_paid_per_attempt': 440.157, 'exp_paid_ci': [0.0, 0.0], 'median_eval_days': 3.0, 'breakeven_fee_per_attempt': 440.157, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+base_costs|1/session|1 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss {'p_pass': 0.258, 'p_payout': np.float64(0.128), 'exp_paid_per_attempt': 211.65, 'exp_paid_ci': [0.0, 1327.2637499999987], 'median_eval_days': 15.0, 'breakeven_fee_per_attempt': 211.65, 'gamblers_ruin_driftless': 0.4, 'feasible': True}
+base_costs|1/session|1 NQ|G100: $6,000 / $3,000 {'p_pass': 0.183, 'p_payout': np.float64(0.131), 'exp_paid_per_attempt': 245.39, 'exp_paid_ci': [0.0, 1679.4956249999966], 'median_eval_days': 35.0, 'breakeven_fee_per_attempt': 245.39, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+base_costs|1/session|1 NQ|G150: $9,000 / $4,500 {'p_pass': 0.154, 'p_payout': np.float64(0.12), 'exp_paid_per_attempt': 319.456, 'exp_paid_ci': [0.0, 2306.9172656249984], 'median_eval_days': 71.5, 'breakeven_fee_per_attempt': 319.456, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+base_costs|1/session|2 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss {'p_pass': 0.276, 'p_payout': np.float64(0.073), 'exp_paid_per_attempt': 287.21, 'exp_paid_ci': [0.0, 1672.2224999999926], 'median_eval_days': 5.0, 'breakeven_fee_per_attempt': 287.21, 'gamblers_ruin_driftless': 0.4, 'feasible': True}
+base_costs|1/session|2 NQ|G100: $6,000 / $3,000 {'p_pass': 0.206, 'p_payout': np.float64(0.083), 'exp_paid_per_attempt': 266.484, 'exp_paid_ci': [0.0, 1598.129999999999], 'median_eval_days': 11.0, 'breakeven_fee_per_attempt': 266.484, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+base_costs|1/session|2 NQ|G150: $9,000 / $4,500 {'p_pass': 0.194, 'p_payout': np.float64(0.112), 'exp_paid_per_attempt': 379.507, 'exp_paid_ci': [0.0, 2568.15], 'median_eval_days': 22.0, 'breakeven_fee_per_attempt': 379.507, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+base_costs|1/session|5 NQ|G100: $6,000 / $3,000 {'p_pass': 0.251, 'p_payout': np.float64(0.06), 'exp_paid_per_attempt': 583.882, 'exp_paid_ci': [0.0, 2373.356249999996], 'median_eval_days': 4.0, 'breakeven_fee_per_attempt': 583.882, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+base_costs|1/session|5 NQ|G150: $9,000 / $4,500 {'p_pass': 0.235, 'p_payout': np.float64(0.066), 'exp_paid_per_attempt': 634.373, 'exp_paid_ci': [0.0, 2825.437499999997], 'median_eval_days': 5.0, 'breakeven_fee_per_attempt': 634.373, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+base_costs|2/session|1 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss {'p_pass': 0.229, 'p_payout': np.float64(0.097), 'exp_paid_per_attempt': 170.068, 'exp_paid_ci': [0.0, 1119.6112499999988], 'median_eval_days': 8.0, 'breakeven_fee_per_attempt': 170.068, 'gamblers_ruin_driftless': 0.4, 'feasible': True}
+base_costs|2/session|1 NQ|G100: $6,000 / $3,000 {'p_pass': 0.146, 'p_payout': np.float64(0.084), 'exp_paid_per_attempt': 158.193, 'exp_paid_ci': [0.0, 942.5587499999999], 'median_eval_days': 17.0, 'breakeven_fee_per_attempt': 158.193, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+base_costs|2/session|1 NQ|G150: $9,000 / $4,500 {'p_pass': 0.115, 'p_payout': np.float64(0.084), 'exp_paid_per_attempt': 208.306, 'exp_paid_ci': [0.0, 1336.362187499998], 'median_eval_days': 33.0, 'breakeven_fee_per_attempt': 208.306, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+base_costs|2/session|2 NQ|G50: $3,000 target / $2,000 EOD-trailing max loss {'p_pass': 0.178, 'p_payout': np.float64(0.042), 'exp_paid_per_attempt': 161.296, 'exp_paid_ci': [0.0, 0.0], 'median_eval_days': 3.0, 'breakeven_fee_per_attempt': 161.296, 'gamblers_ruin_driftless': 0.4, 'feasible': True}
+base_costs|2/session|2 NQ|G100: $6,000 / $3,000 {'p_pass': 0.183, 'p_payout': np.float64(0.066), 'exp_paid_per_attempt': 246.283, 'exp_paid_ci': [0.0, 1298.8349999999896], 'median_eval_days': 6.0, 'breakeven_fee_per_attempt': 246.283, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+base_costs|2/session|2 NQ|G150: $9,000 / $4,500 {'p_pass': 0.17, 'p_payout': np.float64(0.083), 'exp_paid_per_attempt': 272.233, 'exp_paid_ci': [0.0, 1812.7574999999892], 'median_eval_days': 11.0, 'breakeven_fee_per_attempt': 272.233, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+base_costs|2/session|5 NQ|G100: $6,000 / $3,000 {'p_pass': 0.167, 'p_payout': np.float64(0.037), 'exp_paid_per_attempt': 322.43, 'exp_paid_ci': [0.0, 0.0], 'median_eval_days': 3.0, 'breakeven_fee_per_attempt': 322.43, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
+base_costs|2/session|5 NQ|G150: $9,000 / $4,500 {'p_pass': 0.16, 'p_payout': np.float64(0.038), 'exp_paid_per_attempt': 316.144, 'exp_paid_ci': [0.0, 0.0], 'median_eval_days': 3.0, 'breakeven_fee_per_attempt': 316.144, 'gamblers_ruin_driftless': 0.333, 'feasible': True}
