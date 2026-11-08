@@ -1,0 +1,279 @@
+{
+ "population": {
+  "sessions": 603,
+  "signals": 3414,
+  "official_cost_usd": 51.719,
+  "sessions_already_fully_held": 5,
+  "cost_per_session_by_year": {
+   "2017": 0.0439,
+   "2018": 0.07,
+   "2019": 0.0838,
+   "2020": 0.0796,
+   "2021": 0.1345
+  },
+  "strata": {
+   "2017-low-L": 29,
+   "2017-low-S": 45,
+   "2017-mid-L": 4,
+   "2017-mid-S": 9,
+   "2018-high-L": 25,
+   "2018-high-S": 28,
+   "2018-low-L": 12,
+   "2018-low-S": 22,
+   "2018-mid-L": 19,
+   "2018-mid-S": 23,
+   "2019-high-L": 11,
+   "2019-high-S": 12,
+   "2019-low-L": 26,
+   "2019-low-S": 25,
+   "2019-mid-L": 26,
+   "2019-mid-S": 19,
+   "2020-high-L": 43,
+   "2020-high-S": 51,
+   "2020-low-L": 5,
+   "2020-low-S": 14,
+   "2020-mid-L": 7,
+   "2020-mid-S": 10,
+   "2021-high-L": 13,
+   "2021-high-S": 18,
+   "2021-low-L": 13,
+   "2021-low-S": 10,
+   "2021-mid-L": 28,
+   "2021-mid-S": 56
+  },
+  "long_share": 0.40392501464557706
+ },
+ "subsets": [
+  {
+   "budget": 10,
+   "official_cost": 9.9634,
+   "sessions": 116,
+   "signals": 669,
+   "gb": 5.94,
+   "long_share": 0.42,
+   "year_mix": {
+    "2017": 0.138,
+    "2018": 0.216,
+    "2019": 0.198,
+    "2020": 0.224,
+    "2021": 0.224
+   },
+   "vol_mix": {
+    "high": 0.336,
+    "low": 0.336,
+    "mid": 0.328
+   },
+   "tod_max_abs_dev_vs_full": 0.021,
+   "expected_absorbed_A1": 46.2,
+   "MDE_A1_rho0.0": 0.678,
+   "MDE_A1_rho0.1": 0.824,
+   "MDE_A1_rho0.3": 1.057,
+   "MDE_A1_rho1.0": 1.628,
+   "MDE_A1_rho0.3_lowprev": 1.383
+  },
+  {
+   "budget": 20,
+   "official_cost": 19.7717,
+   "sessions": 235,
+   "signals": 1297,
+   "gb": 11.79,
+   "long_share": 0.392,
+   "year_mix": {
+    "2017": 0.145,
+    "2018": 0.213,
+    "2019": 0.191,
+    "2020": 0.217,
+    "2021": 0.234
+   },
+   "vol_mix": {
+    "high": 0.336,
+    "low": 0.336,
+    "mid": 0.328
+   },
+   "tod_max_abs_dev_vs_full": 0.009,
+   "expected_absorbed_A1": 89.5,
+   "MDE_A1_rho0.0": 0.487,
+   "MDE_A1_rho0.1": 0.587,
+   "MDE_A1_rho0.3": 0.747,
+   "MDE_A1_rho1.0": 1.144,
+   "MDE_A1_rho0.3_lowprev": 0.978
+  },
+  {
+   "budget": 30,
+   "official_cost": 29.9879,
+   "sessions": 348,
+   "signals": 1934,
+   "gb": 17.89,
+   "long_share": 0.39,
+   "year_mix": {
+    "2017": 0.147,
+    "2018": 0.213,
+    "2019": 0.198,
+    "2020": 0.218,
+    "2021": 0.224
+   },
+   "vol_mix": {
+    "low": 0.336,
+    "mid": 0.333,
+    "high": 0.33
+   },
+   "tod_max_abs_dev_vs_full": 0.008,
+   "expected_absorbed_A1": 133.4,
+   "MDE_A1_rho0.0": 0.399,
+   "MDE_A1_rho0.1": 0.481,
+   "MDE_A1_rho0.3": 0.613,
+   "MDE_A1_rho1.0": 0.94,
+   "MDE_A1_rho0.3_lowprev": 0.803
+  },
+  {
+   "budget": 51.72,
+   "official_cost": 51.719,
+   "sessions": 603,
+   "signals": 3414,
+   "gb": 30.85,
+   "long_share": 0.404,
+   "year_mix": {
+    "2017": 0.144,
+    "2018": 0.214,
+    "2019": 0.197,
+    "2020": 0.216,
+    "2021": 0.229
+   },
+   "vol_mix": {
+    "mid": 0.333,
+    "high": 0.333,
+    "low": 0.333
+   },
+   "tod_max_abs_dev_vs_full": 0.0,
+   "expected_absorbed_A1": 235.6,
+   "MDE_A1_rho0.0": 0.3,
+   "MDE_A1_rho0.1": 0.363,
+   "MDE_A1_rho0.3": 0.465,
+   "MDE_A1_rho1.0": 0.714,
+   "MDE_A1_rho0.3_lowprev": 0.608
+  }
+ ],
+ "pilot_measured": {
+  "signals": 159,
+  "sessions": 48,
+  "signals_per_session": 3.31,
+  "A1_prevalence": 0.069,
+  "A1_icc_within_session": 0.24,
+  "sessions_with_any_A1": 0.229,
+  "note": "ICC of the absorption INDICATOR (a feature). Outcome ICC is not measurable without outcomes."
+ },
+ "economic_translation": {
+  "random_entry_p_plus1R_first": 0.4981,
+  "implied_E_R_given_plus1R_first": 1.055,
+  "dmean_dp": 2.055,
+  "P(+1R first) needed for +0.1R": 0.547,
+  "P(+1R first) needed for +0.2R": 0.595,
+  "P(+1R first) needed for +0.35R": 0.668,
+  "P(+1R first) needed for +0.5R": 0.741,
+  "P(+1R first) needed for +0.71R": 0.844,
+  "points per trade for +0.1R": 1.25,
+  "points per trade for +0.35R": 4.38,
+  "points per trade for +0.71R": 8.88
+ },
+ "sequential": {
+  "note": "OCs assume normal z with independent increments (session clustering preserves this when stages are session-disjoint); futility is non-binding so the efficacy boundaries keep alpha <= 0.025 even if futility is overridden.",
+  "designs": {
+   "single-stage full": {
+    "efficacy_bounds": [
+     1.96
+    ],
+    "stage_costs": [
+     51.72
+    ],
+    "info_fractions": [
+     1.0
+    ],
+    "H0": {
+     "reject_rate": 0.0251,
+     "reject_rate_if_futility_ignored": 0.0251,
+     "expected_cost": 51.72
+    },
+    "H1 (effect = full-data MDE at 80%)": {
+     "reject_rate": 0.8007,
+     "reject_rate_if_futility_ignored": 0.8007,
+     "expected_cost": 51.72
+    }
+   },
+   "2-stage 50/50, OBF, futility z1<0": {
+    "efficacy_bounds": [
+     2.803,
+     1.979
+    ],
+    "stage_costs": [
+     25.86,
+     51.72
+    ],
+    "info_fractions": [
+     0.499,
+     1.0
+    ],
+    "H0": {
+     "reject_rate": 0.0245,
+     "reject_rate_if_futility_ignored": 0.0247,
+     "expected_cost": 38.73
+    },
+    "H1 (effect = full-data MDE at 80%)": {
+     "reject_rate": 0.7933,
+     "reject_rate_if_futility_ignored": 0.7962,
+     "expected_cost": 45.84
+    }
+   },
+   "2-stage 50/50, OBF, futility z1<0.5": {
+    "efficacy_bounds": [
+     2.803,
+     1.979
+    ],
+    "stage_costs": [
+     25.86,
+     51.72
+    ],
+    "info_fractions": [
+     0.499,
+     1.0
+    ],
+    "H0": {
+     "reject_rate": 0.0237,
+     "reject_rate_if_futility_ignored": 0.025,
+     "expected_cost": 33.75
+    },
+    "H1 (effect = full-data MDE at 80%)": {
+     "reject_rate": 0.7803,
+     "reject_rate_if_futility_ignored": 0.7965,
+     "expected_cost": 44.64
+    }
+   },
+   "3-stage 20/50/100, OBF, futility z<0": {
+    "efficacy_bounds": [
+     4.431,
+     2.805,
+     1.981
+    ],
+    "stage_costs": [
+     10.31,
+     25.86,
+     51.72
+    ],
+    "info_fractions": [
+     0.2,
+     0.499,
+     1.0
+    ],
+    "H0": {
+     "reject_rate": 0.0214,
+     "reject_rate_if_futility_ignored": 0.0249,
+     "expected_cost": 27.32
+    },
+    "H1 (effect = full-data MDE at 80%)": {
+     "reject_rate": 0.7388,
+     "reject_rate_if_futility_ignored": 0.7957,
+     "expected_cost": 41.83
+    }
+   }
+  }
+ }
+}

@@ -2,7 +2,7 @@
 
 Gate (all must pass, else nothing is requested):
 1. e1/APPROVAL.json exists, written only after the owner's explicit approval of a quoted request, with
-   {"request": "pilot"|"dev"|"val"|"dev_missing", "schema": ..., "max_usd": ..., "windows_sha256": ..., "approved_utc": ..., "statement": ...}
+   {"request": "pilot"|"dev"|"val"|"dev_missing"|"stage1", "schema": ..., "max_usd": ..., "windows_sha256": ..., "approved_utc": ..., "statement": ...}
 2. The SHA-256 of the window file equals the approved one (the exact quoted windows, nothing else).
 3. No window falls in the HOLDOUT split (2024-01-01..2026-11-06).
 4. A fresh free re-quote of the windows still to be fetched is <= max_usd.
@@ -24,7 +24,8 @@ HERE = Path(__file__).resolve().parent
 RAW = Path("/home/user/aurum_data/databento")
 FILES = {"pilot": HERE / "e1_pilot_exact_windows.csv", "dev": HERE / "e1_dev_exact_windows.csv",
          "val": HERE / "e1_val_exact_windows.csv",  # staged design, E1_SPEC v1.2
-         "dev_missing": HERE / "final_missing_pieces.csv"}  # E1 v1.3.1: CME-signal DEV windows minus held pilot data
+         "dev_missing": HERE / "final_missing_pieces.csv",
+         "stage1": HERE / "e1_stage1_pieces.csv"}  # sequential plan stage 1 (E1_SEQUENTIAL_PLAN.md)  # E1 v1.3.1: CME-signal DEV windows minus held pilot data
 
 
 def sha(p: Path) -> str:
