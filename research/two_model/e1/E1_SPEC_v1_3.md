@@ -46,3 +46,16 @@ audits from the 119 already-purchased pilot windows. v1.0–v1.2 remain on recor
 * Staged per v1.2: DEV first (G1/G2); VAL purchased only if DEV passes G1. Prevalence rule: if A1 prevalence in DEV is
   < 5% or > 95%, A1 is reported as uninformative and A2 becomes the test (pre-declared here, not chosen afterwards).
 * Each purchase requires a fresh free quote and explicit owner approval with a hard cap.
+
+## v1.3.1 audit corrections (2026-11-08, pre-outcome; from the final cost & validity gate)
+
+* **Causal clock:** Databento slices requests and orders records by `ts_recv` (receipt time). Event-to-receipt latency
+  is a median 0.17 ms but its 99.9th percentile reaches ~1.0 s. All window membership and the decision cut-off
+  (`< decision`) therefore use **`ts_recv`**, so only records actually available before the decision are used.
+  `ts_event` is retained for bar construction only.
+* Missing-window stitching uses the same `ts_recv` half-open intervals as the requests. No other definition changed.
+* **Two-sided bars:** a 5m bar can qualify as both a long (below VAL, closes inside value) and a short (above VAH,
+  closes inside value) failed auction. The V2 base code keeps the short (sort + drop-duplicates). For E1 these bars are
+  **excluded** as ambiguous (8 of 3,422 DEV CME bars). V2's published results are unchanged.
+* **Analysis unit:** power is reported per signal, per excursion cluster (signals with chain-overlapping windows) and
+  per session. Inference stays day-block (session) bootstrap, as preregistered.

@@ -15,7 +15,12 @@ def _ns(x):
     return pd.to_datetime(x, utc=True).astype("int64") if not np.issubdtype(np.asarray(x).dtype, np.integer) else np.asarray(x)
 
 
-def features(df: pd.DataFrame, level: float, direction: int, start_ns: int, decision_ns: int) -> dict:
+def features(df: pd.DataFrame, level: float, direction: int, start_ns: int, decision_ns: int,
+             clock: str | None = None) -> dict:
+    """v1.3.1 (audit correction, pre-outcome): the causal cut uses `ts_recv` (time the record was available) when
+    present; `ts_event` only as a fallback for synthetic tests without a receive clock."""
+    clock = clock or ("ts_recv" if "ts_recv" in df.columns else "ts_event")
+    df = df.assign(ts_event=df[clock])
     ts = _ns(df["ts_event"])
     w = df[(ts >= start_ns) & (ts < decision_ns)]
     tw = _ns(w["ts_event"])

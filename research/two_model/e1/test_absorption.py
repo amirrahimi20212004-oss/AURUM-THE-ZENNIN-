@@ -56,3 +56,14 @@ def test_uint32_sizes_do_not_wrap():
         df[c] = df[c].astype(np.uint32)
     f = features(df, level=100.0, direction=1, start_ns=0, decision_ns=120 * S)
     assert f["LASTMIN"] == -45 and not f["absorbed"]
+
+
+def test_causal_cut_uses_receive_time():
+    rows = [rec(i, "T", "A", 100.0, 10, 100.0, 10, 100.25, 8) for i in range(6)]
+    late = rec(100, "T", "A", 90.0, 999, 90.0, 1, 90.25, 1)        # event before decision ...
+    late["ts_recv"] = 130 * S                                        # ... but received after it
+    df = pd.DataFrame(rows)
+    df["ts_recv"] = df["ts_event"] + 1000
+    df = pd.concat([df, pd.DataFrame([late])], ignore_index=True)
+    f = features(df, level=100.0, direction=1, start_ns=0, decision_ns=120 * S)
+    assert f["PEN"] == 0.0 and f["n_trades"] == 6
