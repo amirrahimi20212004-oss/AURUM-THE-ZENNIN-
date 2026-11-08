@@ -1,0 +1,12 @@
+{
+ "signals": 3414,
+ "sessions": 603,
+ "exact_windows": 2617,
+ "exact_minutes": 35853.0,
+ "aligned_windows": 1494,
+ "aligned_minutes": 49740.0,
+ "official_quote_aligned_usd": 49.9789,
+ "exact_windows_already_held": 96,
+ "held_minutes": 1290.0,
+ "expected_bill_exact_usd_estimate": 34.73
+}

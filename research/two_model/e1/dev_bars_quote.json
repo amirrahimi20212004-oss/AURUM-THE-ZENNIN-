@@ -1,0 +1,15 @@
+{
+ "request": {
+  "dataset": "GLBX.MDP3",
+  "start": "2017-04-02",
+  "end": "2022-01-01",
+  "symbols": "NQ.c.0",
+  "schema": "ohlcv-1m",
+  "stype_in": "continuous",
+  "stype_out": "instrument_id"
+ },
+ "cost_usd": 5.988567993045,
+ "records": 1640351,
+ "bytes": 91859656,
+ "quoted_utc": "2026-11-08T17:44:35Z"
+}

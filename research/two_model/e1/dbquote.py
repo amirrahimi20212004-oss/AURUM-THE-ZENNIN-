@@ -16,9 +16,13 @@ def call(endpoint: str, method: str = "POST", **params):
     if endpoint not in ALLOWED:
         raise PermissionError(f"refused: {endpoint} is not a free metadata endpoint")
     url = BASE + endpoint
-    for attempt in range(6):
-        r = (_s.post(url, data=params, timeout=60) if method == "POST" else _s.get(url, params=params, timeout=60))
-        if r.status_code == 429:
+    for attempt in range(8):
+        try:
+            r = (_s.post(url, data=params, timeout=60) if method == "POST" else _s.get(url, params=params, timeout=60))
+        except requests.exceptions.RequestException:
+            time.sleep(min(2 ** attempt, 60))
+            continue
+        if r.status_code == 429 or r.status_code >= 500:
             time.sleep(float(r.headers.get("Retry-After", 2 ** attempt)))
             continue
         if r.status_code >= 400:

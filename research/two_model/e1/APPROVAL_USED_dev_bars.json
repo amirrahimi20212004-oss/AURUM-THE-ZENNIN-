@@ -1,0 +1,14 @@
+{
+ "request": {
+  "dataset": "GLBX.MDP3",
+  "start": "2017-04-02",
+  "end": "2022-01-01",
+  "symbols": "NQ.c.0",
+  "schema": "ohlcv-1m",
+  "stype_in": "continuous"
+ },
+ "max_usd": 6.1,
+ "fresh_quote_usd": 5.9886,
+ "approved_utc": "2026-11-08T17:54:23Z",
+ "statement": "Owner approved DEV-period CME NQ 1m bars 2017-04-02..2022-01-01, hard cap $6.10 of promotional credits; owner confirmed portal shows >= $6.10 unexpired credits and a historical monthly limit is set. No VAL/holdout, no order-book windows."
+}
