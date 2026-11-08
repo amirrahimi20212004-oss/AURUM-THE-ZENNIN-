@@ -1,0 +1,45 @@
+{
+ "bounds_alpha_0.025_single_hypothesis": [
+  4.417,
+  2.796,
+  1.975
+ ],
+ "bounds_alpha_0.0125_each_bonferroni": [
+  5.041,
+  3.191,
+  2.254
+ ],
+ "fwer": [
+  {
+   "rho": 0.0,
+   "FWER_bonferroni_no_futility": 0.0248,
+   "FWER_bonferroni_with_futility": 0.0236,
+   "FWER_if_both_tested_at_alpha_025": 0.0498
+  },
+  {
+   "rho": 0.5,
+   "FWER_bonferroni_no_futility": 0.0233,
+   "FWER_bonferroni_with_futility": 0.0219,
+   "FWER_if_both_tested_at_alpha_025": 0.046
+  },
+  {
+   "rho": 0.8,
+   "FWER_bonferroni_no_futility": 0.0198,
+   "FWER_bonferroni_with_futility": 0.0184,
+   "FWER_if_both_tested_at_alpha_025": 0.0392
+  },
+  {
+   "rho": 0.95,
+   "FWER_bonferroni_no_futility": 0.0164,
+   "FWER_bonferroni_with_futility": 0.015,
+   "FWER_if_both_tested_at_alpha_025": 0.0325
+  },
+  {
+   "rho": 1.0,
+   "FWER_bonferroni_no_futility": 0.0125,
+   "FWER_bonferroni_with_futility": 0.0113,
+   "FWER_if_both_tested_at_alpha_025": 0.0254
+  }
+ ],
+ "fallback_rule": "If A1 prevalence (features only, before outcomes) is < 5% or > 95%, A1 is not tested; A2 keeps its alpha = 0.0125 boundaries. The selection depends only on feature data, and dropping a hypothesis cannot raise the Bonferroni bound, so FWER <= 0.025 holds under the global null."
+}
