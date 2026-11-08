@@ -25,3 +25,17 @@ OPTIONS_ORDERFLOW_MECHANISM_RESEARCH.md §5. v1.0 said "first trade ≤ VAL − 
   condition in DEV, the test is reported as **underpowered / uninformative**, not retuned.
 * **Pilot rule:** the pilot computes features and data-validity statistics only. No exit, return or outcome is
   computed or joined.
+
+## v1.2 addendum — credit-minimising staged design (pre-data, 2026-11-08)
+
+Adopted at the owner's request to minimise credit use. No data has been seen, and the gates are unchanged.
+
+* **Requests use exact signal windows** (union per session of [touch-window start, decision)), not 10-minute-aligned
+  blocks. Features are computed only inside each signal's own window, as in v1.1.
+* **Stage 0 — pilot** (outcome-blind; 66 pilot request windows → their exact signal windows). Stop the whole
+  experiment if any of: side-N share > 20% of trades; LSE/Databento 1m close disagreement > 1 tick on > 5% of pilot
+  minutes; absorption prevalence < 5% or > 95% of pilot signals (frozen thresholds; reported as uninformative).
+* **Stage 1 — DEV only.** Run G1 and G2 exactly as preregistered. **If G1 fails, stop: VAL is not purchased**, because
+  G3 cannot rescue a hypothesis that failed G1 (sequential gates).
+* **Stage 2 — VAL**, only if Stage 1 passes G1. G3 is evaluated on VAL as preregistered.
+* Each stage needs its own owner approval of a fresh free quote, with a hard cap.
