@@ -1,0 +1,11 @@
+{
+ "signals": 4959,
+ "signals_by_split": {
+  "DEV": 3416,
+  "VAL": 1543
+ },
+ "sessions": 864,
+ "request_windows": 2171,
+ "request_minutes": 71280.0,
+ "median_signal_window_min": 7.0
+}
