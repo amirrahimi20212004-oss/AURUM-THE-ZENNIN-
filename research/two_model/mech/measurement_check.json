@@ -1,0 +1,15 @@
+{
+ "10s": {
+  "intervals": 47605,
+  "corr_evt_vs_1s_snapshot": 0.701,
+  "corr_evt_vs_signed_trades": 0.624,
+  "corr_1s_vs_signed_trades": 0.495
+ },
+ "60s": {
+  "intervals": 7158,
+  "corr_evt_vs_1s_snapshot": 0.665,
+  "corr_evt_vs_signed_trades": 0.603,
+  "corr_1s_vs_signed_trades": 0.556
+ },
+ "files": 587
+}
