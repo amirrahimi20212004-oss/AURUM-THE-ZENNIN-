@@ -1,0 +1,62 @@
+{
+ "0bps_1MNQ": {
+  "net_edge_usd_per_night": -2.0,
+  "P_pass": 0.355,
+  "expected_nights": 114.0
+ },
+ "0bps_2MNQ": {
+  "net_edge_usd_per_night": -4.0,
+  "P_pass": 0.377,
+  "expected_nights": 29.0
+ },
+ "0bps_3MNQ": {
+  "net_edge_usd_per_night": -6.0,
+  "P_pass": 0.385,
+  "expected_nights": 13.0
+ },
+ "2bps_1MNQ": {
+  "net_edge_usd_per_night": 4.0,
+  "P_pass": 0.494,
+  "expected_nights": 117.0
+ },
+ "2bps_2MNQ": {
+  "net_edge_usd_per_night": 8.0,
+  "P_pass": 0.447,
+  "expected_nights": 29.0
+ },
+ "2bps_3MNQ": {
+  "net_edge_usd_per_night": 12.0,
+  "P_pass": 0.431,
+  "expected_nights": 13.0
+ },
+ "5bps_1MNQ": {
+  "net_edge_usd_per_night": 13.0,
+  "P_pass": 0.689,
+  "expected_nights": 111.0
+ },
+ "5bps_2MNQ": {
+  "net_edge_usd_per_night": 26.0,
+  "P_pass": 0.552,
+  "expected_nights": 29.0
+ },
+ "5bps_3MNQ": {
+  "net_edge_usd_per_night": 39.0,
+  "P_pass": 0.501,
+  "expected_nights": 13.0
+ },
+ "8bps_1MNQ": {
+  "net_edge_usd_per_night": 22.0,
+  "P_pass": 0.828,
+  "expected_nights": 97.0
+ },
+ "8bps_2MNQ": {
+  "net_edge_usd_per_night": 44.0,
+  "P_pass": 0.649,
+  "expected_nights": 28.0
+ },
+ "8bps_3MNQ": {
+  "net_edge_usd_per_night": 66.0,
+  "P_pass": 0.57,
+  "expected_nights": 13.0
+ }
+}

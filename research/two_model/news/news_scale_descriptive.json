@@ -1,0 +1,34 @@
+{
+ "n_sessions": 992,
+ "sd_pct": {
+  "overnight": 0.764,
+  "intraday": 1.022,
+  "close_close": 1.305
+ },
+ "sd_pct_by_year": {
+  "2017": {
+   "overnight": 0.367,
+   "close_close": 0.71
+  },
+  "2018": {
+   "overnight": 0.744,
+   "close_close": 1.401
+  },
+  "2019": {
+   "overnight": 0.675,
+   "close_close": 1.072
+  },
+  "2020": {
+   "overnight": 1.124,
+   "close_close": 1.817
+  },
+  "2021": {
+   "overnight": 0.62,
+   "close_close": 1.119
+  }
+ },
+ "abs_overnight_gap_p99_pct": 2.753,
+ "abs_overnight_gap_max_pct": 5.387,
+ "kurtosis_close_close": 3.53,
+ "note": "unconditional descriptive scale only; no event/strategy conditioning"
+}
