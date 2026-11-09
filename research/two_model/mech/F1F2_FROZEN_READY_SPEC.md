@@ -487,3 +487,49 @@ does, the primary result is flagged and not acted on. Inference remains the prer
   5. an `APPROVAL.json` naming the manifest SHA-256, DEV-only.
 
 **No data has been downloaded and no new market outcome has been computed.**
+
+---
+
+## 13. Freeze addendum — executable implementation (2026-11-09, before any F1/F2 download)
+
+The specification above is frozen together with the following code. These details are fixed now and will not be
+changed using Stage A outcomes.
+
+**Code:**
+* `f1f2.py`: book states, OFI, features, B1, targets, sweeps.
+* `f1f2_final.py`: the primary statistics, cross-fitting, executable rule and negative controls.
+  * It is **locked**: with `provenance="market"` it raises PermissionError unless an owner-approved
+    `FINAL_UNLOCK.json` (scope `f1f2_full_study_primary_analysis`) exists.
+  * That file does not exist.
+* `stage_a.py`: measurement only. It does not import `f1f2_final`; it asserts that its output has no efficacy or
+  P&L keys.
+* `fetch_stage_a.py`: the gated, cap-safe fetch of the 20-session manifest.
+* `test_f1f2.py`: 22 synthetic tests (book reconstruction, OFI, receive/exchange clocks, causal prefix invariance
+  for F1 and F2, gaps/flags/truncation, roll rejection, PC1/PC2 and negative controls, session boundaries/DST,
+  cross-fitting and the clustered SE, null size, execution fills/non-overlap/stress, the Stage A lock, the fetch
+  gate and the sample-size rule).
+
+**Fixed implementation details:**
+* **Trade records** count for TSV and F2 volume whatever their flags. They are book states only if F_LAST is set.
+* **PC2 sample:** QI in the state immediately after each mid change, predicting the direction of the next mid
+  change. At most 20,000 evenly spaced observations per session.
+* **Blinded design-effect estimator:** deff̂ = 1 + 2 Σ_{ℓ=1}^{60} ρ_ỹ(ℓ)·ρ_o(ℓ), using session-averaged
+  autocorrelations of the B1 residuals of ỹ and OFĨ₆₀, computed separately. On synthetic null sessions it gives
+  **4.05** (5 replicates: 4.03–4.07), consistent with the clustered deff of 3.9–4.2.
+* **Sample-size rule:**
+  1. Compute r = deff̂ / 4.05.
+  2. F1 power at N = the frozen τ = 0.75, ρ = 0.03 power curve evaluated at N/r: {20: 0.23, 40: 0.63, 60: 0.91,
+     80: 0.97}, linearly interpolated.
+  3. F2b power = the frozen table, interpolated in the measured events per session (clamped to 50–300).
+  4. N_total = the smallest of {40, 60, 80} with both powers ≥ 0.80; otherwise 80, flagged "not adequate".
+* **Stage A PASS criteria (measurement feasibility), all required:**
+  * ≥ 18 of 20 sessions decode with one instrument, `ts_recv`-sorted, and with records matching the official
+    record count;
+  * the median valid-prediction share is ≥ 0.80;
+  * the unsigned trade-volume share is ≤ 1% in every session used;
+  * PC1 passes (slope > 0, pooled R² ≥ 0.20);
+  * PC2 passes (clustered t > 5);
+  * the book is valid at entry and exit for ≥ 95% of grid points;
+  * F2 averages ≥ 20 valid events per session.
+
+  Otherwise FAIL, reported with the reasons.
