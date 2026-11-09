@@ -1,0 +1,303 @@
+{
+ "sessions_dev_tradeable": 992,
+ "features": {
+  "rv20": {
+   "decision_time": "09:30+0min",
+   "description": "mean RTH realised vol (std of 1m log returns) over prior 20 sessions",
+   "coverage": 1.0,
+   "p10": 0.0002,
+   "median": 0.0004,
+   "p90": 0.0007,
+   "median_by_year": {
+    "2017": 0.0003,
+    "2018": 0.0004,
+    "2019": 0.0004,
+    "2020": 0.0006,
+    "2021": 0.0004
+   },
+   "lag1_autocorr": 0.997
+  },
+  "vol_exp": {
+   "decision_time": "09:30+0min",
+   "description": "prior-session RV / rv20 (volatility expansion)",
+   "coverage": 1.0,
+   "p10": 0.6233,
+   "median": 0.8947,
+   "p90": 1.5276,
+   "median_by_year": {
+    "2017": 0.8601,
+    "2018": 0.9632,
+    "2019": 0.8545,
+    "2020": 0.9095,
+    "2021": 0.9218
+   },
+   "lag1_autocorr": 0.64
+  },
+  "gap": {
+   "decision_time": "09:30+1min",
+   "description": "(today open - prior RTH close) / prior-20 median RTH range; decision 09:31 (open known)",
+   "coverage": 1.0,
+   "p10": -0.6148,
+   "median": 0.1144,
+   "p90": 0.6735,
+   "median_by_year": {
+    "2017": 0.177,
+    "2018": 0.0347,
+    "2019": 0.0922,
+    "2020": 0.1407,
+    "2021": 0.1267
+   },
+   "lag1_autocorr": 0.009
+  },
+  "on_range": {
+   "decision_time": "09:30+0min",
+   "description": "overnight range / prior-20 median RTH range",
+   "coverage": 1.0,
+   "p10": 0.4032,
+   "median": 0.7128,
+   "p90": 1.2824,
+   "median_by_year": {
+    "2017": 0.7129,
+    "2018": 0.6779,
+    "2019": 0.7458,
+    "2020": 0.7459,
+    "2021": 0.6718
+   },
+   "lag1_autocorr": 0.457
+  },
+  "open_vs_va": {
+   "decision_time": "09:30+1min",
+   "description": "(open - prior VAL) / (prior VAH - prior VAL): <0 below value, >1 above; decision 09:31",
+   "coverage": 1.0,
+   "p10": -0.8739,
+   "median": 0.8495,
+   "p90": 2.3704,
+   "median_by_year": {
+    "2017": 1.0222,
+    "2018": 0.7786,
+    "2019": 0.8074,
+    "2020": 0.8285,
+    "2021": 0.8853
+   },
+   "lag1_autocorr": -0.026
+  },
+  "va_width": {
+   "decision_time": "09:30+0min",
+   "description": "prior VA width / prior RTH range (volume concentration of prior day)",
+   "coverage": 1.0,
+   "p10": 0.3624,
+   "median": 0.4789,
+   "p90": 0.6353,
+   "median_by_year": {
+    "2017": 0.4662,
+    "2018": 0.4981,
+    "2019": 0.4753,
+    "2020": 0.4709,
+    "2021": 0.4714
+   },
+   "lag1_autocorr": -0.022
+  },
+  "prev_eff": {
+   "decision_time": "09:30+0min",
+   "description": "prior-session efficiency |close-open| / sum|dC| (trend persistence)",
+   "coverage": 1.0,
+   "p10": 0.0083,
+   "median": 0.0514,
+   "p90": 0.1244,
+   "median_by_year": {
+    "2017": 0.0437,
+    "2018": 0.0529,
+    "2019": 0.0471,
+    "2020": 0.0526,
+    "2021": 0.0552
+   },
+   "lag1_autocorr": -0.078
+  },
+  "fb5": {
+   "decision_time": "09:30+0min",
+   "description": "share of prior 5 sessions with a failed break of their prior-day high/low",
+   "coverage": 1.0,
+   "p10": 0.2,
+   "median": 0.4,
+   "p90": 0.6,
+   "median_by_year": {
+    "2017": 0.4,
+    "2018": 0.4,
+    "2019": 0.4,
+    "2020": 0.4,
+    "2021": 0.4
+   },
+   "lag1_autocorr": 0.751
+  },
+  "dow": {
+   "decision_time": "09:30+0min",
+   "description": "weekday (calendar)",
+   "coverage": 1.0,
+   "p10": 0.0,
+   "median": 2.0,
+   "p90": 4.0,
+   "median_by_year": {
+    "2017": 2.0,
+    "2018": 2.0,
+    "2019": 2.0,
+    "2020": 2.0,
+    "2021": 2.0
+   },
+   "lag1_autocorr": -0.001
+  },
+  "or_width": {
+   "decision_time": "09:30+30min",
+   "description": "opening-range (09:30-10:00) width / prior-20 median RTH range",
+   "coverage": 1.0,
+   "p10": 0.2697,
+   "median": 0.4474,
+   "p90": 0.8169,
+   "median_by_year": {
+    "2017": 0.5011,
+    "2018": 0.442,
+    "2019": 0.4297,
+    "2020": 0.4212,
+    "2021": 0.4669
+   },
+   "lag1_autocorr": 0.383
+  },
+  "or_drive": {
+   "decision_time": "09:30+30min",
+   "description": "(10:00 price - open) / OR width",
+   "coverage": 1.0,
+   "p10": -0.683,
+   "median": 0.0239,
+   "p90": 0.7613,
+   "median_by_year": {
+    "2017": -0.1081,
+    "2018": 0.0539,
+    "2019": 0.0156,
+    "2020": 0.0895,
+    "2021": 0.0651
+   },
+   "lag1_autocorr": -0.06
+  },
+  "relvol30": {
+   "decision_time": "09:30+30min",
+   "description": "volume 09:30-10:00 / median of same window over prior 20 sessions",
+   "coverage": 1.0,
+   "p10": 0.7702,
+   "median": 1.0199,
+   "p90": 1.4556,
+   "median_by_year": {
+    "2017": 1.0107,
+    "2018": 1.0255,
+    "2019": 1.0063,
+    "2020": 1.0413,
+    "2021": 1.021
+   },
+   "lag1_autocorr": 0.56
+  },
+  "eff30": {
+   "decision_time": "09:30+30min",
+   "description": "efficiency ratio over 09:30-10:00",
+   "coverage": 1.0,
+   "p10": 0.0399,
+   "median": 0.1816,
+   "p90": 0.4318,
+   "median_by_year": {
+    "2017": 0.2136,
+    "2018": 0.1711,
+    "2019": 0.1851,
+    "2020": 0.1757,
+    "2021": 0.1781
+   },
+   "lag1_autocorr": -0.009
+  }
+ },
+ "high_correlation_pairs": [
+  [
+   "vol_exp",
+   "on_range",
+   0.524
+  ],
+  [
+   "gap",
+   "open_vs_va",
+   0.791
+  ],
+  [
+   "on_range",
+   "or_width",
+   0.517
+  ],
+  [
+   "or_width",
+   "relvol30",
+   0.68
+  ]
+ ],
+ "feature_vs_hindsight_spearman": {
+  "rv20": {
+   "day_range_rel": -0.182,
+   "day_eff": 0.029,
+   "close_loc": -0.066
+  },
+  "vol_exp": {
+   "day_range_rel": 0.481,
+   "day_eff": 0.062,
+   "close_loc": 0.047
+  },
+  "gap": {
+   "day_range_rel": -0.114,
+   "day_eff": 0.057,
+   "close_loc": 0.047
+  },
+  "on_range": {
+   "day_range_rel": 0.447,
+   "day_eff": 0.046,
+   "close_loc": -0.001
+  },
+  "open_vs_va": {
+   "day_range_rel": -0.201,
+   "day_eff": 0.031,
+   "close_loc": 0.018
+  },
+  "va_width": {
+   "day_range_rel": -0.012,
+   "day_eff": -0.031,
+   "close_loc": 0.003
+  },
+  "prev_eff": {
+   "day_range_rel": 0.001,
+   "day_eff": -0.074,
+   "close_loc": -0.012
+  },
+  "fb5": {
+   "day_range_rel": 0.008,
+   "day_eff": 0.058,
+   "close_loc": 0.027
+  },
+  "or_width": {
+   "day_range_rel": 0.613,
+   "day_eff": 0.089,
+   "close_loc": -0.009
+  },
+  "or_drive": {
+   "day_range_rel": -0.046,
+   "day_eff": 0.16,
+   "close_loc": 0.16
+  },
+  "relvol30": {
+   "day_range_rel": 0.472,
+   "day_eff": -0.012,
+   "close_loc": -0.005
+  },
+  "eff30": {
+   "day_range_rel": 0.14,
+   "day_eff": 0.201,
+   "close_loc": 0.009
+  }
+ },
+ "prefix_invariance": {
+  "sessions_tested": 60,
+  "features": 13,
+  "violations": 0,
+  "examples": []
+ }
+}
