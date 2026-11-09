@@ -377,3 +377,54 @@ def test_sample_size_rule():
     r = SA.sample_size_rule(4.05, 150)
     assert r["recommended_total_sessions"] == 60
     assert SA.sample_size_rule(8.1, 150)["recommended_total_sessions"] == 80
+
+
+# ------------------------------------------------------------------ Stage B pre-purchase execution audit
+def _perturb_after(rec, t_cut, seed=0):
+    """Randomise every book/trade field of records with ts_recv > t_cut (information not yet available)."""
+    r = {k: v.copy() for k, v in rec.items()}
+    m = r["ts_recv"] > t_cut
+    rng = np.random.default_rng(seed)
+    r["bid_px_00"][m] = P(10000.0) + rng.integers(0, 40, m.sum()) * P(0.25)
+    r["ask_px_00"][m] = r["bid_px_00"][m] + P(0.25)
+    r["bid_sz_00"][m] = rng.integers(1, 50, m.sum()); r["ask_sz_00"][m] = rng.integers(1, 50, m.sum())
+    r["size"][m] = rng.integers(1, 50, m.sum())
+    return r
+
+
+def test_entry_fill_never_uses_records_after_order_arrival():
+    rec = gen(21)
+    t0 = F.session_t0(DATE_W)
+    for t in np.random.default_rng(1).choice(F.grid(t0), 15, replace=False):
+        a = F.targets(F.Session.from_records(rec, DATE_W, "synthetic"), np.array([t]))
+        b = F.targets(F.Session.from_records(_perturb_after(rec, t + F.L_NS), DATE_W, "synthetic"), np.array([t]))
+        assert a.ask_entry[0] == b.ask_entry[0] and a.bid_entry[0] == b.bid_entry[0]
+        assert a.entry_state_ts[0] <= t + F.L_NS
+        c = F.targets(F.Session.from_records(_perturb_after(rec, t + 2 * F.L_NS + 60 * NS), DATE_W, "synthetic"), np.array([t]))
+        assert a.bid_exit[0] == c.bid_exit[0] and a.ask_exit[0] == c.ask_exit[0] and a.y_pts[0] == c.y_pts[0]
+
+
+def test_features_never_use_records_at_or_after_decision_time():
+    rec = gen(22)
+    S = F.Session.from_records(rec, DATE_W, "synthetic")
+    for t in np.random.default_rng(2).choice(F.grid(S.t0), 15, replace=False):
+        a = F.features(S, np.array([t]))[PRED_COLS].values
+        b = F.features(F.Session.from_records(_perturb_after(rec, t - 1), DATE_W, "synthetic"), np.array([t]))[PRED_COLS].values
+        assert np.allclose(a, b, equal_nan=True)
+
+
+def test_uniform_receive_clock_offset_is_equivariant():
+    """A session whose ts_recv is uniformly +1 s (Databento 2018 known issue) gives identical features and targets
+    on a grid shifted by +1 s: no look-ahead, only a 1-s wall-clock misalignment."""
+    rec = gen(23)
+    r2 = {k: v.copy() for k, v in rec.items()}; r2["ts_recv"] = r2["ts_recv"] + NS
+    S, S2 = F.Session.from_records(rec, DATE_W, "synthetic"), F.Session.from_records(r2, DATE_W, "synthetic")
+    tg = F.grid(S.t0)[100:2000:97]
+    cols = ["spread_ticks", "ofi60", "ofi10", "qi", "tsv60", "D"]          # raw (unscaled) quantities: exact
+    fa, fb = F.features(S, tg), F.features(S2, tg + NS)
+    assert np.allclose(fa[cols].values, fb[cols].values, equal_nan=True, rtol=1e-9, atol=1e-9)
+    # the vol normaliser samples fixed wall-clock 10-s marks, so the offset session's s60 is up to 1 s staler
+    # (still strictly causal); it differs only slightly
+    assert np.nanmax(np.abs(np.log(fb.s60.values / fa.s60.values))) < 0.2
+    a, b = F.targets(S, tg), F.targets(S2, tg + NS)
+    assert np.allclose(a[["ask_entry", "bid_exit", "y_pts"]].values, b[["ask_entry", "bid_exit", "y_pts"]].values, equal_nan=True)

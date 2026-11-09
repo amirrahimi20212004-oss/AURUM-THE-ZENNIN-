@@ -1,0 +1,22 @@
+{
+ "quoted_utc": "2026-11-09T15:43:25Z",
+ "manifest": "STAGE_B_MANIFEST.csv",
+ "manifest_sha256": "adabb1256614ce5abc70a3ac9674a86d1b955adcbe6e779fdb9fcf205ae1644a",
+ "sessions": 60,
+ "total_usd": 20.9312,
+ "by_block": {
+  "B1": 6.7737,
+  "B2": 7.5093,
+  "B3": 6.6482
+ },
+ "max_session_usd": 0.8683,
+ "records": 156074231,
+ "billable_gb": 12.486,
+ "sessions_in_2018_ts_recv_offset_window": [
+  "2018-07-30",
+  "2018-07-05",
+  "2018-06-12",
+  "2018-05-31",
+  "2018-07-24"
+ ]
+}
