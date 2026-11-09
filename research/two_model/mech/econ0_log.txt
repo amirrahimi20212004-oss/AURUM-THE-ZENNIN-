@@ -1,0 +1,164 @@
+loaded 2017-06-06
+loaded 2017-08-18
+loaded 2017-10-06
+loaded 2018-01-04
+loaded 2018-04-09
+loaded 2018-05-16
+loaded 2018-08-21
+loaded 2019-01-16
+loaded 2019-07-15
+loaded 2019-08-13
+loaded 2019-10-01
+loaded 2019-12-27
+loaded 2020-04-20
+loaded 2020-07-21
+loaded 2020-11-20
+loaded 2020-12-22
+loaded 2021-02-01
+loaded 2021-06-24
+loaded 2021-09-29
+loaded 2021-10-25
+{
+ "n_obs": 42782,
+ "sessions": 20,
+ "clustered_slope": {
+  "beta": -0.000208189651624077,
+  "se": 0.00021829787305485332,
+  "t": -0.9536952820963293,
+  "p": 0.8238926701622036,
+  "G": 20,
+  "partial_rho": -0.00823169440700818,
+  "n": 42782
+ },
+ "rho": -0.00823169440700818,
+ "rho_cr1_one_sided_95": [
+  -0.02315647505842078,
+  0.006693086244404421
+ ],
+ "rho_boot_5_95": [
+  -0.023313826982130754,
+  0.005152636671379374
+ ],
+ "rho_boot_2.5_97.5": [
+  -0.02645526660675949,
+  0.008101248390931489
+ ],
+ "rho_by_year": {
+  "2017": 0.02070344751187819,
+  "2018": -0.04440631170314387,
+  "2019": -0.021818477073271038,
+  "2020": -0.03430615035463176,
+  "2021": 0.006681707368767518
+ },
+ "trading_forward_only": {
+  "base_kappa0.0": {
+   "sessions_traded": 4,
+   "trades": 155,
+   "trades_per_session": 38.75,
+   "net_per_trade": -0.28306451612903255,
+   "net_per_trade_ci95": [
+    -1.1416666666666666,
+    0.3305555555555556
+   ],
+   "net_per_session": -10.968749999999996,
+   "hit_rate": 0.4774193548387097,
+   "by_year": {
+    "2021": {
+     "trades": 155,
+     "net_per_trade": -0.28306451612903255
+    }
+   },
+   "exits_delayed_by_gap": 0
+  },
+  "base_kappa2.0": {
+   "sessions_traded": 4,
+   "trades": 176,
+   "trades_per_session": 44.0,
+   "net_per_trade": -0.4650568181818185,
+   "net_per_trade_ci95": [
+    -0.994736842105263,
+    -0.24506172839506157
+   ],
+   "net_per_session": -20.46249999999999,
+   "hit_rate": 0.4318181818181818,
+   "by_year": {
+    "2021": {
+     "trades": 176,
+     "net_per_trade": -0.4650568181818185
+    }
+   },
+   "exits_delayed_by_gap": 0
+  },
+  "stress_kappa0.0": {
+   "sessions_traded": 4,
+   "trades": 155,
+   "trades_per_session": 38.75,
+   "net_per_trade": -0.7314516129032256,
+   "net_per_trade_ci95": [
+    -1.3976415094339623,
+    -0.1299382716049384
+   ],
+   "net_per_session": -28.343750000000004,
+   "hit_rate": 0.4258064516129032,
+   "by_year": {
+    "2021": {
+     "trades": 155,
+     "net_per_trade": -0.7314516129032256
+    }
+   },
+   "exits_delayed_by_gap": 0
+  },
+  "stress_kappa2.0": {
+   "sessions_traded": 4,
+   "trades": 176,
+   "trades_per_session": 44.0,
+   "net_per_trade": -1.0008522727272726,
+   "net_per_trade_ci95": [
+    -1.4855263157894738,
+    -0.8673913043478262
+   ],
+   "net_per_session": -44.03750000000001,
+   "hit_rate": 0.38636363636363635,
+   "by_year": {
+    "2021": {
+     "trades": 176,
+     "net_per_trade": -1.0008522727272726
+    }
+   },
+   "exits_delayed_by_gap": 0
+  }
+ },
+ "trading_crossfit_sensitivity_base": {
+  "sessions_traded": 20,
+  "trades": 518,
+  "trades_per_session": 25.9,
+  "net_per_trade": -0.822007722007722,
+  "net_per_trade_ci95": [
+   -1.1362928746427112,
+   -0.5071392857142857
+  ],
+  "net_per_session": -21.29,
+  "hit_rate": 0.4343629343629344,
+  "by_year": {
+   "2018": {
+    "trades": 5,
+    "net_per_trade": 4.875
+   },
+   "2019": {
+    "trades": 35,
+    "net_per_trade": -0.9392857142857141
+   },
+   "2020": {
+    "trades": 214,
+    "net_per_trade": -1.0918224299065422
+   },
+   "2021": {
+    "trades": 264,
+    "net_per_trade": -0.6956439393939392
+   }
+  },
+  "exits_delayed_by_gap": 0
+ },
+ "decision": "STOP",
+ "decision_reason": "one-sided 95% upper bound of rho 0.0067 < stress break-even 0.104"
+}
