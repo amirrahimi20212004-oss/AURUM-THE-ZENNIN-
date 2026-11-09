@@ -1,0 +1,171 @@
+{
+ "alpha_one_sided": 0.001282051282051282,
+ "calibration_b_to_partial_rho": {
+  "0.0": -0.0055,
+  "0.01": 0.0064,
+  "0.02": 0.0181,
+  "0.03": 0.0296
+ },
+ "null_size": {
+  "G20_phi0.05": {
+   "rej_0_05": 0.04833333333333333,
+   "rej_0_01": 0.015,
+   "rej_alpha": 0.0016666666666666668,
+   "t_mean": -0.07049372581831775,
+   "t_sd": 1.0731598470175654,
+   "cw_rej_0_05": 0.07166666666666667,
+   "deff_median": 3.8573309722496782,
+   "n_per_session": 2152,
+   "n_eff_per_session": 557.8987168801093
+  },
+  "G20_phi0.3": {
+   "rej_0_05": 0.03166666666666667,
+   "rej_0_01": 0.005,
+   "rej_alpha": 0.0016666666666666668,
+   "t_mean": -0.18939253150743415,
+   "t_sd": 1.0567522606122635,
+   "cw_rej_0_05": 0.065,
+   "deff_median": 4.197763507377481,
+   "n_per_session": 2152,
+   "n_eff_per_session": 512.6539397033457
+  },
+  "G40_phi0.05": {
+   "rej_0_05": 0.021666666666666667,
+   "rej_0_01": 0.005,
+   "rej_alpha": 0.0,
+   "t_mean": -0.27181080517384726,
+   "t_sd": 1.0170202224308043,
+   "cw_rej_0_05": 0.06333333333333334,
+   "deff_median": 3.9637302351739487,
+   "n_per_session": 2152,
+   "n_eff_per_session": 542.9229216719284
+  },
+  "G40_phi0.3": {
+   "rej_0_05": 0.035,
+   "rej_0_01": 0.0,
+   "rej_alpha": 0.0,
+   "t_mean": -0.287589981430965,
+   "t_sd": 1.0512609939387487,
+   "cw_rej_0_05": 0.06666666666666667,
+   "deff_median": 4.235977679162887,
+   "n_per_session": 2152,
+   "n_eff_per_session": 508.02911700546963
+  }
+ },
+ "power": {
+  "rho0.02_tau0.0_G20": 0.12,
+  "rho0.02_tau0.0_G40": 0.30666666666666664,
+  "rho0.02_tau0.0_G60": 0.62,
+  "rho0.02_tau0.0_G80": 0.7533333333333333,
+  "rho0.02_tau0.75_G20": 0.12,
+  "rho0.02_tau0.75_G40": 0.2733333333333333,
+  "rho0.02_tau0.75_G60": 0.5333333333333333,
+  "rho0.02_tau0.75_G80": 0.7466666666666667,
+  "rho0.03_tau0.0_G20": 0.37333333333333335,
+  "rho0.03_tau0.0_G40": 0.8466666666666667,
+  "rho0.03_tau0.0_G60": 0.98,
+  "rho0.03_tau0.0_G80": 1.0,
+  "rho0.03_tau0.75_G20": 0.22666666666666666,
+  "rho0.03_tau0.75_G40": 0.6266666666666667,
+  "rho0.03_tau0.75_G60": 0.9066666666666666,
+  "rho0.03_tau0.75_G80": 0.9733333333333334,
+  "rho0.04_tau0.0_G20": 0.7266666666666667,
+  "rho0.04_tau0.0_G40": 1.0,
+  "rho0.04_tau0.0_G60": 1.0,
+  "rho0.04_tau0.0_G80": 1.0,
+  "rho0.04_tau0.75_G20": 0.44666666666666666,
+  "rho0.04_tau0.75_G40": 0.9,
+  "rho0.04_tau0.75_G60": 1.0,
+  "rho0.04_tau0.75_G80": 1.0,
+  "rho0.06_tau0.0_G20": 0.98,
+  "rho0.06_tau0.0_G40": 1.0,
+  "rho0.06_tau0.0_G60": 1.0,
+  "rho0.06_tau0.0_G80": 1.0,
+  "rho0.06_tau0.75_G20": 0.7866666666666666,
+  "rho0.06_tau0.75_G40": 0.9933333333333333,
+  "rho0.06_tau0.75_G60": 1.0,
+  "rho0.06_tau0.75_G80": 1.0
+ },
+ "trade_translation_G40": {
+  "0.0_base": {
+   "net_per_trade_pts": -0.576,
+   "net_per_trade_sd_across_sims": 1.353,
+   "trades_per_day": 3.7,
+   "net_per_day_pts": -2.13,
+   "net_per_day_sd_across_sims": 4.2,
+   "share_sims_net_per_day_positive": 0.27
+  },
+  "0.0_stress": {
+   "net_per_trade_pts": -1.126,
+   "net_per_trade_sd_across_sims": 1.353,
+   "trades_per_day": 3.7,
+   "net_per_day_pts": -4.16,
+   "net_per_day_sd_across_sims": 4.69,
+   "share_sims_net_per_day_positive": 0.2
+  },
+  "0.02_base": {
+   "net_per_trade_pts": -0.359,
+   "net_per_trade_sd_across_sims": 0.46,
+   "trades_per_day": 12.22,
+   "net_per_day_pts": -3.59,
+   "net_per_day_sd_across_sims": 4.24,
+   "share_sims_net_per_day_positive": 0.17
+  },
+  "0.02_stress": {
+   "net_per_trade_pts": -0.909,
+   "net_per_trade_sd_across_sims": 0.46,
+   "trades_per_day": 12.22,
+   "net_per_day_pts": -10.31,
+   "net_per_day_sd_across_sims": 5.97,
+   "share_sims_net_per_day_positive": 0.03
+  },
+  "0.04_base": {
+   "net_per_trade_pts": -0.05,
+   "net_per_trade_sd_across_sims": 0.202,
+   "trades_per_day": 34.86,
+   "net_per_day_pts": -1.65,
+   "net_per_day_sd_across_sims": 6.83,
+   "share_sims_net_per_day_positive": 0.33
+  },
+  "0.04_stress": {
+   "net_per_trade_pts": -0.6,
+   "net_per_trade_sd_across_sims": 0.202,
+   "trades_per_day": 34.86,
+   "net_per_day_pts": -20.83,
+   "net_per_day_sd_across_sims": 8.39,
+   "share_sims_net_per_day_positive": 0.0
+  },
+  "0.06_base": {
+   "net_per_trade_pts": 0.15,
+   "net_per_trade_sd_across_sims": 0.117,
+   "trades_per_day": 67.07,
+   "net_per_day_pts": 10.12,
+   "net_per_day_sd_across_sims": 7.93,
+   "share_sims_net_per_day_positive": 0.83
+  },
+  "0.06_stress": {
+   "net_per_trade_pts": -0.4,
+   "net_per_trade_sd_across_sims": 0.117,
+   "trades_per_day": 67.07,
+   "net_per_day_pts": -26.77,
+   "net_per_day_sd_across_sims": 8.24,
+   "share_sims_net_per_day_positive": 0.0
+  },
+  "0.09_base": {
+   "net_per_trade_pts": 0.276,
+   "net_per_trade_sd_across_sims": 0.075,
+   "trades_per_day": 117.19,
+   "net_per_day_pts": 32.48,
+   "net_per_day_sd_across_sims": 9.35,
+   "share_sims_net_per_day_positive": 1.0
+  },
+  "0.09_stress": {
+   "net_per_trade_pts": -0.274,
+   "net_per_trade_sd_across_sims": 0.075,
+   "trades_per_day": 117.19,
+   "net_per_day_pts": -31.97,
+   "net_per_day_sd_across_sims": 8.53,
+   "share_sims_net_per_day_positive": 0.0
+  }
+ }
+}

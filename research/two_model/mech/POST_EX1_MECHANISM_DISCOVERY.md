@@ -1,5 +1,7 @@
 # Post-EX1 Mechanism Discovery — failure analysis, mechanism inventory, information-first design (2026-11-09)
 
+**Superseded for F1/F2 by `F1F2_FROZEN_READY_SPEC.md` (the "ρ ≥ 0.06 ⇒ break-even" claim is withdrawn).**
+
 **Status: DESIGN ONLY — no outcome-based experiment has been run; awaiting owner approval.**
 
 This review ran no outcome tests, downloaded nothing billable, and opened no 2022–2023 or 2024–2026 data. Ten
