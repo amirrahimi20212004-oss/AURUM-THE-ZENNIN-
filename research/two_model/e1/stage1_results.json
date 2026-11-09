@@ -1,0 +1,69 @@
+{
+ "frozen_bounds": {
+  "look1": 5.041,
+  "look2": 3.191,
+  "look3": 2.254
+ },
+ "look": 1,
+ "integrity": {
+  "stage1_files_expected": 478,
+  "stage1_files_present": 478,
+  "files_with_recv_outside_request": 0,
+  "files_not_sorted_by_recv": 0,
+  "trades_checked": 3921873,
+  "prebbo_matches_prior_book_share": 1.0,
+  "signal_windows": 681,
+  "windows_with_coverage_gap": 0,
+  "windows_without_trades": 0,
+  "two_sided_excluded": 1
+ },
+ "prevalence": {
+  "A1": 0.055800293685756244,
+  "A2": 0.1027900146842878,
+  "rule": "A1 not tested if prevalence <5% or >95%",
+  "tested": [
+   "A1",
+   "A2"
+  ]
+ },
+ "baseline": {
+  "signals": 681,
+  "sessions": 119,
+  "mean_R_all_signals": -0.13796475770925115,
+  "sequenced_trades": 249,
+  "mean_R_sequenced": -0.17642570281124503
+ },
+ "tests": {
+  "A1": {
+   "tested": true,
+   "n_absorbed": 38,
+   "n_other": 643,
+   "sessions_with_absorbed": 26,
+   "mean_R_absorbed": -0.17505263157894743,
+   "mean_R_other": -0.13577293934681184,
+   "diff": -0.03927969223213559,
+   "se_session_bootstrap": 0.2623228174407832,
+   "z": -0.14973799311606814,
+   "ci95": [
+    -0.4925232984281259,
+    0.5316824141208863
+   ]
+  },
+  "A2": {
+   "tested": true,
+   "n_absorbed": 70,
+   "n_other": 611,
+   "sessions_with_absorbed": 42,
+   "mean_R_absorbed": -0.12302857142857149,
+   "mean_R_other": -0.13967594108019646,
+   "diff": 0.01664736965162497,
+   "se_session_bootstrap": 0.20558502720809643,
+   "z": 0.08097559378570035,
+   "ci95": [
+    -0.3762407844114606,
+    0.43276580778875084
+   ]
+  }
+ },
+ "decision": "CONTINUE (no boundary crossed; max tested z >= 0)"
+}

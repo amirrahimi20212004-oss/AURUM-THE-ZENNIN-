@@ -1,0 +1,16 @@
+{
+ "A1": {
+  "z": -0.15,
+  "conditional_power_current_trend": 0.0019,
+  "conditional_power_design_alternative": 0.565,
+  "projected_stage2_se": 0.166,
+  "projected_stage2_ci_upper_if_estimate_unchanged": 0.286
+ },
+ "A2": {
+  "z": 0.081,
+  "conditional_power_current_trend": 0.0102,
+  "conditional_power_design_alternative": 0.609,
+  "projected_stage2_se": 0.13,
+  "projected_stage2_ci_upper_if_estimate_unchanged": 0.272
+ }
+}
