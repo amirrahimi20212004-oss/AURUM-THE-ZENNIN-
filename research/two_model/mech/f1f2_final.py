@@ -25,6 +25,18 @@ def _check(provenance: str):
         return
     if provenance != "market":
         raise PermissionError(f"unknown provenance {provenance!r}")
+    # E-ECON-0 (owner-authorised exploratory screen on the 20 Stage A sessions only): accepted ONLY when the
+    # runner sets AURUM_ANALYSIS=e_econ_0 AND ECON0_UNLOCK.json names the Stage A manifest SHA-256.
+    import os
+    if os.environ.get("AURUM_ANALYSIS") == "e_econ_0":
+        e0 = HERE / "ECON0_UNLOCK.json"
+        if not e0.exists():
+            raise PermissionError("E-ECON-0 not unlocked")
+        u0 = json.loads(e0.read_text())
+        if u0.get("scope") != "e_econ_0_exploratory" or not u0.get("owner_approved") or \
+                u0.get("manifest_sha256") != "2ab461fb9e2fdded0a12270068df8b55acb5d9803005a483eff539016802a2a2":
+            raise PermissionError("ECON0_UNLOCK.json does not authorise E-ECON-0")
+        return
     if not UNLOCK.exists():
         raise PermissionError("F1/F2 final statistics are locked: no FINAL_UNLOCK.json (Stage A is measurement-only)")
     u = json.loads(UNLOCK.read_text())
