@@ -1,0 +1,15 @@
+feature-shift placebo 50
+feature-shift placebo 100
+feature-shift placebo 150
+feature-shift placebo 200
+U1       n= 596 pts/tr=+1.61 R/tr=+0.027 day=+1.56 p=0.2700 holm=1.000 yrs+=2 pass=False
+U2       n= 614 pts/tr=-1.75 R/tr=-0.102 day=-1.75 p=0.9033 holm=1.000 yrs+=1 pass=False
+U3       n= 864 pts/tr=-2.68 R/tr=-0.068 day=-3.77 p=0.9761 holm=1.000 yrs+=1 pass=False
+U4       n= 378 pts/tr=-1.43 R/tr=+0.030 day=-0.88 p=0.6927 holm=1.000 yrs+=0 pass=False
+H1       n= 286 pts/tr=+2.98 R/tr=+0.034 day=+1.39 p=0.1032 holm=1.000 yrs+=2 pass=False
+H2       n= 225 pts/tr=-0.71 R/tr=-0.121 day=-0.26 p=0.5648 holm=1.000 yrs+=1 pass=False
+H3       n= 231 pts/tr=-6.18 R/tr=-0.187 day=-2.32 p=0.9889 holm=1.000 yrs+=0 pass=False
+H4       n= 214 pts/tr=+2.26 R/tr=+0.112 day=+0.79 p=0.2588 holm=1.000 yrs+=2 pass=False
+P-CELL   n= 313 pts/tr=-3.01 R/tr=-0.039 day=-1.54 p=0.8897 holm=1.000 yrs+=0 pass=False
+P-RIDGE  n= 534 pts/tr=+0.35 R/tr=+0.002 day=+0.31 p=0.4380 holm=1.000 yrs+=1 pass=False
+{"verdict": "STOP", "survivor": null, "passed": []}
