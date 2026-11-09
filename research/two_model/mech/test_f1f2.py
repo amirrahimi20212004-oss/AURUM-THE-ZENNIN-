@@ -428,3 +428,50 @@ def test_uniform_receive_clock_offset_is_equivariant():
     assert np.nanmax(np.abs(np.log(fb.s60.values / fa.s60.values))) < 0.2
     a, b = F.targets(S, tg), F.targets(S2, tg + NS)
     assert np.allclose(a[["ask_entry", "bid_exit", "y_pts"]].values, b[["ask_entry", "bid_exit", "y_pts"]].values, equal_nan=True)
+
+
+# ------------------------------------------------------------------ Amendment 2: causal executable evaluation
+import f1f2_amend2 as A2  # noqa: E402
+
+
+def test_amend2_forward_only_never_uses_later_sessions():
+    rng = np.random.default_rng(5)
+    sess = [dict(X=np.column_stack([np.ones(50), rng.normal(size=50)]), y=rng.normal(size=50), s60=np.ones(50)) for _ in range(20)]
+    a = A2.forward_forecasts(sess, "synthetic")
+    sess2 = [dict(s) for s in sess]; sess2[18] = dict(sess[18], y=sess[18]["y"] + 50)
+    b = A2.forward_forecasts(sess2, "synthetic")
+    assert all(np.isnan(a[i]).all() for i in range(A2.MIN_TRAIN))
+    assert np.allclose(a[17], b[17]) and np.allclose(a[18], b[18]) and not np.allclose(a[19], b[19])
+
+
+def test_amend2_eligibility_ignores_future_gaps_and_exits_after_gap():
+    rec = gen(31)
+    t0 = F.session_t0(DATE_W)
+    t = t0 + 12000 * NS
+    gap_a, gap_b = t + 30 * NS, t + 120 * NS                          # gap occurs AFTER the decision
+    keep = (rec["ts_recv"] < gap_a) | (rec["ts_recv"] >= gap_b)
+    S = F.Session.from_records({k: v[keep] for k, v in rec.items()}, DATE_W, "synthetic")
+    S0 = F.Session.from_records(rec, DATE_W, "synthetic")
+    assert A2.causal_eligible(S, np.array([t]))[0] == A2.causal_eligible(S0, np.array([t]))[0] == True  # noqa: E712
+    assert not F.features(S, np.array([t])).valid[0]                  # the frozen filter would have dropped it
+    tr = A2.execute_causal(S, np.array([t]), np.array([50.0]), np.array([0.5]), "synthetic")
+    assert len(tr) == 1 and tr[0]["exit_delayed"]
+
+
+def test_amend2_stale_or_invalid_book_handling():
+    t0 = F.session_t0(DATE_W)
+    t = t0 + 5000 * NS
+    rows = [(t0 + 4000 * NS + k * NS, "A", "N", 0, F.F_LAST, 100.0, 100.25, 3, 3) for k in range(0, 995)]
+    rows += [(t - 1 * NS, "A", "N", 0, F.F_LAST, 100.0, 100.25, 3, 3), (t + 100_000_000, "C", "N", 0, F.F_LAST, 100.25, 100.25, 3, 3)]
+    rows += [(t + 70 * NS, "A", "N", 0, F.F_LAST, 101.0, 101.25, 3, 3)]
+    S = F.Session.from_records(mk(rows), DATE_W, "synthetic")
+    assert A2.causal_eligible(S, np.array([t]))[0]
+    assert A2.execute_causal(S, np.array([t]), np.array([5.0]), np.array([0.5]), "synthetic") == []   # locked book at arrival
+    rows2 = [(t0 + 4000 * NS + k * NS, "A", "N", 0, F.F_LAST, 100.0, 100.25, 3, 3) for k in range(0, 990)]
+    S2 = F.Session.from_records(mk(rows2), DATE_W, "synthetic")
+    assert not A2.causal_eligible(S2, np.array([t]))[0]               # last state 11 s old: stale
+
+
+def test_amend2_locked_for_market_data():
+    with pytest.raises(PermissionError):
+        A2.forward_forecasts([], "market")
