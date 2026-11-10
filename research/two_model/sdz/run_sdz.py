@@ -15,6 +15,12 @@ import sdz
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
+import os
+if os.environ.get("SDZ_LOOSE_POSTHOC"):
+    # POST-HOC sensitivity (chosen AFTER seeing the primary run's small counts; disclosed in SDZ_RESULTS.md):
+    # looser displacement and width filters. Everything else identical. Not a replacement for the primary.
+    sdz.DISP_K, sdz.WMAX = 1.0, 1.5
+    OUT = HERE / "out_loose_posthoc"
 sys.path.insert(0, str(HERE.parent / "src"))
 SEED, B = 7, 2000
 
