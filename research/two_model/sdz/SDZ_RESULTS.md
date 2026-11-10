@@ -10,8 +10,9 @@
 **Status: EXPLORATORY.**
 * Data: DEV 2017-04 → 2021-12 only, already explored by earlier Aurum studies. Nothing here validates an edge.
 * $0 spend. No VAL (2022–2023) or holdout (2024–2026) data touched.
-* The three TradingView screenshots named in the brief were not in the conversation. The pattern is reproduced from
-  the written description only, so it may differ from what the screenshots show.
+* The three TradingView screenshots named in the brief arrived only after these results. They show an overnight,
+  multi-day version of the pattern that this study did not test (§8). The verdict covers the regular-hours version
+  tested here, not the screenshot pattern.
 
 ## 1. Bottom line
 
@@ -408,8 +409,8 @@ tested). Neither has a CI excluding zero on its primary endpoints, so neither co
 
 ## 5. Limitations
 
-* **The screenshots were absent.** The zone and the sequence are one reasonable objective reading of the written
-  brief. A different zone definition (for example consolidation-base zones or multi-candle origins) could behave
+* **The screenshots arrived after the results** and show a version this study did not test (§8). The zone and the
+  sequence here are one reasonable objective reading of the written brief. A different zone definition (for example consolidation-base zones or multi-candle origins) could behave
   differently. Only one was tested, as the brief required.
 * **Already-explored data.** DEV 2017–2021 has been used by many Aurum studies, so even a positive result here would
   only have justified validation.
@@ -461,3 +462,54 @@ Each of `out/` (frozen) and `out_loose_posthoc/` (post-hoc) holds the following.
 | `chart_q1_by_rebound.png` | Same-session failure by rebound class |
 | `chart_continuation_paths.png` | Mean path after the break vs matched random entries and swing levels, with a session-clustered band |
 | `chart_examples.png` | First chronological example of each outcome, chosen by rule |
+
+## 8. Addendum: the reference screenshots (received after the results)
+
+The three screenshots arrived after this report was written. They are saved in `reference_screenshots/`.
+
+**Context**
+* TradingView, "US 100 Cash CFD" (a 23-hour index CFD), 15-min chart.
+* Prices of about 29,000–29,800 put the example in late 2026, inside Aurum's locked 2024–2026 holdout. It was not
+  looked up in any data and plays no part in any test.
+* All levels below are approximate readings from phone screenshots. The chart's time zone is not shown; the gaps in
+  the time axis suggest UK time.
+
+**What the screenshots show**
+1. **Zone:** a hand-drawn demand zone ("15 minute orders lying here") at about 29,355–29,415, at the base of a sharp
+   rally from about 29,350 to 29,700. It was drawn about a day and a half before price came back.
+2. **Touch (A):** price fell back into the zone overnight and wicked about 20 points below it.
+3. **Rebound (B):** a rally of about 200–250 points within a few hours, still overnight.
+4. **Return (C):** a drift lower for most of the next day with lower highs (the drawn yellow trendline), under an
+   indicator-drawn supply zone.
+5. **Break (D):** the first push below the zone (a wick to about 29,260) failed, and price rallied back to about
+   29,520, above the zone. After a second decline came a drop of about 450–500 points in one or two 15-min bars,
+   which appears to have been after the 16:00 ET cash close. The fall continued into the next day.
+
+**How it differs from what was tested**
+
+| Feature | Screenshots | SDZ as tested |
+|---|---|---|
+| Trading hours | 23-hour; touch, rebound and final drop outside regular hours | 09:30–16:00 ET only; overnight bars not used |
+| Zone age at the touch | About 1.5 days | At most to the end of the session after creation |
+| Wick through the zone | Zone still treated as valid | A carried zone dies on any overnight trade beyond its far edge |
+| Zone construction | Drawn by hand around a multi-candle base | One origin candle, wick to wick, width ≤ 1 ATR (≤ 1.5 post-hoc) |
+| Timescale, touch to payoff | About a day | Rebound to break: median 79–128 minutes, same session |
+| Breaks | First break failed; the second ran | First 5-min close beyond the zone; one trade per zone |
+
+**Consequences**
+* SDZ could not have detected this example even in principle:
+  * the zone would have expired;
+  * the overnight wick would have invalidated it;
+  * the touch and rebound fall outside the bars it uses.
+* **The NO INCREMENTAL EDGE verdict covers the regular-hours, same-session version tested here. It does not cover
+  the overnight, multi-day pattern in the screenshots.**
+* On the example's own path, a T1-style trade would probably have been stopped out on the first break before the
+  large drop: its stop sits just above the zone, and price returned to about 29,520.
+* A drop of about 450 points in one or two 15-min bars, just after the cash close, has the size of a reaction to
+  scheduled news such as earnings. A single example cannot separate the pattern from the news.
+
+**Feasibility of a faithful test**
+* The held DEV Databento file has full Globex 1-min bars: 2017-04-02 18:00 ET to 2021-12-31 16:59 ET, 1.64 million
+  bars.
+* An overnight, multi-day version can therefore be tested on DEV at $0 without touching VAL or the holdout.
+* It has not been run. That decision is left to review.
