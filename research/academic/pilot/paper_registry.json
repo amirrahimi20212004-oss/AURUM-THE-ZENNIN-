@@ -1,0 +1,1814 @@
+{
+ "works": [
+  {
+   "work_id": "W01",
+   "title": "Market intraday momentum",
+   "first_author": "Gao",
+   "journal_doi": "10.1016/j.jfineco.2018.05.009",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.2440866",
+     "title": "Market Intraday Momentum",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2014,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Gao",
+      "Han",
+      "Li",
+      "Zhou"
+     ]
+    },
+    {
+     "doi": "10.1016/j.jfineco.2018.05.009",
+     "title": "Market intraday momentum",
+     "type": "journal-article",
+     "venue": "Journal of Financial Economics",
+     "year": 2018,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [
+      "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "https://www.elsevier.com/legal/tdmrep-license",
+      "https://doi.org/10.15223/policy-017",
+      "https://doi.org/10.15223/policy-037",
+      "https://doi.org/10.15223/policy-012",
+      "https://doi.org/10.15223/policy-029",
+      "https://doi.org/10.15223/policy-004"
+     ],
+     "authors": [
+      "Gao",
+      "Han",
+      "Zhengzi Li",
+      "Zhou"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.2440866"
+   ]
+  },
+  {
+   "work_id": "W02",
+   "title": "Hedging demand and market intraday momentum",
+   "first_author": "Baltussen",
+   "journal_doi": "10.1016/j.jfineco.2021.04.029",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.3760365",
+     "title": "Hedging Demand and Market Intraday Momentum",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2021,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Baltussen",
+      "Da",
+      "Lammers",
+      "Martens"
+     ]
+    },
+    {
+     "doi": "10.1016/j.jfineco.2021.04.029",
+     "title": "Hedging demand and market intraday momentum",
+     "type": "journal-article",
+     "venue": "Journal of Financial Economics",
+     "year": 2021,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [
+      "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "https://www.elsevier.com/legal/tdmrep-license",
+      "https://doi.org/10.15223/policy-017",
+      "https://doi.org/10.15223/policy-037",
+      "https://doi.org/10.15223/policy-012",
+      "https://doi.org/10.15223/policy-029",
+      "https://doi.org/10.15223/policy-004"
+     ],
+     "authors": [
+      "Baltussen",
+      "Da",
+      "Lammers",
+      "Martens"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.3760365"
+   ]
+  },
+  {
+   "work_id": "W03",
+   "title": "Intraday momentum in FX markets",
+   "first_author": "Elaut",
+   "journal_doi": "10.1016/j.finmar.2016.09.002",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.2694985",
+     "title": "Intraday Momentum in FX Markets: Disentangling Informed Trading from Liquidity Provision",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2015,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Elaut",
+      "Fr\u00f6mmel",
+      "Lampaert"
+     ]
+    },
+    {
+     "doi": "10.1016/j.finmar.2016.09.002",
+     "title": "Intraday momentum in FX markets: Disentangling informed trading from liquidity provision",
+     "type": "journal-article",
+     "venue": "Journal of Financial Markets",
+     "year": 2018,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [
+      "https://www.elsevier.com/tdm/userlicense/1.0/"
+     ],
+     "authors": [
+      "Elaut",
+      "Fr\u00f6mmel",
+      "Lampaert"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.2694985"
+   ]
+  },
+  {
+   "work_id": "W04",
+   "title": "Time series momentum",
+   "first_author": "Moskowitz",
+   "journal_doi": "10.1016/j.jfineco.2011.11.003",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.5933974",
+     "title": "Nonlinear Time Series Momentum",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2025,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Moskowitz",
+      "Sabbatucci",
+      "Tamoni",
+      "Uhl"
+     ]
+    },
+    {
+     "doi": "10.2139/ssrn.2089463",
+     "title": "Time Series Momentum",
+     "type": "journal-article",
+     "venue": "SSRN Electronic Journal",
+     "year": 2011,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Moskowitz",
+      "Ooi",
+      "Pedersen"
+     ]
+    },
+    {
+     "doi": "10.1016/j.jfineco.2011.11.003",
+     "title": "Time series momentum",
+     "type": "journal-article",
+     "venue": "Journal of Financial Economics",
+     "year": 2012,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [
+      "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "http://creativecommons.org/licenses/by-nc-nd/3.0/"
+     ],
+     "authors": [
+      "Moskowitz",
+      "Ooi",
+      "Pedersen"
+     ]
+    }
+   ],
+   "arxiv": [
+    {
+     "arxiv_id": "1702.07374v1",
+     "title": "Time series momentum and contrarian effects in the Chinese stock market",
+     "published": "2017-02-07T08:01:39Z",
+     "updated": "2017-02-07T08:01:39Z",
+     "pdf": [
+      "https://arxiv.org/pdf/1702.07374v1"
+     ]
+    },
+    {
+     "arxiv_id": "1904.04912v3",
+     "title": "Enhancing Time Series Momentum Strategies Using Deep Neural Networks",
+     "published": "2019-04-09T21:06:55Z",
+     "updated": "2020-09-27T14:23:03Z",
+     "pdf": [
+      "https://arxiv.org/pdf/1904.04912v3"
+     ]
+    }
+   ],
+   "open_texts": [
+    {
+     "kind": "arXiv",
+     "arxiv_id": "1702.07374v1",
+     "file": "W04_arxiv_1702.07374v1.pdf",
+     "sha256": "6fe8d5145669fddef4cb32b17d7d9c7a3cce4c449212f0b63550d99f7ffd906a",
+     "bytes": 139355,
+     "text_chars": 78239,
+     "source_url": "https://export.arxiv.org/pdf/1702.07374v1"
+    },
+    {
+     "kind": "arXiv",
+     "arxiv_id": "1904.04912v3",
+     "file": "W04_arxiv_1904.04912v3.pdf",
+     "sha256": "116ee831386fd64f2205f4a10909ba981977f333154727b9ab3d05cf067021e3",
+     "bytes": 6270727,
+     "text_chars": 93775,
+     "source_url": "https://export.arxiv.org/pdf/1904.04912v3"
+    }
+   ],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "arxiv:1702.07374v1",
+    "arxiv:1904.04912v3"
+   ]
+  },
+  {
+   "work_id": "W05",
+   "title": "A century of evidence on trend-following investing",
+   "first_author": "Hurst",
+   "journal_doi": "10.3905/jpm.2017.44.1.015",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.2993026",
+     "title": "A Century of Evidence on Trend-Following Investing",
+     "type": "journal-article",
+     "venue": "SSRN Electronic Journal",
+     "year": 2017,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Hurst",
+      "Ooi",
+      "Pedersen"
+     ]
+    },
+    {
+     "doi": "10.3905/jpm.2017.44.1.015",
+     "title": "A Century of Evidence on Trend-Following Investing",
+     "type": "journal-article",
+     "venue": "The Journal of Portfolio Management",
+     "year": 2017,
+     "publisher": "With Intelligence LLC",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Hurst",
+      "Ooi",
+      "Pedersen"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": []
+  },
+  {
+   "work_id": "W06",
+   "title": "Simple technical trading rules and the stochastic properties of stock returns",
+   "first_author": "Brock",
+   "journal_doi": "10.1111/j.1540-6261.1992.tb04681.x",
+   "versions": [
+    {
+     "doi": "10.1111/j.1540-6261.1992.tb04681.x",
+     "title": "Simple Technical Trading Rules and the Stochastic Properties of Stock Returns",
+     "type": "journal-article",
+     "venue": "The Journal of Finance",
+     "year": 1992,
+     "publisher": "Wiley",
+     "has_abstract": true,
+     "licenses": [
+      "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+     ],
+     "authors": [
+      "BROCK",
+      "LAKONISHOK",
+      "LeBARON"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.1111/j.1540-6261.1992.tb04681.x"
+   ]
+  },
+  {
+   "work_id": "W07",
+   "title": "Foundations of technical analysis",
+   "first_author": "Lo",
+   "journal_doi": "10.1111/0022-1082.00265",
+   "versions": [
+    {
+     "doi": "10.3386/w7613",
+     "title": "Foundations of Technical Analysis: Computational Algorithms, Statistical Inference, and Empirical Implementation",
+     "type": "report",
+     "venue": "",
+     "year": 2000,
+     "publisher": "National Bureau of Economic Research",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Lo",
+      "Mamaysky",
+      "Wang"
+     ]
+    },
+    {
+     "doi": "10.1016/b978-075065516-3.50004-2",
+     "title": "Foundations of technical analysis: computational algorithms, statistical inference and empirical implementation",
+     "type": "book-chapter",
+     "venue": "Advanced Trading Rules",
+     "year": 2002,
+     "publisher": "Elsevier",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "LO",
+      "MAMAYSKY",
+      "WANG"
+     ]
+    },
+    {
+     "doi": "10.1111/0022-1082.00265",
+     "title": "Foundations of Technical Analysis: Computational Algorithms, Statistical Inference, and Empirical Implementation",
+     "type": "journal-article",
+     "venue": "The Journal of Finance",
+     "year": 2000,
+     "publisher": "Wiley",
+     "has_abstract": true,
+     "licenses": [
+      "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+     ],
+     "authors": [
+      "Lo",
+      "Mamaysky",
+      "Wang"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [
+    {
+     "kind": "NBER working paper",
+     "doi": "10.3386/w7613",
+     "file": "W07_nber_w7613.pdf",
+     "sha256": "9d77565a9eecebc63075dd445062e85e7e215ecbbdbd1cbb34a8553d8cb8d3f2",
+     "bytes": 679336,
+     "text_chars": 155569,
+     "source_url": "https://www.nber.org/system/files/working_papers/w7613/w7613.pdf"
+    }
+   ],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.1111/0022-1082.00265"
+   ]
+  },
+  {
+   "work_id": "W08",
+   "title": "The pre-FOMC announcement drift",
+   "first_author": "Lucca",
+   "journal_doi": "10.1111/jofi.12196",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.2024459",
+     "title": "The Pre-FOMC Announcement Drift",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2012,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Moench",
+      "Lucca"
+     ]
+    },
+    {
+     "doi": "10.2139/ssrn.1923197",
+     "title": "The Pre-FOMC Announcement Drift",
+     "type": "journal-article",
+     "venue": "SSRN Electronic Journal",
+     "year": 2012,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Lucca",
+      "Moench"
+     ]
+    },
+    {
+     "doi": "10.1111/jofi.12196",
+     "title": "The Pre\u2010FOMC Announcement Drift",
+     "type": "journal-article",
+     "venue": "The Journal of Finance",
+     "year": 2015,
+     "publisher": "Wiley",
+     "has_abstract": true,
+     "licenses": [
+      "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+     ],
+     "authors": [
+      "LUCCA",
+      "MOENCH"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.2024459",
+    "crossref:10.1111/jofi.12196"
+   ]
+  },
+  {
+   "work_id": "W09",
+   "title": "How much do investors care about macroeconomic risk? Evidence from scheduled economic announcements",
+   "first_author": "Savor",
+   "journal_doi": "10.1017/s002210901300015x",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.1441229",
+     "title": "How Much Do Investors Care About Macroeconomic Risk? Evidence from Scheduled Economic Announcements",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2009,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Savor",
+      "Wilson"
+     ]
+    },
+    {
+     "doi": "10.2139/ssrn.1312091",
+     "title": "How Much Do Investors Care About Macroeconomic Risk? Evidence from Scheduled Economic Announcements",
+     "type": "journal-article",
+     "venue": "SSRN Electronic Journal",
+     "year": 2011,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Savor",
+      "Wilson"
+     ]
+    },
+    {
+     "doi": "10.2139/ssrn.1364265",
+     "title": "How Much Do Investors Care About Macroeconomic Risk? Evidence from Scheduled Economic Announcements",
+     "type": "journal-article",
+     "venue": "SSRN Electronic Journal",
+     "year": 2009,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Savor",
+      "Wilson"
+     ]
+    },
+    {
+     "doi": "10.1017/s002210901300015x",
+     "title": "How Much Do Investors Care About Macroeconomic Risk? Evidence from Scheduled Economic Announcements",
+     "type": "journal-article",
+     "venue": "Journal of Financial and Quantitative Analysis",
+     "year": 2013,
+     "publisher": "Cambridge University Press (CUP)",
+     "has_abstract": true,
+     "licenses": [
+      "https://www.cambridge.org/core/terms"
+     ],
+     "authors": [
+      "Savor",
+      "Wilson"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.1441229",
+    "crossref:10.1017/s002210901300015x"
+   ]
+  },
+  {
+   "work_id": "W10",
+   "title": "Can information be locked up? Informed trading ahead of macro-news announcements",
+   "first_author": "Bernile",
+   "journal_doi": "10.1016/j.jfineco.2015.09.012",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.2436272",
+     "title": "Can Information Be Locked-Up? Informed Trading Ahead of Macro-News Announcements",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2014,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Bernile",
+      "Hu",
+      "Tang"
+     ]
+    },
+    {
+     "doi": "10.1016/j.jfineco.2015.09.012",
+     "title": "Can information be locked up? Informed trading ahead of macro-news announcements",
+     "type": "journal-article",
+     "venue": "Journal of Financial Economics",
+     "year": 2016,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [
+      "https://www.elsevier.com/tdm/userlicense/1.0/"
+     ],
+     "authors": [
+      "Bernile",
+      "Hu",
+      "Tang"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.2436272"
+   ]
+  },
+  {
+   "work_id": "W11",
+   "title": "Risk preferences and the macroeconomic announcement premium",
+   "first_author": "Ai",
+   "journal_doi": "10.3982/ecta14607",
+   "versions": [
+    {
+     "doi": "10.3982/ecta14607",
+     "title": "Risk Preferences and the Macroeconomic Announcement Premium",
+     "type": "journal-article",
+     "venue": "Econometrica",
+     "year": 2018,
+     "publisher": "The Econometric Society",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Ai",
+      "Bansal"
+     ]
+    },
+    {
+     "doi": "10.3386/w22527",
+     "title": "Risk Preferences and The Macro Announcement Premium",
+     "type": "report",
+     "venue": "",
+     "year": 2016,
+     "publisher": "National Bureau of Economic Research",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Ai",
+      "Bansal"
+     ]
+    },
+    {
+     "doi": "10.2139/ssrn.2843924",
+     "title": "Risk Preferences and the Macro Announcement Premium",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2016,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Ai",
+      "Bansal"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [
+    {
+     "kind": "NBER working paper",
+     "doi": "10.3386/w22527",
+     "file": "W11_nber_w22527.pdf",
+     "sha256": "52b9336eca76d8dd9b871ebf7a24cdedbe40f52bcdbd2130d3bf5fb335852603",
+     "bytes": 597281,
+     "text_chars": 189846,
+     "source_url": "https://www.nber.org/system/files/working_papers/w22527/w22527.pdf"
+    }
+   ],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.2843924"
+   ]
+  },
+  {
+   "work_id": "W12",
+   "title": "Monetary policy communication, policy slope, and the stock market",
+   "first_author": "Neuhierl",
+   "journal_doi": "10.1016/j.jmoneco.2019.08.005",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.2748290",
+     "title": "Monetary Policy Communication, Policy Slope, and the Stock Market",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2016,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Neuhierl",
+      "Weber"
+     ]
+    },
+    {
+     "doi": "10.1016/j.jmoneco.2019.08.005",
+     "title": "Monetary policy communication, policy slope, and the stock market",
+     "type": "journal-article",
+     "venue": "Journal of Monetary Economics",
+     "year": 2019,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [
+      "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "https://www.elsevier.com/legal/tdmrep-license",
+      "https://doi.org/10.15223/policy-017",
+      "https://doi.org/10.15223/policy-037",
+      "https://doi.org/10.15223/policy-012",
+      "https://doi.org/10.15223/policy-029",
+      "https://doi.org/10.15223/policy-004"
+     ],
+     "authors": [
+      "Neuhierl",
+      "Weber"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.2748290"
+   ]
+  },
+  {
+   "work_id": "W13",
+   "title": "A tug of war: overnight versus intraday expected returns",
+   "first_author": "Lou",
+   "journal_doi": "10.1016/j.jfineco.2019.03.011",
+   "versions": [
+    {
+     "doi": "10.1016/j.jfineco.2019.03.011",
+     "title": "A tug of war: Overnight versus intraday expected returns",
+     "type": "journal-article",
+     "venue": "Journal of Financial Economics",
+     "year": 2019,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [
+      "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "https://www.elsevier.com/legal/tdmrep-license"
+     ],
+     "authors": [
+      "Lou",
+      "Polk",
+      "Skouras"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": []
+  },
+  {
+   "work_id": "W14",
+   "title": "Asset pricing: a tale of night and day",
+   "first_author": "Hendershott",
+   "journal_doi": "10.1016/j.jfineco.2020.06.006",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.3117663",
+     "title": "Asset Pricing: A Tale of Night and Day",
+     "type": "journal-article",
+     "venue": "SSRN Electronic Journal",
+     "year": 2018,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Hendershott",
+      "Livdan",
+      "RRsch"
+     ]
+    },
+    {
+     "doi": "10.1016/j.jfineco.2020.06.006",
+     "title": "Asset pricing: A tale of night and day",
+     "type": "journal-article",
+     "venue": "Journal of Financial Economics",
+     "year": 2020,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [
+      "https://www.elsevier.com/tdm/userlicense/1.0/",
+      "https://www.elsevier.com/legal/tdmrep-license"
+     ],
+     "authors": [
+      "Hendershott",
+      "Livdan",
+      "R\u00f6sch"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": []
+  },
+  {
+   "work_id": "W15",
+   "title": "Return differences between trading and non-trading hours: like night and day",
+   "first_author": "Cliff",
+   "journal_doi": "10.2139/ssrn.1004081",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.1004081",
+     "title": "Return Differences between Trading and Non-Trading Hours: Like Night and Day",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2008,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Cooper",
+      "Cliff",
+      "Gulen"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.1004081"
+   ]
+  },
+  {
+   "work_id": "W16",
+   "title": "The overnight drift",
+   "first_author": "Boyarchenko",
+   "journal_doi": "10.1093/rfs/hhad020",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.3546173",
+     "title": "The Overnight Drift",
+     "type": "journal-article",
+     "venue": "SSRN Electronic Journal",
+     "year": 2020,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Boyarchenko",
+      "Larsen",
+      "Whelan"
+     ]
+    },
+    {
+     "doi": "10.1093/rfs/hhad020",
+     "title": "The Overnight Drift",
+     "type": "journal-article",
+     "venue": "The Review of Financial Studies",
+     "year": 2023,
+     "publisher": "Oxford University Press (OUP)",
+     "has_abstract": true,
+     "licenses": [
+      "https://academic.oup.com/pages/standard-publication-reuse-rights"
+     ],
+     "authors": [
+      "Boyarchenko",
+      "Larsen",
+      "Whelan"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.1093/rfs/hhad020"
+   ]
+  },
+  {
+   "work_id": "W17",
+   "title": "Dash for cash: monthly market impact of institutional liquidity needs",
+   "first_author": "Etula",
+   "journal_doi": "10.1093/rfs/hhz054",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.2528692",
+     "title": "Dash for Cash: Monthly Market Impact of Institutional Liquidity Needs",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2014,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Etula",
+      "Rinne",
+      "Suominen",
+      "Vaittinen"
+     ]
+    },
+    {
+     "doi": "10.2139/ssrn.3340581",
+     "title": "(Presentation Slides) Dash for Cash: Monthly Market Impact of Institutional Liquidity Needs",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2019,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Etula",
+      "Rinne",
+      "Suominen",
+      "Vaittinen"
+     ]
+    },
+    {
+     "doi": "10.1093/rfs/hhz054",
+     "title": "Dash for Cash: Monthly Market Impact of Institutional Liquidity Needs",
+     "type": "journal-article",
+     "venue": "The Review of Financial Studies",
+     "year": 2019,
+     "publisher": "Oxford University Press (OUP)",
+     "has_abstract": true,
+     "licenses": [
+      "http://creativecommons.org/licenses/by/4.0/"
+     ],
+     "authors": [
+      "Etula",
+      "Rinne",
+      "Suominen",
+      "Vaittinen"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.2528692",
+    "crossref:10.2139/ssrn.3340581",
+    "crossref:10.1093/rfs/hhz054"
+   ]
+  },
+  {
+   "work_id": "W18",
+   "title": "Are seasonal anomalies real? A ninety-year perspective",
+   "first_author": "Lakonishok",
+   "journal_doi": "10.1093/rfs/1.4.403",
+   "versions": [
+    {
+     "doi": "10.1093/rfs/1.4.403",
+     "title": "Are Seasonal Anomalies Real? A Ninety-Year Perspective",
+     "type": "journal-article",
+     "venue": "Review of Financial Studies",
+     "year": 1988,
+     "publisher": "Oxford University Press (OUP)",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Lakonishok",
+      "Smidt"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": []
+  },
+  {
+   "work_id": "W19",
+   "title": "A monthly effect in stock returns",
+   "first_author": "Ariel",
+   "journal_doi": "10.1016/0304-405x(87)90066-3",
+   "versions": [
+    {
+     "doi": "10.1016/0304-405x(87)90066-3",
+     "title": "A monthly effect in stock returns",
+     "type": "journal-article",
+     "venue": "Journal of Financial Economics",
+     "year": 1987,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [
+      "https://www.elsevier.com/tdm/userlicense/1.0/"
+     ],
+     "authors": [
+      "Ariel"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": []
+  },
+  {
+   "work_id": "W20",
+   "title": "Volatility-managed portfolios",
+   "first_author": "Moreira",
+   "journal_doi": "10.1111/jofi.12513",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.2659431",
+     "title": "Volatility-Managed Portfolios",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2015,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Moreira",
+      "Muir"
+     ]
+    },
+    {
+     "doi": "10.1111/jofi.12513",
+     "title": "Volatility\u2010Managed Portfolios",
+     "type": "journal-article",
+     "venue": "The Journal of Finance",
+     "year": 2017,
+     "publisher": "Wiley",
+     "has_abstract": true,
+     "licenses": [
+      "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+     ],
+     "authors": [
+      "MOREIRA",
+      "MUIR"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.2659431",
+    "crossref:10.1111/jofi.12513"
+   ]
+  },
+  {
+   "work_id": "W21",
+   "title": "The impact of volatility targeting",
+   "first_author": "Harvey",
+   "journal_doi": "10.3905/jpm.2018.45.1.014",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.3175538",
+     "title": "The Impact of Volatility Targeting",
+     "type": "journal-article",
+     "venue": "SSRN Electronic Journal",
+     "year": 2018,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Harvey",
+      "Hoyle",
+      "Korgaonkar",
+      "Rattray",
+      "Sargaison",
+      "van Hemert"
+     ]
+    },
+    {
+     "doi": "10.3905/jpm.2018.45.1.014",
+     "title": "The Impact of Volatility Targeting",
+     "type": "journal-article",
+     "venue": "The Journal of Portfolio Management",
+     "year": 2018,
+     "publisher": "With Intelligence LLC",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Harvey",
+      "Hoyle",
+      "Korgaonkar",
+      "Rattray",
+      "Sargaison",
+      "Hemert"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": []
+  },
+  {
+   "work_id": "W22",
+   "title": "A simple approximate long-memory model of realized volatility",
+   "first_author": "Corsi",
+   "journal_doi": "10.1093/jjfinec/nbp001",
+   "versions": [
+    {
+     "doi": "10.1093/jjfinec/nbp001",
+     "title": "A Simple Approximate Long-Memory Model of Realized Volatility",
+     "type": "journal-article",
+     "venue": "Journal of Financial Econometrics",
+     "year": 2008,
+     "publisher": "Oxford University Press (OUP)",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Corsi"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": []
+  },
+  {
+   "work_id": "W23",
+   "title": "Modeling and forecasting realized volatility",
+   "first_author": "Andersen",
+   "journal_doi": "10.1111/1468-0262.00418",
+   "versions": [
+    {
+     "doi": "10.3386/w8160",
+     "title": "Modeling and Forecasting Realized Volatility",
+     "type": "report",
+     "venue": "",
+     "year": 2001,
+     "publisher": "National Bureau of Economic Research",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Andersen",
+      "Bollerslev",
+      "Diebold",
+      "Labys"
+     ]
+    },
+    {
+     "doi": "10.2139/ssrn.267792",
+     "title": "Modeling and Forecasting Realized Volatility",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2001,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Andersen",
+      "Bollerslev",
+      "Diebold",
+      "Labys"
+     ]
+    },
+    {
+     "doi": "10.1111/1468-0262.00418",
+     "title": "Modeling and Forecasting Realized Volatility",
+     "type": "journal-article",
+     "venue": "Econometrica",
+     "year": 2003,
+     "publisher": "The Econometric Society",
+     "has_abstract": false,
+     "licenses": [
+      "http://doi.wiley.com/10.1002/tdm_license_1.1"
+     ],
+     "authors": [
+      "Andersen",
+      "Bollerslev",
+      "Diebold",
+      "Labys"
+     ]
+    },
+    {
+     "doi": "10.3386/w11775",
+     "title": "Roughing it Up: Including Jump Components in the Measurement, Modeling and Forecasting of Return Volatility",
+     "type": "report",
+     "venue": "",
+     "year": 2005,
+     "publisher": "National Bureau of Economic Research",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Andersen",
+      "Bollerslev",
+      "Diebold"
+     ]
+    }
+   ],
+   "arxiv": [
+    {
+     "arxiv_id": "2504.15985v2",
+     "title": "Modeling and Forecasting Realized Volatility with Multivariate Fractional Brownian Motion",
+     "published": "2025-04-22T15:38:31Z",
+     "updated": "2026-08-20T16:49:47Z",
+     "pdf": [
+      "https://arxiv.org/pdf/2504.15985v2"
+     ]
+    }
+   ],
+   "open_texts": [
+    {
+     "kind": "NBER working paper",
+     "doi": "10.3386/w8160",
+     "file": "W23_nber_w8160.pdf",
+     "sha256": "a14e0e5de7e8b13b9218dbe503041a78d9416c49d9a36eafc909333ebfdea7ea",
+     "bytes": 346059,
+     "text_chars": 136443,
+     "source_url": "https://www.nber.org/system/files/working_papers/w8160/w8160.pdf"
+    },
+    {
+     "kind": "NBER working paper",
+     "doi": "10.3386/w11775",
+     "file": "W23_nber_w11775.pdf",
+     "sha256": "005a24f841b748c1068f942684f2bee3ad07fc8bf64a0f9f82afd0160561a208",
+     "bytes": 530763,
+     "text_chars": 132170,
+     "source_url": "https://www.nber.org/system/files/working_papers/w11775/w11775.pdf"
+    },
+    {
+     "kind": "arXiv",
+     "arxiv_id": "2504.15985v2",
+     "file": "W23_arxiv_2504.15985v2.pdf",
+     "sha256": "383f09298aeb810030fa7d67c23fd7330bfa48be534ffd772bfa169231850b31",
+     "bytes": 2093864,
+     "text_chars": 242532,
+     "source_url": "https://export.arxiv.org/pdf/2504.15985v2"
+    }
+   ],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.267792",
+    "arxiv:2504.15985v2"
+   ]
+  },
+  {
+   "work_id": "W24",
+   "title": "Expected stock returns and variance risk premia",
+   "first_author": "Bollerslev",
+   "journal_doi": "10.1093/rfs/hhp008",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.1315328",
+     "title": "Expected Stock Returns and Variance Risk Premia",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2009,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Bollerslev",
+      "Zhou"
+     ]
+    },
+    {
+     "doi": "10.2139/ssrn.948309",
+     "title": "Expected Stock Returns and Variance Risk Premia",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2006,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Bollerslev",
+      "Tauchen",
+      "Zhou"
+     ]
+    },
+    {
+     "doi": "10.17016/feds.2007.11",
+     "title": "Expected Stock Returns and Variance Risk Premia",
+     "type": "journal-article",
+     "venue": "Finance and Economics Discussion Series",
+     "year": 2007,
+     "publisher": "Board of Governors of the Federal Reserve System",
+     "has_abstract": true,
+     "licenses": [
+      "http://www.usa.gov/publicdomain/label/1.0/",
+      "http://www.usa.gov/publicdomain/label/1.0/"
+     ],
+     "authors": [
+      "Bollerslev",
+      "Zhou"
+     ]
+    },
+    {
+     "doi": "10.1093/rfs/hhp008",
+     "title": "Expected Stock Returns and Variance Risk Premia",
+     "type": "journal-article",
+     "venue": "Review of Financial Studies",
+     "year": 2009,
+     "publisher": "Oxford University Press (OUP)",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Bollerslev",
+      "Tauchen",
+      "Zhou"
+     ]
+    },
+    {
+     "doi": "10.2139/ssrn.2534007",
+     "title": "Roughing up Beta: Continuous versus Discontinuous Betas and the Cross Section of Expected Stock Returns",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2014,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Bollerslev",
+      "Li",
+      "Todorov"
+     ]
+    },
+    {
+     "doi": "10.1016/j.jfineco.2016.02.001",
+     "title": "Roughing up beta: Continuous versus discontinuous betas and the cross section of expected stock returns",
+     "type": "journal-article",
+     "venue": "Journal of Financial Economics",
+     "year": 2016,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [
+      "https://www.elsevier.com/tdm/userlicense/1.0/"
+     ],
+     "authors": [
+      "Bollerslev",
+      "Li",
+      "Todorov"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [
+    {
+     "kind": "FEDS working paper",
+     "doi": "10.17016/feds.2007.11",
+     "file": "W24_feds_2007_11.pdf",
+     "sha256": "2cdb6e3ff5ea0f708a6f02f9e0146f413e6a3a831d0be6e19bdcc3f1cb26d142",
+     "bytes": 243256,
+     "text_chars": 77196,
+     "source_url": "https://www.federalreserve.gov/pubs/feds/2007/200711/200711pap.pdf"
+    }
+   ],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.1315328",
+    "crossref:10.2139/ssrn.948309",
+    "crossref:10.17016/feds.2007.11",
+    "crossref:10.2139/ssrn.2534007"
+   ]
+  },
+  {
+   "work_id": "W25",
+   "title": "Evaporating liquidity",
+   "first_author": "Nagel",
+   "journal_doi": "10.1093/rfs/hhs066",
+   "versions": [
+    {
+     "doi": "10.3386/w17653",
+     "title": "Evaporating Liquidity",
+     "type": "report",
+     "venue": "",
+     "year": 2011,
+     "publisher": "National Bureau of Economic Research",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Nagel"
+     ]
+    },
+    {
+     "doi": "10.2139/ssrn.1573164",
+     "title": "Evaporating Liquidity",
+     "type": "journal-article",
+     "venue": "SSRN Electronic Journal",
+     "year": 2010,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Nagel"
+     ]
+    },
+    {
+     "doi": "10.1093/rfs/hhs066",
+     "title": "Evaporating Liquidity",
+     "type": "journal-article",
+     "venue": "Review of Financial Studies",
+     "year": 2012,
+     "publisher": "Oxford University Press (OUP)",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Nagel"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [
+    {
+     "kind": "NBER working paper",
+     "doi": "10.3386/w17653",
+     "file": "W25_nber_w17653.pdf",
+     "sha256": "88f670eafd30c0396018bca55bf90fc050378d23d4d2518dc57421e7248a5294",
+     "bytes": 449659,
+     "text_chars": 134877,
+     "source_url": "https://www.nber.org/system/files/working_papers/w17653/w17653.pdf"
+    }
+   ],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": []
+  },
+  {
+   "work_id": "W26",
+   "title": "The price impact of order book events",
+   "first_author": "Cont",
+   "journal_doi": "10.1093/jjfinec/nbt003",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.1712822",
+     "title": "The Price Impact of Order Book Events",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2010,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Cont",
+      "Kukanov",
+      "Stoikov"
+     ]
+    },
+    {
+     "doi": "10.1093/jjfinec/nbt003",
+     "title": "The Price Impact of Order Book Events",
+     "type": "journal-article",
+     "venue": "Journal of Financial Econometrics",
+     "year": 2013,
+     "publisher": "Oxford University Press (OUP)",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Cont",
+      "Kukanov",
+      "Stoikov"
+     ]
+    }
+   ],
+   "arxiv": [
+    {
+     "arxiv_id": "1011.6402v3",
+     "title": "The Price Impact of Order Book Events",
+     "published": "2010-11-29T22:05:46Z",
+     "updated": "2011-04-13T03:59:17Z",
+     "pdf": [
+      "https://arxiv.org/pdf/1011.6402v3"
+     ]
+    },
+    {
+     "arxiv_id": "0904.0900v3",
+     "title": "The price impact of order book events: market orders, limit orders and cancellations",
+     "published": "2009-04-06T10:23:55Z",
+     "updated": "2010-09-17T08:37:15Z",
+     "pdf": [
+      "https://arxiv.org/pdf/0904.0900v3"
+     ]
+    }
+   ],
+   "open_texts": [
+    {
+     "kind": "arXiv",
+     "arxiv_id": "1011.6402v3",
+     "file": "W26_arxiv_1011.6402v3.pdf",
+     "sha256": "40d1d5f0baf7944a1b9f4c12d3644038e657acf4a3dfb500b2057c2269edd25f",
+     "bytes": 741640,
+     "text_chars": 102888,
+     "source_url": "https://export.arxiv.org/pdf/1011.6402v3"
+    },
+    {
+     "kind": "arXiv",
+     "arxiv_id": "0904.0900v3",
+     "file": "W26_arxiv_0904.0900v3.pdf",
+     "sha256": "261f9f5a45ee1f4247fd6ac76e96c31a7491754b3a1d9c476757cb54de99a35c",
+     "bytes": 763769,
+     "text_chars": 170140,
+     "source_url": "https://export.arxiv.org/pdf/0904.0900v3"
+    }
+   ],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.1712822",
+    "arxiv:1011.6402v3",
+    "arxiv:0904.0900v3"
+   ]
+  },
+  {
+   "work_id": "W27",
+   "title": "When do stop-loss rules stop losses?",
+   "first_author": "Kaminski",
+   "journal_doi": "10.1016/j.finmar.2013.07.001",
+   "versions": [
+    {
+     "doi": "10.2139/ssrn.968338",
+     "title": "When Do Stop-Loss Rules Stop Losses?",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2007,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Kaminski",
+      "Lo"
+     ]
+    },
+    {
+     "doi": "10.2139/ssrn.972612",
+     "title": "When Do Stop-Loss Rules Stop Losses?",
+     "type": "posted-content",
+     "venue": "",
+     "year": 2010,
+     "publisher": "Elsevier BV",
+     "has_abstract": true,
+     "licenses": [],
+     "authors": [
+      "Kaminski",
+      "Lo"
+     ]
+    },
+    {
+     "doi": "10.1016/j.finmar.2013.07.001",
+     "title": "When do stop-loss rules stop losses?",
+     "type": "journal-article",
+     "venue": "Journal of Financial Markets",
+     "year": 2014,
+     "publisher": "Elsevier BV",
+     "has_abstract": false,
+     "licenses": [],
+     "authors": [
+      "Kaminski",
+      "Lo"
+     ]
+    }
+   ],
+   "arxiv": [],
+   "open_texts": [],
+   "blockers": [],
+   "journal_version_found": true,
+   "abstract_sources": [
+    "crossref:10.2139/ssrn.968338",
+    "crossref:10.2139/ssrn.972612"
+   ]
+  }
+ ],
+ "request_log": [
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Market+intraday+momentum&query.author=Gao&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2Clink%2Clicense%2Cpublish",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:market+AND+ti:intraday+AND+ti:momentum&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Hedging+demand+and+market+intraday+momentum&query.author=Baltussen&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:hedging+AND+ti:demand+AND+ti:market+AND+ti:intraday+AND+ti:momentum&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Intraday+momentum+in+FX+markets&query.author=Elaut&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2Clink%2Clicense%",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:intraday+AND+ti:momentum+AND+ti:markets&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Time+series+momentum&query.author=Moskowitz&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2Clink%2Clicense%2Cpubli",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:time+AND+ti:series+AND+ti:momentum&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/pdf/1702.07374v1",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/pdf/1904.04912v3",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=A+century+of+evidence+on+trend-following+investing&query.author=Hurst&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstrac",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:century+AND+ti:evidence+AND+ti:trendfollowing+AND+ti:investing&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Simple+technical+trading+rules+and+the+stochastic+properties+of+stock+returns&query.author=Brock&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-titl",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:simple+AND+ti:technical+AND+ti:trading+AND+ti:rules+AND+ti:stochastic+AND+ti:properties+AND+ti:stock+AND+ti:returns&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Foundations+of+technical+analysis&query.author=Lo&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2Clink%2Clicense%2",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:foundations+AND+ti:technical+AND+ti:analysis&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://www.nber.org/system/files/working_papers/w7613/w7613.pdf",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=The+pre-FOMC+announcement+drift&query.author=Lucca&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2Clink%2Clicense%",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:prefomc+AND+ti:announcement+AND+ti:drift&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=How+much+do+investors+care+about+macroeconomic+risk%3F+Evidence+from+scheduled+economic+announcements&query.author=Savor&rows=15&select=DOI%2Ctitle%2",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:much+AND+ti:investors+AND+ti:care+AND+ti:about+AND+ti:macroeconomic+AND+ti:risk+AND+ti:evidence+AND+ti:from+AND+ti:scheduled+AND+ti:economic+AND+ti:a",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Can+information+be+locked+up%3F+Informed+trading+ahead+of+macro-news+announcements&query.author=Bernile&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontain",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:information+AND+ti:locked+AND+ti:informed+AND+ti:trading+AND+ti:ahead+AND+ti:macronews+AND+ti:announcements&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Risk+preferences+and+the+macroeconomic+announcement+premium&query.author=Ai&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Ca",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:risk+AND+ti:preferences+AND+ti:macroeconomic+AND+ti:announcement+AND+ti:premium&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://www.nber.org/system/files/working_papers/w22527/w22527.pdf",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Monetary+policy+communication%2C+policy+slope%2C+and+the+stock+market&query.author=Neuhierl&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Ci",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:monetary+AND+ti:policy+AND+ti:communication+AND+ti:policy+AND+ti:slope+AND+ti:stock+AND+ti:market&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=A+tug+of+war%3A+overnight+versus+intraday+expected+returns&query.author=Lou&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Ca",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:overnight+AND+ti:versus+AND+ti:intraday+AND+ti:expected+AND+ti:returns&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Asset+pricing%3A+a+tale+of+night+and+day&query.author=Hendershott&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2C",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:asset+AND+ti:pricing+AND+ti:tale+AND+ti:night&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Return+differences+between+trading+and+non-trading+hours%3A+like+night+and+day&query.author=Cliff&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-tit",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:return+AND+ti:differences+AND+ti:between+AND+ti:trading+AND+ti:nontrading+AND+ti:hours+AND+ti:like+AND+ti:night&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=The+overnight+drift&query.author=Boyarchenko&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2Clink%2Clicense%2Cpubl",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:overnight+AND+ti:drift&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Dash+for+cash%3A+monthly+market+impact+of+institutional+liquidity+needs&query.author=Etula&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cis",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:dash+AND+ti:cash+AND+ti:monthly+AND+ti:market+AND+ti:impact+AND+ti:institutional+AND+ti:liquidity+AND+ti:needs&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Are+seasonal+anomalies+real%3F+A+ninety-year+perspective&query.author=Lakonishok&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctyp",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:seasonal+AND+ti:anomalies+AND+ti:real+AND+ti:ninetyyear+AND+ti:perspective&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=A+monthly+effect+in+stock+returns&query.author=Ariel&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2Clink%2Clicens",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:monthly+AND+ti:effect+AND+ti:stock+AND+ti:returns&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Volatility-managed+portfolios&query.author=Moreira&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2Clink%2Clicense%",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:volatilitymanaged+AND+ti:portfolios&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=The+impact+of+volatility+targeting&query.author=Harvey&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2Clink%2Clice",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:impact+AND+ti:volatility+AND+ti:targeting&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=A+simple+approximate+long-memory+model+of+realized+volatility&query.author=Corsi&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctyp",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:simple+AND+ti:approximate+AND+ti:longmemory+AND+ti:model+AND+ti:realized+AND+ti:volatility&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Modeling+and+forecasting+realized+volatility&query.author=Andersen&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:modeling+AND+ti:forecasting+AND+ti:realized+AND+ti:volatility&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://www.nber.org/system/files/working_papers/w8160/w8160.pdf",
+   "status": 200
+  },
+  {
+   "url": "https://www.nber.org/system/files/working_papers/w11775/w11775.pdf",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/pdf/2504.15985v2",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Expected+stock+returns+and+variance+risk+premia&query.author=Bollerslev&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstr",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:expected+AND+ti:stock+AND+ti:returns+AND+ti:variance+AND+ti:risk+AND+ti:premia&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://www.federalreserve.gov/pubs/feds/2007/200711/200711pap.pdf",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=Evaporating+liquidity&query.author=Nagel&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2Clink%2Clicense%2Cpublishe",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:evaporating+AND+ti:liquidity&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://www.nber.org/system/files/working_papers/w17653/w17653.pdf",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=The+price+impact+of+order+book+events&query.author=Cont&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2Clink%2Clic",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:price+AND+ti:impact+AND+ti:order+AND+ti:book+AND+ti:events&max_results=5",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/pdf/1011.6402v3",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/pdf/0904.0900v3",
+   "status": 200
+  },
+  {
+   "url": "https://api.crossref.org/works?query.bibliographic=When+do+stop-loss+rules+stop+losses%3F&query.author=Kaminski&rows=15&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Ctype%2Cabstract%2Clink%",
+   "status": 200
+  },
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=ti:when+AND+ti:stoploss+AND+ti:rules+AND+ti:stop+AND+ti:losses&max_results=5",
+   "status": 200
+  }
+ ]
+}
