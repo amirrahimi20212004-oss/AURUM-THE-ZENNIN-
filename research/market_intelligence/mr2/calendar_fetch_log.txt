@@ -1,0 +1,3 @@
+PAYEMS 79
+CPIAUCSL 79
+{"fomc:2010": 8, "fomc:2011": 8, "fomc:2012": 8, "fomc:2013": 8, "fomc:2014": 8, "fomc:2015": 8, "fomc:2016": 8, "alfred:PAYEMS": 79, "alfred:CPIAUCSL": 79}
