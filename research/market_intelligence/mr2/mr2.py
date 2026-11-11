@@ -1,13 +1,16 @@
-"""M-R2 — first predictive test of the Market Intelligence Engine (frozen in MR2_PREREG.md).
+"""M-R2 — first predictive test of the Market Intelligence Engine.
+Frozen in MR2_PREREG.md (v1.0, commit 9a98246) and amended by MR2_AMENDMENT_1.md (v1.1). This file is v1.1.
 
 Question: do point-in-time market observations improve next-session NQ forecasts and decisions over simple baselines?
 
 Pipeline (all causal; every value stamped at time t uses only data available at t):
   hourly bars of every NQ outright contract -> trading days (18:00 -> 17:00 ET) -> point-in-time front contract
-  -> roll-free daily returns -> features at the decision time (16:00 ET) -> walk-forward models M0..M3
-  -> probability of an up next session -> abstention-aware decision -> evaluation once the outcome is known.
+  -> same-contract daily returns -> features at the decision time (15:00:01 ET) -> walk-forward models M0..M3
+  -> probability of an up next session -> abstention-aware decision -> fill at the close of the 15:00-16:00 ET bar
+  -> exit at the close of the same contract's 15:00-16:00 ET bar on the next decision day.
 
-Nothing here reads outcome data until run_mr2.py is executed on purchased data with owner approval.
+Databento hourly bars are stamped with their START time (verified with free record counts, schedule_audit_counts.json):
+the bar stamped 14:00 ET covers [14:00, 15:00) and is complete at 15:00:00.
 """
 from __future__ import annotations
 
@@ -20,15 +23,20 @@ from scipy import optimize, stats
 
 NS = 1_000_000_000
 TICK, POINT_USD = 0.25, 20.0
-# ---- frozen constants (MR2_PREREG.md §4-§8) ------------------------------------------------------------------
-DECISION_HOUR = 16            # decision at 16:00:01 ET, from bars that ended by 16:00 ET
-MAX_GAP_DAYS = 4              # next decision day further than this in calendar days -> no observation
+VERSION = "mr2-1.1"
+# ---- frozen constants (MR2_PREREG.md §4-§8 as amended by MR2_AMENDMENT_1.md) -----------------------------------
+INFO_BAR = 14                 # last bar known at the decision: [14:00, 15:00) ET; decision at 15:00:01 ET
+FILL_BAR = 15                 # entry / exit price = close of the [15:00, 16:00) ET bar (last trade before 16:00)
+EXPIRY_BUFFER_DAYS = 10       # a contract is eligible only if it expires more than 10 calendar days after d
+MIN_INFO_BAR_VOLUME = 100     # the front contract must have traded >= 100 contracts in the 14:00 bar on d
 MIN_TRAIN = 378               # labelled rows before the first forecast (about 1.5 years)
 REFIT_EVERY = 21              # trading days between refits (expanding window)
 LAMBDA_MAIN, LAMBDA_CTX = 0.05, 0.20       # L2 penalty per observation (main effects; M3 context interactions)
 VPCT_MIN_HISTORY = 126        # minimum history for the volatility percentile
-COST = dict(base=dict(per_fill_pts=TICK / 2 + TICK, commission_usd=4.50),          # half-spread 1/2 tick + 1 tick slip
-            stress=dict(per_fill_pts=TICK / 2 + 2 * TICK, commission_usd=5.50))
+# costs per fill, measured from the last-trade price the bar reports: spread crossing (1/2 tick expected) + slippage
+COST = dict(base=dict(per_fill_pts=TICK, commission_usd=4.50),                   # 1 tick per fill + $4.50 round trip
+            stress=dict(per_fill_pts=2 * TICK, commission_usd=6.00))             # 2 ticks per fill + $6.00
+SCHEDULE_UNCERTAIN = (pd.Timestamp("2013-10-01"), pd.Timestamp("2013-11-22"))    # US government shutdown: BLS dates moved
 M1_FEATURES = ["r1", "r5", "r20", "lrv20", "vr5_20"]
 M2_FEATURES = M1_FEATURES + ["dd252", "r252", "vpct", "event_next"]
 CONTEXT = ["c_highvol", "c_downtrend"]
@@ -38,7 +46,8 @@ MODELS = ("M0", "M1", "M2", "M3")
 
 # ------------------------------------------------------------------ contracts and trading days
 def contract_expiry(symbol: str) -> pd.Timestamp:
-    """Third Friday of the contract month. NQ outrights in 2010-2017 carry a one-digit year (NQH3 = March 2013)."""
+    """Third Friday of the contract month (final settlement at the 09:30 ET opening quotation that day).
+    NQ outrights in 2010-2017 carry a one-digit year (NQH3 = March 2013)."""
     month = "HMUZ".index(symbol[2]) * 3 + 3
     year = 2010 + int(symbol[3])
     assert len(symbol) == 4 and symbol[:2] == "NQ" and 2010 <= year <= 2017, symbol
@@ -47,7 +56,7 @@ def contract_expiry(symbol: str) -> pd.Timestamp:
 
 
 def prepare_bars(df: pd.DataFrame) -> pd.DataFrame:
-    """df: one row per hourly bar with columns ts (UTC start, tz-aware), symbol, open, high, low, close, volume.
+    """df: one row per hourly bar with columns ts (UTC bar START, tz-aware), symbol, open, high, low, close, volume.
     Keeps outright contracts only; adds ET hour, trading day and contract expiry."""
     d = df[df.symbol.str.fullmatch(r"NQ[HMUZ]\d")].copy()
     et = d.ts.dt.tz_convert("America/New_York")
@@ -58,55 +67,116 @@ def prepare_bars(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def daily_table(bars: pd.DataFrame) -> pd.DataFrame:
-    """One row per trading day: point-in-time front contract, decision price, entry, roll-free return, realised var.
-    front(d) = the outright with the most volume over trading day d-1 among contracts expiring after day d + 3
-    calendar days (all known before day d starts)."""
+    """One row per DECISION day d: a day on which the front contract has both the 14:00 bar (information) and the
+    15:00 bar (fill). Early-close days (13:15 ET), Monday holidays and unscheduled closures have neither.
+
+    front(d) = the outright with the most volume over the previous trading day (every bar of that day ended by 18:00
+    ET the evening before d, so it is complete before the decision), among contracts expiring more than 10 calendar
+    days after d. A contract is never held into its final week.
+    R_d = log(close of front(d)'s 14:00 bar on d / close of the SAME contract's 14:00 bar on the previous decision
+    day): no return ever spans two contracts."""
     vol = bars.groupby(["day", "symbol"]).volume.sum().unstack().sort_index()
     exp = bars.groupby("symbol").expiry.first()
     days = vol.index
-    piv = {k: bars.pivot_table(index=["day", "hour_et"], columns="symbol", values=k, aggfunc="first")
-           for k in ("open", "close")}
-    rows = []
+    key = bars.set_index(["day", "hour_et", "symbol"]).sort_index()
+    cl = key.close
+    vo = key.volume
+    info_close = lambda day, sym: cl.get((day, INFO_BAR, sym), np.nan)
+    rows, prev_decision = [], None
     for i in range(1, len(days)):
         d, prev = days[i], days[i - 1]
-        ok = [s for s in vol.columns if exp[s] > d + pd.Timedelta(days=3) and vol.loc[prev, s] == vol.loc[prev, s]]
+        ok = [s for s in vol.columns if exp[s] > d + pd.Timedelta(days=EXPIRY_BUFFER_DAYS) and vol.loc[prev, s] == vol.loc[prev, s]]
         if not ok:
             continue
         front = max(ok, key=lambda s: vol.loc[prev, s])
-        get = lambda k, day, h: piv[k][front].get((day, h), np.nan) if front in piv[k] else np.nan
-        c_d, c_p = get("close", d, DECISION_HOUR - 1), get("close", prev, DECISION_HOUR - 1)
-        e_d = get("open", d, DECISION_HOUR)
-        hb = bars[(bars.day == d) & (bars.symbol == front) & (bars.hour_et != DECISION_HOUR) & (bars.hour_et != 17)]
-        hb = hb[(hb.hour_et >= 18) | (hb.hour_et < DECISION_HOUR)].sort_values("ts")
-        hr = np.diff(np.log(hb.close.values))
-        rows.append(dict(day=d, front=front, close16=c_d, entry_open16=e_d,
-                         R=math.log(c_d / c_p) if c_d == c_d and c_p == c_p else np.nan,
+        c_d, e_d = info_close(d, front), cl.get((d, FILL_BAR, front), np.nan)
+        v_info = vo.get((d, INFO_BAR, front), 0)
+        if not (c_d == c_d and e_d == e_d) or v_info < MIN_INFO_BAR_VOLUME:
+            continue                                               # not a decision day
+        c_p = info_close(prev_decision, front) if prev_decision is not None else np.nan
+        hb = bars[(bars.day == d) & (bars.symbol == front) & ((bars.hour_et >= 18) | (bars.hour_et <= INFO_BAR))]
+        hr = np.diff(np.log(hb.sort_values("ts").close.values))
+        rows.append(dict(day=d, front=front, front_prev_day_volume=float(vol.loc[prev, front]), info_close14=c_d,
+                         entry_close15=e_d, R=math.log(c_d / c_p) if c_p == c_p else np.nan,
                          rv=float(np.sum(hr ** 2)) if len(hr) >= 10 else np.nan, n_hours=len(hb)))
+        prev_decision = d
     return pd.DataFrame(rows).set_index("day")
 
 
 def targets(D: pd.DataFrame, bars: pd.DataFrame) -> pd.DataFrame:
-    """Next-session outcome for each decision day d: entry = open of the 16:00 ET bar on d, exit = open of the 16:00
-    ET bar of the SAME contract on the next decision day. Times are ET wall clock (naive):
-      decision_time = d 16:00:01; label_time = exit bar end (next day 17:00), when the outcome is certainly known."""
-    op = bars[bars.hour_et == DECISION_HOUR].set_index(["day", "symbol"]).open
+    """Entry = close of front(d)'s 15:00 bar on d (the last trade before 16:00 ET, after the 15:00:01 decision).
+    Exit = close of the SAME contract's 15:00 bar on the next decision day, however many calendar days later (a
+    position cannot be closed while the market is shut). Wall-clock ET times (naive):
+      decision_time = d 15:00:01; label_time = next decision day 16:00:01 (exit bar complete)."""
+    cl = bars[bars.hour_et == FILL_BAR].set_index(["day", "symbol"]).close
     days = list(D.index)
     rows = []
     for i, d in enumerate(days):
         nxt = days[i + 1] if i + 1 < len(days) else None
-        front, e = D.front.iloc[i], D.entry_open16.iloc[i]
-        x = op.get((nxt, front), np.nan) if nxt is not None else np.nan
-        gap = (nxt - d).days if nxt is not None else 99
-        valid = nxt is not None and gap <= MAX_GAP_DAYS and e == e and x == x
+        front, e = D.front.iloc[i], D.entry_close15.iloc[i]
+        x = cl.get((nxt, front), np.nan) if nxt is not None else np.nan
+        valid = nxt is not None and e == e and x == x
         r = math.log(x / e) if valid else np.nan
-        rows.append(dict(day=d, next_day=nxt, exit_open16=x if valid else np.nan, r_next=r,
+        rows.append(dict(day=d, next_day=nxt, gap_days=(nxt - d).days if nxt is not None else np.nan,
+                         exit_close15=x if valid else np.nan, r_next=r,
                          y=(1.0 if r > 0 else 0.0) if valid and r != 0 else np.nan,       # ties (r == 0) are not scored
-                         decision_time=d + pd.Timedelta(hours=16, seconds=1),
-                         label_time=(nxt + pd.Timedelta(hours=17)) if nxt is not None else pd.NaT))
+                         decision_time=d + pd.Timedelta(hours=15, seconds=1),
+                         label_time=(nxt + pd.Timedelta(hours=16, seconds=1)) if nxt is not None else pd.NaT))
     return pd.DataFrame(rows).set_index("day")
 
 
-# ------------------------------------------------------------------ features (stamped at 16:00:01 ET on day d)
+# ------------------------------------------------------------------ scheduled-release feature (known in advance)
+def us_market_holidays(year: int) -> set:
+    """Rule-based NYSE/CME full-closure holidays (published in advance). Unscheduled closures are not included."""
+    def nth(month, weekday, n):
+        d = pd.Timestamp(year=year, month=month, day=1)
+        return d + pd.Timedelta(days=(weekday - d.weekday()) % 7 + 7 * (n - 1))
+    def last(month, weekday):
+        d = pd.Timestamp(year=year, month=month, day=1) + pd.offsets.MonthEnd(0)
+        return d - pd.Timedelta(days=(d.weekday() - weekday) % 7)
+    def observed(d):
+        return d + pd.Timedelta(days=1) if d.weekday() == 6 else d - pd.Timedelta(days=1) if d.weekday() == 5 else d
+    a, b, c = year % 19, year // 100, year % 100                   # Easter (anonymous Gregorian algorithm)
+    dd, e = b // 4, b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - dd - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    easter = pd.Timestamp(year=year, month=(h + l - 7 * m + 114) // 31, day=(h + l - 7 * m + 114) % 31 + 1)
+    hol = {nth(1, 0, 3), nth(2, 0, 3), easter - pd.Timedelta(days=2), last(5, 0), nth(9, 0, 1), nth(11, 3, 4),
+           observed(pd.Timestamp(year=year, month=7, day=4)), observed(pd.Timestamp(year=year, month=12, day=25))}
+    ny = pd.Timestamp(year=year, month=1, day=1)
+    if ny.weekday() != 5:                                          # NYSE does not observe New Year on a Friday before
+        hol.add(observed(ny))
+    return hol
+
+
+def next_scheduled_session(d: pd.Timestamp) -> pd.Timestamp:
+    """The next weekday that is not a published market holiday (what a trader at d expects the exit day to be)."""
+    x = d + pd.Timedelta(days=1)
+    while x.weekday() >= 5 or x in us_market_holidays(x.year):
+        x += pd.Timedelta(days=1)
+    return x
+
+
+def events_next(days: pd.DatetimeIndex, calendar: list[pd.Timestamp]) -> pd.Series:
+    """1 if a scheduled FOMC / Employment Situation / CPI release falls on a calendar date after d and on or before
+    the next SCHEDULED session (all such releases are at 08:30-14:15 ET, before the 15:00 decision and the 16:00 exit).
+    During the 2013 shutdown window the release schedule was not reliably known in advance: 0.5 (uncertain)."""
+    cal = sorted(set(calendar))
+    out = []
+    for d in days:
+        if SCHEDULE_UNCERTAIN[0] <= d <= SCHEDULE_UNCERTAIN[1]:
+            out.append(0.5)
+            continue
+        n = next_scheduled_session(d)
+        out.append(float(any(d < c <= n for c in cal)))
+    return pd.Series(out, index=days)
+
+
+# ------------------------------------------------------------------ features (stamped at 15:00:01 ET on day d)
 def features(D: pd.DataFrame, events_next: pd.Series | None = None) -> pd.DataFrame:
     R = D.R
     f = pd.DataFrame(index=D.index)
@@ -116,12 +186,12 @@ def features(D: pd.DataFrame, events_next: pd.Series | None = None) -> pd.DataFr
     rv20 = D.rv.rolling(20).mean()
     f["lrv20"] = np.log(np.sqrt(rv20))
     f["vr5_20"] = np.log(np.sqrt(D.rv.rolling(5).mean() / rv20))
-    logp = R.cumsum()                                               # roll-free log price index
-    f["dd252"] = logp - logp.rolling(252).max()
+    logp = R.fillna(0).cumsum().where(R.notna())                    # same-contract log price index
+    f["dd252"] = logp - logp.rolling(252, min_periods=252).max()
     f["r252"] = R.rolling(252).sum()
     vol20 = np.sqrt(rv20)
     f["vpct"] = vol20.expanding(VPCT_MIN_HISTORY).apply(lambda x: (x[-504:] <= x[-1]).mean(), raw=True)
-    f["event_next"] = (events_next.reindex(D.index).fillna(0).astype(float) if events_next is not None else 0.0)
+    f["event_next"] = (events_next.reindex(D.index).astype(float) if events_next is not None else 0.0)
     f["c_highvol"] = (f.vpct > 2 / 3).astype(float).where(f.vpct.notna())
     f["c_downtrend"] = (f.r252 < 0).astype(float).where(f.r252.notna())
     f["sigma20"] = R.rolling(20).std(ddof=1)                        # for the decision rule's expected move
@@ -250,23 +320,27 @@ def calibration(p: np.ndarray, y: np.ndarray, bins: int = 10) -> dict:
     return dict(slope=slope, intercept=icpt, ece=ece)
 
 
-def stationary_bootstrap_idx(n: int, mean_block: float, rng) -> np.ndarray:
-    idx = np.empty(n, dtype=int)
-    idx[0] = rng.integers(n)
-    for i in range(1, n):
-        idx[i] = rng.integers(n) if rng.random() < 1 / mean_block else (idx[i - 1] + 1) % n
-    return idx
+def stationary_bootstrap_idx(n: int, mean_block: float, rng, B: int = 1) -> np.ndarray:
+    """(B, n) indices of a stationary block bootstrap (Politis-Romano): each position starts a new block with
+    probability 1/mean_block, otherwise continues the previous one (wrapping around)."""
+    new = rng.random((B, n)) < 1 / mean_block
+    new[:, 0] = True
+    starts = rng.integers(0, n, (B, n))
+    pos = np.arange(n)
+    last = np.maximum.accumulate(np.where(new, pos, 0), axis=1)          # position where the current block began
+    start_val = np.take_along_axis(starts, last, axis=1)
+    return (start_val + pos - last) % n
 
 
 def boot_mean(x: np.ndarray, B: int = 5000, mean_block: float = 10.0, seed: int = 7) -> dict:
-    """Mean with a stationary block bootstrap (Politis-Romano). One-sided p for mean > 0."""
+    """Mean with a stationary block bootstrap. One-sided p for mean > 0 (share of resampled means <= 0)."""
     x = np.asarray(x, float)
     x = x[np.isfinite(x)]
     n = len(x)
     if n < 20:
         return dict(n=n, est=float(x.mean()) if n else np.nan, lo=np.nan, hi=np.nan, p_gt0=np.nan)
     rng = np.random.default_rng(seed)
-    bs = np.array([x[stationary_bootstrap_idx(n, mean_block, rng)].mean() for _ in range(B)])
+    bs = np.concatenate([x[stationary_bootstrap_idx(n, mean_block, rng, min(500, B - k))].mean(1) for k in range(0, B, 500)])
     return dict(n=n, est=float(x.mean()), lo=float(np.quantile(bs, .025)), hi=float(np.quantile(bs, .975)),
                 p_gt0=float((bs <= 0).mean()), n_eff=n_eff(x))
 
