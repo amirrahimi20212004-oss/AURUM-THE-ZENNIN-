@@ -1,0 +1,24 @@
+wrote /home/user/AURUM-THE-ZENNIN-/research/two_model/onz/out
+classification: {
+ "rule": "prereg \u00a79",
+ "primary_difference_u": {
+  "n": 487,
+  "clusters": 196,
+  "est": -0.19467281844031006,
+  "lo": -0.47527941180169364,
+  "hi": 0.06275767429848388,
+  "p": 0.132
+ },
+ "sd_of_240min_move_u": 2.8157690274803073,
+ "smallest_effect_of_interest_u": 0.42236535412204607,
+ "policies_passing": {
+  "P1_first_break__target_1.5R": false,
+  "P2_second_break__target_1.5R": false,
+  "P3_retest_confirmation__target_1.5R": false
+ },
+ "verdict": "NO INCREMENTAL EDGE"
+}
+
+real	0m34.625s
+user	0m34.712s
+sys	0m0.120s
