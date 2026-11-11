@@ -104,7 +104,7 @@ def propose(dec: dict, ev: dict, attr: dict) -> dict | None:
     base = dict(status="PROPOSED_UNVALIDATED", auto_accept=False, quarantine_sessions=[dec["session"]],
                 triggered_by=dec["record_hash"])
     if "UNAVAILABLE_AT_DECISION" in cats and any("alfred." in n for n in attr["notes"]) and "FORECAST_ERROR" in cats:
-        return dict(base, id="MR1-P1",
+        return dict(base, id="MR1-P1", tags=['overnight_variance', 'macro_release_night'],
                     statement=("Overnight NQ log-return dispersion is larger on nights followed by an 08:30 ET BLS "
                                "release (CPI or Employment Situation) than on other nights; scaling the baseline sigma "
                                "by the pre-release variance ratio (estimated on prior data only) improves 90%-interval "
@@ -120,7 +120,7 @@ def propose(dec: dict, ev: dict, attr: dict) -> dict | None:
                     registry_overlap=_registry_overlap(["macro"]) + _registry_overlap(["announcement"]),
                     news_design_related=["H-NX2"], economic_rationale="announcement risk resolves overnight -> larger moves")
     if "MISSING_BUT_AVAILABLE" in cats and any("B_fomc" in n or "FOMC" in n for n in attr["notes"]):
-        return dict(base, id="MR1-P2",
+        return dict(base, id="MR1-P2", tags=['overnight_variance', 'fomc_night'],
                     statement=("Overnight NQ dispersion before scheduled FOMC statements differs from other nights; "
                                "a pooled event-variance adjustment (FOMC + BLS releases, shrunk toward 1) improves "
                                "interval coverage."),
@@ -131,7 +131,7 @@ def propose(dec: dict, ev: dict, attr: dict) -> dict | None:
                     registry_overlap=_registry_overlap(["fomc"]), news_design_related=["H-NX2"],
                     economic_rationale="policy-uncertainty resolution")
     if "MISSING_BUT_AVAILABLE" in cats and any("B_horizon_length" in n for n in attr["notes"]):
-        return dict(base, id="MR1-P4",
+        return dict(base, id="MR1-P4", tags=['overnight_variance', 'weekend_horizon'],
                     statement=("Overnight NQ log-return variance scales with the calendar length of the horizon "
                                "(weekend/holiday overnights > weeknights); a baseline that scales sigma by "
                                "sqrt(horizon variance ratio), estimated on prior data only, has better 90% coverage."),
@@ -144,7 +144,7 @@ def propose(dec: dict, ev: dict, attr: dict) -> dict | None:
                     economic_rationale="more information (and closed-market risk) accumulates over longer closures",
                     hindsight_note="factor identified AFTER viewing run-1 outcomes: these sessions are development-only")
     if "MISSING_BUT_AVAILABLE" in cats and any("B_macro_recent" in n for n in attr["notes"]):
-        return dict(base, id="MR1-P5",
+        return dict(base, id="MR1-P5", tags=['overnight_variance', 'post_release_night'],
                     statement=("On nights following an 08:30 ET BLS release (CPI / Employment Situation) published the "
                                "same morning, overnight NQ dispersion exceeds other nights; sigma scaling by the "
                                "post-release variance ratio improves coverage."),
@@ -156,7 +156,7 @@ def propose(dec: dict, ev: dict, attr: dict) -> dict | None:
                     economic_rationale="post-release repricing continues into the overnight session",
                     hindsight_note="factor identified AFTER viewing run-1 outcomes: these sessions are development-only")
     if "EXECUTION" in cats:
-        return dict(base, id="MR1-P3",
+        return dict(base, id="MR1-P3", tags=['execution_cost_threshold'],
                     statement="Overnight trades with |E[gross]| < 2x round-trip cost have negative expected net value.",
                     falsifiable_prediction="mean net of such trades < 0 on independent nights",
                     required_data=["NQ overnight bars 2010-2016"], independent_validation="discovery period",

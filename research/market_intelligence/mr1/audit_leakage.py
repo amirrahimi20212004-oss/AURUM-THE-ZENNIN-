@@ -17,11 +17,15 @@ from pathlib import Path
 
 import cycle
 import sources as S
+from knowledge import KnowledgeBase
 from ledger import verify
 from pit_store import PITStore, BarTable
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "mr1_output"
+KB = KnowledgeBase.load()
+RUNS = (("run4_frozen_v0.3", cycle.POLICY), ("run5_mechanics_probe_v0.3", cycle.PROBE_POLICY))
+REPORT = "leakage_audit_v0.3.json"        # leakage_audit.json (runs 2-3, commit 245c296) is preserved unchanged
 
 
 def cycle_out(store, session, T, policy):
@@ -29,7 +33,8 @@ def cycle_out(store, session, T, policy):
     obs = cycle.observe(v, session)
     rel = cycle.relevance(v, obs)
     fc = cycle.forecast(obs, rel)
-    return json.dumps(dict(o=obs.data, r=rel, f=fc, d=cycle.decide(obs, fc, policy)), sort_keys=True, default=str)
+    return json.dumps(dict(o=obs.data, r=rel, f=fc, d=cycle.decide(obs, fc, policy),
+                           k=KB.advise(T, cycle.knowledge_context(obs))), sort_keys=True, default=str)
 
 
 def truncated(store, T):
@@ -58,7 +63,7 @@ def perturbed(store, T):
 def main():
     store = S.build_store()
     res = {}
-    for run, pol in (("run2_frozen_v0.2", cycle.POLICY), ("run3_mechanics_probe", cycle.PROBE_POLICY)):
+    for run, pol in RUNS:
         D = [json.loads(l) for l in open(OUT / run / "decisions.jsonl")]
         E = [json.loads(l) for l in open(OUT / run / "evaluations.jsonl")]
         I = [json.loads(l) for l in open(OUT / run / "investigations.jsonl")]
@@ -70,8 +75,14 @@ def main():
             base = cycle_out(store, s, T, pol)
             r["prefix_invariant"] += base == cycle_out(truncated(store, T), s, T, pol)
             r["perturbation_invariant"] += base == cycle_out(perturbed(store, T), s, T, pol)
-            # the logged decision equals a fresh recomputation (records were not rewritten)
-            assert json.loads(base)["d"] == d["decision"]
+            # the logged decision, conditions and knowledge equal a fresh recomputation (records were not rewritten)
+            fresh = json.loads(base)
+            assert fresh["d"] == d["decision"]
+            assert fresh["o"]["conditions"] == d["observation"]["conditions"] and fresh["k"] == d["knowledge"]
+            # no research finding may be visible before it was learned
+            r["knowledge_never_ahead_of_clock"] = r.get("knowledge_never_ahead_of_clock", True) and all(
+                a["learned_at"] <= str(__import__("pandas").Timestamp(T, tz="UTC")) for a in d["knowledge"]["advisories"]) \
+                and d["knowledge"]["findings_visible"] == len(KB.view(T))
         for e in E:
             r["eval_after_exit"] += e["t"] >= by_id[e["decision_id"]]["exit_available_at"]
         for i in I:
@@ -84,10 +95,10 @@ def main():
         r["evaluations"], r["investigations"] = len(E), len(I)
         r["PASS"] = (r["prefix_invariant"] == r["perturbation_invariant"] == len(D) and r["eval_after_exit"] == len(E)
                      and r["investigation_after_exit"] == len(I) and all(r["logs_verified"].values())
-                     and r["decision_time_increasing"])
+                     and r["decision_time_increasing"] and r.get("knowledge_never_ahead_of_clock", True))
         res[run] = r
         print(run, r, flush=True)
-    json.dump(res, open(OUT / "leakage_audit.json", "w"), indent=1)
+    json.dump(res, open(OUT / REPORT, "w"), indent=1)
 
 
 if __name__ == "__main__":

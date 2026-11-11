@@ -17,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
+import conditions as CND
 from pit_store import NS, StoreView
 
 HERE = Path(__file__).resolve().parent
@@ -38,7 +39,10 @@ POLICY = dict(
     hypothetical_max_loss_usd=2000.0,    # UNVERIFIED prop-firm assumption
     mode="frozen",
     relevance_version="0.2 (adds B_horizon_length; added AFTER viewing run-1 outcomes - see M-R1 report)",
+    observation_version=("0.3 (adds the descriptive market-conditions block and research-knowledge advisories; "
+                         "added 2026-11-11; neither is read by the forecast or the decision rule)"),
 )
+DECISION_TAGS = ["overnight_hold", "unconditional_overnight_drift_baseline"]     # what kind of decision this cycle makes
 PROBE_POLICY = dict(POLICY, version="mr1-mechanics-probe", mode="mechanics_probe",
                     note="ALWAYS trades sign(E[gross]) regardless of cost/uncertainty: exercises execution, P&L and "
                          "attribution paths only. NOT a strategy, no economic rationale, never to be traded.")
@@ -106,6 +110,7 @@ def observe(v: StoreView, session: str) -> Observation:
     data["overnight_history_dates"] = dates[-POLICY["history_nights"]:]
     cc = np.diff(np.log(np.array(closes[-21:] + [data["close"]]))) if len(closes) >= 21 else np.array([])
     data["rv20_daily"] = float(cc.std(ddof=1)) if len(cc) >= 20 else None
+    data["conditions"] = CND.describe(v, session)        # descriptive only; not read by forecast() or decide()
     # ---- calendar context (governed aurum_core semantics)
     T = ts_dt(v.as_of)
     exit_t = pay["next_t0"]
@@ -142,6 +147,12 @@ def observe(v: StoreView, session: str) -> Observation:
     unavailable = sorted(x.series.replace("source_status.", "") for x in v.facts(prefix="source_status.")
                          if x.quality != "OK")
     return Observation(v.as_of, session, data, unavailable, used)
+
+
+def knowledge_context(obs: Observation) -> dict:
+    """What the research knowledge base is asked about for this decision."""
+    return dict(instrument="NQ", pattern_tags=[], decision_tags=DECISION_TAGS,
+                conditions=CND.labels(obs.data.get("conditions", {})))
 
 
 # ------------------------------------------------------------------ PRIORITISE (provisional relevance)

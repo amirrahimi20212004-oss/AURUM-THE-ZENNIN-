@@ -1,0 +1,545 @@
+{
+ "schema": "mr1-knowledge-0.1",
+ "finding_id": "KB-ONZ-2026-11",
+ "experiment": {
+  "experiment_id": "ONZ",
+  "experiment_name": "Overnight, multi-day supply/demand zone study",
+  "experiment_type": "exploratory_pattern_study",
+  "source_module": "research.two_model.onz",
+  "related_hypothesis": "A zone that is touched, rebounds, is revisited and then broken marks a continuation in the direction of the break",
+  "related_relationship": null,
+  "related_strategy": null,
+  "dataset_reference": "Databento GLBX.MDP3 ohlcv-1m NQ.c.0, full Globex session, 2017-04-03..2021-12-31 (held; $0)",
+  "parameter_reference": "research/two_model/onz/ONZ_PREREG.md @ 3e78ce5",
+  "lifecycle": [
+   {
+    "status": "created",
+    "at": "2026-11-11T03:03:35+00:00",
+    "ref": "commit 3e78ce5 (definitions frozen before any outcome)"
+   },
+   {
+    "status": "running",
+    "at": "2026-11-11T03:03:35+00:00",
+    "ref": "single frozen run"
+   },
+   {
+    "status": "completed",
+    "at": "2026-11-11T03:12:59+00:00",
+    "ref": "commit 1c70f36 (results)"
+   },
+   {
+    "status": "reviewed",
+    "at": "2026-11-11T14:30:08+00:00",
+    "ref": "owner instruction 'AURUM - CLOSE ONZ AND RESUME MARKET INTELLIGENCE DEVELOPMENT' (2026-11-11)"
+   },
+   {
+    "status": "rejected",
+    "at": "2026-11-11T14:30:08+00:00",
+    "ref": "owner instruction 'AURUM - CLOSE ONZ AND RESUME MARKET INTELLIGENCE DEVELOPMENT' (2026-11-11)"
+   }
+  ],
+  "status_meaning": "'rejected' is the governed lifecycle status for the tested trading hypothesis: it is not supported. The study itself is accepted as exploratory evidence and preserved.",
+  "predecessor": {
+   "experiment_id": "SDZ",
+   "note": "earlier regular-hours study; separate; not evidence for or against ONZ"
+  }
+ },
+ "result": {
+  "outcome": "no_incremental_edge",
+  "confidence": null,
+  "confidence_note": "not assigned: the governed field is a caller-supplied score and M-R1 has no validated way to compute one. The intervals in lesson.claims carry the uncertainty.",
+  "validation_status": "exploratory_not_validated",
+  "learned_at": "2026-11-11T03:12:59+00:00",
+  "summary": "On NQ in 2017-2021 the rejection, rebound, revisit and break sequence usually completed (77% of rebounds ended with the zone closed through) but carried no continuation: the first break moved -0.19 [-0.48, +0.06] U against matched random entries over 240 minutes, and no predefined entry policy had positive net expectancy.",
+  "evidence_references": [
+   {
+    "kind": "experiment_registry",
+    "reference_id": "ONZ-SEQ",
+    "description": "research/two_model/EXPERIMENT_REGISTRY.csv row"
+   },
+   {
+    "kind": "experiment_registry",
+    "reference_id": "ONZ-P1",
+    "description": "research/two_model/EXPERIMENT_REGISTRY.csv row"
+   },
+   {
+    "kind": "experiment_registry",
+    "reference_id": "ONZ-P2",
+    "description": "research/two_model/EXPERIMENT_REGISTRY.csv row"
+   },
+   {
+    "kind": "experiment_registry",
+    "reference_id": "ONZ-P3",
+    "description": "research/two_model/EXPERIMENT_REGISTRY.csv row"
+   },
+   {
+    "kind": "preregistration",
+    "reference_id": "research/two_model/onz/ONZ_PREREG.md@3e78ce5",
+    "description": "frozen definitions"
+   },
+   {
+    "kind": "report",
+    "reference_id": "research/two_model/onz/ONZ_RESULTS.md@1c70f36",
+    "description": "results report"
+   },
+   {
+    "kind": "results_file",
+    "reference_id": "research/two_model/onz/out/onz_results.json",
+    "description": "every statistic of the frozen run"
+   },
+   {
+    "kind": "results_file",
+    "reference_id": "research/two_model/onz/out/supp.json",
+    "description": "post-hoc supplement (labelled)"
+   },
+   {
+    "kind": "event_data",
+    "reference_id": "research/two_model/onz/out/events.csv",
+    "description": "one row per zone"
+   },
+   {
+    "kind": "event_data",
+    "reference_id": "research/two_model/onz/out/signals.csv",
+    "description": "one row per signal"
+   },
+   {
+    "kind": "owner_decision",
+    "reference_id": "2026-11-11 close ONZ",
+    "description": "owner instruction 'AURUM - CLOSE ONZ AND RESUME MARKET INTELLIGENCE DEVELOPMENT' (2026-11-11)"
+   }
+  ]
+ },
+ "lesson": {
+  "types": [
+   "HIGH_COMPLETION_PROBABILITY",
+   "COMPLETION_IS_NOT_EXPECTANCY",
+   "CONTROLS_CHALLENGED_SIGNAL",
+   "SCOPED_NEGATIVE_RESULT"
+  ],
+  "statements": {
+   "HIGH_COMPLETION_PROBABILITY": "The sequence looks reliable on a chart because it usually completes. After a meaningful rebound price returned to the zone in 94% of cases and closed through it in 77% within the zone's five-day life (59% within one trading day).",
+   "COMPLETION_IS_NOT_EXPECTANCY": "Completion did not pay. The move 240 minutes after the first break averaged -0.12 [-0.38, +0.13] U. Entering at the first break made -1.97 [-5.92, +2.13] points per trade after costs, at the second break -1.45 [-6.82, +4.56], and on a retest confirmation -1.36 [-6.95, +4.30].",
+   "CONTROLS_CHALLENGED_SIGNAL": "Matched controls removed the apparent signal. Against random entries matched on year, volatility, hour and prior trend the first break moved -0.19 [-0.48, +0.06] U. 66% of first breaks were reclaimed within a day, but random matched entries saw the same adverse move 62% of the time. Zone breaks with only a smaller rebound continued more than the full sequence (-0.45 [-0.87, -0.06] U, unplanned).",
+   "SCOPED_NEGATIVE_RESULT": "The evidence is exploratory: one instrument, one objective zone definition, a rising market (none of the 491 signals came while the trailing one-year return was negative; only 2 of the 1163 sessions in the window were), and no way to separate earnings or unscheduled news. It argues against using this sequence as a standalone entry signal in similar conditions. It does not show the sequence fails in conditions the sample did not contain."
+  },
+  "claims": [
+   {
+    "id": "return_by_expiry",
+    "text": "After a meaningful rebound, price returned to the zone before it expired",
+    "unit": "share",
+    "post_hoc": false,
+    "source": {
+     "file": "research/two_model/onz/out/onz_results.json",
+     "path": [
+      "A_return_and_break",
+      "all",
+      "by_expiry",
+      "p_return"
+     ]
+    },
+    "estimate": 0.9364599092284418,
+    "ci95": [
+     0.916539359832729,
+     0.9541152426160338
+    ],
+    "n": 661
+   },
+   {
+    "id": "closed_through_by_expiry",
+    "text": "The zone was closed through (15-min close) before it expired",
+    "unit": "share",
+    "post_hoc": false,
+    "source": {
+     "file": "research/two_model/onz/out/onz_results.json",
+     "path": [
+      "A_return_and_break",
+      "all",
+      "by_expiry",
+      "p_break"
+     ]
+    },
+    "estimate": 0.773071104387292,
+    "ci95": [
+     0.7394676877984211,
+     0.8067663585871735
+    ],
+    "n": 661
+   },
+   {
+    "id": "closed_through_within_1d",
+    "text": "The zone was closed through within one trading day of the rebound",
+    "unit": "share",
+    "post_hoc": false,
+    "source": {
+     "file": "research/two_model/onz/out/onz_results.json",
+     "path": [
+      "A_return_and_break",
+      "all",
+      "within_1d",
+      "p_break"
+     ]
+    },
+    "estimate": 0.5866454689984102,
+    "ci95": [
+     0.5546748003730108,
+     0.6204201792359687
+    ],
+    "n": 629
+   },
+   {
+    "id": "first_break_reclaimed_1d",
+    "text": "First confirmed breaks fully reclaimed within one trading day",
+    "unit": "share",
+    "post_hoc": false,
+    "source": {
+     "file": "research/two_model/onz/out/onz_results.json",
+     "path": [
+      "D_first_break_failure",
+      "all",
+      "p_reclaim_close_above_zone"
+     ]
+    },
+    "estimate": 0.6610878661087866,
+    "ci95": [
+     0.619045112781955,
+     0.7002189407623887
+    ],
+    "n": 478
+   },
+   {
+    "id": "chance_reclaim_1d",
+    "text": "Matched random entries moving the same distance against the trade within a day",
+    "unit": "share",
+    "post_hoc": true,
+    "source": {
+     "file": "research/two_model/onz/out/supp.json",
+     "path": [
+      "a_break_failure_vs_chance",
+      "all",
+      "reclaimed_on_15m_close",
+      "matched_random"
+     ]
+    },
+    "estimate": 0.6224318658280922,
+    "ci95": [
+     0.6079175477337615,
+     0.6376107859531771
+    ],
+    "n": 477
+   },
+   {
+    "id": "move_240_first_break",
+    "text": "Mean move 240 trading minutes after the first break, in the break direction",
+    "unit": "U",
+    "post_hoc": false,
+    "source": {
+     "file": "research/two_model/onz/out/onz_results.json",
+     "path": [
+      "continuation",
+      "first_break",
+      "ret240_u"
+     ]
+    },
+    "estimate": -0.121182123007411,
+    "ci95": [
+     -0.37602327426445487,
+     0.13082556289338354
+    ],
+    "n": 488
+   },
+   {
+    "id": "difference_vs_matched_240",
+    "text": "First break minus matched random entries, 240-minute move (primary test)",
+    "unit": "U",
+    "post_hoc": false,
+    "source": {
+     "file": "research/two_model/onz/out/onz_results.json",
+     "path": [
+      "matched",
+      "first_break",
+      "ret240_u",
+      "difference"
+     ]
+    },
+    "estimate": -0.19467281844031006,
+    "ci95": [
+     -0.47527941180169364,
+     0.06275767429848388
+    ],
+    "n": 487
+   },
+   {
+    "id": "smallest_effect_of_interest",
+    "text": "Smallest effect the study was designed to care about",
+    "unit": "U",
+    "post_hoc": false,
+    "source": {
+     "file": "research/two_model/onz/out/onz_results.json",
+     "path": [
+      "classification",
+      "smallest_effect_of_interest_u"
+     ]
+    },
+    "estimate": 0.42236535412204607
+   },
+   {
+    "id": "P1_net_points",
+    "text": "Policy P1 (first confirmed break), net points per trade",
+    "unit": "points per trade",
+    "post_hoc": false,
+    "source": {
+     "file": "research/two_model/onz/out/onz_results.json",
+     "path": [
+      "policies",
+      "P1_first_break__target_1.5R",
+      "net_pts"
+     ]
+    },
+    "estimate": -1.9733905579399136,
+    "ci95": [
+     -5.923792081482253,
+     2.1270196838425277
+    ],
+    "n": 466
+   },
+   {
+    "id": "P2_net_points",
+    "text": "Policy P2 (second confirmed break), net points per trade",
+    "unit": "points per trade",
+    "post_hoc": false,
+    "source": {
+     "file": "research/two_model/onz/out/onz_results.json",
+     "path": [
+      "policies",
+      "P2_second_break__target_1.5R",
+      "net_pts"
+     ]
+    },
+    "estimate": -1.4485023041474643,
+    "ci95": [
+     -6.81641879584655,
+     4.563596166685204
+    ],
+    "n": 217
+   },
+   {
+    "id": "P3_net_points",
+    "text": "Policy P3 (retest confirmation), net points per trade",
+    "unit": "points per trade",
+    "post_hoc": false,
+    "source": {
+     "file": "research/two_model/onz/out/onz_results.json",
+     "path": [
+      "policies",
+      "P3_retest_confirmation__target_1.5R",
+      "net_pts"
+     ]
+    },
+    "estimate": -1.358505917159763,
+    "ci95": [
+     -6.9509757671350725,
+     4.302282186369198
+    ],
+    "n": 338
+   },
+   {
+    "id": "second_minus_first_240",
+    "text": "Second break minus first break, 240-minute move",
+    "unit": "U",
+    "post_hoc": false,
+    "source": {
+     "file": "research/two_model/onz/out/onz_results.json",
+     "path": [
+      "E_second_vs_first_break",
+      "continuation_second_minus_first",
+      "ret240_u"
+     ]
+    },
+    "estimate": -0.036862045910363725,
+    "ci95": [
+     -0.4383273609278872,
+     0.35998441655171026
+    ],
+    "n": 222
+   },
+   {
+    "id": "sequence_minus_ordinary_240",
+    "text": "Full sequence minus ordinary breaks after a smaller rebound, 240-minute move (unplanned)",
+    "unit": "U",
+    "post_hoc": false,
+    "source": {
+     "file": "research/two_model/onz/out/onz_results.json",
+     "path": [
+      "sequence_vs_ordinary_breaks",
+      "minus_break_after_smaller_rebound",
+      "ret240_u"
+     ]
+    },
+    "estimate": -0.4544108364717754,
+    "ci95": [
+     -0.8737396349768931,
+     -0.06468587965264301
+    ],
+    "n": 488
+   },
+   {
+    "id": "ordinary_minus_matched_240",
+    "text": "Ordinary zone breaks minus matched random entries, 240-minute move (lead only)",
+    "unit": "U",
+    "post_hoc": true,
+    "source": {
+     "file": "research/two_model/onz/out/supp.json",
+     "path": [
+      "b_ordinary_breaks_vs_matched",
+      "both",
+      "ret240_u",
+      "difference"
+     ]
+    },
+    "estimate": 0.22517619374151662,
+    "ci95": [
+     -0.05619757937583278,
+     0.5338227335590767
+    ],
+    "n": 443
+   }
+  ],
+  "post_hoc_observations": [
+   {
+    "status": "POST_HOC_LEAD_NOT_A_FINDING",
+    "text": "Zone breaks with no meaningful rebound leaned positive against matched random entries (+0.23 [-0.06, +0.53] U at 240 minutes). Unplanned, unadjusted and close to ordinary momentum; it would need its own preregistration on untouched data."
+   }
+  ]
+ },
+ "scope": {
+  "instruments": [
+   "NQ"
+  ],
+  "venue": "CME Globex",
+  "sessions": "full Globex session (regular hours and overnight)",
+  "timeframe": "15-minute zones; 1-minute sequence; zones live five trading days",
+  "evidence_window": [
+   "2017-04-03",
+   "2021-12-31"
+  ],
+  "definitions": "zone = complete 15-min consolidation base (2-8 bars, height <= 1.5 U) before a displacement bar (body >= 1.25 U); touch -> rebound >= 1 U -> return -> first completed 15-min close beyond the far boundary; U = mean true range of the last 20 regular-hours 15-min bars. Full detail in the preregistration.",
+  "pattern_tags": [
+   "supply_demand_zone",
+   "zone_break_after_rebound",
+   "rejection_rebound_return_break",
+   "breakout_continuation_after_zone_break",
+   "second_break_after_failed_break",
+   "break_and_retest_entry"
+  ],
+  "decision_tags": [
+   "directional_entry_on_pattern_completion"
+  ],
+  "regime_coverage": {
+   "long_trend": {
+    "insufficient_history": 0.2138,
+    "up": 0.7862
+   },
+   "vol_state": {
+    "high": 0.2057,
+    "insufficient_history": 0.2301,
+    "low": 0.3035,
+    "normal": 0.2607
+   },
+   "governed_regime": {
+    "balanced_range": 0.1527,
+    "bear_expansion": 0.0061,
+    "bear_trend": 0.055,
+    "bull_expansion": 0.0041,
+    "bull_trend": 0.5662,
+    "compression": 0.0061,
+    "uncertain": 0.2098
+   },
+   "n_signals": 491,
+   "signal_counts": {
+    "long_trend": {
+     "insufficient_history": 105,
+     "up": 386
+    },
+    "vol_state": {
+     "high": 101,
+     "insufficient_history": 113,
+     "low": 149,
+     "normal": 128
+    },
+    "governed_regime": {
+     "balanced_range": 75,
+     "bear_expansion": 3,
+     "bear_trend": 27,
+     "bull_expansion": 2,
+     "bull_trend": 278,
+     "compression": 3,
+     "uncertain": 103
+    }
+   },
+   "session_counts": {
+    "long_trend": {
+     "down": 2,
+     "insufficient_history": 252,
+     "up": 909
+    },
+    "vol_state": {
+     "high": 286,
+     "insufficient_history": 271,
+     "low": 329,
+     "normal": 277
+    },
+    "governed_regime": {
+     "balanced_range": 181,
+     "bear_expansion": 9,
+     "bear_trend": 82,
+     "bull_expansion": 22,
+     "bull_trend": 618,
+     "compression": 2,
+     "uncertain": 249
+    }
+   },
+   "n_sessions": 1163,
+   "basis": "first-break signals, labelled with the conditions at the last regular-hours close before the signal (mr1-conditions-0.1)"
+  }
+ },
+ "validity": {
+  "evidence_strength": "exploratory",
+  "data_previously_explored": true,
+  "permanent_rule": false,
+  "not_covered": [
+   "falling markets (none of the 491 signals came while the trailing one-year return was negative; only 2 of the 1163 sessions in the window were)",
+   "instruments other than NQ",
+   "other zone definitions, including hand-drawn zones",
+   "any period after 2021",
+   "the effect of earnings and unscheduled news, which could not be tagged"
+  ],
+  "revisit_only_if": [
+   "a genuinely new economic hypothesis for why the sequence should carry information",
+   "data that no earlier Aurum study has used",
+   "a market regime the evidence did not contain, tested under its own preregistration"
+  ],
+  "review_after": "2027-11-11T00:00:00+00:00"
+ },
+ "guidance": {
+  "effect": "ADVISORY_ONLY",
+  "when_matched_in_scope": [
+   "Do not treat completion of this sequence as directional evidence.",
+   "Expect a first break to be reclaimed about as often as chance for that distance.",
+   "A proposal to trade this sequence repeats a tested idea and needs a new economic hypothesis first."
+  ],
+  "when_matched_out_of_scope": [
+   "The evidence does not cover this instrument or these market conditions. Treat the finding as background, not as a result for this case.",
+   "Any test here needs its own preregistration. The earlier negative result neither supports nor rules it out."
+  ],
+  "required_checks": [
+   "Compare with random entries matched on volatility, hour and prior trend.",
+   "Measure expectancy after costs, not the completion rate.",
+   "Compare any failure or success rate with the chance rate for the same price distance."
+  ],
+  "do_not": [
+   "infer an edge from how often the pattern completes",
+   "treat this finding as proof the pattern fails in regimes it did not cover",
+   "use this finding inside a replay dated before it was learned"
+  ]
+ }
+}

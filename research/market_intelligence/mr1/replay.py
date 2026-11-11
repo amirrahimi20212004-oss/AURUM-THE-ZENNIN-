@@ -12,6 +12,7 @@ from pathlib import Path
 import cycle
 import investigate as INV
 import outcomes as OUT
+from knowledge import KnowledgeBase
 from ledger import ChainLog
 from pit_store import NS, PITStore
 
@@ -30,8 +31,11 @@ class ReplayClock:
 
 
 def run(store: PITStore, sessions: list[str], out_dir: Path, code_version: str = "unversioned",
-        policy: dict | None = None) -> dict:
+        policy: dict | None = None, kb: KnowledgeBase | None = None) -> dict:
+    """`kb` is the research knowledge base. It is read only through kb.advise(t, ...) / kb.check_proposal(t, ...), so
+    a finding learned after the replay clock's current time is invisible. Advisories never change the action."""
     policy = policy or cycle.POLICY
+    kb = KnowledgeBase.load() if kb is None else kb
     out_dir = Path(out_dir)
     for f in out_dir.glob("*.jsonl"):
         f.unlink()
@@ -58,6 +62,7 @@ def run(store: PITStore, sessions: list[str], out_dir: Path, code_version: str =
             if fc.get("status") == "OK":
                 fc["cost_stress"] = cycle.cost_points(int(s[:4]), stress=True)
             dec = cycle.decide(obs, fc, policy)
+            know = kb.advise(t, cycle.knowledge_context(obs))
             obs_rec = {k: v_ for k, v_ in obs.data.items() if k not in ("overnight_history", "overnight_history_dates")}
             obs_rec["overnight_history_n"] = len(obs.data.get("overnight_history", []))
             rec = logs["decisions"].append(dict(
@@ -66,7 +71,7 @@ def run(store: PITStore, sessions: list[str], out_dir: Path, code_version: str =
                 exit_available_at=OUT.exit_time(obs.data["next_t0"]) if obs.data.get("next_t0") else None,
                 instrument="NQ.c.0 (CME, continuous front month)", horizon="overnight: RTH close -> next RTH open",
                 store_hash=store_hash, as_of=v.as_of, observation=obs_rec, unavailable=obs.unavailable,
-                evidence_fact_ids=obs.used_fact_ids, relevance=rel, forecast=fc, decision=dec,
+                evidence_fact_ids=obs.used_fact_ids, relevance=rel, forecast=fc, decision=dec, knowledge=know,
                 policy=policy, code_version=code_version, ai_note=None))
             pending[s] = rec
             summary["decisions"] += 1
@@ -87,6 +92,8 @@ def run(store: PITStore, sessions: list[str], out_dir: Path, code_version: str =
                 summary["investigations"] += 1
                 prop = INV.propose(dec, ev, attr)
                 if prop:
+                    prop["knowledge_check"] = kb.check_proposal(
+                        t, prop.get("tags", []), "NQ", cycle.CND.labels(dec["observation"].get("conditions", {})))
                     logs["proposals"].append(dict(kind="PROPOSAL", t=t, investigation_id=irec["record_hash"], **prop))
                     summary["proposals"] += 1
     summary["log_heads"] = {k: lg.head() for k, lg in logs.items()}

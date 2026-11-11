@@ -1,0 +1,233 @@
+{
+ "note": "ILLUSTRATIVE contexts; no market data read; advisories never change a forecast or an action",
+ "cases": [
+  {
+   "case": "replay decision in 2019 (before the finding existed)",
+   "as_of": "2019-07-30T20:00:02+00:00",
+   "instrument": "NQ",
+   "tags": [
+    "zone_break_after_rebound"
+   ],
+   "conditions": {
+    "long_trend": "up",
+    "vol_state": "normal",
+    "governed_regime": "bull_trend"
+   },
+   "findings_visible": 0,
+   "note": "no research finding was available at this time",
+   "advisory": null,
+   "proposal_check": {
+    "status": "NO_PRIOR_FINDING",
+    "requires_new_economic_hypothesis": false
+   }
+  },
+  {
+   "case": "assessment after the finding, NQ, rising market",
+   "as_of": "2026-12-01T15:00:00+00:00",
+   "instrument": "NQ",
+   "tags": [
+    "zone_break_after_rebound"
+   ],
+   "conditions": {
+    "long_trend": "up",
+    "vol_state": "normal",
+    "governed_regime": "bull_trend"
+   },
+   "findings_visible": 1,
+   "note": "advisories inform the record; they do not change the forecast or the action",
+   "advisory": {
+    "finding_id": "KB-ONZ-2026-11",
+    "weight_class": "IN_SCOPE",
+    "out_of_scope_reasons": [],
+    "flags": [],
+    "guidance": [
+     "Do not treat completion of this sequence as directional evidence.",
+     "Expect a first break to be reclaimed about as often as chance for that distance.",
+     "A proposal to trade this sequence repeats a tested idea and needs a new economic hypothesis first."
+    ],
+    "required_checks": [
+     "Compare with random entries matched on volatility, hour and prior trend.",
+     "Measure expectancy after costs, not the completion rate.",
+     "Compare any failure or success rate with the chance rate for the same price distance."
+    ],
+    "effect": "ADVISORY_ONLY"
+   },
+   "proposal_check": {
+    "status": "REPEATS_NEGATIVE_FINDING_IN_SCOPE",
+    "requires_new_economic_hypothesis": true
+   }
+  },
+  {
+   "case": "assessment after the finding, NQ, falling market",
+   "as_of": "2026-12-01T15:00:00+00:00",
+   "instrument": "NQ",
+   "tags": [
+    "zone_break_after_rebound"
+   ],
+   "conditions": {
+    "long_trend": "down",
+    "vol_state": "high",
+    "governed_regime": "bear_trend"
+   },
+   "findings_visible": 1,
+   "note": "advisories inform the record; they do not change the forecast or the action",
+   "advisory": {
+    "finding_id": "KB-ONZ-2026-11",
+    "weight_class": "OUT_OF_SCOPE",
+    "out_of_scope_reasons": [
+     "long_trend=down was 0% of the evidence (below 10%)",
+     "governed_regime=bear_trend was 6% of the evidence (below 10%)"
+    ],
+    "flags": [],
+    "guidance": [
+     "The evidence does not cover this instrument or these market conditions. Treat the finding as background, not as a result for this case.",
+     "Any test here needs its own preregistration. The earlier negative result neither supports nor rules it out."
+    ],
+    "required_checks": [
+     "Compare with random entries matched on volatility, hour and prior trend.",
+     "Measure expectancy after costs, not the completion rate.",
+     "Compare any failure or success rate with the chance rate for the same price distance."
+    ],
+    "effect": "ADVISORY_ONLY"
+   },
+   "proposal_check": {
+    "status": "PRIOR_FINDING_OUT_OF_SCOPE",
+    "requires_new_economic_hypothesis": false
+   }
+  },
+  {
+   "case": "assessment after the finding, a different instrument",
+   "as_of": "2026-12-01T15:00:00+00:00",
+   "instrument": "XAUUSD",
+   "tags": [
+    "zone_break_after_rebound"
+   ],
+   "conditions": {
+    "long_trend": "up",
+    "vol_state": "normal",
+    "governed_regime": "bull_trend"
+   },
+   "findings_visible": 1,
+   "note": "advisories inform the record; they do not change the forecast or the action",
+   "advisory": {
+    "finding_id": "KB-ONZ-2026-11",
+    "weight_class": "OUT_OF_SCOPE",
+    "out_of_scope_reasons": [
+     "instrument XAUUSD not in the evidence (NQ)"
+    ],
+    "flags": [],
+    "guidance": [
+     "The evidence does not cover this instrument or these market conditions. Treat the finding as background, not as a result for this case.",
+     "Any test here needs its own preregistration. The earlier negative result neither supports nor rules it out."
+    ],
+    "required_checks": [
+     "Compare with random entries matched on volatility, hour and prior trend.",
+     "Measure expectancy after costs, not the completion rate.",
+     "Compare any failure or success rate with the chance rate for the same price distance."
+    ],
+    "effect": "ADVISORY_ONLY"
+   },
+   "proposal_check": {
+    "status": "PRIOR_FINDING_OUT_OF_SCOPE",
+    "requires_new_economic_hypothesis": false
+   }
+  },
+  {
+   "case": "assessment after the finding, conditions unknown",
+   "as_of": "2026-12-01T15:00:00+00:00",
+   "instrument": "NQ",
+   "tags": [
+    "zone_break_after_rebound"
+   ],
+   "conditions": {
+    "long_trend": "insufficient_history",
+    "vol_state": "insufficient_history",
+    "governed_regime": "uncertain"
+   },
+   "findings_visible": 1,
+   "note": "advisories inform the record; they do not change the forecast or the action",
+   "advisory": {
+    "finding_id": "KB-ONZ-2026-11",
+    "weight_class": "OUT_OF_SCOPE",
+    "out_of_scope_reasons": [
+     "long_trend of the current market is unknown: coverage cannot be confirmed",
+     "vol_state of the current market is unknown: coverage cannot be confirmed",
+     "governed_regime of the current market is unknown: coverage cannot be confirmed"
+    ],
+    "flags": [],
+    "guidance": [
+     "The evidence does not cover this instrument or these market conditions. Treat the finding as background, not as a result for this case.",
+     "Any test here needs its own preregistration. The earlier negative result neither supports nor rules it out."
+    ],
+    "required_checks": [
+     "Compare with random entries matched on volatility, hour and prior trend.",
+     "Measure expectancy after costs, not the completion rate.",
+     "Compare any failure or success rate with the chance rate for the same price distance."
+    ],
+    "effect": "ADVISORY_ONLY"
+   },
+   "proposal_check": {
+    "status": "PRIOR_FINDING_OUT_OF_SCOPE",
+    "requires_new_economic_hypothesis": false
+   }
+  },
+  {
+   "case": "assessment after the finding, an unrelated decision",
+   "as_of": "2026-12-01T15:00:00+00:00",
+   "instrument": "NQ",
+   "tags": [
+    "overnight_variance"
+   ],
+   "conditions": {
+    "long_trend": "up",
+    "vol_state": "normal",
+    "governed_regime": "bull_trend"
+   },
+   "findings_visible": 1,
+   "note": "no visible finding matches this context",
+   "advisory": null,
+   "proposal_check": {
+    "status": "NO_PRIOR_FINDING",
+    "requires_new_economic_hypothesis": false
+   }
+  },
+  {
+   "case": "assessment after the review date",
+   "as_of": "2028-01-15T15:00:00+00:00",
+   "instrument": "NQ",
+   "tags": [
+    "zone_break_after_rebound"
+   ],
+   "conditions": {
+    "long_trend": "up",
+    "vol_state": "normal",
+    "governed_regime": "bull_trend"
+   },
+   "findings_visible": 1,
+   "note": "advisories inform the record; they do not change the forecast or the action",
+   "advisory": {
+    "finding_id": "KB-ONZ-2026-11",
+    "weight_class": "IN_SCOPE",
+    "out_of_scope_reasons": [],
+    "flags": [
+     "REVIEW_DUE: past the finding's review date"
+    ],
+    "guidance": [
+     "Do not treat completion of this sequence as directional evidence.",
+     "Expect a first break to be reclaimed about as often as chance for that distance.",
+     "A proposal to trade this sequence repeats a tested idea and needs a new economic hypothesis first."
+    ],
+    "required_checks": [
+     "Compare with random entries matched on volatility, hour and prior trend.",
+     "Measure expectancy after costs, not the completion rate.",
+     "Compare any failure or success rate with the chance rate for the same price distance."
+    ],
+    "effect": "ADVISORY_ONLY"
+   },
+   "proposal_check": {
+    "status": "REPEATS_NEGATIVE_FINDING_IN_SCOPE",
+    "requires_new_economic_hypothesis": true
+   }
+  }
+ ]
+}
