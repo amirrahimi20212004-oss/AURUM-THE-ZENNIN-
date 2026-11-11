@@ -752,7 +752,6 @@
    "text_access": "abstract only",
    "text_access_note": "journal paywalled; AQR summary page and AQR-published data file read; arXiv title matches were different papers",
    "versions": [
-    "10.2139/ssrn.5933974",
     "10.2139/ssrn.2089463",
     "10.1016/j.jfineco.2011.11.003"
    ],
@@ -1065,8 +1064,7 @@
    "versions": [
     "10.3386/w8160",
     "10.2139/ssrn.267792",
-    "10.1111/1468-0262.00418",
-    "10.3386/w11775"
+    "10.1111/1468-0262.00418"
    ],
    "open_texts": [
     {
@@ -1114,9 +1112,7 @@
     "10.2139/ssrn.1315328",
     "10.2139/ssrn.948309",
     "10.17016/feds.2007.11",
-    "10.1093/rfs/hhp008",
-    "10.2139/ssrn.2534007",
-    "10.1016/j.jfineco.2016.02.001"
+    "10.1093/rfs/hhp008"
    ],
    "open_texts": [
     {
@@ -1214,6 +1210,12 @@
   "W23_arxiv_2504.15985v2": "different paper; title-search false match",
   "W23_nber_w11775": "different paper ('Roughing it up', Andersen, Bollerslev & Diebold); same authors, not W23",
   "W26_arxiv_0904.0900v3": "different paper (Eisler, Bouchaud & Kockelkoren, order-book events); not W26"
+ },
+ "rejected_versions": {
+  "10.2139/ssrn.5933974": "W04: 'Nonlinear Time Series Momentum' (2025), a different paper",
+  "10.3386/w11775": "W23: 'Roughing it Up' (2005), a different paper",
+  "10.2139/ssrn.2534007": "W24: 'Roughing up Beta' (2014), a different paper",
+  "10.1016/j.jfineco.2016.02.001": "W24: 'Roughing up beta' (2016), a different paper"
  },
  "quote_check": {
   "verified": 38,

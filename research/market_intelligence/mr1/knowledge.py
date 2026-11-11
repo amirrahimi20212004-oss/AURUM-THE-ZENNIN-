@@ -48,6 +48,11 @@ LESSON_TYPES = {
     "COMPLETION_IS_NOT_EXPECTANCY": "a high completion probability that did not become positive trading expectancy",
     "CONTROLS_CHALLENGED_SIGNAL": "matched controls removed or reversed the apparent signal",
     "SCOPED_NEGATIVE_RESULT": "a negative result that informs later assessments without being a rule for all regimes",
+    # academic pilot (2026-11-11)
+    "DEVELOPMENT_SUPPORT_NOT_VALIDATED": "a published effect that appeared in explored data and still needs independent data",
+    "EFFECT_SMALLER_THAN_COSTS": "an effect whose size is at or below realistic trading costs",
+    "EXPOSURE_NOT_TIMING": "a rule whose returns in the sample equal passive market exposure, so it shows no timing skill",
+    "INCONCLUSIVE_UNDERPOWERED": "a test too small or too noisy to support or reject the claim",
 }
 MIN_COVERAGE = 0.10        # PROVISIONAL: a condition counts as covered when at least 10% of the evidence shares it
 REGIME_DIMS = ("long_trend", "vol_state", "governed_regime")

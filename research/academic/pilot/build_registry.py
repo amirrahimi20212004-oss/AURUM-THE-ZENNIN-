@@ -33,6 +33,12 @@ REJECTED = {
     "W23_nber_w11775": "different paper ('Roughing it up', Andersen, Bollerslev & Diebold); same authors, not W23",
     "W26_arxiv_0904.0900v3": "different paper (Eisler, Bouchaud & Kockelkoren, order-book events); not W26",
 }
+REJECTED_VERSIONS = {   # Crossref title-search matches that are different papers (post-freeze metadata correction)
+    "10.2139/ssrn.5933974": "W04: 'Nonlinear Time Series Momentum' (2025), a different paper",
+    "10.3386/w11775": "W23: 'Roughing it Up' (2005), a different paper",
+    "10.2139/ssrn.2534007": "W24: 'Roughing up Beta' (2014), a different paper",
+    "10.1016/j.jfineco.2016.02.001": "W24: 'Roughing up beta' (2016), a different paper",
+}
 REJECTED_ABSTRACT_SOURCES = {"arxiv:1702.07374v1", "arxiv:1904.04912v3", "arxiv:2504.15985v2", "arxiv:0904.0900v3"}
 
 
@@ -308,9 +314,9 @@ def build():
         w["abstract_sources_rejected"] = [s for s in w.get("abstract_sources", []) if s in REJECTED_ABSTRACT_SOURCES]
     out = dict(built_utc="2026-11-11", spec="research/academic/AURUM_STRATEGY_EXTRACTION_SPEC.md",
                families=FAM, claims=CLAIMS, works=[{k: w[k] for k in ("work_id", "title", "first_author", "journal_doi",
-               "text_access", "text_access_note")} | dict(versions=[v["doi"] for v in w["versions"]],
+               "text_access", "text_access_note")} | dict(versions=[v["doi"] for v in w["versions"] if v["doi"] not in REJECTED_VERSIONS],
                open_texts=w.get("open_texts", []), abstract_sources_rejected=w["abstract_sources_rejected"]) for w in works],
-               rejected_false_matches=REJECTED, quote_check=dict(verified=n_ok, failed=n_bad, log=log),
+               rejected_false_matches=REJECTED, rejected_versions=REJECTED_VERSIONS, quote_check=dict(verified=n_ok, failed=n_bad, log=log),
                extraction_passes="one manual pass (deviation from the two-draft rule; see module docstring)")
     json.dump(out, open(HERE / "hypotheses.json", "w"), indent=1, ensure_ascii=False)
     return out

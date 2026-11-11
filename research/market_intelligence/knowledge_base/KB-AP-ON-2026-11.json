@@ -1,0 +1,215 @@
+{
+ "schema": "mr1-knowledge-0.1",
+ "finding_id": "KB-AP-ON-2026-11",
+ "experiment": {
+  "experiment_id": "AP-ON",
+  "experiment_name": "Night vs day returns on NQ (Cliff, Cooper & Gulen 2008 transfer)",
+  "experiment_type": "academic_reproduction_development_stage",
+  "source_module": "research.academic.pilot",
+  "related_hypothesis": "Cliff, Cooper & Gulen 2008",
+  "related_relationship": null,
+  "related_strategy": null,
+  "dataset_reference": "Databento GLBX.MDP3 ohlcv-1m NQ, full Globex session, 2017-04-03..2021-12-31 (held; $0; explored DEV)",
+  "parameter_reference": "research/academic/pilot/PILOT_PREREG.md @ 474da11",
+  "lifecycle": [
+   {
+    "status": "created",
+    "at": "2026-11-11T23:25:25+00:00",
+    "ref": "commit 474da11 (rules frozen before any outcome)"
+   },
+   {
+    "status": "running",
+    "at": "2026-11-11T23:25:25+00:00",
+    "ref": "single frozen run"
+   },
+   {
+    "status": "completed",
+    "at": "2026-11-11T23:25:36+00:00",
+    "ref": "pilot_results.json; results commit"
+   }
+  ],
+  "status_meaning": "'completed' only: the owner has not reviewed this pilot. Development evidence; never validated."
+ },
+ "result": {
+  "outcome": "inconclusive_development_evidence",
+  "confidence": null,
+  "confidence_note": "not assigned; the intervals in lesson.claims carry the uncertainty",
+  "validation_status": "exploratory_not_validated",
+  "learned_at": "2026-11-11T23:25:36+00:00",
+  "summary": "NQ earned 8.7 bp per night (16:00 to 09:30, significant) and 3.8 bp per day session; the difference, 4.8 bp, was not significant. Unlike the paper, the day session was not near zero in this rising market.",
+  "evidence_references": [
+   {
+    "kind": "experiment_registry",
+    "reference_id": "AP-H15a",
+    "description": "research/two_model/EXPERIMENT_REGISTRY.csv row"
+   },
+   {
+    "kind": "experiment_registry",
+    "reference_id": "AP-H15b",
+    "description": "research/two_model/EXPERIMENT_REGISTRY.csv row"
+   },
+   {
+    "kind": "preregistration",
+    "reference_id": "research/academic/pilot/PILOT_PREREG.md@474da11",
+    "description": "frozen rules"
+   },
+   {
+    "kind": "report",
+    "reference_id": "research/academic/pilot/PILOT_REPORT.md",
+    "description": "pilot report"
+   },
+   {
+    "kind": "results_file",
+    "reference_id": "research/academic/pilot/pilot_results.json",
+    "description": "every statistic of the frozen run"
+   },
+   {
+    "kind": "extraction_record",
+    "reference_id": "research/academic/pilot/hypotheses.json",
+    "description": "claims, provenance and quotes"
+   }
+  ]
+ },
+ "lesson": {
+  "types": [
+   "INCONCLUSIVE_UNDERPOWERED",
+   "SCOPED_NEGATIVE_RESULT"
+  ],
+  "statements": {
+   "INCONCLUSIVE_UNDERPOWERED": "NQ earned 8.7 bp per night (16:00 to 09:30, significant) and 3.8 bp per day session; the difference, 4.8 bp, was not significant. Unlike the paper, the day session was not near zero in this rising market.",
+   "SCOPED_NEGATIVE_RESULT": "The paper's first-hour decline did not appear: 09:30-10:30 averaged +2.3 bp on NQ, the opposite sign. Fading the open lost money at every cost level in 2017-2021."
+  },
+  "claims": [
+   {
+    "id": "night_bp",
+    "text": "Mean night return",
+    "unit": "bp",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H15a",
+      "night_bp"
+     ]
+    },
+    "estimate": 8.656780392821736,
+    "ci95": [
+     4.745560260823472,
+     12.561674363951768
+    ],
+    "n": 956
+   },
+   {
+    "id": "night_minus_day_bp",
+    "text": "Night minus day",
+    "unit": "bp",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H15a",
+      "night_minus_day_bp"
+     ]
+    },
+    "estimate": 4.814391841802562,
+    "ci95": [
+     -1.7835366027090167,
+     11.970359666419105
+    ],
+    "n": 956
+   },
+   {
+    "id": "first_hour_bp",
+    "text": "First trading hour 09:30-10:30",
+    "unit": "bp",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H15b",
+      "first_hour_bp"
+     ]
+    },
+    "estimate": 2.290887055224098,
+    "ci95": [
+     -0.8901782790431005,
+     5.310136977092658
+    ],
+    "n": 956
+   }
+  ],
+  "post_hoc_observations": []
+ },
+ "scope": {
+  "instruments": [
+   "NQ"
+  ],
+  "venue": "CME Globex",
+  "sessions": "see definitions",
+  "timeframe": "session",
+  "evidence_window": [
+   "2017-04-03",
+   "2021-12-31"
+  ],
+  "definitions": "night = 16:00 ET to 09:30 ET; day = 09:30 to 16:00; first hour = 09:30 to 10:30",
+  "pattern_tags": [
+   "overnight_return_premium",
+   "night_vs_day",
+   "first_hour_reversal"
+  ],
+  "decision_tags": [
+   "session_exposure_rule"
+  ],
+  "regime_coverage": {
+   "long_trend": {
+    "insufficient_history": 1.0
+   },
+   "vol_state": {
+    "high": 0.2824,
+    "insufficient_history": 0.1402,
+    "low": 0.2751,
+    "normal": 0.3023
+   },
+   "n_units": 956,
+   "basis": "pilot causal labels at the previous regular-session close; governed_regime not computed"
+  }
+ },
+ "validity": {
+  "evidence_strength": "exploratory",
+  "data_previously_explored": true,
+  "permanent_rule": false,
+  "not_covered": [
+   "individual stocks",
+   "the paper's 1990s-2000s sample",
+   "any period after 2021",
+   "instruments other than NQ",
+   "falling markets: NQ's trailing one-year return was negative on almost no day of the window"
+  ],
+  "revisit_only_if": [
+   "data no earlier Aurum test of this mechanism has used (2010-2016 NQ, or another market), under a new preregistration"
+  ],
+  "review_after": "2027-11-11T00:00:00+00:00"
+ },
+ "guidance": {
+  "effect": "ADVISORY_ONLY",
+  "when_matched_in_scope": [
+   "Overnight holding of NQ earned its premium in a bull market; the evidence that night beats day is weak.",
+   "Do not fade the NQ open on this literature."
+  ],
+  "when_matched_out_of_scope": [
+   "The evidence does not cover these conditions or this instrument. Treat it as background only.",
+   "Any test here needs its own preregistration on data this pilot did not use."
+  ],
+  "required_checks": [
+   "Compare overnight exposure with intraday exposure, not with zero."
+  ],
+  "do_not": [
+   "treat being long overnight as an edge over being long",
+   "use this finding inside a replay dated before it was learned",
+   "treat development evidence as validation"
+  ]
+ }
+}

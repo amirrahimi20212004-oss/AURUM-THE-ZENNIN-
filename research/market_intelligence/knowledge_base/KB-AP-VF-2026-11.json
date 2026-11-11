@@ -1,0 +1,235 @@
+{
+ "schema": "mr1-knowledge-0.1",
+ "finding_id": "KB-AP-VF-2026-11",
+ "experiment": {
+  "experiment_id": "AP-VF",
+  "experiment_name": "Realized-volatility forecasting (ABDL 2003 reproduction on NQ)",
+  "experiment_type": "academic_reproduction_development_stage",
+  "source_module": "research.academic.pilot",
+  "related_hypothesis": "Andersen, Bollerslev, Diebold & Labys 2003",
+  "related_relationship": null,
+  "related_strategy": null,
+  "dataset_reference": "Databento GLBX.MDP3 ohlcv-1m NQ, full Globex session, 2017-04-03..2021-12-31 (held; $0; explored DEV)",
+  "parameter_reference": "research/academic/pilot/PILOT_PREREG.md @ 474da11",
+  "lifecycle": [
+   {
+    "status": "created",
+    "at": "2026-11-11T23:25:25+00:00",
+    "ref": "commit 474da11 (rules frozen before any outcome)"
+   },
+   {
+    "status": "running",
+    "at": "2026-11-11T23:25:25+00:00",
+    "ref": "single frozen run"
+   },
+   {
+    "status": "completed",
+    "at": "2026-11-11T23:25:36+00:00",
+    "ref": "pilot_results.json; results commit"
+   }
+  ],
+  "status_meaning": "'completed' only: the owner has not reviewed this pilot. Development evidence; never validated."
+ },
+ "result": {
+  "outcome": "development_support_not_validated",
+  "confidence": null,
+  "confidence_note": "not assigned; the intervals in lesson.claims carry the uncertainty",
+  "validation_status": "exploratory_not_validated",
+  "learned_at": "2026-11-11T23:25:36+00:00",
+  "summary": "A long-memory model of daily realized volatility from 30-minute NQ returns forecast next-day realized variance better than GARCH(1,1) on daily returns out of sample (2020-2021, parameters frozen on 2017-2019): QLIKE 0.220 vs 0.283 (Diebold-Mariano t = 3.68), Mincer-Zarnowitz R2 0.57 vs 0.50. This agrees with the paper and the wider literature. It is a forecasting result, not a trading edge, and the out-of-sample years include the 2020 volatility shock.",
+  "evidence_references": [
+   {
+    "kind": "experiment_registry",
+    "reference_id": "AP-H23",
+    "description": "research/two_model/EXPERIMENT_REGISTRY.csv row"
+   },
+   {
+    "kind": "preregistration",
+    "reference_id": "research/academic/pilot/PILOT_PREREG.md@474da11",
+    "description": "frozen rules"
+   },
+   {
+    "kind": "report",
+    "reference_id": "research/academic/pilot/PILOT_REPORT.md",
+    "description": "pilot report"
+   },
+   {
+    "kind": "results_file",
+    "reference_id": "research/academic/pilot/pilot_results.json",
+    "description": "every statistic of the frozen run"
+   },
+   {
+    "kind": "extraction_record",
+    "reference_id": "research/academic/pilot/hypotheses.json",
+    "description": "claims, provenance and quotes"
+   }
+  ]
+ },
+ "lesson": {
+  "types": [
+   "DEVELOPMENT_SUPPORT_NOT_VALIDATED"
+  ],
+  "statements": {
+   "DEVELOPMENT_SUPPORT_NOT_VALIDATED": "A long-memory model of daily realized volatility from 30-minute NQ returns forecast next-day realized variance better than GARCH(1,1) on daily returns out of sample (2020-2021, parameters frozen on 2017-2019): QLIKE 0.220 vs 0.283 (Diebold-Mariano t = 3.68), Mincer-Zarnowitz R2 0.57 vs 0.50. This agrees with the paper and the wider literature. It is a forecasting result, not a trading edge, and the out-of-sample years include the 2020 volatility shock."
+  },
+  "claims": [
+   {
+    "id": "qlike_var_rv",
+    "text": "QLIKE loss, long-memory realized-volatility model",
+    "unit": "QLIKE",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H23",
+      "qlike",
+      "VAR_RV"
+     ]
+    },
+    "estimate": 0.21967840872254316,
+    "n": 403
+   },
+   {
+    "id": "qlike_garch",
+    "text": "QLIKE loss, GARCH(1,1)",
+    "unit": "QLIKE",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H23",
+      "qlike",
+      "GARCH"
+     ]
+    },
+    "estimate": 0.28332860925961273,
+    "n": 403
+   },
+   {
+    "id": "dm_t_vs_garch",
+    "text": "Diebold-Mariano t (positive = realized-volatility model better)",
+    "unit": "t",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H23",
+      "dm_vs_VAR_RV",
+      "GARCH",
+      "t"
+     ]
+    },
+    "estimate": 3.680546732720714
+   },
+   {
+    "id": "mz_r2_var_rv",
+    "text": "Mincer-Zarnowitz R2, long-memory model",
+    "unit": "R2",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H23",
+      "mz",
+      "VAR_RV",
+      "r2"
+     ]
+    },
+    "estimate": 0.5709864825367724,
+    "n": 403
+   },
+   {
+    "id": "mz_r2_garch",
+    "text": "Mincer-Zarnowitz R2, GARCH(1,1)",
+    "unit": "R2",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H23",
+      "mz",
+      "GARCH",
+      "r2"
+     ]
+    },
+    "estimate": 0.4977583786240245,
+    "n": 403
+   }
+  ],
+  "post_hoc_observations": []
+ },
+ "scope": {
+  "instruments": [
+   "NQ"
+  ],
+  "venue": "CME Globex",
+  "sessions": "see definitions",
+  "timeframe": "daily; 30-minute returns inside each Globex session",
+  "evidence_window": [
+   "2017-04-03",
+   "2021-12-31"
+  ],
+  "definitions": "RV = sum of squared 30-minute log returns 18:00-17:00 ET; model AR(5) on (1-L)^d log sqrt(RV), d by GPH on 2017-2019",
+  "pattern_tags": [
+   "realized_volatility_forecast",
+   "volatility_model_choice",
+   "long_memory_volatility"
+  ],
+  "decision_tags": [
+   "risk_sizing_input"
+  ],
+  "regime_coverage": {
+   "long_trend": {
+    "insufficient_history": 1.0
+   },
+   "vol_state": {
+    "high": 0.2844,
+    "low": 0.3566,
+    "normal": 0.359
+   },
+   "n_units": 429,
+   "basis": "pilot causal labels at the previous regular-session close; governed_regime not computed"
+  }
+ },
+ "validity": {
+  "evidence_strength": "exploratory",
+  "data_previously_explored": true,
+  "permanent_rule": false,
+  "not_covered": [
+   "horizons beyond one day",
+   "use of the forecast for sizing or stops (not tested)",
+   "any period after 2021",
+   "instruments other than NQ",
+   "falling markets: NQ's trailing one-year return was negative on almost no day of the window"
+  ],
+  "revisit_only_if": [
+   "data no earlier Aurum test of this mechanism has used (2010-2016 NQ, or another market), under a new preregistration",
+   "a proposal to use the forecast in a decision, tested for its effect on that decision"
+  ],
+  "review_after": "2027-11-11T00:00:00+00:00"
+ },
+ "guidance": {
+  "effect": "ADVISORY_ONLY",
+  "when_matched_in_scope": [
+   "Prefer an intraday realized-volatility forecast over daily-return GARCH as a volatility input, and say it is development evidence.",
+   "A volatility forecast is not a directional signal."
+  ],
+  "when_matched_out_of_scope": [
+   "The evidence does not cover these conditions or this instrument. Treat it as background only.",
+   "Any test here needs its own preregistration on data this pilot did not use."
+  ],
+  "required_checks": [
+   "Compare against GARCH and RiskMetrics with QLIKE and Mincer-Zarnowitz on data not used here."
+  ],
+  "do_not": [
+   "infer return predictability from volatility predictability",
+   "use this finding inside a replay dated before it was learned",
+   "treat development evidence as validation"
+  ]
+ }
+}

@@ -56,6 +56,23 @@ def test_every_claim_equals_the_frozen_output_it_cites(onz):
     assert {"closed_through_by_expiry", "difference_vs_matched_240", "P1_net_points", "first_break_reclaimed_1d"} <= ids
 
 
+def test_every_entry_claim_equals_its_frozen_output(kb):
+    """All findings (ONZ and the academic pilot): each claim equals the frozen result it cites; registry rows exist."""
+    rows = {r["experiment_id"] for r in csv.DictReader(open(ROOT / "research/two_model/EXPERIMENT_REGISTRY.csv"))}
+    for f in kb.view(AFTER):
+        for c in f.raw["lesson"]["claims"]:
+            d = json.load(open(ROOT / c["source"]["file"]))
+            for k in c["source"]["path"]:
+                d = d[k]
+            if isinstance(d, dict):
+                assert c["estimate"] == d["est"] and c["ci95"] == [d["lo"], d["hi"]], (f.id, c["id"])
+            else:
+                assert c["estimate"] == d, (f.id, c["id"])
+        for r in f.raw["result"]["evidence_references"]:
+            if r["kind"] == "experiment_registry":
+                assert r["reference_id"] in rows, (f.id, r["reference_id"])
+
+
 def test_entry_points_at_the_registry_and_does_not_replace_it(onz):
     rows = {r["experiment_id"] for r in csv.DictReader(open(ROOT / "research/two_model/EXPERIMENT_REGISTRY.csv"))}
     refs = [r for r in onz["result"]["evidence_references"] if r["kind"] == "experiment_registry"]
@@ -94,7 +111,7 @@ def test_replayed_decisions_carry_no_hindsight(store, kb, tmp_path):
     assert summary["decisions"] == 2
     for r in recs:
         assert r["knowledge"]["findings_visible"] == 0 and r["knowledge"]["advisories"] == []
-        assert r["knowledge"]["findings_total"] == 1 and r["observation"]["conditions"]["status"] == "OK"
+        assert r["knowledge"]["findings_total"] == len(kb.view(AFTER)) and r["observation"]["conditions"]["status"] == "OK"
 
 
 # ------------------------------------------------------------------ scoped, advisory, revisable
