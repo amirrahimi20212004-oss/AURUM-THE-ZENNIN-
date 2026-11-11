@@ -1,0 +1,9 @@
+PAYEMS 57 requests so far 452
+CPIAUCSL 57 requests so far 908
+{
+ "fomc": "OK (43 statements)",
+ "alfred:PAYEMS": "OK (57 releases)",
+ "alfred:CPIAUCSL": "OK (57 releases)",
+ "earnings": "UNAVAILABLE: data.sec.gov is refused by this environment's network policy (proxy 403), and SEC asks automated clients for a contact identity that is not supplied. Earnings = UNKNOWN.",
+ "other_news": "UNAVAILABLE: no point-in-time news archive is held. Unscheduled news = UNKNOWN."
+}
