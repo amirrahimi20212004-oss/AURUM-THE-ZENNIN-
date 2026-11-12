@@ -1,0 +1,63 @@
+{
+ "bars_17xx": {
+  "total": 21011,
+  "minute_max": 30,
+  "share_before_1715": 0.7512255485222027,
+  "by_year": {
+   "2010": 2283,
+   "2011": 4524,
+   "2012": 4372,
+   "2013": 3451,
+   "2014": 3700,
+   "2015": 2680,
+   "2016": 1
+  },
+  "trading_day_rule": "17:xx ET maps to trading day d in both jdata.trading_day and engine.add_sessions (before 18:00)"
+ },
+ "coverage_missing": {
+  "n": 28,
+  "quarterly_expiry_fridays": 27,
+  "other": [
+   "2014-12-31"
+  ],
+  "reason": "calendar front keeps the expiring contract through its expiry Friday (as Databento NQ.c.0 does); it stops trading at the 09:30 ET final settlement, so that session has no RTH bars for the front. The DEV grid also lacks quarterly expiry Fridays (noted 2026-11-12). These sessions are inside MMF roll windows (excluded)."
+ },
+ "volume_switch_days_before_old_expiry": {
+  "values": [
+   3,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "median": 4.0
+ },
+ "buffer_forced_sessions": {
+  "n": 107,
+  "per_quarter": 3.962962962962963,
+  "share_mr2_front_14h_volume_ge_100": 0.9719626168224299,
+  "median_mr2_front_prev_day_volume_share": 0.018754959244030873
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "started_utc": "2026-11-12T12:58:43+00:00",
+ "quotes": {
+  "m1": {
+   "cost": 9.046808257699,
+   "records": 2478045
+  },
+  "h1a": {
+   "cost": 0.013506338,
+   "records": 1363
+  },
+  "h1b": {
+   "cost": 0.010038092732,
+   "records": 1013
+  }
+ },
+ "total_quoted_usd": 9.070352688431,
+ "limit_usd": 9.25,
+ "requests": {
+  "m1": {
+   "dataset": "GLBX.MDP3",
+   "start": "2010-06-06",
+   "end": "2017-01-01",
+   "symbols": "NQ.FUT",
+   "schema": "ohlcv-1m",
+   "stype_in": "parent",
+   "quoted_records": 2478045,
+   "quoted_usd": 9.046808257699
+  },
+  "h1a": {
+   "dataset": "GLBX.MDP3",
+   "start": "2013-02-24",
+   "end": "2013-04-08",
+   "symbols": "NQ.FUT",
+   "schema": "ohlcv-1h",
+   "stype_in": "parent",
+   "quoted_records": 1363,
+   "quoted_usd": 0.013506338
+  },
+  "h1b": {
+   "dataset": "GLBX.MDP3",
+   "start": "2016-11-27",
+   "end": "2016-12-20",
+   "symbols": "NQ.FUT",
+   "schema": "ohlcv-1h",
+   "stype_in": "parent",
+   "quoted_records": 1013,
+   "quoted_usd": 0.010038092732
+  }
+ },
+ "downloads": {
+  "h1a": {
+   "path": "/home/user/aurum_data/databento/ohlcv-1h/NQ_FUT_ohlcv1h_sample_20130224_20130408.dbn.zst",
+   "bytes": 24634,
+   "seconds": 4.7,
+   "sha256": "312ae4fbc867442578232f6d2d27c49f8ad113ac148761b6dffa52878eec1f6c"
+  },
+  "h1b": {
+   "path": "/home/user/aurum_data/databento/ohlcv-1h/NQ_FUT_ohlcv1h_sample_20161127_20161220.dbn.zst",
+   "bytes": 20037,
+   "seconds": 5.3,
+   "sha256": "d6e17415df1e83d1f5d9dc71059ad844be39e3d055c2b2d8a28cb077d78dffd5"
+  },
+  "m1": {
+   "path": "/home/user/aurum_data/databento/ohlcv-1m/NQ_FUT_ohlcv1m_20100606_20170101.dbn.zst",
+   "bytes": 34265811,
+   "seconds": 29.1,
+   "sha256": "1aa81ebb6dc0a1dd0ad40d9ce70f390a5c180fc6c7c2933cb2785e7cc23390d8"
+  }
+ },
+ "finished_utc": "2026-11-12T12:59:29+00:00"
+}
