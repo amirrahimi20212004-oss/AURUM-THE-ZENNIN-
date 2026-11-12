@@ -1,0 +1,60 @@
+{
+ "note": "free metadata quotes 2026-11-12; not purchases",
+ "quotes": {
+  "ohlcv-1m NQ.v.0 2010-06-06..2017-01-01": {
+   "cost": 7.687880396843,
+   "records": 2105816,
+   "bytes": 117925696
+  },
+  "ohlcv-1h NQ.v.0 2010-06-06..2017-01-01": {
+   "cost": 0.392674729228,
+   "records": 39627,
+   "bytes": 2219112
+  },
+  "ohlcv-1h NQ.v.0 sample 2013-02-24..2013-04-08 (Mar-2013 roll + DST start)": {
+   "cost": 0.006916671991,
+   "records": 698,
+   "bytes": 39088
+  },
+  "ohlcv-1h NQ.v.0 sample 2016-10-23..2016-12-01 (Dec-2016 roll window starts 12-07; DST end 11-06)": {
+   "cost": 0.006332024932,
+   "records": 639,
+   "bytes": 35784
+  },
+  "ohlcv-1h NQ.v.0 sample 2016-11-27..2016-12-20 (Dec-2016 roll + expiry)": {
+   "cost": 0.00365652144,
+   "records": 369,
+   "bytes": 20664
+  },
+  "ohlcv-1h NQ.FUT 2010-06-06..2017-01-01 (M-R2 v1.1 original)": {
+   "cost": 0.738944336772,
+   "records": 74571,
+   "bytes": 4175976
+  },
+  "ohlcv-1m NQ.FUT 2010-06-06..2017-01-01": {
+   "cost": 9.046808257699,
+   "records": 2478045,
+   "bytes": 138770520
+  },
+  "ohlcv-1m NQ.c.0 2010-06-06..2017-01-01": {
+   "cost": 7.450893372297,
+   "records": 2040902,
+   "bytes": 114290512
+  },
+  "ohlcv-1h NQ.FUT 2013-02-24..2013-04-08": {
+   "cost": 0.013506338,
+   "records": 1363,
+   "bytes": 76328
+  },
+  "ohlcv-1h NQ.FUT 2016-11-27..2016-12-20": {
+   "cost": 0.010038092732,
+   "records": 1013,
+   "bytes": 56728
+  },
+  "ohlcv-1m NQ.FUT 2010-06-06..2017-01-01 (requote)": {
+   "cost": 9.046808257699,
+   "records": 2478045,
+   "bytes": 138770520
+  }
+ }
+}

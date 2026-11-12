@@ -1,0 +1,57 @@
+{
+ "doc": "MMF Amendment 1: CONSERVATIVE synthetic power (no real market data).\n\nCompared with forecasting/power_sim.py (v1.0):\n* the baseline does NOT know its volatility component: it sees it with log-error sd 0.20 (an estimated forecast);\n* unpredictable daily log-vol shock sd 0.40 with AR(1) persistence 0.3 (autocorrelated loss differences);\n* RV measurement noise sd 0.50 (5-minute RV over 6 hours is noisier than the v1.0 assumption);\n* n_est 378, n_oos 900 (windows.json after early-close allowance);\n* alpha = 0.05 / 8 one-sided (Holm first step over the 8 primary contrasts of Amendment 1).\nMaps each planted incremental effect to its implied Spearman rho with |scaled move| and its expected QLIKE gain, so the\nminimum improvement can be read in both units.\n",
+ "params": {
+  "n_est": 378,
+  "n_oos": 900,
+  "reps": 400,
+  "alpha": 0.00625,
+  "base_err": 0.2,
+  "shock": 0.4,
+  "shock_ar": 0.3,
+  "rv_noise": 0.5
+ },
+ "results": {
+  "0.05": {
+   "power_rv_qlike": 0.0925,
+   "power_event_brier": 0.015,
+   "implied_rho": 0.04443750831999625,
+   "mean_rel_qlike_gain": 0.006759319015983772,
+   "mean_brier_skill": -0.0016764887697778075
+  },
+  "0.1": {
+   "power_rv_qlike": 0.4225,
+   "power_event_brier": 0.055,
+   "implied_rho": 0.08693862392637859,
+   "mean_rel_qlike_gain": 0.03307474088800819,
+   "mean_brier_skill": 0.0008223017877187039
+  },
+  "0.15": {
+   "power_rv_qlike": 0.8075,
+   "power_event_brier": 0.115,
+   "implied_rho": 0.12917649432651818,
+   "mean_rel_qlike_gain": 0.07805320514871553,
+   "mean_brier_skill": 0.004577467722602368
+  },
+  "0.2": {
+   "power_rv_qlike": 0.9325,
+   "power_event_brier": 0.2025,
+   "implied_rho": 0.17376900700639297,
+   "mean_rel_qlike_gain": 0.1281978880302164,
+   "mean_brier_skill": 0.010989414431528167
+  },
+  "0.3": {
+   "power_rv_qlike": 0.995,
+   "power_event_brier": 0.34,
+   "implied_rho": 0.24991972707500415,
+   "mean_rel_qlike_gain": 0.2528791949351391,
+   "mean_brier_skill": 0.02967186469898783
+  },
+  "0.4": {
+   "power_rv_qlike": 1.0,
+   "power_event_brier": 0.4375,
+   "implied_rho": 0.32363686785242946,
+   "mean_rel_qlike_gain": 0.3767016417844972,
+   "mean_brier_skill": 0.05165852633999909
+  }
+ }
+}
