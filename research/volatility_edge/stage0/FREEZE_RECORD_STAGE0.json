@@ -1,11 +1,28 @@
 {
- "created_utc": "2026-11-12T19:40:01+00:00",
- "statement": "Stage 0 options screen frozen before any option quote is purchased or viewed. Quote $0.0229 (169 requests); proposed cap $0.10. fetch_stage0.py and run_stage0.py refuse on any hash mismatch.",
+ "created_utc": "2026-11-12T19:50:37+00:00",
+ "statement": "Stage 0 Amendment 1 freeze, before any option quote is purchased or viewed. Gates unchanged; 'upper bound' relabelled as a favourable-scenario feasibility estimate; scenarios SB-SD and wide exit costs reported.",
+ "amendment": "STAGE0_AMENDMENT_1.md",
+ "previous_record": "research/volatility_edge/stage0/FREEZE_RECORD_STAGE0_v1.0.json",
+ "previous_record_sha256": "812045d97b3cb8a562cd17723305a21123f57fd84560173c1212f9a54476fa3f",
+ "unchanged_since_v1": {
+  "research/volatility_edge/stage0/STAGE0_SPEC.md": true,
+  "research/volatility_edge/stage0/stage0.py": false,
+  "research/volatility_edge/stage0/run_stage0.py": true,
+  "research/volatility_edge/stage0/fetch_stage0.py": true,
+  "research/volatility_edge/stage0/eligible_and_quote.py": true,
+  "research/volatility_edge/stage0/eligible_and_quote.json": true,
+  "research/volatility_edge/stage0/expiry_census.py": true,
+  "research/volatility_edge/stage0/expiry_census.json": true,
+  "research/volatility_edge/stage0/nq_weekly_roots.json": true,
+  "research/volatility_edge/stage0/tests/test_stage0.py": false,
+  "research/volatility_edge/stage0/stage0_tests.log": false,
+  "research/forecasting/out_2010_2016/forecasts_T2.csv": true
+ },
  "max_purchase_usd": 0.1,
- "exact_quote_usd": 0.022876262663,
  "files": {
   "research/volatility_edge/stage0/STAGE0_SPEC.md": "2380150099ad5e034b9c63ed5a3a4819217df49bb1b5fa711f29f0e8115f2688",
-  "research/volatility_edge/stage0/stage0.py": "ae3c5534f078d4e3c8410ecfce01a189ec1f440eacd9a576217f005324c4af0f",
+  "research/volatility_edge/stage0/STAGE0_AMENDMENT_1.md": "57d4dccc6eb33b1d8d24223a3fd17d7b21bd08b1bbd535c5de76fb3af051a1ac",
+  "research/volatility_edge/stage0/stage0.py": "cf87352b147c1c419d0c1a7079d31b195484e5da6a9db0b50314f26acdb4b4d9",
   "research/volatility_edge/stage0/run_stage0.py": "9619f9de6ac505dd0b3e42a7d38a04e1c1e322f3aaa6f2cfd13e246f7e0bfb11",
   "research/volatility_edge/stage0/fetch_stage0.py": "e754bc8b24998a73c969cc3c11575257fc677e4ca04393d557d4854c0ba396ac",
   "research/volatility_edge/stage0/eligible_and_quote.py": "ae6ad520e8825f1c380498aaf1b9f3b2dbe6ead6a5a89135b445fbaae72b20fd",
@@ -13,8 +30,11 @@
   "research/volatility_edge/stage0/expiry_census.py": "25c73e68c0c19e12389499d1dbc207204197f7ec2ae096f349f60e645600be84",
   "research/volatility_edge/stage0/expiry_census.json": "e2fb33c22466a7b3bb407f580206244d61918c53281b589c8e87d078500373c4",
   "research/volatility_edge/stage0/nq_weekly_roots.json": "c7b88a2cf9681a8c8b14b3a34be414d9ad7029cc48749dd739051299a49531fb",
-  "research/volatility_edge/stage0/tests/test_stage0.py": "135ec4f36805ba8956fb0050e21e09384a47b5822bd334a1093e4844ffde4e01",
-  "research/volatility_edge/stage0/stage0_tests.log": "d38d6ca0f8f560a709bdedfc3743836ddb0ea564a208d135a4acfbf42bd82006",
+  "research/volatility_edge/stage0/tests/test_stage0.py": "0e05a08cbe990e06efaed26b17ca9f99ae932de8d834a772d255b643e45dc32d",
+  "research/volatility_edge/stage0/stage0_tests.log": "c5269efb5698c6f3c3d7aafeccc1783146ce09177bb6a03e1c977e5d8c1b1b14",
+  "research/volatility_edge/stage0/STAGE0_SPEC_v1.0.md": "2380150099ad5e034b9c63ed5a3a4819217df49bb1b5fa711f29f0e8115f2688",
+  "research/volatility_edge/stage0/stage0_v1.0.py": "ae3c5534f078d4e3c8410ecfce01a189ec1f440eacd9a576217f005324c4af0f",
+  "research/volatility_edge/stage0/FREEZE_RECORD_STAGE0_v1.0.json": "812045d97b3cb8a562cd17723305a21123f57fd84560173c1212f9a54476fa3f",
   "research/forecasting/out_2010_2016/forecasts_T2.csv": "81b3fbc85b2dd0a08bb2b17ce81f001cff7293b6413771c757fdf1ac5a774d22"
  }
 }

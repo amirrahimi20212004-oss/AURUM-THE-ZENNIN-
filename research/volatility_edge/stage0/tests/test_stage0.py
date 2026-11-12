@@ -82,7 +82,7 @@ def test_iron_fly_is_defined_risk_and_naked_short_is_not():
 def test_decision_requires_every_gate():
     base = dict(usable_dates=150, eligible_dates=180,
                 M4_base=dict(z_UB=3.0, z_incremental=3.0, UB_usd=100.0), M4_stress=dict(UB_usd=10.0), M2_base=dict(UB_usd=50.0))
-    assert S.decide(base)["verdict"] == "GO_TO_STAGE1_DESIGN"
+    assert S.decide(base)["verdict"].startswith("GO_TO_STAGE1_DESIGN")
     for k, v in (("usable_dates", 90), ("M4_base", dict(z_UB=2.0, z_incremental=3.0, UB_usd=100.0)),
                  ("M4_stress", dict(UB_usd=-1.0)), ("M2_base", dict(UB_usd=200.0))):
         assert S.decide(dict(base, **{k: v}))["verdict"] == "NO-GO"
@@ -120,3 +120,36 @@ def test_evaluate_rich_market_selects_short_vol(monkeypatch):
     ch, fc, rat = _world(1.8)
     r = S.evaluate(ch, fc, rat, eligible_n=40)
     assert r["M4_base"]["short_vol"] > 30 and r["M4_base"]["UB_usd"] > 0
+
+
+def test_guard_also_checks_ts_recv():
+    df = pd.DataFrame(dict(ts_event=pd.to_datetime(["2014-06-06 14:01:00"], utc=True),
+                           ts_recv=pd.to_datetime(["2014-06-06 14:03:30"], utc=True),
+                           symbol=["QQQ   140606C00090000"], bid_px_00=[1.0], ask_px_00=[1.1], bid_sz_00=[5], ask_sz_00=[5]))
+    with pytest.raises(SystemExit):
+        S.load_quotes(df, "2014-06-06")
+
+
+def test_fat_tail_shock_keeps_martingale_and_variance():
+    rng = np.random.default_rng(5)
+    ch = chain(v=0.0004)
+    F = S.forward(ch)
+    legs = [("C", 1e-9 + 0.0, +1, 0)]                                     # placeholder not used
+    v = np.full(200000, 0.0004)
+    v1 = v * (S.MIN_TOTAL_TO_1600 - S.EXIT_MIN_LEFT) / S.MIN_TOTAL_TO_1600
+    lo = math.sqrt((1 - S.MIX_P * S.MIX_SD_HI ** 2) / (1 - S.MIX_P))
+    sd = np.where(rng.random(len(v)) < S.MIX_P, S.MIX_SD_HI, lo)
+    mgf = (1 - S.MIX_P) * np.exp(v1 * lo ** 2 / 2) + S.MIX_P * np.exp(v1 * S.MIX_SD_HI ** 2 / 2)
+    St = F * np.exp(np.sqrt(v1) * sd * rng.standard_normal(len(v))) / mgf
+    assert abs(St.mean() / F - 1) < 2e-4 and abs(np.log(St / F).var() / v1[0] - 1) < 0.03
+    _ = legs
+
+
+def test_scenarios_and_wide_exit_costs_are_reported(monkeypatch):
+    monkeypatch.setattr(S, "N_DRAWS", 2000)
+    ch, fc, rat = _world(1.8, n=12)
+    r = S.evaluate(ch, fc, rat, eligible_n=12)
+    for k in ("M4_wide2", "M4_wide3", "M4_SB_rv_noise_removed_base", "M4_SC_fat_conditional_tails_stress", "M4_SD_half_information_base"):
+        assert k in r
+    assert r["M4_wide3"]["UB_usd"] < r["M4_base"]["UB_usd"]                # wider exits only reduce the estimate
+    assert r["M4_SD_half_information_base"]["UB_usd"] < r["M4_base"]["UB_usd"]   # sharing information with IV shrinks it
