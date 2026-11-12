@@ -1,0 +1,57 @@
+{
+ "design": "Market Movement Forecasting: SYNTHETIC power simulation (no real market outcome is used).\n\nDGP per day t: baseline volatility s_t (known to the baseline model, persistent), an extra predictable component\nx_t ~ N(0,1) known only to the conditional model, true vol sigma_t = s_t * exp(beta * x_t + u_t - c).\nWindow return r_t = sigma_t * z_t (Student-t, 5 df, unit variance); realized variance RV_t = sigma_t^2 * exp(eta_t),\neta ~ N(-0.061, 0.35) (measurement noise), plus an unpredictable daily log-vol shock u ~ N(0, 0.35) known to no model. Event E_t = |r_t| >= 2 s_t.\nModels: baseline uses s_t (calibrated in-sample); conditional fits log-variance slope on x and a logistic on (x) in a\n480-day estimation sample; evaluation on n_oos days. One-sided DM (HAC lag 10), alpha = 0.05/4 (Holm first step).\nReports power by beta, and the Spearman rho(x, |r|/s) that each beta implies (to compare with the S1-tail rho 0.15-0.31).\n",
+ "n_est": 480,
+ "n_oos": 1000,
+ "reps": 400,
+ "alpha": 0.0125,
+ "results": {
+  "0.05": {
+   "power_qlike_rv": 0.45,
+   "power_brier_event": 0.0125,
+   "implied_rho_x_abs_scaled_move": 0.046754152538517516,
+   "mean_rel_qlike_gain": 0.02140388346729816,
+   "mean_brier_skill": -0.001183846104374301,
+   "event_rate": 0.06077027027027027
+  },
+  "0.1": {
+   "power_qlike_rv": 0.955,
+   "power_brier_event": 0.1075,
+   "implied_rho_x_abs_scaled_move": 0.08891275389071099,
+   "mean_rel_qlike_gain": 0.08549530027632989,
+   "mean_brier_skill": 0.0012681127845154288,
+   "event_rate": 0.061177364864864865
+  },
+  "0.15": {
+   "power_qlike_rv": 1.0,
+   "power_brier_event": 0.2225,
+   "implied_rho_x_abs_scaled_move": 0.13181028161252073,
+   "mean_rel_qlike_gain": 0.17767665650787187,
+   "mean_brier_skill": 0.006819286166856976,
+   "event_rate": 0.061890202702702714
+  },
+  "0.2": {
+   "power_qlike_rv": 1.0,
+   "power_brier_event": 0.285,
+   "implied_rho_x_abs_scaled_move": 0.1753569941496405,
+   "mean_rel_qlike_gain": 0.2841507128258114,
+   "mean_brier_skill": 0.012962844539399759,
+   "event_rate": 0.062238175675675675
+  },
+  "0.3": {
+   "power_qlike_rv": 1.0,
+   "power_brier_event": 0.4375,
+   "implied_rho_x_abs_scaled_move": 0.26061485364884096,
+   "mean_rel_qlike_gain": 0.4949851915431709,
+   "mean_brier_skill": 0.03439000713291777,
+   "event_rate": 0.06641047297297298
+  },
+  "0.4": {
+   "power_qlike_rv": 1.0,
+   "power_brier_event": 0.6025,
+   "implied_rho_x_abs_scaled_move": 0.33345415236453957,
+   "mean_rel_qlike_gain": 0.6419954892725493,
+   "mean_brier_skill": 0.06115150676113105,
+   "event_rate": 0.0682179054054054
+  }
+ }
+}

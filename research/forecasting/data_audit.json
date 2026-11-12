@@ -1,0 +1,159 @@
+{
+ "note": "free metadata only; quotes are not purchases",
+ "window": [
+  "2010-06-06",
+  "2017-01-01"
+ ],
+ "dataset_range": {
+  "start": "2010-06-06T00:00:00.000000000Z",
+  "end": "2026-11-11T21:25:05.025009000Z",
+  "schema": {
+   "mbo": {
+    "start": "2017-05-21T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "mbp-1": {
+    "start": "2010-06-06T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "mbp-10": {
+    "start": "2010-06-06T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "tbbo": {
+    "start": "2010-06-06T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "trades": {
+    "start": "2010-06-06T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "bbo-1s": {
+    "start": "2010-06-06T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "bbo-1m": {
+    "start": "2010-06-06T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "ohlcv-1s": {
+    "start": "2010-06-06T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "ohlcv-1m": {
+    "start": "2010-06-06T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "ohlcv-1h": {
+    "start": "2010-06-06T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "ohlcv-1d": {
+    "start": "2010-06-06T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "definition": {
+    "start": "2010-06-06T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "statistics": {
+    "start": "2010-06-06T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "status": {
+    "start": "2010-06-06T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "cmbp-1": {
+    "start": "2017-05-21T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "cbbo-1s": {
+    "start": "2017-05-21T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   },
+   "cbbo-1m": {
+    "start": "2017-05-21T00:00:00.000000000Z",
+    "end": "2026-11-11T21:25:05.025009000Z"
+   }
+  }
+ },
+ "condition_counts": {
+  "available": 2050,
+  "degraded": 8
+ },
+ "degraded_or_missing_days": [
+  {
+   "date": "2014-06-11",
+   "condition": "degraded",
+   "last_modified_date": "2026-08-31"
+  },
+  {
+   "date": "2014-06-12",
+   "condition": "degraded",
+   "last_modified_date": "2026-08-31"
+  },
+  {
+   "date": "2014-06-13",
+   "condition": "degraded",
+   "last_modified_date": "2026-08-31"
+  },
+  {
+   "date": "2014-06-15",
+   "condition": "degraded",
+   "last_modified_date": "2026-08-30"
+  },
+  {
+   "date": "2014-09-22",
+   "condition": "degraded",
+   "last_modified_date": "2026-08-30"
+  },
+  {
+   "date": "2014-09-23",
+   "condition": "degraded",
+   "last_modified_date": "2026-08-30"
+  },
+  {
+   "date": "2014-09-24",
+   "condition": "degraded",
+   "last_modified_date": "2026-08-31"
+  },
+  {
+   "date": "2014-09-25",
+   "condition": "degraded",
+   "last_modified_date": "2026-08-31"
+  }
+ ],
+ "quotes_usd": {
+  "ohlcv-1m NQ.c.0 (calendar front month; same as held DEV)": {
+   "cost": 7.450893372297,
+   "records": 2040902,
+   "bytes": 114290512
+  },
+  "ohlcv-1m NQ.v.0 (volume-roll front month)": {
+   "cost": 7.687880396843,
+   "records": 2105816,
+   "bytes": 117925696
+  },
+  "ohlcv-1m NQ.FUT (all contracts, parent)": {
+   "cost": 9.046808257699,
+   "records": 2478045,
+   "bytes": 138770520
+  },
+  "ohlcv-1h NQ.c.0": {
+   "cost": 0.3906532377,
+   "records": 39423,
+   "bytes": 2207688
+  },
+  "ohlcv-1d NQ.c.0": {
+   "cost": 0.020096004009,
+   "records": 2028,
+   "bytes": 113568
+  }
+ },
+ "dev_reference_quote": {
+  "cost": 5.988567993045,
+  "records": 1640351,
+  "bytes": 91859656
+ }
+}
