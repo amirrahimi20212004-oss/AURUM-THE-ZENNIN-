@@ -1,0 +1,191 @@
+{
+ "res": {
+  "2012_QN2": {
+   "n": 128,
+   "not_found": [],
+   "sample": [
+    "QN2M2 C2200",
+    "QN2M2 C2210"
+   ]
+  },
+  "2012_QN4": {
+   "n": 120,
+   "not_found": [],
+   "sample": [
+    "QN4M2 C2200",
+    "QN4M2 C2210"
+   ]
+  },
+  "2012_QNE": {
+   "n": 1736,
+   "not_found": [],
+   "sample": [
+    "QNEM2 C1380",
+    "QNEM2 C1390"
+   ]
+  },
+  "2015_QN1": {
+   "n": 482,
+   "not_found": [],
+   "sample": [
+    "QN1M5 C3870",
+    "QN1M5 C3880"
+   ]
+  },
+  "2015_QN2": {
+   "n": 260,
+   "not_found": [],
+   "sample": [
+    "QN2M5 C3870",
+    "QN2M5 C3880"
+   ]
+  },
+  "2015_QN4": {
+   "n": 228,
+   "not_found": [],
+   "sample": [
+    "QN4M5 C3910",
+    "QN4M5 C3920"
+   ]
+  },
+  "2015_QNE": {
+   "n": 2613,
+   "not_found": [],
+   "sample": [
+    "QNEM5 C2480",
+    "QNEM5 C2490"
+   ]
+  },
+  "2019_QN1": {
+   "n": 1546,
+   "not_found": [],
+   "sample": [
+    "QN1M9 C5600",
+    "QN1M9 C5610"
+   ]
+  },
+  "2019_QN2": {
+   "n": 1283,
+   "not_found": [],
+   "sample": [
+    "QN2M9 C5600",
+    "QN2M9 C5610"
+   ]
+  },
+  "2019_QN3": {
+   "n": 1654,
+   "not_found": [],
+   "sample": [
+    "QN3N9 C0000",
+    "QN3N9 C3500"
+   ]
+  },
+  "2019_QNE": {
+   "n": 2177,
+   "not_found": [],
+   "sample": [
+    "QNEM9 C0000",
+    "QNEM9 C3500"
+   ]
+  },
+  "2021_QN1": {
+   "n": 1030,
+   "not_found": [],
+   "sample": [
+    "QN1N1 C1056",
+    "QN1N1 C1057"
+   ]
+  },
+  "2021_QN2": {
+   "n": 2590,
+   "not_found": [],
+   "sample": [
+    "QN2M1 C1040",
+    "QN2M1 C1041"
+   ]
+  },
+  "2021_QN3": {
+   "n": 2541,
+   "not_found": [],
+   "sample": [
+    "QN3N1 C0650",
+    "QN3N1 C0660"
+   ]
+  },
+  "2021_QN4": {
+   "n": 1130,
+   "not_found": [],
+   "sample": [
+    "QN4M1 C1040",
+    "QN4M1 C1041"
+   ]
+  },
+  "2021_QNE": {
+   "n": 3795,
+   "not_found": [],
+   "sample": [
+    "QNEM1 C0620",
+    "QNEM1 C0630"
+   ]
+  },
+  "2021_Q1A": {
+   "n": 1922,
+   "not_found": [],
+   "sample": [
+    "Q1AM1 C1040",
+    "Q1AM1 C1041"
+   ]
+  },
+  "2021_Q2A": {
+   "n": 1046,
+   "not_found": [],
+   "sample": [
+    "Q2AM1 C1040",
+    "Q2AM1 C1041"
+   ]
+  },
+  "2021_Q1C": {
+   "n": 913,
+   "not_found": [],
+   "sample": [
+    "Q1CN1 C1082",
+    "Q1CN1 C1083"
+   ]
+  },
+  "2021_Q2C": {
+   "n": 1982,
+   "not_found": [],
+   "sample": [
+    "Q2CM1 C1040",
+    "Q2CM1 C1041"
+   ]
+  }
+ },
+ "errors": {
+  "2012_QN1": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: QN1.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2012_QN3": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: QN3.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2012_Q1A": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q1A.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2012_Q2A": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q2A.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2012_Q1B": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q1B.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2012_Q1C": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q1C.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2012_Q2C": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q2C.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2012_Q1D": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q1D.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2015_QN3": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: QN3.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2015_Q1A": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q1A.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2015_Q2A": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q2A.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2015_Q1B": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q1B.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2015_Q1C": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q1C.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2015_Q2C": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q2C.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2015_Q1D": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q1D.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2019_QN4": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: QN4.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2019_Q1A": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q1A.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2019_Q2A": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q2A.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2019_Q1B": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q1B.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2019_Q1C": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q1C.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2019_Q2C": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q2C.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2019_Q1D": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q1D.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2021_QNE": "BentoServerError: 502 <empty message>",
+  "2021_Q1B": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q1B.OPT\ndocumentation: https://databento.com/docs/api-ref",
+  "2021_Q1D": "BentoClientError: 422 symbology_invalid_request\nCould not resolve smart symbols: Q1D.OPT\ndocumentation: https://databento.com/docs/api-ref"
+ }
+}
