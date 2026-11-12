@@ -1,0 +1,45 @@
+{
+ "common_sessions": 1142,
+ "lse_sessions": 1161,
+ "cme_sessions": 1163,
+ "minute_close_abs_diff": {
+  "median": 0.25,
+  "p90": 0.5,
+  "p99": 26.75,
+  "share_eq": 0.38207373478827067,
+  "share_gt_1tick": 0.12759441375903724,
+  "share_gt_1pt": 0.03919125241366923,
+  "share_gt_5pt": 0.03282814675108896
+ },
+ "minute_close_share_gt_1tick_excl_roll_weeks": 0.09710651667173406,
+ "sessions_with_median_diff_gt_2pt": 40,
+ "sessions_with_median_diff_gt_2pt_in_roll_weeks": 36,
+ "minute_open_share_gt_1tick": 0.12318020566707082,
+ "lse_to_cme_volume_ratio": {
+  "median": 0.7246093966690765,
+  "p10": 0.7085798839587173,
+  "p90": 0.7406998477266499
+ },
+ "by_year_share_gt_1tick": {
+  "2017": 0.08468544206249125,
+  "2018": 0.16404980479054554,
+  "2019": 0.09117864303049489,
+  "2020": 0.14457174031642117,
+  "2021": 0.14378366731307907
+ },
+ "note": "structural: prices and volumes only; no strategy outcome computed",
+ "bv2va_signals": {
+  "cme_all_tradeable": 3414,
+  "lse_all_tradeable": 3416,
+  "common_sessions": 970,
+  "cme_common": 3311,
+  "lse_common": 3366,
+  "identical": 2845,
+  "jaccard": 0.7424321503131524,
+  "cme_only": 466,
+  "lse_only": 521,
+  "stored_e1_set_reproduced_exactly": true,
+  "rules": "CME: cross-contract prior-day rule + degraded-day exclusion (e1/cme_rebuild.py); common = tradeable on both tapes",
+  "cme_only_sessions_signals": 103
+ }
+}
