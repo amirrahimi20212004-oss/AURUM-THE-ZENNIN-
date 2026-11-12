@@ -1,0 +1,474 @@
+{
+ "files": {
+  "m1": {
+   "path": "/home/user/aurum_data/databento/ohlcv-1m/NQ_FUT_ohlcv1m_20100606_20170101.dbn.zst",
+   "sha256": "1aa81ebb6dc0a1dd0ad40d9ce70f390a5c180fc6c7c2933cb2785e7cc23390d8",
+   "bytes": 34265811
+  },
+  "h1a": {
+   "path": "/home/user/aurum_data/databento/ohlcv-1h/NQ_FUT_ohlcv1h_sample_20130224_20130408.dbn.zst",
+   "sha256": "312ae4fbc867442578232f6d2d27c49f8ad113ac148761b6dffa52878eec1f6c",
+   "bytes": 24634
+  },
+  "h1b": {
+   "path": "/home/user/aurum_data/databento/ohlcv-1h/NQ_FUT_ohlcv1h_sample_20161127_20161220.dbn.zst",
+   "sha256": "d6e17415df1e83d1f5d9dc71059ad844be39e3d055c2b2d8a28cb077d78dffd5",
+   "bytes": 20037
+  }
+ },
+ "checks": {
+  "file_count": {
+   "records": 2478045,
+   "quoted": 2478045,
+   "ok": true
+  },
+  "window": {
+   "first": "2010-06-06 22:00:00+00:00",
+   "last": "2016-12-30 21:59:00+00:00",
+   "ok": true
+  },
+  "contracts": {
+   "present": [
+    "NQH1",
+    "NQH2",
+    "NQH3",
+    "NQH4",
+    "NQH5",
+    "NQH6",
+    "NQH7",
+    "NQM0",
+    "NQM1",
+    "NQM2",
+    "NQM3",
+    "NQM4",
+    "NQM5",
+    "NQM6",
+    "NQM7",
+    "NQU0",
+    "NQU1",
+    "NQU2",
+    "NQU3",
+    "NQU4",
+    "NQU5",
+    "NQU6",
+    "NQU7",
+    "NQZ0",
+    "NQZ1",
+    "NQZ2",
+    "NQZ3",
+    "NQZ4",
+    "NQZ5",
+    "NQZ6",
+    "NQZ7"
+   ],
+   "expected": [
+    "NQM0",
+    "NQU0",
+    "NQZ0",
+    "NQH1",
+    "NQM1",
+    "NQU1",
+    "NQZ1",
+    "NQH2",
+    "NQM2",
+    "NQU2",
+    "NQZ2",
+    "NQH3",
+    "NQM3",
+    "NQU3",
+    "NQZ3",
+    "NQH4",
+    "NQM4",
+    "NQU4",
+    "NQZ4",
+    "NQH5",
+    "NQM5",
+    "NQU5",
+    "NQZ5",
+    "NQH6",
+    "NQM6",
+    "NQU6",
+    "NQZ6",
+    "NQH7"
+   ],
+   "spreads_dropped": 88974,
+   "ok": true
+  },
+  "bar_sanity": {
+   "minute_aligned": true,
+   "duplicates": 0,
+   "ohlc_violations": 0,
+   "off_tick": 0,
+   "ok": true
+  },
+  "timestamps": {
+   "bars_in_halt_1731_1759": 0,
+   "bars_1700_1730": 21011,
+   "bars_1700_1730_by_year": {
+    "2010": 2283,
+    "2011": 4524,
+    "2012": 4372,
+    "2013": 3451,
+    "2014": 3700,
+    "2015": 2680,
+    "2016": 1
+   },
+   "ok": true
+  },
+  "coverage": {
+   "calendar_sessions": 1649,
+   "missing_total": [
+    "2010-06-18",
+    "2010-09-17",
+    "2010-12-17",
+    "2011-03-18",
+    "2011-06-17",
+    "2011-09-16",
+    "2011-12-16",
+    "2012-03-16",
+    "2012-06-15",
+    "2012-09-21",
+    "2012-12-21",
+    "2013-03-15",
+    "2013-06-21",
+    "2013-09-20",
+    "2013-12-20",
+    "2014-03-21",
+    "2014-06-20",
+    "2014-09-19",
+    "2014-12-19",
+    "2014-12-31",
+    "2015-03-20",
+    "2015-06-19",
+    "2015-09-18",
+    "2015-12-18",
+    "2016-03-18",
+    "2016-06-17",
+    "2016-09-16",
+    "2016-12-16"
+   ],
+   "expected_expiry_friday_gaps": [
+    "2010-06-18",
+    "2010-09-17",
+    "2010-12-17",
+    "2011-03-18",
+    "2011-06-17",
+    "2011-09-16",
+    "2011-12-16",
+    "2012-03-16",
+    "2012-06-15",
+    "2012-09-21",
+    "2012-12-21",
+    "2013-03-15",
+    "2013-06-21",
+    "2013-09-20",
+    "2013-12-20",
+    "2014-03-21",
+    "2014-06-20",
+    "2014-09-19",
+    "2014-12-19",
+    "2015-03-20",
+    "2015-06-19",
+    "2015-09-18",
+    "2015-12-18",
+    "2016-03-18",
+    "2016-06-17",
+    "2016-09-16",
+    "2016-12-16"
+   ],
+   "expiry_friday_detail": {
+    "2010-06-18": {
+     "expiring": "NQM0",
+     "next": "NQU0",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2010-09-17": {
+     "expiring": "NQU0",
+     "next": "NQZ0",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2010-12-17": {
+     "expiring": "NQZ0",
+     "next": "NQH1",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2011-03-18": {
+     "expiring": "NQH1",
+     "next": "NQM1",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2011-06-17": {
+     "expiring": "NQM1",
+     "next": "NQU1",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2011-09-16": {
+     "expiring": "NQU1",
+     "next": "NQZ1",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2011-12-16": {
+     "expiring": "NQZ1",
+     "next": "NQH2",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2012-03-16": {
+     "expiring": "NQH2",
+     "next": "NQM2",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2012-06-15": {
+     "expiring": "NQM2",
+     "next": "NQU2",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2012-09-21": {
+     "expiring": "NQU2",
+     "next": "NQZ2",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2012-12-21": {
+     "expiring": "NQZ2",
+     "next": "NQH3",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2013-03-15": {
+     "expiring": "NQH3",
+     "next": "NQM3",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2013-06-21": {
+     "expiring": "NQM3",
+     "next": "NQU3",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2013-09-20": {
+     "expiring": "NQU3",
+     "next": "NQZ3",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2013-12-20": {
+     "expiring": "NQZ3",
+     "next": "NQH4",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2014-03-21": {
+     "expiring": "NQH4",
+     "next": "NQM4",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2014-06-20": {
+     "expiring": "NQM4",
+     "next": "NQU4",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2014-09-19": {
+     "expiring": "NQU4",
+     "next": "NQZ4",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2014-12-19": {
+     "expiring": "NQZ4",
+     "next": "NQH5",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2015-03-20": {
+     "expiring": "NQH5",
+     "next": "NQM5",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2015-06-19": {
+     "expiring": "NQM5",
+     "next": "NQU5",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2015-09-18": {
+     "expiring": "NQU5",
+     "next": "NQZ5",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2015-12-18": {
+     "expiring": "NQZ5",
+     "next": "NQH6",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2016-03-18": {
+     "expiring": "NQH6",
+     "next": "NQM6",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2016-06-17": {
+     "expiring": "NQM6",
+     "next": "NQU6",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2016-09-16": {
+     "expiring": "NQU6",
+     "next": "NQZ6",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    },
+    "2016-12-16": {
+     "expiring": "NQZ6",
+     "next": "NQH7",
+     "rth_bars_expiring": 0,
+     "rth_bars_next": 390,
+     "inside_roll_window": true,
+     "expected_gap": true
+    }
+   },
+   "unexplained_missing": [
+    "2014-12-31"
+   ],
+   "ok": true
+  },
+  "session_completeness": {
+   "share_ge_380": 0.9636143117040631,
+   "short_sessions": [
+    "2010-06-17",
+    "2010-11-26",
+    "2010-12-16",
+    "2011-03-17",
+    "2011-06-16",
+    "2011-11-25",
+    "2011-12-15",
+    "2012-06-14",
+    "2012-07-03",
+    "2012-09-18",
+    "2012-09-19",
+    "2012-09-20",
+    "2012-11-23",
+    "2012-12-20",
+    "2012-12-24",
+    "2013-03-13",
+    "2013-03-14",
+    "2013-06-19",
+    "2013-06-20",
+    "2013-07-03",
+    "2013-09-19",
+    "2013-11-29",
+    "2013-12-19",
+    "2013-12-24",
+    "2014-03-20",
+    "2014-07-03",
+    "2014-09-18",
+    "2014-11-28",
+    "2014-12-24",
+    "2015-11-27",
+    "2015-12-24",
+    "2016-11-25"
+   ],
+   "ok": true
+  },
+  "roll_calendar": {
+   "changes": 27,
+   "all_after_expiry": true,
+   "ok": true
+  },
+  "roll_volume": {
+   "switches": 27,
+   "share_before_10d_buffer": 0.0,
+   "ok": false
+  },
+  "official_hourly_h1a": {
+   "compared": 1120,
+   "only_official": 0,
+   "only_aggregated": 0,
+   "mismatched": 0,
+   "mismatch_share": 0.0,
+   "key_bar_mismatches": 0,
+   "ok": true
+  },
+  "official_hourly_h1b": {
+   "compared": 794,
+   "only_official": 0,
+   "only_aggregated": 1,
+   "mismatched": 0,
+   "mismatch_share": 0.0,
+   "key_bar_mismatches": 0,
+   "ok": true
+  }
+ },
+ "owner_accepted_failures": {
+  "roll_volume": "owner Option A 2026-11-12: accepted and disclosed; see buffer_forced_manifest.csv"
+ },
+ "PASS": true,
+ "amendment": "INTEGRITY_AMENDMENT_1.md"
+}
