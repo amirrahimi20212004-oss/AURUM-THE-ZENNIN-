@@ -119,12 +119,27 @@ def neighbour_stats(P, NB, anchors, outcome="snet", tail=2.0):
     return dict(mean=float(np.mean(means)), tail_rate=float(np.mean(tails)), traded_share=float(np.mean(shares)))
 
 
-def anchor_test(P, NB, anchors, outcome="snet", tail=2.0, n_rand=N_RAND, seed=SEED):
-    """Winners' neighbours vs random anchors' neighbours: rank p for mean and tail rate."""
+def strata_of(P):
+    """Amendment 3: year x vol_state (M-R1 definition), the matching variable for stratified random anchors."""
+    return P.year.astype(str) + "-" + P.vol_state.astype(str)
+
+
+def anchor_test(P, NB, anchors, outcome="snet", tail=2.0, n_rand=N_RAND, seed=SEED, stratified=True):
+    """Anchors' neighbours vs random anchors' neighbours: rank p for mean and tail rate.
+    stratified=True (Amendment 3, primary): each random anchor is drawn from the S1 trades in the SAME year x vol_state
+    stratum as the anchor it replaces (the anchors themselves excluded), so the null keeps the anchors' clustering in
+    time and volatility. stratified=False reproduces the original design's unstratified null (sensitivity)."""
     pool = [a for a in P[P.traded].index if a in NB]
     obs = neighbour_stats(P, NB, anchors, outcome, tail)
     rng = np.random.default_rng(seed)
-    R = [neighbour_stats(P, NB, list(rng.choice(pool, len(anchors), replace=False)), outcome, tail) for _ in range(n_rand)]
+    if stratified:
+        st = strata_of(P)
+        pools = {a: [x for x in pool if st[x] == st[a] and x not in anchors] for a in anchors}
+        pools = {a: (v if v else [x for x in pool if x not in anchors]) for a, v in pools.items()}
+        draw = lambda: [rng.choice(pools[a]) for a in anchors]
+    else:
+        draw = lambda: list(rng.choice(pool, len(anchors), replace=False))
+    R = [neighbour_stats(P, NB, draw(), outcome, tail) for _ in range(n_rand)]
     rm, rt = np.array([r["mean"] for r in R]), np.array([r["tail_rate"] for r in R])
     return dict(observed=obs, random_mean_q=[float(np.quantile(rm, q)) for q in (.025, .5, .975)],
                 random_tail_q=[float(np.quantile(rt, q)) for q in (.025, .5, .975)],
@@ -269,7 +284,8 @@ def run():
         controls={"largest_losers": anchor_test(P, NB, losers10), "median_trades": anchor_test(P, NB, mid)},
         raw_outcome_version=anchor_test(P, NB, win, outcome="net", tail=150.0),
         sensitivity={"k10": anchor_test(P, neighbour_table(Z, 10), win), "k40": anchor_test(P, neighbour_table(Z, 40), win),
-                     "rank_euclidean": anchor_test(P, neighbour_table(Z, K, "rank"), win)},
+                     "rank_euclidean": anchor_test(P, neighbour_table(Z, K, "rank"), win),
+                     "unstratified_null_original_design": anchor_test(P, NB, win, stratified=False)},
         regime=dict(
             neighbour_outcomes_by_period={per: neighbour_stats(P.assign(traded=P.traded & sel), NB, win)
                                           for per, sel in (("2017_2019", P.year <= 2019), ("2020_2021", P.year >= 2020))},
