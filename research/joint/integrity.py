@@ -5,12 +5,17 @@ Every check is PASS/FAIL against a threshold fixed here; any FAIL stops both stu
 Checks
   1. file integrity: SHA-256 recorded; record count within 1% of the quote; nothing outside 2010-06-06..2017-01-01
   2. coverage: every exchange session 2010-06-07..2016-12-30 (windows.py calendar) has calendar-front RTH bars;
-     at most 1% of calendar sessions missing beyond known early closes and the 8 degraded days
+     at most 1% of calendar sessions missing beyond known early closes and the 8 degraded days.
+     INTEGRITY AMENDMENT 1: a quarterly expiry Friday is an EXPECTED gap of the calendar-front rule (the expiring
+     contract settles at 09:30) and is not counted as missing IF the expiring contract has no RTH bars, the next
+     contract has >= 380 RTH bars, and the day lies inside the roll window; any other expiry-Friday pattern counts
   3. contract identities: outright symbols NQ[HMUZ]d only (spreads dropped and counted); every quarterly contract
      expiring 2010-06..2017-03 present; expiry mapping defined for every outright
   4. bar sanity: minute-aligned starts, no duplicate (symbol, ts), low <= open/close <= high, prices on the 0.25 tick
   5. session completeness: >= 95% of non-early-close calendar-front sessions have >= 380 RTH minute bars
-  6. timestamps: every bar start maps to exactly one trading day; no bar inside the 17:00-18:00 ET daily halt
+  6. timestamps: every bar start maps to exactly one trading day; no bar starting inside the daily halt.
+     INTEGRITY AMENDMENT 1 (owner Option A, 2026-11-12): the 2010-2016 CME schedule traded until about 17:30 ET, so
+     the halt checked is 17:31-17:59 ET (was 17:00-17:59, a wrong premise; frozen original: frozen/integrity_c9786c6.py)
   7. roll behaviour: calendar front changes exactly once per quarter, on the first session after expiry; the
      previous-day-volume front switches before the 10-day expiry buffer in >= 90% of quarters (M-R2 v1.1 premise)
   8. official hourly agreement: for every (contract, hour) in the two official hourly samples, aggregated minutes
@@ -73,8 +78,7 @@ def check_minutes(df, quote_records):
     R["bar_sanity"] = dict(minute_aligned=bool(aligned), duplicates=dup, ohlc_violations=ohlc, off_tick=tick,
                            ok=bool(aligned and dup == 0 and ohlc == 0 and tick == 0))
     et = out.ts.dt.tz_convert(J.ET)
-    halt = int(((et.dt.hour == 17)).sum())
-    R["timestamps"] = dict(bars_in_17_18_halt=halt, ok=halt == 0)
+    R["timestamps"] = halt_check(et)
     fronts = J.calendar_front(out)
     fm = J.front_minutes(out, fronts)
     fet = fm.time.dt.tz_convert(J.ET)
@@ -83,9 +87,15 @@ def check_minutes(df, quote_records):
     cal = W.sessions()
     deg = set(pd.to_datetime(sorted(W.DEGRADED)))
     cal_ok = [d for d in cal if d not in deg]
-    missing = [str(d.date()) for d in cal_ok if d not in per.index]
+    missing = [d for d in cal_ok if d not in per.index]
     full = per.reindex(cal_ok).fillna(0)
-    R["coverage"] = dict(calendar_sessions=len(cal_ok), missing=missing, ok=len(missing) <= TH["missing_sessions"] * len(cal_ok))
+    ef = expiry_friday_status(out, missing)
+    expected = {d for d, v in ef.items() if v["expected_gap"]}
+    unexplained = [str(d.date()) for d in missing if d not in expected]
+    R["coverage"] = dict(calendar_sessions=len(cal_ok), missing_total=[str(d.date()) for d in missing],
+                         expected_expiry_friday_gaps=sorted(str(d.date()) for d in expected),
+                         expiry_friday_detail={str(d.date()): v for d, v in ef.items()},
+                         unexplained_missing=unexplained, ok=len(unexplained) <= TH["missing_sessions"] * len(cal_ok))
     complete = float((full >= 380).mean())
     R["session_completeness"] = dict(share_ge_380=complete, short_sessions=[str(d.date()) for d, v in full.items() if 0 < v < 380][:40],
                                      ok=complete >= TH["rth_complete"] - 0.03)       # early closes ~3-4 per year
@@ -99,6 +109,43 @@ def check_minutes(df, quote_records):
     share = float(np.mean(before)) if before else 0.0
     R["roll_volume"] = dict(switches=int(len(sw)), share_before_10d_buffer=share, ok=share >= TH["volume_switch_before_buffer"])
     return R, out
+
+
+def halt_check(et: pd.Series) -> dict:
+    """Integrity Amendment 1: bars may start until 17:30 ET (historical schedule); none may start 17:31-17:59 ET."""
+    mins = et.dt.hour * 60 + et.dt.minute
+    bad = int(((mins >= 17 * 60 + 31) & (mins < 18 * 60)).sum())
+    late = et[(mins >= 17 * 60) & (mins <= 17 * 60 + 30)]
+    return dict(bars_in_halt_1731_1759=bad, bars_1700_1730=int(len(late)),
+                bars_1700_1730_by_year={int(y): int(n) for y, n in late.dt.year.value_counts().sort_index().items()}, ok=bad == 0)
+
+
+def expiry_friday_status(out: pd.DataFrame, days) -> dict:
+    """For each missing calendar day that is a quarterly expiry Friday: RTH bars of the expiring and the next contract,
+    and whether the day is inside the roll window (MMF never uses it)."""
+    exp = {J.contract_expiry(s): s for s in out.symbol.unique()}
+    res = {}
+    d_all = J.trading_day(out.ts)
+    et = out.ts.dt.tz_convert(J.ET)
+    m = et.dt.hour * 60 + et.dt.minute
+    rth = (m >= 570) & (m < 960)
+    for d in days:
+        if d not in exp:
+            continue
+        old = exp[d]
+        later = sorted((e, s) for e, s in exp.items() if e > d)
+        nxt = later[0][1] if later else None
+        g = out[(d_all == d) & rth]
+        n_old, n_next = int((g.symbol == old).sum()), int((g.symbol == nxt).sum()) if nxt else 0
+        inside = bool(_in_roll_window(d))
+        res[d] = dict(expiring=old, next=nxt, rth_bars_expiring=n_old, rth_bars_next=n_next, inside_roll_window=inside,
+                      expected_gap=bool(n_old == 0 and n_next >= 380 and inside))
+    return res
+
+
+def _in_roll_window(d):
+    days = pd.DatetimeIndex([d])
+    return bool(W.roll_mask(days)[0])
 
 
 def check_hourly(out_minutes, official):
@@ -128,7 +175,12 @@ def main():
     for k in ("h1a", "h1b"):
         R[f"official_hourly_{k}"] = check_hourly(out, load(FILES[k]))
     rep["checks"] = R
-    rep["PASS"] = all(v["ok"] for v in R.values())
+    # Owner decision 2026-11-12 (Option A): the roll_volume FAIL is a real discrepancy with an M-R2 premise, accepted
+    # and disclosed (manifest: buffer_forced_manifest.csv); M-R2's frozen selection rule is unchanged.
+    accepted = {"roll_volume": "owner Option A 2026-11-12: accepted and disclosed; see buffer_forced_manifest.csv"}
+    rep["owner_accepted_failures"] = {k: v for k, v in accepted.items() if not R[k]["ok"]}
+    rep["PASS"] = all(v["ok"] for k, v in R.items() if k not in accepted)
+    rep["amendment"] = "INTEGRITY_AMENDMENT_1.md"
     p = HERE / "integrity_report.json"
     if p.exists():
         raise SystemExit("REFUSED: integrity_report.json exists (write-once)")

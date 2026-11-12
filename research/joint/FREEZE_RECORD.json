@@ -24,7 +24,7 @@
   "research/joint/ledger_joint.py": "f8ff341fe8ce5e3c24b7590891b5ad94ee7604f7e3bb2d3f2fd38dff8aa07fbe",
   "research/joint/jdata.py": "2aa65f2daef73241c827b686c8f48c234e4da5b9449633ec205ca4fab194948b",
   "research/joint/isolation.py": "12603834bf2ee36185882df82db411efafc51c1613d99231fab1df8efbc22025",
-  "research/joint/integrity.py": "043d88b902cf6b858882d3155c9406b16a60b83a64bdd1479afaebf52958452d",
+  "research/joint/integrity.py": "324a0eb3234bb5afd7212b32b98db433fe125dc584622b9a29d054b2fa0288df",
   "research/joint/fetch_joint.py": "9b79f5715d86ffa1951b2db263ca53139686615cdca6d4be92979d5923774a0f",
   "research/joint/windows.py": "b5011326c1de70c759e8fb48eeb607c8b27e6bbcb08f025faae57325029df58e",
   "research/joint/tests/test_joint.py": "12018776f397490577c113c85bb176c67e91a51e03d14396f2aa9ac19e8847d1",
@@ -33,6 +33,19 @@
   "research/two_model/regime/features.py": "9fb3bc173fd6f7218f197805d1a3ee6583d77d4d83f44930cc6e37e350f1b6ef",
   "research/two_model/src/engine.py": "1c3d130e551741c54d1f71670524de3e2749a024e910d258cde0fbfe8737231a",
   "research/two_model/src/data.py": "0a00ee39dc0f171ece49c13427a338b6f8b819dc08003d37e451f333fd514e46",
-  "research/market_intelligence/mr1/ledger.py": "906290273717693952656c3f86d56ca108e68c05186e3d6cdfdfff8b3c7e11ab"
+  "research/market_intelligence/mr1/ledger.py": "906290273717693952656c3f86d56ca108e68c05186e3d6cdfdfff8b3c7e11ab",
+  "research/joint/tests/test_integrity_amendment.py": "32ec30db81a461d14ebebe3af3df160dfc2840ada762f230f69dba640c31fc55",
+  "research/joint/buffer_manifest.py": "d547fe68e2c97bdc9ef3df5437dc726c9befe3fcd72987e8846e724a30eb4143",
+  "research/joint/frozen/integrity_c9786c6.py": "043d88b902cf6b858882d3155c9406b16a60b83a64bdd1479afaebf52958452d",
+  "research/joint/frozen/FREEZE_RECORD_c9786c6.json": "a83a46aa1ce41c221429f22f8e2fbbd779e51f705fd206d5bcf3060262b26d31"
+ },
+ "amendment_1": {
+  "created_utc": "2026-11-12T15:42:43+00:00",
+  "owner_approval": "AURUM \u2014 APPROVE OPTION A (2026-11-12), max additional spend $0",
+  "statement": "Integrity Amendment 1: only integrity.py checks 2 (timestamps) and 6 (coverage) are redefined, plus owner-accepted disclosure of the roll_volume finding. No MMF or M-R2 model, target, feature, threshold, exclusion or GO/STOP rule changes; their files' hashes are unchanged from c9786c6.",
+  "previous_record": "research/joint/frozen/FREEZE_RECORD_c9786c6.json",
+  "previous_record_sha256": "a83a46aa1ce41c221429f22f8e2fbbd779e51f705fd206d5bcf3060262b26d31",
+  "integrity_py_old": "043d88b902cf6b858882d3155c9406b16a60b83a64bdd1479afaebf52958452d",
+  "integrity_py_new": "324a0eb3234bb5afd7212b32b98db433fe125dc584622b9a29d054b2fa0288df"
  }
 }
