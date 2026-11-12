@@ -1,0 +1,48 @@
+{
+ "T2-M4vsM3": {
+  "sign_test_p_one_sided": 4.264891465223174e-08,
+  "rel_symmetric_trim_0.01": 0.12307904368410971,
+  "mean_d_symmetric_trim_0.01_t": 7.132779522413947,
+  "rel_symmetric_trim_0.025": 0.11912630760519172,
+  "mean_d_symmetric_trim_0.025_t": 7.723388753208055,
+  "rel_symmetric_trim_0.05": 0.1219129466102209,
+  "mean_d_symmetric_trim_0.05_t": 8.519333944570375
+ },
+ "T2-M5vsM2": {
+  "sign_test_p_one_sided": 4.987862223871229e-16,
+  "rel_symmetric_trim_0.01": 0.3519555136806658,
+  "mean_d_symmetric_trim_0.01_t": 12.184237240157664,
+  "rel_symmetric_trim_0.025": 0.3519420523110697,
+  "mean_d_symmetric_trim_0.025_t": 13.137360430585245,
+  "rel_symmetric_trim_0.05": 0.3496034783996005,
+  "mean_d_symmetric_trim_0.05_t": 14.110120505020403
+ },
+ "T3-M4vsM3": {
+  "sign_test_p_one_sided": 0.02123053871205827,
+  "rel_symmetric_trim_0.01": 0.07978060589125502,
+  "mean_d_symmetric_trim_0.01_t": 4.310071104297546,
+  "rel_symmetric_trim_0.025": 0.06835333127078136,
+  "mean_d_symmetric_trim_0.025_t": 4.103322669037796,
+  "rel_symmetric_trim_0.05": 0.06509331646633287,
+  "mean_d_symmetric_trim_0.05_t": 4.020663628516232
+ },
+ "T3-M5vsM2": {
+  "sign_test_p_one_sided": 2.047170754578384e-06,
+  "rel_symmetric_trim_0.01": 0.21130740888283273,
+  "mean_d_symmetric_trim_0.01_t": 6.4477188822316895,
+  "rel_symmetric_trim_0.025": 0.20941325335970107,
+  "mean_d_symmetric_trim_0.025_t": 6.769927139989045,
+  "rel_symmetric_trim_0.05": 0.22184203671407532,
+  "mean_d_symmetric_trim_0.05_t": 7.517965815493888
+ },
+ "T1_refit_rule": {
+  "explanation": "T1 origin is 16:00 of the previous trading day; the strict 'target ended before the refit time' rule also excludes the previous day's row (its target ends exactly at the origin). T1 training = T2 training minus that row when it is eligible.",
+  "n_train_T2_minus_T1_counts": {
+   "1": 46,
+   "0": 4
+  },
+  "consistent_refits": "49 of 49 checkable",
+  "leakage": "none (stricter than necessary)"
+ },
+ "r1_panel_nan_same_contract_days": "11 sessions after a gap of 5 calendar days (Thanksgiving/July-4 style early-close weeks): frozen engine prev_ok=False, all ineligible; audit's looser code defines them. Conservative, no effect on scored rows."
+}
