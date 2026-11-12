@@ -1,0 +1,57 @@
+/home/user/AURUM-THE-ZENNIN-/research/forecasting/mmf_models.py:140: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  ok_base = P.eligible & P.prev_ok & P[FEATS + ["rv20", "sigma_base", "rv_t2", "lr_t3", "r2_floor"]].notna().all(1)
+/home/user/AURUM-THE-ZENNIN-/research/forecasting/mmf_eval.py:136: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  ok = need.notna().all(1)
+/home/user/AURUM-THE-ZENNIN-/research/forecasting/mmf_eval.py:138: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  ok &= (df[cols + ["y"]] > 0).all(1)
+/home/user/AURUM-THE-ZENNIN-/research/forecasting/mmf_eval.py:136: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  ok = need.notna().all(1)
+/home/user/AURUM-THE-ZENNIN-/research/forecasting/mmf_eval.py:138: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  ok &= (df[cols + ["y"]] > 0).all(1)
+/home/user/AURUM-THE-ZENNIN-/research/forecasting/mmf_eval.py:136: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  ok = need.notna().all(1)
+/home/user/AURUM-THE-ZENNIN-/research/forecasting/mmf_eval.py:136: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+  ok = need.notna().all(1)
+{
+ "decision": "GO_TO_UTILITY_EXPERIMENT",
+ "meets": {
+  "T1": false,
+  "T2": true,
+  "T3": true,
+  "T4": false
+ },
+ "primary": {
+  "MMF-P-T1-M4vsM3": {
+   "rel": -0.2254,
+   "holm": 1.0
+  },
+  "MMF-P-T1-M5vsM2": {
+   "rel": -0.1719,
+   "holm": 1.0
+  },
+  "MMF-P-T2-M4vsM3": {
+   "rel": 0.1325,
+   "holm": 0.0
+  },
+  "MMF-P-T2-M5vsM2": {
+   "rel": 0.4069,
+   "holm": 0.0004
+  },
+  "MMF-P-T3-M4vsM3": {
+   "rel": 0.0895,
+   "holm": 0.002
+  },
+  "MMF-P-T3-M5vsM2": {
+   "rel": 0.2389,
+   "holm": 0.0031
+  },
+  "MMF-P-T4-M4vsM3": {
+   "rel": 0.0171,
+   "holm": 0.2732
+  },
+  "MMF-P-T4-M5vsM2": {
+   "rel": 0.0505,
+   "holm": 0.2437
+  }
+ }
+}
