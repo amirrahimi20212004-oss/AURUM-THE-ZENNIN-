@@ -19,7 +19,7 @@
 | Per-morning panel | `out/s1_tail_panel.csv` |
 | Hashes | `out/logs/s1_tail_sha256.txt` |
 | Run log | `out/logs/s1_tail_run.log` |
-| Ledger | 88 new rows |
+| Ledger | 38 new rows |
 | Registry entries | `CM-S1-LARGE-MOVE-CAPTURE`, `CM-MKT-MOVE-MAGNITUDE`, `CM-MKT-OPENDRIVE-DIRECTION` |
 
 **Evidence status.** Everything here is exploratory or descriptive development evidence. Nothing is validated.
