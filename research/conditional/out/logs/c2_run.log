@@ -1,0 +1,24 @@
+/home/user/AURUM-THE-ZENNIN-/research/conditional/cee/evaluate.py:135: RuntimeWarning: All-NaN axis encountered
+  leave_one_year_out_min=float(np.nanmin(list(loyo.values()))) if loyo else np.nan,
+Traceback (most recent call last):
+  File "/home/user/AURUM-THE-ZENNIN-/research/conditional/run_pilots.py", line 285, in <module>
+    {"structure": lambda: print(json.dumps(structure(), indent=1)), "c1": c1, "c2": c2}[cmd]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/AURUM-THE-ZENNIN-/research/conditional/run_pilots.py", line 276, in c2
+    res = analyse("FB-CME", T, C2_CONDITIONS, lambda s: el, env, lg, prior, "research/conditional/C2_SPEC.md")
+  File "/home/user/AURUM-THE-ZENNIN-/research/conditional/run_pilots.py", line 214, in analyse
+    concentration=INV.concentration(tt), extremes=INV.extremes(tt, env, num[:12], k=15),
+                                                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/AURUM-THE-ZENNIN-/research/conditional/cee/investigate.py", line 37, in extremes
+    return dict(winners=t.nlargest(k, "net_pts")[cols].to_dict("records"), losers=t.nsmallest(k, "net_pts")[cols].to_dict("records"))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/frame.py", line 4384, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 6302, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 6355, in _raise_if_missing
+    raise KeyError(f"{not_found} not in index")
+KeyError: "['trade_id', 'exit_reason'] not in index"
+exit=1

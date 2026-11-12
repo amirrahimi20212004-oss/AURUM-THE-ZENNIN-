@@ -1,0 +1,75 @@
+{
+ "entry_id": "CM-EX1-S2-b-REV",
+ "parent": "EX1/S2 intraday momentum (Gao et al. 2018 transfer)",
+ "condition": {
+  "or_drive": "|or_drive| high (causal trailing tercile)"
+ },
+ "feature_definition": {
+  "definition": "|or_drive| >= trailing-252 2/3 quantile; or_drive = (10:00 - open) / OR width",
+  "avail_min": 30
+ },
+ "economic_rationale": "Expected continuation of a strong first half hour; observed weaker last-half-hour results, consistent with intraday overreaction and late reversal.",
+ "competing_explanations": [
+  {
+   "kind": "market_open",
+   "falsification_test": "Overreaction predicts the last-half-hour return is negatively related to |or_drive| also in independent years; no relation refutes it."
+  },
+  {
+   "kind": "trend_momentum",
+   "falsification_test": "Gao/Baltussen continuation predicts the opposite sign; a positive frozen result on unused data would support continuation and refute reversal."
+  },
+  {
+   "kind": "statistical_coincidence",
+   "falsification_test": "Reversed raw p = 0.022, post hoc; 2021 contributes most (-9.9)."
+  }
+ ],
+ "supporting_evidence": [
+  "C1-S2-b: -3.90 vs +0.28 pts/trade, difference -4.18 [-8.30, -0.06]",
+  "negative in 4 of 5 years"
+ ],
+ "contradictory_evidence": [
+  "S2 is negative overall (-1.05 pts/trade); the conditional difference may reflect 2021 alone (-7.34 overall in 2021)"
+ ],
+ "historical_performance": {
+  "source": "out/c1_results.json#A_prespecified.C1-S2-b",
+  "frozen_verdict": "NOT_SUPPORTED"
+ },
+ "validation_status": "OBSERVED_CORRELATION",
+ "failure_conditions": [
+  "unknown"
+ ],
+ "markets": [
+  "NQ"
+ ],
+ "horizons": [
+  "15:30-15:59"
+ ],
+ "estimated_economic_value": null,
+ "data_requirements": [
+  "1-minute OHLCV"
+ ],
+ "limitations": [
+  "post-hoc direction; S2 overall negative"
+ ],
+ "ledger_rows": [
+  "C0006"
+ ],
+ "learned_at": "2026-11-12T04:06:00+00:00",
+ "independent_test": {
+  "frozen_test": "S2 net pts, |or_drive| high vs not, one-sided negative",
+  "power": {
+   "CME VAL 2022-2023 (~$2.56, owner VAL rule; never used for EX1)": {
+    "expected_on": 125,
+    "expected_off": 249,
+    "mde_pts_80pct": 9.1,
+    "power_at_observed_effect": 0.31
+   },
+   "CME NQ 1-min 2010-06..2016-12 (~$9.05; never used by Aurum)": {
+    "expected_on": 392,
+    "expected_off": 783,
+    "mde_pts_80pct": 5.1,
+    "power_at_observed_effect": 0.65
+   }
+  }
+ }
+}

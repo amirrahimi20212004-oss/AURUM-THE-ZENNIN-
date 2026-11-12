@@ -1,0 +1,98 @@
+{
+ "note": "Conditions retained for investigation that failed concentration checks or reversed direction. None is graded robust or validated; frozen verdicts are unchanged.",
+ "entries": [
+  {
+   "id": "EXPL-S4-rv20-high",
+   "origin": "C1 exploratory scan (2017-2019), BH-ranked top",
+   "ledger": [
+    "C0192",
+    "C0193",
+    "C0218"
+   ],
+   "discovery": {
+    "diff_vs_not": 11.848133848133848,
+    "ci": [
+     4.525603782071339,
+     19.408964621411005
+    ],
+    "largest_year_share": 0.9246342765616659,
+    "by_year": {
+     "2017": {
+      "mean": 9.368749999999999,
+      "n": 4
+     },
+     "2018": {
+      "mean": 14.242105263157896,
+      "n": 76
+     },
+     "2019": {
+      "mean": 2.0299999999999994,
+      "n": 25
+     }
+    }
+   },
+   "chrono_check_2020_2021": {
+    "diff_vs_not": -6.68244817144188,
+    "ci": [
+     -20.392518349869295,
+     8.025576780721739
+    ]
+   },
+   "failed": [
+    "92% of discovery P&L from 2018 (single-year concentration)",
+    "reversed in 2020-2021"
+   ],
+   "mechanisms_considered": [
+    "gap fades pay when high volatility brings overshooting opens (liquidity returns at the cash open)",
+    "2018's two sharp sell-offs (Feb, Q4) produced both high rv20 and mean-reverting opens: a regime coincidence",
+    "statistical coincidence: top of 42 candidates"
+   ],
+   "verdict": "NOT_SUPPORTED (frozen grading); kept as a regime hypothesis only"
+  },
+  {
+   "id": "EXPL-S4-fb5-low",
+   "origin": "C1 exploratory scan (2017-2019)",
+   "ledger": [
+    "C0206",
+    "C0207",
+    "C0219"
+   ],
+   "discovery": {
+    "diff_vs_not": 10.33137508829762,
+    "largest_year_share": 0.833713901947616
+   },
+   "chrono_check_2020_2021": {
+    "diff_vs_not": 2.714550264550264,
+    "ci": [
+     -11.051610373179939,
+     16.59718649496655
+    ]
+   },
+   "failed": [
+    "83% of discovery P&L from 2018",
+    "2020-2021 interval spans zero"
+   ],
+   "mechanisms_considered": [
+    "the prespecified hypothesis (C1-S4-c) predicted fb5 HIGH helps; the exploratory scan found LOW; contradictory, so likely noise"
+   ],
+   "verdict": "NOT_SUPPORTED"
+  },
+  {
+   "id": "EXPL-S1-REVERSALS",
+   "origin": "C1 prespecified C1-S1-a, C1-S1-d (sign opposite to hypothesis)",
+   "registry": [
+    "CM-EX1-S1-a-REV",
+    "CM-EX1-S1-d-REV"
+   ],
+   "verdict": "OBSERVED_CORRELATION only"
+  },
+  {
+   "id": "EXPL-S2-ORDRIVE-REVERSAL",
+   "origin": "C1 prespecified C1-S2-b (sign opposite)",
+   "registry": [
+    "CM-EX1-S2-b-REV"
+   ],
+   "verdict": "OBSERVED_CORRELATION only"
+  }
+ ]
+}

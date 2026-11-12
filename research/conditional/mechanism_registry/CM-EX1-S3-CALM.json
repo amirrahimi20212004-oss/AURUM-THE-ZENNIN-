@@ -1,0 +1,79 @@
+{
+ "entry_id": "CM-EX1-S3-CALM",
+ "parent": "EX1/S3 VWAP reversion",
+ "condition": {
+  "vol_exp": "low",
+  "ret5": "high"
+ },
+ "feature_definition": {
+  "definition": "vol_exp = prior-session RV / rv20; ret5 = 5-session return (prior close)",
+  "avail_min": 0
+ },
+ "economic_rationale": "Liquidity provision around VWAP pays when the market is calm and not trending down; volatility expansion turns deviations into trends.",
+ "competing_explanations": [
+  {
+   "kind": "volatility_contraction",
+   "falsification_test": "On independent data, S3 with vol_exp in the low tercile must not out-earn the high tercile (frozen)."
+  },
+  {
+   "kind": "risk_premium",
+   "falsification_test": "If winners simply coincide with up-drift, long-side S3 trades explain the gap; split by direction must show it on both sides."
+  },
+  {
+   "kind": "statistical_coincidence",
+   "falsification_test": "Exploratory contrast (Holm 0.022 for vol_exp and ret5 among 28 features); vol_exp:low as a filter had BH q 0.45 in 2017-2019."
+  }
+ ],
+ "supporting_evidence": [
+  "winners vs losers: vol_exp 1.020 vs 1.135; ret5 0.0052 vs 0.0007 (Holm 0.022)"
+ ],
+ "contradictory_evidence": [
+  "C1-S4-d (vol_exp low, gap fade) and the S3 prespecified conditions all NOT_SUPPORTED",
+  "S3 negative in 4 of 5 years overall"
+ ],
+ "historical_performance": {
+  "source": "out/c1_results.json#investigation.S3"
+ },
+ "validation_status": "OBSERVED_CORRELATION",
+ "failure_conditions": [
+  "volatility expansion",
+  "2021 (S3 -7.5 pts/trade)"
+ ],
+ "markets": [
+  "NQ"
+ ],
+ "horizons": [
+  "intraday 11:00-15:55"
+ ],
+ "estimated_economic_value": null,
+ "data_requirements": [
+  "1-minute OHLCV"
+ ],
+ "limitations": [
+  "winner/loser contrast, not a tested filter"
+ ],
+ "ledger_rows": [
+  "C0142",
+  "C0143",
+  "C0125",
+  "C0126"
+ ],
+ "learned_at": "2026-11-12T04:06:00+00:00",
+ "independent_test": {
+  "frozen_test": "S3 net pts, vol_exp low tercile vs high, one-sided",
+  "power": {
+   "CME VAL 2022-2023 (~$2.56, owner VAL rule; never used for EX1)": {
+    "expected_on": 181,
+    "expected_off": 361,
+    "mde_pts_80pct": 9.0,
+    "power_at_observed_effect": 0.21
+   },
+   "CME NQ 1-min 2010-06..2016-12 (~$9.05; never used by Aurum)": {
+    "expected_on": 567,
+    "expected_off": 1134,
+    "mde_pts_80pct": 5.1,
+    "power_at_observed_effect": 0.43
+   }
+  }
+ }
+}
