@@ -1,0 +1,12 @@
+{
+ "pilot": "C1",
+ "authorised_by": "owner instruction 'AURUM — C1 AND C2 HISTORICAL ANALYSIS AUTHORIZATION' (2026-11-12)",
+ "frozen_commit": "fccb4f1",
+ "spec": "research/conditional/C1_SPEC.md",
+ "scope": "existing 2017-2021 development data only; run the frozen analysis once",
+ "max_additional_expenditure_usd": 0,
+ "prohibited": ["VAL 2022-2023 access", "holdout 2024-2026 access", "purchases", "paid model calls", "live trades",
+                "changing primary hypotheses, thresholds, comparison rules or statistical procedures after viewing results"],
+ "on_implementation_defect": "stop, document, request approval before modifying the frozen experiment",
+ "created_utc": "2026-11-12T04:02:16Z"
+}
