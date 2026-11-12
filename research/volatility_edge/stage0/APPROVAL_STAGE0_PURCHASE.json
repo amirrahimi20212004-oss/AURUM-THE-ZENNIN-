@@ -1,0 +1,10 @@
+{
+ "approved_by": "owner",
+ "message": "AURUM - CONDITIONAL STAGE 0 APPROVAL (2026-11-12)",
+ "cap_usd": 0.10,
+ "owner_confirmed_available_credit_usd": 0.10,
+ "owner_confirmed_monthly_allowance_remaining_usd": 0.10,
+ "owner_confirmed_licensing": "Confirmed permitted: internal, non-displayed historical research use, no redistribution (owner answer 2026-11-12)",
+ "scope": "OPRA QQQ cbbo-1m, 09:58-10:03 ET, the 169 frozen requests in eligible_and_quote.json; download once, no retries; no closing quotes; no realised option P&L; Stage 0 only",
+ "note": "credit and allowance recorded as the confirmed lower bound ('at least $0.10')"
+}
