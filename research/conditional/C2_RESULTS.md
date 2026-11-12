@@ -34,7 +34,7 @@ were viewed.
 
 ### What the feed differences do to the interpretation
 * **Signal disagreement changes *which* trades occur.**
-  * About 19% of LSE trades have no CME counterpart, and the CME run has 240 trades with no LSE counterpart.
+  * About 17% of LSE trades (207 of 1,234) have no CME counterpart, and the CME run has 240 trades with no LSE counterpart.
   * Sources (from `tape_comparison.json`):
     * about 1 signal in 4 differs, because the prior-day value-area levels differ by more than 1 point on about 1
       session in 6;
