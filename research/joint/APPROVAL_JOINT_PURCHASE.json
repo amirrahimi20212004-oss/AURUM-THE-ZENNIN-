@@ -1,0 +1,36 @@
+{
+ "requests": {
+  "m1": {
+   "dataset": "GLBX.MDP3",
+   "start": "2010-06-06",
+   "end": "2017-01-01",
+   "symbols": "NQ.FUT",
+   "schema": "ohlcv-1m",
+   "stype_in": "parent"
+  },
+  "h1a": {
+   "dataset": "GLBX.MDP3",
+   "start": "2013-02-24",
+   "end": "2013-04-08",
+   "symbols": "NQ.FUT",
+   "schema": "ohlcv-1h",
+   "stype_in": "parent"
+  },
+  "h1b": {
+   "dataset": "GLBX.MDP3",
+   "start": "2016-11-27",
+   "end": "2016-12-20",
+   "symbols": "NQ.FUT",
+   "schema": "ohlcv-1h",
+   "stype_in": "parent"
+  }
+ },
+ "cap_usd": 9.25,
+ "owner_confirmed_available_credit_usd": 9.25,
+ "owner_confirmed_monthly_allowance_remaining_usd": 9.25,
+ "authorised_by": "owner instruction 'AURUM \u2014 JOINT MMF + M-R2 DATA AUTHORIZATION' (2026-11-12): cap $9.25; NQ.FUT 1-minute 2010-2016 + two official hourly samples",
+ "owner_portal_confirmation": "owner answered in-session (2026-11-12): unexpired credit 'At least $9.25'; historical monthly limit set with 'Remaining >= $9.25'. Recorded conservatively as exactly $9.25.",
+ "requote_before_approval_usd": 9.0704,
+ "freeze_commit": "c9786c6",
+ "created_utc": "2026-11-12T12:57:43+00:00"
+}
