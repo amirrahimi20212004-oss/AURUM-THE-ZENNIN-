@@ -1,0 +1,10 @@
+{
+ "investigation": "S1 exceptional-winner (tail) investigation",
+ "authorised_by": "owner instruction 'AURUM — S1 TAIL INVESTIGATION AUTHORIZATION' (2026-11-12)",
+ "design": ["S1_TAIL_INVESTIGATION_DESIGN.md", "S1_TAIL_AMENDMENT_1.md", "S1_TAIL_AMENDMENT_2.md", "S1_TAIL_AMENDMENT_3.md"],
+ "code_commit": "ebe892ccb1cf1ac640afe105b612b5ff9d4d61af",
+ "scope": "existing 2017-2021 development data; exploratory and descriptive only; run once",
+ "max_additional_expenditure_usd": 0,
+ "prohibited": ["VAL/holdout access", "purchases", "paid model calls", "live trading", "optimising S1 or tuning thresholds for profit"],
+ "created_utc": "2026-11-12T05:03:55Z"
+}
