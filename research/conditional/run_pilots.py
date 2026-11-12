@@ -247,6 +247,25 @@ def c2_trades(m, sims=("BV2-VA-4R", "BV2-VA-VW")):
     return out
 
 
+def c2_trade_rows(trades_by_variant: dict) -> pd.DataFrame:
+    """Store-style rows for C2 trades. Fix 2026-11-12 (C2_FIX_2026-11-12.md): adds `trade_id` and `exit_reason`, which
+    the frozen winner/loser investigator requires and the frozen c2() omitted. Every other field is unchanged.
+    trade_id = <variant>-<session_date>-k<entry bar>: unique because the frozen sequencer holds one position at a
+    time (an entry bar cannot repeat within a session and variant); stable because it is derived from the
+    deterministic signal and sequencing output only. exit_reason is the sequencer's own `reason` field, copied."""
+    rows = []
+    for v, t in trades_by_variant.items():
+        for r in t.itertuples(index=False):
+            rows.append(dict(variant=v, trade_id=f"{v}-{r.session_date}-k{int(r.k)}", session_date=r.session_date,
+                             entry_min=int(r.k), net_R=float(r.r), net_pts=float(r.r * 12.5), direction=int(r.dir),
+                             entry_px=np.nan, exit_px=np.nan, exit_reason=r.reason,
+                             entry_ts=pd.Timestamp(r.session_date) + pd.Timedelta(minutes=570 + int(r.k))))
+    T = pd.DataFrame(rows)
+    if T.trade_id.duplicated().any():
+        raise RuntimeError("C2 trade ids are not unique")
+    return T
+
+
 def c2():
     approval("C2")
     V = json.load(open(guard.check_path(TM / "results/v2_results.json")))["DEV"]
@@ -263,12 +282,7 @@ def c2():
         paired[v] = dict(common_trades=int(len(j)), median_abs_diff_R=float(np.median(np.abs(dlt))), share_same_sign=float(np.mean(np.sign(a.loc[j]) == np.sign(b.loc[j]))),
                          cme_mean_r=float(cme[v].r.mean()), cme_n=int(len(cme[v])))
     env = E.build()
-    rows = []
-    for v, t in cme.items():
-        for i, r in enumerate(t.itertuples(index=False)):
-            rows.append(dict(variant=v, session_date=r.session_date, entry_min=int(r.k), net_R=float(r.r), net_pts=float(r.r * 12.5),
-                             direction=int(r.dir), entry_px=np.nan, exit_px=np.nan, entry_ts=pd.Timestamp(r.session_date) + pd.Timedelta(minutes=570 + int(r.k))))
-    T = pd.DataFrame(rows)
+    T = c2_trade_rows(cme)
     m = ST.cme_market_e1_rules()
     el = pd.Index(sorted(str(d.date()) for d, ok in zip(m.days, m.tradeable) if ok))
     prior = {k: v for k, v in json.load(open(guard.check_path(TM / "regime/ex1_results.json")))["prior_pvalues"].items() if "B" in k}
