@@ -93,6 +93,17 @@
     "CM-EX1-S2-b-REV"
    ],
    "verdict": "OBSERVED_CORRELATION only"
+  },
+  {
+   "id": "EXPL-S1TAIL-DRAWDOWN",
+   "origin": "S1 tail four-group comparison",
+   "observation": "exceptional winners occurred deeper in drawdowns (dd252 -8.5% vs -3.5% all; Holm 0.031 over 21 features, n=10)",
+   "mechanisms_considered": [
+    "trend days are more frequent in stressed markets",
+    "2020 regime",
+    "coincidence (n=10)"
+   ],
+   "verdict": "OBSERVED_CORRELATION only; nearly collinear with high rv20 (Holm 0.56)"
   }
  ]
 }

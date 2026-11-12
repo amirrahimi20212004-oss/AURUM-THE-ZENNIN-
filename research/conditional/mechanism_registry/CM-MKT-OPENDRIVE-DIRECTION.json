@@ -1,0 +1,65 @@
+{
+ "entry_id": "CM-MKT-OPENDRIVE-DIRECTION",
+ "parent": "market behaviour (independent of S1): direction of the 10:00->15:55 move; baseline B1",
+ "condition": {
+  "or_drive": "sign of (10:00 price - open)"
+ },
+ "feature_definition": {
+  "definition": "B1: enter at 10:00 in sign(10:00 price - 09:30 open), exit 15:55 open, EX1 cost model",
+  "avail_min": 30
+ },
+ "economic_rationale": "Intraday momentum: the first half hour's direction persists through the day (late-informed trading, hedging flows; Gao et al. 2018, Baltussen et al. 2021 describe the last-half-hour version).",
+ "competing_explanations": [
+  {
+   "kind": "trend_momentum",
+   "falsification_test": "On independent data B1's mean net must be > 0 (frozen, one-sided, single test)."
+  },
+  {
+   "kind": "risk_premium",
+   "falsification_test": "If B1 were drift, its long share would explain it; B1 is 50.5% long and positive in every year, so drift is not the explanation on DEV; the test must hold for long and short sides separately."
+  },
+  {
+   "kind": "statistical_coincidence",
+   "falsification_test": "B1 naive t = 1.8 on DEV and the intraday-momentum family has been tested repeatedly (EX1 S2, AP-H02a: last-half-hour variants failed)."
+  }
+ ],
+ "supporting_evidence": [
+  "direction test (frozen, Amendment 1): Spearman(or_drive, scaled move) = +0.099, Holm 0.013",
+  "B1 baseline: +5.03 pts/morning (+4870 total) vs S1 +0.53, long-only +2.79, random direction 95% band -5.8 to +4.5",
+  "B1 positive in all five years (2017 +0.95, 2018 +10.6, 2019 +1.9, 2020 +5.4, 2021 +5.1), 50.5% long"
+ ],
+ "contradictory_evidence": [
+  "naive t 1.8: not significant on DEV",
+  "same mechanism family as EX1 S2 and AP-H02a, which failed on these data (last-half-hour window)",
+  "B1 was a prespecified BASELINE, not a prespecified hypothesis; its profit was observed, not tested"
+ ],
+ "historical_performance": {
+  "source": "out/s1_tail_results.json#baselines.B1_opening_drive"
+ },
+ "validation_status": "PLAUSIBLE_MECHANISM",
+ "failure_conditions": [
+  "large-move mornings (B1 +10.3 only vs S1 +50)"
+ ],
+ "markets": [
+  "NQ"
+ ],
+ "horizons": [
+  "10:00-15:55"
+ ],
+ "estimated_economic_value": "+5.0 pts/morning on DEV before shrinkage (~$100/morning/contract); expect substantially less",
+ "data_requirements": [
+  "1-minute OHLCV"
+ ],
+ "limitations": [
+  "post-observation; one market; development data"
+ ],
+ "ledger_rows": [],
+ "learned_at": "2026-11-12T05:06:00+00:00",
+ "independent_test": {
+  "frozen_test": "B1 mean net > 0, one-sided, single test; long and short sides reported",
+  "power": {
+   "CME 2010-2016 1-min (~1,300 mornings)": "MDE 5.9 pts; power 0.68 at +5.0, 0.27 at +2.5",
+   "CME VAL 2022-2023 (~420)": "MDE 10.5 pts; power 0.32 at +5.0"
+  }
+ }
+}
