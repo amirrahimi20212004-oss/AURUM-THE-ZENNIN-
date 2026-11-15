@@ -1,0 +1,9 @@
+{
+ "approved_by": "owner",
+ "message": "Approval of the one-time execution of the frozen AP-H08a pre-FOMC drift experiment, v1.1 (2026-11-15)",
+ "experiment": "H-FOMC-IND v1.1",
+ "frozen_commit": "09e9ccc",
+ "freeze_record": "research/event_fomc/FREEZE_RECORD_FOMC.json",
+ "scope": "one run of run_fomc.py on the local NQ.FUT 1m 2010-2016 file only; $0 additional spend; no purchases, downloads, protected data or holdouts; no changes; no reruns",
+ "stop_conditions": "integrity failure, unexpected data access, or any spend"
+}
