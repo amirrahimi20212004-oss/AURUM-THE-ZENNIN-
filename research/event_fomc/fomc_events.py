@@ -54,6 +54,26 @@ def meetings(year: int) -> list[dict]:
     return out
 
 
+OFFICIAL_PC = json.loads((HERE / "official_pc_times.json").read_text()) if (HERE / "official_pc_times.json").exists() else {}
+CHANGE_2013 = pd.Timestamp("2013-03-13")      # fed_release_time_sources/monetary20130313a.htm
+
+
+def official_time(d: pd.Timestamp, press: bool) -> tuple[str, str]:
+    """v1.1 (Amendment 1): official statement release time and its evidence class.
+    * press-conference meetings: the time printed on the Fed press-conference page (cached in fed_release_time_sources);
+    * other meetings before the 2013-03-13 change: 14:15 ET (monetary20110324a: press-conference statements 'one hour and
+      forty-five minutes earlier than for other FOMC meetings'; the standing schedule until monetary20130313a);
+    * other meetings after the change: 14:00 ET (monetary20130313a)."""
+    k = str(d.date())
+    if press and k in OFFICIAL_PC:
+        return OFFICIAL_PC[k]["time"], "OFFICIAL_PAGE"
+    if press:
+        raise SystemExit(f"press-conference meeting {k} without an official page time")
+    if d < CHANGE_2013:
+        return "14:15", ("OFFICIAL_RULE_2011" if d.year == 2011 else "OFFICIAL_SCHEDULE_PRE_2013_CHANGE")
+    return "14:00", "OFFICIAL_RULE_2013"
+
+
 def policy_time(d: pd.Timestamp, press: bool) -> str:
     """Documented FOMC statement release times (to be verified by volume):
     through 2012: 14:15 ET, except press-conference meetings (from April 2011) at 12:30 ET; from 2013: 14:00 ET."""
@@ -110,8 +130,8 @@ def build(vol: pd.DataFrame) -> pd.DataFrame:
             return float(post / max(base.median() * 3, 1.0))
         sc = {c: surge(c) for c in ("12:30", "14:00", "14:15")}
         t_vol = max(sc, key=lambda k: -1 if not np.isfinite(sc[k]) else sc[k])
-        verified = t_vol == t_pol and sc[t_vol] >= 3.0
-        t_use = t_pol if verified else min(t_pol, t_vol)              # conservative: the earlier candidate
+        verified = t_vol == t_pol and sc[t_vol] >= 3.0                 # v1.0 volume cross-check (kept, descriptive)
+        t_use, evidence = official_time(d, press)                     # v1.1: official release time for every meeting
         exit_ts = pd.Timestamp(f"{d.date()} {t_use}").tz_localize(ET) - pd.Timedelta(minutes=PRE_MIN)
         entry_ts = pd.Timestamp(f"{entry_day.date()} {exit_ts.strftime('%H:%M')}").tz_localize(ET)
         open_ts = pd.Timestamp(f"{d.date()} 09:31").tz_localize(ET)  # intraday variant: close of the 09:30 bar
@@ -130,7 +150,7 @@ def build(vol: pd.DataFrame) -> pd.DataFrame:
         if not (e["ok"] and x["ok"]):
             status, reason = "EXCLUDED", "no traded bar within 5 minutes before entry or exit"
         rows.append(dict(r, policy_time=t_pol, volume_surge=sc, volume_detected_time=t_vol, time_verified=bool(verified),
-                         time_used=t_use, entry_day=str(entry_day.date()), selection_day=str(sel_day.date()),
+                         time_used=t_use, time_evidence=evidence, minutes_exit_to_release=PRE_MIN, entry_day=str(entry_day.date()), selection_day=str(sel_day.date()),
                          contract=sym, contract_expiry=str(exp.date()), selected_volume_share=round(share, 4),
                          days_statement_to_front_expiry=int((front_exp - d).days), roll_week=bool(0 <= (front_exp - d).days <= ROLL_DAYS),
                          entry_ts=str(entry_ts), exit_ts=str(exit_ts), intraday_open_ts=str(open_ts),

@@ -107,7 +107,14 @@ def main():
     cal = json.loads(CAL.read_text())["catalysts"]
     rel_days = sorted({pd.Timestamp(c["date"]) for c in cal if c["kind"] in ("NFP", "CPI")} - excl)
     placebo = control_windows(df, set(), hhmm="08:15", days=[d for d in rel_days if pd.Timestamp("2010-06-09") <= d <= pd.Timestamp("2016-12-30")])
-    res = dict(integrity=chk, **T.analyse(R, control, placebo), per_event=R.to_dict("records"))
+    U = R[R.usable]
+    E10 = pd.DataFrame(json.loads((HERE / "fomc_events_v1.0.json").read_text()))
+    R10 = T.event_returns(closes, E10[E10.status == "INCLUDED"].reset_index(drop=True))
+    sens = dict(note="pre-specified, descriptive only; cannot change the verdict",
+                excluding_nine_v10_unverified=T.describe(U[~U.statement_date.isin(T.NINE_V10_UNVERIFIED)].net_base_bp),
+                v10_conservative_windows=T.describe(R10[R10.usable].net_base_bp),
+                official_page_times_only=T.describe(U[U.statement_date.isin(set(E[E.time_evidence == "OFFICIAL_PAGE"].statement_date))].net_base_bp))
+    res = dict(integrity=chk, **T.analyse(R, control, placebo), sensitivity=sens, per_event=R.to_dict("records"))
     OUT.write_text(json.dumps(res, indent=1, default=str))
     print(res["primary"]["verdict"])
 

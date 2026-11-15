@@ -64,7 +64,7 @@ def simulate(inp, effect_bp, sigma_bp, hetero=True, shock="t4", tau_bp=0.0, rng=
     cost_b = 1e4 * T.COST_PTS["base"] / inp["price"]
     cost_s = 1e4 * T.COST_PTS["stress"] / inp["price"]
     Yb, Ys = gross - cost_b, gross - cost_s
-    v = T.classify_batch(Yb, Ys, inp["years"])
+    v = T.classify_batch(Yb, Ys, inp["years"], cost_b)
     m = Yb.mean(1)
     se = Yb.std(1, ddof=1) / math.sqrt(n)
     out = {k: float(np.mean(v == k)) for k in T.VERDICTS}
@@ -100,6 +100,21 @@ def main():
         res["verdict_probabilities"][name] = {f"{e}bp": simulate(inp, e, rng=np.random.default_rng(100 + e), **kw) for e in EFFECTS}
         print(name, {e: (round(v["primary_rejects"], 2), round(v["SUPPORTED_INDEPENDENT"], 2), round(v["INCONCLUSIVE"], 2))
                      for e, v in res["verdict_probabilities"][name].items()}, flush=True)
+    # calibration of PUBLISHED_SIZE_EXCLUDED: P(verdict excludes 49 bp | true effect >= 49), 100k replications
+    global SIMS
+    SIMS, cal = 100000, {}
+    for name in ("S1_cc_sigma_normal_homosk", "S2_cc_sigma_t4_hetero", "S5_cc_sigma_t4_hetero_yearcluster20", "S6_sigma_x1.25_t4_hetero"):
+        kw = scen[name]
+        cal[name] = {}
+        for e in (49, 55, 60):
+            v = simulate(inp, e, rng=np.random.default_rng(900 + e), **kw)
+            cal[name][f"{e}bp"] = dict(P_PUBLISHED_SIZE_EXCLUDED=v["PUBLISHED_SIZE_EXCLUDED"], P_NEGATIVE=v["NEGATIVE"],
+                                       P_NOT_ECONOMIC=v["NOT_ECONOMIC"],
+                                       P_any_verdict_rejecting_49=v["PUBLISHED_SIZE_EXCLUDED"] + v["NEGATIVE"] + v["NOT_ECONOMIC"])
+    res["calibration_published_size_excluded"] = cal
+    # sensitivity sample: excluding the nine v1.0-unverified meetings (n = 44), analytic iid-t power on the primary test
+    res["sensitivity_n44_analytic"] = {f"{e}bp_gross": round(analytic(44, inp["s_cc"], e - mean_cost)[0], 3) for e in EFFECTS} | dict(
+        MDE80_net_bp=round(analytic(44, inp["s_cc"], 0)[1], 1))
     (HERE / "power_audit.json").write_text(json.dumps(res, indent=1))
 
 

@@ -1,4 +1,7 @@
-# H-FOMC-IND: Pre-FOMC Drift, Independent Historical Test. Frozen Specification v1.0 (2026-11-15)
+> **v1.1 note.** Release times, the exit definition, the published-size verdict and the power tables are superseded by
+> `FOMC_AMENDMENT_1.md`. Where this text and the amendment differ, the amendment governs.
+
+# H-FOMC-IND: Pre-FOMC Drift, Independent Historical Test. Frozen Specification v1.1 (2026-11-15; Amendment 1 applied: see `FOMC_AMENDMENT_1.md`, which takes precedence)
 
 **Authority.** Owner message "design preparation only; do not execute". $0.
 
@@ -116,8 +119,8 @@ here none are excluded.
 | Item | Definition |
 |---|---|
 | Event set | The 53 INCLUDED scheduled FOMC statements in `fomc_events.json` (hash-frozen) |
-| Release time T | `time_used` per event (§2) |
-| **Exit timestamp** | T − 15 min on the statement day (13:45 for 14:00; 14:00 for 14:15; 12:15 for 12:30; 13:45 where 14:00 was used conservatively) |
+| Release time T | **Official** statement time per event (`time_used`, evidence class in `fomc_events.json`; Amendment 1) |
+| **Exit timestamp** | T − 15 min on the statement day, uniformly (13:45 for 14:00; 14:00 for 14:15; 12:05 for 12:20; 12:15 for 12:30; 12:20 for 12:35) |
 | **Entry timestamp** | The same clock time on the **previous trading day** (`entry_day`) |
 | Entry / exit price | Close of the selected contract's last 1-minute bar starting in [ts − 6 min, ts − 1 min], i.e. the last trade by ts, at most 5 minutes stale. None → the event is unusable (reported) |
 | Direction | **Long**, 1 contract |
@@ -144,7 +147,7 @@ here none are excluded.
 | 2 | **SUPPORTED_INDEPENDENT** | All of the criteria below |
 | 3 | NEGATIVE | Mean ≤ 0 |
 | 4 | NOT_ECONOMIC | Upper bound < 15 bp (kept; almost unreachable at n = 53) |
-| 5 | **PUBLISHED_SIZE_EXCLUDED** | Upper bound < 49 bp |
+| 5 | **PUBLISHED_SIZE_EXCLUDED** | **Gross**-mean upper bound (net bound + mean base cost) < 49 bp (Amendment 1) |
 | 6 | INCONCLUSIVE | Everything else |
 
 **SUPPORTED_INDEPENDENT requires all of:**

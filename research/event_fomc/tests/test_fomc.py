@@ -62,8 +62,9 @@ def test_year_rule_blocks_single_year_support():
 def test_batch_classifier_equals_scalar():
     rng = np.random.default_rng(3)
     Y = rng.normal(20, 100, (3000, 53)) * rng.choice([0.3, 1, 3], (3000, 1))
-    vb = T.classify_batch(Y, Y - 2, YEARS)
-    vs = np.array([T.classify(Y[i], Y[i] - 2, YEARS)["verdict"] for i in range(len(Y))])
+    c = np.full(53, 2.4)
+    vb = T.classify_batch(Y, Y - 2, YEARS, c)
+    vs = np.array([T.classify(Y[i], Y[i] - 2, YEARS, c)["verdict"] for i in range(len(Y))])
     assert (vb == vs).all()
 
 
@@ -121,3 +122,32 @@ def test_runner_integrity_handles_mixed_offsets():
     R = pd.DataFrame(dict(usable=[True] * len(E)))
     chk = RF.integrity(df, E, R)
     assert chk["no_window_overlap"] and chk["exit_before_release"] and chk["contract_expires_after_statement"] and chk["ok"]
+
+
+def test_published_size_excluded_is_calibrated_on_gross():
+    rng = np.random.default_rng(8)
+    c = np.full(53, 2.4)
+    G = 49 + rng.normal(0, 106, (100000, 53))                           # true GROSS mean = published 49 bp, iid normal
+    v = T.classify_batch(G - c, G - 2 * c, YEARS, c)
+    rej = np.mean(np.isin(v, ["PUBLISHED_SIZE_EXCLUDED", "NEGATIVE", "NOT_ECONOMIC"]))
+    assert 0.035 < rej < 0.055                                            # <= nominal 5% (max(iid, HAC) SE is conservative)
+
+
+def test_v11_windows_official_uniform_and_24h():
+    E = pd.DataFrame(json.loads((HERE / "fomc_events.json").read_text()))
+    I = E[E.status == "INCLUDED"]
+    assert set(I.time_evidence) <= {"OFFICIAL_PAGE", "OFFICIAL_RULE_2011", "OFFICIAL_SCHEDULE_PRE_2013_CHANGE", "OFFICIAL_RULE_2013"}
+    rel = pd.to_datetime(I.statement_date + " " + I.time_used).dt.tz_localize(FE.ET).dt.tz_convert("UTC")
+    ex, en = pd.to_datetime(I.exit_ts, utc=True), pd.to_datetime(I.entry_ts, utc=True)
+    assert ((rel - ex) == pd.Timedelta(minutes=15)).all()                 # uniform 15-min pre-release gap
+    assert ((ex - en) == pd.Timedelta(hours=24)).all()                    # no mixed holding durations
+    pc = json.loads((HERE / "official_pc_times.json").read_text())
+    for d, v in pc.items():
+        if d in set(I.statement_date):
+            assert I.set_index("statement_date").loc[d, "time_used"] == v["time"]
+
+
+def test_describe_and_sensitivity_subset():
+    y = np.r_[np.full(44, 10.0), np.full(9, -50.0)] + np.random.default_rng(1).normal(0, 1, 53)
+    d = T.describe(y[:44])
+    assert d["n"] == 44 and abs(d["mean_bp"] - 10) < 1

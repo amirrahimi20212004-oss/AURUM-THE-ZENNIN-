@@ -33,8 +33,10 @@ def nw_se(y, lag=HAC_LAG):
     return math.sqrt(max(s, 0.0) / n)
 
 
-def classify(y_base, y_stress, years) -> dict:
-    """Frozen verdict. y_*: per-event net bp in chronological order; years: calendar year of each event."""
+def classify(y_base, y_stress, years, cost_bp=None) -> dict:
+    """Frozen verdict. y_*: per-event net bp in chronological order; years: calendar year of each event; cost_bp: per-event
+    base cost in bp. v1.1: PUBLISHED_SIZE_EXCLUDED compares the upper bound of the GROSS mean (net bound + mean base
+    cost) with the published GROSS 49 bp, so the verdict is calibrated to the published quantity."""
     y = np.asarray(y_base, float)
     n = len(y)
     if n < N_MIN:
@@ -47,6 +49,8 @@ def classify(y_base, y_stress, years) -> dict:
     p_h = float(stats.t.sf(m / se_hac, n - 1)) if se_hac > 0 else (0.0 if m > 0 else 1.0)
     p = max(p_t, p_h)
     ub = m + float(stats.t.ppf(0.95, n - 1)) * se
+    mc = float(np.mean(cost_bp)) if cost_bp is not None else 0.0
+    ub_gross = ub + mc
     yr = pd.Series(y).groupby(np.asarray(years)).mean()
     l2o = float(np.sort(y)[:-2].mean())
     stress_m = float(np.mean(y_stress))
@@ -58,12 +62,12 @@ def classify(y_base, y_stress, years) -> dict:
         v = "NEGATIVE"
     elif ub < MEI_BP:
         v = "NOT_ECONOMIC"
-    elif ub < PUBLISHED_BP:
-        v = "PUBLISHED_SIZE_EXCLUDED"                                     # positive but the published size is rejected
+    elif ub_gross < PUBLISHED_BP:
+        v = "PUBLISHED_SIZE_EXCLUDED"                                     # positive but the published gross size is rejected
     else:
         v = "INCONCLUSIVE"
     return dict(verdict=v, n=n, mean_bp=m, se_iid=se_iid, se_hac=se_hac, p_t=p_t, p_hac=p_h, p_primary=p,
-                upper95_one_sided=ub, years_positive=int((yr > 0).sum()), by_year={int(k): float(v_) for k, v_ in yr.items()},
+                upper95_one_sided=ub, upper95_one_sided_gross=ub_gross, mean_cost_bp=mc, years_positive=int((yr > 0).sum()), by_year={int(k): float(v_) for k, v_ in yr.items()},
                 leave_two_largest_out_mean=l2o, stress_mean=stress_m, criteria=crit,
                 median_bp=float(np.median(y)), trimmed5_mean=float(stats.trim_mean(y, 0.05)),
                 share_positive=float((y > 0).mean()), sign_test_p=float(stats.binomtest(int((y > 0).sum()), n, 0.5, alternative="greater").pvalue))
@@ -120,7 +124,7 @@ def event_returns(closes: pd.Series, events: pd.DataFrame) -> pd.DataFrame:
 
 def analyse(R: pd.DataFrame, control_net_bp: np.ndarray, placebo_net_bp: np.ndarray, seed=5) -> dict:
     U = R[R.usable].sort_values("statement_date")
-    prim = classify(U.net_base_bp.values, U.net_stress_bp.values, U.year.values)
+    prim = classify(U.net_base_bp.values, U.net_stress_bp.values, U.year.values, (U.gross_bp - U.net_base_bp).values)
     prim["block_bootstrap_ci95"] = block_bootstrap_ci(U.net_base_bp.values)
     # secondary family (Holm m = 2)
     c = np.asarray(control_net_bp, float)
@@ -140,7 +144,7 @@ def analyse(R: pd.DataFrame, control_net_bp: np.ndarray, placebo_net_bp: np.ndar
     return dict(primary=prim, secondary=sec, descriptive=desc, usable=int(len(U)), unusable=R[~R.usable].statement_date.tolist())
 
 
-def classify_batch(Yb: np.ndarray, Ys: np.ndarray, years) -> np.ndarray:
+def classify_batch(Yb: np.ndarray, Ys: np.ndarray, years, cost_bp=None) -> np.ndarray:
     """Vectorised twin of `classify` (verdict only) for power simulation; equivalence is tested."""
     Yb, Ys = np.atleast_2d(Yb), np.atleast_2d(Ys)
     S, n = Yb.shape
@@ -154,9 +158,25 @@ def classify_batch(Yb: np.ndarray, Ys: np.ndarray, years) -> np.ndarray:
     se_hac = np.sqrt(np.maximum(s, 0) / n)
     p = np.maximum(stats.t.sf(m / se_iid, n - 1), stats.t.sf(m / np.where(se_hac > 0, se_hac, np.inf), n - 1))
     ub = m + stats.t.ppf(0.95, n - 1) * np.maximum(se_iid, se_hac)
+    ubg = ub + (float(np.mean(cost_bp)) if cost_bp is not None else 0.0)
     yrs = np.asarray(years)
     ypos = sum((Yb[:, yrs == y].mean(1) > 0).astype(int) for y in np.unique(yrs))
     l2o = np.sort(Yb, 1)[:, :-2].mean(1)
     sup = (p < ALPHA) & (m >= MIN_EFFECT_SUPPORT_BP) & (ypos >= MIN_YEARS_POS) & (l2o > 0) & (Ys.mean(1) > 0)
     return np.where(sup, "SUPPORTED_INDEPENDENT", np.where(m <= 0, "NEGATIVE", np.where(ub < MEI_BP, "NOT_ECONOMIC",
-                    np.where(ub < PUBLISHED_BP, "PUBLISHED_SIZE_EXCLUDED", "INCONCLUSIVE"))))
+                    np.where(ubg < PUBLISHED_BP, "PUBLISHED_SIZE_EXCLUDED", "INCONCLUSIVE"))))
+
+
+NINE_V10_UNVERIFIED = ("2011-01-26", "2011-04-27", "2011-06-22", "2011-08-09", "2011-09-21", "2011-11-02", "2011-12-13",
+                       "2012-04-25", "2013-01-30")
+
+
+def describe(y) -> dict:
+    """Descriptive statistics for pre-specified sensitivity subsets (never changes the verdict)."""
+    y = np.asarray(y, float)
+    n = len(y)
+    if n < 3:
+        return dict(n=n)
+    se = max(float(y.std(ddof=1) / math.sqrt(n)), nw_se(y))
+    return dict(n=n, mean_bp=float(y.mean()), se=se, p_one_sided=float(stats.t.sf(y.mean() / se, n - 1)),
+                upper95_one_sided=float(y.mean() + stats.t.ppf(0.95, n - 1) * se))

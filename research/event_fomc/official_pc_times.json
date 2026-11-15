@@ -1,0 +1,122 @@
+{
+ "2011-04-27": {
+  "time": "12:30",
+  "source": "fed_release_time_sources/fomcpresconf20110427.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2011-06-22": {
+  "time": "12:30",
+  "source": "fed_release_time_sources/fomcpresconf20110622.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2011-11-02": {
+  "time": "12:30",
+  "source": "fed_release_time_sources/fomcpresconf20111102.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2012-01-25": {
+  "time": "12:20",
+  "source": "fed_release_time_sources/fomcpresconf20120125.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2012-04-25": {
+  "time": "12:35",
+  "source": "fed_release_time_sources/fomcpresconf20120425.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2012-06-20": {
+  "time": "12:35",
+  "source": "fed_release_time_sources/fomcpresconf20120620.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2012-09-13": {
+  "time": "12:35",
+  "source": "fed_release_time_sources/fomcpresconf20120913.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2012-12-12": {
+  "time": "12:30",
+  "source": "fed_release_time_sources/fomcpresconf20121212.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2013-03-20": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20130320.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2013-06-19": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20130619.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2013-09-18": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20130918.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2013-12-18": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20131218.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2014-03-19": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20140319.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2014-06-18": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20140618.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2014-09-17": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20140917.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2014-12-17": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20141217.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2015-03-18": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20150318.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2015-06-17": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20150617.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2015-09-17": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20150917.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2015-12-16": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20151216.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2016-03-16": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20160316.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2016-06-15": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20160615.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2016-09-21": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20160921.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ },
+ "2016-12-14": {
+  "time": "14:00",
+  "source": "fed_release_time_sources/fomcpresconf20161214.htm",
+  "evidence": "OFFICIAL_PAGE (press-conference page, statement release time)"
+ }
+}
