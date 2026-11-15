@@ -6,7 +6,7 @@
 frozen record was modified.
 
 **Sources:**
-* `two_model/EXPERIMENT_REGISTRY.csv` (now 97 rows);
+* `two_model/EXPERIMENT_REGISTRY.csv` (96 rows);
 * `conditional/conditions_ledger.csv` (307 rows);
 * the result reports of every family (paths below).
 
