@@ -1,0 +1,10 @@
+{
+ "created_utc": "2026-11-16T03:18:55+00:00",
+ "statement": "H-XI-1 Stage 1 runner frozen before the single run; Stage 0 freeze record referenced unchanged.",
+ "stage0_freeze_record_sha256": "6c2ab59cbb6e6dcb7a58ce037ad48f8323bbf76442a73c53b3b5fadc67d4c8b2",
+ "files": {
+  "research/crossindex/run_xi_stage1.py": "22d460a3a8bea9fafc8d9033c22b63410ae4563a1740348a38a2b22054cad6c7",
+  "research/crossindex/STAGE1_RUNNER_NOTES.md": "6d922c829ec0a0339255c09079c93f994346cf47b75ef2a12e67c7ffce04aa37",
+  "research/crossindex/FREEZE_RECORD_XI.json": "6c2ab59cbb6e6dcb7a58ce037ad48f8323bbf76442a73c53b3b5fadc67d4c8b2"
+ }
+}
