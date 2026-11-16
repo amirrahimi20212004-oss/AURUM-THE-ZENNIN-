@@ -1,0 +1,48 @@
+Traceback (most recent call last):
+  File "/home/user/AURUM-THE-ZENNIN-/research/crossindex/run_xi_stage1.py", line 295, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/AURUM-THE-ZENNIN-/research/crossindex/run_xi_stage1.py", line 224, in main
+    ev_dec = dec.reindex(pd.DatetimeIndex(PR.t.map(pd.Timestamp))).values
+                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py", line 702, in __new__
+    dtarr = DatetimeArray._from_sequence_not_strict(
+        data,
+    ...<6 lines>...
+        ambiguous=ambiguous,
+    )
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/arrays/datetimes.py", line 381, in _from_sequence_not_strict
+    subarr, tz = _sequence_to_dt64(
+                 ~~~~~~~~~~~~~~~~~^
+        data,
+        ^^^^^
+    ...<5 lines>...
+        out_unit=unit,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/arrays/datetimes.py", line 2472, in _sequence_to_dt64
+    converted, inferred_tz = objects_to_datetime64(
+                             ~~~~~~~~~~~~~~~~~~~~~^
+        data,
+        ^^^^^
+    ...<3 lines>...
+        out_unit=out_unit,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/arrays/datetimes.py", line 2623, in objects_to_datetime64
+    result, tz_parsed = tslib.array_to_datetime(
+                        ~~~~~~~~~~~~~~~~~~~~~~~^
+        data,
+        ^^^^^
+    ...<4 lines>...
+        creso=abbrev_to_npy_unit(out_unit),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "pandas/_libs/tslib.pyx", line 259, in pandas._libs.tslib.array_to_datetime
+  File "pandas/_libs/tslib.pyx", line 473, in pandas._libs.tslib.array_to_datetime
+  File "pandas/_libs/tslib.pyx", line 355, in pandas._libs.tslib.array_to_datetime
+  File "pandas/_libs/tslibs/strptime.pyx", line 287, in pandas._libs.tslibs.strptime.DatetimeParseState.process_datetime
+ValueError: Tz-aware datetime.datetime cannot be converted to datetime64 unless utc=True
