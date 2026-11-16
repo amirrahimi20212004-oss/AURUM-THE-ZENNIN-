@@ -104,3 +104,17 @@ reports BLOCKED for power rather than shrinking the hurdle.
     12.5 GiB.
   * **Eligible and free.**
 * **Protected:** nothing from 2022 onward is requested.
+
+## C6. Pre-data definitional fix (synthetic testing, before any market data is examined)
+
+**Hours where both the low side and the high side diverge** (e.g. NQ breaks its low and ES makes a higher high).
+
+**Draft rule.** It excluded every such hour as "ambiguous".
+
+**Corrected rule:**
+* the hour is an **SMT** when both sides name the **same** strong index: the low-side strong index is the one that
+  protected its low, and the high-side strong index is the one that broke its high;
+* it is **ambiguous (excluded)** only when the two sides name different indices.
+
+The transcript's own example (NQ breaks its low while ES holds) is often accompanied by an ES higher high. Found by the
+synthetic test of the transcript example; no data had been loaded.
