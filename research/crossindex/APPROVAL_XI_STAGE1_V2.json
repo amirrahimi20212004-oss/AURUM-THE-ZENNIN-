@@ -1,0 +1,5 @@
+{
+ "approved_by": "owner",
+ "message": "APPROVED \u2014 H-XI-1 STAGE 1 DEFECT CORRECTION AND SINGLE RE-EXECUTION (2026-11-16)",
+ "scope": "apply the S5 UTC parse fix in run_xi_stage1_v2.py; DST synthetic test; verify 239 events; ONE execution; no reuse of discarded in-memory values; no other change"
+}
