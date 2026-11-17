@@ -1,0 +1,133 @@
+{
+ "sessions": {
+  "total": 2754,
+  "with_u": 2734,
+  "excluded_2010_2016": {
+   "short": 62,
+   "intra_session_roll": 0
+  },
+  "excluded_2017_2021": {
+   "short": 44,
+   "intra_session_roll": 0
+  },
+  "by_segment": {
+   "2010-2016": 1591,
+   "2017-2021": 1163
+  }
+ },
+ "real": {
+  "all": {
+   "events": 3598,
+   "resolved": 3242,
+   "unresolved_share": 0.09894385769872151,
+   "by_type": {
+    "CROSS": 2477,
+    "REJECT_PENETRATED": 636,
+    "UNRESOLVED": 356,
+    "REJECT_PURE_TOUCH": 129
+   },
+   "by_direction": {
+    "-1": 1626,
+    "1": 1616
+   },
+   "by_year_resolved": {
+    "2010": 45,
+    "2011": 148,
+    "2012": 81,
+    "2013": 83,
+    "2014": 148,
+    "2015": 228,
+    "2016": 199,
+    "2017": 155,
+    "2018": 382,
+    "2019": 302,
+    "2020": 755,
+    "2021": 716
+   },
+   "event_days": 1368,
+   "mean_events_per_event_day": 2.3698830409356724,
+   "share_repeat_same_level_day": 0.2822331893892659,
+   "coincides_prior_day_hl_share": 0.1863047501542258
+  },
+  "2010-2016": {
+   "events": 1016,
+   "resolved": 932,
+   "unresolved_share": 0.08267716535433071,
+   "by_type": {
+    "CROSS": 683,
+    "REJECT_PENETRATED": 190,
+    "UNRESOLVED": 84,
+    "REJECT_PURE_TOUCH": 59
+   },
+   "by_direction": {
+    "-1": 477,
+    "1": 455
+   },
+   "by_year_resolved": {
+    "2010": 45,
+    "2011": 148,
+    "2012": 81,
+    "2013": 83,
+    "2014": 148,
+    "2015": 228,
+    "2016": 199
+   },
+   "event_days": 530,
+   "mean_events_per_event_day": 1.758490566037736,
+   "share_repeat_same_level_day": 0.2607296137339056,
+   "coincides_prior_day_hl_share": 0.20386266094420602
+  },
+  "2017-2021": {
+   "events": 2582,
+   "resolved": 2310,
+   "unresolved_share": 0.10534469403563129,
+   "by_type": {
+    "CROSS": 1794,
+    "REJECT_PENETRATED": 446,
+    "UNRESOLVED": 272,
+    "REJECT_PURE_TOUCH": 70
+   },
+   "by_direction": {
+    "1": 1161,
+    "-1": 1149
+   },
+   "by_year_resolved": {
+    "2017": 155,
+    "2018": 382,
+    "2019": 302,
+    "2020": 755,
+    "2021": 716
+   },
+   "event_days": 838,
+   "mean_events_per_event_day": 2.756563245823389,
+   "share_repeat_same_level_day": 0.2909090909090909,
+   "coincides_prior_day_hl_share": 0.17922077922077922
+  }
+ },
+ "cost_bp": {
+  "base": {
+   "median": 1.299913339110726,
+   "p10": 0.6633465322975247,
+   "p90": 3.148360460297837,
+   "by_segment": {
+    "2010-2016": 2.4973585656183834,
+    "2017-2021": 1.0268427434562617
+   }
+  },
+  "stress": {
+   "median": 2.0665288980734617,
+   "p10": 1.054550897498629,
+   "p90": 5.005085859960664,
+   "by_segment": {
+    "2010-2016": 3.970159770983071,
+    "2017-2021": 1.6324166690843136
+   }
+  }
+ },
+ "unconditional_30min_sd_bp": 25.421401144657224,
+ "stratum_coverage": {
+  "real_events_in_strata": 3218,
+  "share_with_ge20_placebo": 0.9487259167184586,
+  "n_strata_real": 227
+ }
+}
