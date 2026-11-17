@@ -1,0 +1,46 @@
+{
+ "2010-2016": {
+  "sessions": 1590,
+  "failed_breaches": {
+   "ON": 1444,
+   "OR30": 1557,
+   "PD": 821
+  },
+  "per_session": {
+   "ON": 0.9081761006289308,
+   "OR30": 0.9792452830188679,
+   "PD": 0.5163522012578616
+  },
+  "with_mbp1_footprint_coverage": {
+   "ON": 0,
+   "OR30": 0,
+   "PD": 0
+  },
+  "covered_sessions": 0
+ },
+ "2017-2021": {
+  "sessions": 1162,
+  "failed_breaches": {
+   "ON": 1006,
+   "OR30": 1127,
+   "PD": 559
+  },
+  "per_session": {
+   "ON": 0.8657487091222031,
+   "OR30": 0.9698795180722891,
+   "PD": 0.4810671256454389
+  },
+  "with_mbp1_footprint_coverage": {
+   "ON": 32,
+   "OR30": 40,
+   "PD": 33
+  },
+  "covered_sessions": 62
+ },
+ "coverage_hours": {
+  "event_windows": 133.84277813310277,
+  "event_window_sessions": 152,
+  "full_rth_sessions": 20,
+  "full_rth_hours": 130.0
+ }
+}
