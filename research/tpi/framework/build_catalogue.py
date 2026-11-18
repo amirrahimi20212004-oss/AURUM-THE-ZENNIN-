@@ -173,7 +173,7 @@ def coverage_windows():
 
 def e1_signals():
     f = pd.read_csv(E1 / "stage1_features.csv", usecols=["s", "k", "dir"])          # keys only; no outcome column read
-    m = pd.read_csv(E1 / "cme_dev_bv2va_signals.csv")[["s", "date"]].drop_duplicates()
+    m = pd.read_csv(E1 / "ie_session_order.csv")[["s", "date"]]                  # Amendment A1: complete s -> date map
     f = f.merge(m, on="s", how="left")
     assert f.date.notna().all() and len(f) == 681
     return f

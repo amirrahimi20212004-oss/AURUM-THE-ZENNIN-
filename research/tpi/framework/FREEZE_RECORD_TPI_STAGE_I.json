@@ -1,0 +1,43 @@
+{
+ "created_utc": "2026-11-18T01:05:08+00:00",
+ "version": "1.0",
+ "statement": "TPI Stage I complete: outcome-blind catalogue (definitions frozen at 1165b71 before data; amendment A1 metadata-only). No forward return, footprint or P&L computed; no 2022+ data; protected files refused unopened. Stage II not authorised.",
+ "catalogue_content_sha256": "dc225a139cfc04624884ec4e1136472c1fce24b673e7b65bce5ed8e5d2dddcbd",
+ "data_files": {
+  "/home/user/aurum_data/databento/ohlcv-1m/NQ_FUT_ohlcv1m_20100606_20170101.dbn.zst": "1aa81ebb6dc0a1dd0ad40d9ce70f390a5c180fc6c7c2933cb2785e7cc23390d8",
+  "/home/user/aurum_data/databento/ohlcv-1m/NQ_c0_ohlcv1m_DEV_20170402_20220101.dbn.zst": "ee2435eacf66b90a765d4c0200ce65b97a15a75b737eb3e7d2151e1eedfcf8c3",
+  "/home/user/aurum_data/raw/ES_SP500_1m_2017_2021.parquet": "6ae690fa241db92f42358ff1fedc2ca0dcbb252f5337941c8c73ddf36e155151"
+ },
+ "coverage_metadata_files": {
+  "research/two_model/e1/e1_stage1_pieces.csv": "e0650965ec67a6f55e534c0d85cb78520ed042eb945bcdddb5a8ac3a26edd4de",
+  "research/two_model/e1/e1_pilot_exact_windows.csv": "34fd9cefdf23810c92f17b6a6fbe4e5680ca49e0192b86919598cfb849373e1e",
+  "research/two_model/mech/STAGE_A_MANIFEST.csv": "2ab461fb9e2fdded0a12270068df8b55acb5d9803005a483eff539016802a2a2",
+  "research/two_model/e1/stage1_features.csv": "0262468e3c9da0cc6a71f3dfa24ceb914bace40636bca5954012eb087f6b01d9",
+  "research/two_model/e1/ie_session_order.csv": "7e0cdd23a4e2c8556a28db9c84efb80f11eddee3f1a61e37d110f2d5bdc5e642"
+ },
+ "files": {
+  "research/tpi/framework/STAGE_I_DEFINITIONS.md": "4bb9b1710c34219cd84e7862a0da6d2461b134e705cb7567b95afec627803f7f",
+  "research/tpi/framework/FIELD_DICTIONARY.csv": "39819bd8e59e94f2d63fef4a8200e40bc4473d329f63b21842dd0b85276cc8a0",
+  "research/tpi/framework/tpi_catalogue.py": "b3a6c507683055db64f64a08ebf760cfaf8e8bc614490ce4ca505edd0b2e332f",
+  "research/tpi/framework/build_catalogue.py": "308cbddf154f36126fdd91cae81f43afd69e131c5baea630413ccf4479b91ed0",
+  "research/tpi/framework/tests/test_tpi_catalogue.py": "fa4f3a5f34e30a9fdecd388bff7c4b591d6ca9e1e03a3b973e9b1a094c2389f5",
+  "research/tpi/framework/tests_pre_data.log": "704a70b6fbdbf7a02487557ccd1d51b748ff74fb290be1322226baeb4b0e273b",
+  "research/tpi/framework/tpi_catalogue.parquet": "3c5843237525a42f6c156b39bdfd809a5f04e258eee9274ccfd8e3e0aae5fa56",
+  "research/tpi/framework/stage1_summary.json": "016d977e125ca23496d80477ffb56ab51e0d64a28d5ece8aa37a110bc2827592",
+  "research/tpi/framework/session_audit.csv": "131bcc3a1c649250e56cd012d5541c8844936aff8b0e24da5e9f314d6d82375f",
+  "research/tpi/framework/e1_exposed_signals.csv": "40e120c39f126b69bd017bc969591fc6896d6259cf232ce246c5fed718b67f11",
+  "research/tpi/framework/build_catalogue.log": "d0890249bc60ffbd0b4065bfa51cab599a43d583a6ac01f66a725d6a3bf5b16e",
+  "research/tpi/framework/verify_rebuild.log": "a99d6b48bff6ae7c0d8c58ad7c3df263cf662906a7f6c135f5de9724ddd130af",
+  "research/tpi/framework/repro_checks.py": "346c15cba678448462fe0f53fc51ad1e80b71ad5c1cda0f0f19077516d1c32ec",
+  "research/tpi/framework/repro_checks.json": "dcc153ad276c8fbe3725c2c2c9f0ca8022bd6fd7277813275066d78d5f6e0843",
+  "research/tpi/framework/repro_checks.log": "5cf90e70eda6f7aca945c7e5211e1d863fc4fbf5f3bb2bb52ad98b22bd577b7a",
+  "research/tpi/framework/e1_linkage_reasons.csv": "dcc139c818866b3263819ff647112075ba7b0f2a8218e89a4180e823b3eaa4f2",
+  "research/tpi/framework/pool_tables.py": "17e2cd51890a2562b9c6750d19bb745a6a5d45749d52c7d5b1f122a01ec16a1f",
+  "research/tpi/framework/pool_tables.json": "a9803e825a356777a736a7a3ad80fd5be9be2ddac64e6d4571d3c5856251d122",
+  "research/tpi/framework/PROTECTED_FILE_PROVENANCE.md": "4235bb1b577cf2b3b9f8da7eb080a4b930bc5512181bdcd48dd6fbd397c2e511",
+  "research/tpi/framework/STAGE_I_REPORT.md": "9e4f9f5b941979ea123d39200fda7663d24ce3fad2a0ef1f699d21fcbc1fa66a",
+  "research/tpi/framework/TPI_RESEARCH_ARCHITECTURE.md": "4381cf57c3a2523a159e761abdae2f25fd3c9e6c25e2fcf4c30b845ffbd44f93",
+  "research/tpi/framework/coverage_count.py": "05252cf9e43dd5d3b5e341a2d75d40bbcb050d98b790ba3d48d38a702418e698",
+  "research/tpi/framework/coverage_count.json": "0079d8a33cb1ff6f4cd6ac503d7069fe8e89f7ed9be4b3c95943c5ff75a75855"
+ }
+}

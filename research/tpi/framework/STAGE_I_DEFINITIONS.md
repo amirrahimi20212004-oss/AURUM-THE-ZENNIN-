@@ -137,3 +137,10 @@ VA rows carry "out-of-value acceptance traders".
 | Repeat visit | Episode number for the level and side within the session |
 | Order-flow coverage | From `held_mbp1_dev_file_stats.csv` (587 DEV E1 pieces; start, duration) merged per session (gaps ≤ 1 s joined), and the 20 Stage-A full RTH sessions (`STAGE_A_MANIFEST.csv` UTC bounds). Per row: `cov_source`, and seconds of continuous coverage before and after `t_event` (`cov_pre_s`, `cov_post_s`) |
 | **E1 exposure** | The 681 E1 Stage-1 signals (`stage1_features.csv` keys s, k, dir; dates from `cme_dev_bv2va_signals.csv`). A VA FAILED_BREAKOUT matches when it has the same date and fade direction and \|(event bar + 1) − k\| ≤ 5 minutes. **Every E1 signal, matched or not, is listed separately as PREVIOUSLY SELECTED AND OUTCOME-EXPOSED. It is never an independent sample.** Rows inside E1 windows or Stage-A sessions are flagged `exposure` = `E1_OUTCOME_EXPOSED_WINDOW` / `STAGE_A_OFI_UNBLINDED` |
+
+## Amendment A1 (2026-11-17, before any catalogue output existed)
+
+The first build aborted at load: 21 of the 681 E1 signal session ids (`s`) are missing from
+`cme_dev_bv2va_signals.csv`, so the s → date map in §11 was incomplete. The map now comes from
+`ie_session_order.csv` (the E1 Stage-1 session order file). It covers all 681 signals and agrees with the old file on
+every one of the 588 shared ids. This is a metadata source change only; no event definition or parameter changed.
