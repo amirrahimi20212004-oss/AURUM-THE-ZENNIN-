@@ -1,0 +1,142 @@
+{
+ "catalogue_sha256_verified": "dc225a139cfc04624884ec4e1136472c1fce24b673e7b65bce5ed8e5d2dddcbd",
+ "class_counts": {
+  "EXCLUDED_CLASS": 129839,
+  "CONTEXT": 20826,
+  "PRIMARY": 18129,
+  "SECONDARY": 3181,
+  "CONTROL": 1616,
+  "CENSORED": 319
+ },
+ "class_counts_is_primary": {
+  "EXCLUDED_CLASS": 120789,
+  "CONTEXT": 20320,
+  "PRIMARY": 17756,
+  "SECONDARY": 3123,
+  "CONTROL": 1577,
+  "CENSORED": 314
+ },
+ "population": {
+  "rows": 20879,
+  "by_type_level": {
+   "ACCEPTANCE|ON": 208,
+   "ACCEPTANCE|OR30": 438,
+   "ACCEPTANCE|PD": 148,
+   "ACCEPTANCE|VA": 151,
+   "FAILED_ACCEPTANCE|ON": 957,
+   "FAILED_ACCEPTANCE|OR30": 1195,
+   "FAILED_ACCEPTANCE|PD": 588,
+   "FAILED_ACCEPTANCE|VA": 593,
+   "FAILED_BREAKOUT|ON": 4262,
+   "FAILED_BREAKOUT|OR30": 4847,
+   "FAILED_BREAKOUT|PD": 2564,
+   "FAILED_BREAKOUT|VA": 2750,
+   "RECLAIM|ON": 608,
+   "RECLAIM|OR30": 790,
+   "RECLAIM|PD": 383,
+   "RECLAIM|VA": 397
+  },
+  "by_class_segment": {
+   "PRIMARY|2010-2016": 10310,
+   "PRIMARY|2017-2021": 7446,
+   "SECONDARY|2010-2016": 1797,
+   "SECONDARY|2017-2021": 1326
+  },
+  "coincident_duplicates_removed": 431
+ },
+ "episodes": {
+  "total": 11646,
+  "with_primary": 11511,
+  "signals_per_episode": {
+   "1": 6620,
+   "2": 2889,
+   "3": 1065,
+   "4": 591,
+   "5": 227,
+   "6": 134,
+   "7": 54,
+   "8": 66
+  },
+  "multi_signal_share": 0.4315644856603126,
+  "by_segment": {
+   "2010-2016": 6672,
+   "2017-2021": 4839
+  },
+  "sessions_with_primary_episode": {
+   "2010-2016": 1547,
+   "2017-2021": 1122
+  },
+  "primary_episodes_per_session_mean": {
+   "2010-2016": 4.312863606981254,
+   "2017-2021": 4.31283422459893
+  },
+  "level_type_combos_top": {
+   "OR30": 3387,
+   "ON": 2501,
+   "VA": 1566,
+   "PD": 1352,
+   "ON+OR30": 909,
+   "PD+VA": 363,
+   "ON+VA": 266,
+   "ON+PD": 253
+  },
+  "share_with_concurrent_excluded_trap": 0.6539584406663232,
+  "share_primary_with_concurrent_excluded_trap": 0.6569368430197202
+ },
+ "overlap_edges": {
+  "SAME_EPISODE": 6741,
+  "PARENT_CHILD": 2171,
+  "SAME_SIDE_OTHER_EPISODE": 1227,
+  "OPPOSITE_SIDE": 466,
+  "COINCIDENT_LEVEL": 431
+ },
+ "population_rows_with_any_interval_overlap": 0.43273145265577856,
+ "episodes_with_cross_side_overlap": 292,
+ "exploratory": {
+  "primary_rows": 238,
+  "all_population_rows": 275,
+  "episodes": 179,
+  "primary_episodes": 175,
+  "sessions": 74
+ },
+ "n_eff": {
+  "2010-2016": {
+   "primary_episodes": 6672,
+   "sessions": 1547,
+   "mean_episodes_per_session": 4.312863606981254,
+   "icc0_05": 5723.878552613337,
+   "icc0_20": 4013.057542768274
+  },
+  "2017-2021": {
+   "primary_episodes": 4839,
+   "sessions": 1122,
+   "mean_episodes_per_session": 4.31283422459893,
+   "icc0_05": 4151.3613946553505,
+   "icc0_20": 2910.5596654872948
+  },
+  "all": {
+   "primary_episodes": 11511,
+   "sessions": 2669,
+   "mean_episodes_per_session": 4.312851255151743,
+   "icc0_05": 9875.239947285525,
+   "icc0_20": 6923.617208275115
+  },
+  "exploratory_covered": {
+   "primary_episodes": 175,
+   "sessions": 74,
+   "icc0_05": 163.82036685642,
+   "icc0_20": 137.47346072186835
+  }
+ },
+ "sensitivity": {
+  "G15_D0.25": 14387,
+  "G15_D0.5": 13165,
+  "G15_D1.0": 12169,
+  "G30_D0.25": 13023,
+  "G30_D0.5": 11646,
+  "G30_D1.0": 10339,
+  "G60_D0.25": 11517,
+  "G60_D0.5": 10095,
+  "G60_D1.0": 8571
+ }
+}

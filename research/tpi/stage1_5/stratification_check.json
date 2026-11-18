@@ -1,0 +1,41 @@
+{
+ "real_primary_rows": 17756,
+ "clean_placebo_primary_rows": 3775,
+ "strata_real": 84,
+ "strata_placebo": 84,
+ "real_share_with_ge10_placebo": 0.853514305023654,
+ "real_rows_in_support": 15155,
+ "tercile_cuts": [
+  1.0285714285714285,
+  1.5879695834752015
+ ],
+ "smd_raw": {
+  "u30": -0.05366493212360968,
+  "pre_range30_u30": -0.4490420584097313,
+  "penetration_u30": -0.044717059772518136,
+  "bars_breach_to_event": 0.0985240600455023,
+  "breach_minute": -0.5207183642616553,
+  "prior_touch_count": 0.08011172481655537
+ },
+ "smd_reweighted": {
+  "u30": 0.04188788952568861,
+  "pre_range30_u30": -0.17310823877235745,
+  "penetration_u30": -0.06332016017854969,
+  "bars_breach_to_event": 0.07106337728662544,
+  "breach_minute": -0.0441305414603599,
+  "prior_touch_count": 0.31542364691195585
+ },
+ "smd_reweighted_support_only": {
+  "u30": 0.035572462529994374,
+  "pre_range30_u30": -0.199476479452322,
+  "penetration_u30": -0.011693182046132625,
+  "bars_breach_to_event": 0.056584498484548836,
+  "breach_minute": -0.0485932930298794,
+  "prior_touch_count": 0.3280288814183674
+ },
+ "log1p_tv_beyond": {
+  "raw": 0.061742279879937065,
+  "reweighted_support_only": 0.032198934228794794
+ },
+ "effective_placebo_weight_n": 1847.7643152317535
+}

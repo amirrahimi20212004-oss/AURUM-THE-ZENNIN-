@@ -1,0 +1,302 @@
+{
+ "placebo_levels": 14785,
+ "real_fixed_levels": 21232,
+ "placebo_rows": 6108,
+ "placebo_by_type": {
+  "FAILED_BREAKOUT": 3388,
+  "ACCEPTANCE": 1112,
+  "FAILED_ACCEPTANCE": 709,
+  "RECLAIM": 461,
+  "ACCEPTANCE_HELD": 326,
+  "ACCEPTANCE_CENSORED": 77,
+  "BREACH_CENSORED": 35
+ },
+ "placebo_primary_rows": 4097,
+ "placebo_primary_by_segment": {
+  "2017-2021": 2051,
+  "2010-2016": 2046
+ },
+ "real_primary_rows": 17756,
+ "real_primary_by_segment": {
+  "2010-2016": 10310,
+  "2017-2021": 7446
+ },
+ "rate_per_level": {
+  "real": 0.836284853051997,
+  "placebo": 0.27710517416300307
+ },
+ "static_min_dist_u30_min": 1.0,
+ "contamination": {
+  "interval": 0.07859409323895533,
+  "pm30": 0.4068830851842812,
+  "excluded_class_interval": 0.6153282889919454,
+  "at_new_session_extreme_placebo": 0.4659506956309495,
+  "at_new_session_extreme_real": 0.48744086505969814,
+  "interval_by_segment": {
+   "2010-2016": 0.06842619745845552,
+   "2017-2021": 0.08873720136518772
+  },
+  "interval_by_year": {
+   "2010": 0.09322033898305085,
+   "2011": 0.06005221932114883,
+   "2012": 0.027450980392156862,
+   "2013": 0.04669260700389105,
+   "2014": 0.0792838874680307,
+   "2015": 0.10416666666666667,
+   "2016": 0.06862745098039216,
+   "2017": 0.14652014652014653,
+   "2018": 0.07933194154488518,
+   "2019": 0.057750759878419454,
+   "2020": 0.09633911368015415,
+   "2021": 0.07760532150776053
+  }
+ },
+ "clean_placebo_primary": {
+  "rows": 3775,
+  "by_segment": {
+   "2010-2016": 1906,
+   "2017-2021": 1869
+  }
+ },
+ "placebo_episodes": {
+  "total": 3251,
+  "clean": 2988,
+  "by_segment": {
+   "2010-2016": 1690,
+   "2017-2021": 1561
+  },
+  "mean_per_session": 2.77152600170503
+ },
+ "comparability": {
+  "all": {
+   "u30": {
+    "real_mean": 17.607484793872494,
+    "placebo_mean": 18.368348791798876,
+    "real_median": 11.25,
+    "placebo_median": 12.0,
+    "smd": -0.05198528699069652,
+    "ks": 0.050793557536344236
+   },
+   "pre_range30_u30": {
+    "real_mean": 1.4746753499555323,
+    "placebo_mean": 2.108422093304046,
+    "real_median": 1.2690981432360742,
+    "placebo_median": 1.7435897435897436,
+    "smd": -0.5305727270578222,
+    "ks": 0.22929877756585726
+   },
+   "penetration_u30": {
+    "real_mean": 0.2546053297873378,
+    "placebo_mean": 0.3244110967621011,
+    "real_median": 0.125,
+    "placebo_median": 0.13836477987421383,
+    "smd": -0.1499969900395384,
+    "ks": 0.03912256359537136
+   },
+   "bars_breach_to_event": {
+    "real_mean": 4.190639783735075,
+    "placebo_mean": 3.764217720283134,
+    "real_median": 1.0,
+    "placebo_median": 1.0,
+    "smd": 0.047189265430936086,
+    "ks": 0.02467097585071376
+   },
+   "log1p_tv_beyond": {
+    "real_mean": 6.613821283180161,
+    "placebo_mean": 6.588153079283054,
+    "real_median": 6.445399002764379,
+    "placebo_median": 6.42049777161778,
+    "smd": 0.013774714054080232,
+    "ks": 0.015122645633871945
+   },
+   "breach_minute": {
+    "real_mean": 138.8967109709394,
+    "placebo_mean": 194.2382230900659,
+    "real_median": 95.0,
+    "placebo_median": 190.0,
+    "smd": -0.47400409472932814,
+    "ks": 0.24421822395114023
+   },
+   "prior_touch_count": {
+    "real_mean": 1.3211872043252986,
+    "placebo_mean": 1.191359531364413,
+    "real_median": 1.0,
+    "placebo_median": 1.0,
+    "smd": 0.09333183932202568,
+    "ks": 0.13940741369612974
+   },
+   "failed_acceptance_share": {
+    "real_mean": 0.1877111962153638,
+    "placebo_mean": 0.17305345374664388,
+    "real_median": 0.0,
+    "placebo_median": 0.0,
+    "smd": 0.038125133243721125,
+    "ks": 0.01465774246871987
+   },
+   "at_new_session_extreme": {
+    "real_mean": 0.48744086505969814,
+    "placebo_mean": 0.4659506956309495,
+    "real_median": 0.0,
+    "placebo_median": 0.0,
+    "smd": 0.043033831450601905,
+    "ks": 0.021490169428748596
+   }
+  },
+  "2010-2016": {
+   "u30": {
+    "real_mean": 9.162572744907857,
+    "placebo_mean": 8.928457966764418,
+    "real_median": 8.25,
+    "placebo_median": 8.1875,
+    "smd": 0.06796304427471131,
+    "ks": 0.04344774360418424
+   },
+   "pre_range30_u30": {
+    "real_mean": 1.4312264544771758,
+    "placebo_mean": 1.8721790645624536,
+    "real_median": 1.2592592592592593,
+    "placebo_median": 1.5413251366120218,
+    "smd": -0.4172486480826626,
+    "ks": 0.17808180993312872
+   },
+   "penetration_u30": {
+    "real_mean": 0.25356522239356566,
+    "placebo_mean": 0.3032251429404685,
+    "real_median": 0.13114754098360656,
+    "placebo_median": 0.13793103448275862,
+    "smd": -0.1169201045737048,
+    "ks": 0.02755839740289534
+   },
+   "bars_breach_to_event": {
+    "real_mean": 4.402909796314258,
+    "placebo_mean": 4.081133919843597,
+    "real_median": 1.0,
+    "placebo_median": 1.0,
+    "smd": 0.03437951498187789,
+    "ks": 0.019242675495608763
+   },
+   "log1p_tv_beyond": {
+    "real_mean": 6.50550890998567,
+    "placebo_mean": 6.478801962939668,
+    "real_median": 6.343001313190591,
+    "placebo_median": 6.327158413058655,
+    "smd": 0.01487074638256039,
+    "ks": 0.01869390061561771
+   },
+   "breach_minute": {
+    "real_mean": 138.45848690591657,
+    "placebo_mean": 198.5752688172043,
+    "real_median": 93.0,
+    "placebo_median": 200.0,
+    "smd": -0.5182117487135723,
+    "ks": 0.263205061471699
+   },
+   "prior_touch_count": {
+    "real_mean": 1.321047526673133,
+    "placebo_mean": 1.010752688172043,
+    "real_median": 1.0,
+    "placebo_median": 1.0,
+    "smd": 0.2385855418734688,
+    "ks": 0.18041770604894408
+   },
+   "failed_acceptance_share": {
+    "real_mean": 0.1892337536372454,
+    "placebo_mean": 0.176930596285435,
+    "real_median": 0.0,
+    "placebo_median": 0.0,
+    "smd": 0.03181242707726123,
+    "ks": 0.012303157351810423
+   },
+   "at_new_session_extreme": {
+    "real_mean": 0.49437439379243453,
+    "placebo_mean": 0.5185728250244379,
+    "real_median": 0.0,
+    "placebo_median": 1.0,
+    "smd": -0.048408010610946,
+    "ks": 0.02419843123200338
+   }
+  },
+  "2017-2021": {
+   "u30": {
+    "real_mean": 29.300614423851734,
+    "placebo_mean": 27.78522671867382,
+    "real_median": 26.5,
+    "placebo_median": 25.25,
+    "smd": 0.0958754831299732,
+    "ks": 0.058941263166634617
+   },
+   "pre_range30_u30": {
+    "real_mean": 1.5348362568024108,
+    "placebo_mean": 2.344089200473865,
+    "real_median": 1.2833604777415852,
+    "placebo_median": 1.9806763285024154,
+    "smd": -0.619988046229437,
+    "ks": 0.2810625582693689
+   },
+   "penetration_u30": {
+    "real_mean": 0.2560454999766731,
+    "placebo_mean": 0.3455454027197122,
+    "real_median": 0.11594202898550725,
+    "placebo_median": 0.1388888888888889,
+    "smd": -0.1773122561115866,
+    "ks": 0.05602823671897117
+   },
+   "bars_breach_to_event": {
+    "real_mean": 3.8967230727907602,
+    "placebo_mean": 3.4480741101901513,
+    "real_median": 1.0,
+    "placebo_median": 1.0,
+    "smd": 0.05195730721696389,
+    "ks": 0.02812808699149394
+   },
+   "log1p_tv_beyond": {
+    "real_mean": 6.7637944993546455,
+    "placebo_mean": 6.697237615625602,
+    "real_median": 6.606242331804731,
+    "placebo_median": 6.529308654530742,
+    "smd": 0.03446709398706598,
+    "ks": 0.02944319529672637
+   },
+   "breach_minute": {
+    "real_mean": 139.50349180768197,
+    "placebo_mean": 189.9117503656753,
+    "real_median": 96.5,
+    "placebo_median": 180.0,
+    "smd": -0.4295140949951798,
+    "ks": 0.22798729104059223
+   },
+   "prior_touch_count": {
+    "real_mean": 1.3213806070373355,
+    "placebo_mean": 1.371526084836665,
+    "real_median": 1.0,
+    "placebo_median": 1.0,
+    "smd": -0.03416785315269188,
+    "ks": 0.09880887227956775
+   },
+   "failed_acceptance_share": {
+    "real_mean": 0.18560300832661833,
+    "placebo_mean": 0.16918576304241834,
+    "real_median": 0.0,
+    "placebo_median": 0.0,
+    "smd": 0.042980223124460586,
+    "ks": 0.016417245284199855
+   },
+   "at_new_session_extreme": {
+    "real_mean": 0.47784045124899277,
+    "placebo_mean": 0.4134568503169186,
+    "real_median": 0.0,
+    "placebo_median": 0.0,
+    "smd": 0.12978730929349844,
+    "ks": 0.06438360093207418
+   }
+  }
+ },
+ "gate": {
+  "interval_contamination_lt_10pct": true,
+  "covariates_abs_smd_ge_0_1": [
+   "pre_range30_u30",
+   "penetration_u30",
+   "breach_minute"
+  ]
+ }
+}
