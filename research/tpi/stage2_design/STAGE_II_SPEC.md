@@ -184,3 +184,23 @@ the matched and covered counts. It is translated into % excess under assumed per
 | Sessions | Never-examined sessions: 2010–2016 (independent of all DEV exploration), or the about 950 2017–2021 DEV sessions outside E1 and Stage A |
 | Size | Set by the T2a placebo arm (§7 → `power.confirmatory`) |
 | Cost | Requires a fresh official quote and owner approval. No purchase here |
+
+## Amendment A1 (2026-11-18; after the frozen matching result, before any order-flow access; outcome-blind)
+
+**Why.**
+* The frozen scheme (§3.2) matched 98 / 11,511 real episodes to placebos (support 0.85%), failing B3 and B4.
+* Covariate-wise calipers of 0.25 s.d. on six dimensions jointly are too strict for a 2,395-episode control pool.
+* The frozen result stands and is reported **as the primary design result**.
+
+**Design-feasibility alternative** (one standard scheme, evaluated once, never tuned):
+
+| Item | Rule |
+|---|---|
+| Propensity score | Logistic regression per segment of real vs eligible control. Features: standardised X1, X2, X4, X5, X6 (not for C-ACC), X7, X7², X8; dummies for X3 (0–3), level family, time band, side and event type (not for C-ACC). L2 penalty 1.0 on the coefficients, unpenalised intercept |
+| Exact keys | segment, side, event type (C-ACC: segment, side) |
+| Match | 1:1 nearest neighbour on logit(PS), with replacement, caliper **0.2 × s.d.(logit PS)** within segment (Austin 2011). No forced matches |
+| Criteria | B1–B5 as frozen. B1 extends to the level-family and time-band dummies |
+| Covered subsets | Score with the full-population model; match covered reals only to covered eligible controls |
+
+A1 can only inform whether a future confirmatory dataset could be matched fairly. It does not relax any execution
+criterion.

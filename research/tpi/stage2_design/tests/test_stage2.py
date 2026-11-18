@@ -89,3 +89,13 @@ def test_touches_post_avail_excludes_formation():
 
 def test_time_band():
     assert M.time_band(0) == "A_0930_1059" and M.time_band(90) == "B_1100_1359" and M.time_band(270) == "C_1400_1559"
+
+
+def test_amendment_a1_logit_orders_scores():
+    import pscore_match as PM
+    rng = np.random.default_rng(1)
+    D = pd.DataFrame(dict(x=np.r_[rng.normal(1, 1, 300), rng.normal(0, 1, 300)]))
+    y = np.r_[np.ones(300), np.zeros(300)]
+    f = PM.fit_logit(D, y)
+    s = f(D)
+    assert s[:300].mean() > s[300:].mean()

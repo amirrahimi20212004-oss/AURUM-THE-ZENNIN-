@@ -1,0 +1,125 @@
+{
+ "units": {
+  "real_primary_episodes": 11511,
+  "placebo_episodes": 3251,
+  "placebo_eligible": 2395,
+  "accepted_breaks": 5132,
+  "accepted_eligible": 2258,
+  "covered_real": 130,
+  "covered_real_sessions": 48,
+  "covered_placebo_eligible": 24,
+  "covered_accepted_eligible": 15
+ },
+ "missing_covariates": {
+  "X1_pre_range": 0,
+  "X2_approach": 0,
+  "X3_touches": 0,
+  "X4_log_u30": 0,
+  "X5_log_pen": 0,
+  "X6_log_bars": 0,
+  "X7_minute": 0,
+  "X8_year": 0
+ },
+ "power": {
+  "K_registry_completed_at_freeze": 72,
+  "alpha_programme": 0.0006849315068493151,
+  "icc0.05_alpha_prog": {
+   "T1_mde_sd": 0.36938713149831637,
+   "COVERED_vs_PLACEBO_mde_sd": null,
+   "COVERED_vs_ACCEPTED_mde_sd": 2.610757971584577,
+   "T1_mde_pct_excess_at_sd": {
+    "0.5": 0.20284978927290487,
+    "0.8": 0.343811131675098,
+    "1.2": 0.5577844038428836
+   }
+  },
+  "icc0.05_alpha_0.05": {
+   "T1_mde_sd": 0.22720120974513364,
+   "COVERED_vs_PLACEBO_mde_sd": null,
+   "COVERED_vs_ACCEPTED_mde_sd": 1.6058149267131971,
+   "T1_mde_pct_excess_at_sd": {
+    "0.5": 0.12030459132372462,
+    "0.8": 0.19932748172336834,
+    "1.2": 0.31342923256328525
+   }
+  },
+  "icc0.2_alpha_prog": {
+   "T1_mde_sd": 0.41068215635394495,
+   "COVERED_vs_PLACEBO_mde_sd": null,
+   "COVERED_vs_ACCEPTED_mde_sd": 2.766513090986138,
+   "T1_mde_pct_excess_at_sd": {
+    "0.5": 0.22794381838429056,
+    "0.8": 0.38894674858170974,
+    "1.2": 0.6369235362647536
+   }
+  },
+  "icc0.2_alpha_0.05": {
+   "T1_mde_sd": 0.25260079409339603,
+   "COVERED_vs_PLACEBO_mde_sd": null,
+   "COVERED_vs_ACCEPTED_mde_sd": 1.7016161838075954,
+   "T1_mde_pct_excess_at_sd": {
+    "0.5": 0.13462295447952033,
+    "0.8": 0.22394669741056972,
+    "1.2": 0.35407823424348095
+   }
+  },
+  "confirmatory": {
+   "per_session_matched_real": 0.036717871862120645,
+   "per_session_control_kish": 0.029018963245869542,
+   "scenarios": {
+    "icc0.05_delta0.1_alpha_prog": {
+     "sessions_needed_T2a": 108195.37070058368,
+     "sessions_needed_T1_only": 51879.79900580208
+    },
+    "icc0.05_delta0.1_alpha_0.05": {
+     "sessions_needed_T2a": 40932.326990055495,
+     "sessions_needed_T1_only": 19627.095718914996
+    },
+    "icc0.05_delta0.15_alpha_prog": {
+     "sessions_needed_T2a": 48086.831422481635,
+     "sessions_needed_T1_only": 23057.68844702315
+    },
+    "icc0.05_delta0.15_alpha_0.05": {
+     "sessions_needed_T2a": 18192.145328913553,
+     "sessions_needed_T1_only": 8723.15365285111
+    },
+    "icc0.05_delta0.2_alpha_prog": {
+     "sessions_needed_T2a": 27048.84267514592,
+     "sessions_needed_T1_only": 12969.94975145052
+    },
+    "icc0.05_delta0.2_alpha_0.05": {
+     "sessions_needed_T2a": 10233.081747513874,
+     "sessions_needed_T1_only": 4906.773929728749
+    },
+    "icc0.2_delta0.1_alpha_prog": {
+     "sessions_needed_T2a": 130312.36386100773,
+     "sessions_needed_T1_only": 73996.79216622614
+    },
+    "icc0.2_delta0.1_alpha_0.05": {
+     "sessions_needed_T2a": 49299.598068451225,
+     "sessions_needed_T1_only": 27994.366797310726
+    },
+    "icc0.2_delta0.15_alpha_prog": {
+     "sessions_needed_T2a": 57916.60616044788,
+     "sessions_needed_T1_only": 32887.4631849894
+    },
+    "icc0.2_delta0.15_alpha_0.05": {
+     "sessions_needed_T2a": 21910.93247486721,
+     "sessions_needed_T1_only": 12441.940798804768
+    },
+    "icc0.2_delta0.2_alpha_prog": {
+     "sessions_needed_T2a": 32578.090965251933,
+     "sessions_needed_T1_only": 18499.198041556534
+    },
+    "icc0.2_delta0.2_alpha_0.05": {
+     "sessions_needed_T2a": 12324.899517112806,
+     "sessions_needed_T1_only": 6998.591699327681
+    }
+   }
+  }
+ }
+}
+FULL_vs_PLACEBO {"real": 11511, "controls_eligible": 2395, "matched": 98, "support": 0.0085135956910781, "smd_before": {"X1_pre_range": -0.12414454245220725, "X2_approach": 0.008509046325683988, "X3_touches": 0.02947206239588435, "X4_log_u30": -0.03900272769902459, "X5_log_pen": -0.022485016131351197, "X6_log_bars": -0.025475878672464064, "X7_minute": -0.6195304942215822, "X8_year": -0.07418145354063754}, "smd_after": {"X1_pre_range": -0.04160042490146258, "X2_approach": 0.005080696021115155, "X3_touches": 0.0, "X4_log_u30": -0.0004137207316133639, "X5_log_pen": 0.05262947431180172, "X6_log_bars": -0.0134405450669811, "X7_minute": -0.018316428939650742, "X8_year": -0.026366567628234736}, "var_ratio_after": {"X1_pre_range": 1.1156271218289564, "X2_approach": 0.9721778469883969, "X3_touches": 1.0103092783505154, "X4_log_u30": 0.9873401342471164, "X5_log_pen": 1.0757795921491005, "X6_log_bars": 0.9325284695584051, "X7_minute": 0.977674868561877, "X8_year": 0.9570824090302659}, "control_kish_n": 77.45161290322581, "max_reuse": 4, "representativeness_fail": ["event_type=FAILED_ACCEPTANCE", "level_family=VA", "X8_year=2010", "X8_year=2011", "X8_year=2014", "X8_year=2016", "X8_year=2017", "X8_year=2018"], "criteria": {"B1_abs_smd_lt_0_1": true, "B2_var_ratio_0_5_2": true, "B3_support_ge_0_8": false, "B4_representative": false, "B5_contamination_lt_0_1": true}, "matched_control_contamination": {"overall": 0.0, "by_segment": {"2010-2016": 0.0, "2017-2021": 0.0}, "by_year": {"2010": 0.0, "2011": 0.0, "2012": 0.0, "2013": 0.0, "2014": 0.0, "2015": 0.0, "2016": 0.0, "2017": 0.0, "2018": 0.0, "2019": 0.0, "2020": 0.0, "2021": 0.0}}}
+FULL_vs_ACCEPTED {"real": 11511, "controls_eligible": 2258, "matched": 2385, "support": 0.2071931196247068, "smd_before": {"X1_pre_range": 0.2974527884441902, "X2_approach": 0.06766557861924301, "X3_touches": 0.06433619628538702, "X4_log_u30": 0.018415688510900967, "X7_minute": 0.006265801019071818, "X8_year": 0.02499212826436881}, "smd_after": {"X1_pre_range": 0.005016754291941143, "X2_approach": -0.0018477112537803502, "X3_touches": 0.0, "X4_log_u30": -0.0017479153339228072, "X7_minute": 0.0023742750665164654, "X8_year": 0.0016147507735023315}, "var_ratio_after": {"X1_pre_range": 1.0059665213872153, "X2_approach": 1.0011840891297976, "X3_touches": 1.0004194630872483, "X4_log_u30": 0.9948922577736252, "X7_minute": 0.9970822790173103, "X8_year": 1.0102558949166063}, "control_kish_n": 1058.6683417085428, "max_reuse": 8, "representativeness_fail": ["event_type=FAILED_BREAKOUT", "level_family=VA"], "criteria": {"B1_abs_smd_lt_0_1": true, "B2_var_ratio_0_5_2": true, "B3_support_ge_0_8": false, "B4_representative": false, "B5_contamination_lt_0_1": false}, "matched_control_contamination": {"overall": 0.8373165618448637, "by_segment": {"2010-2016": 0.8289665211062591, "2017-2021": 0.8486646884272997}, "by_year": {"2010": 0.8333333333333334, "2011": 0.84, "2012": 0.8583690987124464, "2013": 0.7777777777777778, "2014": 0.788659793814433, "2015": 0.8421052631578947, "2016": 0.8627450980392157, "2017": 0.8571428571428571, "2018": 0.8378378378378378, "2019": 0.8360655737704918, "2020": 0.9026548672566371, "2021": 0.81}}}
+COVERED_vs_PLACEBO {"real": 130, "controls_eligible": 24, "matched": 0, "support": 0.0, "smd_before": null, "smd_after": null, "var_ratio_after": null, "control_kish_n": null, "max_reuse": null, "representativeness_fail": null, "criteria": null, "matched_control_contamination": null}
+COVERED_vs_ACCEPTED {"real": 130, "controls_eligible": 15, "matched": 5, "support": 0.038461538461538464, "smd_before": {"X1_pre_range": -0.17317473495620073, "X2_approach": -0.5106267478018274, "X3_touches": -0.07573667708916675, "X4_log_u30": 0.4091042246759838, "X7_minute": 0.031350990471475, "X8_year": 0.17158510803786814}, "smd_after": {"X1_pre_range": -4.484805460455814e-16, "X2_approach": 1.6531583288126777e-16, "X3_touches": 0.0, "X4_log_u30": 0.0, "X7_minute": 0.0, "X8_year": 0.0}, "var_ratio_after": {"X1_pre_range": 1.2499999999999998, "X2_approach": 1.25, "X3_touches": 1.25, "X4_log_u30": 1.25, "X7_minute": 1.25, "X8_year": 1.25}, "control_kish_n": 5.0, "max_reuse": 1, "representativeness_fail": ["event_type=FAILED_BREAKOUT", "level_family=ON", "X8_year=2018", "vol_tercile=2"], "criteria": {"B1_abs_smd_lt_0_1": true, "B2_var_ratio_0_5_2": true, "B3_support_ge_0_8": false, "B4_representative": false, "B5_contamination_lt_0_1": false}, "matched_control_contamination": {"overall": 1.0, "by_segment": {"2017-2021": 1.0}, "by_year": {"2017": 1.0, "2019": 1.0, "2020": 1.0, "2021": 1.0}}}
