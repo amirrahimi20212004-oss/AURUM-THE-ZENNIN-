@@ -1,0 +1,20 @@
+{
+ "created_utc": "2026-11-19T04:35:38+00:00",
+ "version": "sui1-prereg-1",
+ "statement": "ADR-MBIL-001 (PROPOSED) and SUI-1 preregistration (PROPOSED) frozen before any SUI-1 code or data evaluation; authorisation checklist. Nothing implemented; MTI-01 not executed.",
+ "pinned_reused_files": {
+  "research/tpi/framework/build_catalogue.py": "308cbddf154f36126fdd91cae81f43afd69e131c5baea630413ccf4479b91ed0",
+  "research/tpi/framework/tpi_catalogue.py": "b3a6c507683055db64f64a08ebf760cfaf8e8bc614490ce4ca505edd0b2e332f",
+  "research/market_intelligence/mr1/pit_store.py": "8ab31e57e1a3ec3ac21e11fd903cf9543d7eaa3858ae47ffff2e5e62338e28ff",
+  "research/joint/jdata.py": "2aa65f2daef73241c827b686c8f48c234e4da5b9449633ec205ca4fab194948b"
+ },
+ "data_files": {
+  "/home/user/aurum_data/databento/ohlcv-1m/NQ_FUT_ohlcv1m_20100606_20170101.dbn.zst": "1aa81ebb6dc0a1dd0ad40d9ce70f390a5c180fc6c7c2933cb2785e7cc23390d8",
+  "/home/user/aurum_data/databento/ohlcv-1m/NQ_c0_ohlcv1m_DEV_20170402_20220101.dbn.zst": "ee2435eacf66b90a765d4c0200ce65b97a15a75b737eb3e7d2151e1eedfcf8c3"
+ },
+ "files": {
+  "research/mbil/ADR-MBIL-001-CANONICAL-STATE.md": "65b066a9add5c1aea00c50db77cc2beba725883fe47d4c7f6a30adfc996a4e7f",
+  "research/mbil/SUI1_PREREGISTRATION.md": "7e9d17529a53e1bda404cfbad7efd00fbee0248db41266b685c9dc7ff2b7fcd3",
+  "research/mbil/SUI1_AUTHORIZATION_CHECKLIST.md": "adbd0fd88fffbf4fc0cfe002d30a1b31b8abea5bea484eb08e3751b113b83744"
+ }
+}
