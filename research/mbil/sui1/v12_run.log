@@ -1,0 +1,12 @@
+SYN-1 PASS [{"name": "(a) compression at b5", "value": 0.983, "op": ">=", "threshold": 0.95, "pass": true}, {"name": "(b) t1 == 6", "value": 0.981, "op": ">=", "threshold": 0.95, "pass": true}, {"name": "(c) first candidate CONFIRMED", "value": 0.994, "op": ">=", "threshold": 0.9, "pass": true}]
+SYN-2 PASS [{"name": "(a) confirmed C->E per session", "value": 0.001625, "op": "<=", "threshold": 0.05, "pass": true}, {"name": "(b) confirmed-contracting share", "value": 0.010528846153846154, "op": "<=", "threshold": 0.05, "pass": true}]
+SYN-3 PASS [{"name": "(a) candidate at t1=7", "value": 0.995, "op": ">=", "threshold": 0.9, "pass": true}, {"name": "(b') replicates with any C->E CONFIRMED", "value": 0, "op": "<=", "threshold": 7, "pass": true}]
+SYN-4 PASS [{"name": "(a') t1 in [6,8] | cond >= derived threshold", "value": 0.7341389728096677, "op": ">=", "threshold": 0.6826837693803178, "pass": true}, {"name": "(b) CONFIRMED | cond", "value": 0.9123867069486404, "op": ">=", "threshold": 0.8, "pass": true}, {"name": "(c) sign +1 | confirmed", "value": 1.0, "op": ">=", "threshold": 0.99, "pass": true}]
+SYN-5 PASS [{"name": "(a) confirmed B->D per session", "value": 0.087375, "op": "<=", "threshold": 0.15, "pass": true}, {"name": "(b) rate4 >= 5 x rate0", "value": 0.736, "op": ">=", "threshold": 0.2525, "pass": true}]
+SYN-6 PASS [{"name": "(a') confirmed change implies raw_k == raw_k-1", "value": 0, "op": "==", "threshold": 0, "pass": true}, {"name": "(b') CONFIRMED transition implies two qualifying evaluations", "value": 0, "op": "==", "threshold": 0, "pass": true}, {"name": "(c') constructed sequences exact", "value": 6, "op": "==", "threshold": 6, "pass": true}]
+SYN-7 PASS [{"name": "(a') violations | trigger", "value": 0, "op": "<=", "threshold": 8, "pass": true}, {"name": "(b') terminal integrity (confirmed never censored)", "value": 0, "op": "==", "threshold": 0, "pass": true}]
+SYN-8 PASS [{"name": "every replicate: LOW_QUALITY b4, b0 invalid, none at invalid, 381 bars included", "value": 200, "op": "==", "threshold": 200, "pass": true}]
+SYN-9 PASS [{"name": "truncation mismatches", "value": 0, "op": "==", "threshold": 0, "pass": true}]
+SYN-10 PASS [{"name": "content hash identical (replicates)", "value": 200, "op": "==", "threshold": 200, "pass": true}, {"name": "AST allow-list violations", "value": 0, "op": "==", "threshold": 0, "pass": true}, {"name": "as_of side-store rows before computation", "value": 0, "op": "==", "threshold": 0, "pass": true}]
+verdict: ALL_SYNTHETIC_GATES_PASSED isolation violations: 0
+exit=0

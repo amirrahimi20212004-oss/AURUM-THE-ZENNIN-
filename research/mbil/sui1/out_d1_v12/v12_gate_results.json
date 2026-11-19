@@ -1,0 +1,343 @@
+{
+ "prereg": "v1.2",
+ "gates": [
+  {
+   "gate": "SYN-1",
+   "stats": {
+    "n": 1000,
+    "compression_at_b5": 0.983,
+    "t1_eq_6": 0.981,
+    "confirmed_first": 0.994
+   },
+   "checks": [
+    {
+     "name": "(a) compression at b5",
+     "value": 0.983,
+     "op": ">=",
+     "threshold": 0.95,
+     "pass": true
+    },
+    {
+     "name": "(b) t1 == 6",
+     "value": 0.981,
+     "op": ">=",
+     "threshold": 0.95,
+     "pass": true
+    },
+    {
+     "name": "(c) first candidate CONFIRMED",
+     "value": 0.994,
+     "op": ">=",
+     "threshold": 0.9,
+     "pass": true
+    }
+   ],
+   "passed": true
+  },
+  {
+   "gate": "SYN-2",
+   "stats": {
+    "n": 200,
+    "sessions": 8000,
+    "evaluations": 104000,
+    "confirmed_ce": 13,
+    "confirmed_bd": 702,
+    "contracting_evals": 1095,
+    "bd_confirmed_b6_12_sessions": 411,
+    "ce_per_session": 0.001625,
+    "contracting_share": 0.010528846153846154
+   },
+   "checks": [
+    {
+     "name": "(a) confirmed C->E per session",
+     "value": 0.001625,
+     "op": "<=",
+     "threshold": 0.05,
+     "pass": true
+    },
+    {
+     "name": "(b) confirmed-contracting share",
+     "value": 0.010528846153846154,
+     "op": "<=",
+     "threshold": 0.05,
+     "pass": true
+    }
+   ],
+   "passed": true
+  },
+  {
+   "gate": "SYN-3",
+   "stats": {
+    "n": 1000,
+    "candidate_at_7": 0.995,
+    "replicates_with_confirmed_ce": 0,
+    "t1_7_terminal_subtypes": {
+     "FAILED_REVERTED": 822,
+     "FAILED_OTHER": 173
+    },
+    "allowance": 7
+   },
+   "checks": [
+    {
+     "name": "(a) candidate at t1=7",
+     "value": 0.995,
+     "op": ">=",
+     "threshold": 0.9,
+     "pass": true
+    },
+    {
+     "name": "(b') replicates with any C->E CONFIRMED",
+     "value": 0,
+     "op": "<=",
+     "threshold": 7,
+     "pass": true
+    }
+   ],
+   "passed": true
+  },
+  {
+   "gate": "SYN-4",
+   "stats": {
+    "n": 1000,
+    "conditional": 662,
+    "conditional_rate": 0.662,
+    "t1_in_6_8": 0.7341389728096677,
+    "confirmed": 0.9123867069486404,
+    "sign_correct": 1.0,
+    "rate4_confirmed_b6_12": 0.736,
+    "derived_p": 0.7341925,
+    "threshold_a": 0.6826837693803178
+   },
+   "checks": [
+    {
+     "name": "(a') t1 in [6,8] | cond >= derived threshold",
+     "value": 0.7341389728096677,
+     "op": ">=",
+     "threshold": 0.6826837693803178,
+     "pass": true
+    },
+    {
+     "name": "(b) CONFIRMED | cond",
+     "value": 0.9123867069486404,
+     "op": ">=",
+     "threshold": 0.8,
+     "pass": true
+    },
+    {
+     "name": "(c) sign +1 | confirmed",
+     "value": 1.0,
+     "op": ">=",
+     "threshold": 0.99,
+     "pass": true
+    }
+   ],
+   "passed": true
+  },
+  {
+   "gate": "SYN-5",
+   "stats": {
+    "n": 200,
+    "sessions": 8000,
+    "evaluations": 104000,
+    "confirmed_ce": 23,
+    "confirmed_bd": 699,
+    "contracting_evals": 1168,
+    "bd_confirmed_b6_12_sessions": 404,
+    "bd_per_session": 0.087375,
+    "rate0": 0.0505,
+    "rate4": 0.736
+   },
+   "checks": [
+    {
+     "name": "(a) confirmed B->D per session",
+     "value": 0.087375,
+     "op": "<=",
+     "threshold": 0.15,
+     "pass": true
+    },
+    {
+     "name": "(b) rate4 >= 5 x rate0",
+     "value": 0.736,
+     "op": ">=",
+     "threshold": 0.2525,
+     "pass": true
+    }
+   ],
+   "passed": true
+  },
+  {
+   "gate": "SYN-6",
+   "stats": {
+    "n": 1000,
+    "confirmed_changes_checked": 16136,
+    "violations_a": 0,
+    "violations_b": 0,
+    "constructed_cases_ok": 6,
+    "constructed_cases": 6,
+    "v11_statistic_replicates_ok": 649
+   },
+   "checks": [
+    {
+     "name": "(a') confirmed change implies raw_k == raw_k-1",
+     "value": 0,
+     "op": "==",
+     "threshold": 0,
+     "pass": true
+    },
+    {
+     "name": "(b') CONFIRMED transition implies two qualifying evaluations",
+     "value": 0,
+     "op": "==",
+     "threshold": 0,
+     "pass": true
+    },
+    {
+     "name": "(c') constructed sequences exact",
+     "value": 6,
+     "op": "==",
+     "threshold": 6,
+     "pass": true
+    }
+   ],
+   "passed": true
+  },
+  {
+   "gate": "SYN-7",
+   "stats": {
+    "n": 1000,
+    "triggered": 994,
+    "trigger_rate": 0.994,
+    "violations_given_trigger": 0,
+    "allowance": 8,
+    "terminal_integrity_violations": 0,
+    "confirmed_candidates_checked_syn1": 1891
+   },
+   "checks": [
+    {
+     "name": "(a') violations | trigger",
+     "value": 0,
+     "op": "<=",
+     "threshold": 8,
+     "pass": true
+    },
+    {
+     "name": "(b') terminal integrity (confirmed never censored)",
+     "value": 0,
+     "op": "==",
+     "threshold": 0,
+     "pass": true
+    }
+   ],
+   "passed": true
+  },
+  {
+   "gate": "SYN-8",
+   "stats": {
+    "n": 200,
+    "replicates_ok": 200,
+    "failing_reps": []
+   },
+   "checks": [
+    {
+     "name": "every replicate: LOW_QUALITY b4, b0 invalid, none at invalid, 381 bars included",
+     "value": 200,
+     "op": "==",
+     "threshold": 200,
+     "pass": true
+    }
+   ],
+   "passed": true
+  },
+  {
+   "gate": "SYN-9",
+   "stats": {
+    "n": 50,
+    "truncations": 1300,
+    "mismatches": 0,
+    "examples": []
+   },
+   "checks": [
+    {
+     "name": "truncation mismatches",
+     "value": 0,
+     "op": "==",
+     "threshold": 0,
+     "pass": true
+    }
+   ],
+   "passed": true
+  },
+  {
+   "gate": "SYN-10",
+   "stats": {
+    "n": 200,
+    "identical": 200,
+    "retro_rows": 729,
+    "asof_retro_or_outcome_rows": 0,
+    "allowlist_violations": {
+     "state": [],
+     "transitions": [],
+     "engine": [],
+     "bars30": []
+    }
+   },
+   "checks": [
+    {
+     "name": "content hash identical (replicates)",
+     "value": 200,
+     "op": "==",
+     "threshold": 200,
+     "pass": true
+    },
+    {
+     "name": "AST allow-list violations",
+     "value": 0,
+     "op": "==",
+     "threshold": 0,
+     "pass": true
+    },
+    {
+     "name": "as_of side-store rows before computation",
+     "value": 0,
+     "op": "==",
+     "threshold": 0,
+     "pass": true
+    }
+   ],
+   "passed": true
+  }
+ ],
+ "all_passed": true,
+ "data_isolation": {
+  "violations": [],
+  "limitation": "Python-level opens only"
+ },
+ "frozen_hash_check": {
+  "research/tpi/framework/build_catalogue.py": "308cbddf154f36126fdd91cae81f43afd69e131c5baea630413ccf4479b91ed0",
+  "research/tpi/framework/tpi_catalogue.py": "b3a6c507683055db64f64a08ebf760cfaf8e8bc614490ce4ca505edd0b2e332f",
+  "research/market_intelligence/mr1/pit_store.py": "8ab31e57e1a3ec3ac21e11fd903cf9543d7eaa3858ae47ffff2e5e62338e28ff",
+  "research/joint/jdata.py": "2aa65f2daef73241c827b686c8f48c234e4da5b9449633ec205ca4fab194948b",
+  "research/mbil/ADR-MBIL-001-CANONICAL-STATE.md": "65b066a9add5c1aea00c50db77cc2beba725883fe47d4c7f6a30adfc996a4e7f",
+  "research/mbil/SUI1_PREREGISTRATION.md": "7e9d17529a53e1bda404cfbad7efd00fbee0248db41266b685c9dc7ff2b7fcd3",
+  "research/mbil/SUI1_AUTHORIZATION_CHECKLIST.md": "adbd0fd88fffbf4fc0cfe002d30a1b31b8abea5bea484eb08e3751b113b83744",
+  "research/mbil/ADR-MBIL-001-CANONICAL-STATE_v1_1.md": "481e08b5ded049ae4d997126669abbf3a6506ba23b80e6531684b2f13691bfa4",
+  "research/mbil/SUI1_PREREGISTRATION_v1_1.md": "dcf92f829491c41e45e172e07822d02fca14abd8dcfce6819269d25c6538c7c6",
+  "research/mbil/SUI1_SYNTHETIC_REVISION_GOVERNANCE.md": "ad71300b99b320d965bac639bfbca80167667ff948a7edba09f56434467fa685",
+  "research/mbil/SUI1_REAL_DATA_ACCEPTANCE.md": "e1bb83391f1894866dd9629c8fc21c1da106fc9aa7dc586d65d04ce0286bf557",
+  "research/mbil/SUI1_AUTHORIZATION_CHECKLIST_v1_1.md": "2299b0e6fab477f920294f913ada608c82848922c8287715a37b7558941c9547",
+  "research/mission/GMI_RATIFICATION_RECORD.md": "0217d34e6f7fa4cc9dc1f88e505ed28f2e1b1860266633577e3a636e8b3f67d6"
+ },
+ "freeze_records": {
+  "FREEZE_RECORD_GMI1_D1_CODE.json": "0a5235e6ed3c7ebfc579033bc34b14ec6a8d93ddf4285831662a24cfbb0f7870",
+  "FREEZE_RECORD_SUI1_V1_2.json": "136b4bee5acfa14ab7327437b77218e6c590da3d39a36a7b60a50627ddd639ec"
+ },
+ "v11_results_sha256_unchanged": "c07f49cad6d49e496bd5c23f34383cae69b7735a8993bad55cc7f2c36866eb49",
+ "runtime_s": 150.6,
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1"
+ },
+ "verdict": "ALL_SYNTHETIC_GATES_PASSED"
+}
