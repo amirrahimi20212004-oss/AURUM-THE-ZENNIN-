@@ -8,6 +8,7 @@
 | Supersedes | `SUI2_PREREGISTRATION_DRAFT.md` (preserved). Architecture `SUI2_ARCHITECTURE.md` remains the rationale document. Where they differ, **this document governs** (differences in §10) |
 | SUI-1 | v1.2 permanently frozen; D2 = INSUFFICIENT_EVIDENCE; nothing reclassified |
 | Seeds | Gate seed **20261122**; derivation seed **20261121**. SUI-1 seeds 20261119 / 20261120 are never reused |
+| Owner decisions after derivation run 1 | **S-1:** directional confirmation window C = 3. **S-2:** G4 diagnostic-only for B→D / D→B (§6, §10) |
 
 ## 1. Data (no data is used before separate authorisation)
 
@@ -252,7 +253,7 @@ of d. **A negative d is never counted as accurate.**
 **Directional types (B→D, D→B).** The onset classes are computed and reported in full, but G4 is **DIAGNOSTIC-ONLY**
 for them (owner decision S-2). The derived accuracy of the estimator itself is too low at directional
 signal-to-noise: even a perfectly timed signal is only 41–47% ACCURATE, with about 41% AMBIGUOUS
-(`out_derivations/sui2_derivations.json` `estimator_dir`). The test could not certify detection quality there.
+(`estimator_dir` in both derivation runs: `out_derivations/` and `out_derivations_v2/`). The test could not certify detection quality there.
 
 **Isolation.** t₀ rows live in the separate SideStore, with `available_time` = computation time, and are never an
 input.
