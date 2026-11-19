@@ -21,11 +21,11 @@ sys.path.insert(0, str(HERE.parent))
 from sui1 import guards as G  # noqa: E402
 from sui1 import synth as SY  # noqa: E402  (frozen generator)
 
-OUT = HERE / "out_derivations"
+OUT = HERE / "out_derivations_v2"   # v2: owner decision C_DIR = 3 (run 1 with C_DIR = 6 preserved in out_derivations/)
 SEED = 20261121
 N13 = 13
 LO, HI, DDIR, DBAL, FTHR = 0.70, 1.50, 2.0, 0.5, 2.0
-C_VOL, C_DIR, SRC_WIN = 3, 6, 13
+C_VOL, C_DIR, SRC_WIN = 3, 3, 13   # owner decision 2026-11-19: directional window 3 (session-local state)
 
 
 # ------------------------------------------------------------------ generator-level bars
@@ -299,36 +299,36 @@ def scen_db(rng, n, second_drift):
             continue
         cond += 1
         fc = first_cand(o, "DIROFF", 7)
-        ok = fc is not None and 7 <= fc["b"] <= 10
+        ok = fc is not None and 7 <= fc["b"] <= 9
         a.append(ok)
-        if fc is not None:
+        if ok:
             st[terminal(o, fc["b"], "D->B")["status"]] += 1
             tc[fc["tclass"]] += 1
     tot = sum(st.values())
-    return dict(conditional_rate=cond / n, db_t1_in_7_10=share(a), terminal={k: v / tot for k, v in st.items()},
+    return dict(conditional_rate=cond / n, db_t1_in_7_9_resolvable=share(a), terminal_given_resolvable={k: v / tot for k, v in st.items()},
                 n_db=tot, trigger_class={k: v / tot for k, v in tc.items()})
 
 
 def scen_bd(rng, n):
     cond, a, conf, sign = 0, [], [], []
-    for rows in make(rng, n, np.ones(N13), drift(6, 12, 1.5)):
+    for rows in make(rng, n, np.ones(N13), drift(8, 12, 1.5)):
         o = session(*rows[0])
-        win = o["cd"][max(0, 6 - SRC_WIN):6]
+        win = o["cd"][max(0, 8 - SRC_WIN):8]
         js = [j for j, x in enumerate(win) if x == "B"]
         src = bool(js) and not any(x in ("U", "W") for x in win[js[-1] + 1:])
-        blocked = any(r["kind"] == "S" and r["fam"] == "DIRON" and r["disp"] == "OPENED_B->D" and r["b"] < 6
-                      and terminal(o, r["b"], "B->D")["b"] >= 6 for r in o["recs"])
+        blocked = any(r["kind"] == "S" and r["fam"] == "DIRON" and r["disp"] == "OPENED_B->D" and r["b"] < 8
+                      and terminal(o, r["b"], "B->D")["b"] >= 8 for r in o["recs"])
         if not src or blocked:
             continue
         cond += 1
-        fc = first_cand(o, "DIRON", 6)
-        a.append(fc is not None and 6 <= fc["b"] <= 8)
+        fc = first_cand(o, "DIRON", 8)
+        a.append(fc is not None and 8 <= fc["b"] <= 9)
         t = terminal(o, fc["b"], "B->D") if fc else None
         ok = t is not None and t["status"] == "CONFIRMED"
         conf.append(ok)
         if ok:
             sign.append(t["sign"] == 1)
-    return dict(conditional_rate=cond / n, t1_in_6_8=share(a), confirmed=share(conf), sign_up=share(sign))
+    return dict(conditional_rate=cond / n, t1_in_8_9=share(a), confirmed=share(conf), sign_up=share(sign))
 
 
 def scen_null(rng, reps, nsess, w=4):

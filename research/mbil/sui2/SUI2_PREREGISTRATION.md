@@ -127,7 +127,7 @@ observed minutes and a single contract; post-hoc).
 * NO_SOURCE;
 * IN_TARGET_STATE (VOL-UP only).
 
-### 4.3 Decision rules (window C: VOL types 3, DIR types 6; Decision 2: E→N uses 3)
+### 4.3 Decision rules (window C = 3 for all five types; Decision 2: E→N uses 3; owner decision S-1: DIR types use 3)
 
 **Processing order at each evaluation b:**
 1. State.
@@ -238,7 +238,7 @@ A bar with ρ = 0 (ln undefined) makes the window NA_INCOMPLETE.
 * **Accuracy share** = ACCURATE ÷ N_est.
 * **Lateness share** = LATE ÷ N_est.
 
-**Acceptance (G4, per sufficient cell):**
+**Acceptance (G4, per sufficient cell; owner decision S-2: verdict-deciding for C→E, N→E and E→N only):**
 * accuracy share ≥ **0.50** **and** lateness share ≤ **0.25**;
 * **and** N_est ≥ 50;
 * **and** NA_INCOMPLETE ÷ N_all ≤ 0.50.
@@ -248,6 +248,11 @@ sample for a share, and protection against selective non-estimation. Both are a-
 
 **Reporting.** All five classes, with shares over **N_all** as well as over N_est, plus the full signed distribution
 of d. **A negative d is never counted as accurate.**
+
+**Directional types (B→D, D→B).** The onset classes are computed and reported in full, but G4 is **DIAGNOSTIC-ONLY**
+for them (owner decision S-2). The derived accuracy of the estimator itself is too low at directional
+signal-to-noise: even a perfectly timed signal is only 41–47% ACCURATE, with about 41% AMBIGUOUS
+(`out_derivations/sui2_derivations.json` `estimator_dir`). The test could not certify detection quality there.
 
 **Isolation.** t₀ rows live in the separate SideStore, with `available_time` = computation time, and are never an
 input.
@@ -298,7 +303,7 @@ values**, all of the following hold relative to w = 4:
 | G1 | All synthetic gates pass |
 | G2 | Truncation 0 mismatches; rebuild hash identical; leakage tests pass |
 | G3 | ≥ 100 CONFIRMED (resolvable) per cell; otherwise INSUFFICIENT_EVIDENCE for the cell |
-| G4 | §6 |
+| G4 | §6 (C→E, N→E, E→N; diagnostic-only for B→D, D→B) |
 | G5 | Diagnostics (M7, M8, M10) reported; never verdict-deciding |
 
 **Verdicts** (first match):
@@ -307,7 +312,7 @@ values**, all of the following hold relative to w = 4:
 |---|---|
 | NOT_FEASIBLE | G1 or G2 fails |
 | INSUFFICIENT_EVIDENCE | G3 fails in any cell |
-| PARTIAL | G4 fails or is NOT_ASSESSABLE in any sufficient cell |
+| PARTIAL | G4 fails or is NOT_ASSESSABLE in any sufficient volatility-type cell |
 | FEASIBLE | Otherwise |
 
 ## 10. Differences from the design package (all made before any SUI-2 code)
@@ -321,6 +326,8 @@ values**, all of the following hold relative to w = 4:
 | Onset window | ±6, previous sessions only | **[t₁−8, t₁+4]**, both directions within the chain | ±6 with ≥ 3 points per segment can only express d ∈ [−4, 3], leaving lateness almost unmeasurable. The asymmetric window gives d ∈ [−2, 5] (LATE observable up to 5). EARLY stays representable and never accurate |
 | G4 | 0.50 / 0.25 | Exact numerator and denominator; N_est ≥ 50; NA ≤ 50%, else NOT_ASSESSABLE | Decision 4 |
 | M8 | Contiguous history | The same, with zero-imputed bars and the original warm-up retained | Decision 5 |
+| **DIR window** | C = 6 | **C = 3** | **Owner decision S-1** (2026-11-19, after derivation run 1). Under session-local state, D exists from bar 5 and confirmed directionality from bar 6, so B→D / D→B can trigger only at b ≥ 7. With C = 6, every directional candidate would be LATE by construction (derivation run 1: B→D conditional set empty; D→B 73–92% CENSORED_SESSION_END). D, F and every threshold are unchanged |
+| **G4 for DIR** | Verdict-deciding | **Diagnostic-only for B→D, D→B** | **Owner decision S-2**, from the derived estimator accuracy (above) |
 
 ## 11. Prohibitions
 
