@@ -1,0 +1,79 @@
+{
+ "created_utc": "2026-11-19T01:36:19+00:00",
+ "version": "1.1",
+ "statement": "AMEV-1 Revision 1: BigQuery access verified (owner sandbox project; proxy-injected OAuth token), metadata + DRY RUNS ONLY (433 GB / 0.39 TiB total; $0 in free tier). No query executed, no outcome seen. Design amended before outcomes: M hurdle replaced by operating-cost model; entrant execution model; H-AMEV-C dropped from screen.",
+ "dryrun_total_bytes": 433005959558,
+ "frozen": {
+  "windows": {
+   "D": "2025-06-02..2025-06-15",
+   "V": "2025-07-01..2025-07-30",
+   "O": "2025-09-01..2025-09-30"
+  },
+  "cost_lines_usd_per_day": {
+   "low": 2.5,
+   "base": 17,
+   "high": 67.5
+  },
+  "phi": [
+   0,
+   0.5,
+   1
+  ],
+  "pi_detect": [
+   1,
+   0.5,
+   0.25
+  ],
+  "pi_land": [
+   1,
+   0.9
+  ],
+  "p_revert": [
+   0,
+   0.05
+  ],
+  "optimistic_cell": {
+   "phi": 0,
+   "pi_detect": 1,
+   "pi_land": 1,
+   "p_revert": 0
+  },
+  "realistic_cell": {
+   "phi": 0.5,
+   "pi_detect": 0.5,
+   "pi_land": 0.9,
+   "p_revert": 0.05
+  },
+  "profit_tokens": [
+   "ETH",
+   "WETH",
+   "USDC",
+   "USDT",
+   "DAI"
+  ]
+ },
+ "files": {
+  "research/amev/AMEV1_DESIGN_REVISION_1.md": "f047f16aa90a6bbeaa359b178c23badeef40f2f98f027fdd4d744965e73f17aa",
+  "research/amev/AMEV1_PHASE0_INFRASTRUCTURE_AUDIT.md": "c294a21123fa64eb875834def6c523baf7c2eaf35d71445d4f418f0527587c96",
+  "research/amev/AMEV1_RESEARCH_DESIGN.md": "8a4488ce55d72b591bd6d7385ce86808b1a1f2fb69e3bd4937184fec6e978def",
+  "research/amev/amev_sim/arb.py": "d4d6a07633e4c2fdbc85545b99ab05bb79b47bf3117ec8c70c6aa3289fee1ce7",
+  "research/amev/amev_sim/costs.py": "3ff7c02a84f0d8d8e3a51cd761c64c9f44f2d277298ee9a7edda779058dc9849",
+  "research/amev/amev_sim/tests.log": "89e850eba122fef55881fd11b456f2eaf45390e14f6b2ad74c07bedc3c3a46e3",
+  "research/amev/amev_sim/tests/test_amev_sim.py": "cfaf6440108a75d5eb0905a7aac3db0aa81b26a1871500b349c72ee7c3e56ebf",
+  "research/amev/amev_sim/uniswap_v2.py": "5506c81d6373f98d90e427bca8983ba1d77fc43139ff82d762db0b14ca723709",
+  "research/amev/bq/DRYRUN_COST_REPORT.md": "65466c0eea465019ef1a5bd3b9619e9d938330b244d5e24e4071bc9bc70873de",
+  "research/amev/bq/bq_dryrun.py": "1ea5524313aefbd0aa407cccace2fc3ca7c76144653c1e2cab4cd969fc7de155",
+  "research/amev/bq/bq_metadata.py": "e164de6cce94ac4fa7985810edff8bbf7b59b2ac9c7347cfbda82f5a5d417ae6",
+  "research/amev/bq/dryrun.log": "196fea09583e0f43d7836a989aae4c02daa6cc6f1812bb4c32186c8158de4bdb",
+  "research/amev/bq/dryrun_attempt1.log": "ea4b8f30a77a312d2a5bf1a26016caea8ec1f2750a855c967f2ab9bae6faf860",
+  "research/amev/bq/dryrun_attempt2_proxy_reset.log": "92bcb5c4ec3f0b844525a353e9915ed6b8768db676be142d70bf69d05a7ff0fd",
+  "research/amev/bq/dryrun_report.json": "5f4645cf04de6dc6614d325848ffe59859be326c3798c580a12841a6e23100ea",
+  "research/amev/bq/dryrun_report_attempt1_q2_sql_error.json": "04e5d8a622d59c4cd19333b9780b472a87b10e1a694f91ccf159caafb2592acb",
+  "research/amev/bq/queries/common.txt": "a6de31614f2bd1c95bc2760e1f6d9898f56905ac2bc74dd978cd2d66e1f48cb6",
+  "research/amev/bq/queries/q2_candidates.sql": "309cce95f895eb90c75a6f21f8ee3fe2c9b2493ca4935469ab4034ebe2370da3",
+  "research/amev/bq/queries/q3_reverted.sql": "98eb850752b7a36ef64d41c50c07ca450e579e8aaa6c7067e38ad75c2059f219",
+  "research/amev/bq/queries/q4_ethusd.sql": "4fd12cfa8a406028991234ba487f76e4729b8fa802d258cca3cb035f274585dc",
+  "research/amev/bq/queries/q5_mempool_visibility.sql": "2c00bcb3ad43f70adffc5fa40c983c03de28ef1903b514e18027ee02fd0907f3",
+  "research/amev/bq/table_metadata.json": "252b3918bbcbd7c41cd949a979e78083ad9a41044a446fb225e7b9a7bc2feaab"
+ }
+}
