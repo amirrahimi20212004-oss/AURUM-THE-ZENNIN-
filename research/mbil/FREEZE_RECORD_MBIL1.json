@@ -1,0 +1,11 @@
+{
+ "created_utc": "2026-11-19T03:46:37+00:00",
+ "version": "1.0",
+ "statement": "MBIL-1 architecture proposal (incl. MTI addendum). Design only: inspection of code, docs, metadata and reports; one derived read-only findings map from the registry. No outcome experiment, data access, purchase, protected data or modification of existing artefacts.",
+ "registry_sha256_at_derivation": "5d43724e7b875aa711dbae1a445147ccf62291a6cb55173fcc9adc98178441d0",
+ "files": {
+  "research/mbil/FINDINGS_MAP.csv": "93deb363cc7de8f311b8e77bc57abbfec978e628e8951504a1594739b2dd86f1",
+  "research/mbil/MBIL1_ARCHITECTURE_PROPOSAL.md": "e8b162e7b7b2dbb1e1d661f10359d08389b5c44b6316a69789b924f7b91e69af",
+  "research/mbil/build_findings_map.py": "54d6f37db72c379c17df93acddcd2a7d07561364945fb118a661c7b308434882"
+ }
+}
