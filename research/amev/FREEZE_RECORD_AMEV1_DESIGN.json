@@ -1,0 +1,45 @@
+{
+ "created_utc": "2026-11-19T01:06:01+00:00",
+ "version": "1.0",
+ "statement": "AMEV-1 Phase 0 audit + research design; H-AMEV-A/B/C frozen before any data. No Ethereum data accessed (environment allowlist blocks all Ethereum hosts); no wallet, key, contract, transaction, paid API or purchase.",
+ "frozen_parameters": {
+  "windows": {
+   "D": "2025-06-02..2025-06-15",
+   "V": "2025-07-01..2025-07-30",
+   "O": "2025-09-01..2025-09-30"
+  },
+  "epsilon": "0.1 gwei*gas_used + 1% of incumbent W",
+  "M_eth_per_day": 0.03,
+  "bootstrap": "day-block, 10000, one-sided 95%",
+  "stress": {
+   "base_fee": [
+    1,
+    2,
+    3
+   ],
+   "incumbent_bid": [
+    1.0,
+    1.1,
+    1.25
+   ],
+   "epsilon": [
+    1,
+    2
+   ],
+   "latency_drop": [
+    0.5,
+    0.75
+   ]
+  },
+  "K_registry_completed": 72
+ },
+ "files": {
+  "research/amev/AMEV1_PHASE0_INFRASTRUCTURE_AUDIT.md": "c294a21123fa64eb875834def6c523baf7c2eaf35d71445d4f418f0527587c96",
+  "research/amev/AMEV1_RESEARCH_DESIGN.md": "8a4488ce55d72b591bd6d7385ce86808b1a1f2fb69e3bd4937184fec6e978def",
+  "research/amev/amev_sim/arb.py": "d4d6a07633e4c2fdbc85545b99ab05bb79b47bf3117ec8c70c6aa3289fee1ce7",
+  "research/amev/amev_sim/costs.py": "3ff7c02a84f0d8d8e3a51cd761c64c9f44f2d277298ee9a7edda779058dc9849",
+  "research/amev/amev_sim/tests.log": "89e850eba122fef55881fd11b456f2eaf45390e14f6b2ad74c07bedc3c3a46e3",
+  "research/amev/amev_sim/tests/test_amev_sim.py": "cfaf6440108a75d5eb0905a7aac3db0aa81b26a1871500b349c72ee7c3e56ebf",
+  "research/amev/amev_sim/uniswap_v2.py": "5506c81d6373f98d90e427bca8983ba1d77fc43139ff82d762db0b14ca723709"
+ }
+}
