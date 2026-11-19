@@ -142,7 +142,7 @@ def main():
                 raise Stop(f"fresh dry run failed: {fresh.get('error')}")
             if fresh["bytes"] > cap:
                 raise Stop(f"fresh dry-run bytes {fresh['bytes']} exceed approved {cap}")
-            job_id = f"amev1_june_{qf.split('.')[0]}_v2"
+            job_id = f"amev1_june_{qf.split('.')[0]}_v3"
             rec["job_id"] = job_id
             rec["submitted_utc"] = now()
             j = insert(project, job_id, sql, cap)

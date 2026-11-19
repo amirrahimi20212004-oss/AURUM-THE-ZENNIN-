@@ -1,0 +1,22 @@
+{
+ "window": [
+  "D",
+  "2025-06-02",
+  "2025-06-15"
+ ],
+ "started_utc": "2026-11-19T03:18:27+00:00",
+ "jobs": {
+  "q3_reverted.sql": {
+   "sql_file": "q3_reverted.sql",
+   "cap": 2213543936,
+   "fresh_dryrun": {
+    "ok": false,
+    "status": 401,
+    "error": "Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project."
+   }
+  }
+ },
+ "status": "STOPPED",
+ "stop_reason": "fresh dry run None not within cap 2213543936",
+ "finished_utc": "2026-11-19T03:18:28+00:00"
+}

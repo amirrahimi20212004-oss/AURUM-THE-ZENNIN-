@@ -1,0 +1,91 @@
+{
+ "authorisation": "AMEV-1 June Development Data Extraction Only",
+ "window": [
+  "D",
+  "2025-06-02",
+  "2025-06-15"
+ ],
+ "started_utc": "2026-11-19T01:45:05+00:00",
+ "jobs": {
+  "q2_candidates.sql": {
+   "sql_file": "q2_candidates.sql",
+   "approved_dryrun_bytes": 47048680598,
+   "fresh_dryrun": {
+    "ok": true,
+    "bytes": 46665388998,
+    "tib": 0.042441924049853696,
+    "usd_if_billed": 0.2652620253115856,
+    "gbp_if_billed": 0.20955699999615263,
+    "referenced_tables": [],
+    "output_schema": [
+     "transaction_hash:STRING",
+     "block_number:INTEGER",
+     "block_ts:TIMESTAMP",
+     "transaction_index:INTEGER",
+     "from_address:STRING",
+     "to_address:STRING",
+     "receipt_status:INTEGER",
+     "receipt_gas_used:INTEGER",
+     "receipt_effective_gas_price:INTEGER",
+     "base_fee_per_gas:INTEGER",
+     "fee_recipient:STRING",
+     "max_priority_fee_per_gas:INTEGER",
+     "transaction_type:INTEGER",
+     "value:NUMERIC",
+     "n_swaps:INTEGER",
+     "n_pools:INTEGER",
+     "pools:STRING",
+     "swap_logs:RECORD",
+     "transfers:RECORD",
+     "coinbase_wei:NUMERIC",
+     "prev_swap_tx:STRING",
+     "prev_swap_index:INTEGER",
+     "prev_swap_from:STRING"
+    ]
+   },
+   "maximumBytesBilled": 47048680598,
+   "job_id": "amev1_june_q2_candidates_v3",
+   "submitted_utc": "2026-11-19T01:45:07+00:00",
+   "state": "DONE",
+   "creation_ms": "1795052708091",
+   "start_ms": "1795052708256",
+   "end_ms": "1795052731215",
+   "totalBytesProcessed": "46665388998",
+   "totalBytesBilled": "46665826304",
+   "cacheHit": false,
+   "billingTier": 1,
+   "result_rows": "517560",
+   "result_bytes": "1688869343",
+   "pages": 167,
+   "raw_file": "/home/user/aurum_data/amev/june/q2_candidates_D.parquet",
+   "raw_file_bytes": 173950390,
+   "fetched_utc": "2026-11-19T01:51:23+00:00"
+  },
+  "q3_reverted.sql": {
+   "sql_file": "q3_reverted.sql",
+   "approved_dryrun_bytes": 2213277928,
+   "fresh_dryrun": {
+    "ok": true,
+    "bytes": 2213277928,
+    "tib": 0.0020129645490669645,
+    "usd_if_billed": 0.012581028431668528,
+    "gbp_if_billed": 0.009939012461018137,
+    "referenced_tables": [],
+    "output_schema": [
+     "day:DATE",
+     "to_address:STRING",
+     "n_reverted:INTEGER",
+     "gas_used:INTEGER",
+     "gas_cost_wei:BIGNUMERIC",
+     "priority_paid_wei:BIGNUMERIC"
+    ]
+   },
+   "maximumBytesBilled": 2213277928,
+   "job_id": "amev1_june_q3_reverted_v3",
+   "submitted_utc": "2026-11-19T01:51:25+00:00"
+  }
+ },
+ "status": "STOPPED",
+ "stop_reason": "billing/quota/limit condition: {\"kind\": \"bigquery#job\", \"etag\": \"43tdkudwtftac0k6psnjmg==\", \"id\": \"<OWNER_SANDBOX_PROJECT>:us.amev1_june_q3_reverted_v3\", \"selflink\": \"https://bigquery.googleapis.com/bigquery/v2/projects/<OWNER_SANDBOX_PROJECT>/jobs/amev1_june_q3_reverted_v3?location=us\", \"user_email\": \"<REDACTED_EMAIL>\", \"configuration\": {\"query\": {\"query\": \"-- amev-1 q3: landed reverted transactions (failed attempts ",
+ "finished_utc": "2026-11-19T01:51:26+00:00"
+}

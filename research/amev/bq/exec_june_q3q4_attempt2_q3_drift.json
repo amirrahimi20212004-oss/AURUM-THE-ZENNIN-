@@ -1,0 +1,33 @@
+{
+ "window": [
+  "D",
+  "2025-06-02",
+  "2025-06-15"
+ ],
+ "started_utc": "2026-11-19T03:19:53+00:00",
+ "jobs": {
+  "q3_reverted.sql": {
+   "sql_file": "q3_reverted.sql",
+   "cap": 2213543936,
+   "fresh_dryrun": {
+    "ok": true,
+    "bytes": 2217008112,
+    "tib": 0.0020163571316516027,
+    "usd_if_billed": 0.012602232072822517,
+    "gbp_if_billed": 0.009955763337529788,
+    "referenced_tables": [],
+    "output_schema": [
+     "day:DATE",
+     "to_address:STRING",
+     "n_reverted:INTEGER",
+     "gas_used:INTEGER",
+     "gas_cost_wei:BIGNUMERIC",
+     "priority_paid_wei:BIGNUMERIC"
+    ]
+   }
+  }
+ },
+ "status": "STOPPED",
+ "stop_reason": "fresh dry run 2217008112 not within cap 2213543936",
+ "finished_utc": "2026-11-19T03:19:55+00:00"
+}

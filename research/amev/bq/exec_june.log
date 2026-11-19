@@ -1,0 +1,2 @@
+q2_candidates.sql rows 517560 billed 46665826304 processed 46665388998
+STOPPED: billing/quota/limit condition: {"kind": "bigquery#job", "etag": "43tdkudwtftac0k6psnjmg==", "id": "<OWNER_SANDBOX_PROJECT>:us.amev1_june_q3_reverted_v3", "selflink": "https://bigquery.googleapis.com/bigquery/v2/projects/<OWNER_SANDBOX_PROJECT>/jobs/amev1_june_q3_reverted_v3?location=us", "user_email": "<REDACTED_EMAIL>", "configuration": {"query": {"query": "-- amev-1 q3: landed reverted transactions (failed attempts 
