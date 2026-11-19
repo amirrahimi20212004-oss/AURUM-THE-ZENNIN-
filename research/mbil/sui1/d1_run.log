@@ -1,0 +1,11 @@
+SYN-1 PASS [{"name": "(a) compression at b5", "value": 0.983, "op": ">=", "threshold": 0.95, "pass": true}, {"name": "(b) t1 == 6", "value": 0.981, "op": ">=", "threshold": 0.95, "pass": true}, {"name": "(c) first candidate CONFIRMED", "value": 0.994, "op": ">=", "threshold": 0.9, "pass": true}]
+SYN-2 PASS [{"name": "(a) confirmed C->E per session", "value": 0.001625, "op": "<=", "threshold": 0.05, "pass": true}, {"name": "(b) confirmed-contracting share", "value": 0.010528846153846154, "op": "<=", "threshold": 0.05, "pass": true}]
+SYN-3 FAIL [{"name": "(a) candidate at t1=7", "value": 0.995, "op": ">=", "threshold": 0.9, "pass": true}, {"name": "(b) FAILED_REVERTED | candidate", "value": 0.8261306532663316, "op": ">=", "threshold": 0.9, "pass": false}, {"name": "(c) any CONFIRMED", "value": 0.0, "op": "<=", "threshold": 0.05, "pass": true}]
+SYN-4 FAIL [{"name": "(a) t1 in [6,8] | cond", "value": 0.7341389728096677, "op": ">=", "threshold": 0.8, "pass": false}, {"name": "(b) CONFIRMED | cond", "value": 0.9123867069486404, "op": ">=", "threshold": 0.8, "pass": true}, {"name": "(c) sign +1 | confirmed", "value": 1.0, "op": ">=", "threshold": 0.99, "pass": true}]
+SYN-5 PASS [{"name": "(a) confirmed B->D per session", "value": 0.087375, "op": "<=", "threshold": 0.15, "pass": true}, {"name": "(b) rate4 >= 5 x rate0", "value": 0.736, "op": ">=", "threshold": 0.2525, "pass": true}]
+SYN-6 FAIL [{"name": "every replicate: confirmed <= max(1, 0.5 raw)", "value": 649, "op": "==", "threshold": 1000, "pass": false}]
+SYN-7 FAIL [{"name": "every replicate: t1=11, CENSORED, none confirmed", "value": 994, "op": "==", "threshold": 1000, "pass": false}]
+SYN-8 PASS [{"name": "every replicate: LOW_QUALITY b4, b0 invalid, none at invalid, 381 bars included", "value": 200, "op": "==", "threshold": 200, "pass": true}]
+SYN-9 PASS [{"name": "truncation mismatches", "value": 0, "op": "==", "threshold": 0, "pass": true}]
+SYN-10 PASS [{"name": "content hash identical (replicates)", "value": 200, "op": "==", "threshold": 200, "pass": true}, {"name": "AST allow-list violations", "value": 0, "op": "==", "threshold": 0, "pass": true}, {"name": "as_of side-store rows before computation", "value": 0, "op": "==", "threshold": 0, "pass": true}]
+verdict: DESIGN_INVALID isolation violations: 0
