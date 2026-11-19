@@ -1,0 +1,6 @@
+{
+ "decided_utc": "2026-11-19",
+ "decision": "Owner answer 'Cap Q2 at fresh estimate' after attempt 1 stopped (Q2 fresh dry run +0.745% over the approved estimate; Q3/Q4 unchanged)",
+ "caps_bytes": {"q2_candidates.sql": 47048680598, "q3_reverted.sql": 2213277928, "q4_ethusd.sql": 18937681410},
+ "spending_authorisation_gbp": 0
+}

@@ -124,6 +124,10 @@ def main():
         raise SystemExit("REFUSED: exec_june.json exists (write-once)")
     project = os.environ["BQ_PROJECT"]
     approved = json.loads((HERE / "dryrun_report.json").read_text())["query_dry_runs"]
+    caps_file = HERE / "APPROVED_CAPS_JUNE.json"                # owner-approved caps supersede the original estimates
+    if caps_file.exists():
+        for qf, b in json.loads(caps_file.read_text())["caps_bytes"].items():
+            approved[f"{qf}|D"]["bytes"] = b
     RAW.mkdir(parents=True, exist_ok=True)
     meta = dict(authorisation="AMEV-1 June Development Data Extraction Only", window=WINDOW, started_utc=now(), jobs={})
     try:
@@ -138,7 +142,7 @@ def main():
                 raise Stop(f"fresh dry run failed: {fresh.get('error')}")
             if fresh["bytes"] > cap:
                 raise Stop(f"fresh dry-run bytes {fresh['bytes']} exceed approved {cap}")
-            job_id = f"amev1_june_{qf.split('.')[0]}_v1"
+            job_id = f"amev1_june_{qf.split('.')[0]}_v2"
             rec["job_id"] = job_id
             rec["submitted_utc"] = now()
             j = insert(project, job_id, sql, cap)
