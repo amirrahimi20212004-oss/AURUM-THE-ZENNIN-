@@ -1,0 +1,84 @@
+{
+ "window": [
+  "D",
+  "2025-06-02",
+  "2025-06-15"
+ ],
+ "started_utc": "2026-11-19T03:21:22+00:00",
+ "jobs": {
+  "q3_reverted.sql": {
+   "sql_file": "q3_reverted.sql",
+   "cap": 2323957298,
+   "ceiling": 2500000000,
+   "policy": "cap = ceil(fresh_dryrun_bytes * 1.05) computed immediately before each job; stop if that exceeds the hard ceiling",
+   "fresh_dryrun": {
+    "ok": true,
+    "bytes": 2213292664,
+    "tib": 0.00201297795138089,
+    "usd_if_billed": 0.012581112196130562,
+    "gbp_if_billed": 0.009939078634943144,
+    "referenced_tables": [],
+    "output_schema": [
+     "day:DATE",
+     "to_address:STRING",
+     "n_reverted:INTEGER",
+     "gas_used:INTEGER",
+     "gas_cost_wei:BIGNUMERIC",
+     "priority_paid_wei:BIGNUMERIC"
+    ]
+   },
+   "job_id": "amev1_june_q3_reverted_v6",
+   "submitted_utc": "2026-11-19T03:21:24+00:00",
+   "state": "DONE",
+   "creation_ms": "1795058484465",
+   "start_ms": "1795058485494",
+   "end_ms": "1795058490364",
+   "totalBytesProcessed": "1684866872",
+   "totalBytesBilled": "1685061632",
+   "cacheHit": false,
+   "result_rows": "17095",
+   "result_bytes": "2256540",
+   "pages": 1,
+   "raw_file": "/home/user/aurum_data/amev/june/q3_reverted_D.parquet",
+   "raw_file_bytes": 607959,
+   "fetched_utc": "2026-11-19T03:21:34+00:00"
+  },
+  "q4_ethusd.sql": {
+   "sql_file": "q4_ethusd.sql",
+   "cap": 20107548219,
+   "ceiling": 21000000000,
+   "policy": "cap = ceil(fresh_dryrun_bytes * 1.05) computed immediately before each job; stop if that exceeds the hard ceiling",
+   "fresh_dryrun": {
+    "ok": true,
+    "bytes": 19150045922,
+    "tib": 0.01741686530476727,
+    "usd_if_billed": 0.10885540815479544,
+    "gbp_if_billed": 0.0859957724422884,
+    "referenced_tables": [],
+    "output_schema": [
+     "bucket:TIMESTAMP",
+     "block_number:INTEGER",
+     "log_index:INTEGER",
+     "data:STRING"
+    ]
+   },
+   "job_id": "amev1_june_q4_ethusd_v6",
+   "submitted_utc": "2026-11-19T03:21:34+00:00",
+   "state": "DONE",
+   "creation_ms": "1795058494987",
+   "start_ms": "1795058495115",
+   "end_ms": "1795058498926",
+   "totalBytesProcessed": "18454118856",
+   "totalBytesBilled": "18454937600",
+   "cacheHit": false,
+   "result_rows": "4032",
+   "result_bytes": "1403136",
+   "pages": 1,
+   "raw_file": "/home/user/aurum_data/amev/june/q4_ethusd_D.parquet",
+   "raw_file_bytes": 232150,
+   "fetched_utc": "2026-11-19T03:21:42+00:00"
+  }
+ },
+ "status": "COMPLETE",
+ "finished_utc": "2026-11-19T03:21:42+00:00"
+}

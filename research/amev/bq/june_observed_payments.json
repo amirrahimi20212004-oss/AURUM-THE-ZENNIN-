@@ -1,0 +1,39 @@
+{
+ "all_multi_pool_swap_txs": {
+  "n": 517560,
+  "coinbase_eth": 568.2573820405114,
+  "priority_eth": 844.297169443252,
+  "base_gas_eth": 433.2807194020626,
+  "coinbase_paying_txs": 47844
+ },
+ "builder_paying_contracts": {
+  "definition": ">= 50% of a contract's multi-pool swap txs carry a coinbase transfer, >= 20 txs in D",
+  "contracts": 132,
+  "txs": 45515,
+  "coinbase_eth": 358.36512805019186,
+  "priority_eth": 25.98023301833711,
+  "base_gas_eth": 40.30563861854971,
+  "per_tx": {
+   "coinbase_median_eth": 0.000294415620830757,
+   "coinbase_p90_eth": 0.006024349050680521,
+   "gas_median_eth": 0.000418202397905688
+  },
+  "per_day_eth": {
+   "coinbase": 25.597509146442274,
+   "base_gas": 2.878974187039264
+  },
+  "top5_share_of_coinbase": 0.47092424990621007,
+  "landed_reverts": {
+   "n": 717,
+   "gas_cost_eth": 0.3433036269498429,
+   "reverts_per_success": 0.015753048445567394,
+   "revert_gas_share_of_success_gas": 0.008517508684054086
+  }
+ },
+ "fee_recipients": {
+  "distinct": 820,
+  "top3_share_of_coinbase": 0.7854879545561618
+ },
+ "eth_usd_window_mean": 2588.675967508165,
+ "note": "Observed directly (O): payments to block fee recipients and gas paid. Independent of the arbitrage classifier."
+}

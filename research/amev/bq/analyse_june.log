@@ -1,0 +1,293 @@
+{
+ "labels": {
+  "X": "observed captured opportunities (on-chain)",
+  "B": "hypothetical entrant-model estimates"
+ },
+ "data_quality": {
+  "q2_rows": 517560,
+  "q3_rows": 17095,
+  "q4_rows": 4032,
+  "q4_expected_buckets": 4032,
+  "q4_buckets_present": 4032,
+  "ethusd_range": [
+   2397.057914401454,
+   2874.2414356473773
+  ],
+  "q2_null_share": {
+   "to_address": 0.0028035396862199553,
+   "transfers": 0.0,
+   "receipt_gas_used": 0.0,
+   "receipt_effective_gas_price": 0.0,
+   "base_fee_per_gas": 0.0
+  },
+  "q2_status_values": {
+   "1": 517560
+  },
+  "days_present": 14,
+  "share_with_v4_leg": 0.23362701908957414,
+  "share_with_curve_leg": 0.07262732823247546,
+  "share_with_native_eth_value": 0.2923545096220728,
+  "coinbase_payment_share_of_rows": 0.09244145606306516
+ },
+ "classification": {
+  "multi_pool_swap_txs": 517560,
+  "succeeded": 517560,
+  "cyclic_arbitrage_all_tokens": 95255,
+  "cyclic_arbitrage_primary_tokens": 77403,
+  "primary_by_token": {
+   "WETH": 60046,
+   "USDT": 8608,
+   "USDC": 8316,
+   "DAI": 433
+  },
+  "other_profit_token": 17852,
+  "other_profit_token_share": 0.18741273423967242,
+  "not_cyclic": 422305
+ },
+ "B_hypothetical_entrant": {
+  "note": "NOT observations. Model of a new entrant contesting the captured opportunities; D is the development window, so these figures are descriptive and carry no decision.",
+  "cells": {
+   "optimistic": {
+    "params": {
+     "phi": 0.0,
+     "pi_detect": 1.0,
+     "pi_land": 1.0,
+     "p_revert": 0.0
+    },
+    "by_cost_line": {
+     "low": {
+      "mean_E_day_eth": 27923.250510895006,
+      "mean_E_day_usd": 72605138.8799564,
+      "ci90_eth": [
+       24336.706637005373,
+       31599.279396742993
+      ]
+     },
+     "base": {
+      "mean_E_day_eth": 27923.244901617807,
+      "mean_E_day_usd": 72605124.37995641,
+      "ci90_eth": [
+       24336.700960114424,
+       31599.273826747565
+      ]
+     },
+     "high": {
+      "mean_E_day_eth": 27923.22536585931,
+      "mean_E_day_usd": 72605073.87995641,
+      "ci90_eth": [
+       24336.681188873532,
+       31599.254427797958
+      ]
+     }
+    },
+    "gross_contested_eth_per_day": 27923.25147801176
+   },
+   "realistic": {
+    "params": {
+     "phi": 0.5,
+     "pi_detect": 0.5,
+     "pi_land": 0.9,
+     "p_revert": 0.05
+    },
+    "by_cost_line": {
+     "low": {
+      "mean_E_day_eth": 6282.422217149321,
+      "mean_E_day_usd": 16335347.163613046,
+      "ci90_eth": [
+       5475.500644950307,
+       7109.450146143788
+      ]
+     },
+     "base": {
+      "mean_E_day_eth": 6282.416607872126,
+      "mean_E_day_usd": 16335332.663613046,
+      "ci90_eth": [
+       5475.494968059357,
+       7109.444576148357
+      ]
+     },
+     "high": {
+      "mean_E_day_eth": 6282.397072113621,
+      "mean_E_day_usd": 16335282.163613046,
+      "ci90_eth": [
+       5475.475196818465,
+       7109.425177198746
+      ]
+     }
+    },
+    "gross_contested_eth_per_day": 6282.423184266079
+   },
+   "realistic_basefee_x2": {
+    "mean_E_day_eth": 6281.6494454652175,
+    "mean_E_day_usd": 16333321.989491476
+   },
+   "realistic_basefee_x3": {
+    "mean_E_day_eth": 6280.996348362087,
+    "mean_E_day_usd": 16331611.121363258
+   }
+  }
+ },
+ "derived_file": {
+  "path": "/home/user/aurum_data/amev/june/june_captured_derived.parquet",
+  "sha256": "d1214829fc27802dd162ac53d75f84aa130ad7c2d0cf57530cc23101a84e098c",
+  "rows": 77403
+ },
+ "raw_files": {
+  "q2_candidates_D.parquet": {
+   "bytes": 173950390,
+   "sha256": "ad8c4a8766bd81ba7a78b319f7a71eefa7e7fa0f5f625d15665fcabd7993280c"
+  },
+  "q3_reverted_D.parquet": {
+   "bytes": 607959,
+   "sha256": "48c7c14932919b462ca3f5c190be81017209190babd188db6e19c62a4dbcdd26"
+  },
+  "q4_ethusd_D.parquet": {
+   "bytes": 232150,
+   "sha256": "6dabe9b0f6ea5f9523861b849e7f87ba8b5cb390a29c635f6d48d228dd779919"
+  }
+ }
+}
+{
+ "n": 77403,
+ "n_backrun": 21029,
+ "n_atomic_non_backrun": 56374,
+ "G_eth": {
+  "n": 77403,
+  "sum": 391347.29159499524,
+  "mean": 5.05597059022254,
+  "median": 0.001825666569751053,
+  "p10": 0.00022968202357680762,
+  "p90": 0.44931837463791885,
+  "p99": 74.14170698186989,
+  "max": 2331.6083203028707
+ },
+ "g_eth": {
+  "n": 77403,
+  "sum": 64.41204728003615,
+  "mean": 0.0008321647388348792,
+  "median": 0.000399257064119134,
+  "p10": 0.0001166848520790128,
+  "p90": 0.0018247492216835106,
+  "p99": 0.006592792119281784,
+  "max": 0.10151980495139544
+ },
+ "W_eth": {
+  "n": 77403,
+  "sum": 357.80664409037956,
+  "mean": 0.004622645686735392,
+  "median": 0.00021281297450088,
+  "p10": 5.149729913704201e-06,
+  "p90": 0.0032503869505030266,
+  "p99": 0.055082807752302766,
+  "max": 28.54888267558602
+ },
+ "coinbase_eth": {
+  "n": 77403,
+  "sum": 273.55593657989806,
+  "mean": 0.003534177442475073,
+  "median": 0.0,
+  "p10": 0.0,
+  "p90": 0.0011334446059553867,
+  "p99": 0.03903493715823989,
+  "max": 28.54888267558602
+ },
+ "priority_eth": {
+  "n": 77403,
+  "sum": 84.25070751048148,
+  "mean": 0.001088468244260319,
+  "median": 5.78848150728e-05,
+  "p10": 0.0,
+  "p90": 0.001205350687272455,
+  "p99": 0.014800327007768302,
+  "max": 1.9546643972398938
+ },
+ "R_eth": {
+  "n": 77403,
+  "sum": 390925.07290362485,
+  "mean": 5.05051577979697,
+  "median": 0.00015954826026078896,
+  "p10": 3.8675635223719565e-07,
+  "p90": 0.43491845098757614,
+  "p99": 74.13818059521599,
+  "max": 2331.602593825891
+ },
+ "G_usd": {
+  "n": 77403,
+  "sum": 1018063526.973897,
+  "mean": 13152.765745176504,
+  "median": 4.774304150039823,
+  "p10": 0.5858694346810301,
+  "p90": 1166.358905344682,
+  "p99": 198430.63772641757,
+  "max": 5883866.164453111
+ },
+ "W_usd": {
+  "n": 77403,
+  "sum": 938769.2268059358,
+  "mean": 12.128331289561592,
+  "median": 0.5513410222165596,
+  "p10": 0.013258847438794357,
+  "p90": 8.509690350535088,
+  "p99": 143.88682566279905,
+  "max": 73856.11775487538
+ },
+ "R_usd": {
+  "n": 77403,
+  "sum": 1016956299.1451321,
+  "mean": 13138.46103051732,
+  "median": 0.41395078225231846,
+  "p10": 0.0009907772219079085,
+  "p90": 1122.2714475734003,
+  "p99": 198414.83753050357,
+  "max": 5883851.7135593435
+ },
+ "builder_share_of_gross": 0.0009142944177078224,
+ "gas_share_of_gross": 0.00016459050225572043,
+ "incumbent_margin_share_of_gross": 0.9989211150800366,
+ "share_R_le_0": 0.05780137720760177,
+ "per_tx_builder_share_median": 0.10734406276081365,
+ "flagged_native_v4_curve_share": 0.6915365037530845,
+ "R_eth_excluding_flagged": {
+  "n": 23876,
+  "sum": 41583.30251048244,
+  "mean": 1.741636057567534,
+  "median": 9.0274314803025e-05,
+  "p10": -1.2043031600790198e-07,
+  "p90": 0.027694107955047564,
+  "p99": 1.86726281494834,
+  "max": 730.9067098358953
+ },
+ "backrun": {
+  "n": 21029,
+  "G_eth_sum": 318016.4581977849,
+  "W_eth_sum": 190.3777802225371,
+  "g_eth_sum": 15.793105678545839,
+  "R_eth_sum": 317810.2873118838,
+  "R_eth_median": 0.00031572548657046793,
+  "builder_share_of_gross": 0.0005986412819682901
+ },
+ "atomic_non_backrun": {
+  "n": 56374,
+  "G_eth_sum": 73330.8333972104,
+  "W_eth_sum": 167.42886386784244,
+  "g_eth_sum": 48.618941601490306,
+  "R_eth_sum": 73114.78559174106,
+  "R_eth_median": 0.00010681153217837517,
+  "builder_share_of_gross": 0.002283198705255839
+ },
+ "concentration": {
+  "distinct_searcher_contracts": 579,
+  "top1_share_of_R": 0.33991365535844875,
+  "top5_share_of_R": 0.7993303655836215,
+  "top10_share_of_count": 0.390837564435487,
+  "distinct_fee_recipients": 155,
+  "top3_fee_recipient_share_of_txs": 0.9206232316576877
+ },
+ "failed_attempts": {
+  "reverted_txs_to_arb_contracts": 111836,
+  "reverted_gas_cost_eth": 78.34505493192873,
+  "reverted_gas_cost_share_of_R": 0.00020040938881206837,
+  "incumbent_true_margin_eth": 390846.7278486929,
+  "note": "only LANDED reverts are observable; lost bundles cost nothing on-chain and are invisible"
+ }
+}
