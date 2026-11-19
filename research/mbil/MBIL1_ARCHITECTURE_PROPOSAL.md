@@ -4,6 +4,9 @@
 
 **Includes.** The MTI addendum (Market Transition Intelligence), integrated throughout and detailed in Appendix A.
 
+**Revision 1.1 (2026-11-19).** The owner re-sent the MTI addendum. Coverage was checked point by point (A0). A10 was
+added to consolidate reuse, new infrastructure and test requirements for MTI. Nothing else changed.
+
 **Status.** DESIGN ONLY. Nothing new is implemented.
 
 **Governance kept.**
@@ -619,6 +622,19 @@ those are approved, because it needs no new data.
 
 ## Appendix A. Market Transition Intelligence (MTI addendum)
 
+### A0. Addendum coverage map
+
+| Addendum point | Where answered |
+|---|---|
+| 1. Core principle (detect and understand changes point-in-time; transitions not assumed profitable) | A1; §6 learning loop; A7 non-goals |
+| 2. Transition taxonomy (8 categories, not frozen) | A2 |
+| 3. Observations: available vs missing vs proxy | A3; §3.1 labels |
+| 4. Lifecycle (first signal vs confirmation; outcome recorded separately) | A4; §5.1 OutcomeRecord |
+| 5. Adaptation and regime-change monitoring (flags only) | A5; §4.7 |
+| 6. Integration with the 11 named components and studies | A6; §4.1–§4.7 |
+| 7. MTI-01 in the roadmap | A7; §11 (MBIL-3) |
+| 8. Foundational capability; reuse, new infrastructure, limitations, tests, open questions | A8; **A10**; A9 |
+
 ### A1. Principle
 
 Aurum studies **changes** between market states as first-class, causally detected events.
@@ -737,3 +753,49 @@ the EEE. Any rule change is a new frozen version.
 * News-conditioned transitions are impossible without calendar data.
 * Whether early detection carries **information** beyond volatility level is a later, outcome-based question needing
   its own preregistration and fresh data.
+
+### A10. MTI: reuse, new infrastructure and test requirements (consolidated)
+
+**Existing components to reuse**
+
+| Need | Component |
+|---|---|
+| State contract | `intelligence.RegimeEngine`: taxonomy v1 (Compression, Expansion, Balanced Range, Trend, **Transition**, Uncertain), `condition_trace`, asymmetric entry/exit, minimum dwell (RP-19), transition timeout (RP-21), flap-rate metric (RP-20), `from_regime` |
+| Transition-frequency and duration statistics | `analytics.regime` (`compute_transition_frequency`, `compute_longest_regime_duration`), as a descriptive variant only |
+| Timing semantics | ADR-0007 `effective_at` (true onset) vs `occurred_at` (detection) → t₀ vs t₁ |
+| No look-ahead, replay | `MarketView`; `RealClock` / `SimulatedClock`; `mr1` strict replay clock and hash-chained logs; `decision_graph` replay |
+| Point-in-time volatility units | TPI u30 / u1 (prior 20 sessions only); futures sessions and rolls (`two_model`, `jdata`, `tpi/framework`) |
+| Evidence events | TPI v1 acceptance / failure / repeated-test detectors; `xi_events` SMT/PSP (cross-market) |
+| Liquidity measures | `mech` causal order-book library; Stage II footprint functions (spread share, minimum hit-side size, impact); mbp-1 coverage metadata |
+| Monitoring | `edge_intelligence.decay`/`health`, `edge.calibration` drift, `validation_science` edge-decay trend, `analytics.correlation` / `lead_lag` |
+| Governance | Freeze records, write-once outputs, the registry, exposure guards, causal-truncation harness pattern (TPI), outcome-blind static checks (F1/F2 Stage A pattern) |
+
+**Required new infrastructure**
+
+1. **Transition detector registry.** Versioned detectors per category, with frozen parameters in volatility units.
+2. **Lifecycle store.** TransitionEvent (A4), append-only and bitemporal, plus a separate OutcomeRecord store written
+   only by the evaluator.
+3. **Retrospective segmentation module.** An offline change-point method fixed in advance. Its output carries the
+   RETROSPECTIVE label and is physically separated from feature inputs.
+4. **Detection-quality evaluator.** Measures delay, false-alarm rate, missed transitions, flap rate, failed-transition
+   share and cross-timescale agreement.
+5. **Reconciled multi-timescale state contract** (one ADR resolving the three regime notions).
+6. **Reliability monitor** implementing A5. This replaces the `learning` stub for this purpose; it raises flags only.
+7. **Synthetic regime-switch generator.** Known change points, volatility and liquidity regimes, failed transitions.
+8. **Point-in-time news and economic-calendar source.** Not held, so news-conditioned transitions stay out of scope
+   until one is approved.
+
+**Test requirements**
+
+| Test | Requirement |
+|---|---|
+| Causality | Every TransitionEvent recomputed with all later data deleted is identical (0 mismatches), applied to t₁ and t₂ |
+| No future in real-time fields | Static and dynamic checks that t₀ and segmentation outputs never reach detector inputs, features or state records |
+| Synthetic recovery | Detection delay and false-alarm rate within bounds **declared before running**, on series with known change points, including failed transitions and flapping regimes |
+| Stability | Flap rate below the declared ceiling; dwell and hysteresis behaviour matches the RegimeEngine contract |
+| Replay parity | Identical lifecycle records under SimulatedClock replay and RealClock shadow on the same data |
+| Data quality | Gaps, imputed bars, rolls and DST produce CENSORED or flagged records, never silent transitions |
+| Outcome blindness | MTI-01 code imports nothing from the outcome store (AST check); no return computed |
+| Monitoring | Flags never alter a model or rule; a flag reproduces deterministically from logged inputs |
+| Determinism | Identical content hash on rebuild |
+

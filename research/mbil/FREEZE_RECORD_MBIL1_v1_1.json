@@ -1,0 +1,11 @@
+{
+ "created_utc": "2026-11-19T03:47:53+00:00",
+ "version": "1.1",
+ "supersedes": "FREEZE_RECORD_MBIL1.json (v1.0, kept)",
+ "statement": "MBIL-1 revision 1.1: MTI addendum re-sent by owner; coverage map (A0) and consolidated reuse/new-infrastructure/test section (A10) added. Design only.",
+ "files": {
+  "research/mbil/MBIL1_ARCHITECTURE_PROPOSAL.md": "bc37d14a103f0ee503dfd423bcbba7b2f99e684a52a8ca268b47896042b3d391",
+  "research/mbil/FINDINGS_MAP.csv": "93deb363cc7de8f311b8e77bc57abbfec978e628e8951504a1594739b2dd86f1",
+  "research/mbil/build_findings_map.py": "54d6f37db72c379c17df93acddcd2a7d07561364945fb118a661c7b308434882"
+ }
+}
