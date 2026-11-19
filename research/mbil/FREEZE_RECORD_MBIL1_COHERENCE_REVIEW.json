@@ -1,0 +1,12 @@
+{
+ "created_utc": "2026-11-19T04:17:09+00:00",
+ "version": "review-1",
+ "statement": "MBIL-1 final architecture coherence review. Design only. v1.0 restored byte-identically from commit 7678f46 as MBIL1_ARCHITECTURE_PROPOSAL_v1_0.md (matches FREEZE_RECORD_MBIL1.json); v1.1 unchanged (matches FREEZE_RECORD_MBIL1_v1_1.json); neither record modified.",
+ "files": {
+  "research/mbil/MBIL1_COHERENCE_REVIEW.md": "55edea2a8f9de4d555211546070291c3684002eaff90cbdd2d6dae787afd584f",
+  "research/mbil/MBIL1_ARCHITECTURE_PROPOSAL_v1_0.md": "e8b162e7b7b2dbb1e1d661f10359d08389b5c44b6316a69789b924f7b91e69af",
+  "research/mbil/MBIL1_ARCHITECTURE_PROPOSAL.md": "bc37d14a103f0ee503dfd423bcbba7b2f99e684a52a8ca268b47896042b3d391",
+  "research/mbil/FREEZE_RECORD_MBIL1.json": "bfe850692621e5c5af25cf475aa52e975fb5f697decbc0f586c1d7a3a337855c",
+  "research/mbil/FREEZE_RECORD_MBIL1_v1_1.json": "aff1434647eb04309d73973a7770cba6bb34cffeedc4ecf79bb671a0f834b8a8"
+ }
+}
