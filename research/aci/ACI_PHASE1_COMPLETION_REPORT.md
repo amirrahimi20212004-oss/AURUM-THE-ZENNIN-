@@ -15,7 +15,7 @@
 | `store.py` | Rewritten:<br>• **D-1** store-owned frontier, logged `commit_frontier`; no frontier argument;<br>• **D-2** lineage validation, PENDING / REJECTED statuses, promotion, `lineage()`;<br>• **D-3** every event logged before it changes state, and `FactStore.open()` replays by re-deciding;<br>• **D-4** all copies kept, order-free visibility, CONFLICTED state, `conflicts()`.<br>`load_recorded()` is removed (replaced by log replay) |
 | `coordinator.py` | Commits the frontier **before** processing. Processes `changes_at(t)`. Pins the ingestion-log (seq, hash) in its manifest. Refuses a store whose frontier is behind its watermark (`MissingFrontierContext`) or whose log lacks the pinned entry. `inputs_hash` comes from the change signatures. Health reports conflicts and pending items |
 | `stream.py` | Contract changed from "facts at t" to "visibility changes at t": appear, replace, withdraw. Withdrawn sessions are emitted with `withdrawn=True` |
-| `tests/` | **New** `test_phase1_corrections.py` (20 tests: 15 behavioural, 5 mutation). Existing tests adapted: no caller frontier; INV-4 conflict semantics (withdrawn, not first-copy-wins); log-based reprocessing; a planted future fact as a vintage-1 fact |
+| `tests/` | **New** `test_phase1_corrections.py` (19 tests: 14 behavioural, 5 mutation). Existing tests adapted: no caller frontier; INV-4 conflict semantics (withdrawn, not first-copy-wins); log-based reprocessing; a planted future fact as a vintage-1 fact |
 | Docs | **New** `TIMESTAMP_SPEC_v1_2.md` and this report. `README.md` updated. `TIMESTAMP_SPEC.md` v1.1 and `TIMESTAMP_AUDIT.md` kept unchanged as records |
 
 ## 2. Required tests → test names (`research/aci/tests/test_phase1_corrections.py`)
