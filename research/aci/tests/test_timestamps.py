@@ -26,17 +26,21 @@ def test_1_no_use_before_receipt(tmp_path):
 
 
 def test_2_reprocessing_deterministic(tmp_path):
-    st, c = live_run(receipts(bars(), seed=8), tmp_path / "live", order_seed=8)
-    recorded = st.accepted()
+    """Reprocessing from the durable ingestion log (D-3) reproduces the store and the outputs exactly."""
+    from aci.coordinator import Coordinator as C
+    log = tmp_path / "ingest.jsonl"
+    st = FactStore(log)
+    c = C(st, SessionStatsStream(), tmp_path / "live", mode="LIVE")
+    for r, f in sorted(receipts(bars(), seed=8), key=lambda x: x[0]):
+        st.add(f, received_at=r)
+        c.advance(r - 2 * MIN)
+    c.advance(end_time(bars()) + 10 * MIN)
     for k in range(3):
-        st2 = FactStore()
-        for f in random.Random(k).sample(recorded, len(recorded)):
-            st2.load_recorded(f)
+        st2 = FactStore.open(log)
         assert [(f.content_id(), f.effective_available_at) for f in st2.accepted()] == \
-               [(f.content_id(), f.effective_available_at) for f in recorded]
-        c2 = Coordinator(st2, SessionStatsStream(), tmp_path / f"re{k}", mode="LIVE")
-        c2.advance(c.watermark)
-        assert c2.head() == c.head()
+               [(f.content_id(), f.effective_available_at) for f in st.accepted()]
+        assert st2.frontier == st.frontier
+        assert head_of(full_recompute(st2, SessionStatsStream(), c.watermark, mode="LIVE")) == c.head()
 
 
 def test_3_replay_independent_of_arrival_order(tmp_path):
@@ -59,7 +63,7 @@ def test_4_corrections_preserve_provenance():
     st = FactStore()
     st.extend(base + revs)
     r = revs[0]
-    chain = st.provenance(r.base_identity())
+    chain = [f for f, _status in st.provenance(r.base_identity())]
     assert [f.vintage for f in chain] == [1, 2]
     v1, v2 = chain
     orig = next(f for f in base if f.identity() == v1.identity())
@@ -80,7 +84,7 @@ def test_5_never_backdated(tmp_path):
         d = delivered[f.identity()]
         assert (f.source_event_time, f.source_available_time) == (d.source_event_time, d.source_available_time)
     f = st.accepted()[0]
-    with pytest.raises(SchemaError):                                               # a backdated stored record is refused
-        FactStore().load_recorded(replace(f, effective_available_at=f.received_at - 1))
+    with pytest.raises(SchemaError):                                               # a backdated record cannot exist
+        replace(f, effective_available_at=f.received_at - 1).validate()
     with pytest.raises(SchemaError):                                               # receipt times are set only at ingestion
         FactStore().add(f)

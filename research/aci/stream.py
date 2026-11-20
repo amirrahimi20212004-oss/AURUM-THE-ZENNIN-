@@ -1,7 +1,8 @@
 """Derived-stream contract and the reference stream used to exercise the incremental invariant (GR-36 draft).
 
-A stream emits, at every evaluation time t (each distinct effective_available_at), records computed from as_of(t) for the
-entities touched by the facts that became available at t. Two implementations must agree byte-for-byte:
+A stream emits, at every evaluation time t (a time at which the visible state of at least one datum changes; see
+FactStore.changes_at), records computed from as_of(t) for the affected entities. A change is a datum becoming visible,
+being replaced by a correction, or being withdrawn (CONFLICTED). Two implementations must agree byte-for-byte:
 * apply()     : incremental, with carried state, cached per-session summaries and a cross-session EWMA cache that is
                 invalidated from the earliest changed session onward;
 * recompute() : the full-recomputation oracle, from the as_of(t) view only.
@@ -22,12 +23,12 @@ _CODE_HASH = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 
 def session_summary(bars: dict) -> dict:
     items = sorted(((int(k), v) for k, v in bars.items()), key=lambda kv: kv[0])
-    closes = [v[1] for _, v in items]
+    closes = [v[0] for _, v in items]
     n = len(closes)
     mean = sum(closes) / n
     sd = math.sqrt(sum((c - mean) ** 2 for c in closes) / n)
-    high = max(v[2] for _, v in items)
-    low = min(v[3] for _, v in items)
+    high = max(v[1] for _, v in items)
+    low = min(v[2] for _, v in items)
     raw = ["up" if b > a else ("down" if b < a else "flat") for a, b in zip(closes, closes[1:])]
     conf = "insufficient_data"
     for i in range(1, len(raw)):
@@ -59,33 +60,44 @@ class SessionStatsStream:
             state["ewma"][x] = prev
         return prev
 
-    def apply(self, state: dict, facts: list, t: int):
+    def _emit(self, s: str, summ: dict | None, ewma) -> dict:
+        if summ is None:
+            return dict(session=s, n_bars=0, withdrawn=True, ewma_range=ewma)
+        return dict(session=s, **summ, ewma_range=ewma)
+
+    def apply(self, state: dict, changes: list, t: int):
+        """changes: [(base, Fact | None, signature)] from FactStore.changes_at(t)."""
         affected = set()
-        for f in facts:
-            if f.series != "bar":
+        for base, f, _sig in changes:
+            if base[1] != "bar":
                 continue
-            s, et = f.key, str(f.source_event_time)
-            cur = state["bars"].setdefault(s, {}).get(et)
-            if cur is None or f.vintage > cur[0]:
-                state["bars"][s][et] = [f.vintage, f.payload["close"], f.payload["high"], f.payload["low"]]
+            s, et = base[2], str(base[3])
+            bars = state["bars"].setdefault(s, {})
+            if f is None:
+                bars.pop(et, None)
+            else:
+                bars[et] = [f.payload["close"], f.payload["high"], f.payload["low"]]
             affected.add(s)
         if affected:
             lo = min(affected)
             for s in affected:
-                state["summary"][s] = session_summary(state["bars"][s])
+                if state["bars"][s]:
+                    state["summary"][s] = session_summary(state["bars"][s])
+                else:
+                    state["summary"].pop(s, None)
             for k in [k for k in state["ewma"] if k >= lo]:
                 del state["ewma"][k]
-        out = [dict(session=s, **state["summary"][s], ewma_range=self._ewma_upto(state, s)) for s in sorted(affected)]
+        out = [self._emit(s, state["summary"].get(s), self._ewma_upto(state, s)) for s in sorted(affected)]
         return state, out
 
     # ---------------------------------------------------------------- full-recomputation oracle
-    def recompute(self, view: list, trigger: list, t: int) -> list:
+    def recompute(self, view: list, changes: list, t: int) -> list:
         bars: dict = {}
         for f in view:
             if f.series == "bar":
-                bars.setdefault(f.key, {})[str(f.source_event_time)] = [f.vintage, f.payload["close"], f.payload["high"],
-                                                                f.payload["low"]]
-        affected = sorted({f.key for f in trigger if f.series == "bar"})
+                bars.setdefault(f.key, {})[str(f.source_event_time)] = [f.payload["close"], f.payload["high"],
+                                                                        f.payload["low"]]
+        affected = sorted({b[2] for b, _f, _s in changes if b[1] == "bar"})
         summ = {s: session_summary(b) for s, b in bars.items()}
         out = []
         for s in affected:
@@ -93,5 +105,5 @@ class SessionStatsStream:
             for x in sorted(k for k in summ if k <= s):
                 r = summ[x]["range_rel"]
                 prev = r if prev is None else self.alpha * r + (1 - self.alpha) * prev
-            out.append(dict(session=s, **summ[s], ewma_range=prev))
+            out.append(self._emit(s, summ.get(s), prev))
         return out

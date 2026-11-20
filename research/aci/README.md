@@ -22,7 +22,8 @@
 |---|---|---|
 | `schemas.py` | Fact (ObservationRecord), DerivedRecord, WatermarkRecord, HealthRecord, FindingRecord, EpisodeIndexEntry, AnalogueResult, InterpretationRecord (schema only; no AI is called); label, evidence-mode and ignorance vocabularies | — |
 | `canon.py` | Canonical JSON and content hashes | mr1 / sui1 convention |
-| `store.py` | Bitemporal append-only fact store. Behaviour: four timestamps per fact, with source times never modified (`TIMESTAMP_SPEC.md` v1.1); idempotent duplicates; conflict quarantine; vintages with `revision_of` provenance; `as_of` on effective availability; `load_recorded` for deterministic reprocessing; protected-period refusal | — |
+| `store.py` | Bitemporal fact store (**`TIMESTAMP_SPEC_v1_2.md`**, governing). Behaviour: four timestamps with source times never modified; store-owned frontier (D-1); correction-lineage validation (D-2); every event in the durable log, with `FactStore.open()` replay (D-3); order-free duplicate and conflict handling with a CONFLICTED state (D-4); protected-period refusal | — |
+| `ingestion_log.py` | Durable hash-chained ingestion log: sequence check, fsync, pinning | `mr1/ledger.py` `ChainLog` (unchanged) |
 | `stream.py` | Derived-stream contract plus `SessionStatsStream`, a synthetic reference stream with incremental `apply()` and a full-recompute oracle `recompute()` | — |
 | `coordinator.py` | Watermark coordinator. Commits atomically (records → checkpoint → manifest); version namespaces; job log; health; `full_recompute`; mixed-version refusal | `mr1/ledger.py` `ChainLog` (unchanged) |
 | `memory/seed.py` | Builds 240 FindingRecords (118 registry, 113 findings-map, 9 knowledge-base) from git at a pinned commit. learned_at is conservative. Negatives first | Repository records only |
@@ -48,7 +49,7 @@
 | Analogue | `test_analogue.py` (3) | An unavailable outcome is excluded even for the nearest analogue; embargo; three ignorance cases; deterministic; no predictive keys |
 | Schemas and boundaries | `test_schemas_and_boundaries.py` (7) | Measurement-before-event refused; INTERPRETED facts refused; predictive fields refused; numeric AI enums refused; findings cannot cite interpretations; descriptive-only analogue result; 2022+ refused; GMI-3 types absent; no data-loader, network or AI imports |
 
-**Result on 2026-11-20:** 32 passed at `9095404`. After the timestamp change (v1.1): **38 passed**.
+**Result on 2026-11-20:** 32 passed at `9095404`. After the timestamp change (v1.1): 38 passed. **After Phase 1 (D-1 … D-4): 57 passed**, including 5 in-suite mutation tests (`tests/test_phase1_corrections.py`; `ACI_PHASE1_COMPLETION_REPORT.md`).
 
 **Mutation check (in-memory, not committed).** Weakening the cross-session cache invalidation from `>=` to `>` is
 detected by the incremental-vs-full equivalence check.

@@ -32,7 +32,7 @@ def live_run(recv, tmp, order_seed):
             i += 1
         rng.shuffle(batch)
         for r, f in batch:
-            st.add(f, received_at=r, frontier=c.watermark)
+            st.add(f, received_at=r)
         c.advance(tick)
         tick += MIN
     return st, c
@@ -67,11 +67,11 @@ def test_receipt_behind_frontier_becomes_effective_after_frontier(tmp_path):
     st = FactStore()
     c = Coordinator(st, SessionStatsStream(), tmp_path, mode="LIVE")
     for f in facts[1:]:
-        st.add(f, received_at=f.source_available_time, frontier=c.watermark)
+        st.add(f, received_at=f.source_available_time)
     c.advance(facts[-1].source_available_time)
     W = c.watermark
     old_records = c.records()
-    status = st.add(facts[0], received_at=facts[0].source_available_time, frontier=W)  # stale receipt stamp
+    status = st.add(facts[0], received_at=facts[0].source_available_time)  # stale receipt stamp; store frontier = W
     got = [f for f in st.accepted() if f.identity() == facts[0].identity()][0]
     assert status == "ACCEPTED_LATE" and got.quality == "LATE_AFTER_FRONTIER"
     assert got.effective_available_at == W + 1

@@ -40,10 +40,10 @@ def test_future_perturbation(tmp_path):
 def test_planted_future_fact_invisible(tmp_path):
     facts = bars()
     T = T0 + 3 * DAY
-    late = Fact("synthetic", "bar", "S0000", T0 + MIN, T0 + 300 * DAY, 9, "MEASUREMENT",
-                dict(close=1e6, high=1e6, low=1e6), revision_of="planted")
+    late = Fact("synthetic", "bar", "S0000", T0 + MIN + 1, T0 + 300 * DAY, 1, "MEASUREMENT",
+                dict(close=1e6, high=1e6, low=1e6))
     base, _ = records_upto(facts, T, tmp_path / "a")
     planted, st = records_upto(facts + [late], T, tmp_path / "b")
     assert planted == base
-    assert all(f.vintage != 9 for f in st.as_of(T))
+    assert all(f.payload["close"] != 1e6 for f in st.as_of(T))
     assert [r for r in full_recompute(st, SessionStatsStream(), T)] == base

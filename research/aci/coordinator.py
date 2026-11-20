@@ -1,10 +1,14 @@
 """Incremental watermark coordinator (Lifecycle & Operations Plane; WS-A §2, §5).
 
-advance(to_T) processes every fact with watermark < effective_available_at <= to_T - lateness, in (effective_available_at, content id)
-order, and commits atomically:
+advance(to_T), with target = to_T - lateness:
+  0. commits the store's processing frontier to target FIRST (logged in the ingestion log; D-1), so every fact
+     delivered from then on is effective after target and can never enter the interval being processed;
+  then processes every evaluation time in (watermark, target] (FactStore.eval_times / changes_at), and commits:
   1. records segment (temp file, fsync, rename);
   2. state checkpoint (temp file, fsync, rename);
-  3. MANIFEST.json (temp file, fsync, os.replace)  <- the single commit point.
+  3. MANIFEST.json (temp file, fsync, os.replace)  <- the single commit point. It pins the ingestion-log entry (seq and
+     hash) that the run saw; on restart a store whose log lacks that entry, or whose frontier is behind the watermark,
+     is refused (MissingFrontierContext / LogCorrupted).
 A crash before step 3 leaves the previous manifest in force; orphan files are ignored and overwritten on resume.
 Outputs live in a version namespace <root>/<stream>/<version>/; a new version never touches an old namespace.
 The coordinator computes nothing about markets (forbidden edge F-6): it orders, persists and hashes.
@@ -36,6 +40,10 @@ class VersionMismatch(RuntimeError):
     pass
 
 
+class MissingFrontierContext(RuntimeError):
+    """The store does not know the frontier of an active workflow (D-1)."""
+
+
 def _write_atomic(path: Path, data: bytes, fault=None, point=None):
     tmp = path.with_suffix(path.suffix + ".tmp")
     with open(tmp, "wb") as fh:
@@ -57,9 +65,10 @@ def evidence_mode(mode: str) -> str:
     return {"REPLAY": "REPLAY", "LIVE": "LIVE_OBSERVATION"}[mode]
 
 
-def make_record(stream, t, payload, facts, mode) -> dict:
+def make_record(stream, t, payload, changes, mode) -> dict:
     r = DerivedRecord(stream=stream.name, version=stream.version, eval_time=t, payload=payload,
-                      inputs_hash=chash([f.content_id() for f in facts]), evidence_mode=evidence_mode(mode)).validate()
+                      inputs_hash=chash([[list(b), sig] for b, _f, sig in changes]),
+                      evidence_mode=evidence_mode(mode)).validate()
     return dict(asdict(r), record_hash=r.record_hash())
 
 
@@ -80,6 +89,12 @@ class Coordinator:
                 raise RuntimeError("state checkpoint does not match the manifest")
             self.watermark, self.segments, self.state = m["watermark"], m["segments"], json.loads(sb)
             self.seq = m["seq"]
+            if store.frontier is None or store.frontier < self.watermark:
+                raise MissingFrontierContext(
+                    f"store frontier {store.frontier} is behind this workflow's watermark {self.watermark}")
+            if store.log.hash_at(m["store_log_seq"]) != m["store_log_head"]:
+                from .ingestion_log import LogCorrupted
+                raise LogCorrupted("store ingestion log lacks the entry pinned by this workflow (truncated/rewritten)")
         else:
             self.watermark, self.segments, self.state, self.seq = -1, [], stream.init_state(), 0
 
@@ -91,12 +106,13 @@ class Coordinator:
         target = to_t - self.lateness
         if target <= self.watermark:
             return 0
+        self.store.commit_frontier(target, consumer=f"{self.stream.name}/{self.stream.version}")   # D-1: before processing
         recs = []
         state = json.loads(canon(self.state))                       # work on a copy; commit replaces it
         for t in self.store.eval_times(self.watermark, target):
-            facts = self.store.at(t)
-            state, payloads = self.stream.apply(state, facts, t)
-            recs += [make_record(self.stream, t, p, facts, self.mode) for p in payloads]
+            changes = self.store.changes_at(t)
+            state, payloads = self.stream.apply(state, changes, t)
+            recs += [make_record(self.stream, t, p, changes, self.mode) for p in payloads]
         segments = list(self.segments)
         if recs:
             seg_name = f"seg-{self.seq:06d}.jsonl"
@@ -117,7 +133,8 @@ class Coordinator:
         if self.fault == "after_checkpoint":
             raise InjectedFault("after_checkpoint")
         manifest = dict(stream=self.stream.name, version=self.stream.version, watermark=target, segments=segments,
-                        state_file=state_name, state_hash=_sha(state_b), seq=self.seq + 1)
+                        state_file=state_name, state_hash=_sha(state_b), seq=self.seq + 1,
+                        store_log_seq=len(self.store.log) - 1, store_log_head=self.store.log.head())
         _write_atomic(self.manifest_path, json.dumps(manifest, indent=1, sort_keys=True).encode(), self.fault,
                       "before_manifest")
         prev = self.watermark
@@ -140,15 +157,16 @@ class Coordinator:
 
     def health(self, t: int) -> HealthRecord:
         return HealthRecord(stream=self.stream.name, t=t, counts=dict(self.store.counts,
-                                                                       quarantined_total=len(self.store.quarantine)))
+                                                                       conflicts_total=len(self.store.conflicts()),
+                                                                       pending_corrections=len(self.store.pending())))
 
 
 def full_recompute(store, stream, upto: int, mode: str = "REPLAY") -> list[dict]:
     """Oracle: every evaluation time t <= upto, from as_of(t) only."""
     out = []
     for t in store.eval_times(-1, upto):
-        trig = store.at(t)
-        out += [make_record(stream, t, p, trig, mode) for p in stream.recompute(store.as_of(t), trig, t)]
+        changes = store.changes_at(t)
+        out += [make_record(stream, t, p, changes, mode) for p in stream.recompute(store.as_of(t), changes, t)]
     return out
 
 
