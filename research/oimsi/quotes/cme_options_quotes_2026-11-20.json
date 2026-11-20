@@ -1,0 +1,42 @@
+{
+ "NQ_options|definition|2013-01-01|2022-01-01": {
+  "cost_usd": 26.08315230161,
+  "billable_bytes": 16474453840
+ },
+ "NQ_options|statistics|2013-01-01|2022-01-01": {
+  "cost_usd": 111.821742579341,
+  "billable_bytes": 120067681840
+ },
+ "NQ_options|ohlcv-1d|2013-01-01|2022-01-01": {
+  "cost_usd": 11.528734639287,
+  "billable_bytes": 65152024
+ },
+ "NQ_options|trades|2013-01-01|2022-01-01": {
+  "cost_usd": 4.781868875027,
+  "billable_bytes": 183374736
+ },
+ "NQ_options|bbo-1m|2013-01-01|2022-01-01": {
+  "cost_usd": 16427.752293795347,
+  "billable_bytes": 979953595120
+ },
+ "ES_options|definition|2013-01-01|2022-01-01": {
+  "cost_usd": 53.25106298551,
+  "billable_bytes": 33634055000
+ },
+ "ES_options|statistics|2013-01-01|2022-01-01": {
+  "cost_usd": 105.015419796109,
+  "billable_bytes": 112759448400
+ },
+ "ES_options|ohlcv-1d|2013-01-01|2022-01-01": {
+  "cost_usd": 73.936954364181,
+  "billable_bytes": 417837896
+ },
+ "ES_options|trades|2013-01-01|2022-01-01": {
+  "cost_usd": 88.308289110661,
+  "billable_bytes": 3386439408
+ },
+ "ES_options|bbo-1m|2013-01-01|2022-01-01": {
+  "cost_usd": 24650.08116558194,
+  "billable_bytes": 1470434617360
+ }
+}
