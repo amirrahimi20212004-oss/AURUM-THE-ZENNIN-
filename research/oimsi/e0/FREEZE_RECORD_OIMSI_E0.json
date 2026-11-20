@@ -1,0 +1,21 @@
+{
+ "study": "OIMSI-E0",
+ "authority": "Owner AR-6 (2026-11-20): descriptive calibration probe only",
+ "frozen_utc": "2026-11-20",
+ "files": {
+  "research/oimsi/e0/OIMSI_E0_SPEC.md": "04354db501fa1a146d67b6a2a455e9eb37bd2737d02bffb7498c72531d4daf8a",
+  "research/oimsi/e0/oimsi_e0.py": "a5809ffdbef1b2ba888a55e72d4fd26027f8a5b51fb53caca2783d5c1278165f",
+  "research/volatility_edge/stage0/stage0_results.json": "7c8203d471f9f5e42064ac64f049dbd3266cd9202347b6a3c46651cdf47630ff",
+  "research/forecasting/mmf_data.py": "54f4b589af07bdbd5f85ac832d4ea6310694f30af67ab7b654ef42eda404c443",
+  "research/joint/jdata.py": "2aa65f2daef73241c827b686c8f48c234e4da5b9449633ec205ca4fab194948b",
+  "research/two_model/src/engine.py": "1c3d130e551741c54d1f71670524de3e2749a024e910d258cde0fbfe8737231a",
+  "research/two_model/src/data.py": "0a00ee39dc0f171ece49c13427a338b6f8b819dc08003d37e451f333fd514e46",
+  "research/two_model/regime/features.py": "9fb3bc173fd6f7218f197805d1a3ee6583d77d4d83f44930cc6e37e350f1b6ef",
+  "research/mbil/sui1/guards.py": "3dfa20e266883f97f4ca2f546f051c49a59862db47913917a63c168354f7fc01",
+  "research/tpi/framework/build_catalogue.py": "308cbddf154f36126fdd91cae81f43afd69e131c5baea630413ccf4479b91ed0"
+ },
+ "inputs": {
+  "NQ_FUT_ohlcv1m_20100606_20170101.dbn.zst": "1aa81ebb6dc0a1dd0ad40d9ce70f390a5c180fc6c7c2933cb2785e7cc23390d8"
+ },
+ "note": "Frozen before the single run. Write-once output research/oimsi/e0/out/oimsi_e0_results.json."
+}
