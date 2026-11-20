@@ -1,0 +1,14 @@
+id,candidate,predictive_info,novelty,data_availability,timestamp_reliability,testability,expected_sample,intraday_relevance,research_cost_5cheap,complexity_5simple,incremental_value,technical_feasibility,potential_trading_value
+OIMSI-H1,IV walls (distribution vs reaction),2,2,3,4,5,3,5,4,4,2,3.83,3.0
+OIMSI-H2,Estimated dealer exposure walls,3,2,2,3,3,3,4,2,2,3,2.5,3.33
+OIMSI-H3,IV x dealer confluence,3,4,2,3,3,2,5,2,2,3,2.33,3.67
+EID-H1,Cross-currency funding stress (CIP basis),3,1,1,3,3,3,1,1,3,2,2.33,2.0
+EID-H2,FX swap pricing shocks,2,2,2,3,3,2,2,3,3,2,2.67,2.0
+EID-H3,Secured vs unsecured overnight spread,2,4,5,5,3,1,3,5,4,2,3.83,2.33
+EID-H4,Settlement / payment-system disruptions,1,4,2,2,1,1,3,4,3,2,2.17,2.0
+EID-H5,Sudden USD funding-cost changes,3,2,4,4,3,2,2,5,4,2,3.67,2.33
+EID-H6,Intraday settlement-flow pressure (calendar),2,3,4,5,4,4,4,5,4,2,4.33,2.67
+EID-H7,Grid imbalance propagation,1,4,3,3,2,2,2,4,2,1,2.67,1.33
+EID-H8,GNSS / timing disruption,1,4,2,2,1,1,1,4,2,1,2.0,1.0
+EID-H9,Unexpected industrial activity (satellite),2,1,2,3,3,2,1,2,1,2,2.17,1.67
+EID-H10,Maritime disruption propagation,2,2,3,3,2,1,1,4,3,2,2.67,1.67
