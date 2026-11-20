@@ -14,7 +14,7 @@
 | Horizon heterogeneity | Contacts until 15:29, with H truncated at 15:59 | Contacts until **14:59**, so every primary event has a full 60 minutes | Removes variable administrative censoring from the primary |
 | Unresolved and ambiguous handling | Excluded, with bounds | Y = 0 in the primary; bounds reported for the conditional figure | Every eligible event is used, and censoring is visible |
 | Primary contrast | IV vs P1 | **Co-primaries IV vs P1 and IV vs P3** (Holm) | P1 alone confounds option information with distance. P3 isolates level specificity, which is the creator's claim |
-| Power | 6.7–7.7 pp, based on the conditional proportion | δ_MDE ≈ 7.7 pp (unpaired), ≈ 5.4 pp if c = 0.5 (paired) | Recomputed for the unconditional estimand. Assumptions made explicit |
+| Power | 6.7–7.7 pp, based on the conditional proportion | δ_MDE ≈ 7.7 pp (unpaired), ≈ 5.5 pp if c = 0.5 (paired) | Recomputed for the unconditional estimand. Assumptions made explicit |
 
 ## 2. Statistical review findings
 

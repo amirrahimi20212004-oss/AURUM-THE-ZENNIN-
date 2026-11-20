@@ -113,7 +113,7 @@
 * Unpaired: SE(Δ) = √(2 · 0.85 / n_eff). With n_eff = 940, SE = 0.0425 and MDE(Δ) = (2.24 + 0.84) · 0.0425 ≈ **0.131**.
 * A shift δ in P(rev | resolved) gives D ≈ 2 · 0.85 · δ, so **δ_MDE ≈ 7.7 percentage points**.
 * With positive pairing correlation c between IV and P3 outcomes on the same date (likely, since the levels are
-  near), SE falls by a factor √(1 − c). For c = 0.5, δ_MDE ≈ 5.4 pp. **c is unknown; it is reported, not assumed in
+  near), SE falls by a factor √(1 − c). For c = 0.5, δ_MDE ≈ 5.5 pp. **c is unknown; it is reported, not assumed in
   the decision rule.**
 
 **Consequences of smaller samples:**
@@ -122,7 +122,7 @@
 |---|---|
 | 1,500 | 6.1 pp |
 | 940 | 7.7 pp |
-| 600 | 9.6 pp |
+| 600 | 9.7 pp |
 | 400 | 11.8 pp |
 
 **Run conditions:**
