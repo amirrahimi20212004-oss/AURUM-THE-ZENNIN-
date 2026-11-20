@@ -30,5 +30,5 @@ def test_conflicting_duplicate_quarantined(tmp_path):
     st2, c2, statuses = run(facts + [bad], tmp_path / "b")
     assert statuses[-1] == "QUARANTINED"
     assert c2.head() == c1.head()                    # downstream sees the first accepted version only
-    assert st2.quarantine == [bad]
+    assert [q.content_id() for q in st2.quarantine] == [bad.content_id()]
     assert c2.health(0).counts["quarantined_total"] == 1

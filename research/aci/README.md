@@ -22,7 +22,7 @@
 |---|---|---|
 | `schemas.py` | Fact (ObservationRecord), DerivedRecord, WatermarkRecord, HealthRecord, FindingRecord, EpisodeIndexEntry, AnalogueResult, InterpretationRecord (schema only; no AI is called); label, evidence-mode and ignorance vocabularies | — |
 | `canon.py` | Canonical JSON and content hashes | mr1 / sui1 convention |
-| `store.py` | Bitemporal append-only fact store. Behaviour: idempotent duplicates; conflict quarantine; vintages; `as_of`; LIVE re-stamping of late facts; protected-period refusal | — |
+| `store.py` | Bitemporal append-only fact store. Behaviour: four timestamps per fact, with source times never modified (`TIMESTAMP_SPEC.md` v1.1); idempotent duplicates; conflict quarantine; vintages with `revision_of` provenance; `as_of` on effective availability; `load_recorded` for deterministic reprocessing; protected-period refusal | — |
 | `stream.py` | Derived-stream contract plus `SessionStatsStream`, a synthetic reference stream with incremental `apply()` and a full-recompute oracle `recompute()` | — |
 | `coordinator.py` | Watermark coordinator. Commits atomically (records → checkpoint → manifest); version namespaces; job log; health; `full_recompute`; mixed-version refusal | `mr1/ledger.py` `ChainLog` (unchanged) |
 | `memory/seed.py` | Builds 240 FindingRecords (118 registry, 113 findings-map, 9 knowledge-base) from git at a pinned commit. learned_at is conservative. Negatives first | Repository records only |
@@ -42,12 +42,13 @@
 | INV-6 Reprocessing | `test_inv6_reprocessing.py` (1) | A new version writes a new namespace. The old namespace stays byte-identical. The new one equals full recompute |
 | INV-7 Versioning | `test_inv7_versioning.py` (1) | Records carry the version; mixed-version input is refused |
 | INV-8 Data-quality revisions | `test_inv8_revisions.py` (1) | Records before a revision are unchanged; after it they equal full recompute. `as_of` returns the correct vintage either side |
-| INV-9 Causal ordering | `test_inv9_causal_ordering.py` (2) | LIVE mode with a 5-minute lateness window: two arrival orders give identical output. A fact delivered after the frontier is re-stamped, never back-dated; earlier records unchanged |
+| INV-9 Causal ordering | `test_inv9_causal_ordering.py` (3) | With the same recorded receipt times, delivery order is irrelevant. A delayed fact is effective at receipt. A receipt behind the frontier becomes effective at frontier + 1. Source times are untouched |
+| Timestamp integrity (v1.1) | `test_timestamps.py` (5) | No use before receipt; deterministic reprocessing; arrival-order independence; correction provenance; no back-dating |
 | Memory | `test_memory.py` (5) | Seed reproducible at the pinned commit; counts 118 / 113 / 9; negatives first; as-of invisibility; repackaging check flags O1 (GEX) and ONZ (zones); deterministic search |
 | Analogue | `test_analogue.py` (3) | An unavailable outcome is excluded even for the nearest analogue; embargo; three ignorance cases; deterministic; no predictive keys |
 | Schemas and boundaries | `test_schemas_and_boundaries.py` (7) | Measurement-before-event refused; INTERPRETED facts refused; predictive fields refused; numeric AI enums refused; findings cannot cite interpretations; descriptive-only analogue result; 2022+ refused; GMI-3 types absent; no data-loader, network or AI imports |
 
-**Result on 2026-11-20:** 32 passed.
+**Result on 2026-11-20:** 32 passed at `9095404`. After the timestamp change (v1.1): **38 passed**.
 
 **Mutation check (in-memory, not committed).** Weakening the cross-session cache invalidation from `>=` to `>` is
 detected by the incremental-vs-full equivalence check.
@@ -58,7 +59,10 @@ detected by the incremental-vs-full equivalence check.
    They are now mapped to `LIVE_OBSERVATION`. FORWARD_INDEPENDENT is never assigned (it needs GR-32 anchoring).
 2. The repackaging check first used Jaccard similarity, which under-detects short drafts against long findings. It
    now uses the share of the draft's tokens found in a finding (threshold 0.5), set before any operational use.
-3. **Live-mode late-fact rule (refines WS-A §5.1).**
+3. **Superseded by v1.1 (`TIMESTAMP_SPEC.md`).** The rule below overwrote the source availability and is no longer in
+   force. The original text is kept for the record.
+
+   **Live-mode late-fact rule as first implemented (refined WS-A §5.1).**
    * A fact keeps its source availability if it arrives before the processed frontier, `now − lateness`.
    * Otherwise it is stamped at frontier + 1 ns. It is never back-dated.
    * This replaces the design text's `max(source rule, receipt time)`, which would have made the result depend on

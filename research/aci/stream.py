@@ -1,6 +1,6 @@
 """Derived-stream contract and the reference stream used to exercise the incremental invariant (GR-36 draft).
 
-A stream emits, at every evaluation time t (each distinct available_time), records computed from as_of(t) for the
+A stream emits, at every evaluation time t (each distinct effective_available_at), records computed from as_of(t) for the
 entities touched by the facts that became available at t. Two implementations must agree byte-for-byte:
 * apply()     : incremental, with carried state, cached per-session summaries and a cross-session EWMA cache that is
                 invalidated from the earliest changed session onward;
@@ -64,7 +64,7 @@ class SessionStatsStream:
         for f in facts:
             if f.series != "bar":
                 continue
-            s, et = f.key, str(f.event_time)
+            s, et = f.key, str(f.source_event_time)
             cur = state["bars"].setdefault(s, {}).get(et)
             if cur is None or f.vintage > cur[0]:
                 state["bars"][s][et] = [f.vintage, f.payload["close"], f.payload["high"], f.payload["low"]]
@@ -83,7 +83,7 @@ class SessionStatsStream:
         bars: dict = {}
         for f in view:
             if f.series == "bar":
-                bars.setdefault(f.key, {})[str(f.event_time)] = [f.vintage, f.payload["close"], f.payload["high"],
+                bars.setdefault(f.key, {})[str(f.source_event_time)] = [f.vintage, f.payload["close"], f.payload["high"],
                                                                 f.payload["low"]]
         affected = sorted({f.key for f in trigger if f.series == "bar"})
         summ = {s: session_summary(b) for s, b in bars.items()}

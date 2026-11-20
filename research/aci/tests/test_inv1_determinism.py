@@ -11,7 +11,7 @@ from fixtures import bars, end_time, revisions
 
 def run(tmp, facts):
     st = FactStore()
-    st.extend(sorted(facts, key=lambda f: (f.available_time, f.content_id())))
+    st.extend(sorted(facts, key=lambda f: (f.source_available_time, f.content_id())))
     c = Coordinator(st, SessionStatsStream(), tmp)
     c.advance(end_time(facts))
     return st, c
@@ -46,7 +46,7 @@ def test_equivalence_property_many_seeds(tmp_path):
         facts = bars(seed=seed, n_sessions=rng.randint(2, 7), n_bars=rng.randint(3, 15))
         facts += revisions(facts, seed=seed + 100, frac=rng.random() * 0.4)
         st = FactStore()
-        st.extend(sorted(facts, key=lambda f: (f.available_time, f.content_id())))
+        st.extend(sorted(facts, key=lambda f: (f.source_available_time, f.content_id())))
         st.extend(rng.sample(facts, k=min(5, len(facts))))                 # duplicates: no-ops
         c = Coordinator(st, SessionStatsStream(alpha=rng.choice([0.1, 0.2, 0.5])), tmp_path / f"s{seed}")
         for cut in sorted(rng.randint(T0, end_time(facts)) for _ in range(4)) + [end_time(facts)]:

@@ -11,7 +11,7 @@ from fixtures import DAY, T0, bars, end_time, revisions
 def test_crash_and_resume(tmp_path, point):
     facts = bars() + revisions(bars())
     st = FactStore()
-    st.extend(sorted(facts, key=lambda f: (f.available_time, f.content_id())))
+    st.extend(sorted(facts, key=lambda f: (f.source_available_time, f.content_id())))
     ref = Coordinator(st, SessionStatsStream(), tmp_path / "ref")
     ref.advance(end_time(facts))
     root = tmp_path / "crash"

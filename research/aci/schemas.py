@@ -1,6 +1,7 @@
 """ACI record schemas and contracts (WS-A §1–§4; consolidated review §6).
 
-Every record carries event_time / available_time (UTC ns) and an epistemic label. recorded_time is METADATA and is
+Every fact carries source_event_time / source_available_time / received_at / effective_available_at (UTC ns;
+TIMESTAMP_SPEC.md) and an epistemic label. recorded_time is METADATA and is
 never part of a content hash. GMI-3 record types (prediction, outcome, forecast evaluation, decision) are RESERVED:
 they are deliberately not defined here (owner AR-4).
 """
@@ -16,7 +17,8 @@ EVIDENCE_MODES = ("REPLAY", "LIVE_OBSERVATION", "FORWARD_INDEPENDENT")        # 
 IGNORANCE = ("UNAVAILABLE", "UNCALIBRATED", "NO_COMPARABLE_HISTORY", "NOT_ASSESSABLE", "INSUFFICIENT_EVIDENCE",
              "insufficient_data")                                                 # GR-35 (draft)
 FACT_KINDS = ("MEASUREMENT", "SCHEDULE", "STATUS")
-QUALITY = ("OK", "DEGRADED", "UNAVAILABLE", "RESTAMPED_LATE")
+QUALITY = ("OK", "DEGRADED", "UNAVAILABLE", "DELAYED_RECEIPT", "LATE_AFTER_FRONTIER")
+RECEIPT_BASIS = ("OBSERVED_RECEIPT", "ASSUMED_AT_SOURCE_AVAILABILITY")
 RESERVED_GMI3 = ("PredictionRecord", "OutcomeRecord", "ForecastEvaluationRecord", "DecisionRecord")
 FORBIDDEN_PREDICTIVE_KEYS = ("forecast", "prediction", "predicted", "p_up", "signal", "direction_call", "trade",
                              "buy", "sell", "expected_return")
@@ -33,38 +35,63 @@ def _need(cond, msg):
 
 @dataclass(frozen=True)
 class Fact:
-    """ObservationRecord (OBS). Identity = (source, series, key, event_time, vintage); a revision is a higher vintage."""
+    """ObservationRecord (OBS). Identity = (source, series, key, source_event_time, vintage).
+
+    Four times, kept distinct (ACI timestamp spec v1.1, `TIMESTAMP_SPEC.md`):
+    * source_event_time      what the datum describes (from the source; never changed);
+    * source_available_time  when the source's documented availability rule says it could first be known (never
+                             changed);
+    * received_at            when Aurum received it (set once at ingestion; None until then);
+    * effective_available_at the only time used for visibility, computed once at ingestion (§2 of the spec) and
+                             stored. It is never earlier than source_available_time or received_at.
+    A correction is a new vintage with revision_of = the content id of the version it corrects.
+    """
     source: str
     series: str
     key: str
-    event_time: int
-    available_time: int
+    source_event_time: int
+    source_available_time: int
     vintage: int
     kind: str
     payload: dict
     label: str = "OBSERVED"
     quality: str = "OK"
+    received_at: int | None = None
+    effective_available_at: int | None = None
+    receipt_basis: str | None = None   # OBSERVED_RECEIPT | ASSUMED_AT_SOURCE_AVAILABILITY (replay of held data)
+    revision_of: str | None = None
 
     def identity(self) -> tuple:
-        return (self.source, self.series, self.key, self.event_time, self.vintage)
+        return (self.source, self.series, self.key, self.source_event_time, self.vintage)
 
     def base_identity(self) -> tuple:
-        return (self.source, self.series, self.key, self.event_time)
+        return (self.source, self.series, self.key, self.source_event_time)
 
     def content_id(self) -> str:
-        """Hash of the delivered content. Excludes available_time and quality (receipt-dependent)."""
-        return chash(dict(source=self.source, series=self.series, key=self.key, event_time=self.event_time,
-                          vintage=self.vintage, kind=self.kind, payload=self.payload, label=self.label))
+        """Hash of the delivered content. Excludes received_at, effective_available_at, receipt_basis and quality,
+        which describe delivery, not content."""
+        return chash(dict(source=self.source, series=self.series, key=self.key, source_event_time=self.source_event_time,
+                          source_available_time=self.source_available_time, vintage=self.vintage, kind=self.kind,
+                          payload=self.payload, label=self.label, revision_of=self.revision_of))
 
     def validate(self) -> "Fact":
-        for t in (self.event_time, self.available_time, self.vintage):
+        for t in (self.source_event_time, self.source_available_time, self.vintage):
             _need(isinstance(t, int) and not isinstance(t, bool), "times and vintage must be integers")
         _need(self.kind in FACT_KINDS, f"unknown fact kind {self.kind}")
         _need(self.label in LABELS and self.label != "INTERPRETED", "a Fact cannot be INTERPRETED (GR-34)")
         _need(self.quality in QUALITY, f"unknown quality {self.quality}")
         if self.kind == "MEASUREMENT":
-            _need(self.available_time >= self.event_time, "a measurement cannot be available before it happened")
+            _need(self.source_available_time >= self.source_event_time,
+                  "a measurement cannot be available before it happened")
         _need(isinstance(self.payload, dict), "payload must be a dict")
+        _need((self.received_at is None) == (self.effective_available_at is None),
+              "received_at and effective_available_at are set together, at ingestion")
+        if self.effective_available_at is not None:
+            _need(self.effective_available_at >= self.received_at, "effective availability before receipt (backdating)")
+            _need(self.effective_available_at >= self.source_available_time,
+                  "effective availability before source availability (backdating)")
+            _need(self.receipt_basis in RECEIPT_BASIS, "receipt_basis required once ingested")
+        _need(self.vintage == 1 or self.revision_of is not None, "a correction (vintage > 1) must cite revision_of")
         return self
 
     def to_json(self) -> dict:

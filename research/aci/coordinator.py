@@ -1,6 +1,6 @@
 """Incremental watermark coordinator (Lifecycle & Operations Plane; WS-A §2, §5).
 
-advance(to_T) processes every fact with watermark < available_time <= to_T - lateness, in (available_time, content id)
+advance(to_T) processes every fact with watermark < effective_available_at <= to_T - lateness, in (effective_available_at, content id)
 order, and commits atomically:
   1. records segment (temp file, fsync, rename);
   2. state checkpoint (temp file, fsync, rename);

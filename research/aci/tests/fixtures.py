@@ -31,9 +31,10 @@ def revisions(facts, seed=2, frac=0.2, lag_ns=30 * MIN):
         if rng.random() < frac:
             p = dict(f.payload, close=round(f.payload["close"] + rng.gauss(0, 0.5), 4))
             p["high"], p["low"] = max(p["high"], p["close"]), min(p["low"], p["close"])
-            out.append(Fact(f.source, f.series, f.key, f.event_time, f.available_time + lag_ns, 2, f.kind, p))
+            out.append(Fact(f.source, f.series, f.key, f.source_event_time, f.source_available_time + lag_ns, 2, f.kind, p,
+                            revision_of=f.content_id()))
     return out
 
 
 def end_time(facts):
-    return max(f.available_time for f in facts) + MIN
+    return max(f.source_available_time for f in facts) + MIN

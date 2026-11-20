@@ -10,7 +10,7 @@ from fixtures import T0, bars, end_time, revisions
 def test_restarts_at_random_cuts(tmp_path):
     facts = bars(n_sessions=8) + revisions(bars(n_sessions=8))
     st = FactStore()
-    st.extend(sorted(facts, key=lambda f: (f.available_time, f.content_id())))
+    st.extend(sorted(facts, key=lambda f: (f.source_available_time, f.content_id())))
     ref = Coordinator(st, SessionStatsStream(), tmp_path / "ref")
     ref.advance(end_time(facts))
     rng = random.Random(7)
