@@ -1,0 +1,18 @@
+{
+ "content_hash": "2d5aa81627861885723656edff004367bc9a2e68ae10e3248dcd72978ffb5a31",
+ "counts": {
+  "findings_map": 113,
+  "knowledge_base": 9,
+  "registry": 118
+ },
+ "evidence_mode": "REPLAY",
+ "label": "METADATA",
+ "n_findings": 240,
+ "n_negative_first": 165,
+ "pinned_commit": "b78eb273887811b691062f6c26a59e6d7d7a18b2",
+ "source_blob_hashes": {
+  "research/market_intelligence/knowledge_base": "1302f5852f016e2702a26e7afe29b499bdc12eb9",
+  "research/mbil/FINDINGS_MAP.csv": "4afa9448c2829699319d799b71f98d6bd16b771b",
+  "research/two_model/EXPERIMENT_REGISTRY.csv": "27f601dfaa295845e54670d49f8d7dd1bcd5c7e0"
+ }
+}
