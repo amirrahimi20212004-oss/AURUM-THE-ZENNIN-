@@ -1,0 +1,11 @@
+{
+ "request": "f1f2_stage_a",
+ "schema": "mbp-1",
+ "max_usd": 6.2,
+ "manifest_sha256": "2ab461fb9e2fdded0a12270068df8b55acb5d9803005a483eff539016802a2a2",
+ "fresh_requote_usd": 5.9,
+ "approved_utc": "2026-11-09T04:34:31Z",
+ "freeze_commit": "74d4f35",
+ "credit_and_limit_confirmed_by_owner": true,
+ "statement": "Owner approved F1/F2 Stage A measurement pilot only, 20-session manifest, hard cap $6.20 promotional credit; owner confirmed portal shows >= $6.20 unexpired credit and monthly limit >= usage + $6.20. No further sessions; no VAL/holdout; no primary statistics or P&L."
+}

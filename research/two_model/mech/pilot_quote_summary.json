@@ -1,0 +1,31 @@
+{
+ "stage_A_20": {
+  "mbp-1_usd": 6.5316,
+  "trades_usd": 5.0778,
+  "bbo-1s_usd": 0.6337,
+  "sessions": 20,
+  "mbp-1_gb": 3.896
+ },
+ "stage_B_40": {
+  "mbp-1_usd": 12.6907,
+  "trades_usd": 9.7395,
+  "bbo-1s_usd": 1.2666,
+  "sessions": 40,
+  "mbp-1_gb": 7.57
+ },
+ "max_60": {
+  "mbp-1_usd": 20.3301,
+  "trades_usd": 15.4186,
+  "bbo-1s_usd": 1.9052,
+  "sessions": 60,
+  "mbp-1_gb": 12.127
+ },
+ "mbp-1_usd_per_session_by_year": {
+  "2017": 0.1693,
+  "2018": 0.2448,
+  "2019": 0.4035,
+  "2020": 0.3785,
+  "2021": 0.498
+ },
+ "unit_prices_note": "official get_cost per session window; billed on bytes actually sent"
+}

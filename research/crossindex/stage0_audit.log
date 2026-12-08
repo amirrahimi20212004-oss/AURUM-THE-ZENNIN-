@@ -1,0 +1,59 @@
+{
+ "window": {
+  "nq_first": "2017-04-02 22:00:00+00:00",
+  "nq_last": "2021-12-31 21:59:00+00:00",
+  "es_first": "2017-04-02 22:00:00+00:00",
+  "es_last": "2021-12-31 21:59:00+00:00"
+ },
+ "counts": {
+  "valid_rth_hours": 8073,
+  "psp_rth": 1124,
+  "psp_rate_rth": 0.13922953053387835,
+  "doji_any_rate_rth": 0.026508113464635205,
+  "smt_rth": 2179,
+  "smt_rate_rth": 0.2710873351579995,
+  "smt_low_rth": 1156,
+  "smt_high_rth": 1331,
+  "smt_two_sided_rth": 308,
+  "outside_ambiguous_rth": 39,
+  "eq_low_rate_rth": 0.02761881064941528,
+  "eq_high_rate_rth": 0.03682508086588704,
+  "combined_rth": 364,
+  "combined_aligned_rth": 316,
+  "combined_misaligned_rth": 48,
+  "primary_eligible": 268,
+  "primary_usable": 267,
+  "primary_by_year": {
+   "2017": 55,
+   "2018": 36,
+   "2019": 36,
+   "2020": 63,
+   "2021": 77
+  },
+  "primary_by_hour": {
+   "9": 86,
+   "10": 55,
+   "11": 49,
+   "12": 50,
+   "13": 27
+  },
+  "primary_strong_share_ES": 0.4307116104868914,
+  "psp_all_sessions": 3024,
+  "combined_aligned_all_sessions": 817,
+  "psp_and_smt_same_hour_rth": 477,
+  "share_psp_followed_by_smt_rth": 0.3684210526315789
+ },
+ "clustering": {
+  "events": 267,
+  "event_days": 229,
+  "mean_events_per_event_day": 1.165938864628821,
+  "events_per_day_distribution": {
+   "1": 193,
+   "2": 34,
+   "3": 2
+  },
+  "share_next_event_within_1h": 0.06741573033707865,
+  "share_next_event_within_2h": 0.09737827715355805,
+  "share_overlapping_outcome_windows": 0.0
+ }
+}

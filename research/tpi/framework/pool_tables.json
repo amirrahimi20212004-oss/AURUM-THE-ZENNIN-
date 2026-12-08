@@ -1,0 +1,95 @@
+{
+ "trap_rows_by_type_segment_per_session": {
+  "ACCEPTANCE|2010-2016": 0.535,
+  "ACCEPTANCE|2017-2021": 0.51,
+  "FAILED_ACCEPTANCE|2010-2016": 2.621,
+  "FAILED_ACCEPTANCE|2017-2021": 2.656,
+  "FAILED_BREAKOUT|2010-2016": 10.527,
+  "FAILED_BREAKOUT|2017-2021": 10.753,
+  "RAPID_REJECTION|2010-2016": 10.716,
+  "RAPID_REJECTION|2017-2021": 12.111,
+  "RECLAIM|2010-2016": 1.659,
+  "RECLAIM|2017-2021": 1.712
+ },
+ "displacement_rejection_share": 0.6735016465422613,
+ "fixed_level_failures": {
+  "all": 18129,
+  "primary": 17756,
+  "primary_no_overlap": 5367,
+  "by_type_level": {
+   "FAILED_ACCEPTANCE|ON": 957,
+   "FAILED_ACCEPTANCE|OR30": 1195,
+   "FAILED_ACCEPTANCE|PD": 588,
+   "FAILED_ACCEPTANCE|VA": 593,
+   "FAILED_BREAKOUT|ON": 4262,
+   "FAILED_BREAKOUT|OR30": 4847,
+   "FAILED_BREAKOUT|PD": 2564,
+   "FAILED_BREAKOUT|VA": 2750
+  },
+  "by_segment": {
+   "2010-2016": 10310,
+   "2017-2021": 7446
+  }
+ },
+ "fixed_level_failures_covered_5min_pre_post": {
+  "total": 238,
+  "by_source": {
+   "STAGE_A": 129,
+   "E1_STAGE1": 90,
+   "E1_PILOT": 19
+  },
+  "by_exposure": {
+   "STAGE_A_OFI_UNBLINDED": 129,
+   "E1_OUTCOME_EXPOSED_WINDOW": 88,
+   "E1_PILOT_FEATURES_EXPOSED": 18,
+   "E1_SIGNAL_OUTCOME_EXPOSED": 3
+  },
+  "not_e1_signal": 235,
+  "by_type_level": {
+   "FAILED_ACCEPTANCE|ON": 9,
+   "FAILED_ACCEPTANCE|OR30": 13,
+   "FAILED_ACCEPTANCE|PD": 9,
+   "FAILED_ACCEPTANCE|VA": 16,
+   "FAILED_BREAKOUT|ON": 55,
+   "FAILED_BREAKOUT|OR30": 56,
+   "FAILED_BREAKOUT|PD": 41,
+   "FAILED_BREAKOUT|VA": 39
+  },
+  "sessions": 73
+ },
+ "trap_rows_by_year_per_session": {
+  "2010": 22.48,
+  "2011": 26.4,
+  "2012": 24.73,
+  "2013": 24.96,
+  "2014": 30.56,
+  "2015": 27.07,
+  "2016": 24.48,
+  "2017": 29.31,
+  "2018": 29.26,
+  "2019": 23.47,
+  "2020": 29.93,
+  "2021": 27.29
+ },
+ "sweep_share_of_failed_breakouts": 0.26272156509070727,
+ "coincident_cluster_level_pairs_top": {
+  "OR30+SESSION": 3826,
+  "SESSION+SWING": 3557,
+  "SWING+SWING": 259,
+  "ON+OR30": 242,
+  "ON+SWING": 188,
+  "OR30+SWING": 151,
+  "PD+VA": 143,
+  "SWING+VA": 123,
+  "ON+VA": 120,
+  "ON+SESSION": 115
+ },
+ "u30_median_by_segment": {
+  "2010-2016": 8.0,
+  "2017-2021": 23.75
+ },
+ "u1_median_by_segment": {
+  "2010-2016": 1.25,
+  "2017-2021": 4.25
+ }
+}

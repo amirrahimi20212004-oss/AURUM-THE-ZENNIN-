@@ -1,0 +1,33 @@
+{
+ "created_utc": "2026-11-19T07:21:38+00:00",
+ "version": "gmi1-d1-code-1",
+ "statement": "GMI-1 D1 synthetic-foundation code frozen before the single SYN-1..SYN-10 run. Unit tests (hand-constructed / smoke seed 99) passed; no gate statistic computed before this record.",
+ "prereg_freeze_record": {
+  "path": "research/mbil/FREEZE_RECORD_SUI1_PREREG_v1_1.json",
+  "sha256": "3959850dc192441b82879b9d25f74eaa2122136fcb1c8424893804986497c0a6"
+ },
+ "code": {
+  "research/mbil/sui1/__init__.py": "154b138f9aa631129c436808f2a2d0ba3f8ce8e6a358d390241c3e4ea6f15888",
+  "research/mbil/sui1/availability.py": "5f5da5ce1ff8a3210ee8859b274cae6446f5773a31a4a55d92fc904599d1d762",
+  "research/mbil/sui1/bars30.py": "e0bdf47ff72e34e817a06e8df1d3505853759b63026957d13fdd065300eb066e",
+  "research/mbil/sui1/engine.py": "1dd7f750a14d7361a4f0c559582fdfa54f27de36419c9d764e340f43da540d09",
+  "research/mbil/sui1/gates.py": "adef19632a02f3fd58c13bb82af45e7a924fd827ee8dfa8d09499eabfcb9b535",
+  "research/mbil/sui1/guards.py": "3dfa20e266883f97f4ca2f546f051c49a59862db47913917a63c168354f7fc01",
+  "research/mbil/sui1/retro.py": "263c31f153168047cc0691f1fcc9b9a5a338c4c56498446024f8dc12b37494ce",
+  "research/mbil/sui1/run_d1.py": "f3bd0148ed829be53755b6373022db8040944d0010392e25d2398def9ad7e251",
+  "research/mbil/sui1/sessions.py": "322cf6c0689d809ea066995060cf00fd4d7f437d2d9500be173491ba5d8fcca5",
+  "research/mbil/sui1/state.py": "90791f6d1dcd6ee847bec41a609dbc4074197ed48ba2c6e6d5959b4aedc0e3be",
+  "research/mbil/sui1/synth.py": "16cae368d102117909de9aca1e1894de55cc90bc1212dbcb3fa0197851439e86",
+  "research/mbil/sui1/tests/conftest.py": "1b0a016de62c62a8ad0905c1f441d034903cd37013183541b1d700e96a3fe0ad",
+  "research/mbil/sui1/tests/test_engine_synth.py": "dab1333411ce4b399057f2683e4238aa58dba7fce9ea9e41bc6a7696750f6ad9",
+  "research/mbil/sui1/tests/test_guards_sessions_availability.py": "71b7b9c54fa08984eb9ef8d24d8c17c37c41c30e264e8d679da22520d3222352",
+  "research/mbil/sui1/tests/test_state_transitions.py": "a4a681909e5f6aa9300e704026cd70ea52f42f249a78e44c22aba89b2ffc9668",
+  "research/mbil/sui1/transitions.py": "882359c23bed5f2c3ae961087d8fbc9f206ab62b13d21ff1829be1ddf53eca93"
+ },
+ "unit_test_log": {
+  "path": "research/mbil/sui1/tests_pre_run.log",
+  "sha256": "a0153db5b646886a47b8dba0af199a2f324a198ede64839fcba5a608fbd58887"
+ },
+ "gate_seed": 20261119,
+ "smoke_seed_scenario_index": 99
+}

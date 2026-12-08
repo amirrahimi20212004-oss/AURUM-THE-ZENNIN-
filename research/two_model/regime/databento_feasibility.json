@@ -1,0 +1,25 @@
+{
+ "dev_sessions": 992,
+ "dev_rth_minutes": 386880,
+ "held_mbp1_minutes_in_dev": 8032.0,
+ "held_share_of_dev_rth": 0.0208,
+ "sessions_with_any_held_mbp1": 152,
+ "held_minutes_in_opening_30min": 1753.0,
+ "note": "held windows are event-selected (BV2-VA value-area touches), not a random sample of market time",
+ "mbp1_opening30_official_sample": {
+  "sessions_quoted": 60,
+  "mean_cost_by_year": {
+   "2017": 0.0335,
+   "2018": 0.0459,
+   "2019": 0.0498,
+   "2020": 0.0535,
+   "2021": 0.0805
+  },
+  "estimate_all_dev_sessions_usd": 53.5,
+  "estimate_300_stratified_sessions_usd": 16.18
+ },
+ "bbo-1m_dev_full_official_usd": 2.25,
+ "statistics_dev_full_official_usd": 0.093,
+ "ohlcv-1d_dev_full_official_usd": 0.0147,
+ "ohlcv1m_VAL_official_usd": 2.563
+}

@@ -1,0 +1,25 @@
+{
+ "created_utc": "2026-11-16T02:55:52+00:00",
+ "version": "1.0",
+ "statement": "H-XI-1 Stage 0 complete; spec frozen before any forward return. Stage 1 requires owner approval.",
+ "data_files": {
+  "/home/user/aurum_data/raw/NQ_1m_2017_2021.parquet": "08e76d517b3e76d8b600e863111e22c98911d7c7dfda5a43e9725f75c6ac221d",
+  "/home/user/aurum_data/raw/ES_SP500_1m_2017_2021.parquet": "6ae690fa241db92f42358ff1fedc2ca0dcbb252f5337941c8c73ddf36e155151",
+  "/home/user/aurum_data/databento/ohlcv-1m/NQ_c0_ohlcv1m_DEV_20170402_20220101.dbn.zst": "ee2435eacf66b90a765d4c0200ce65b97a15a75b737eb3e7d2151e1eedfcf8c3"
+ },
+ "files": {
+  "research/crossindex/PSP_SMT_DESIGN_AUDIT.md": "410034d4573573be28cfc4d7b25c5e989044b634e78b8a14c109cdfb271c2ab1",
+  "research/crossindex/STAGE0_DESIGN_CORRECTIONS.md": "ebe924b06c9494eb9c9aea5749624c691479836e04c0729b0621e65ed174adc6",
+  "research/crossindex/XI_STAGE1_SPEC.md": "b75f0eea79d753d5e046785892764bebb57f2231a2b6cf4458d2adcf48aee11c",
+  "research/crossindex/xi_events.py": "3a9b8d8abcbd79ed6ef469d55ac07cbe87dd7744fa334f1a65662177b2fd78a1",
+  "research/crossindex/stage0_audit.py": "65fe2defce36666b50b2d1db08d234efacd6ad5bd48317722fc78307acdb5f8c",
+  "research/crossindex/roll_minute_check.py": "f89d55723ec566893ba5fdb4c6f35b945c55e1763ab258d91d6e42c59d13ebf5",
+  "research/crossindex/stage0_supplement.py": "a5189e894e84a89ebe6707fb7c7b5deb11d60f492b0cdab2a9c656d9c45551f2",
+  "research/crossindex/stage0_audit.json": "d444dcbb3ccc877722d510632dcee61197bb46fa1fa5899a2de87134f7e55c9d",
+  "research/crossindex/stage0_supplement.json": "ab6c6da884c743e008da725d149c4da39081bfa61aef0fdc67e5a66f053277bd",
+  "research/crossindex/roll_minute_check.json": "91c0f1b22e1407202ad1d7111417c490aea5ca11ed95ea035430cb42f42a7bdf",
+  "research/crossindex/stage0_events.parquet": "4e7d2f03238a22f1a2d72ce455e16155ae5879159e08f873eed1048e7be55619",
+  "research/crossindex/tests/test_xi_events.py": "64290d9370c88528d419f2688129edf13cf52a271daf8d08884b9956a463d61a",
+  "research/crossindex/xi_tests.log": "9f09da149a8296cd4b1ed129384929d3f78890741b52ab7cf7e2aa418d346856"
+ }
+}

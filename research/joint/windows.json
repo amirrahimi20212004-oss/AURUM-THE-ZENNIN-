@@ -1,0 +1,42 @@
+{
+ "calendar_sessions": 1656,
+ "by_year": {
+  "2010": 146,
+  "2011": 252,
+  "2012": 250,
+  "2013": 252,
+  "2014": 252,
+  "2015": 252,
+  "2016": 252
+ },
+ "roll_window_sessions": 216,
+ "degraded_sessions": 7,
+ "MMF_v1_0_as_written": {
+  "first_oos_session": "2013-11-14",
+  "oos_sessions": 680,
+  "note": "v1.0 stated 'about mid-2012, about 1,000 sessions': an error, corrected by Amendment 1"
+ },
+ "MMF": {
+  "eligible_sessions": 1436,
+  "feature_burn_in_sessions": 126,
+  "model_min_train_sessions": 378,
+  "first_feature_session": "2011-01-07",
+  "first_oos_session": "2012-09-27",
+  "last_oos_session": "2016-12-30",
+  "oos_sessions": 932,
+  "oos_by_year": {
+   "2012": 56,
+   "2013": 220,
+   "2014": 216,
+   "2015": 220,
+   "2016": 220
+  },
+  "note": "early-close sessions (< 380 RTH bars, about 3-4 per year) and sessions whose prior session is on another contract are removed after download by the frozen rules; expect about 20-30 fewer"
+ },
+ "MR2": {
+  "calendar_decision_day_candidates": 1649,
+  "min_train_rows": 378,
+  "approx_scored_days": 1271,
+  "note": "early closes, Monday holidays, thin 14:00 bars and gaps > 4 days are removed by M-R2's frozen rules"
+ }
+}

@@ -1,0 +1,518 @@
+{
+ "spec": "OIMSI_E0_SPEC.md v1.0",
+ "label": "EXPLORATORY / DESCRIPTIVE",
+ "n_input": 107,
+ "n_used": 107,
+ "excluded": [],
+ "imputed_minutes_total": 0,
+ "variants": {
+  "V1_straddle": {
+   "variance_ratio_RV_over_v": {
+    "median": 0.7503,
+    "mean": 0.8221
+   },
+   "k=1.0": {
+    "n": 107,
+    "terminal_containment": {
+     "p": 0.7383,
+     "ci95": [
+      0.6478,
+      0.8123
+     ],
+     "gaussian": 0.6827
+    },
+    "never_touch_containment": {
+     "p": 0.5327,
+     "ci95": [
+      0.4387,
+      0.6245
+     ],
+     "gaussian": 0.3708
+    },
+    "touch_upper": 0.215,
+    "touch_lower": 0.2523,
+    "touch_either": {
+     "p": 0.4673,
+     "ci95": [
+      0.3755,
+      0.5613
+     ]
+    },
+    "touch_both": 0.0,
+    "terminal_inside_given_touch": {
+     "n": 50,
+     "p": 0.44
+    },
+    "overshoot_s_units": {
+     "n": 50,
+     "median": 0.3765,
+     "p90": 1.1373,
+     "max": 2.2536
+    },
+    "first_touch_minutes_after_1001_median": 194.0
+   },
+   "k=1.645": {
+    "n": 107,
+    "terminal_containment": {
+     "p": 0.8972,
+     "ci95": [
+      0.8252,
+      0.9416
+     ],
+     "gaussian": 0.9
+    },
+    "never_touch_containment": {
+     "p": 0.8505,
+     "ci95": [
+      0.7708,
+      0.9058
+     ],
+     "gaussian": 0.8001
+    },
+    "touch_upper": 0.0467,
+    "touch_lower": 0.1028,
+    "touch_either": {
+     "p": 0.1495,
+     "ci95": [
+      0.0942,
+      0.2292
+     ]
+    },
+    "touch_both": 0.0,
+    "terminal_inside_given_touch": {
+     "n": 16,
+     "p": 0.3125
+    },
+    "overshoot_s_units": {
+     "n": 16,
+     "median": 0.4429,
+     "p90": 1.1335,
+     "max": 1.6086
+    },
+    "first_touch_minutes_after_1001_median": 200.0
+   },
+   "k=1.96": {
+    "n": 107,
+    "terminal_containment": {
+     "p": 0.9439,
+     "ci95": [
+      0.883,
+      0.974
+     ],
+     "gaussian": 0.95
+    },
+    "never_touch_containment": {
+     "p": 0.9065,
+     "ci95": [
+      0.8365,
+      0.9484
+     ],
+     "gaussian": 0.9
+    },
+    "touch_upper": 0.0187,
+    "touch_lower": 0.0748,
+    "touch_either": {
+     "p": 0.0935,
+     "ci95": [
+      0.0516,
+      0.1635
+     ]
+    },
+    "touch_both": 0.0,
+    "terminal_inside_given_touch": {
+     "n": 10,
+     "p": 0.4
+    },
+    "overshoot_s_units": {
+     "n": 10,
+     "median": 0.2089,
+     "p90": 1.058,
+     "max": 1.2936
+    },
+    "first_touch_minutes_after_1001_median": 217.0
+   }
+  },
+  "V2_model_free": {
+   "variance_ratio_RV_over_v": {
+    "median": 0.8538,
+    "mean": 0.9451
+   },
+   "k=1.0": {
+    "n": 107,
+    "terminal_containment": {
+     "p": 0.7009,
+     "ci95": [
+      0.6084,
+      0.7795
+     ],
+     "gaussian": 0.6827
+    },
+    "never_touch_containment": {
+     "p": 0.4953,
+     "ci95": [
+      0.4024,
+      0.5886
+     ],
+     "gaussian": 0.3708
+    },
+    "touch_upper": 0.2336,
+    "touch_lower": 0.2804,
+    "touch_either": {
+     "p": 0.5047,
+     "ci95": [
+      0.4114,
+      0.5976
+     ]
+    },
+    "touch_both": 0.0093,
+    "terminal_inside_given_touch": {
+     "n": 54,
+     "p": 0.4074
+    },
+    "overshoot_s_units": {
+     "n": 55,
+     "median": 0.4028,
+     "p90": 1.3187,
+     "max": 2.3355
+    },
+    "first_touch_minutes_after_1001_median": 124.0
+   },
+   "k=1.645": {
+    "n": 107,
+    "terminal_containment": {
+     "p": 0.8598,
+     "ci95": [
+      0.7815,
+      0.9132
+     ],
+     "gaussian": 0.9
+    },
+    "never_touch_containment": {
+     "p": 0.785,
+     "ci95": [
+      0.6981,
+      0.8523
+     ],
+     "gaussian": 0.8001
+    },
+    "touch_upper": 0.0748,
+    "touch_lower": 0.1402,
+    "touch_either": {
+     "p": 0.215,
+     "ci95": [
+      0.1477,
+      0.3019
+     ]
+    },
+    "touch_both": 0.0,
+    "terminal_inside_given_touch": {
+     "n": 23,
+     "p": 0.3478
+    },
+    "overshoot_s_units": {
+     "n": 23,
+     "median": 0.3588,
+     "p90": 1.0018,
+     "max": 1.6905
+    },
+    "first_touch_minutes_after_1001_median": 206.0
+   },
+   "k=1.96": {
+    "n": 107,
+    "terminal_containment": {
+     "p": 0.9159,
+     "ci95": [
+      0.8478,
+      0.9551
+     ],
+     "gaussian": 0.95
+    },
+    "never_touch_containment": {
+     "p": 0.8692,
+     "ci95": [
+      0.7923,
+      0.9204
+     ],
+     "gaussian": 0.9
+    },
+    "touch_upper": 0.0374,
+    "touch_lower": 0.0935,
+    "touch_either": {
+     "p": 0.1308,
+     "ci95": [
+      0.0796,
+      0.2077
+     ]
+    },
+    "touch_both": 0.0,
+    "terminal_inside_given_touch": {
+     "n": 14,
+     "p": 0.3571
+    },
+    "overshoot_s_units": {
+     "n": 14,
+     "median": 0.2808,
+     "p90": 0.9324,
+     "max": 1.3755
+    },
+    "first_touch_minutes_after_1001_median": 232.5
+   }
+  },
+  "V3_MMF_M4": {
+   "variance_ratio_RV_over_v": {
+    "median": 0.8176,
+    "mean": 0.9308
+   },
+   "k=1.0": {
+    "n": 107,
+    "terminal_containment": {
+     "p": 0.729,
+     "ci95": [
+      0.6379,
+      0.8042
+     ],
+     "gaussian": 0.6827
+    },
+    "never_touch_containment": {
+     "p": 0.4953,
+     "ci95": [
+      0.4024,
+      0.5886
+     ],
+     "gaussian": 0.3708
+    },
+    "touch_upper": 0.215,
+    "touch_lower": 0.2897,
+    "touch_either": {
+     "p": 0.5047,
+     "ci95": [
+      0.4114,
+      0.5976
+     ]
+    },
+    "touch_both": 0.0,
+    "terminal_inside_given_touch": {
+     "n": 54,
+     "p": 0.463
+    },
+    "overshoot_s_units": {
+     "n": 54,
+     "median": 0.4353,
+     "p90": 1.6256,
+     "max": 2.7541
+    },
+    "first_touch_minutes_after_1001_median": 128.0
+   },
+   "k=1.645": {
+    "n": 107,
+    "terminal_containment": {
+     "p": 0.8692,
+     "ci95": [
+      0.7923,
+      0.9204
+     ],
+     "gaussian": 0.9
+    },
+    "never_touch_containment": {
+     "p": 0.8224,
+     "ci95": [
+      0.7392,
+      0.8833
+     ],
+     "gaussian": 0.8001
+    },
+    "touch_upper": 0.0467,
+    "touch_lower": 0.1308,
+    "touch_either": {
+     "p": 0.1776,
+     "ci95": [
+      0.1167,
+      0.2608
+     ]
+    },
+    "touch_both": 0.0,
+    "terminal_inside_given_touch": {
+     "n": 19,
+     "p": 0.2632
+    },
+    "overshoot_s_units": {
+     "n": 19,
+     "median": 0.5473,
+     "p90": 1.2305,
+     "max": 2.1091
+    },
+    "first_touch_minutes_after_1001_median": 209.0
+   },
+   "k=1.96": {
+    "n": 107,
+    "terminal_containment": {
+     "p": 0.9159,
+     "ci95": [
+      0.8478,
+      0.9551
+     ],
+     "gaussian": 0.95
+    },
+    "never_touch_containment": {
+     "p": 0.8879,
+     "ci95": [
+      0.8141,
+      0.9347
+     ],
+     "gaussian": 0.9
+    },
+    "touch_upper": 0.028,
+    "touch_lower": 0.0841,
+    "touch_either": {
+     "p": 0.1121,
+     "ci95": [
+      0.0653,
+      0.1859
+     ]
+    },
+    "touch_both": 0.0,
+    "terminal_inside_given_touch": {
+     "n": 12,
+     "p": 0.25
+    },
+    "overshoot_s_units": {
+     "n": 12,
+     "median": 0.5855,
+     "p90": 1.1759,
+     "max": 1.7941
+    },
+    "first_touch_minutes_after_1001_median": 183.0
+   }
+  },
+  "V4_MMF_M2": {
+   "variance_ratio_RV_over_v": {
+    "median": 0.7687,
+    "mean": 1.0024
+   },
+   "k=1.0": {
+    "n": 107,
+    "terminal_containment": {
+     "p": 0.6729,
+     "ci95": [
+      0.5794,
+      0.7545
+     ],
+     "gaussian": 0.6827
+    },
+    "never_touch_containment": {
+     "p": 0.486,
+     "ci95": [
+      0.3934,
+      0.5795
+     ],
+     "gaussian": 0.3708
+    },
+    "touch_upper": 0.2243,
+    "touch_lower": 0.3084,
+    "touch_either": {
+     "p": 0.514,
+     "ci95": [
+      0.4205,
+      0.6066
+     ]
+    },
+    "touch_both": 0.0187,
+    "terminal_inside_given_touch": {
+     "n": 55,
+     "p": 0.3636
+    },
+    "overshoot_s_units": {
+     "n": 57,
+     "median": 0.4813,
+     "p90": 1.6336,
+     "max": 4.3677
+    },
+    "first_touch_minutes_after_1001_median": 95.0
+   },
+   "k=1.645": {
+    "n": 107,
+    "terminal_containment": {
+     "p": 0.8692,
+     "ci95": [
+      0.7923,
+      0.9204
+     ],
+     "gaussian": 0.9
+    },
+    "never_touch_containment": {
+     "p": 0.8224,
+     "ci95": [
+      0.7392,
+      0.8833
+     ],
+     "gaussian": 0.8001
+    },
+    "touch_upper": 0.0561,
+    "touch_lower": 0.1215,
+    "touch_either": {
+     "p": 0.1776,
+     "ci95": [
+      0.1167,
+      0.2608
+     ]
+    },
+    "touch_both": 0.0,
+    "terminal_inside_given_touch": {
+     "n": 19,
+     "p": 0.2632
+    },
+    "overshoot_s_units": {
+     "n": 19,
+     "median": 0.4345,
+     "p90": 1.8897,
+     "max": 3.7227
+    },
+    "first_touch_minutes_after_1001_median": 129.0
+   },
+   "k=1.96": {
+    "n": 107,
+    "terminal_containment": {
+     "p": 0.9252,
+     "ci95": [
+      0.8594,
+      0.9616
+     ],
+     "gaussian": 0.95
+    },
+    "never_touch_containment": {
+     "p": 0.8972,
+     "ci95": [
+      0.8252,
+      0.9416
+     ],
+     "gaussian": 0.9
+    },
+    "touch_upper": 0.0187,
+    "touch_lower": 0.0841,
+    "touch_either": {
+     "p": 0.1028,
+     "ci95": [
+      0.0584,
+      0.1748
+     ]
+    },
+    "touch_both": 0.0,
+    "terminal_inside_given_touch": {
+     "n": 11,
+     "p": 0.2727
+    },
+    "overshoot_s_units": {
+     "n": 11,
+     "median": 0.7106,
+     "p90": 1.9218,
+     "max": 3.4077
+    },
+    "first_touch_minutes_after_1001_median": 194.0
+   }
+  }
+ },
+ "notes": [
+  "QQQ-implied scale applied to NQ front-future log returns (disclosed approximation)",
+  "No predictive, NQ/ES-value or trading claim; no reversal profitability; k predeclared"
+ ]
+}

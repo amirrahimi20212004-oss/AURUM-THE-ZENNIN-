@@ -1,0 +1,5 @@
+{
+ "approved_by": "owner",
+ "message": "AURUM \u2014 H-XI-1 STAGE 1 AUTHORIZATION (2026-11-16)",
+ "scope": "exactly one execution of run_xi_stage1.py on held free LSE NQ+ES 1m 2017-04..2021-12; $0; no protected data; no tuning; no other experiment"
+}

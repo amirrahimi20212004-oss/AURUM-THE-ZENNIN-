@@ -1,0 +1,16 @@
+{
+ "run_id": "SUI2-NULL-REPLICATE-RERUN-1",
+ "wrapper": {
+  "path": "research/mbil/sui2/rerun_null_replicates_v1.py",
+  "sha256": "23c5d6e6532797f2be6a1fde4969e283745b1d22ddd142e3fda689cfefc8e44d"
+ },
+ "frozen_inputs": {
+  "research/mbil/sui2/derive_sui2.py": "189f931047dccdc4eac89343871af37dd7bc65630746002dc0f6580fc6ce072e",
+  "research/mbil/sui2/out_derivations_v2/sui2_derivations.json": "958dc488ce4a49f8e1769dce78f61797dd228e1e5375c6504c431e53755541e4"
+ },
+ "outputs": {
+  "acceptance.json": "4e8af6024e39f57fbf6992441ef93f9bd3b97f67a9647f3400d59f21f6ef3fa6",
+  "null_replicates.json": "0481d6f11fa20cb13bcbb61ee57433b6fb514c0c676a2e8495e738d1b0efdb6e",
+  "review_figures.json": "ebbe8d617a8c9e7cd9c3c9dbff1d3a7fd47ad45ef565e3acbd24ed5bbd43249b"
+ }
+}

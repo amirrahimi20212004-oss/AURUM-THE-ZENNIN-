@@ -1,0 +1,12 @@
+{
+ "cost": 0.738944336772,
+ "records": 74571,
+ "bytes": 4175976,
+ "dataset": "GLBX.MDP3",
+ "schema": "ohlcv-1h",
+ "symbols": "NQ.FUT",
+ "stype_in": "parent",
+ "start": "2010-06-06",
+ "end": "2017-01-01 (exclusive)",
+ "quoted_at": "2026-11-11T15:47:26+00:00"
+}

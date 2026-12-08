@@ -1,0 +1,1226 @@
+{
+ "built_utc": "2026-11-11",
+ "spec": "research/academic/AURUM_STRATEGY_EXTRACTION_SPEC.md",
+ "families": {
+  "IM": "intraday momentum (last half hour)",
+  "TS": "time-series momentum / trend",
+  "TR": "technical trading rules",
+  "PA": "price-pattern recognition",
+  "FOMC": "pre-scheduled-announcement drift",
+  "ANN": "announcement-day premium",
+  "INF": "informed trading before announcements",
+  "MP": "monetary-policy expectations",
+  "ON": "overnight vs intraday returns",
+  "OD": "overnight drift at the European open",
+  "CAL": "calendar / payment-cycle effects",
+  "VM": "volatility management",
+  "VF": "realized-volatility forecasting",
+  "VRP": "variance risk premium",
+  "LIQ": "liquidity provision returns",
+  "OFI": "order-flow imbalance price impact",
+  "SL": "stop-loss rules"
+ },
+ "claims": [
+  {
+   "id": "H01",
+   "work": "W01",
+   "family": "IM",
+   "cls": "duplicate_or_previously_tested",
+   "claim": "The first half-hour return since the previous close predicts the last half-hour return (SPY 1993-2013).",
+   "fields": {
+    "signal": {
+     "kind": "STATED",
+     "quote": "the first half-hour return on the market since the previous day's market close predicts the last half-hour return",
+     "verified_in": "abstract:crossref:10.2139/ssrn.2440866"
+    },
+    "conditions": {
+     "kind": "STATED",
+     "quote": "stronger on more volatile days, on higher volume days, on recession days, and on major macroeconomic news release days",
+     "verified_in": "abstract:crossref:10.2139/ssrn.2440866"
+    },
+    "sample": {
+     "kind": "STATED",
+     "quote": "S&P 500 ETF from 1993–2013",
+     "verified_in": "abstract:crossref:10.2139/ssrn.2440866"
+    }
+   },
+   "aurum": "EX1 strategy S2 (same signal on 2017-2021 NQ: -1.75 pts/trade [-4.36, +0.89]; high-volatility conditional H1 +2.98, Holm p = 1.00). Linked, not rerun.",
+   "implemented": false
+  },
+  {
+   "id": "H02a",
+   "work": "W02",
+   "family": "IM",
+   "cls": "reproducible_with_documented_assumptions",
+   "claim": "The rest-of-day return (previous close to 30 minutes before the close) positively predicts the last-30-minute return.",
+   "fields": {
+    "signal": {
+     "kind": "STATED",
+     "quote": "The return during the last 30 minutes before the marketclose is positively predicted by the return during the rest of the day (from previous marketclose to the last 30 minutes)",
+     "verified_in": "abstract:crossref:10.2139/ssrn.3760365"
+    },
+    "markets": {
+     "kind": "STATED",
+     "quote": "intraday returns on over 60 futures on equities,bonds, commodities, and currencies between 1974 and 2020",
+     "verified_in": "abstract:crossref:10.2139/ssrn.3760365"
+    },
+    "close_time": {
+     "kind": "DERIVED",
+     "rule": "NQ's regular-session reference close is 16:00 ET (cash close; CME equity-index settlement window), so 'last 30 minutes' = 15:30-16:00"
+    },
+    "entry": {
+     "kind": "ASSUMED",
+     "why": "the abstract does not say how the prediction is traded",
+     "choice": "enter at 15:31 (close of the 15:30 bar, after the signal is known) in the sign of the signal, exit 16:00",
+     "alternative": "enter at 15:30 using the 15:29 close as signal (sensitivity)"
+    },
+    "sizing": {
+     "kind": "ASSUMED",
+     "why": "not stated in the abstract",
+     "choice": "one contract per day",
+     "alternative": "none (sign-only rule has no free size parameter)"
+    },
+    "previous_close": {
+     "kind": "ASSUMED",
+     "why": "paper's 'previous market close' for futures is not defined in the abstract",
+     "choice": "previous session 16:00 ET price",
+     "alternative": "previous 17:00 Globex close"
+    }
+   },
+   "aurum": "Same family as EX1 S2 (intraday momentum on 2017-2021 NQ). Not independent evidence.",
+   "implemented": true
+  },
+  {
+   "id": "H02b",
+   "work": "W02",
+   "family": "IM",
+   "cls": "requires_unavailable_data",
+   "claim": "Intraday momentum is linked to gamma hedging demand of option market makers and leveraged ETFs.",
+   "fields": {
+    "mechanism": {
+     "kind": "STATED",
+     "quote": "links marketintraday momentum to the gamma hedging demand from market participants such as marketmakers of options and leveraged ETFs",
+     "verified_in": "abstract:crossref:10.2139/ssrn.3760365"
+    }
+   },
+   "blocker": "needs options open interest / dealer gamma and leveraged-ETF flows (not held, not free)",
+   "implemented": false
+  },
+  {
+   "id": "H02c",
+   "work": "W02",
+   "family": "IM",
+   "cls": "insufficient_methodological_detail",
+   "claim": "The last-30-minute move reverts over the next days.",
+   "fields": {
+    "statement": {
+     "kind": "STATED",
+     "quote": "reverts over the next days",
+     "verified_in": "abstract:crossref:10.2139/ssrn.3760365"
+    },
+    "horizon": {
+     "kind": "MISSING",
+     "note": "number of days and measurement of the reversal not in the abstract"
+    }
+   },
+   "implemented": false
+  },
+  {
+   "id": "H03",
+   "work": "W03",
+   "family": "IM",
+   "cls": "requires_unavailable_data",
+   "claim": "Intraday momentum (first half hour -> last half hour) in RUB-USD; consistent with liquidity providers' overnight risk aversion.",
+   "fields": {
+    "sample": {
+     "kind": "STATED",
+     "quote": "Moscow Interbank Currency Exchange (MICEX) for the period 2005 to 2014",
+     "verified_in": "abstract:crossref:10.2139/ssrn.2694985"
+    }
+   },
+   "blocker": "RUB-USD MICEX tick data not held",
+   "implemented": false
+  },
+  {
+   "id": "H04",
+   "work": "W04",
+   "family": "TS",
+   "cls": "reproducible_with_documented_assumptions",
+   "claim": "A security's own past 12-month excess return predicts its future return (time-series momentum).",
+   "fields": {
+    "signal": {
+     "kind": "STATED",
+     "quote": "We find that the past 12-month excess return of each instrument is a positive predictor of its future return",
+     "verified_in": "W04_aqr_page.txt"
+    },
+    "persistence": {
+     "kind": "STATED",
+     "quote": "persists for about a year and then partially reverses over longer horizons",
+     "verified_in": "W04_aqr_page.txt"
+    },
+    "holding": {
+     "kind": "ASSUMED",
+     "why": "holding period per position not quoted from accessible text",
+     "choice": "one month, rebalanced monthly",
+     "alternative": "none run (monthly is the only horizon testable on 57 months)"
+    },
+    "sizing": {
+     "kind": "ASSUMED",
+     "why": "journal scales by ex-ante volatility; exact estimator not in accessible text",
+     "choice": "unit position (sign only); the volatility-scaled H05 covers scaling",
+     "alternative": "volatility-scaled (H05)"
+    }
+   },
+   "aurum": "No prior Aurum test of monthly NQ trend. Same family as H05.",
+   "implemented": true,
+   "note": "Single market and ~45 testable months: the test has almost no power; reported as descriptive."
+  },
+  {
+   "id": "H05",
+   "work": "W05",
+   "family": "TS",
+   "cls": "reproducible_with_documented_assumptions",
+   "claim": "Equal-weight blend of 1-, 3- and 12-month time-series momentum signals, scaled to 10% annualized ex-ante volatility, rebalanced monthly.",
+   "fields": {
+    "signal": {
+     "kind": "STATED",
+     "quote": "bination of 1-month, 3-month, and 12-month time-",
+     "verified_in": "W05_aqr_jpm2017.txt"
+    },
+    "rebalance": {
+     "kind": "STATED",
+     "quote": "The strategy is rebalanced each month",
+     "verified_in": "W05_aqr_jpm2017.txt"
+    },
+    "target_vol": {
+     "kind": "STATED",
+     "quote": "target of 10% annualized",
+     "verified_in": "W05_aqr_jpm2017.txt"
+    },
+    "universe": {
+     "kind": "STATED",
+     "quote": "67 markets across four major asset classes",
+     "verified_in": "W05_aqr_jpm2017.txt"
+    },
+    "vol_history": {
+     "kind": "STATED",
+     "quote": "requires three years of past data to estimate volatilities",
+     "verified_in": "W05_aqr_jpm2017.txt"
+    },
+    "vol_estimator": {
+     "kind": "ASSUMED",
+     "why": "estimator form (weighting, return frequency) not legible in the accessible text",
+     "choice": "standard deviation of the last 36 monthly returns, equally weighted",
+     "alternative": "none run (20 testable months)"
+    },
+    "signal_sign": {
+     "kind": "DERIVED",
+     "rule": "time-series momentum is long after a positive and short after a negative past return (W04 stated definition: past excess return is a positive predictor)"
+    },
+    "universe_nq": {
+     "kind": "ASSUMED",
+     "why": "paper diversifies across 67 markets; only NQ is held",
+     "choice": "NQ alone",
+     "alternative": "none"
+    }
+   },
+   "aurum": "No prior Aurum test. Single-market NQ version is a deviation (paper diversifies across 67 markets).",
+   "implemented": true,
+   "note": "After 36 months of volatility history only ~20 months remain: descriptive only."
+  },
+  {
+   "id": "H06",
+   "work": "W06",
+   "family": "TR",
+   "cls": "insufficient_methodological_detail",
+   "claim": "Moving-average and trading-range-break rules on the Dow 1897-1986 earn returns inconsistent with random walk, AR(1), GARCH-M and EGARCH nulls.",
+   "fields": {
+    "rules": {
+     "kind": "STATED",
+     "quote": "moving average and trading range break",
+     "verified_in": "abstract:crossref:10.1111/j.1540-6261.1992.tb04681.x"
+    },
+    "parameters": {
+     "kind": "MISSING",
+     "note": "rule lengths and bands are not in the accessible abstract; not taken from memory"
+    }
+   },
+   "implemented": false
+  },
+  {
+   "id": "H07",
+   "work": "W07",
+   "family": "PA",
+   "cls": "theoretical_or_not_a_trading_strategy",
+   "claim": "Kernel-regression detection of technical patterns; conditional return distributions after patterns differ from unconditional ones.",
+   "fields": {
+    "method": {
+     "kind": "STATED",
+     "quote": "nonparametric kernel regression",
+     "verified_in": "W07_nber_w7613.txt"
+    }
+   },
+   "aurum": "Related to SDZ and ONZ (price-structure zones; no incremental edge). Methodology only; no trading rule to test.",
+   "implemented": false
+  },
+  {
+   "id": "H08a",
+   "work": "W08",
+   "family": "FOMC",
+   "cls": "reproducible_with_documented_assumptions",
+   "claim": "U.S. equities rise in the 24 hours before scheduled FOMC announcements.",
+   "fields": {
+    "window": {
+     "kind": "STATED",
+     "quote": "24-hour period from 2 pm on the day before a scheduled FOMC announcement until 2 pm on the day of a scheduled FOMC announcement, or about fifteen minutes before the announcement",
+     "verified_in": "W08_nyfed_sr512.txt"
+    },
+    "size": {
+     "kind": "STATED",
+     "quote": "increased 49 basis points in the 24 hours before scheduled FOMC announcements",
+     "verified_in": "W08_nyfed_sr512.txt"
+    },
+    "sample": {
+     "kind": "STATED",
+     "quote": "From September 1994 to March 2011, FOMC statements were regularly released at, or a few minutes after, 2:15 pm",
+     "verified_in": "W08_nyfed_sr512.txt"
+    },
+    "window_2017": {
+     "kind": "ASSUMED",
+     "why": "statements moved to 14:00 ET in 2013; the paper's window ends ~15 minutes before release",
+     "choice": "13:45 -> 13:45 ET (15 minutes before the 14:00 release)",
+     "alternative": "14:00 -> 14:00 is not causal-safe; 13:30 -> 13:30 (sensitivity)"
+    },
+    "instrument": {
+     "kind": "ASSUMED",
+     "why": "paper uses SPX; NQ is a transfer",
+     "choice": "NQ front contract",
+     "alternative": "none (ES not held)"
+    }
+   },
+   "aurum": "No prior Aurum test of pre-FOMC drift. Post-publication period (2017-2021 after 2011 sample end) but Aurum DEV data: development evidence.",
+   "implemented": true
+  },
+  {
+   "id": "H08b",
+   "work": "W08",
+   "family": "FOMC",
+   "cls": "reproducible_with_documented_assumptions",
+   "claim": "No comparable pre-announcement drift before other major U.S. macro releases (control claim).",
+   "fields": {
+    "window": {
+     "kind": "ASSUMED",
+     "why": "paper's comparison window for other releases not quoted",
+     "choice": "08:15 -> 08:15 ET before 08:30 NFP and CPI",
+     "alternative": "none"
+    },
+    "statement": {
+     "kind": "STATED",
+     "quote": "none of the other macroeconomic releases feature statistically significant pre-announcement returns in the 1994-2011 sample",
+     "verified_in": "W08_nyfed_sr512.txt"
+    }
+   },
+   "implemented": true,
+   "note": "Control: expected null."
+  },
+  {
+   "id": "H09",
+   "work": "W09",
+   "family": "ANN",
+   "cls": "reproducible_with_documented_assumptions",
+   "claim": "Average stock-market excess returns are much higher on days of scheduled inflation, unemployment and interest-rate announcements.",
+   "fields": {
+    "mechanism": {
+     "kind": "STATED",
+     "quote": "Risk-averse investors who know that they will be exposed to higher risk should then demand, and in equilibrium receive, a higher expected excess return during those times",
+     "verified_in": "abstract:crossref:10.2139/ssrn.1441229"
+    },
+    "event_days": {
+     "kind": "ASSUMED",
+     "why": "calendar held: CPI, NFP, FOMC; PPI not held",
+     "choice": "CPI, NFP, scheduled FOMC days",
+     "alternative": "FOMC only, NFP+CPI only (reported by subgroup)"
+    },
+    "return_window": {
+     "kind": "ASSUMED",
+     "why": "abstract does not define the daily window for futures",
+     "choice": "16:00 -> 16:00 ET close-to-close",
+     "alternative": "none"
+    }
+   },
+   "aurum": "No prior Aurum test of the announcement-day premium; MR2 uses a release flag as a feature (not run).",
+   "implemented": true
+  },
+  {
+   "id": "H10",
+   "work": "W10",
+   "family": "INF",
+   "cls": "requires_unavailable_data",
+   "claim": "E-mini order imbalances during FOMC embargoes predict the policy surprise.",
+   "fields": {
+    "statement": {
+     "kind": "STATED",
+     "quote": "The E-mini S&P 500 futures' abnormal order imbalances are in the direction of subsequent policy surprises",
+     "verified_in": "abstract:crossref:10.2139/ssrn.2436272"
+    }
+   },
+   "blocker": "needs signed order flow in the embargo minutes and policy-surprise measures (fed funds futures); trade signs not in held 1-min OHLCV",
+   "implemented": false
+  },
+  {
+   "id": "H11",
+   "work": "W11",
+   "family": "ANN",
+   "cls": "theoretical_or_not_a_trading_strategy",
+   "claim": "An equilibrium model in which the announcement premium reflects generalized risk sensitivity.",
+   "aurum": "Theory for the H09 family.",
+   "implemented": false
+  },
+  {
+   "id": "H12",
+   "work": "W12",
+   "family": "MP",
+   "cls": "requires_unavailable_data",
+   "claim": "A slope factor from fed funds futures of different horizons predicts weekly stock returns.",
+   "fields": {
+    "signal": {
+     "kind": "STATED",
+     "quote": "The slope factor is constructed from changes in federal funds futures of different horizons",
+     "verified_in": "abstract:crossref:10.2139/ssrn.2748290"
+    }
+   },
+   "blocker": "fed funds futures term structure not held",
+   "implemented": false
+  },
+  {
+   "id": "H13",
+   "work": "W13",
+   "family": "ON",
+   "cls": "requires_unavailable_text",
+   "claim": "Overnight vs intraday cross-sectional return components (title only).",
+   "implemented": false
+  },
+  {
+   "id": "H14",
+   "work": "W14",
+   "family": "ON",
+   "cls": "requires_unavailable_text",
+   "claim": "Asset pricing differs between night and day (title only).",
+   "implemented": false
+  },
+  {
+   "id": "H15a",
+   "work": "W15",
+   "family": "ON",
+   "cls": "reproducible_with_documented_assumptions",
+   "claim": "The U.S. equity premium is earned overnight (close to open); returns during the day are close to zero.",
+   "fields": {
+    "statement": {
+     "kind": "STATED",
+     "quote": "the returns during the night are strongly positive, and returns during the day are close to zero and sometimes negative",
+     "verified_in": "abstract:crossref:10.2139/ssrn.1004081"
+    },
+    "scope": {
+     "kind": "STATED",
+     "quote": "futures contracts on equity indexes",
+     "verified_in": "abstract:crossref:10.2139/ssrn.1004081"
+    },
+    "times": {
+     "kind": "DERIVED",
+     "rule": "night = previous 16:00 ET close to 09:30 ET open; day = 09:30 -> 16:00 (NYSE hours: 'day (open to close) and night (close to open)')"
+    },
+    "instrument": {
+     "kind": "ASSUMED",
+     "why": "paper covers equity-index futures broadly",
+     "choice": "NQ",
+     "alternative": "none"
+    }
+   },
+   "aurum": "Related to ONZ (overnight zones; no edge) but a different claim (unconditional session premium).",
+   "implemented": true
+  },
+  {
+   "id": "H15b",
+   "work": "W15",
+   "family": "ON",
+   "cls": "reproducible_with_documented_assumptions",
+   "claim": "High opening prices subsequently decline in the first hour of trading.",
+   "fields": {
+    "statement": {
+     "kind": "STATED",
+     "quote": "The effect is driven in part by high opening prices which subsequently decline in the first hour of trading",
+     "verified_in": "abstract:crossref:10.2139/ssrn.1004081"
+    },
+    "window": {
+     "kind": "DERIVED",
+     "rule": "first hour = 09:30 -> 10:30 ET"
+    }
+   },
+   "implemented": true
+  },
+  {
+   "id": "H16a",
+   "work": "W16",
+   "family": "OD",
+   "cls": "directly_reproducible",
+   "claim": "U.S. equity-index futures earn positive returns in the 02:00-03:00 ET hour (European open).",
+   "fields": {
+    "window": {
+     "kind": "STATED",
+     "quote": "paying special attention attention to 2:00 – 3:00, which in economic and statistical terms is the salient hour of the day",
+     "verified_in": "W16_nyfed_sr917.txt"
+    },
+    "size": {
+     "kind": "STATED",
+     "quote": "averaging 3.7% on an annualized basis (1.48 basis points per day)",
+     "verified_in": "W16_nyfed_sr917.txt"
+    },
+    "persistence": {
+     "kind": "STATED",
+     "quote": "they are positive in 20 out of 23 years since 1998",
+     "verified_in": "W16_nyfed_sr917.txt"
+    }
+   },
+   "aurum": "ONZ studied overnight price zones (no edge); this hour-of-day claim is new to Aurum. Overlaps the paper's own sample (1998-2020) for 2017-2020: R1, also partly R0.",
+   "implemented": true
+  },
+  {
+   "id": "H16b",
+   "work": "W16",
+   "family": "OD",
+   "cls": "reproducible_with_documented_assumptions",
+   "claim": "Overnight reversals are much stronger after U.S. sell-offs (negative closing order imbalance).",
+   "fields": {
+    "statement": {
+     "kind": "STATED",
+     "quote": "price reversals following market sell-offs are much stronger",
+     "verified_in": "W16_nyfed_sr917.txt"
+    },
+    "proxy": {
+     "kind": "ASSUMED",
+     "why": "closing order imbalance needs signed volume (not in held OHLCV)",
+     "choice": "previous regular-session return 09:30 -> 16:00 < 0",
+     "alternative": "none"
+    }
+   },
+   "implemented": true
+  },
+  {
+   "id": "H16c",
+   "work": "W16",
+   "family": "OD",
+   "cls": "requires_unavailable_data",
+   "claim": "Overnight drift is larger after days with higher end-of-day VIX.",
+   "fields": {
+    "statement": {
+     "kind": "STATED",
+     "quote": "average overnight returns are higher following days with greater end-of-day levels of the VIX",
+     "verified_in": "W16_nyfed_sr917.txt"
+    }
+   },
+   "blocker": "VIX not reachable (CBOE not on the allowlist)",
+   "implemented": false
+  },
+  {
+   "id": "H17",
+   "work": "W17",
+   "family": "CAL",
+   "cls": "insufficient_methodological_detail",
+   "claim": "Month-end cash needs of institutions create systematic price patterns around payment dates.",
+   "fields": {
+    "dates": {
+     "kind": "MISSING",
+     "note": "key dates and windows are not in the abstract"
+    }
+   },
+   "implemented": false
+  },
+  {
+   "id": "H18",
+   "work": "W18",
+   "family": "CAL",
+   "cls": "requires_unavailable_text",
+   "claim": "Seasonal anomalies over ninety years (title only).",
+   "implemented": false
+  },
+  {
+   "id": "H19",
+   "work": "W19",
+   "family": "CAL",
+   "cls": "requires_unavailable_text",
+   "claim": "A monthly effect in stock returns (title only).",
+   "implemented": false
+  },
+  {
+   "id": "H20",
+   "work": "W20",
+   "family": "VM",
+   "cls": "reproducible_with_documented_assumptions",
+   "claim": "Portfolios that take less risk when volatility is high raise Sharpe ratios and produce alphas.",
+   "fields": {
+    "statement": {
+     "kind": "STATED",
+     "quote": "Managed portfolios that take less risk when volatility is high produce large alphas, substantially increase factor Sharpe ratios",
+     "verified_in": "abstract:crossref:10.2139/ssrn.2659431"
+    },
+    "weight": {
+     "kind": "ASSUMED",
+     "why": "functional form not in the abstract",
+     "choice": "weight ∝ 1 / previous-month realized variance (sum of squared daily returns), scaled to equal full-sample volatility",
+     "alternative": "1 / previous-month realized volatility (sensitivity)"
+    },
+    "rebalance": {
+     "kind": "ASSUMED",
+     "why": "not in the abstract",
+     "choice": "monthly",
+     "alternative": "none"
+    }
+   },
+   "aurum": "No prior Aurum test of volatility management.",
+   "implemented": true,
+   "note": "Risk-management claim: evaluated on Sharpe, alpha vs buy-and-hold, drawdown and tails, not on a trading threshold."
+  },
+  {
+   "id": "H21",
+   "work": "W21",
+   "family": "VM",
+   "cls": "requires_unavailable_text",
+   "claim": "Volatility targeting reduces tail risk (title only).",
+   "implemented": false
+  },
+  {
+   "id": "H22",
+   "work": "W22",
+   "family": "VF",
+   "cls": "requires_unavailable_text",
+   "claim": "HAR model of realized volatility (title only; methodology widely known but text not accessed).",
+   "implemented": false
+  },
+  {
+   "id": "H23",
+   "work": "W23",
+   "family": "VF",
+   "cls": "reproducible_with_documented_assumptions",
+   "claim": "A long-memory model fitted to realized volatility from 30-minute returns forecasts better than GARCH-type models on daily returns.",
+   "fields": {
+    "sampling": {
+     "kind": "STATED",
+     "quote": "equally-spaced thirty-minute returns strikes a satisfactory balance",
+     "verified_in": "W23_nber_w8160.decoded.txt"
+    },
+    "filter": {
+     "kind": "STATED",
+     "quote": "the filter (1-L)0.401. It is evident that this single fractional differencing operator eliminates the bulk of the serial dependence",
+     "verified_in": "W23_nber_w8160.decoded.txt"
+    },
+    "benchmark": {
+     "kind": "STATED",
+     "quote": "highly influential RiskMetrics",
+     "verified_in": "W23_nber_w8160.decoded.txt"
+    },
+    "evaluation": {
+     "kind": "STATED",
+     "quote": "out-of-sample forecast evaluation period covering the 596 days from December 2, 1996 through June 30, 1999",
+     "verified_in": "W23_nber_w8160.decoded.txt"
+    },
+    "model_order": {
+     "kind": "ASSUMED",
+     "why": "paper fits a fifth-order VAR on two FX rates; NQ is univariate",
+     "choice": "AR(5) on fractionally differenced log realized standard deviation",
+     "alternative": "d fixed at the paper's 0.401 (sensitivity) vs d estimated by GPH on the estimation sample"
+    },
+    "split": {
+     "kind": "ASSUMED",
+     "why": "paper: 10 years in-sample, 2.5 years out-of-sample",
+     "choice": "estimate before 2020-01-01, evaluate 2020-01-01 -> 2021-12-31 one-step-ahead with frozen parameters",
+     "alternative": "none"
+    }
+   },
+   "aurum": "No prior Aurum volatility-forecasting test.",
+   "implemented": true,
+   "note": "Forecasting claim: evaluated with QLIKE, Mincer-Zarnowitz R2 and Diebold-Mariano, not trading metrics."
+  },
+  {
+   "id": "H24",
+   "work": "W24",
+   "family": "VRP",
+   "cls": "requires_unavailable_data",
+   "claim": "The variance risk premium (implied minus realized variance) predicts quarterly stock returns.",
+   "blocker": "needs VIX or option-implied variance (not reachable)",
+   "implemented": false
+  },
+  {
+   "id": "H25",
+   "work": "W25",
+   "family": "LIQ",
+   "cls": "requires_unavailable_data",
+   "claim": "Returns of short-term reversal strategies (liquidity provision) rise with the VIX.",
+   "blocker": "needs the stock cross-section and VIX",
+   "implemented": false
+  },
+  {
+   "id": "H26",
+   "work": "W26",
+   "family": "OFI",
+   "cls": "duplicate_or_previously_tested",
+   "claim": "Order-flow imbalance at the best quotes explains contemporaneous price changes linearly.",
+   "aurum": "MD-F1, MD-F2, E-ECON-0 (order-flow imbalance on NQ; closed: economically non-viable). Linked, not rerun.",
+   "implemented": false
+  },
+  {
+   "id": "H27a",
+   "work": "W27",
+   "family": "SL",
+   "cls": "theoretical_or_not_a_trading_strategy",
+   "claim": "Under a random walk, simple 0/1 stop-loss rules always reduce expected return; with momentum they can add value.",
+   "fields": {
+    "statement": {
+     "kind": "STATED",
+     "quote": "We show that under the Random Walk Hypothesis, simple 0/1 stop-loss rules always decrease a strategy's expected return, but in the presence of momentum, stop-loss rules can add value",
+     "verified_in": "abstract:crossref:10.2139/ssrn.968338"
+    }
+   },
+   "implemented": false
+  },
+  {
+   "id": "H27b",
+   "work": "W27",
+   "family": "SL",
+   "cls": "insufficient_methodological_detail",
+   "claim": "Empirical stop-loss rules switching from equities to bonds add value (1950-2004 working paper; 1950-2008 journal).",
+   "fields": {
+    "parameters": {
+     "kind": "MISSING",
+     "note": "thresholds and re-entry rules not in the abstract"
+    },
+    "data": {
+     "kind": "MISSING",
+     "note": "needs long-bond returns (not held)"
+    }
+   },
+   "implemented": false
+  }
+ ],
+ "works": [
+  {
+   "work_id": "W01",
+   "title": "Market intraday momentum",
+   "first_author": "Gao",
+   "journal_doi": "10.1016/j.jfineco.2018.05.009",
+   "text_access": "abstract only",
+   "text_access_note": "journal paywalled; working paper on SSRN (automated access blocked, not circumvented)",
+   "versions": [
+    "10.2139/ssrn.2440866",
+    "10.1016/j.jfineco.2018.05.009"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W02",
+   "title": "Hedging demand and market intraday momentum",
+   "first_author": "Baltussen",
+   "journal_doi": "10.1016/j.jfineco.2021.04.029",
+   "text_access": "abstract only",
+   "text_access_note": "journal paywalled; working paper on SSRN only",
+   "versions": [
+    "10.2139/ssrn.3760365",
+    "10.1016/j.jfineco.2021.04.029"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W03",
+   "title": "Intraday momentum in FX markets",
+   "first_author": "Elaut",
+   "journal_doi": "10.1016/j.finmar.2016.09.002",
+   "text_access": "abstract only",
+   "text_access_note": "journal paywalled; working paper on SSRN only",
+   "versions": [
+    "10.2139/ssrn.2694985",
+    "10.1016/j.finmar.2016.09.002"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W04",
+   "title": "Time series momentum",
+   "first_author": "Moskowitz",
+   "journal_doi": "10.1016/j.jfineco.2011.11.003",
+   "text_access": "abstract only",
+   "text_access_note": "journal paywalled; AQR summary page and AQR-published data file read; arXiv title matches were different papers",
+   "versions": [
+    "10.2139/ssrn.2089463",
+    "10.1016/j.jfineco.2011.11.003"
+   ],
+   "open_texts": [
+    {
+     "kind": "arXiv",
+     "arxiv_id": "1702.07374v1",
+     "file": "W04_arxiv_1702.07374v1.pdf",
+     "sha256": "6fe8d5145669fddef4cb32b17d7d9c7a3cce4c449212f0b63550d99f7ffd906a",
+     "bytes": 139355,
+     "text_chars": 78239,
+     "source_url": "https://export.arxiv.org/pdf/1702.07374v1",
+     "rejected": "different paper (time-series momentum in Chinese stock indices); title-search false match"
+    },
+    {
+     "kind": "arXiv",
+     "arxiv_id": "1904.04912v3",
+     "file": "W04_arxiv_1904.04912v3.pdf",
+     "sha256": "116ee831386fd64f2205f4a10909ba981977f333154727b9ab3d05cf067021e3",
+     "bytes": 6270727,
+     "text_chars": 93775,
+     "source_url": "https://export.arxiv.org/pdf/1904.04912v3",
+     "rejected": "different paper (deep-learning momentum); title-search false match"
+    }
+   ],
+   "abstract_sources_rejected": [
+    "arxiv:1702.07374v1",
+    "arxiv:1904.04912v3"
+   ]
+  },
+  {
+   "work_id": "W05",
+   "title": "A century of evidence on trend-following investing",
+   "first_author": "Hurst",
+   "journal_doi": "10.3905/jpm.2017.44.1.015",
+   "text_access": "full text (open)",
+   "text_access_note": "AQR-hosted PDF of the JPM article",
+   "versions": [
+    "10.2139/ssrn.2993026",
+    "10.3905/jpm.2017.44.1.015"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W06",
+   "title": "Simple technical trading rules and the stochastic properties of stock returns",
+   "first_author": "Brock",
+   "journal_doi": "10.1111/j.1540-6261.1992.tb04681.x",
+   "text_access": "abstract only",
+   "text_access_note": "Wiley paywall; no open version found",
+   "versions": [
+    "10.1111/j.1540-6261.1992.tb04681.x"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W07",
+   "title": "Foundations of technical analysis",
+   "first_author": "Lo",
+   "journal_doi": "10.1111/0022-1082.00265",
+   "text_access": "full text (open)",
+   "text_access_note": "NBER working paper w7613",
+   "versions": [
+    "10.3386/w7613",
+    "10.1016/b978-075065516-3.50004-2",
+    "10.1111/0022-1082.00265"
+   ],
+   "open_texts": [
+    {
+     "kind": "NBER working paper",
+     "doi": "10.3386/w7613",
+     "file": "W07_nber_w7613.pdf",
+     "sha256": "9d77565a9eecebc63075dd445062e85e7e215ecbbdbd1cbb34a8553d8cb8d3f2",
+     "bytes": 679336,
+     "text_chars": 155569,
+     "source_url": "https://www.nber.org/system/files/working_papers/w7613/w7613.pdf"
+    }
+   ],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W08",
+   "title": "The pre-FOMC announcement drift",
+   "first_author": "Lucca",
+   "journal_doi": "10.1111/jofi.12196",
+   "text_access": "full text (open)",
+   "text_access_note": "New York Fed Staff Report 512 (working-paper version; journal JF 2015 paywalled)",
+   "versions": [
+    "10.2139/ssrn.2024459",
+    "10.2139/ssrn.1923197",
+    "10.1111/jofi.12196"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W09",
+   "title": "How much do investors care about macroeconomic risk? Evidence from scheduled economic announcements",
+   "first_author": "Savor",
+   "journal_doi": "10.1017/s002210901300015x",
+   "text_access": "abstract only",
+   "text_access_note": "journal paywalled; SSRN-only working paper; Crossref abstract is a project description",
+   "versions": [
+    "10.2139/ssrn.1441229",
+    "10.2139/ssrn.1312091",
+    "10.2139/ssrn.1364265",
+    "10.1017/s002210901300015x"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W10",
+   "title": "Can information be locked up? Informed trading ahead of macro-news announcements",
+   "first_author": "Bernile",
+   "journal_doi": "10.1016/j.jfineco.2015.09.012",
+   "text_access": "abstract only",
+   "text_access_note": "journal paywalled; SSRN only",
+   "versions": [
+    "10.2139/ssrn.2436272",
+    "10.1016/j.jfineco.2015.09.012"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W11",
+   "title": "Risk preferences and the macroeconomic announcement premium",
+   "first_author": "Ai",
+   "journal_doi": "10.3982/ecta14607",
+   "text_access": "full text (open)",
+   "text_access_note": "NBER working paper w22527",
+   "versions": [
+    "10.3982/ecta14607",
+    "10.3386/w22527",
+    "10.2139/ssrn.2843924"
+   ],
+   "open_texts": [
+    {
+     "kind": "NBER working paper",
+     "doi": "10.3386/w22527",
+     "file": "W11_nber_w22527.pdf",
+     "sha256": "52b9336eca76d8dd9b871ebf7a24cdedbe40f52bcdbd2130d3bf5fb335852603",
+     "bytes": 597281,
+     "text_chars": 189846,
+     "source_url": "https://www.nber.org/system/files/working_papers/w22527/w22527.pdf"
+    }
+   ],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W12",
+   "title": "Monetary policy communication, policy slope, and the stock market",
+   "first_author": "Neuhierl",
+   "journal_doi": "10.1016/j.jmoneco.2019.08.005",
+   "text_access": "abstract only",
+   "text_access_note": "journal paywalled; SSRN only",
+   "versions": [
+    "10.2139/ssrn.2748290",
+    "10.1016/j.jmoneco.2019.08.005"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W13",
+   "title": "A tug of war: overnight versus intraday expected returns",
+   "first_author": "Lou",
+   "journal_doi": "10.1016/j.jfineco.2019.03.011",
+   "text_access": "metadata only",
+   "text_access_note": "no open version or abstract reachable",
+   "versions": [
+    "10.1016/j.jfineco.2019.03.011"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W14",
+   "title": "Asset pricing: a tale of night and day",
+   "first_author": "Hendershott",
+   "journal_doi": "10.1016/j.jfineco.2020.06.006",
+   "text_access": "metadata only",
+   "text_access_note": "no open version or abstract reachable",
+   "versions": [
+    "10.2139/ssrn.3117663",
+    "10.1016/j.jfineco.2020.06.006"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W15",
+   "title": "Return differences between trading and non-trading hours: like night and day",
+   "first_author": "Cliff",
+   "journal_doi": "10.2139/ssrn.1004081",
+   "text_access": "abstract only",
+   "text_access_note": "SSRN working paper only (abstract via Crossref)",
+   "versions": [
+    "10.2139/ssrn.1004081"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W16",
+   "title": "The overnight drift",
+   "first_author": "Boyarchenko",
+   "journal_doi": "10.1093/rfs/hhad020",
+   "text_access": "full text (open)",
+   "text_access_note": "New York Fed Staff Report 917 (working-paper version; journal RFS 2023 paywalled)",
+   "versions": [
+    "10.2139/ssrn.3546173",
+    "10.1093/rfs/hhad020"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W17",
+   "title": "Dash for cash: monthly market impact of institutional liquidity needs",
+   "first_author": "Etula",
+   "journal_doi": "10.1093/rfs/hhz054",
+   "text_access": "abstract only",
+   "text_access_note": "journal paywalled; SSRN only",
+   "versions": [
+    "10.2139/ssrn.2528692",
+    "10.2139/ssrn.3340581",
+    "10.1093/rfs/hhz054"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W18",
+   "title": "Are seasonal anomalies real? A ninety-year perspective",
+   "first_author": "Lakonishok",
+   "journal_doi": "10.1093/rfs/1.4.403",
+   "text_access": "metadata only",
+   "text_access_note": "no open version or abstract reachable",
+   "versions": [
+    "10.1093/rfs/1.4.403"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W19",
+   "title": "A monthly effect in stock returns",
+   "first_author": "Ariel",
+   "journal_doi": "10.1016/0304-405x(87)90066-3",
+   "text_access": "metadata only",
+   "text_access_note": "no open version or abstract reachable",
+   "versions": [
+    "10.1016/0304-405x(87)90066-3"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W20",
+   "title": "Volatility-managed portfolios",
+   "first_author": "Moreira",
+   "journal_doi": "10.1111/jofi.12513",
+   "text_access": "abstract only",
+   "text_access_note": "journal paywalled; NBER/SSRN versions not reachable as open text from here",
+   "versions": [
+    "10.2139/ssrn.2659431",
+    "10.1111/jofi.12513"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W21",
+   "title": "The impact of volatility targeting",
+   "first_author": "Harvey",
+   "journal_doi": "10.3905/jpm.2018.45.1.014",
+   "text_access": "metadata only",
+   "text_access_note": "no open version or abstract reachable",
+   "versions": [
+    "10.2139/ssrn.3175538",
+    "10.3905/jpm.2018.45.1.014"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W22",
+   "title": "A simple approximate long-memory model of realized volatility",
+   "first_author": "Corsi",
+   "journal_doi": "10.1093/jjfinec/nbp001",
+   "text_access": "metadata only",
+   "text_access_note": "no open version or abstract reachable",
+   "versions": [
+    "10.1093/jjfinec/nbp001"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W23",
+   "title": "Modeling and forecasting realized volatility",
+   "first_author": "Andersen",
+   "journal_doi": "10.1111/1468-0262.00418",
+   "text_access": "full text (open)",
+   "text_access_note": "NBER working paper w8160 (glyph-encoded PDF, decoded deterministically)",
+   "versions": [
+    "10.3386/w8160",
+    "10.2139/ssrn.267792",
+    "10.1111/1468-0262.00418"
+   ],
+   "open_texts": [
+    {
+     "kind": "NBER working paper",
+     "doi": "10.3386/w8160",
+     "file": "W23_nber_w8160.pdf",
+     "sha256": "a14e0e5de7e8b13b9218dbe503041a78d9416c49d9a36eafc909333ebfdea7ea",
+     "bytes": 346059,
+     "text_chars": 136443,
+     "source_url": "https://www.nber.org/system/files/working_papers/w8160/w8160.pdf"
+    },
+    {
+     "kind": "NBER working paper",
+     "doi": "10.3386/w11775",
+     "file": "W23_nber_w11775.pdf",
+     "sha256": "005a24f841b748c1068f942684f2bee3ad07fc8bf64a0f9f82afd0160561a208",
+     "bytes": 530763,
+     "text_chars": 132170,
+     "source_url": "https://www.nber.org/system/files/working_papers/w11775/w11775.pdf",
+     "rejected": "different paper ('Roughing it up', Andersen, Bollerslev & Diebold); same authors, not W23"
+    },
+    {
+     "kind": "arXiv",
+     "arxiv_id": "2504.15985v2",
+     "file": "W23_arxiv_2504.15985v2.pdf",
+     "sha256": "383f09298aeb810030fa7d67c23fd7330bfa48be534ffd772bfa169231850b31",
+     "bytes": 2093864,
+     "text_chars": 242532,
+     "source_url": "https://export.arxiv.org/pdf/2504.15985v2",
+     "rejected": "different paper; title-search false match"
+    }
+   ],
+   "abstract_sources_rejected": [
+    "arxiv:2504.15985v2"
+   ]
+  },
+  {
+   "work_id": "W24",
+   "title": "Expected stock returns and variance risk premia",
+   "first_author": "Bollerslev",
+   "journal_doi": "10.1093/rfs/hhp008",
+   "text_access": "full text (open)",
+   "text_access_note": "FEDS 2007-11 working paper (two-author version; journal RFS 2009 has three authors)",
+   "versions": [
+    "10.2139/ssrn.1315328",
+    "10.2139/ssrn.948309",
+    "10.17016/feds.2007.11",
+    "10.1093/rfs/hhp008"
+   ],
+   "open_texts": [
+    {
+     "kind": "FEDS working paper",
+     "doi": "10.17016/feds.2007.11",
+     "file": "W24_feds_2007_11.pdf",
+     "sha256": "2cdb6e3ff5ea0f708a6f02f9e0146f413e6a3a831d0be6e19bdcc3f1cb26d142",
+     "bytes": 243256,
+     "text_chars": 77196,
+     "source_url": "https://www.federalreserve.gov/pubs/feds/2007/200711/200711pap.pdf"
+    }
+   ],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W25",
+   "title": "Evaporating liquidity",
+   "first_author": "Nagel",
+   "journal_doi": "10.1093/rfs/hhs066",
+   "text_access": "full text (open)",
+   "text_access_note": "NBER working paper w17653",
+   "versions": [
+    "10.3386/w17653",
+    "10.2139/ssrn.1573164",
+    "10.1093/rfs/hhs066"
+   ],
+   "open_texts": [
+    {
+     "kind": "NBER working paper",
+     "doi": "10.3386/w17653",
+     "file": "W25_nber_w17653.pdf",
+     "sha256": "88f670eafd30c0396018bca55bf90fc050378d23d4d2518dc57421e7248a5294",
+     "bytes": 449659,
+     "text_chars": 134877,
+     "source_url": "https://www.nber.org/system/files/working_papers/w17653/w17653.pdf"
+    }
+   ],
+   "abstract_sources_rejected": []
+  },
+  {
+   "work_id": "W26",
+   "title": "The price impact of order book events",
+   "first_author": "Cont",
+   "journal_doi": "10.1093/jjfinec/nbt003",
+   "text_access": "full text (open)",
+   "text_access_note": "arXiv 1011.6402v3",
+   "versions": [
+    "10.2139/ssrn.1712822",
+    "10.1093/jjfinec/nbt003"
+   ],
+   "open_texts": [
+    {
+     "kind": "arXiv",
+     "arxiv_id": "1011.6402v3",
+     "file": "W26_arxiv_1011.6402v3.pdf",
+     "sha256": "40d1d5f0baf7944a1b9f4c12d3644038e657acf4a3dfb500b2057c2269edd25f",
+     "bytes": 741640,
+     "text_chars": 102888,
+     "source_url": "https://export.arxiv.org/pdf/1011.6402v3"
+    },
+    {
+     "kind": "arXiv",
+     "arxiv_id": "0904.0900v3",
+     "file": "W26_arxiv_0904.0900v3.pdf",
+     "sha256": "261f9f5a45ee1f4247fd6ac76e96c31a7491754b3a1d9c476757cb54de99a35c",
+     "bytes": 763769,
+     "text_chars": 170140,
+     "source_url": "https://export.arxiv.org/pdf/0904.0900v3",
+     "rejected": "different paper (Eisler, Bouchaud & Kockelkoren, order-book events); not W26"
+    }
+   ],
+   "abstract_sources_rejected": [
+    "arxiv:0904.0900v3"
+   ]
+  },
+  {
+   "work_id": "W27",
+   "title": "When do stop-loss rules stop losses?",
+   "first_author": "Kaminski",
+   "journal_doi": "10.1016/j.finmar.2013.07.001",
+   "text_access": "abstract only",
+   "text_access_note": "journal paywalled; SSRN abstract via Crossref; MIT author page had no PDF link",
+   "versions": [
+    "10.2139/ssrn.968338",
+    "10.2139/ssrn.972612",
+    "10.1016/j.finmar.2013.07.001"
+   ],
+   "open_texts": [],
+   "abstract_sources_rejected": []
+  }
+ ],
+ "rejected_false_matches": {
+  "W04_arxiv_1702.07374v1": "different paper (time-series momentum in Chinese stock indices); title-search false match",
+  "W04_arxiv_1904.04912v3": "different paper (deep-learning momentum); title-search false match",
+  "W23_arxiv_2504.15985v2": "different paper; title-search false match",
+  "W23_nber_w11775": "different paper ('Roughing it up', Andersen, Bollerslev & Diebold); same authors, not W23",
+  "W26_arxiv_0904.0900v3": "different paper (Eisler, Bouchaud & Kockelkoren, order-book events); not W26"
+ },
+ "rejected_versions": {
+  "10.2139/ssrn.5933974": "W04: 'Nonlinear Time Series Momentum' (2025), a different paper",
+  "10.3386/w11775": "W23: 'Roughing it Up' (2005), a different paper",
+  "10.2139/ssrn.2534007": "W24: 'Roughing up Beta' (2014), a different paper",
+  "10.1016/j.jfineco.2016.02.001": "W24: 'Roughing up beta' (2016), a different paper"
+ },
+ "quote_check": {
+  "verified": 38,
+  "failed": 0,
+  "log": []
+ },
+ "extraction_passes": "one manual pass (deviation from the two-draft rule; see module docstring)"
+}

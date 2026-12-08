@@ -1,0 +1,13 @@
+................................                                         [100%]
+=============================== warnings summary ===============================
+tests/test_c2_integration.py::test_full_c2_path_on_synthetic_pnl
+tests/test_pilot_smoke.py::test_c1_analysis_runs_on_synthetic_outcomes
+tests/test_pilot_smoke.py::test_c1_analysis_runs_on_synthetic_outcomes
+tests/test_pilot_smoke.py::test_c1_analysis_runs_on_synthetic_outcomes
+tests/test_pilot_smoke.py::test_c1_analysis_runs_on_synthetic_outcomes
+  /home/user/AURUM-THE-ZENNIN-/research/conditional/cee/evaluate.py:135: RuntimeWarning: All-NaN axis encountered
+    leave_one_year_out_min=float(np.nanmin(list(loyo.values()))) if loyo else np.nan,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+32 passed, 5 warnings in 251.46s (0:04:11)
+exit=0

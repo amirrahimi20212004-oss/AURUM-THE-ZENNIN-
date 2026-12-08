@@ -1,0 +1,4 @@
+code_commit=0e4df8141f644ff8cd2d1930b85b744d36a67303 fix_commit=51f47fa78f9a0d6cacc1aca42a812fa5ab272ae7 start=2026-11-12T04:20:35Z
+/home/user/AURUM-THE-ZENNIN-/research/conditional/cee/evaluate.py:135: RuntimeWarning: All-NaN axis encountered
+  leave_one_year_out_min=float(np.nanmin(list(loyo.values()))) if loyo else np.nan,
+exit=0

@@ -1,0 +1,55 @@
+field,label,definition
+event_id,METADATA,Deterministic 16-hex id: sha1(session|level_name|side|episode|event_type|event_idx)
+segment,METADATA,2010-2016 or 2017-2021
+session,OBSERVED,CME trading day (RTH date)
+data_source,OBSERVED,CME_NQFUT_CALENDAR_FRONT_1M or CME_NQ_c0_1M
+contract,OBSERVED,Front outright symbol (2010-16) or instrument_id (2017-21)
+level_type,OBSERVED,"PD, ON, VA, OR30, SWING, SESSION, or DISP (displacement rows)"
+level_name,OBSERVED,PD_H/PD_L/ON_H/ON_L/VAH/VAL/OR30_H/OR30_L/SWING_H@j/SWING_L@j/SESSION_H/SESSION_L/DISPLACEMENT
+level,OBSERVED,Level price (for DISP rows: displacement run open price)
+side,OBSERVED,+1 upside breach / up displacement; -1 downside
+episode,METADATA,Breach-episode (or displacement) number for this level and side in the session
+repeat_visit,OBSERVED,= episode: visit number of the level/side within the session (repeated visits)
+breach_idx,OBSERVED,RTH bar index (0 = 09:30) of the breach bar / displacement run start / test start
+event_idx,OBSERVED,RTH bar index of the event bar; event known at that bar's close
+t_start,OBSERVED,UTC time of breach_idx bar open
+t_event,OBSERVED,UTC time the event is known (event bar open + 60 s)
+accept_idx,OBSERVED,Acceptance bar (FAILED_ACCEPTANCE / RECLAIM rows)
+fail_idx,OBSERVED,Failed-acceptance bar (RECLAIM rows)
+event_type,OBSERVED,Rule-based classification on observed prices (STAGE_I_DEFINITIONS.md sections 4-6)
+subtype,OBSERVED,LIQUIDITY_SWEEP (failed breakout with >= 2 prior touches) or FATIGUE_BREAK (acceptance after weakening tests); rule-based
+trap_role,INFERRED,TRAP / CONTROL / INTERMEDIATE / STATE / CENSORED. TRAP = a cohort is inferred to be vulnerable; no position is observed
+cohort,INFERRED,Participant cohort potentially trapped (section 9 map). Never an observed position
+beyond_lo,OBSERVED,"Lower bound of the price range traded beyond the level, breach..event"
+beyond_hi,OBSERVED,Upper bound of that range. INFERRED reading: the cohort's entry-zone proxy
+penetration_u30,OBSERVED,"Maximum excursion beyond the level before/at the event, in u30"
+tv_beyond,PROXY,"Volume traded beyond the level breach..event, uniform-within-bar allocation of 1m volume"
+vwap_beyond,PROXY,VWAP of the beyond-level part of each bar (same approximation)
+underwater_u1,PROXY,side*(vwap_beyond - event_close)/u1 for FAILED_BREAKOUT/FAILED_ACCEPTANCE: how far the inferred cohort is underwater
+tv_cohort,PROXY,"Trapped-volume proxy for the row's inferred cohort (definition per event type, section 8)"
+event_close,OBSERVED,Close of the event bar
+dist_event_u30,OBSERVED,side*(event_close - level)/u30 (volatility-normalised distance at the event; negative = back inside)
+bars_breach_to_event,OBSERVED,Minutes from breach bar to event bar (time in trap for trap rows)
+prior_touch_count,OBSERVED,Separated touch episodes of the level before the breach episode (dose variable; INFERRED reading: stop accumulation)
+test_number,OBSERVED,Touch-episode number of this test/breach (fixed levels)
+weakening,OBSERVED,Last two reactions strictly decreasing (test >= 3)
+reactions_last3,OBSERVED,JSON list of the last <= 3 reactions in u30 (REPEATED_TEST rows)
+disp_bars,OBSERVED,Displacement run length (1-3 bars)
+disp_net_u1,OBSERVED,|net displacement move| in u1
+extreme,OBSERVED,Running displacement extreme at the rejection bar (RAPID_REJECTION)
+rejection_price,OBSERVED,"50% retracement price of [run open, extreme] (RAPID_REJECTION)"
+u30,OBSERVED,Median 30-min RTH range over 20 prior included sessions (point in time; statistic of observed prices)
+u1,OBSERVED,Median 1-min true range over 20 prior included sessions
+es_divergence,OBSERVED,True if ES (LSE 1m) had not breached its analogous level by NQ's breach bar; NA where not computable (section 7)
+imputed_bars_in_event,METADATA,"Imputed (flat, zero-volume) minutes inside breach..event"
+cov_source,METADATA,Order-flow coverage of t_event: E1_STAGE1 > STAGE_A > E1_PILOT > NONE (metadata only; no order-flow data read)
+in_e1_stage1,METADATA,t_event inside an E1 Stage-1 mbp-1 piece (outcome-exposed windows)
+in_stage_a,METADATA,t_event inside a Stage-A full session (OFI60 un-blinded)
+in_e1_pilot,METADATA,"t_event inside an E1 pilot DEV piece (features exposed, no outcomes)"
+cov_pre_s,METADATA,Seconds of continuous coverage before t_event in the cov_source window
+cov_post_s,METADATA,Seconds of continuous coverage after t_event
+e1_signal_match,METADATA,"Row matches one of the 681 E1 Stage-1 BV2-VA signals (date, fade direction, |minute - k| <= 5)"
+exposure,METADATA,E1_SIGNAL_OUTCOME_EXPOSED / E1_OUTCOME_EXPOSED_WINDOW / STAGE_A_OFI_UNBLINDED / E1_PILOT_FEATURES_EXPOSED / blank
+cluster_id,METADATA,"Coincident-level cluster (same session, side, type, event bar; levels within 1 tick)"
+is_primary,METADATA,False for non-primary members of a coincident cluster (precedence PD>ON>VA>OR30>SWING>SESSION)
+overlap_count,METADATA,"Other TRAP rows in the session whose [breach, event] interval intersects this TRAP row's"

@@ -1,0 +1,825 @@
+{
+ "projects_list_status": 200,
+ "projects_visible": 2,
+ "project_used": "set",
+ "metadata": {
+  "crypto_ethereum": {
+   "list_status": 200,
+   "tables": [
+    "amended_tokens",
+    "balances",
+    "blocks",
+    "contracts",
+    "logs",
+    "token_supply_latest",
+    "token_transfers",
+    "tokens",
+    "tokens_latest",
+    "traces",
+    "transactions"
+   ]
+  },
+  "goog_blockchain_ethereum_mainnet_us": {
+   "list_status": 200,
+   "tables": [
+    "accounts",
+    "accounts_state",
+    "accounts_state_by_address",
+    "blocks",
+    "decoded_events",
+    "logs",
+    "receipts",
+    "token_transfers",
+    "traces",
+    "transactions",
+    "transactions_by_from_address",
+    "transactions_by_to_address"
+   ]
+  },
+  "crypto_ethereum.blocks": {
+   "numRows": "0",
+   "numBytes": "0",
+   "lastModifiedTime": "1788287490423",
+   "timePartitioning": null,
+   "clustering": null,
+   "fields": [
+    "timestamp:TIMESTAMP",
+    "number:INTEGER",
+    "hash:STRING",
+    "parent_hash:STRING",
+    "nonce:STRING",
+    "sha3_uncles:STRING",
+    "logs_bloom:STRING",
+    "transactions_root:STRING",
+    "state_root:STRING",
+    "receipts_root:STRING",
+    "miner:STRING",
+    "difficulty:NUMERIC",
+    "total_difficulty:NUMERIC",
+    "size:INTEGER",
+    "extra_data:STRING",
+    "gas_limit:INTEGER",
+    "gas_used:INTEGER",
+    "transaction_count:INTEGER",
+    "base_fee_per_gas:INTEGER",
+    "withdrawals_root:STRING",
+    "withdrawals:RECORD",
+    "blob_gas_used:INTEGER",
+    "excess_blob_gas:INTEGER"
+   ]
+  },
+  "crypto_ethereum.transactions": {
+   "numRows": "0",
+   "numBytes": "0",
+   "lastModifiedTime": "1788287567368",
+   "timePartitioning": null,
+   "clustering": null,
+   "fields": [
+    "hash:STRING",
+    "nonce:INTEGER",
+    "transaction_index:INTEGER",
+    "from_address:STRING",
+    "to_address:STRING",
+    "value:NUMERIC",
+    "gas:INTEGER",
+    "gas_price:INTEGER",
+    "input:STRING",
+    "receipt_cumulative_gas_used:INTEGER",
+    "receipt_gas_used:INTEGER",
+    "receipt_contract_address:STRING",
+    "receipt_root:STRING",
+    "receipt_status:INTEGER",
+    "block_timestamp:TIMESTAMP",
+    "block_number:INTEGER",
+    "block_hash:STRING",
+    "max_fee_per_gas:INTEGER",
+    "max_priority_fee_per_gas:INTEGER",
+    "transaction_type:INTEGER",
+    "receipt_effective_gas_price:INTEGER",
+    "max_fee_per_blob_gas:INTEGER",
+    "blob_versioned_hashes:STRING",
+    "receipt_blob_gas_price:INTEGER",
+    "receipt_blob_gas_used:INTEGER"
+   ]
+  },
+  "crypto_ethereum.logs": {
+   "numRows": "0",
+   "numBytes": "0",
+   "lastModifiedTime": "1788287505978",
+   "timePartitioning": null,
+   "clustering": null,
+   "fields": [
+    "log_index:INTEGER",
+    "transaction_hash:STRING",
+    "transaction_index:INTEGER",
+    "address:STRING",
+    "data:STRING",
+    "topics:STRING",
+    "block_timestamp:TIMESTAMP",
+    "block_number:INTEGER",
+    "block_hash:STRING"
+   ]
+  },
+  "crypto_ethereum.traces": {
+   "numRows": "0",
+   "numBytes": "0",
+   "lastModifiedTime": "1788287559369",
+   "timePartitioning": null,
+   "clustering": null,
+   "fields": [
+    "transaction_hash:STRING",
+    "transaction_index:INTEGER",
+    "from_address:STRING",
+    "to_address:STRING",
+    "value:NUMERIC",
+    "input:STRING",
+    "output:STRING",
+    "trace_type:STRING",
+    "call_type:STRING",
+    "reward_type:STRING",
+    "gas:INTEGER",
+    "gas_used:INTEGER",
+    "subtraces:INTEGER",
+    "trace_address:STRING",
+    "error:STRING",
+    "status:INTEGER",
+    "block_timestamp:TIMESTAMP",
+    "block_number:INTEGER",
+    "block_hash:STRING",
+    "trace_id:STRING"
+   ]
+  },
+  "crypto_ethereum.token_transfers": {
+   "numRows": "0",
+   "numBytes": "0",
+   "lastModifiedTime": "1788287544794",
+   "timePartitioning": null,
+   "clustering": null,
+   "fields": [
+    "token_address:STRING",
+    "from_address:STRING",
+    "to_address:STRING",
+    "value:STRING",
+    "transaction_hash:STRING",
+    "log_index:INTEGER",
+    "block_timestamp:TIMESTAMP",
+    "block_number:INTEGER",
+    "block_hash:STRING"
+   ]
+  }
+ },
+ "coverage_partition_bytes": {
+  "2025-06-02": {
+   "window": "D",
+   "transactions": 30513264,
+   "logs": 85584976,
+   "traces": 201716619
+  },
+  "2025-06-03": {
+   "window": "D",
+   "transactions": 24747760,
+   "logs": 80606128,
+   "traces": 202224142
+  },
+  "2025-06-04": {
+   "window": "D",
+   "transactions": 30765504,
+   "logs": 87373392,
+   "traces": 211292840
+  },
+  "2025-06-05": {
+   "window": "D",
+   "transactions": 29691632,
+   "logs": 88440912,
+   "traces": 195818264
+  },
+  "2025-06-06": {
+   "window": "D",
+   "transactions": 26400096,
+   "logs": 78097440,
+   "traces": 201781144
+  },
+  "2025-06-07": {
+   "window": "D",
+   "transactions": 30264480,
+   "logs": 78822720,
+   "traces": 194139554
+  },
+  "2025-06-08": {
+   "window": "D",
+   "transactions": 29754464,
+   "logs": 81733616,
+   "traces": 197249545
+  },
+  "2025-06-09": {
+   "window": "D",
+   "transactions": 29196240,
+   "logs": 81026880,
+   "traces": 199768986
+  },
+  "2025-06-10": {
+   "window": "D",
+   "transactions": 26121056,
+   "logs": 86845312,
+   "traces": 202318238
+  },
+  "2025-06-11": {
+   "window": "D",
+   "transactions": 30836192,
+   "logs": 80733424,
+   "traces": 207085137
+  },
+  "2025-06-12": {
+   "window": "D",
+   "transactions": 30047024,
+   "logs": 80546720,
+   "traces": 207475168
+  },
+  "2025-06-13": {
+   "window": "D",
+   "transactions": 24092512,
+   "logs": 88739200,
+   "traces": 203453018
+  },
+  "2025-06-14": {
+   "window": "D",
+   "transactions": 31240704,
+   "logs": 73658016,
+   "traces": 199968753
+  },
+  "2025-06-15": {
+   "window": "D",
+   "transactions": 24864672,
+   "logs": 79003088,
+   "traces": 189308585
+  },
+  "2025-07-01": {
+   "window": "V",
+   "transactions": 29151120,
+   "logs": 86276256,
+   "traces": 201925538
+  },
+  "2025-07-02": {
+   "window": "V",
+   "transactions": 29910880,
+   "logs": 80469248,
+   "traces": 207601139
+  },
+  "2025-07-03": {
+   "window": "V",
+   "transactions": 24720560,
+   "logs": 83685696,
+   "traces": 198882048
+  },
+  "2025-07-04": {
+   "window": "V",
+   "transactions": 30463008,
+   "logs": 83578064,
+   "traces": 202978764
+  },
+  "2025-07-05": {
+   "window": "V",
+   "transactions": 24048704,
+   "logs": 81657840,
+   "traces": 192685850
+  },
+  "2025-07-06": {
+   "window": "V",
+   "transactions": 27113824,
+   "logs": 82724944,
+   "traces": 194636067
+  },
+  "2025-07-07": {
+   "window": "V",
+   "transactions": 32177632,
+   "logs": 80752064,
+   "traces": 200476647
+  },
+  "2025-07-08": {
+   "window": "V",
+   "transactions": 30514592,
+   "logs": 91292752,
+   "traces": 209809539
+  },
+  "2025-07-09": {
+   "window": "V",
+   "transactions": 24086064,
+   "logs": 77703040,
+   "traces": 208689973
+  },
+  "2025-07-10": {
+   "window": "V",
+   "transactions": 33076832,
+   "logs": 86039360,
+   "traces": 211117842
+  },
+  "2025-07-11": {
+   "window": "V",
+   "transactions": 29510128,
+   "logs": 90930768,
+   "traces": 215198448
+  },
+  "2025-07-12": {
+   "window": "V",
+   "transactions": 24550672,
+   "logs": 83341584,
+   "traces": 211182699
+  },
+  "2025-07-13": {
+   "window": "V",
+   "transactions": 29305520,
+   "logs": 89277392,
+   "traces": 205769825
+  },
+  "2025-07-14": {
+   "window": "V",
+   "transactions": 29477008,
+   "logs": 89645936,
+   "traces": 207752608
+  },
+  "2025-07-15": {
+   "window": "V",
+   "transactions": 30294784,
+   "logs": 79810272,
+   "traces": 220916246
+  },
+  "2025-07-16": {
+   "window": "V",
+   "transactions": 25969440,
+   "logs": 88847488,
+   "traces": 211394683
+  },
+  "2025-07-17": {
+   "window": "V",
+   "transactions": 32202272,
+   "logs": 80557904,
+   "traces": 208854952
+  },
+  "2025-07-18": {
+   "window": "V",
+   "transactions": 29710720,
+   "logs": 84578784,
+   "traces": 210706553
+  },
+  "2025-07-19": {
+   "window": "V",
+   "transactions": 29553808,
+   "logs": 82812832,
+   "traces": 220288713
+  },
+  "2025-07-20": {
+   "window": "V",
+   "transactions": 23851488,
+   "logs": 93361568,
+   "traces": 216345683
+  },
+  "2025-07-21": {
+   "window": "V",
+   "transactions": 32657936,
+   "logs": 93962272,
+   "traces": 245622590
+  },
+  "2025-07-22": {
+   "window": "V",
+   "transactions": 33013600,
+   "logs": 95194512,
+   "traces": 273133171
+  },
+  "2025-07-23": {
+   "window": "V",
+   "transactions": 30425280,
+   "logs": 106571440,
+   "traces": 260124472
+  },
+  "2025-07-24": {
+   "window": "V",
+   "transactions": 31554512,
+   "logs": 95793072,
+   "traces": 262708440
+  },
+  "2025-07-25": {
+   "window": "V",
+   "transactions": 32066192,
+   "logs": 101112832,
+   "traces": 272999718
+  },
+  "2025-07-26": {
+   "window": "V",
+   "transactions": 27296432,
+   "logs": 97909312,
+   "traces": 259165869
+  },
+  "2025-07-27": {
+   "window": "V",
+   "transactions": 30621632,
+   "logs": 88578608,
+   "traces": 256645857
+  },
+  "2025-07-28": {
+   "window": "V",
+   "transactions": 32755456,
+   "logs": 100101504,
+   "traces": 263439338
+  },
+  "2025-07-29": {
+   "window": "V",
+   "transactions": 30579504,
+   "logs": 104076240,
+   "traces": 251204290
+  },
+  "2025-07-30": {
+   "window": "V",
+   "transactions": 35671632,
+   "logs": 86868368,
+   "traces": 204814354
+  },
+  "2025-09-01": {
+   "window": "O",
+   "transactions": 34077264,
+   "logs": 132923360,
+   "traces": 317893391
+  },
+  "2025-09-02": {
+   "window": "O",
+   "transactions": 34059040,
+   "logs": 121098128,
+   "traces": 274789903
+  },
+  "2025-09-03": {
+   "window": "O",
+   "transactions": 30727824,
+   "logs": 135093760,
+   "traces": 291132857
+  },
+  "2025-09-04": {
+   "window": "O",
+   "transactions": 31820048,
+   "logs": 148108032,
+   "traces": 304819773
+  },
+  "2025-09-05": {
+   "window": "O",
+   "transactions": 30421744,
+   "logs": 133519792,
+   "traces": 306170408
+  },
+  "2025-09-06": {
+   "window": "O",
+   "transactions": 25530864,
+   "logs": 146951856,
+   "traces": 294544278
+  },
+  "2025-09-07": {
+   "window": "O",
+   "transactions": 27508752,
+   "logs": 135257824,
+   "traces": 275461626
+  },
+  "2025-09-08": {
+   "window": "O",
+   "transactions": 30702608,
+   "logs": 137541184,
+   "traces": 298600662
+  },
+  "2025-09-09": {
+   "window": "O",
+   "transactions": 31695680,
+   "logs": 128369472,
+   "traces": 289531915
+  },
+  "2025-09-10": {
+   "window": "O",
+   "transactions": 33697872,
+   "logs": 105869120,
+   "traces": 268065489
+  },
+  "2025-09-11": {
+   "window": "O",
+   "transactions": 32658400,
+   "logs": 123233312,
+   "traces": 278090517
+  },
+  "2025-09-12": {
+   "window": "O",
+   "transactions": 32682784,
+   "logs": 109457584,
+   "traces": 283595046
+  },
+  "2025-09-13": {
+   "window": "O",
+   "transactions": 29287120,
+   "logs": 114107664,
+   "traces": 276863679
+  },
+  "2025-09-14": {
+   "window": "O",
+   "transactions": 32434432,
+   "logs": 106171856,
+   "traces": 266613091
+  },
+  "2025-09-15": {
+   "window": "O",
+   "transactions": 30718368,
+   "logs": 108890688,
+   "traces": 270994500
+  },
+  "2025-09-16": {
+   "window": "O",
+   "transactions": 34797744,
+   "logs": 94568272,
+   "traces": 244837291
+  },
+  "2025-09-17": {
+   "window": "O",
+   "transactions": 34234640,
+   "logs": 103043072,
+   "traces": 257022675
+  },
+  "2025-09-18": {
+   "window": "O",
+   "transactions": 35573024,
+   "logs": 95495360,
+   "traces": 252356473
+  },
+  "2025-09-19": {
+   "window": "O",
+   "transactions": 28831760,
+   "logs": 98147088,
+   "traces": 267389514
+  },
+  "2025-09-20": {
+   "window": "O",
+   "transactions": 28524768,
+   "logs": 114059568,
+   "traces": 273594222
+  },
+  "2025-09-21": {
+   "window": "O",
+   "transactions": 31742944,
+   "logs": 100113760,
+   "traces": 263467507
+  },
+  "2025-09-22": {
+   "window": "O",
+   "transactions": 31626544,
+   "logs": 96201328,
+   "traces": 267307149
+  },
+  "2025-09-23": {
+   "window": "O",
+   "transactions": 28907824,
+   "logs": 103781008,
+   "traces": 264171546
+  },
+  "2025-09-24": {
+   "window": "O",
+   "transactions": 33473456,
+   "logs": 116469984,
+   "traces": 279506561
+  },
+  "2025-09-25": {
+   "window": "O",
+   "transactions": 29283904,
+   "logs": 106412240,
+   "traces": 277224948
+  },
+  "2025-09-26": {
+   "window": "O",
+   "transactions": 33674112,
+   "logs": 106589104,
+   "traces": 272160523
+  },
+  "2025-09-27": {
+   "window": "O",
+   "transactions": 27961568,
+   "logs": 120027792,
+   "traces": 296320563
+  },
+  "2025-09-28": {
+   "window": "O",
+   "transactions": 26161520,
+   "logs": 107912976,
+   "traces": 274302841
+  },
+  "2025-09-29": {
+   "window": "O",
+   "transactions": 35597040,
+   "logs": 110558720,
+   "traces": 267655234
+  },
+  "2025-09-30": {
+   "window": "O",
+   "transactions": 28685392,
+   "logs": 104787392,
+   "traces": 259084883
+  }
+ },
+ "coverage_days_missing": [],
+ "query_dry_runs": {
+  "q2_candidates.sql|D": {
+   "date_range": "2025-06-02..2025-06-15",
+   "ok": true,
+   "bytes": 46700719026,
+   "tib": 0.042474056523133186,
+   "usd_if_billed": 0.2654628532695824,
+   "gbp_if_billed": 0.2097156540829701,
+   "referenced_tables": [],
+   "output_schema": [
+    "transaction_hash:STRING",
+    "block_number:INTEGER",
+    "block_ts:TIMESTAMP",
+    "transaction_index:INTEGER",
+    "from_address:STRING",
+    "to_address:STRING",
+    "receipt_status:INTEGER",
+    "receipt_gas_used:INTEGER",
+    "receipt_effective_gas_price:INTEGER",
+    "base_fee_per_gas:INTEGER",
+    "fee_recipient:STRING",
+    "max_priority_fee_per_gas:INTEGER",
+    "transaction_type:INTEGER",
+    "value:NUMERIC",
+    "n_swaps:INTEGER",
+    "n_pools:INTEGER",
+    "pools:STRING",
+    "swap_logs:RECORD",
+    "transfers:RECORD",
+    "coinbase_wei:NUMERIC",
+    "prev_swap_tx:STRING",
+    "prev_swap_index:INTEGER",
+    "prev_swap_from:STRING"
+   ]
+  },
+  "q2_candidates.sql|V": {
+   "date_range": "2025-07-01..2025-07-30",
+   "ok": true,
+   "bytes": 108323565387,
+   "tib": 0.09851970879662986,
+   "usd_if_billed": 0.6157481799789366,
+   "gbp_if_billed": 0.4864410621833599,
+   "referenced_tables": [],
+   "output_schema": [
+    "transaction_hash:STRING",
+    "block_number:INTEGER",
+    "block_ts:TIMESTAMP",
+    "transaction_index:INTEGER",
+    "from_address:STRING",
+    "to_address:STRING",
+    "receipt_status:INTEGER",
+    "receipt_gas_used:INTEGER",
+    "receipt_effective_gas_price:INTEGER",
+    "base_fee_per_gas:INTEGER",
+    "fee_recipient:STRING",
+    "max_priority_fee_per_gas:INTEGER",
+    "transaction_type:INTEGER",
+    "value:NUMERIC",
+    "n_swaps:INTEGER",
+    "n_pools:INTEGER",
+    "pools:STRING",
+    "swap_logs:RECORD",
+    "transfers:RECORD",
+    "coinbase_wei:NUMERIC",
+    "prev_swap_tx:STRING",
+    "prev_swap_index:INTEGER",
+    "prev_swap_from:STRING"
+   ]
+  },
+  "q2_candidates.sql|O": {
+   "date_range": "2025-09-01..2025-09-30",
+   "ok": true,
+   "bytes": 140659758967,
+   "tib": 0.12792930553314363,
+   "usd_if_billed": 0.7995581595821477,
+   "gbp_if_billed": 0.6316509460698967,
+   "referenced_tables": [],
+   "output_schema": [
+    "transaction_hash:STRING",
+    "block_number:INTEGER",
+    "block_ts:TIMESTAMP",
+    "transaction_index:INTEGER",
+    "from_address:STRING",
+    "to_address:STRING",
+    "receipt_status:INTEGER",
+    "receipt_gas_used:INTEGER",
+    "receipt_effective_gas_price:INTEGER",
+    "base_fee_per_gas:INTEGER",
+    "fee_recipient:STRING",
+    "max_priority_fee_per_gas:INTEGER",
+    "transaction_type:INTEGER",
+    "value:NUMERIC",
+    "n_swaps:INTEGER",
+    "n_pools:INTEGER",
+    "pools:STRING",
+    "swap_logs:RECORD",
+    "transfers:RECORD",
+    "coinbase_wei:NUMERIC",
+    "prev_swap_tx:STRING",
+    "prev_swap_index:INTEGER",
+    "prev_swap_from:STRING"
+   ]
+  },
+  "q3_reverted.sql|D": {
+   "date_range": "2025-06-02..2025-06-15",
+   "ok": true,
+   "bytes": 2213277928,
+   "tib": 0.0020129645490669645,
+   "usd_if_billed": 0.012581028431668528,
+   "gbp_if_billed": 0.009939012461018137,
+   "referenced_tables": [],
+   "output_schema": [
+    "day:DATE",
+    "to_address:STRING",
+    "n_reverted:INTEGER",
+    "gas_used:INTEGER",
+    "gas_cost_wei:BIGNUMERIC",
+    "priority_paid_wei:BIGNUMERIC"
+   ]
+  },
+  "q3_reverted.sql|V": {
+   "date_range": "2025-07-01..2025-07-30",
+   "ok": true,
+   "bytes": 4322645608,
+   "tib": 0.003931423278118018,
+   "usd_if_billed": 0.024571395488237613,
+   "gbp_if_billed": 0.019411402435707714,
+   "referenced_tables": [],
+   "output_schema": [
+    "day:DATE",
+    "to_address:STRING",
+    "n_reverted:INTEGER",
+    "gas_used:INTEGER",
+    "gas_cost_wei:BIGNUMERIC",
+    "priority_paid_wei:BIGNUMERIC"
+   ]
+  },
+  "q3_reverted.sql|O": {
+   "date_range": "2025-09-01..2025-09-30",
+   "ok": true,
+   "bytes": 4671970132,
+   "tib": 0.004249132081895368,
+   "usd_if_billed": 0.02655707551184605,
+   "gbp_if_billed": 0.02098008965435838,
+   "referenced_tables": [],
+   "output_schema": [
+    "day:DATE",
+    "to_address:STRING",
+    "n_reverted:INTEGER",
+    "gas_used:INTEGER",
+    "gas_cost_wei:BIGNUMERIC",
+    "priority_paid_wei:BIGNUMERIC"
+   ]
+  },
+  "q4_ethusd.sql|D": {
+   "date_range": "2025-06-02..2025-06-15",
+   "ok": true,
+   "bytes": 18937681410,
+   "tib": 0.017223720906258677,
+   "usd_if_billed": 0.10764825566411673,
+   "gbp_if_billed": 0.08504212197465222,
+   "referenced_tables": [],
+   "output_schema": [
+    "bucket:TIMESTAMP",
+    "block_number:INTEGER",
+    "log_index:INTEGER",
+    "data:STRING"
+   ]
+  },
+  "q4_ethusd.sql|V": {
+   "date_range": "2025-07-01..2025-07-30",
+   "ok": true,
+   "bytes": 44992996542,
+   "tib": 0.04092089197183668,
+   "usd_if_billed": 0.25575557482397926,
+   "gbp_if_billed": 0.20204690411094361,
+   "referenced_tables": [],
+   "output_schema": [
+    "bucket:TIMESTAMP",
+    "block_number:INTEGER",
+    "log_index:INTEGER",
+    "data:STRING"
+   ]
+  },
+  "q4_ethusd.sql|O": {
+   "date_range": "2025-09-01..2025-09-30",
+   "ok": true,
+   "bytes": 62183344558,
+   "tib": 0.05655542241402145,
+   "usd_if_billed": 0.35347139008763406,
+   "gbp_if_billed": 0.2792423981692309,
+   "referenced_tables": [],
+   "output_schema": [
+    "bucket:TIMESTAMP",
+    "block_number:INTEGER",
+    "log_index:INTEGER",
+    "data:STRING"
+   ]
+  }
+ },
+ "totals": {
+  "bytes": 433005959558,
+  "tib": 0.39381662605410384,
+  "usd_if_all_billed": 2.461353912838149,
+  "usd_after_free_tier": 0.0,
+  "note": "Free tier 1 TiB/month applies per billing account; BigQuery sandbox (no billing) cannot be charged and fails queries beyond its limits"
+ }
+}

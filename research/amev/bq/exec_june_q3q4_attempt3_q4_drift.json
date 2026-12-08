@@ -1,0 +1,31 @@
+{
+ "window": [
+  "D",
+  "2025-06-02",
+  "2025-06-15"
+ ],
+ "started_utc": "2026-11-19T03:20:08+00:00",
+ "jobs": {
+  "q4_ethusd.sql": {
+   "sql_file": "q4_ethusd.sql",
+   "cap": 18948167170,
+   "fresh_dryrun": {
+    "ok": true,
+    "bytes": 19150045922,
+    "tib": 0.01741686530476727,
+    "usd_if_billed": 0.10885540815479544,
+    "gbp_if_billed": 0.0859957724422884,
+    "referenced_tables": [],
+    "output_schema": [
+     "bucket:TIMESTAMP",
+     "block_number:INTEGER",
+     "log_index:INTEGER",
+     "data:STRING"
+    ]
+   }
+  }
+ },
+ "status": "STOPPED",
+ "stop_reason": "fresh dry run 19150045922 not within cap 18948167170",
+ "finished_utc": "2026-11-19T03:20:09+00:00"
+}

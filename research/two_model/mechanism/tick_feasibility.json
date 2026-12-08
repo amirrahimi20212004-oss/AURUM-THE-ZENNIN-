@@ -1,0 +1,360 @@
+{
+ "per_day": [
+  {
+   "day": "2017-06-22",
+   "prints": 52230,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.5587210415470036,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 46107,
+   "prints_per_group": 1.1327997917886654,
+   "multi_price_group_share": 0.021970633526362592,
+   "sweep_direction_identifiable_share": 0.020582557962999112,
+   "tick_up_share": 0.20428568330188474,
+   "tick_down_share": 0.2058255796299911,
+   "zero_tick_share": 0.5898887370681243,
+   "vol_in_zero_tick_groups": 0.5340449079335369
+  },
+  {
+   "day": "2017-10-23",
+   "prints": 54463,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.5644749646549033,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 47592,
+   "prints_per_group": 1.144373003866196,
+   "multi_price_group_share": 0.024794083039166248,
+   "sweep_direction_identifiable_share": 0.022125567322239033,
+   "tick_up_share": 0.2051185073121533,
+   "tick_down_share": 0.20026475037821484,
+   "zero_tick_share": 0.5946167423096318,
+   "vol_in_zero_tick_groups": 0.5394673323862461
+  },
+  {
+   "day": "2017-12-04",
+   "prints": 124168,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.5886701887764964,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 109860,
+   "prints_per_group": 1.1302384853449845,
+   "multi_price_group_share": 0.034835244857090844,
+   "sweep_direction_identifiable_share": 0.03325141088658292,
+   "tick_up_share": 0.23376115055525215,
+   "tick_down_share": 0.22481339887129073,
+   "zero_tick_share": 0.5414254505734571,
+   "vol_in_zero_tick_groups": 0.5033257607588717
+  },
+  {
+   "day": "2018-06-07",
+   "prints": 122046,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.6440194680694165,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 110372,
+   "prints_per_group": 1.105769579241112,
+   "multi_price_group_share": 0.029645199869532127,
+   "sweep_direction_identifiable_share": 0.028856956474468162,
+   "tick_up_share": 0.2363552350233755,
+   "tick_down_share": 0.2360200050737506,
+   "zero_tick_share": 0.5276247599028738,
+   "vol_in_zero_tick_groups": 0.47118447353149784
+  },
+  {
+   "day": "2019-04-10",
+   "prints": 85246,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.6013654599629308,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 77825,
+   "prints_per_group": 1.0953549630581432,
+   "multi_price_group_share": 0.020661741085769354,
+   "sweep_direction_identifiable_share": 0.01954384837777064,
+   "tick_up_share": 0.2176678445229682,
+   "tick_down_share": 0.21534211371667203,
+   "zero_tick_share": 0.5669900417603598,
+   "vol_in_zero_tick_groups": 0.5102666191909709
+  },
+  {
+   "day": "2019-08-13",
+   "prints": 201665,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.6703840527607666,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 183232,
+   "prints_per_group": 1.1005992403073699,
+   "multi_price_group_share": 0.04262901676563046,
+   "sweep_direction_identifiable_share": 0.04229064792176039,
+   "tick_up_share": 0.30018228257073,
+   "tick_down_share": 0.29870874083129584,
+   "zero_tick_share": 0.4011089765979742,
+   "vol_in_zero_tick_groups": 0.3663892212012455
+  },
+  {
+   "day": "2019-08-30",
+   "prints": 115348,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.6540295453757325,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 105213,
+   "prints_per_group": 1.09632840048283,
+   "multi_price_group_share": 0.03426382671342895,
+   "sweep_direction_identifiable_share": 0.03364603233440735,
+   "tick_up_share": 0.25448376151236063,
+   "tick_down_share": 0.2564416944674137,
+   "zero_tick_share": 0.48907454402022565,
+   "vol_in_zero_tick_groups": 0.4372954192191643
+  },
+  {
+   "day": "2019-09-24",
+   "prints": 203692,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.6502219036584648,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 184533,
+   "prints_per_group": 1.1038242482374425,
+   "multi_price_group_share": 0.03829667322375944,
+   "sweep_direction_identifiable_share": 0.03775476473042762,
+   "tick_up_share": 0.26318869795646305,
+   "tick_down_share": 0.2637468637045948,
+   "zero_tick_share": 0.47306443833894213,
+   "vol_in_zero_tick_groups": 0.4231353015370802
+  },
+  {
+   "day": "2020-05-19",
+   "prints": 123789,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.7544854550889013,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 111414,
+   "prints_per_group": 1.111072217136087,
+   "multi_price_group_share": 0.05169906833970596,
+   "sweep_direction_identifiable_share": 0.05120541404132335,
+   "tick_up_share": 0.3510151327481286,
+   "tick_down_share": 0.3505753316459332,
+   "zero_tick_share": 0.29840953560593825,
+   "vol_in_zero_tick_groups": 0.2818668815260826
+  },
+  {
+   "day": "2021-07-19",
+   "prints": 241228,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.6982771485897159,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 215020,
+   "prints_per_group": 1.1218863361547764,
+   "multi_price_group_share": 0.05532043530834341,
+   "sweep_direction_identifiable_share": 0.05484606083155055,
+   "tick_up_share": 0.3589666077574179,
+   "tick_down_share": 0.3567063528974049,
+   "zero_tick_share": 0.2843270393451773,
+   "vol_in_zero_tick_groups": 0.2621450303609739
+  },
+  {
+   "day": "2021-08-03",
+   "prints": 189497,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.6846546383320052,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 169569,
+   "prints_per_group": 1.1175214809310665,
+   "multi_price_group_share": 0.04599307656470227,
+   "sweep_direction_identifiable_share": 0.045185145869822904,
+   "tick_up_share": 0.32820267855563223,
+   "tick_down_share": 0.3264983576007407,
+   "zero_tick_share": 0.34529896384362707,
+   "vol_in_zero_tick_groups": 0.31221466882873894
+  },
+  {
+   "day": "2021-08-30",
+   "prints": 132270,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.6382777651772888,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 119891,
+   "prints_per_group": 1.1032521206762809,
+   "multi_price_group_share": 0.03139518395876254,
+   "sweep_direction_identifiable_share": 0.03041095661892886,
+   "tick_up_share": 0.2610954950746928,
+   "tick_down_share": 0.2564245856653127,
+   "zero_tick_share": 0.48247991925999445,
+   "vol_in_zero_tick_groups": 0.44205470870745456
+  },
+  {
+   "day": "2022-01-06",
+   "prints": 287159,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.7385490268457544,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 252439,
+   "prints_per_group": 1.1375381775399205,
+   "multi_price_group_share": 0.06436010283672491,
+   "sweep_direction_identifiable_share": 0.06398377429794921,
+   "tick_up_share": 0.3860219696639584,
+   "tick_down_share": 0.3830668002963092,
+   "zero_tick_share": 0.2309112300397324,
+   "vol_in_zero_tick_groups": 0.21929909695070662
+  },
+  {
+   "day": "2022-02-11",
+   "prints": 324992,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.7421413450177236,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 281078,
+   "prints_per_group": 1.1562342125673302,
+   "multi_price_group_share": 0.0696034552686443,
+   "sweep_direction_identifiable_share": 0.06913383473626537,
+   "tick_up_share": 0.39520702438469035,
+   "tick_down_share": 0.3959292438397882,
+   "zero_tick_share": 0.20886373177552142,
+   "vol_in_zero_tick_groups": 0.20182061093675138
+  },
+  {
+   "day": "2022-07-28",
+   "prints": 209860,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.7115457924330506,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 187679,
+   "prints_per_group": 1.1181858385860965,
+   "multi_price_group_share": 0.05421490949973092,
+   "sweep_direction_identifiable_share": 0.05383660398872543,
+   "tick_up_share": 0.3610633048982571,
+   "tick_down_share": 0.3606370451675467,
+   "zero_tick_share": 0.2782996499341962,
+   "vol_in_zero_tick_groups": 0.2605309171832777
+  },
+  {
+   "day": "2022-10-28",
+   "prints": 230415,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.7130438556517588,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 205122,
+   "prints_per_group": 1.1233071050399275,
+   "multi_price_group_share": 0.05471865523932099,
+   "sweep_direction_identifiable_share": 0.05433351858893731,
+   "tick_up_share": 0.3466376107877263,
+   "tick_down_share": 0.3471690018623063,
+   "zero_tick_share": 0.3061933873499674,
+   "vol_in_zero_tick_groups": 0.28571311801472393
+  },
+  {
+   "day": "2022-12-01",
+   "prints": 210780,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.7112534396052757,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 188610,
+   "prints_per_group": 1.1175441386989025,
+   "multi_price_group_share": 0.05446158740257675,
+   "sweep_direction_identifiable_share": 0.05398971422512062,
+   "tick_up_share": 0.35165155612109644,
+   "tick_down_share": 0.35310959121997776,
+   "zero_tick_share": 0.2952388526589258,
+   "vol_in_zero_tick_groups": 0.27875592153180323
+  },
+  {
+   "day": "2023-01-18",
+   "prints": 213943,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.7026637936272746,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 192367,
+   "prints_per_group": 1.1121606096679784,
+   "multi_price_group_share": 0.04904167554726122,
+   "sweep_direction_identifiable_share": 0.04857901823077763,
+   "tick_up_share": 0.34558422182598886,
+   "tick_down_share": 0.34740366071103673,
+   "zero_tick_share": 0.30701211746297447,
+   "vol_in_zero_tick_groups": 0.2845411382339504
+  },
+  {
+   "day": "2023-05-01",
+   "prints": 176510,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.6788453911959662,
+   "ts_resolution_ns_min_gap": 1000,
+   "groups": 161951,
+   "prints_per_group": 1.0898975616081408,
+   "multi_price_group_share": 0.03253453204981754,
+   "sweep_direction_identifiable_share": 0.03190471191903724,
+   "tick_up_share": 0.31066186686096414,
+   "tick_down_share": 0.3111805422627832,
+   "zero_tick_share": 0.3781575908762526,
+   "vol_in_zero_tick_groups": 0.3450323831633932
+  },
+  {
+   "day": "2023-12-12",
+   "prints": 42195,
+   "kinds": [
+    "trade"
+   ],
+   "size1_share": 0.747197535252992,
+   "ts_resolution_ns_min_gap": 4000,
+   "groups": 37310,
+   "prints_per_group": 1.130930045564192,
+   "multi_price_group_share": 0.06692575716965961,
+   "sweep_direction_identifiable_share": 0.06665773251139105,
+   "tick_up_share": 0.3720450281425891,
+   "tick_down_share": 0.3688287322433664,
+   "zero_tick_share": 0.2591262396140445,
+   "vol_in_zero_tick_groups": 0.24721436759648452
+  }
+ ],
+ "median": {
+  "prints": 183003.5,
+  "size1_share": 0.6817500147639857,
+  "ts_resolution_ns_min_gap": 1000.0,
+  "groups": 165760.0,
+  "prints_per_group": 1.1175328098149846,
+  "multi_price_group_share": 0.044311046665166366,
+  "sweep_direction_identifiable_share": 0.04373789689579165,
+  "tick_up_share": 0.3194322727082982,
+  "tick_down_share": 0.31883944993176194,
+  "zero_tick_share": 0.36172827735993984,
+  "vol_in_zero_tick_groups": 0.32862352599606603,
+  "kinds": [
+   "trade"
+  ]
+ }
+}

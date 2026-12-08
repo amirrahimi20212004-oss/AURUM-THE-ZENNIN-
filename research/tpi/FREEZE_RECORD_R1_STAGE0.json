@@ -1,0 +1,23 @@
+{
+ "created_utc": "2026-11-17T21:10:14+00:00",
+ "version": "1.0",
+ "statement": "R1 Stage 0 complete (outcome-blind; no post-completion return computed). Verdict NO-GO for Stage 1. Stage 1 proposal frozen, not recommended; any run requires separate owner authorization and, if changed, a new freeze before outcomes.",
+ "data_files": {
+  "/home/user/aurum_data/databento/ohlcv-1m/NQ_FUT_ohlcv1m_20100606_20170101.dbn.zst": "1aa81ebb6dc0a1dd0ad40d9ce70f390a5c180fc6c7c2933cb2785e7cc23390d8",
+  "/home/user/aurum_data/databento/ohlcv-1m/NQ_c0_ohlcv1m_DEV_20170402_20220101.dbn.zst": "ee2435eacf66b90a765d4c0200ce65b97a15a75b737eb3e7d2151e1eedfcf8c3"
+ },
+ "files": {
+  "research/tpi/R1_STAGE0_DESIGN.md": "02ceacdf30b480ecb05a5a2bbd0e10012da30eed3940ba82d3d79bea088ad98c",
+  "research/tpi/r1_events.py": "bcefd8b7806217bde2bf8163007f046bad8125058761e531f068081e3e3f5056",
+  "research/tpi/tests/test_r1_events.py": "2b560800def15f78dba592d1b646a77346799d1a7cd8631ee781126131094cf1",
+  "research/tpi/r1_stage0.py": "29660e27302d6b9b0c0673c9816958dd11f5378de21a14245f32bd4858dc6aec",
+  "research/tpi/r1_stage0_supplement.py": "e83b8189c416ec6cb5fcb501b8247798630edd71626cb2f76d892c8456a4c785",
+  "research/tpi/r1_stage0.json": "acc47c68678e7ee53ce4247dffb61a41edd3a3197e805c49e0f435315936d604",
+  "research/tpi/r1_stage0_supplement.json": "64b0eb460ae9aebfab4f8f2a4061dff35a195f4df0a09350d0f45217be67c02d",
+  "research/tpi/r1_stage0_events.parquet": "d2a483b1effc0f0e66f8d37e5ae7db0d91e7bf6bee3708bb4319c4c78a686994",
+  "research/tpi/r1_stage0.log": "70e4ae07f54df4aee2938fd657ec54f138df6ae264f78e4d74644197f39ad52d",
+  "research/tpi/r1_stage0_supplement.log": "0647a0f3ae755fe84f2062af38c3669d9d6fea89f471c528bcd718cfc609ae39",
+  "research/tpi/R1_STAGE0_REPORT.md": "ac182eb3621339b99b8712624f438e0c9cceb7f9e3505675b82c1d88501a58a9",
+  "research/tpi/R1_STAGE1_PROPOSAL.md": "785cf15e47fce2f87b50b2e946509dd215b57ac6505e3faec95a4a93bd3baec4"
+ }
+}

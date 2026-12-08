@@ -1,0 +1,44 @@
+{
+ "VAL_NQFUT_1m_2022_2023": {
+  "request": {
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "NQ.FUT"
+   ],
+   "stype_in": "parent",
+   "schema": "ohlcv-1m",
+   "start": "2021-12-26",
+   "end": "2024-01-01"
+  },
+  "cost_usd": 3.786071613431,
+  "records": 1037057
+ },
+ "GAP_NQFUT_1m_2017Q1": {
+  "request": {
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "NQ.FUT"
+   ],
+   "stype_in": "parent",
+   "schema": "ohlcv-1m",
+   "start": "2017-01-01",
+   "end": "2017-04-03"
+  },
+  "cost_usd": 0.375840961933,
+  "records": 102948
+ },
+ "VAL_NQc0_1m_2022_2023": {
+  "request": {
+   "dataset": "GLBX.MDP3",
+   "symbols": [
+    "NQ.c.0"
+   ],
+   "stype_in": "continuous",
+   "schema": "ohlcv-1m",
+   "start": "2021-12-26",
+   "end": "2024-01-01"
+  },
+  "cost_usd": 2.588234618306,
+  "records": 708953
+ }
+}

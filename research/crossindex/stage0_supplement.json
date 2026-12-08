@@ -1,0 +1,302 @@
+{
+ "rule": "exclude all trading days of each expiry week (prior Friday evening .. expiry Friday) plus NQ step days, both instruments",
+ "excluded_trading_days": 179,
+ "excluded_hours": 3055,
+ "counts": {
+  "valid_rth_hours": 7482,
+  "psp_rth": 1020,
+  "psp_rate_rth": 0.136327185244587,
+  "doji_any_rate_rth": 0.026329858326650628,
+  "smt_rth": 2013,
+  "smt_rate_rth": 0.2701650785129513,
+  "smt_low_rth": 1058,
+  "smt_high_rth": 1235,
+  "smt_two_sided_rth": 280,
+  "outside_ambiguous_rth": 34,
+  "eq_low_rate_rth": 0.026707824453093543,
+  "eq_high_rate_rth": 0.03771305864984566,
+  "combined_rth": 324,
+  "combined_aligned_rth": 283,
+  "combined_misaligned_rth": 41,
+  "primary_eligible": 240,
+  "primary_usable": 239,
+  "primary_by_year": {
+   "2017": 48,
+   "2018": 33,
+   "2019": 31,
+   "2020": 62,
+   "2021": 65
+  },
+  "primary_by_hour": {
+   "9": 77,
+   "10": 49,
+   "11": 43,
+   "12": 45,
+   "13": 25
+  },
+  "primary_strong_share_ES": 0.4351464435146444,
+  "psp_all_sessions": 2782,
+  "combined_aligned_all_sessions": 747,
+  "psp_and_smt_same_hour_rth": 431,
+  "share_psp_followed_by_smt_rth": 0.3604004449388209
+ },
+ "clustering": {
+  "events": 239,
+  "event_days": 208,
+  "mean_events_per_event_day": 1.1490384615384615,
+  "events_per_day_distribution": {
+   "1": 178,
+   "2": 29,
+   "3": 1
+  },
+  "share_next_event_within_1h": 0.058577405857740586,
+  "share_next_event_within_2h": 0.08368200836820083,
+  "share_overlapping_outcome_windows": 0.0
+ },
+ "power": {
+  "scenarios": {
+   "icc0.0_rho0.0": {
+    "n_eff": 239.0,
+    "se_bp": 0.923,
+    "mde80_bp": 2.295,
+    "power_at_base_cost": 0.946,
+    "power_at_stress_cost": 1.0
+   },
+   "icc0.0_rho0.1": {
+    "n_eff": 235.1,
+    "se_bp": 0.931,
+    "mde80_bp": 2.314,
+    "power_at_base_cost": 0.943,
+    "power_at_stress_cost": 1.0
+   },
+   "icc0.0_rho0.2": {
+    "n_eff": 231.3,
+    "se_bp": 0.938,
+    "mde80_bp": 2.333,
+    "power_at_base_cost": 0.94,
+    "power_at_stress_cost": 1.0
+   },
+   "icc0.05_rho0.0": {
+    "n_eff": 237.2,
+    "se_bp": 0.926,
+    "mde80_bp": 2.303,
+    "power_at_base_cost": 0.944,
+    "power_at_stress_cost": 1.0
+   },
+   "icc0.05_rho0.1": {
+    "n_eff": 233.3,
+    "se_bp": 0.934,
+    "mde80_bp": 2.323,
+    "power_at_base_cost": 0.941,
+    "power_at_stress_cost": 1.0
+   },
+   "icc0.05_rho0.2": {
+    "n_eff": 229.5,
+    "se_bp": 0.942,
+    "mde80_bp": 2.342,
+    "power_at_base_cost": 0.938,
+    "power_at_stress_cost": 1.0
+   },
+   "icc0.1_rho0.0": {
+    "n_eff": 235.5,
+    "se_bp": 0.93,
+    "mde80_bp": 2.312,
+    "power_at_base_cost": 0.943,
+    "power_at_stress_cost": 1.0
+   },
+   "icc0.1_rho0.1": {
+    "n_eff": 231.6,
+    "se_bp": 0.938,
+    "mde80_bp": 2.331,
+    "power_at_base_cost": 0.94,
+    "power_at_stress_cost": 1.0
+   },
+   "icc0.1_rho0.2": {
+    "n_eff": 227.9,
+    "se_bp": 0.945,
+    "mde80_bp": 2.35,
+    "power_at_base_cost": 0.937,
+    "power_at_stress_cost": 1.0
+   },
+   "icc0.2_rho0.0": {
+    "n_eff": 232.1,
+    "se_bp": 0.937,
+    "mde80_bp": 2.329,
+    "power_at_base_cost": 0.94,
+    "power_at_stress_cost": 1.0
+   },
+   "icc0.2_rho0.1": {
+    "n_eff": 228.3,
+    "se_bp": 0.944,
+    "mde80_bp": 2.348,
+    "power_at_base_cost": 0.937,
+    "power_at_stress_cost": 1.0
+   },
+   "icc0.2_rho0.2": {
+    "n_eff": 224.6,
+    "se_bp": 0.952,
+    "mde80_bp": 2.367,
+    "power_at_base_cost": 0.934,
+    "power_at_stress_cost": 1.0
+   }
+  },
+  "decision_scenario": "icc0.1_rho0.1",
+  "mde_decision_bp": 2.331,
+  "break_even_bp": 3.0,
+  "underpowered": false,
+  "note": "sd = unconditional contemporaneous beta-hedged hourly residual s.d. (all valid RTH hours); no outcome examined"
+ },
+ "scale_after": {
+  "resid_sd_bp": 14.268297801141527,
+  "resid_N_sd_bp": 15.955961065248006,
+  "resid_E_sd_bp": 12.353275106012587,
+  "resid_excess_kurtosis": 6.417917460689562,
+  "rN_sd_bp": 37.03261548288974,
+  "rE_sd_bp": 29.622488184284848,
+  "beta_NE_quantiles": {
+   "0.05": 0.9603416583620241,
+   "0.5": 1.207261361429133,
+   "0.95": 1.4990565506299491
+  },
+  "beta_EN_quantiles": {
+   "0.05": 0.4268872107820664,
+   "0.5": 0.6628333273499267,
+   "0.95": 0.8558212507568137
+  },
+  "n_beta_hours": 7391
+ },
+ "corr_after": {
+  "all_hours": 0.904956930973459,
+  "rth": 0.8995044109032575,
+  "rth_by_year": {
+   "2017": 0.8044536361559795,
+   "2018": 0.9247809737247784,
+   "2019": 0.9380839489376547,
+   "2020": 0.893753346489265,
+   "2021": 0.8761285211531255
+  }
+ },
+ "es_intraday_jumps_in_expiry_weeks_z_gt10": [
+  {
+   "time": "2018-03-09 13:30:00+00:00",
+   "z": 12.1
+  },
+  {
+   "time": "2018-12-19 18:59:00+00:00",
+   "z": 13.7
+  },
+  {
+   "time": "2018-12-19 19:00:00+00:00",
+   "z": 33.9
+  },
+  {
+   "time": "2018-12-19 19:44:00+00:00",
+   "z": 10.2
+  },
+  {
+   "time": "2018-12-19 19:52:00+00:00",
+   "z": 12.8
+  },
+  {
+   "time": "2018-12-20 16:55:00+00:00",
+   "z": 10.2
+  },
+  {
+   "time": "2018-12-20 19:29:00+00:00",
+   "z": 10.5
+  },
+  {
+   "time": "2018-12-20 19:44:00+00:00",
+   "z": 10.5
+  },
+  {
+   "time": "2020-03-12 22:26:00+00:00",
+   "z": 15.4
+  },
+  {
+   "time": "2020-03-12 22:37:00+00:00",
+   "z": 16.4
+  },
+  {
+   "time": "2020-03-12 22:54:00+00:00",
+   "z": 10.2
+  },
+  {
+   "time": "2020-03-12 23:02:00+00:00",
+   "z": 19.4
+  },
+  {
+   "time": "2020-03-13 00:00:00+00:00",
+   "z": 10.0
+  },
+  {
+   "time": "2020-03-13 00:07:00+00:00",
+   "z": 13.2
+  },
+  {
+   "time": "2020-03-13 01:47:00+00:00",
+   "z": 15.8
+  },
+  {
+   "time": "2020-03-13 02:00:00+00:00",
+   "z": 10.7
+  },
+  {
+   "time": "2020-03-13 02:18:00+00:00",
+   "z": 11.9
+  },
+  {
+   "time": "2020-03-13 05:00:00+00:00",
+   "z": 128.7
+  },
+  {
+   "time": "2020-03-13 05:01:00+00:00",
+   "z": 20.9
+  },
+  {
+   "time": "2020-03-13 05:02:00+00:00",
+   "z": 18.3
+  },
+  {
+   "time": "2020-03-13 05:03:00+00:00",
+   "z": 26.3
+  },
+  {
+   "time": "2020-03-13 05:04:00+00:00",
+   "z": 10.5
+  },
+  {
+   "time": "2020-03-13 05:06:00+00:00",
+   "z": 13.7
+  },
+  {
+   "time": "2020-03-13 05:08:00+00:00",
+   "z": 13.5
+  },
+  {
+   "time": "2020-03-13 05:10:00+00:00",
+   "z": 20.9
+  },
+  {
+   "time": "2020-03-13 05:24:00+00:00",
+   "z": 18.5
+  },
+  {
+   "time": "2020-03-13 05:25:00+00:00",
+   "z": 10.6
+  },
+  {
+   "time": "2020-03-13 05:27:00+00:00",
+   "z": 10.5
+  },
+  {
+   "time": "2020-03-13 05:29:00+00:00",
+   "z": 11.4
+  },
+  {
+   "time": "2020-03-13 05:38:00+00:00",
+   "z": 16.4
+  }
+ ],
+ "n_es_intraday_jumps": 585
+}

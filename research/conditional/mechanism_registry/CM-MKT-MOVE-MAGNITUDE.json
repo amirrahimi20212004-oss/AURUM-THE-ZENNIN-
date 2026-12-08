@@ -1,0 +1,65 @@
+{
+ "entry_id": "CM-MKT-MOVE-MAGNITUDE",
+ "parent": "market behaviour (independent of S1): size of the 10:00->15:55 move",
+ "condition": {
+  "vol_exp": "high",
+  "or_width": "high",
+  "relvol30": "high",
+  "gap_abs": "high"
+ },
+ "feature_definition": {
+  "definition": "Spearman rank of feature vs |move| / (price x rv20 x sqrt(356)); features known by 10:00",
+  "avail_min": 30
+ },
+ "economic_rationale": "Volatility clusters beyond its 20-session average: a volatile prior session, a wide or busy opening half hour and a large gap all signal that the rest of the day will move more than rv20 alone implies (consistent with the long-memory realized-volatility result, AP-H23).",
+ "competing_explanations": [
+  {
+   "kind": "volatility_expansion",
+   "falsification_test": "On independent data the same four features must again correlate positively with the scaled move size (frozen, one-sided, Holm m=4)."
+  },
+  {
+   "kind": "liquidity_volume",
+   "falsification_test": "If opening volume (relvol30) carries information beyond range (or_width), its partial correlation controlling for or_width must be positive."
+  },
+  {
+   "kind": "statistical_coincidence",
+   "falsification_test": "Shift-null p 0.003 for each (Holm 0.032 of 10); replicate once on unused data."
+  }
+ ],
+ "supporting_evidence": [
+  "rho(vol_exp)=+0.31, rho(or_width)=+0.26, rho(relvol30)=+0.19, rho(|gap|)=+0.15; Holm 0.032 each",
+  "scaling check: log|move| on log expected move slope 0.98 (rv20 is calibrated); rv20_pct adds nothing after scaling (rho -0.04)"
+ ],
+ "contradictory_evidence": [
+  "predicting the SIZE of a move is not a directional edge; S1 profits on large days but loses more on ordinary days"
+ ],
+ "historical_performance": {
+  "source": "out/s1_tail_results.json#predictability.magnitude"
+ },
+ "validation_status": "PLAUSIBLE_MECHANISM",
+ "failure_conditions": [
+  "unknown"
+ ],
+ "markets": [
+  "NQ"
+ ],
+ "horizons": [
+  "intraday 10:00-15:55"
+ ],
+ "estimated_economic_value": "none directly (a volatility forecast, not a trade)",
+ "data_requirements": [
+  "1-minute OHLCV"
+ ],
+ "limitations": [
+  "development data; minimum p limited by the shift null (0.003)"
+ ],
+ "ledger_rows": [],
+ "learned_at": "2026-11-12T05:06:00+00:00",
+ "independent_test": {
+  "frozen_test": "Spearman of the four features vs scaled |move|, one-sided, Holm m=4",
+  "power": {
+   "CME 2010-2016 1-min (~1,300 mornings)": "detectable rho >= 0.085 (80% power); observed rho 0.15-0.31",
+   "CME VAL 2022-2023 (~420)": "detectable rho >= 0.15"
+  }
+ }
+}

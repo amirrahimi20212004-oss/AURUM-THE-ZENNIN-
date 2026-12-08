@@ -1,0 +1,34 @@
+{
+ "created_utc": "2026-11-18T01:55:11+00:00",
+ "version": "1.0",
+ "statement": "TPI Stage II DESIGN complete (spec/code/tests frozen at bcd87c7 before balance computation; Amendment A1 frozen at edee1bc before running). No order-flow file read; no footprint, forward return, P&L, purchase or 2022+ data. Verdict: NO-GO for Stage II execution.",
+ "inputs": {
+  "research/tpi/framework/tpi_catalogue.parquet": "3c5843237525a42f6c156b39bdfd809a5f04e258eee9274ccfd8e3e0aae5fa56",
+  "research/tpi/stage1_5/s15_classes.parquet": "165aab0e6bc00371ae3f25a5062c268a47de4096202833e9e071004238a524c1",
+  "research/tpi/stage1_5/s15_episodes.parquet": "8304c9156595702da2d2f78ac5f9ed165b234bc0112f3545ac62f173c77985f0",
+  "research/tpi/stage1_5/placebo_events.parquet": "2e7017a560b05ea7d8dd569a9e2a97de47ef942f2801472e5e310adf0534af6f",
+  "research/two_model/EXPERIMENT_REGISTRY.csv": "8a776e96dc2783079d6a111a9aea2b50fdbc889ac6a03c90256d502bbd11a4fa"
+ },
+ "data_files": {
+  "/home/user/aurum_data/databento/ohlcv-1m/NQ_FUT_ohlcv1m_20100606_20170101.dbn.zst": "1aa81ebb6dc0a1dd0ad40d9ce70f390a5c180fc6c7c2933cb2785e7cc23390d8",
+  "/home/user/aurum_data/databento/ohlcv-1m/NQ_c0_ohlcv1m_DEV_20170402_20220101.dbn.zst": "ee2435eacf66b90a765d4c0200ce65b97a15a75b737eb3e7d2151e1eedfcf8c3"
+ },
+ "files": {
+  "research/tpi/stage2_design/STAGE_II_DESIGN_REPORT.md": "42482b7e2dae5a652c3d1913ce681b5aebacff44f2491a1a98f02753a64c7273",
+  "research/tpi/stage2_design/STAGE_II_SPEC.md": "5f72a303478b355616b3651620fb68adbda0c8684398b0fc7b957f19f901bf7d",
+  "research/tpi/stage2_design/footprint.py": "af47b2f011a21d81616ea3e7377b3183813301577262e274b7b56b2cb591aa3a",
+  "research/tpi/stage2_design/matched_pairs.parquet": "7cd5cf9ca50fec551c5d4b376dfa1e5e8820401b67bd7d9a1425c3a58d3b03ae",
+  "research/tpi/stage2_design/matching.py": "069fd1ba541ece6d7c37b0aa92ece0e9c3d0ae94e404d4cbb3b8b0076d374816",
+  "research/tpi/stage2_design/matching_balance.json": "f662c665126f006b2781fc3b4e782c1fa1e116bb7f34fd5d0f01c48ea4d0369c",
+  "research/tpi/stage2_design/matching_balance.log": "a0eec3033280534033f46ccb20f00ae1e4c37efe645dcbfa58746058dbf258ac",
+  "research/tpi/stage2_design/matching_balance.py": "9d148153bcce36fc34332ebc9f5d5d4f817452bec43a63bd3bcd4feb31edbac7",
+  "research/tpi/stage2_design/pscore_match.json": "5fcdec69b13ea5dd0344bdd2473eed65e3e383857e7f2a75b0d42f649888686e",
+  "research/tpi/stage2_design/pscore_match.log": "142440c5b835a712c700fd42d545dc809b5416b73281e413d4de8e655702d7b6",
+  "research/tpi/stage2_design/pscore_match.py": "55d13af7f434c3decd2307720825827ac0d2fef90af57022794f6529f123017b",
+  "research/tpi/stage2_design/tests/test_stage2.py": "33b5fed014ac63d567a75367c318b0de6af24d456f0993439b9905b4b641717b",
+  "research/tpi/stage2_design/tests_pre_A1.log": "9e6ab3c6054abf0e7b92bcd34f7b6ee42528e1ac7dca0236ab2f8fa33885fced",
+  "research/tpi/stage2_design/tests_pre_run.log": "888880abb417da29eeff2cdfa840145bb53fee737a477a9a11a825df0e4f131d",
+  "research/tpi/stage2_design/units.py": "eba97d65e28ef6fcc1a8050a511996b6442998594d1c067424e1da0bebd32994"
+ },
+ "approval_file_exists": false
+}

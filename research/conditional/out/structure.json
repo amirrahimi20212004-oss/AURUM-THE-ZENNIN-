@@ -1,0 +1,224 @@
+{
+ "note": "structural only: counts of sessions and trades/signals per condition; no P&L read",
+ "C1": {
+  "C1-S1-a": {
+   "strategy": "S1",
+   "eligible_classified": 860,
+   "sessions_on": 296,
+   "frequency": 0.34418604651162793,
+   "trades_on": 281,
+   "trades_off": 556,
+   "sessions_on_2017_2019": 151,
+   "sessions_on_2020_2021": 145,
+   "episodes": 148
+  },
+  "C1-S1-b": {
+   "strategy": "S1",
+   "eligible_classified": 968,
+   "sessions_on": 91,
+   "frequency": 0.09400826446280992,
+   "trades_on": 88,
+   "trades_off": 857,
+   "sessions_on_2017_2019": 53,
+   "sessions_on_2020_2021": 38,
+   "episodes": 91
+  },
+  "C1-S1-c": {
+   "strategy": "S1",
+   "eligible_classified": 857,
+   "sessions_on": 273,
+   "frequency": 0.3185530921820303,
+   "trades_on": 263,
+   "trades_off": 571,
+   "sessions_on_2017_2019": 158,
+   "sessions_on_2020_2021": 115,
+   "episodes": 176
+  },
+  "C1-S1-d": {
+   "strategy": "S1",
+   "eligible_classified": 866,
+   "sessions_on": 310,
+   "frequency": 0.3579676674364896,
+   "trades_on": 300,
+   "trades_off": 543,
+   "sessions_on_2017_2019": 158,
+   "sessions_on_2020_2021": 152,
+   "episodes": 205
+  },
+  "C1-S2-a": {
+   "strategy": "S2",
+   "eligible_classified": 967,
+   "sessions_on": 188,
+   "frequency": 0.19441571871768357,
+   "trades_on": 188,
+   "trades_off": 779,
+   "sessions_on_2017_2019": 112,
+   "sessions_on_2020_2021": 76,
+   "episodes": 42
+  },
+  "C1-S2-b": {
+   "strategy": "S2",
+   "eligible_classified": 870,
+   "sessions_on": 289,
+   "frequency": 0.332183908045977,
+   "trades_on": 289,
+   "trades_off": 581,
+   "sessions_on_2017_2019": 160,
+   "sessions_on_2020_2021": 129,
+   "episodes": 183
+  },
+  "C1-S2-c": {
+   "strategy": "S2",
+   "eligible_classified": 967,
+   "sessions_on": 91,
+   "frequency": 0.09410548086866598,
+   "trades_on": 91,
+   "trades_off": 876,
+   "sessions_on_2017_2019": 53,
+   "sessions_on_2020_2021": 38,
+   "episodes": 91
+  },
+  "C1-S2-d": {
+   "strategy": "S2",
+   "eligible_classified": 860,
+   "sessions_on": 296,
+   "frequency": 0.34418604651162793,
+   "trades_on": 296,
+   "trades_off": 564,
+   "sessions_on_2017_2019": 151,
+   "sessions_on_2020_2021": 145,
+   "episodes": 148
+  },
+  "C1-S3-a": {
+   "strategy": "S3",
+   "eligible_classified": 860,
+   "sessions_on": 300,
+   "frequency": 0.3488372093023256,
+   "trades_on": 359,
+   "trades_off": 905,
+   "sessions_on_2017_2019": 132,
+   "sessions_on_2020_2021": 168,
+   "episodes": 136
+  },
+  "C1-S3-b": {
+   "strategy": "S3",
+   "eligible_classified": 870,
+   "sessions_on": 288,
+   "frequency": 0.3310344827586207,
+   "trades_on": 408,
+   "trades_off": 863,
+   "sessions_on_2017_2019": 156,
+   "sessions_on_2020_2021": 132,
+   "episodes": 196
+  },
+  "C1-S3-c": {
+   "strategy": "S3",
+   "eligible_classified": 968,
+   "sessions_on": 855,
+   "frequency": 0.8832644628099173,
+   "trades_on": 1234,
+   "trades_off": 177,
+   "sessions_on_2017_2019": 492,
+   "sessions_on_2020_2021": 363,
+   "episodes": 113
+  },
+  "C1-S3-d": {
+   "strategy": "S3",
+   "eligible_classified": 866,
+   "sessions_on": 295,
+   "frequency": 0.3406466512702079,
+   "trades_on": 422,
+   "trades_off": 844,
+   "sessions_on_2017_2019": 150,
+   "sessions_on_2020_2021": 145,
+   "episodes": 196
+  },
+  "C1-S4-a": {
+   "strategy": "S4",
+   "eligible_classified": 599,
+   "sessions_on": 538,
+   "frequency": 0.8981636060100167,
+   "trades_on": 538,
+   "trades_off": 61,
+   "sessions_on_2017_2019": 325,
+   "sessions_on_2020_2021": 213,
+   "episodes": 65
+  },
+  "C1-S4-b": {
+   "strategy": "S4",
+   "eligible_classified": 530,
+   "sessions_on": 108,
+   "frequency": 0.2037735849056604,
+   "trades_on": 108,
+   "trades_off": 422,
+   "sessions_on_2017_2019": 47,
+   "sessions_on_2020_2021": 61,
+   "episodes": 63
+  },
+  "C1-S4-c": {
+   "strategy": "S4",
+   "eligible_classified": 532,
+   "sessions_on": 339,
+   "frequency": 0.6372180451127819,
+   "trades_on": 339,
+   "trades_off": 193,
+   "sessions_on_2017_2019": 183,
+   "sessions_on_2020_2021": 156,
+   "episodes": 64
+  },
+  "C1-S4-d": {
+   "strategy": "S4",
+   "eligible_classified": 527,
+   "sessions_on": 143,
+   "frequency": 0.2713472485768501,
+   "trades_on": 143,
+   "trades_off": 384,
+   "sessions_on_2017_2019": 86,
+   "sessions_on_2020_2021": 57,
+   "episodes": 67
+  }
+ },
+ "C2": {
+  "C2-a": {
+   "eligible_classified": 992,
+   "sessions_on": 290,
+   "frequency": 0.2923387096774194,
+   "signals_on": 1270,
+   "signals_off": 2144,
+   "episodes": 218
+  },
+  "C2-b": {
+   "eligible_classified": 882,
+   "sessions_on": 306,
+   "frequency": 0.3469387755102041,
+   "signals_on": 1330,
+   "signals_off": 1715,
+   "episodes": 140
+  },
+  "C2-c": {
+   "eligible_classified": 888,
+   "sessions_on": 283,
+   "frequency": 0.3186936936936937,
+   "signals_on": 1051,
+   "signals_off": 2028,
+   "episodes": 206
+  },
+  "C2-d": {
+   "eligible_classified": 992,
+   "sessions_on": 878,
+   "frequency": 0.8850806451612904,
+   "signals_on": 3036,
+   "signals_off": 378,
+   "episodes": 114
+  },
+  "C2-e": {
+   "eligible_classified": 879,
+   "sessions_on": 298,
+   "frequency": 0.3390216154721274,
+   "signals_on": 1401,
+   "signals_off": 1644,
+   "episodes": 192
+  }
+ },
+ "C2_signals_total": 3414
+}

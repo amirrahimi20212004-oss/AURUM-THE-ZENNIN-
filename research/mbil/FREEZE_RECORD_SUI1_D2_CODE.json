@@ -1,0 +1,22 @@
+{
+ "created_utc": "2026-11-19T07:54:28+00:00",
+ "version": "sui1-d2-code-1",
+ "statement": "D2 evaluation code and execution spec frozen before any market data is loaded. Engine/state/transition code unchanged (D1 code record verified). Synthetic end-to-end smoke test of run_d2 passed (scratch outputs, integrity checks off, no market data).",
+ "files": {
+  "research/mbil/SUI1_D2_EXECUTION_SPEC.md": "1bdc361b5e09eada14a4e887d2c56cb2e04e822e8a448d08593fdf889bf29066",
+  "research/mbil/sui1/d2.py": "0eecc330566d1a404b04fe4872b4afe4e9a0501c0fb0bc54ad453b727d1e3ba5",
+  "research/mbil/sui1/run_d2.py": "b98b81d56a7dd28ffdf1ef60ed3b127ee4fdf3de2f34309a88b1ad44d77bad6d",
+  "research/mbil/sui1/tests/test_d2_lib.py": "0aef3f0c38d0c7bb02a8b2e27cd5fad444740e516f0c87f41ccd8cfaacbdf139",
+  "research/mbil/sui1/tests_pre_run_d2.log": "b0e519f096df895607036aad7968819be86d47004265cb589d049e20ae0f1aeb"
+ },
+ "relation": {
+  "d1_code_record": "0a5235e6ed3c7ebfc579033bc34b14ec6a8d93ddf4285831662a24cfbb0f7870",
+  "v1_2_record": "136b4bee5acfa14ab7327437b77218e6c590da3d39a36a7b60a50627ddd639ec"
+ },
+ "seeds": {
+  "bootstrap": "SeedSequence(20261119) child 11",
+  "F1_picks": "child 12",
+  "M8_sample": "child 13",
+  "F6_mutation": "child 14"
+ }
+}

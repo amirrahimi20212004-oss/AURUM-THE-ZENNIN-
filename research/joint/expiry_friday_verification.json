@@ -1,0 +1,392 @@
+{
+ "expiry_fridays": [
+  {
+   "day": "2010-06-18",
+   "expiring": "NQM0",
+   "next": "NQU0",
+   "rth_bars_by_contract": {
+    "NQU0": 390,
+    "NQZ0": 11
+   },
+   "other_contracts_with_rth": [
+    "NQZ0"
+   ],
+   "last_expiring_bar_et": "2010-06-18 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2010-09-17",
+   "expiring": "NQU0",
+   "next": "NQZ0",
+   "rth_bars_by_contract": {
+    "NQH1": 16,
+    "NQZ0": 390
+   },
+   "other_contracts_with_rth": [
+    "NQH1"
+   ],
+   "last_expiring_bar_et": "2010-09-17 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2010-12-17",
+   "expiring": "NQZ0",
+   "next": "NQH1",
+   "rth_bars_by_contract": {
+    "NQH1": 390,
+    "NQM1": 2
+   },
+   "other_contracts_with_rth": [
+    "NQM1"
+   ],
+   "last_expiring_bar_et": "2010-12-17 09:29:00-05:00",
+   "roll_window": true
+  },
+  {
+   "day": "2011-03-18",
+   "expiring": "NQH1",
+   "next": "NQM1",
+   "rth_bars_by_contract": {
+    "NQM1": 390,
+    "NQU1": 21
+   },
+   "other_contracts_with_rth": [
+    "NQU1"
+   ],
+   "last_expiring_bar_et": "2011-03-18 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2011-06-17",
+   "expiring": "NQM1",
+   "next": "NQU1",
+   "rth_bars_by_contract": {
+    "NQU1": 390,
+    "NQZ1": 10
+   },
+   "other_contracts_with_rth": [
+    "NQZ1"
+   ],
+   "last_expiring_bar_et": "2011-06-17 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2011-09-16",
+   "expiring": "NQU1",
+   "next": "NQZ1",
+   "rth_bars_by_contract": {
+    "NQH2": 10,
+    "NQZ1": 390
+   },
+   "other_contracts_with_rth": [
+    "NQH2"
+   ],
+   "last_expiring_bar_et": "2011-09-16 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2011-12-16",
+   "expiring": "NQZ1",
+   "next": "NQH2",
+   "rth_bars_by_contract": {
+    "NQH2": 390,
+    "NQM2": 5
+   },
+   "other_contracts_with_rth": [
+    "NQM2"
+   ],
+   "last_expiring_bar_et": "2011-12-16 09:29:00-05:00",
+   "roll_window": true
+  },
+  {
+   "day": "2012-03-16",
+   "expiring": "NQH2",
+   "next": "NQM2",
+   "rth_bars_by_contract": {
+    "NQM2": 390,
+    "NQU2": 4
+   },
+   "other_contracts_with_rth": [
+    "NQU2"
+   ],
+   "last_expiring_bar_et": "2012-03-16 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2012-06-15",
+   "expiring": "NQM2",
+   "next": "NQU2",
+   "rth_bars_by_contract": {
+    "NQU2": 390,
+    "NQZ2": 3
+   },
+   "other_contracts_with_rth": [
+    "NQZ2"
+   ],
+   "last_expiring_bar_et": "2012-06-15 09:28:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2012-09-21",
+   "expiring": "NQU2",
+   "next": "NQZ2",
+   "rth_bars_by_contract": {
+    "NQZ2": 390
+   },
+   "other_contracts_with_rth": [],
+   "last_expiring_bar_et": "2012-09-21 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2012-12-21",
+   "expiring": "NQZ2",
+   "next": "NQH3",
+   "rth_bars_by_contract": {
+    "NQH3": 390,
+    "NQM3": 4
+   },
+   "other_contracts_with_rth": [
+    "NQM3"
+   ],
+   "last_expiring_bar_et": "2012-12-21 09:28:00-05:00",
+   "roll_window": true
+  },
+  {
+   "day": "2013-03-15",
+   "expiring": "NQH3",
+   "next": "NQM3",
+   "rth_bars_by_contract": {
+    "NQM3": 390,
+    "NQU3": 1
+   },
+   "other_contracts_with_rth": [
+    "NQU3"
+   ],
+   "last_expiring_bar_et": "2013-03-15 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2013-06-21",
+   "expiring": "NQM3",
+   "next": "NQU3",
+   "rth_bars_by_contract": {
+    "NQU3": 390,
+    "NQZ3": 12
+   },
+   "other_contracts_with_rth": [
+    "NQZ3"
+   ],
+   "last_expiring_bar_et": "2013-06-21 09:28:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2013-09-20",
+   "expiring": "NQU3",
+   "next": "NQZ3",
+   "rth_bars_by_contract": {
+    "NQH4": 27,
+    "NQZ3": 390
+   },
+   "other_contracts_with_rth": [
+    "NQH4"
+   ],
+   "last_expiring_bar_et": "2013-09-20 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2013-12-20",
+   "expiring": "NQZ3",
+   "next": "NQH4",
+   "rth_bars_by_contract": {
+    "NQH4": 390,
+    "NQM4": 3
+   },
+   "other_contracts_with_rth": [
+    "NQM4"
+   ],
+   "last_expiring_bar_et": "2013-12-20 09:29:00-05:00",
+   "roll_window": true
+  },
+  {
+   "day": "2014-03-21",
+   "expiring": "NQH4",
+   "next": "NQM4",
+   "rth_bars_by_contract": {
+    "NQM4": 390,
+    "NQU4": 32
+   },
+   "other_contracts_with_rth": [
+    "NQU4"
+   ],
+   "last_expiring_bar_et": "2014-03-21 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2014-06-20",
+   "expiring": "NQM4",
+   "next": "NQU4",
+   "rth_bars_by_contract": {
+    "NQU4": 390,
+    "NQZ4": 15
+   },
+   "other_contracts_with_rth": [
+    "NQZ4"
+   ],
+   "last_expiring_bar_et": "2014-06-20 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2014-09-19",
+   "expiring": "NQU4",
+   "next": "NQZ4",
+   "rth_bars_by_contract": {
+    "NQH5": 25,
+    "NQZ4": 390
+   },
+   "other_contracts_with_rth": [
+    "NQH5"
+   ],
+   "last_expiring_bar_et": "2014-09-19 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2014-12-19",
+   "expiring": "NQZ4",
+   "next": "NQH5",
+   "rth_bars_by_contract": {
+    "NQH5": 390,
+    "NQM5": 6
+   },
+   "other_contracts_with_rth": [
+    "NQM5"
+   ],
+   "last_expiring_bar_et": "2014-12-19 09:29:00-05:00",
+   "roll_window": true
+  },
+  {
+   "day": "2015-03-20",
+   "expiring": "NQH5",
+   "next": "NQM5",
+   "rth_bars_by_contract": {
+    "NQM5": 390,
+    "NQU5": 2
+   },
+   "other_contracts_with_rth": [
+    "NQU5"
+   ],
+   "last_expiring_bar_et": "2015-03-20 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2015-06-19",
+   "expiring": "NQM5",
+   "next": "NQU5",
+   "rth_bars_by_contract": {
+    "NQU5": 390,
+    "NQZ5": 20
+   },
+   "other_contracts_with_rth": [
+    "NQZ5"
+   ],
+   "last_expiring_bar_et": "2015-06-19 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2015-09-18",
+   "expiring": "NQU5",
+   "next": "NQZ5",
+   "rth_bars_by_contract": {
+    "NQH6": 6,
+    "NQM6": 3,
+    "NQZ5": 390
+   },
+   "other_contracts_with_rth": [
+    "NQH6",
+    "NQM6"
+   ],
+   "last_expiring_bar_et": "2015-09-18 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2015-12-18",
+   "expiring": "NQZ5",
+   "next": "NQH6",
+   "rth_bars_by_contract": {
+    "NQH6": 390,
+    "NQM6": 41,
+    "NQU6": 1
+   },
+   "other_contracts_with_rth": [
+    "NQM6",
+    "NQU6"
+   ],
+   "last_expiring_bar_et": "2015-12-18 09:29:00-05:00",
+   "roll_window": true
+  },
+  {
+   "day": "2016-03-18",
+   "expiring": "NQH6",
+   "next": "NQM6",
+   "rth_bars_by_contract": {
+    "NQM6": 390,
+    "NQU6": 32,
+    "NQZ6": 1
+   },
+   "other_contracts_with_rth": [
+    "NQU6",
+    "NQZ6"
+   ],
+   "last_expiring_bar_et": "2016-03-18 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2016-06-17",
+   "expiring": "NQM6",
+   "next": "NQU6",
+   "rth_bars_by_contract": {
+    "NQU6": 390,
+    "NQZ6": 21
+   },
+   "other_contracts_with_rth": [
+    "NQZ6"
+   ],
+   "last_expiring_bar_et": "2016-06-17 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2016-09-16",
+   "expiring": "NQU6",
+   "next": "NQZ6",
+   "rth_bars_by_contract": {
+    "NQH7": 34,
+    "NQM7": 3,
+    "NQZ6": 390
+   },
+   "other_contracts_with_rth": [
+    "NQH7",
+    "NQM7"
+   ],
+   "last_expiring_bar_et": "2016-09-16 09:29:00-04:00",
+   "roll_window": true
+  },
+  {
+   "day": "2016-12-16",
+   "expiring": "NQZ6",
+   "next": "NQH7",
+   "rth_bars_by_contract": {
+    "NQH7": 390,
+    "NQM7": 23
+   },
+   "other_contracts_with_rth": [
+    "NQM7"
+   ],
+   "last_expiring_bar_et": "2016-12-16 09:29:00-05:00",
+   "roll_window": true
+  }
+ ],
+ "d20141231_bars_any_contract": 0,
+ "d20141231_neighbours": {
+  "2014-12-30": 1244,
+  "2015-01-02": 1299
+ }
+}

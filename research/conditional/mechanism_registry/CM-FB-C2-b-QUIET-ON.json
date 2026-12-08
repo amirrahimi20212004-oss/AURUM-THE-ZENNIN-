@@ -1,0 +1,81 @@
+{
+ "entry_id": "CM-FB-C2-b-QUIET-ON",
+ "parent": "FB Model B BV2-VA-4R (value-area failed auction) on CME NQ DEV",
+ "condition": {
+  "on_range": "low (causal trailing tercile)"
+ },
+ "feature_definition": {
+  "definition": "on_range = overnight range / prior-20 median RTH range <= trailing-252 1/3 quantile (strictly prior)",
+  "avail_min": 0
+ },
+ "economic_rationale": "Auction theory: after a quiet overnight session there is no inventory imbalance to resolve, so failed auctions at the prior value area revert instead of starting trends.",
+ "competing_explanations": [
+  {
+   "kind": "liquidity_volume",
+   "falsification_test": "If quiet overnight sessions mean balanced inventory, the effect should be larger when the open is also inside value (C2-a); C2-a AND C2-b must out-earn C2-b alone on independent data."
+  },
+  {
+   "kind": "volatility_contraction",
+   "falsification_test": "If on_range low only proxies low volatility, the effect must vanish within an rv20 tercile; a surviving within-tercile difference refutes the pure-volatility reading."
+  },
+  {
+   "kind": "statistical_coincidence",
+   "falsification_test": "Raw p 0.018 is one of 5 pilot and 19 family tests (Holm 0.091 / 0.346); one frozen test on data never used for Model B settles it."
+  }
+ ],
+ "supporting_evidence": [
+  "C2-b: +0.50 vs -2.01 pts/trade, difference +2.51 [+0.21, +4.77], p 0.018, matched-frequency p 0.030",
+  "condition mean positive in both halves (2017-19 +0.57, 2020-21 +0.46) and leave-one-year-out minimum +0.13",
+  "C2-a (open inside value) points the same way: +1.80 [-0.64, +4.41]"
+ ],
+ "contradictory_evidence": [
+  "not economic: conditional mean +0.50 pts/trade, -0.08 at stress costs; trimmed mean -3.0",
+  "only 40% of episodes positive",
+  "C2-e (small gap), another balanced-open proxy, points the other way (-0.72)",
+  "family Holm 0.346"
+ ],
+ "historical_performance": {
+  "source": "out/c2_results.json#A_prespecified.C2-b",
+  "frozen_verdict": "PLAUSIBLE_MECHANISM",
+  "holm_pilot": 0.091,
+  "holm_family": 0.3458
+ },
+ "validation_status": "PLAUSIBLE_MECHANISM",
+ "failure_conditions": [
+  "active overnight sessions (strategy -2.0 pts/trade)",
+  "stress costs"
+ ],
+ "markets": [
+  "NQ"
+ ],
+ "horizons": [
+  "intraday 09:45-15:55"
+ ],
+ "estimated_economic_value": "~0 (conditional mean +0.5 pts before stress costs): value would come from avoiding non-quiet days, not from trading quiet ones",
+ "data_requirements": [
+  "CME 1-minute OHLCV with volume (value-area construction)"
+ ],
+ "limitations": [
+  "development evidence on explored data",
+  "VAL is not independent for Model B (LSE VAL outcomes viewed)",
+  "power estimate optimistic (DEV effect inflated by selection)"
+ ],
+ "ledger_rows": [
+  "C0221",
+  "C0248",
+  "C0249"
+ ],
+ "learned_at": "2026-11-12T04:20:35+00:00",
+ "independent_test": {
+  "frozen_test": "BV2-VA-4R net pts, on_range low vs not, one-sided, single test",
+  "power": {
+   "CME NQ 1-min 2010-06..2016-12 (~$9.05; never used for Model B)": {
+    "expected_on": 640,
+    "expected_off": 942,
+    "mde_pts_80pct": 3.0,
+    "power_at_observed_effect": 0.66
+   },
+   "CME VAL 2022-2023": "not independent for this family"
+  }
+ }
+}

@@ -1,0 +1,1110 @@
+{
+ "status": {
+  "fomc": "OK (43 statements)",
+  "alfred:PAYEMS": "OK (57 releases)",
+  "alfred:CPIAUCSL": "OK (57 releases)",
+  "earnings": "UNAVAILABLE: data.sec.gov is refused by this environment's network policy (proxy 403), and SEC asks automated clients for a contact identity that is not supplied. Earnings = UNKNOWN.",
+  "other_news": "UNAVAILABLE: no point-in-time news archive is held. Unscheduled news = UNKNOWN."
+ },
+ "catalysts": [
+  {
+   "kind": "NFP",
+   "date": "2017-04-07",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2017-03",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2017-04-14",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2017-03",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2017-05-03",
+   "time_et": "14:00",
+   "source": "fomchistorical2017.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2017-05-05",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2017-04",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2017-05-12",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2017-04",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2017-06-02",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2017-05",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2017-06-14",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2017-05",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2017-06-14",
+   "time_et": "14:00",
+   "source": "fomchistorical2017.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2017-07-07",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2017-06",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2017-07-14",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2017-06",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2017-07-26",
+   "time_et": "14:00",
+   "source": "fomchistorical2017.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2017-08-04",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2017-07",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2017-08-11",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2017-07",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2017-09-01",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2017-08",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2017-09-14",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2017-08",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2017-09-20",
+   "time_et": "14:00",
+   "source": "fomchistorical2017.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2017-10-06",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2017-09",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2017-10-13",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2017-09",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2017-11-01",
+   "time_et": "14:00",
+   "source": "fomchistorical2017.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2017-11-03",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2017-10",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2017-11-15",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2017-10",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2017-12-08",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2017-11",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2017-12-13",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2017-11",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2017-12-13",
+   "time_et": "14:00",
+   "source": "fomchistorical2017.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2018-01-05",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2017-12",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2018-01-12",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2017-12",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2018-01-31",
+   "time_et": "14:00",
+   "source": "fomchistorical2018.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2018-02-02",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2018-01",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2018-02-14",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2018-01",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2018-03-09",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2018-02",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2018-03-13",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2018-02",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2018-03-21",
+   "time_et": "14:00",
+   "source": "fomchistorical2018.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2018-04-06",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2018-03",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2018-04-11",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2018-03",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2018-05-02",
+   "time_et": "14:00",
+   "source": "fomchistorical2018.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2018-05-04",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2018-04",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2018-05-10",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2018-04",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2018-06-01",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2018-05",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2018-06-12",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2018-05",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2018-06-13",
+   "time_et": "14:00",
+   "source": "fomchistorical2018.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2018-07-06",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2018-06",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2018-07-12",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2018-06",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2018-08-01",
+   "time_et": "14:00",
+   "source": "fomchistorical2018.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2018-08-03",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2018-07",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2018-08-10",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2018-07",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2018-09-07",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2018-08",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2018-09-13",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2018-08",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2018-09-26",
+   "time_et": "14:00",
+   "source": "fomchistorical2018.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2018-10-05",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2018-09",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2018-10-11",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2018-09",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2018-11-02",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2018-10",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2018-11-08",
+   "time_et": "14:00",
+   "source": "fomchistorical2018.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2018-11-14",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2018-10",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2018-12-07",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2018-11",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2018-12-12",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2018-11",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2018-12-19",
+   "time_et": "14:00",
+   "source": "fomchistorical2018.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2019-01-04",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2018-12",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2019-01-11",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2018-12",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2019-01-30",
+   "time_et": "14:00",
+   "source": "fomchistorical2019.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2019-02-01",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2019-01",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2019-02-13",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2019-01",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2019-03-08",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2019-02",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2019-03-12",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2019-02",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2019-03-20",
+   "time_et": "14:00",
+   "source": "fomchistorical2019.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2019-04-05",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2019-03",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2019-04-10",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2019-03",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2019-05-01",
+   "time_et": "14:00",
+   "source": "fomchistorical2019.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2019-05-03",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2019-04",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2019-05-10",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2019-04",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2019-06-07",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2019-05",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2019-06-12",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2019-05",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2019-06-19",
+   "time_et": "14:00",
+   "source": "fomchistorical2019.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2019-07-05",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2019-06",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2019-07-11",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2019-06",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2019-07-31",
+   "time_et": "14:00",
+   "source": "fomchistorical2019.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2019-08-02",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2019-07",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2019-08-13",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2019-07",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2019-09-06",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2019-08",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2019-09-12",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2019-08",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2019-09-18",
+   "time_et": "14:00",
+   "source": "fomchistorical2019.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2019-10-04",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2019-09",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2019-10-10",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2019-09",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC_unscheduled",
+   "date": "2019-10-11",
+   "time_et": null,
+   "source": "fomchistorical2019.htm",
+   "quality": "DATE_ONLY"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2019-10-30",
+   "time_et": "14:00",
+   "source": "fomchistorical2019.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2019-11-01",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2019-10",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2019-11-13",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2019-10",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2019-12-06",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2019-11",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2019-12-11",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2019-11",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2019-12-11",
+   "time_et": "14:00",
+   "source": "fomchistorical2019.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2020-01-10",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2019-12",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2020-01-14",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2019-12",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2020-01-29",
+   "time_et": "14:00",
+   "source": "fomchistorical2020.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2020-02-07",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2020-01",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2020-02-13",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2020-01",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC_unscheduled",
+   "date": "2020-03-03",
+   "time_et": null,
+   "source": "fomchistorical2020.htm",
+   "quality": "DATE_ONLY"
+  },
+  {
+   "kind": "NFP",
+   "date": "2020-03-06",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2020-02",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2020-03-11",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2020-02",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC_unscheduled",
+   "date": "2020-03-15",
+   "time_et": null,
+   "source": "fomchistorical2020.htm",
+   "quality": "DATE_ONLY"
+  },
+  {
+   "kind": "FOMC_unscheduled",
+   "date": "2020-03-23",
+   "time_et": null,
+   "source": "fomchistorical2020.htm",
+   "quality": "DATE_ONLY"
+  },
+  {
+   "kind": "FOMC_unscheduled",
+   "date": "2020-03-31",
+   "time_et": null,
+   "source": "fomchistorical2020.htm",
+   "quality": "DATE_ONLY"
+  },
+  {
+   "kind": "NFP",
+   "date": "2020-04-03",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2020-03",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2020-04-10",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2020-03",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2020-04-29",
+   "time_et": "14:00",
+   "source": "fomchistorical2020.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2020-05-08",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2020-04",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2020-05-12",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2020-04",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2020-06-05",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2020-05",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2020-06-10",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2020-05",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2020-06-10",
+   "time_et": "14:00",
+   "source": "fomchistorical2020.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2020-07-02",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2020-06",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2020-07-14",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2020-06",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2020-07-29",
+   "time_et": "14:00",
+   "source": "fomchistorical2020.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2020-08-07",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2020-07",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2020-08-12",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2020-07",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC_unscheduled",
+   "date": "2020-08-27",
+   "time_et": null,
+   "source": "fomchistorical2020.htm",
+   "quality": "DATE_ONLY"
+  },
+  {
+   "kind": "NFP",
+   "date": "2020-09-04",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2020-08",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2020-09-11",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2020-08",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2020-09-16",
+   "time_et": "14:00",
+   "source": "fomchistorical2020.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2020-10-02",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2020-09",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2020-10-13",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2020-09",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2020-11-05",
+   "time_et": "14:00",
+   "source": "fomchistorical2020.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2020-11-06",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2020-10",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2020-11-12",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2020-10",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2020-12-04",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2020-11",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2020-12-10",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2020-11",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2020-12-16",
+   "time_et": "14:00",
+   "source": "fomchistorical2020.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2021-01-08",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2020-12",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2021-01-13",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2020-12",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2021-01-27",
+   "time_et": "14:00",
+   "source": "fomccalendars.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2021-02-05",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2021-01",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2021-02-10",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2021-01",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2021-03-05",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2021-02",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2021-03-10",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2021-02",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2021-03-17",
+   "time_et": "14:00",
+   "source": "fomccalendars.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2021-04-02",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2021-03",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2021-04-13",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2021-03",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2021-04-28",
+   "time_et": "14:00",
+   "source": "fomccalendars.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2021-05-07",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2021-04",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2021-05-12",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2021-04",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2021-06-04",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2021-05",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2021-06-10",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2021-05",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2021-06-16",
+   "time_et": "14:00",
+   "source": "fomccalendars.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2021-07-02",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2021-06",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2021-07-13",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2021-06",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2021-07-28",
+   "time_et": "14:00",
+   "source": "fomccalendars.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2021-08-06",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2021-07",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2021-08-11",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2021-07",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2021-09-03",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2021-08",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2021-09-14",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2021-08",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2021-09-22",
+   "time_et": "14:00",
+   "source": "fomccalendars.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2021-10-08",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2021-09",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2021-10-13",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2021-09",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2021-11-03",
+   "time_et": "14:00",
+   "source": "fomccalendars.htm",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2021-11-05",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2021-10",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2021-11-10",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2021-10",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "NFP",
+   "date": "2021-12-03",
+   "time_et": "08:30",
+   "source": "ALFRED PAYEMS ref 2021-11",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "CPI",
+   "date": "2021-12-10",
+   "time_et": "08:30",
+   "source": "ALFRED CPIAUCSL ref 2021-11",
+   "quality": "ASSUMED_TIME"
+  },
+  {
+   "kind": "FOMC",
+   "date": "2021-12-15",
+   "time_et": "14:00",
+   "source": "fomccalendars.htm",
+   "quality": "ASSUMED_TIME"
+  }
+ ]
+}

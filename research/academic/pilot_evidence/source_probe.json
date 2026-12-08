@@ -1,0 +1,32 @@
+{
+ "note": "first probe (before the owner approved 7 hosts) and second probe (after)",
+ "before_host_change": {
+  "ssrn_robots": "ProxyError",
+  "papers_ssrn_robots": "ProxyError",
+  "arxiv_robots": "ProxyError",
+  "arxiv_api": "ProxyError",
+  "arxiv_oai": "ProxyError",
+  "crossref": "ProxyError",
+  "openalex": "ProxyError",
+  "semanticscholar": "ProxyError",
+  "repec_ideas_robots": "ProxyError",
+  "repec_ftp_info": "ProxyError",
+  "nber_robots": "ProxyError",
+  "nber_api": "ProxyError",
+  "fed_robots": 404,
+  "doaj": "ProxyError",
+  "core": "ProxyError",
+  "unpaywall": "ProxyError",
+  "github_api": 200,
+  "zenodo": "ProxyError"
+ },
+ "after_host_change": {
+  "api.crossref.org": 200,
+  "export.arxiv.org (API)": 200,
+  "info.arxiv.org (terms)": 200,
+  "ideas.repec.org/robots.txt": 200,
+  "www.nber.org/robots.txt": 200,
+  "www.ssrn.com/robots.txt": "403 'Content Blocked' (bot protection; not circumvented)",
+  "api.openalex.org": "429: anonymous budget exhausted; free API key required"
+ }
+}

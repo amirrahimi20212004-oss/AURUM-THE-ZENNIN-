@@ -1,0 +1,295 @@
+{
+ "projects_list_status": 200,
+ "projects_visible": 2,
+ "project_used": "set",
+ "metadata": {
+  "crypto_ethereum": {
+   "list_status": 200,
+   "tables": [
+    "amended_tokens",
+    "balances",
+    "blocks",
+    "contracts",
+    "logs",
+    "token_supply_latest",
+    "token_transfers",
+    "tokens",
+    "tokens_latest",
+    "traces",
+    "transactions"
+   ]
+  },
+  "goog_blockchain_ethereum_mainnet_us": {
+   "list_status": 200,
+   "tables": [
+    "accounts",
+    "accounts_state",
+    "accounts_state_by_address",
+    "blocks",
+    "decoded_events",
+    "logs",
+    "receipts",
+    "token_transfers",
+    "traces",
+    "transactions",
+    "transactions_by_from_address",
+    "transactions_by_to_address"
+   ]
+  },
+  "crypto_ethereum.blocks": {
+   "numRows": "0",
+   "numBytes": "0",
+   "lastModifiedTime": "1788287490423",
+   "timePartitioning": null,
+   "clustering": null,
+   "fields": [
+    "timestamp:TIMESTAMP",
+    "number:INTEGER",
+    "hash:STRING",
+    "parent_hash:STRING",
+    "nonce:STRING",
+    "sha3_uncles:STRING",
+    "logs_bloom:STRING",
+    "transactions_root:STRING",
+    "state_root:STRING",
+    "receipts_root:STRING",
+    "miner:STRING",
+    "difficulty:NUMERIC",
+    "total_difficulty:NUMERIC",
+    "size:INTEGER",
+    "extra_data:STRING",
+    "gas_limit:INTEGER",
+    "gas_used:INTEGER",
+    "transaction_count:INTEGER",
+    "base_fee_per_gas:INTEGER",
+    "withdrawals_root:STRING",
+    "withdrawals:RECORD",
+    "blob_gas_used:INTEGER",
+    "excess_blob_gas:INTEGER"
+   ]
+  },
+  "crypto_ethereum.transactions": {
+   "numRows": "0",
+   "numBytes": "0",
+   "lastModifiedTime": "1788287567368",
+   "timePartitioning": null,
+   "clustering": null,
+   "fields": [
+    "hash:STRING",
+    "nonce:INTEGER",
+    "transaction_index:INTEGER",
+    "from_address:STRING",
+    "to_address:STRING",
+    "value:NUMERIC",
+    "gas:INTEGER",
+    "gas_price:INTEGER",
+    "input:STRING",
+    "receipt_cumulative_gas_used:INTEGER",
+    "receipt_gas_used:INTEGER",
+    "receipt_contract_address:STRING",
+    "receipt_root:STRING",
+    "receipt_status:INTEGER",
+    "block_timestamp:TIMESTAMP",
+    "block_number:INTEGER",
+    "block_hash:STRING",
+    "max_fee_per_gas:INTEGER",
+    "max_priority_fee_per_gas:INTEGER",
+    "transaction_type:INTEGER",
+    "receipt_effective_gas_price:INTEGER",
+    "max_fee_per_blob_gas:INTEGER",
+    "blob_versioned_hashes:STRING",
+    "receipt_blob_gas_price:INTEGER",
+    "receipt_blob_gas_used:INTEGER"
+   ]
+  },
+  "crypto_ethereum.logs": {
+   "numRows": "0",
+   "numBytes": "0",
+   "lastModifiedTime": "1788287505978",
+   "timePartitioning": null,
+   "clustering": null,
+   "fields": [
+    "log_index:INTEGER",
+    "transaction_hash:STRING",
+    "transaction_index:INTEGER",
+    "address:STRING",
+    "data:STRING",
+    "topics:STRING",
+    "block_timestamp:TIMESTAMP",
+    "block_number:INTEGER",
+    "block_hash:STRING"
+   ]
+  },
+  "crypto_ethereum.traces": {
+   "numRows": "0",
+   "numBytes": "0",
+   "lastModifiedTime": "1788287559369",
+   "timePartitioning": null,
+   "clustering": null,
+   "fields": [
+    "transaction_hash:STRING",
+    "transaction_index:INTEGER",
+    "from_address:STRING",
+    "to_address:STRING",
+    "value:NUMERIC",
+    "input:STRING",
+    "output:STRING",
+    "trace_type:STRING",
+    "call_type:STRING",
+    "reward_type:STRING",
+    "gas:INTEGER",
+    "gas_used:INTEGER",
+    "subtraces:INTEGER",
+    "trace_address:STRING",
+    "error:STRING",
+    "status:INTEGER",
+    "block_timestamp:TIMESTAMP",
+    "block_number:INTEGER",
+    "block_hash:STRING",
+    "trace_id:STRING"
+   ]
+  },
+  "crypto_ethereum.token_transfers": {
+   "numRows": "0",
+   "numBytes": "0",
+   "lastModifiedTime": "1788287544794",
+   "timePartitioning": null,
+   "clustering": null,
+   "fields": [
+    "token_address:STRING",
+    "from_address:STRING",
+    "to_address:STRING",
+    "value:STRING",
+    "transaction_hash:STRING",
+    "log_index:INTEGER",
+    "block_timestamp:TIMESTAMP",
+    "block_number:INTEGER",
+    "block_hash:STRING"
+   ]
+  }
+ },
+ "coverage_days_missing": [],
+ "query_dry_runs": {
+  "q2_candidates.sql|D": {
+   "date_range": "2025-06-02..2025-06-15",
+   "ok": false,
+   "status": 400,
+   "error": "Column transaction_hash in USING clause is ambiguous on left side of join at [64:21]"
+  },
+  "q2_candidates.sql|V": {
+   "date_range": "2025-07-01..2025-07-30",
+   "ok": false,
+   "status": 400,
+   "error": "Column transaction_hash in USING clause is ambiguous on left side of join at [64:21]"
+  },
+  "q2_candidates.sql|O": {
+   "date_range": "2025-09-01..2025-09-30",
+   "ok": false,
+   "status": 400,
+   "error": "Column transaction_hash in USING clause is ambiguous on left side of join at [64:21]"
+  },
+  "q3_reverted.sql|D": {
+   "date_range": "2025-06-02..2025-06-15",
+   "ok": true,
+   "bytes": 2233817768,
+   "tib": 0.002031645424722228,
+   "usd_if_billed": 0.012697783904513926,
+   "gbp_if_billed": 0.010031249284566002,
+   "referenced_tables": [],
+   "output_schema": [
+    "day:DATE",
+    "to_address:STRING",
+    "n_reverted:INTEGER",
+    "gas_used:INTEGER",
+    "gas_cost_wei:BIGNUMERIC",
+    "priority_paid_wei:BIGNUMERIC"
+   ]
+  },
+  "q3_reverted.sql|V": {
+   "date_range": "2025-07-01..2025-07-30",
+   "ok": true,
+   "bytes": 4343185448,
+   "tib": 0.003950104153773282,
+   "usd_if_billed": 0.02468815096108301,
+   "gbp_if_billed": 0.01950363925925558,
+   "referenced_tables": [],
+   "output_schema": [
+    "day:DATE",
+    "to_address:STRING",
+    "n_reverted:INTEGER",
+    "gas_used:INTEGER",
+    "gas_cost_wei:BIGNUMERIC",
+    "priority_paid_wei:BIGNUMERIC"
+   ]
+  },
+  "q3_reverted.sql|O": {
+   "date_range": "2025-09-01..2025-09-30",
+   "ok": true,
+   "bytes": 4692509972,
+   "tib": 0.004267812957550632,
+   "usd_if_billed": 0.02667383098469145,
+   "gbp_if_billed": 0.021072326477906245,
+   "referenced_tables": [],
+   "output_schema": [
+    "day:DATE",
+    "to_address:STRING",
+    "n_reverted:INTEGER",
+    "gas_used:INTEGER",
+    "gas_cost_wei:BIGNUMERIC",
+    "priority_paid_wei:BIGNUMERIC"
+   ]
+  },
+  "q4_ethusd.sql|D": {
+   "date_range": "2025-06-02..2025-06-15",
+   "ok": true,
+   "bytes": 18937681410,
+   "tib": 0.017223720906258677,
+   "usd_if_billed": 0.10764825566411673,
+   "gbp_if_billed": 0.08504212197465222,
+   "referenced_tables": [],
+   "output_schema": [
+    "bucket:TIMESTAMP",
+    "block_number:INTEGER",
+    "log_index:INTEGER",
+    "data:STRING"
+   ]
+  },
+  "q4_ethusd.sql|V": {
+   "date_range": "2025-07-01..2025-07-30",
+   "ok": true,
+   "bytes": 44992996542,
+   "tib": 0.04092089197183668,
+   "usd_if_billed": 0.25575557482397926,
+   "gbp_if_billed": 0.20204690411094361,
+   "referenced_tables": [],
+   "output_schema": [
+    "bucket:TIMESTAMP",
+    "block_number:INTEGER",
+    "log_index:INTEGER",
+    "data:STRING"
+   ]
+  },
+  "q4_ethusd.sql|O": {
+   "date_range": "2025-09-01..2025-09-30",
+   "ok": true,
+   "bytes": 62183344558,
+   "tib": 0.05655542241402145,
+   "usd_if_billed": 0.35347139008763406,
+   "gbp_if_billed": 0.2792423981692309,
+   "referenced_tables": [],
+   "output_schema": [
+    "bucket:TIMESTAMP",
+    "block_number:INTEGER",
+    "log_index:INTEGER",
+    "data:STRING"
+   ]
+  }
+ },
+ "totals": {
+  "bytes": 137383535698,
+  "tib": 0.12494959782816295,
+  "usd_if_all_billed": 0.7809349864260184,
+  "usd_after_free_tier": 0.0,
+  "note": "Free tier 1 TiB/month applies per billing account; BigQuery sandbox (no billing) cannot be charged and fails queries beyond its limits"
+ }
+}

@@ -1,0 +1,18 @@
+test_id,study,family,role,contrast,target
+MMF-P-T1-M4vsM3,MMF,MMF-primary,PRIMARY,M4 (H23 + opening features) vs M3 (H23),T1
+MMF-P-T2-M4vsM3,MMF,MMF-primary,PRIMARY,M4 (H23 + opening features) vs M3 (H23),T2
+MMF-P-T3-M4vsM3,MMF,MMF-primary,PRIMARY,M4 (H23 + opening features) vs M3 (H23),T3
+MMF-P-T4-M4vsM3,MMF,MMF-primary,PRIMARY,M4 (H23 + opening features) vs M3 (H23),T4
+MMF-P-T1-M5vsM2,MMF,MMF-primary,PRIMARY,M5 (EWMA + opening features) vs M2 (EWMA),T1
+MMF-P-T2-M5vsM2,MMF,MMF-primary,PRIMARY,M5 (EWMA + opening features) vs M2 (EWMA),T2
+MMF-P-T3-M5vsM2,MMF,MMF-primary,PRIMARY,M5 (EWMA + opening features) vs M2 (EWMA),T3
+MMF-P-T4-M5vsM2,MMF,MMF-primary,PRIMARY,M5 (EWMA + opening features) vs M2 (EWMA),T4
+MMF-S-T1-M3vsM2,MMF,MMF-secondary-H23-replication,SECONDARY,M3 (H23) vs M2,T1
+MMF-S-T1-M3vsM1,MMF,MMF-secondary-H23-replication,SECONDARY,M3 (H23) vs M1,T1
+MMF-S-T2-M3vsM2,MMF,MMF-secondary-H23-replication,SECONDARY,M3 (H23) vs M2,T2
+MMF-S-T2-M3vsM1,MMF,MMF-secondary-H23-replication,SECONDARY,M3 (H23) vs M1,T2
+MMF-S-T3-M3vsM2,MMF,MMF-secondary-H23-replication,SECONDARY,M3 (H23) vs M2,T3
+MMF-S-T3-M3vsM1,MMF,MMF-secondary-H23-replication,SECONDARY,M3 (H23) vs M1,T3
+MR2-H1,MR2,MR2-primary,PRIMARY,M1 vs M0,P(up next session)
+MR2-H2,MR2,MR2-primary,PRIMARY,M2 vs M1,P(up next session)
+MR2-H3,MR2,MR2-primary,PRIMARY,M3 vs M2,P(up next session)

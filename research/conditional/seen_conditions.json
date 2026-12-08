@@ -1,0 +1,391 @@
+{
+ "schema": "aurum-seen-conditions-0.2",
+ "purpose": "Every conditional split whose OUTCOME has already been computed and viewed on a data slice. Owner correction 2026-11-12: a seen condition is NOT exhausted for development research; it is exhausted only as independent confirmation evidence on that slice. The engine allows exploratory and descriptive work on it and refuses to label any test on that slice as independent confirmation.",
+ "built": "2026-11-12 from stored result files (no new computation)",
+ "entries": [
+  {
+   "family": "FA/FB (A1-A4, B-A, B-B, B-Bt, B-E, B-F)",
+   "slice": "LSE 2017-04..2023-12 (DEV+VAL pooled)",
+   "conditions": [
+    "calendar year",
+    "volatility tercile (by_vol_tercile)"
+   ],
+   "source": "research/two_model/results/regime.json"
+  },
+  {
+   "family": "FB (B-B, B-Bt, B-E, B-F)",
+   "slice": "LSE DEV and VAL",
+   "conditions": [
+    "level filter present vs absent (filter_value)"
+   ],
+   "source": "research/two_model/results/main_results.json#filter_value"
+  },
+  {
+   "family": "EX1 S1-S4",
+   "slice": "CME DEV OOS 2019-2021",
+   "conditions": [
+    "rv20 tercile x S1..S4 (printed table, descriptive)",
+    "H1 S2 rv20 >= train 2/3-q",
+    "H2 S1 or_width <= train 1/3-q",
+    "H3 S3 0 <= open_vs_va <= 1",
+    "H4 S4 rv20 <= train 2/3-q",
+    "calendar year x every strategy and candidate",
+    "P-CELL tercile-cell selector and P-RIDGE selector over all 12 features (per-cell outcomes not printed, but the selectors searched them on training years)"
+   ],
+   "source": "research/two_model/regime/EX1_EXPLORATORY_RESULTS.md; ex1_results.json"
+  },
+  {
+   "family": "SDZ",
+   "slice": "CME DEV RTH",
+   "conditions": [
+    "calendar year",
+    "ATR regime",
+    "conditions_Q1_break",
+    "conditions_ret60",
+    "rebound size"
+   ],
+   "source": "research/two_model/sdz/out*/sdz_results.json"
+  },
+  {
+   "family": "ONZ",
+   "slice": "CME DEV full session",
+   "conditions": [
+    "session (regular hours vs overnight)",
+    "direction",
+    "zone age",
+    "same vs later session",
+    "rebound-size tercile",
+    "scheduled-catalyst window",
+    "calendar year"
+   ],
+   "source": "research/two_model/onz/out/onz_results.json"
+  },
+  {
+   "family": "AP-H02a, AP-H08a, AP-H09, AP-H15a, AP-H15b, AP-H16a",
+   "slice": "CME DEV full session 2017-2021",
+   "conditions": [
+    "vol_state tercile (causal rv20 percentile)",
+    "drawdown >= 10% from 252-day high",
+    "calendar year"
+   ],
+   "source": "research/academic/pilot/pilot_results.json (by_condition, by_year)"
+  },
+  {
+   "family": "AP-H16b",
+   "slice": "CME DEV",
+   "conditions": [
+    "previous regular session down vs up"
+   ],
+   "source": "pilot_results.json#H16b"
+  },
+  {
+   "family": "AP-H09",
+   "slice": "CME DEV",
+   "conditions": [
+    "release kind: FOMC / NFP / CPI"
+   ],
+   "source": "pilot_results.json#H09.by_kind"
+  },
+  {
+   "family": "E1-S1",
+   "slice": "CME DEV stage-1 sessions",
+   "conditions": [
+    "A1, A2 absorption features (frozen tests)"
+   ],
+   "source": "research/two_model/e1/stage1_results.json"
+  }
+ ],
+ "consequence": "Volatility state and calendar year have been viewed for almost every family on 2017-2021. They are the most natural conditions and the most contaminated. On held data they can only be descriptive; their test must come from data not listed here.",
+ "structured": [
+  {
+   "family": "FA",
+   "variants": "*",
+   "group": "volatility_level",
+   "slice": [
+    "2017-04-03",
+    "2023-12-31"
+   ]
+  },
+  {
+   "family": "FA",
+   "variants": "*",
+   "group": "calendar_year",
+   "slice": [
+    "2017-04-03",
+    "2023-12-31"
+   ]
+  },
+  {
+   "family": "FB",
+   "variants": "*",
+   "group": "volatility_level",
+   "slice": [
+    "2017-04-03",
+    "2023-12-31"
+   ]
+  },
+  {
+   "family": "FB",
+   "variants": "*",
+   "group": "calendar_year",
+   "slice": [
+    "2017-04-03",
+    "2023-12-31"
+   ]
+  },
+  {
+   "family": "FB",
+   "variants": [
+    "B-B",
+    "B-Bt",
+    "B-E",
+    "B-F"
+   ],
+   "group": "level_filter",
+   "slice": [
+    "2017-04-03",
+    "2023-12-31"
+   ]
+  },
+  {
+   "family": "EX1",
+   "variants": "*",
+   "group": "volatility_level",
+   "slice": [
+    "2019-01-01",
+    "2021-12-31"
+   ]
+  },
+  {
+   "family": "EX1",
+   "variants": "*",
+   "group": "calendar_year",
+   "slice": [
+    "2017-04-03",
+    "2021-12-31"
+   ]
+  },
+  {
+   "family": "EX1",
+   "variants": [
+    "S1"
+   ],
+   "group": "or_width",
+   "slice": [
+    "2019-01-01",
+    "2021-12-31"
+   ]
+  },
+  {
+   "family": "EX1",
+   "variants": [
+    "S3"
+   ],
+   "group": "open_vs_va",
+   "slice": [
+    "2019-01-01",
+    "2021-12-31"
+   ]
+  },
+  {
+   "family": "EX1",
+   "variants": "*",
+   "group": "ex1_selector_features",
+   "slice": [
+    "2017-04-03",
+    "2021-12-31"
+   ],
+   "level": "searched by P-CELL/P-RIDGE on training folds; per-cell outcomes not printed"
+  },
+  {
+   "family": "ONZ",
+   "variants": "*",
+   "group": "session",
+   "slice": [
+    "2017-04-03",
+    "2021-12-31"
+   ]
+  },
+  {
+   "family": "ONZ",
+   "variants": "*",
+   "group": "direction",
+   "slice": [
+    "2017-04-03",
+    "2021-12-31"
+   ]
+  },
+  {
+   "family": "ONZ",
+   "variants": "*",
+   "group": "release_kind",
+   "slice": [
+    "2017-04-03",
+    "2021-12-31"
+   ]
+  },
+  {
+   "family": "ONZ",
+   "variants": "*",
+   "group": "calendar_year",
+   "slice": [
+    "2017-04-03",
+    "2021-12-31"
+   ]
+  },
+  {
+   "family": "SDZ",
+   "variants": "*",
+   "group": "volatility_level",
+   "slice": [
+    "2017-04-03",
+    "2021-12-31"
+   ]
+  },
+  {
+   "family": "SDZ",
+   "variants": "*",
+   "group": "calendar_year",
+   "slice": [
+    "2017-04-03",
+    "2021-12-31"
+   ]
+  },
+  {
+   "family": "AP",
+   "variants": "*",
+   "group": "volatility_level",
+   "slice": [
+    "2017-04-03",
+    "2021-12-31"
+   ]
+  },
+  {
+   "family": "AP",
+   "variants": "*",
+   "group": "drawdown",
+   "slice": [
+    "2017-04-03",
+    "2021-12-31"
+   ]
+  },
+  {
+   "family": "AP",
+   "variants": "*",
+   "group": "calendar_year",
+   "slice": [
+    "2017-04-03",
+    "2021-12-31"
+   ]
+  },
+  {
+   "family": "AP",
+   "variants": [
+    "H16b"
+   ],
+   "group": "prior_session_direction",
+   "slice": [
+    "2017-04-03",
+    "2021-12-31"
+   ]
+  },
+  {
+   "family": "AP",
+   "variants": [
+    "H09"
+   ],
+   "group": "release_kind",
+   "slice": [
+    "2017-04-03",
+    "2021-12-31"
+   ]
+  }
+ ],
+ "feature_groups": {
+  "volatility_level": [
+   "rv20",
+   "rv20_pct",
+   "vol_state",
+   "vol_exp",
+   "prev_range_rel"
+  ],
+  "drawdown": [
+   "dd252"
+  ],
+  "ex1_selector_features": [
+   "rv20",
+   "vol_exp",
+   "gap",
+   "on_range",
+   "open_vs_va",
+   "va_width",
+   "prev_eff",
+   "fb5",
+   "or_width",
+   "or_drive",
+   "relvol30",
+   "eff30"
+  ],
+  "release_kind": [
+   "fomc_day",
+   "nfp_day",
+   "cpi_day",
+   "release_0830",
+   "any_release"
+  ],
+  "prior_session_direction": [
+   "ret_prev"
+  ],
+  "or_width": [
+   "or_width"
+  ],
+  "open_vs_va": [
+   "open_vs_va"
+  ],
+  "calendar_year": [
+   "year"
+  ]
+ },
+ "family_slices_used": {
+  "FA": [
+   "2017-04-03",
+   "2023-12-31"
+  ],
+  "FB": [
+   "2017-04-03",
+   "2023-12-31"
+  ],
+  "N1": [
+   "2017-04-03",
+   "2023-12-31"
+  ],
+  "V2": [
+   "2017-04-03",
+   "2023-12-31"
+  ],
+  "EX1": [
+   "2017-04-03",
+   "2021-12-31"
+  ],
+  "ONZ": [
+   "2017-04-03",
+   "2021-12-31"
+  ],
+  "SDZ": [
+   "2017-04-03",
+   "2021-12-31"
+  ],
+  "AP": [
+   "2017-04-03",
+   "2021-12-31"
+  ],
+  "E1": [
+   "2017-04-03",
+   "2021-12-31"
+  ],
+  "MECH-INFO": [
+   "2017-04-03",
+   "2021-12-31"
+  ]
+ }
+}

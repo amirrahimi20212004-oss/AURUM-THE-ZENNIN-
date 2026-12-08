@@ -1,0 +1,118 @@
+{
+ "share_move_gt_0.5atr_at_60min": {
+  "pattern": "42.9% [14.3%, 85.7%] (n=7, sessions=7)",
+  "matched_random": "36.4% (n=140 control paths)",
+  "note": "corrects run_sdz.py, which counted events without a 60-min window as non-continuation"
+ },
+ "excursions_60min_atr": {
+  "pattern_mfe_mae": [
+   1.4960298964809833,
+   0.6590097637603882
+  ],
+  "matched_mfe_mae": [
+   0.9656238452292213,
+   0.8214110242216958
+  ],
+  "note": "from 1-min closes (the main table uses highs/lows), for a like-for-like comparison"
+ },
+ "eventual_failure_by_rebound_tercile": {
+  "low": {
+   "n": 13,
+   "same_session": "38.5% [8.3%, 68.8%] (n=13, sessions=12)",
+   "by_next_close": "76.9% [50.0%, 100.0%] (n=13, sessions=12)",
+   "same_session_if_A_before_12": "37.5% [0.0%, 72.7%] (n=8, sessions=7)",
+   "median_reb_max_atr": 1.3727907932593506
+  },
+  "mid": {
+   "n": 12,
+   "same_session": "41.7% [16.7%, 66.7%] (n=12, sessions=12)",
+   "by_next_close": "75.0% [50.0%, 100.0%] (n=12, sessions=12)",
+   "same_session_if_A_before_12": "66.7% [33.3%, 100.0%] (n=6, sessions=6)",
+   "median_reb_max_atr": 1.95026073723503
+  },
+  "high": {
+   "n": 13,
+   "same_session": "7.7% [0.0%, 23.1%] (n=13, sessions=13)",
+   "by_next_close": "61.5% [38.5%, 84.6%] (n=13, sessions=13)",
+   "same_session_if_A_before_12": "11.1% [0.0%, 33.3%] (n=9, sessions=9)",
+   "median_reb_max_atr": 5.036714713081317
+  }
+ },
+ "eventual_failure_by_hour_of_A": {
+  "09:30-10:59": {
+   "n": 21,
+   "same_session": "38.1% [15.0%, 60.9%] (n=21, sessions=20)",
+   "by_next_close": "81.0% [65.0%, 95.5%] (n=21, sessions=20)"
+  },
+  "11:00-11:59": {
+   "n": 2,
+   "same_session": "0.0% [0.0%, 0.0%] (n=2, sessions=2)",
+   "by_next_close": "0.0% [0.0%, 0.0%] (n=2, sessions=2)"
+  },
+  "12:00-13:59": {
+   "n": 7,
+   "same_session": "28.6% [0.0%, 57.1%] (n=7, sessions=7)",
+   "by_next_close": "71.4% [42.9%, 100.0%] (n=7, sessions=7)"
+  },
+  "14:00-15:59": {
+   "n": 8,
+   "same_session": "12.5% [0.0%, 37.5%] (n=8, sessions=8)",
+   "by_next_close": "62.5% [25.0%, 87.5%] (n=8, sessions=8)"
+  }
+ },
+ "interactions_before_12_n": 23,
+ "durations_min_iqr": {
+  "A_to_B": [
+   10.25,
+   20.5,
+   42.5
+  ],
+  "A_to_rebound_high": [
+   26.5,
+   60.5,
+   127.5
+  ],
+  "B_to_revisit": [
+   13.0,
+   17.0,
+   66.5
+  ],
+  "revisit_to_break": [
+   9.0,
+   18.0,
+   48.5
+  ],
+  "B_to_break": [
+   25.5,
+   79.0,
+   104.5
+  ]
+ },
+ "by_direction": {
+  "bearish (demand zone fails)": {
+   "rebounds": 11,
+   "break_same_session": "27.3% [0.0%, 54.5%] (n=11, sessions=11)",
+   "break_by_next_close": "45.5% [18.2%, 72.7%] (n=11, sessions=11)",
+   "primary_breaks": 3,
+   "ret60_atr": "+1.68 [-1.41, +4.78] (n=2, sessions=2)",
+   "ret_close_atr": "+1.18 [-3.09, +4.89] (n=3, sessions=3)",
+   "T1_n": 3,
+   "T1_net_pts": "+7.19 [-31.48, +29.02] (n=3, sessions=3)"
+  },
+  "bullish (supply zone fails)": {
+   "rebounds": 27,
+   "break_same_session": "29.6% [11.5%, 48.3%] (n=27, sessions=25)",
+   "break_by_next_close": "81.5% [65.4%, 96.2%] (n=27, sessions=25)",
+   "primary_breaks": 7,
+   "ret60_atr": "+0.32 [-0.09, +0.67] (n=5, sessions=5)",
+   "ret_close_atr": "+0.06 [-1.17, +1.02] (n=7, sessions=7)",
+   "T1_n": 6,
+   "T1_net_pts": "+2.52 [-11.93, +18.07] (n=6, sessions=6)"
+  }
+ },
+ "T1_exit_reasons": {
+  "time": 4,
+  "stop": 3,
+  "target": 2
+ }
+}

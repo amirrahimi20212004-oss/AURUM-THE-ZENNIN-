@@ -1,0 +1,276 @@
+{
+ "1_integrity": {
+  "bars": 1640351,
+  "first": "2017-04-02 22:00:00+00:00",
+  "last": "2021-12-31 21:59:00+00:00",
+  "duplicate_minutes": 0,
+  "bad_ohlc": 0,
+  "off_tick": 0,
+  "nonpositive_volume": 0,
+  "minute_aligned": true,
+  "metadata": {
+   "dataset": "GLBX.MDP3",
+   "schema": "ohlcv-1m",
+   "stype_in": "continuous",
+   "symbols": [
+    "NQ.c.0"
+   ],
+   "n_mapping_intervals": 20
+  }
+ },
+ "1_timestamp_check_vs_pilot_trades": {
+  "minutes": 1500,
+  "exact_ohlc_match": 0.8773333333333333,
+  "exact_volume_match": 0.8633333333333333,
+  "note": "pilot trades are cached per-window trade records; minutes at window edges are partial and may differ",
+  "ohlc_match_where_volume_matches": 0.993050193050193
+ },
+ "1_roll": {
+  "instrument_changes": 19,
+  "days_with_two_instruments": 0,
+  "rolls": [
+   {
+    "first_day_new": "2017-06-18",
+    "nearest_expiry": "2017-06-16",
+    "days_after_expiry": 2,
+    "gap_pts": -7.75
+   },
+   {
+    "first_day_new": "2017-09-17",
+    "nearest_expiry": "2017-09-15",
+    "days_after_expiry": 2,
+    "gap_pts": 25.25
+   },
+   {
+    "first_day_new": "2017-12-17",
+    "nearest_expiry": "2017-12-15",
+    "days_after_expiry": 2,
+    "gap_pts": 20.0
+   },
+   {
+    "first_day_new": "2018-03-18",
+    "nearest_expiry": "2018-03-16",
+    "days_after_expiry": 2,
+    "gap_pts": -1.0
+   },
+   {
+    "first_day_new": "2018-06-17",
+    "nearest_expiry": "2018-06-15",
+    "days_after_expiry": 2,
+    "gap_pts": 18.5
+   },
+   {
+    "first_day_new": "2018-09-23",
+    "nearest_expiry": "2018-09-21",
+    "days_after_expiry": 2,
+    "gap_pts": -49.25
+   },
+   {
+    "first_day_new": "2018-12-23",
+    "nearest_expiry": "2018-12-21",
+    "days_after_expiry": 2,
+    "gap_pts": -207.5
+   },
+   {
+    "first_day_new": "2019-03-17",
+    "nearest_expiry": "2019-03-15",
+    "days_after_expiry": 2,
+    "gap_pts": 67.0
+   },
+   {
+    "first_day_new": "2019-06-23",
+    "nearest_expiry": "2019-06-21",
+    "days_after_expiry": 2,
+    "gap_pts": 18.25
+   },
+   {
+    "first_day_new": "2019-09-22",
+    "nearest_expiry": "2019-09-20",
+    "days_after_expiry": 2,
+    "gap_pts": -78.0
+   },
+   {
+    "first_day_new": "2019-12-22",
+    "nearest_expiry": "2019-12-20",
+    "days_after_expiry": 2,
+    "gap_pts": 23.0
+   },
+   {
+    "first_day_new": "2020-03-22",
+    "nearest_expiry": "2020-03-20",
+    "days_after_expiry": 2,
+    "gap_pts": -655.5
+   },
+   {
+    "first_day_new": "2020-06-21",
+    "nearest_expiry": "2020-06-19",
+    "days_after_expiry": 2,
+    "gap_pts": -255.25
+   },
+   {
+    "first_day_new": "2020-09-20",
+    "nearest_expiry": "2020-09-18",
+    "days_after_expiry": 2,
+    "gap_pts": -213.25
+   },
+   {
+    "first_day_new": "2020-12-20",
+    "nearest_expiry": "2020-12-18",
+    "days_after_expiry": 2,
+    "gap_pts": -39.0
+   },
+   {
+    "first_day_new": "2021-03-21",
+    "nearest_expiry": "2021-03-19",
+    "days_after_expiry": 2,
+    "gap_pts": 22.0
+   },
+   {
+    "first_day_new": "2021-06-20",
+    "nearest_expiry": "2021-06-18",
+    "days_after_expiry": 2,
+    "gap_pts": -80.25
+   },
+   {
+    "first_day_new": "2021-09-19",
+    "nearest_expiry": "2021-09-17",
+    "days_after_expiry": 2,
+    "gap_pts": -246.0
+   },
+   {
+    "first_day_new": "2021-12-19",
+    "nearest_expiry": "2021-12-17",
+    "days_after_expiry": 2,
+    "gap_pts": 67.5
+   }
+  ],
+  "sessions_with_cross_contract_prior_day_removed": 18
+ },
+ "1_sessions": {
+  "cme_sessions_ge380_rth_bars": 1163,
+  "cme_dev_tradeable": 992,
+  "lse_dev_tradeable": 991,
+  "both": 970,
+  "only_cme": 22,
+  "only_lse": 21,
+  "degraded_sessions_excluded": 10
+ },
+ "2_levels": {
+  "val": {
+   "median": 0.25,
+   "p90": 2.0,
+   "p99": 35.059999999999945,
+   "max": 358.0,
+   "share_gt_1pt": 0.16391752577319588,
+   "share_gt_5pt": 0.060824742268041236
+  },
+  "vah": {
+   "median": 0.25,
+   "p90": 2.0,
+   "p99": 34.46499999999992,
+   "max": 492.0,
+   "share_gt_1pt": 0.14329896907216494,
+   "share_gt_5pt": 0.05670103092783505
+  },
+  "poc": {
+   "median": 0.25,
+   "p90": 3.25,
+   "p99": 56.117499999999495,
+   "max": 410.5,
+   "share_gt_1pt": 0.1865979381443299,
+   "share_gt_5pt": 0.0711340206185567
+  },
+  "pdh": {
+   "median": 0.25,
+   "p90": 0.25,
+   "p99": 3.9899999999997817,
+   "max": 482.5,
+   "share_gt_1pt": 0.01134020618556701,
+   "share_gt_5pt": 0.010309278350515464
+  },
+  "pdl": {
+   "median": 0.25,
+   "p90": 0.5,
+   "p99": 1.1549999999999727,
+   "max": 278.75,
+   "share_gt_1pt": 0.010309278350515464,
+   "share_gt_5pt": 0.008247422680412371
+  }
+ },
+ "3_signals": {
+  "common_sessions": 970,
+  "lse_signals": 3366,
+  "cme_signals": 3311,
+  "identical": 2845,
+  "jaccard": 0.7424321503131524,
+  "lse_only": 521,
+  "cme_only": 466,
+  "same_time_direction_disagree": 1,
+  "lse_only_with_cme_signal_within_5min": 0.42418426103646834,
+  "lse_only_with_cme_signal_within_15min": 0.6199616122840691,
+  "sessions_with_any_signal_cme": 588
+ },
+ "4_power": {
+  "dev_base_signals_cme": 3311,
+  "signals_per_signal_session": 5.63,
+  "sd_R_assumed": 1.586,
+  "sd_source": "half-width 0.0885 of BV2-VA-4R DEV 95% CI, n=1234 (V2 results, already reported)",
+  "base_mean_R_DEV_lse_v2": -0.085,
+  "table": [
+   {
+    "condition": "A1 RR>=5 & LASTMIN>=0",
+    "prevalence": "point",
+    "p": 0.069,
+    "n_absorbed": 228,
+    "n_other": 3083,
+    "MDE_R_naive": 0.305,
+    "MDE_R_clustered_rho0_1": 0.369
+   },
+   {
+    "condition": "A1 RR>=5 & LASTMIN>=0",
+    "prevalence": "pilot CI low",
+    "p": 0.039,
+    "n_absorbed": 129,
+    "n_other": 3182,
+    "MDE_R_naive": 0.399,
+    "MDE_R_clustered_rho0_1": 0.483
+   },
+   {
+    "condition": "A1 RR>=5 & LASTMIN>=0",
+    "prevalence": "pilot CI high",
+    "p": 0.12,
+    "n_absorbed": 397,
+    "n_other": 2914,
+    "MDE_R_naive": 0.238,
+    "MDE_R_clustered_rho0_1": 0.287
+   },
+   {
+    "condition": "A2 RR>=2 & LASTMIN>=0",
+    "prevalence": "point",
+    "p": 0.126,
+    "n_absorbed": 417,
+    "n_other": 2894,
+    "MDE_R_naive": 0.207,
+    "MDE_R_clustered_rho0_1": 0.25
+   },
+   {
+    "condition": "A2 RR>=2 & LASTMIN>=0",
+    "prevalence": "pilot CI low",
+    "p": 0.083,
+    "n_absorbed": 275,
+    "n_other": 3036,
+    "MDE_R_naive": 0.248,
+    "MDE_R_clustered_rho0_1": 0.301
+   },
+   {
+    "condition": "A2 RR>=2 & LASTMIN>=0",
+    "prevalence": "pilot CI high",
+    "p": 0.186,
+    "n_absorbed": 616,
+    "n_other": 2695,
+    "MDE_R_naive": 0.176,
+    "MDE_R_clustered_rho0_1": 0.213
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "entry_id": "CM-EX1-S1-a-REV",
+ "parent": "EX1/S1 opening-range breakout (CME NQ DEV)",
+ "condition": {
+  "relvol30": "high (causal trailing tercile)"
+ },
+ "feature_definition": {
+  "definition": "relvol30 >= trailing-252-session 2/3 quantile (strictly prior)",
+  "avail_min": 30
+ },
+ "economic_rationale": "Prespecified with the OPPOSITE sign; the observed direction suggests crowded or already-priced breakout on heavy opening volume.",
+ "competing_explanations": [
+  {
+   "kind": "trend_momentum",
+   "falsification_test": "On independent data S1 with relvol30 high must not underperform relvol30 low (frozen, one-sided in the observed direction)."
+  },
+  {
+   "kind": "liquidity_volume",
+   "falsification_test": "If heavy opening volume front-runs the breakout, the effect should concentrate in the first hour after 10:00; a uniform effect across entry times weakens it."
+  },
+  {
+   "kind": "statistical_coincidence",
+   "falsification_test": "Reversed-direction raw p = 0.028 is post hoc; with the 52-test family it is not significant. Only unused data can test it."
+  }
+ ],
+ "supporting_evidence": [
+  "C1-S1-a: condition -5.15 vs not +3.44 pts/trade; difference -8.59 [-17.00, +0.15]",
+  "negative in 4 of 5 years (2017: +0.1, 2018: -12.5, 2019: -7.5, 2020: +5.3, 2021: -9.0)"
+ ],
+ "contradictory_evidence": [
+  "direction opposite to the frozen hypothesis: any claim is post hoc",
+  "simple alternative filters move S1 by similar magnitudes (Mon/Tue +3.04)"
+ ],
+ "historical_performance": {
+  "source": "out/c1_results.json#A_prespecified.C1-S1-a",
+  "frozen_verdict": "NOT_SUPPORTED"
+ },
+ "validation_status": "OBSERVED_CORRELATION",
+ "failure_conditions": [
+  "unknown"
+ ],
+ "markets": [
+  "NQ"
+ ],
+ "horizons": [
+  "intraday"
+ ],
+ "estimated_economic_value": null,
+ "data_requirements": [
+  "1-minute OHLCV with volume on independent data"
+ ],
+ "limitations": [
+  "frozen test failed (NOT_SUPPORTED); sign reversal observed after the fact"
+ ],
+ "ledger_rows": [
+  "C0001"
+ ],
+ "learned_at": "2026-11-12T04:06:00+00:00",
+ "independent_test": {
+  "frozen_test": "S1 net pts, relvol30 high vs not, one-sided negative",
+  "power": {
+   "CME VAL 2022-2023 (~$2.56, owner VAL rule; never used for EX1)": {
+    "expected_on": 125,
+    "expected_off": 236,
+    "mde_pts_80pct": 18.0,
+    "power_at_observed_effect": 0.32
+   },
+   "CME NQ 1-min 2010-06..2016-12 (~$9.05; never used by Aurum)": {
+    "expected_on": 392,
+    "expected_off": 742,
+    "mde_pts_80pct": 10.2,
+    "power_at_observed_effect": 0.68
+   }
+  }
+ }
+}

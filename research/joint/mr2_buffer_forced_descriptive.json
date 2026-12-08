@@ -1,0 +1,21 @@
+{
+ "manifest_days": 107,
+ "in_mr2_table": 104,
+ "front_agrees": 104,
+ "forecast_days": 903,
+ "buffer_forced_forecast_days": 60,
+ "brier_buffer_forced_False": {
+  "M0": 0.24688,
+  "M1": 0.24812,
+  "M2": 0.25008,
+  "M3": 0.25475,
+  "n": 843
+ },
+ "brier_buffer_forced_True": {
+  "M0": 0.25746,
+  "M1": 0.25523,
+  "M2": 0.25915,
+  "M3": 0.25932,
+  "n": 60
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "A_subtraction": {
+  "dev_exact_windows": 2617,
+  "dev_exact_minutes": 35853.0,
+  "held_files": 119,
+  "held_minutes_total": 1650.0,
+  "held_minutes_overlapping_dev_windows": 1392.0,
+  "missing_pieces": 2521,
+  "missing_minutes": 34461.0,
+  "windows_with_gaps_after_stitching": 0,
+  "pieces_shorter_than_1min": 0
+ },
+ "B_official_quote_missing_pieces": {
+  "pieces_quoted": 2521,
+  "total_usd": 51.719,
+  "billable_bytes": 30851610080,
+  "billable_gb": 30.852,
+  "max_piece_usd": 0.1866
+ },
+ "C1_event_ordering": {
+  "trade_records": 1133824,
+  "prebbo_matches_prior_book_state": 1133824,
+  "events_with_book_before_trade": 238,
+  "events_with_trades": 1032296,
+  "prebbo_match_share": 1.0,
+  "book_before_trade_share": 0.00023055402713950262
+ },
+ "C2_signal_structure": {
+  "signals": 3414,
+  "duplicate_session_bar": 0,
+  "two_sided_bars_before_dedupe": 8,
+  "note_two_sided": "model_b2_candidates keeps dir=-1 (short) when a bar qualifies both ways (sort+drop_duplicates)",
+  "signals_overlapping_another_window": 0.3210310486233158,
+  "consecutive_bar_signals_same_dir": 948,
+  "clusters_excursions": 2617,
+  "signals_per_cluster_mean": 1.3045471914405808,
+  "signals_per_cluster_max": 6,
+  "sessions": 603,
+  "signals_per_session_mean": 5.661691542288557,
+  "signals_per_session_p90": 12.0,
+  "signals_per_session_max": 18
+ },
+ "D_mde_clustered": {
+  "sd_R": 1.586,
+  "table": [
+   {
+    "condition": "A1",
+    "unit": "signal (independent)",
+    "units": 3414,
+    "absorbed_units": 236,
+    "MDE_R": 0.3
+   },
+   {
+    "condition": "A1",
+    "unit": "excursion cluster",
+    "units": 2617,
+    "absorbed_units": 181,
+    "MDE_R": 0.343
+   },
+   {
+    "condition": "A1",
+    "unit": "session cluster (rho=1 within session)",
+    "units": 603,
+    "absorbed_units": 42,
+    "MDE_R": 0.714
+   },
+   {
+    "condition": "A1 low",
+    "unit": "signal (independent)",
+    "units": 3414,
+    "absorbed_units": 133,
+    "MDE_R": 0.393
+   },
+   {
+    "condition": "A1 low",
+    "unit": "excursion cluster",
+    "units": 2617,
+    "absorbed_units": 102,
+    "MDE_R": 0.449
+   },
+   {
+    "condition": "A1 low",
+    "unit": "session cluster (rho=1 within session)",
+    "units": 603,
+    "absorbed_units": 24,
+    "MDE_R": 0.935
+   },
+   {
+    "condition": "A2",
+    "unit": "signal (independent)",
+    "units": 3414,
+    "absorbed_units": 430,
+    "MDE_R": 0.203
+   },
+   {
+    "condition": "A2",
+    "unit": "excursion cluster",
+    "units": 2617,
+    "absorbed_units": 330,
+    "MDE_R": 0.232
+   },
+   {
+    "condition": "A2",
+    "unit": "session cluster (rho=1 within session)",
+    "units": 603,
+    "absorbed_units": 76,
+    "MDE_R": 0.484
+   },
+   {
+    "condition": "A2 low",
+    "unit": "signal (independent)",
+    "units": 3414,
+    "absorbed_units": 283,
+    "MDE_R": 0.245
+   },
+   {
+    "condition": "A2 low",
+    "unit": "excursion cluster",
+    "units": 2617,
+    "absorbed_units": 217,
+    "MDE_R": 0.279
+   },
+   {
+    "condition": "A2 low",
+    "unit": "session cluster (rho=1 within session)",
+    "units": 603,
+    "absorbed_units": 50,
+    "MDE_R": 0.582
+   }
+  ],
+  "note": "True intra-cluster correlation is unknown without outcomes; signal-level MDE is a lower bound, session-level (rho=1) an upper bound. The analysis will use day-block (session) bootstrap."
+ }
+}

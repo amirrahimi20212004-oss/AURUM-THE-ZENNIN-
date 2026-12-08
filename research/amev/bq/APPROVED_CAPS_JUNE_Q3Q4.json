@@ -1,0 +1,7 @@
+{
+ "decided_utc": "2026-11-19",
+ "decision": "Owner answer 'Allow MB rounding' after Q3 was rejected (bytesBilledLimitExceeded: 2213543936 or higher required; cap 2213277928)",
+ "caps_bytes": {"q3_reverted.sql": 2213543936, "q4_ethusd.sql": 18948167170},
+ "note": "q4 cap = approved dry-run estimate 18937681410 + 10 MiB for per-table MB rounding; Q2 already executed (attempt 3) and is not re-run",
+ "spending_authorisation_gbp": 0
+}

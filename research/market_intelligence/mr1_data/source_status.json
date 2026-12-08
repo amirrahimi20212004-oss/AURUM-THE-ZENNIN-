@@ -1,0 +1,14 @@
+{
+ "alfred:CPIAUCSL": "OK",
+ "alfred:PAYEMS": "OK",
+ "alfred:UNRATE": "OK",
+ "fomc:2017": "OK",
+ "fomc:2018": "OK",
+ "fomc:2019": "OK",
+ "bls:release_schedule": "BLOCKED: www.bls.gov returns HTTP 403 to automated clients without contact identification; not circumvented. Upcoming release dates are therefore UNAVAILABLE ex ante; past release dates are taken from ALFRED vintage first-appearance dates.",
+ "cftc:cot_history": "BLOCKED: www.cftc.gov/files/... bulk history returns HTTP 403 to automated clients; not circumvented. Measured positioning UNAVAILABLE.",
+ "fred:api": "CREDENTIAL_REQUIRED: api.stlouisfed.org needs a free API key (not configured). ALFRED graph CSV used instead.",
+ "databento:cross_asset_bars": "NOT_HELD: ES/ZN/6E/GC/CL bars require an approved purchase ($0.26 daily).",
+ "consensus_expectations": "UNAVAILABLE: proprietary (survey medians); true surprises cannot be computed.",
+ "options_positioning": "UNAVAILABLE: no historical open-interest source."
+}

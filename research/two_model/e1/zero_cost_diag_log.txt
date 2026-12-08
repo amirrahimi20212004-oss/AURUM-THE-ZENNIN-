@@ -1,0 +1,166 @@
+{
+ "1_bars": {
+  "minutes": 1666,
+  "close_gt1tick": 0.09483793517406963,
+  "open_gt1tick": 0.09663865546218488,
+  "high_gt1tick": 0.0666266506602641,
+  "low_gt1tick": 0.06602641056422569,
+  "lse_high_above_cme": 0.3385354141656663,
+  "lse_low_below_cme": 0.31452581032412963,
+  "lse_range_within_cme": 0.4021608643457383,
+  "vol_ratio_lse_cme_median": 0.7255122521449524,
+  "vol_ratio_cv": 8.220794359679806,
+  "trades_ratio_lse_cme_median": 0.7202243071404819
+ },
+ "1_identity": {
+  "windows": 119,
+  "windows_with_multiple_instruments": 0,
+  "distinct_instruments": 23,
+  "contract_periods": 23,
+  "periods_with_more_than_one_instrument": 0
+ },
+ "2_volume": {
+  "lse_over_cme_pooled": 0.7174396310630966,
+  "lse_over_cme_window_median": 0.7283780683643037,
+  "lse_over_cme_window_iqr": [
+   0.703609848937107,
+   0.7494384807405077
+  ],
+  "trades_outside_rth": 0,
+  "cme_multi_record_event_share_median": 0.051396143677049075
+ },
+ "2_trade_matching": {
+  "windows": 37,
+  "best_clock": {
+   "ts": 22,
+   "recv": 15
+  },
+  "offset_us_median": 2100.0,
+  "offset_us_range": [
+   -2700,
+   5100
+  ],
+  "matched_share_of_cme": 0.0009824664335499832,
+  "matched_share_of_lse": 0.0014174231247591877,
+  "lse_volume_not_in_cme": 0.9985825768752408
+ },
+ "2_unmatched_profile": {
+  "by_trade_size": {
+   "1": 1.0,
+   "2": 1.0,
+   "3-5": 0.999,
+   "6-10": 0.998,
+   "11-50": 0.993,
+   ">50": 1.0
+  },
+  "by_event_type": {
+   "multi-fill same price": 1.0,
+   "multi-level sweep": 0.996,
+   "single record": 1.0
+  },
+  "by_side": {
+   "A": 0.999,
+   "B": 0.999
+  },
+  "volume_share_by_event_type": {
+   "multi-fill same price": 0.028,
+   "multi-level sweep": 0.183,
+   "single record": 0.789
+  }
+ },
+ "3_vap_shape_PA": {
+  "s": {
+   "count": 37.0,
+   "mean": 714.595,
+   "std": 512.547,
+   "min": 167.0,
+   "25%": 294.0,
+   "50%": 599.0,
+   "75%": 1302.0,
+   "max": 1644.0
+  },
+  "corr": {
+   "count": 37.0,
+   "mean": 0.902,
+   "std": 0.072,
+   "min": 0.656,
+   "25%": 0.877,
+   "50%": 0.926,
+   "75%": 0.954,
+   "max": 0.978
+  },
+  "ratio_cv": {
+   "count": 37.0,
+   "mean": 0.646,
+   "std": 0.537,
+   "min": 0.268,
+   "25%": 0.38,
+   "50%": 0.466,
+   "75%": 0.692,
+   "max": 3.264
+  },
+  "poc_diff": {
+   "count": 37.0,
+   "mean": -3.899,
+   "std": 17.693,
+   "min": -104.25,
+   "25%": -0.25,
+   "50%": 0.0,
+   "75%": 0.25,
+   "max": 4.0
+  },
+  "levels": {
+   "count": 37.0,
+   "mean": 133.811,
+   "std": 139.964,
+   "min": 13.0,
+   "25%": 42.0,
+   "50%": 97.0,
+   "75%": 172.0,
+   "max": 560.0
+  }
+ },
+ "3_signal_flips": {
+  "signals": 159,
+  "anchor_disagree": 0.018867924528301886,
+  "reclaim_disagree": 0.0,
+  "either_disagree": 0.018867924528301886,
+  "decision_close_absdiff_quantiles": {
+   "0.5": 0.25,
+   "0.9": 0.25,
+   "0.99": 0.6049999999999969
+  },
+  "covered_all5_share": 0.660377358490566
+ },
+ "5_book_semantics": {
+  "sell_at_prebid_median": 0.9375494071146245,
+  "prebid_size_ge_fill_median": 0.9957202695319614,
+  "multi_fill_events": 7504,
+  "bsz_constant_within_event_median": 1.0
+ },
+ "5_episodes": {
+  "signals_with_defended_episode": 158,
+  "episode_ratio_quantiles": {
+   "0.1": 0.71,
+   "0.25": 0.82,
+   "0.5": 0.96,
+   "0.75": 1.0,
+   "0.9": 4.08
+  },
+  "pooled_ratio_quantiles": {
+   "0.1": 2.3,
+   "0.25": 3.82,
+   "0.5": 9.2,
+   "0.75": 37.76,
+   "0.9": 125.77
+  },
+  "pooled_over_episode_median": 7.103174603174604,
+  "episodes_per_level_median": 34.5,
+  "identity_residual_share_positive": 0.10759493670886076,
+  "hidden_residual_median": -2.0,
+  "executed_exceeds_start_share": 0.2468354430379747,
+  "of_those_explained_by_refills": 0.5641025641025641,
+  "ep_ratio_ge5_share": 0.08227848101265822
+ }
+}
+exit 0

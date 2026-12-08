@@ -1,0 +1,118 @@
+{
+ "SYN-3": {
+  "terminal_status": {
+   "FAILED_REVERTED": 822,
+   "FAILED_OTHER": 173,
+   "no_candidate_at_7": 5
+  },
+  "non_reverted_conf10_and_raw8_10": [
+   [
+    "('neutral', ('neutral', 'neutral', 'neutral'))",
+    69
+   ],
+   [
+    "('neutral', ('neutral', 'neutral', 'contracting'))",
+    52
+   ],
+   [
+    "('neutral', ('contracting', 'neutral', 'neutral'))",
+    48
+   ],
+   [
+    "('neutral', ('neutral', 'contracting', 'neutral'))",
+    4
+   ]
+  ]
+ },
+ "SYN-4": {
+  "conditional_t1_distribution": {
+   "no_candidate:NO_SOURCE_CONDITION": 17,
+   "no_candidate:no_trigger": 15,
+   "t1=10": 51,
+   "t1=11": 24,
+   "t1=12": 5,
+   "t1=6": 122,
+   "t1=7": 258,
+   "t1=8": 106,
+   "t1=9": 64
+  }
+ },
+ "SYN-6": {
+  "failing_confirmed_vs_raw_changes": [
+   [
+    "confirmed=2,raw=1",
+    10
+   ],
+   [
+    "confirmed=2,raw=2",
+    188
+   ],
+   [
+    "confirmed=2,raw=3",
+    55
+   ],
+   [
+    "confirmed=3,raw=2",
+    11
+   ],
+   [
+    "confirmed=3,raw=3",
+    42
+   ],
+   [
+    "confirmed=3,raw=4",
+    15
+   ],
+   [
+    "confirmed=3,raw=5",
+    8
+   ],
+   [
+    "confirmed=4,raw=3",
+    8
+   ],
+   [
+    "confirmed=4,raw=4",
+    4
+   ],
+   [
+    "confirmed=4,raw=5",
+    8
+   ],
+   [
+    "confirmed=5,raw=4",
+    2
+   ]
+  ],
+  "note": "hysteresis of 2 implies confirmed changes <= raw changes, not <= 0.5 x raw changes"
+ },
+ "SYN-7": {
+  "failures": [
+   [
+    "no_t1_11 rho11<1.5 (1.35)",
+    1
+   ],
+   [
+    "no_t1_11 rho11<1.5 (1.17)",
+    1
+   ],
+   [
+    "no_t1_11 rho11<1.5 (1.34)",
+    1
+   ],
+   [
+    "no_t1_11 rho11<1.5 (1.29)",
+    1
+   ],
+   [
+    "no_t1_11 rho11<1.5 (1.41)",
+    1
+   ],
+   [
+    "no_t1_11 rho11<1.5 (1.49)",
+    1
+   ]
+  ]
+ },
+ "data_isolation_violations": []
+}

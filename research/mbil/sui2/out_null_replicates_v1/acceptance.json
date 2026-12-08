@@ -1,0 +1,28 @@
+{
+ "run_id": "SUI2-NULL-REPLICATE-RERUN-1",
+ "seed": 20261121,
+ "accepted": true,
+ "checks": {
+  "CE_onset_w4": true,
+  "NE_onset": true,
+  "CE_spike_normalisation": true,
+  "EN": true,
+  "DB_balance": true,
+  "DB_reversal": true,
+  "BD_onset": true,
+  "null_w4_pooled": true,
+  "per_replicate_sums_equal_pooled": true,
+  "replicates_and_sessions": true,
+  "seed_matches_stored": true,
+  "no_data_isolation_violations": true
+ },
+ "data_isolation_violations": [],
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "frozen_hashes_verified": {
+  "research/mbil/sui2/derive_sui2.py": "189f931047dccdc4eac89343871af37dd7bc65630746002dc0f6580fc6ce072e",
+  "research/mbil/sui2/out_derivations_v2/sui2_derivations.json": "958dc488ce4a49f8e1769dce78f61797dd228e1e5375c6504c431e53755541e4"
+ }
+}

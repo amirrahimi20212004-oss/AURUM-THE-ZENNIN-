@@ -1,0 +1,38 @@
+{
+ "data": {
+  "trading_days": 1699,
+  "labelled": 1697,
+  "forecast_days": 1066,
+  "first": "2012-11-07",
+  "last": "2016-12-08",
+  "fronts": 27
+ },
+ "primary": {
+  "H1_M1_vs_M0": {
+   "gain": -0.001222,
+   "p": 0.9556,
+   "holm": 1.0
+  },
+  "H2_M2_vs_M1": {
+   "gain": -5.3e-05,
+   "p": 0.5018,
+   "holm": 1.0
+  },
+  "H3_M3_vs_M2": {
+   "gain": -0.0036,
+   "p": 0.9912,
+   "holm": 1.0
+  }
+ },
+ "classification": {
+  "verdict": "STOP",
+  "primary_passed": {
+   "H1_M1_vs_M0": false,
+   "H2_M2_vs_M1": false,
+   "H3_M3_vs_M2": false
+  },
+  "candidates": [],
+  "go_model": null,
+  "dynamic_relevance_useful": false
+ }
+}

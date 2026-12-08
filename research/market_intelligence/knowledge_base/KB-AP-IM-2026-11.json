@@ -1,0 +1,191 @@
+{
+ "schema": "mr1-knowledge-0.1",
+ "finding_id": "KB-AP-IM-2026-11",
+ "experiment": {
+  "experiment_id": "AP-IM",
+  "experiment_name": "Rest-of-day intraday momentum on NQ (Baltussen et al. 2021 transfer)",
+  "experiment_type": "academic_reproduction_development_stage",
+  "source_module": "research.academic.pilot",
+  "related_hypothesis": "Baltussen, Da, Lammers & Martens 2021; Gao, Han, Li & Zhou 2018 (EX1 S2)",
+  "related_relationship": null,
+  "related_strategy": null,
+  "dataset_reference": "Databento GLBX.MDP3 ohlcv-1m NQ, full Globex session, 2017-04-03..2021-12-31 (held; $0; explored DEV)",
+  "parameter_reference": "research/academic/pilot/PILOT_PREREG.md @ 474da11",
+  "lifecycle": [
+   {
+    "status": "created",
+    "at": "2026-11-11T23:25:25+00:00",
+    "ref": "commit 474da11 (rules frozen before any outcome)"
+   },
+   {
+    "status": "running",
+    "at": "2026-11-11T23:25:25+00:00",
+    "ref": "single frozen run"
+   },
+   {
+    "status": "completed",
+    "at": "2026-11-11T23:25:36+00:00",
+    "ref": "pilot_results.json; results commit"
+   }
+  ],
+  "status_meaning": "'completed' only: the owner has not reviewed this pilot. Development evidence; never validated."
+ },
+ "result": {
+  "outcome": "inconclusive_development_evidence",
+  "confidence": null,
+  "confidence_note": "not assigned; the intervals in lesson.claims carry the uncertainty",
+  "validation_status": "exploratory_not_validated",
+  "learned_at": "2026-11-11T23:25:36+00:00",
+  "summary": "Trading the last 30 minutes in the direction of the previous-close-to-15:30 return made 1.67 gross points per day (interval -0.22 to 3.53); raw p 0.042, Holm 0.37. It came mostly from high-volatility days, as in EX1, whose first-half-hour version on the same data had no survivor. Same family, same data: not independent.",
+  "evidence_references": [
+   {
+    "kind": "experiment_registry",
+    "reference_id": "AP-H02a",
+    "description": "research/two_model/EXPERIMENT_REGISTRY.csv row"
+   },
+   {
+    "kind": "preregistration",
+    "reference_id": "research/academic/pilot/PILOT_PREREG.md@474da11",
+    "description": "frozen rules"
+   },
+   {
+    "kind": "report",
+    "reference_id": "research/academic/pilot/PILOT_REPORT.md",
+    "description": "pilot report"
+   },
+   {
+    "kind": "results_file",
+    "reference_id": "research/academic/pilot/pilot_results.json",
+    "description": "every statistic of the frozen run"
+   },
+   {
+    "kind": "extraction_record",
+    "reference_id": "research/academic/pilot/hypotheses.json",
+    "description": "claims, provenance and quotes"
+   }
+  ]
+ },
+ "lesson": {
+  "types": [
+   "INCONCLUSIVE_UNDERPOWERED",
+   "EFFECT_SMALLER_THAN_COSTS"
+  ],
+  "statements": {
+   "INCONCLUSIVE_UNDERPOWERED": "Trading the last 30 minutes in the direction of the previous-close-to-15:30 return made 1.67 gross points per day (interval -0.22 to 3.53); raw p 0.042, Holm 0.37. It came mostly from high-volatility days, as in EX1, whose first-half-hour version on the same data had no survivor. Same family, same data: not independent.",
+   "EFFECT_SMALLER_THAN_COSTS": "Net 0.95 points at base and 0.37 at stress costs, intervals spanning zero, with a large drawdown."
+  },
+  "claims": [
+   {
+    "id": "gross_pts",
+    "text": "Gross points per day",
+    "unit": "points",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H02a",
+      "trades",
+      "gross_pts"
+     ]
+    },
+    "estimate": 1.674163179916318,
+    "ci95": [
+     -0.2228098849372385,
+     3.5306093096234306
+    ],
+    "n": 956
+   },
+   {
+    "id": "net_base_pts",
+    "text": "Net points per day, base costs",
+    "unit": "points",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H02a",
+      "trades",
+      "net_base"
+     ]
+    },
+    "estimate": 0.9491631799163188,
+    "ci95": [
+     -0.9478098849372376,
+     2.8056093096234314
+    ],
+    "n": 956
+   }
+  ],
+  "post_hoc_observations": []
+ },
+ "scope": {
+  "instruments": [
+   "NQ"
+  ],
+  "venue": "CME Globex",
+  "sessions": "see definitions",
+  "timeframe": "intraday",
+  "evidence_window": [
+   "2017-04-03",
+   "2021-12-31"
+  ],
+  "definitions": "signal = log(15:30 / previous 16:00); trade 15:31 to 16:00 in its sign",
+  "pattern_tags": [
+   "intraday_momentum",
+   "last_half_hour_momentum"
+  ],
+  "decision_tags": [
+   "directional_entry_time_of_day"
+  ],
+  "regime_coverage": {
+   "long_trend": {
+    "insufficient_history": 1.0
+   },
+   "vol_state": {
+    "high": 0.2824,
+    "insufficient_history": 0.1402,
+    "low": 0.2751,
+    "normal": 0.3023
+   },
+   "n_units": 956,
+   "basis": "pilot causal labels at the previous regular-session close; governed_regime not computed"
+  }
+ },
+ "validity": {
+  "evidence_strength": "exploratory",
+  "data_previously_explored": true,
+  "permanent_rule": false,
+  "not_covered": [
+   "gamma or leveraged-ETF conditioning",
+   "other futures",
+   "any period after 2021",
+   "instruments other than NQ",
+   "falling markets: NQ's trailing one-year return was negative on almost no day of the window"
+  ],
+  "revisit_only_if": [
+   "data no earlier Aurum test of this mechanism has used (2010-2016 NQ, or another market), under a new preregistration",
+   "dealer-gamma data"
+  ],
+  "review_after": "2027-11-11T00:00:00+00:00"
+ },
+ "guidance": {
+  "effect": "ADVISORY_ONLY",
+  "when_matched_in_scope": [
+   "Intraday momentum on NQ has failed or been inconclusive twice on 2017-2021; further tests on this data are not independent."
+  ],
+  "when_matched_out_of_scope": [
+   "The evidence does not cover these conditions or this instrument. Treat it as background only.",
+   "Any test here needs its own preregistration on data this pilot did not use."
+  ],
+  "required_checks": [
+   "Count all intraday-momentum tests on overlapping data in one Holm family."
+  ],
+  "do_not": [
+   "rerun variants of this family on 2017-2021",
+   "use this finding inside a replay dated before it was learned",
+   "treat development evidence as validation"
+  ]
+ }
+}

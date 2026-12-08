@@ -1,0 +1,6 @@
+== research/joint/tests
+23 passed, 7 warnings in 44.48s
+== research/forecasting/tests
+8 passed, 21 warnings in 37.04s
+== research/market_intelligence/mr2
+17 passed in 17.43s

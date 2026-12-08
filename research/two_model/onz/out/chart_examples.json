@@ -1,0 +1,23 @@
+[
+ {
+  "case": "First break reclaimed, then a second break",
+  "zone": 0,
+  "kind": "demand",
+  "created": "2017-04-04 09:44:00",
+  "touch": "2017-04-04 10:08:00"
+ },
+ {
+  "case": "First break not reclaimed within a day",
+  "zone": 1,
+  "kind": "demand",
+  "created": "2017-04-05 07:44:00",
+  "touch": "2017-04-05 07:50:00"
+ },
+ {
+  "case": "Returned to the zone and held",
+  "zone": 8,
+  "kind": "supply",
+  "created": "2017-04-10 11:44:00",
+  "touch": "2017-04-10 12:51:00"
+ }
+]

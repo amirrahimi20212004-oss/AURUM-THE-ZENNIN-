@@ -1,0 +1,25 @@
+{
+ "causal_truncation": {
+  "sessions": 200,
+  "rows_checked": 12495,
+  "truncation_mismatches": 0,
+  "stored_row_mismatches": 0,
+  "examples": []
+ },
+ "e1_linkage": {
+  "VA_EPISODE_SAME_DAY_DIFFERENT_TIME": 458,
+  "NO_VA_EPISODE_SAME_SIDE_THAT_DAY (arming/level/definition differs)": 129,
+  "MATCHED_FAILED_BREAKOUT": 54,
+  "NEAR_VA_ROW_OF_OTHER_TYPE:FAILED_ACCEPTANCE": 13,
+  "NEAR_VA_ROW_OF_OTHER_TYPE:REPEATED_TEST": 6,
+  "NEAR_VA_ROW_OF_OTHER_TYPE:ACCEPTANCE": 5,
+  "NEAR_VA_ROW_OF_OTHER_TYPE:RECLAIM": 4,
+  "SESSION_EXCLUDED_OR_PD_VA_DISABLED": 4,
+  "NEAR_VA_ROW_OF_OTHER_TYPE:ACCEPTANCE/FAILED_ACCEPTANCE": 3,
+  "NEAR_VA_ROW_OF_OTHER_TYPE:ACCEPTANCE/REPEATED_TEST": 2,
+  "NEAR_VA_ROW_OF_OTHER_TYPE:ACCEPTANCE/FAILED_ACCEPTANCE/REPEATED_TEST": 1,
+  "NEAR_VA_ROW_OF_OTHER_TYPE:FAILED_ACCEPTANCE/REPEATED_TEST": 1,
+  "NEAR_VA_ROW_OF_OTHER_TYPE:ACCEPTANCE_HELD": 1
+ },
+ "e1_linkage_note": "E1 BV2-VA signals use 5-minute bars, a uniform-in-range volume profile and BV2's own beyond/close-back rule with no 0.5u30 arming; the catalogue's VA failed breakout is a different, frozen definition. All 681 remain listed as previously selected and outcome-exposed."
+}

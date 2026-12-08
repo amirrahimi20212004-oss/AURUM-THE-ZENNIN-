@@ -1,0 +1,35 @@
+{
+ "created_utc": "2026-11-18T01:21:58+00:00",
+ "version": "1.0",
+ "statement": "TPI Stage I.5 complete (spec/code/tests frozen at e1be541 before runs). Outcome-blind: no forward return, footprint, P&L, purchase or 2022+ data. Stage I catalogue unchanged (content SHA verified). Verdict: CONDITIONAL GO for a Stage II design only.",
+ "stage_i_catalogue_content_sha256": "dc225a139cfc04624884ec4e1136472c1fce24b673e7b65bce5ed8e5d2dddcbd",
+ "stage_i_catalogue_file_sha256": "3c5843237525a42f6c156b39bdfd809a5f04e258eee9274ccfd8e3e0aae5fa56",
+ "data_files": {
+  "/home/user/aurum_data/databento/ohlcv-1m/NQ_FUT_ohlcv1m_20100606_20170101.dbn.zst": "1aa81ebb6dc0a1dd0ad40d9ce70f390a5c180fc6c7c2933cb2785e7cc23390d8",
+  "/home/user/aurum_data/databento/ohlcv-1m/NQ_c0_ohlcv1m_DEV_20170402_20220101.dbn.zst": "ee2435eacf66b90a765d4c0200ce65b97a15a75b737eb3e7d2151e1eedfcf8c3"
+ },
+ "files": {
+  "research/tpi/stage1_5/STAGE_I5_REPORT.md": "a57df42aeba3377aa43a931bdbdd5b32554c6b800fcdc697632aea742620e265",
+  "research/tpi/stage1_5/STAGE_I5_SPEC.md": "8957824d9006e40fb14a51be4e2e9ffa455515fde12d571788bbba0116b7b60f",
+  "research/tpi/stage1_5/determinism_check.log": "60fa968630717bf61962a14f2e306c41225ffa1da98cd8895ef7a22665bef134",
+  "research/tpi/stage1_5/placebo.log": "0f7cb7cbb855a9b06ab20dd178551385bb9ceb0b887ac5513b1267cbfce95b31",
+  "research/tpi/stage1_5/placebo.py": "63f9e6285afe9c88f992fcc7af4c8833426eed386257e5732f775fc01aa36cd3",
+  "research/tpi/stage1_5/placebo_events.parquet": "2e7017a560b05ea7d8dd569a9e2a97de47ef942f2801472e5e310adf0534af6f",
+  "research/tpi/stage1_5/placebo_report.json": "0583ad4d7caa94a273970c7495bd2b31eba03823dca1e121b39484c901458882",
+  "research/tpi/stage1_5/s15_classes.parquet": "165aab0e6bc00371ae3f25a5062c268a47de4096202833e9e071004238a524c1",
+  "research/tpi/stage1_5/s15_episodes.parquet": "8304c9156595702da2d2f78ac5f9ed165b234bc0112f3545ac62f173c77985f0",
+  "research/tpi/stage1_5/s15_overlap_edges.parquet": "3352dc5a212b6cb304097e1424e6ab87e33971fc7526618964f1bbb48cbf76e1",
+  "research/tpi/stage1_5/s15lib.py": "5e8bb404eb738961132d022f846f42636da761c59ad085290e948b50da5d560c",
+  "research/tpi/stage1_5/stratification_check.json": "f83661b4e030f4f98cb6b9114e6dff52bd50854f426e034bfd98a2bafd3b42e9",
+  "research/tpi/stage1_5/stratification_check.log": "06a3da4bd6beb81c97d7a247cf1758d29fd5aaaf1aadb32b85810d06b304523c",
+  "research/tpi/stage1_5/stratification_check.py": "b3da8cf08f78cbdab16f00319b959325819fac55612d1f351459b3fc5fc9fbef",
+  "research/tpi/stage1_5/taxonomy_cluster.json": "c6e725070974c743b1d31bddfc39f9e91ba283f5802be1807f5b41a7067c33ac",
+  "research/tpi/stage1_5/taxonomy_cluster.log": "22d01c3aef73aa79ec84040228b45572ed9e1cb5c40e453f4b9a50748514432b",
+  "research/tpi/stage1_5/taxonomy_cluster.py": "74eafe1ccdc3d5b34ac371643caec342013e69c96ff5274327715906c13203f9",
+  "research/tpi/stage1_5/tests/test_s15.py": "9338e5ada242fef58b731d10cfad81699a8a9f7b907510dbc858bc60d5fbb72d",
+  "research/tpi/stage1_5/tests_pre_run.log": "549ca11e4fe3df25ea1c34a3bac944e6e63975250497b6adc3e172fa62165968",
+  "research/tpi/stage1_5/va_reconcile.json": "7940d14ceea95a9111cfa276b5890c92831cab635702db46fb9d51846f1facb3",
+  "research/tpi/stage1_5/va_reconcile.log": "13189ec3f1a57a313814b95458c33d36be73a316e98bdba7039b9e60f1f1beab",
+  "research/tpi/stage1_5/va_reconcile.py": "87d89bed87c2ac7b418af3eca1cd897e1c6bbe16d0ff4bf1d997dc7f2b6506fb"
+ }
+}

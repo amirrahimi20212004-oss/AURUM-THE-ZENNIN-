@@ -1,0 +1,36 @@
+{
+ "run2_frozen_v0.2": {
+  "decisions": 21,
+  "prefix_invariant": 21,
+  "perturbation_invariant": 21,
+  "eval_after_exit": 21,
+  "investigation_after_exit": 2,
+  "logs_verified": {
+   "decisions": true,
+   "evaluations": true,
+   "investigations": true,
+   "proposals": true
+  },
+  "decision_time_increasing": true,
+  "evaluations": 21,
+  "investigations": 2,
+  "PASS": true
+ },
+ "run3_mechanics_probe": {
+  "decisions": 21,
+  "prefix_invariant": 21,
+  "perturbation_invariant": 21,
+  "eval_after_exit": 21,
+  "investigation_after_exit": 2,
+  "logs_verified": {
+   "decisions": true,
+   "evaluations": true,
+   "investigations": true,
+   "proposals": true
+  },
+  "decision_time_increasing": true,
+  "evaluations": 21,
+  "investigations": 2,
+  "PASS": true
+ }
+}

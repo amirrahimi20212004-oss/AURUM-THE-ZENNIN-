@@ -1,0 +1,37 @@
+{
+ "created_utc": "2026-11-19T13:34:15+00:00",
+ "version": "sui2-spec-1.0",
+ "statement": "SUI-2 specification v1.0 frozen (preregistration, synthetic specification, derivation model and derived expectations, design package). No SUI-2 engine code exists; no market data used; implementation and synthetic execution not authorised. Owner decisions 1-5, S-1 (DIR window 3), S-2 (G4 diagnostic-only for DIR) incorporated.",
+ "governing": {
+  "preregistration": "research/mbil/sui2/SUI2_PREREGISTRATION.md",
+  "synthetic_spec": "research/mbil/sui2/SUI2_SYNTHETIC_SPEC.md",
+  "derivations": "research/mbil/sui2/out_derivations_v2/sui2_derivations.json"
+ },
+ "files": {
+  "research/mbil/sui2/SUI2_ARCHITECTURE.md": "eba8560464fbc795aca4b2d39217ac51bdce0c19c081e8ea94e8616b246a405b",
+  "research/mbil/sui2/SUI2_DATA_REQUIREMENTS.md": "909089dde54ff89ed3c8e7df8b4a1a695bfddd8e0f6132c7c4f6c6374d1704e2",
+  "research/mbil/sui2/SUI2_DEVELOPMENT_PLAN.md": "1490cf7ec3bc81ea32f0b029fbf2c69d09f26dcd724f63a59b6add050ff907fd",
+  "research/mbil/sui2/SUI2_LEAKAGE_AND_LIFECYCLE_AUDIT.md": "916a2cef73cef11ff37a0b7bb26cebee5cccf0c4286c68ebde247a49f2366b3c",
+  "research/mbil/sui2/SUI2_PREREGISTRATION.md": "fcf76dcd0247cc6f58b403a02f3d77912ee171cc8fc0f0e4592365ac390c3bd2",
+  "research/mbil/sui2/SUI2_PREREGISTRATION_DRAFT.md": "49162a9235a45d42eea1631dd8d80f3afed443953ee2bebb3e82d3f2c98111a4",
+  "research/mbil/sui2/SUI2_SPEC_FREEZE_REPORT.md": "ef5bc120edfc86635bca47b924b7156d4f830cc3823172868ca11c49dda49f0b",
+  "research/mbil/sui2/SUI2_SYNTHETIC_SPEC.md": "75b37009c9a842b194b554f98cd80ccfb73bd6596654a4e8afd9fa0d23e963e1",
+  "research/mbil/sui2/SUI2_SYNTHETIC_TEST_DESIGN.md": "48120867f35ea6453067eb9112a4a28999fa11aa000228179e375312169917b9",
+  "research/mbil/sui2/derive_sui2.py": "189f931047dccdc4eac89343871af37dd7bc65630746002dc0f6580fc6ce072e",
+  "research/mbil/sui2/out_derivations/sui2_derivations.json": "f248bea8a4bf6dda100a754016ea1a6ab1191af106da150c1324034addfb2dbd",
+  "research/mbil/sui2/out_derivations_v2/sui2_derivations.json": "958dc488ce4a49f8e1769dce78f61797dd228e1e5375c6504c431e53755541e4"
+ },
+ "sui1_records_verified_unchanged": {
+  "research/mbil/FREEZE_RECORD_GMI1_D1_CODE.json": "0a5235e6ed3c7ebfc579033bc34b14ec6a8d93ddf4285831662a24cfbb0f7870",
+  "research/mbil/FREEZE_RECORD_SUI1_V1_2.json": "136b4bee5acfa14ab7327437b77218e6c590da3d39a36a7b60a50627ddd639ec",
+  "research/mbil/FREEZE_RECORD_SUI1_D2_CODE.json": "5d705802df97f41b86bc5f478a95ad2af3a863b8a782d550ee04e037b4fb4f84"
+ },
+ "seeds": {
+  "gate": 20261122,
+  "derivation": 20261121,
+  "sui1_never_reused": [
+   20261119,
+   20261120
+  ]
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "rows": 77403,
+ "G_sum_eth": 391347.29159499524,
+ "by_flag": {
+  "native_eth_value": {
+   "n": 41236,
+   "share_n": 0.5327442088807928,
+   "G_sum_eth": 200157.11541615002,
+   "share_G": 0.5114564983965504,
+   "G_median": 0.001545778283675648,
+   "G_p99": 71.97971552717624,
+   "W_sum": 173.00032894020865,
+   "coinbase_share": 0.31162091376467166
+  },
+  "v4_leg": {
+   "n": 20913,
+   "share_n": 0.2701833262276656,
+   "G_sum_eth": 182935.83877526555,
+   "share_G": 0.4674513985510997,
+   "G_median": 0.015347120829899056,
+   "G_p99": 216.78485528457992,
+   "W_sum": 111.43660263454672,
+   "coinbase_share": 0.31917945775355044
+  },
+  "contract_creation": {
+   "n": 28,
+   "share_n": 0.00036174308489335036,
+   "G_sum_eth": 0.13170765634246012,
+   "share_G": 3.3654929820943845e-07,
+   "G_median": 0.002696131530619741,
+   "G_p99": 0.03145593283556162,
+   "W_sum": 0.000359941263795476,
+   "coinbase_share": 0.0
+  },
+  "none_of_these": {
+   "n": 23863,
+   "share_n": 0.30829554410035787,
+   "G_sum_eth": 41716.80514235665,
+   "share_G": 0.10659791453349142,
+   "G_median": 0.0013935432143832444,
+   "G_p99": 1.9625892877352664,
+   "W_sum": 116.8023825106075,
+   "coinbase_share": 0.4760088840464317
+  }
+ },
+ "unflagged_top20": [
+  {
+   "G": 731.020706,
+   "W": 0.112169,
+   "cb": 0.112169,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 2,
+   "n_swaps": 2,
+   "backrun": true
+  },
+  {
+   "G": 666.371605,
+   "W": 28.548883,
+   "cb": 28.548883,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 3,
+   "n_swaps": 3,
+   "backrun": true
+  },
+  {
+   "G": 578.038224,
+   "W": 0.71183,
+   "cb": 0.71183,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 2,
+   "n_swaps": 2,
+   "backrun": true
+  },
+  {
+   "G": 570.878655,
+   "W": 0.046344,
+   "cb": 0.046344,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 2,
+   "n_swaps": 2,
+   "backrun": true
+  },
+  {
+   "G": 569.333129,
+   "W": 0.023476,
+   "cb": 0.023476,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 3,
+   "n_swaps": 3,
+   "backrun": true
+  },
+  {
+   "G": 569.050287,
+   "W": 0.014358,
+   "cb": 0.014358,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 2,
+   "n_swaps": 2,
+   "backrun": true
+  },
+  {
+   "G": 568.938386,
+   "W": 0.214237,
+   "cb": 0.214237,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 2,
+   "n_swaps": 2,
+   "backrun": true
+  },
+  {
+   "G": 568.554802,
+   "W": 0.006175,
+   "cb": 0.006175,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 3,
+   "n_swaps": 3,
+   "backrun": true
+  },
+  {
+   "G": 568.508824,
+   "W": 0.025094,
+   "cb": 0.025094,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 3,
+   "n_swaps": 3,
+   "backrun": true
+  },
+  {
+   "G": 568.234625,
+   "W": 0.004044,
+   "cb": 0.004044,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 3,
+   "n_swaps": 3,
+   "backrun": true
+  },
+  {
+   "G": 567.920931,
+   "W": 0.003064,
+   "cb": 0.003064,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 3,
+   "n_swaps": 3,
+   "backrun": true
+  },
+  {
+   "G": 567.786594,
+   "W": 0.002964,
+   "cb": 0.002964,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 3,
+   "n_swaps": 3,
+   "backrun": true
+  },
+  {
+   "G": 566.994272,
+   "W": 0.002107,
+   "cb": 0.002107,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 3,
+   "n_swaps": 3,
+   "backrun": true
+  },
+  {
+   "G": 566.145892,
+   "W": 0.480844,
+   "cb": 0.480844,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 2,
+   "n_swaps": 3,
+   "backrun": true
+  },
+  {
+   "G": 565.636081,
+   "W": 0.0033,
+   "cb": 0.0033,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 2,
+   "n_swaps": 2,
+   "backrun": true
+  },
+  {
+   "G": 565.476588,
+   "W": 0.03872,
+   "cb": 0.03872,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 3,
+   "n_swaps": 3,
+   "backrun": true
+  },
+  {
+   "G": 565.27188,
+   "W": 0.024678,
+   "cb": 0.024678,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 2,
+   "n_swaps": 3,
+   "backrun": true
+  },
+  {
+   "G": 565.244364,
+   "W": 0.019315,
+   "cb": 0.019315,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 2,
+   "n_swaps": 2,
+   "backrun": true
+  },
+  {
+   "G": 565.200061,
+   "W": 0.002326,
+   "cb": 0.002326,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 3,
+   "n_swaps": 3,
+   "backrun": true
+  },
+  {
+   "G": 564.995969,
+   "W": 0.021391,
+   "cb": 0.021391,
+   "prio": 0.0,
+   "profit_token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "n_pools": 3,
+   "n_swaps": 3,
+   "backrun": true
+  }
+ ],
+ "unflagged_and_coinbase_paid": {
+  "n": 11359,
+  "G_sum": 30053.23188934375,
+  "W_sum": 107.75957573033921,
+  "g_sum": 7.192831897754177,
+  "R_sum": 29938.279481715654,
+  "G_median": 0.00122941722949994,
+  "R_median": 5.185111956688363e-05,
+  "builder_share_of_gross": 0.003585623540493444,
+  "per_tx_builder_share_median": 0.44348593593078894,
+  "G_p99": 0.6464927477131182,
+  "G_max": 731.0207059378571
+ },
+ "note": "Native ETH moved by tx.value or internal calls never appears in logs, so the frozen log-only classifier counts ETH-paid user swaps (and V4 native-ETH legs) as one-sided 'profit'. Diagnostic only; the frozen classifier is not modified."
+}

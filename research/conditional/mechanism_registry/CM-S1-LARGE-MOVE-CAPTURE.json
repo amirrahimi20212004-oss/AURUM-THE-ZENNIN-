@@ -1,0 +1,53 @@
+{
+ "entry_id": "CM-S1-LARGE-MOVE-CAPTURE",
+ "parent": "EX1/S1 opening-range breakout",
+ "condition": {
+  "scaled_market_move_abs": "hindsight: |10:00->15:55 move| >= 2 expected moves (NOT observable before entry)"
+ },
+ "feature_definition": {
+  "definition": "decomposition of S1 P&L by large-move mornings; descriptive, not a predictive condition",
+  "avail_min": 1000000
+ },
+ "economic_rationale": "A breakout with a stop at the opening-range midpoint is a convex bet: it pays only when the rest of the day trends strongly in either direction and pays a premium (stops) on ordinary days.",
+ "competing_explanations": [
+  {
+   "kind": "volatility_expansion",
+   "falsification_test": "On independent data S1's net on large-move mornings must again exceed its losses on ordinary mornings only if large-move mornings occur at the DEV rate (~6%); a lower rate makes S1 negative."
+  },
+  {
+   "kind": "statistical_coincidence",
+   "falsification_test": "Large-move mornings are spread over all years (2017 10, 2018 17, 2019 11, 2020 11, 2021 8); if S1's profit came from 2020 alone this would fail. It does not: the decomposition is structural, not regime-specific."
+  }
+ ],
+ "supporting_evidence": [
+  "large-move mornings (>=2 sigma): 57 (5.9%); S1 traded 56, direction matched 70%, median capture 62% of the move",
+  "S1 net on large-move mornings +2849 pts (+50.9/trade) vs other mornings -2332 (-2.6/trade)",
+  "6 of the 10 exceptional winners were large-move mornings; the other 4 were ordinary-sized scaled moves on days with rv20 at the 96th-99th percentile (pure volatility level)"
+ ],
+ "contradictory_evidence": [
+  "the classification uses hindsight; it explains S1, it does not predict"
+ ],
+ "historical_performance": {
+  "source": "out/s1_tail_results.json#decomposition"
+ },
+ "validation_status": "OBSERVED_CORRELATION",
+ "failure_conditions": [
+  "fewer or smaller trend days than 2017-2021",
+  "higher costs (each ordinary-day stop costs ~-31 pts gross)"
+ ],
+ "markets": [
+  "NQ"
+ ],
+ "horizons": [
+  "intraday"
+ ],
+ "estimated_economic_value": "S1 net +516 pts over 4.7 years: large-move gains ~ offset by ordinary-day losses",
+ "data_requirements": [
+  "1-minute OHLCV"
+ ],
+ "limitations": [
+  "descriptive; uses outcome-side classification"
+ ],
+ "ledger_rows": [],
+ "learned_at": "2026-11-12T05:06:00+00:00"
+}

@@ -1,0 +1,886 @@
+{
+ "manifest_sha256": "2ab461fb9e2fdded0a12270068df8b55acb5d9803005a483eff539016802a2a2",
+ "sessions": {
+  "2017-06-06": {
+   "file": "NQ_mbp-1_2017-06-06.dbn.zst",
+   "sha256": "a2a3ad608ce6fb02b27629983682f74fe2db824e7452ad6abfdcede52fa2bcfa",
+   "records": 1305615,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    6398
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 1231701,
+   "valid_state_share": 1.0,
+   "trades": 73914,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 2,
+   "gap_seconds_total": 12.317921624,
+   "recv_minus_event_ms": {
+    "p50": 0.854626,
+    "p99": 2.1033997800000024,
+    "p999": 5.97832756000034,
+    "negative_share": 0.21457550656204163
+   },
+   "first_record_utc": "2017-06-06 13:30:00.002373971+00:00",
+   "last_record_utc": "2017-06-06 19:59:59.998228229+00:00",
+   "coverage_start_s": 0.002373971,
+   "coverage_end_s": 23399.998228229,
+   "grid_points": 2148,
+   "valid_prediction_share": 0.9655493482309124,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.12756052141527,
+    "share_1": 0.87243947858473,
+    "share_ge3": 0.0
+   },
+   "depth_D_median": 20.722578329584586,
+   "f2_events": 11,
+   "f2_events_valid": 11,
+   "status": "OK"
+  },
+  "2017-10-06": {
+   "file": "NQ_mbp-1_2017-10-06.dbn.zst",
+   "sha256": "fbcedb38c7f0b2eb53d289743c20cd06cc2075c07c40d765f34648c985b1d0bc",
+   "records": 1061026,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    15466
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 990365,
+   "valid_state_share": 1.0,
+   "trades": 70661,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 1,
+   "gap_seconds_total": 5.288949847,
+   "recv_minus_event_ms": {
+    "p50": 0.90488,
+    "p99": 2.010108,
+    "p999": 6.910239000000011,
+    "negative_share": 0.21260176470699116
+   },
+   "first_record_utc": "2017-10-06 13:30:00.000260286+00:00",
+   "last_record_utc": "2017-10-06 19:59:59.998968102+00:00",
+   "coverage_start_s": 0.000260286,
+   "coverage_end_s": 23399.998968102,
+   "grid_points": 2148,
+   "valid_prediction_share": 0.9827746741154563,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.1345437616387337,
+    "share_1": 0.8654562383612663,
+    "share_ge3": 0.0
+   },
+   "depth_D_median": 18.29234285392097,
+   "f2_events": 16,
+   "f2_events_valid": 15,
+   "status": "OK"
+  },
+  "2017-08-18": {
+   "file": "NQ_mbp-1_2017-08-18.dbn.zst",
+   "sha256": "8fe0da40634fd341b1e510f8b45017bb71ba90be62c6ac0dec8dd8f590a08917",
+   "records": 1934629,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    26054
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 1777269,
+   "valid_state_share": 1.0,
+   "trades": 157360,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.386864,
+    "p99": 2.2499951199999986,
+    "p999": 6.485280712000227,
+    "negative_share": 0.1468374556568727
+   },
+   "first_record_utc": "2017-08-18 13:30:00.001498840+00:00",
+   "last_record_utc": "2017-08-18 19:59:59.999739833+00:00",
+   "coverage_start_s": 0.00149884,
+   "coverage_end_s": 23399.999739833,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.1582867783985102,
+    "share_1": 0.8417132216014898,
+    "share_ge3": 0.0
+   },
+   "depth_D_median": 8.930123424348196,
+   "f2_events": 73,
+   "f2_events_valid": 73,
+   "status": "OK"
+  },
+  "2018-01-04": {
+   "file": "NQ_mbp-1_2018-01-04.dbn.zst",
+   "sha256": "2c5be995a37c05a7a85b6641c26aabc5f67e645931b0aabcb6c1258e55a2f6a0",
+   "records": 929952,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    16210
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 841903,
+   "valid_state_share": 1.0,
+   "trades": 88049,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.14817,
+    "p99": 3.937600519999999,
+    "p999": 8.544889153000312,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2018-01-04 14:30:00.001493513+00:00",
+   "last_record_utc": "2018-01-04 20:59:59.996592968+00:00",
+   "coverage_start_s": 0.001493513,
+   "coverage_end_s": 23399.996592968,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.155027932960894,
+    "share_1": 0.8449720670391061,
+    "share_ge3": 0.0
+   },
+   "depth_D_median": 10.989122924010417,
+   "f2_events": 24,
+   "f2_events_valid": 24,
+   "status": "OK"
+  },
+  "2018-08-21": {
+   "file": "NQ_mbp-1_2018-08-21.dbn.zst",
+   "sha256": "05db0e7352e2749f4ede7bef683271dc41a2cad9c87d589e696c318e57c5bb39",
+   "records": 1508040,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    47511
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 1377553,
+   "valid_state_share": 1.0,
+   "trades": 130487,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.149403,
+    "p99": 2.9426915400000118,
+    "p999": 7.704817847000624,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2018-08-21 13:30:00.000017224+00:00",
+   "last_record_utc": "2018-08-21 19:59:59.998772211+00:00",
+   "coverage_start_s": 1.7224e-05,
+   "coverage_end_s": 23399.998772211,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.148510242085661,
+    "share_1": 0.8514897579143389,
+    "share_ge3": 0.0
+   },
+   "depth_D_median": 7.2352304026298615,
+   "f2_events": 65,
+   "f2_events_valid": 65,
+   "status": "OK"
+  },
+  "2018-05-16": {
+   "file": "NQ_mbp-1_2018-05-16.dbn.zst",
+   "sha256": "97b6e33130ce1ad0a19a69d76686e9aba78e3e43e2900f3257e5d4304ae881db",
+   "records": 1349143,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    23520
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 1233703,
+   "valid_state_share": 1.0,
+   "trades": 115440,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 1000.155638,
+    "p99": 1003.89473306,
+    "p999": 1007.4368150560001,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2018-05-16 13:30:00.006514102+00:00",
+   "last_record_utc": "2018-05-16 19:59:59.973472747+00:00",
+   "coverage_start_s": 0.006514102,
+   "coverage_end_s": 23399.973472747,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.2481378026070764,
+    "share_1": 0.7518621973929237,
+    "share_ge3": 0.0
+   },
+   "depth_D_median": 5.714609330185416,
+   "f2_events": 64,
+   "f2_events_valid": 64,
+   "status": "OK"
+  },
+  "2018-04-09": {
+   "file": "NQ_mbp-1_2018-04-09.dbn.zst",
+   "sha256": "ef65dd834569974a5749340a0e9506ce9285d576440bbf26247d7b78ddd8891a",
+   "records": 2046005,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    23520
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 1844138,
+   "valid_state_share": 1.0,
+   "trades": 201867,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.1624,
+    "p99": 4.94062872,
+    "p999": 12.009496108000338,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2018-04-09 13:30:00.001049689+00:00",
+   "last_record_utc": "2018-04-09 19:59:59.999883338+00:00",
+   "coverage_start_s": 0.001049689,
+   "coverage_end_s": 23399.999883338,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.4157355679702048,
+    "share_1": 0.5842644320297952,
+    "share_ge3": 0.0
+   },
+   "depth_D_median": 4.890086619226805,
+   "f2_events": 115,
+   "f2_events_valid": 115,
+   "status": "OK"
+  },
+  "2019-12-27": {
+   "file": "NQ_mbp-1_2019-12-27.dbn.zst",
+   "sha256": "901a3b336afc63d58eb31854962eb59a507e58e6afe5b7e74e0addf5ac31f660",
+   "records": 1335099,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    10204
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 1218597,
+   "valid_state_share": 1.0,
+   "trades": 116502,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 1,
+   "gap_seconds_total": 6.241378163,
+   "recv_minus_event_ms": {
+    "p50": 0.159273,
+    "p99": 3.792240920000004,
+    "p999": 9.740385254000111,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2019-12-27 14:30:00.001183893+00:00",
+   "last_record_utc": "2019-12-27 20:59:59.995815144+00:00",
+   "coverage_start_s": 0.001183893,
+   "coverage_end_s": 23399.995815144,
+   "grid_points": 2148,
+   "valid_prediction_share": 0.9832402234636871,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.1000931098696463,
+    "share_1": 0.8999068901303539,
+    "share_ge3": 0.0
+   },
+   "depth_D_median": 9.353498213403473,
+   "f2_events": 32,
+   "f2_events_valid": 32,
+   "status": "OK"
+  },
+  "2019-07-15": {
+   "file": "NQ_mbp-1_2019-07-15.dbn.zst",
+   "sha256": "66c259017eb38631b74dd023f5ead951b40efb06bbb07736103f118d9a275c56",
+   "records": 1163850,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    36742
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 1075488,
+   "valid_state_share": 1.0,
+   "trades": 88362,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.163418,
+    "p99": 3.547322,
+    "p999": 8.895655553000008,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2019-07-15 13:30:00.001425180+00:00",
+   "last_record_utc": "2019-07-15 19:59:59.999828551+00:00",
+   "coverage_start_s": 0.00142518,
+   "coverage_end_s": 23399.999828551,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.179702048417132,
+    "share_1": 0.8202979515828678,
+    "share_ge3": 0.0
+   },
+   "depth_D_median": 8.788627896939028,
+   "f2_events": 15,
+   "f2_events_valid": 15,
+   "status": "OK"
+  },
+  "2019-10-01": {
+   "file": "NQ_mbp-1_2019-10-01.dbn.zst",
+   "sha256": "dfcd987cdb33b838fb7d0aff066337d71a11e032b716d8a6d5e7b211910fd704",
+   "records": 2465237,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    15907
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 2250534,
+   "valid_state_share": 0.9999968896270841,
+   "trades": 214703,
+   "unsigned_trade_volume_share": 0.00023972841090996264,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.200967,
+    "p99": 4.733994240000018,
+    "p999": 12.437559224000871,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2019-10-01 13:30:00.000200092+00:00",
+   "last_record_utc": "2019-10-01 19:59:59.999840762+00:00",
+   "coverage_start_s": 0.000200092,
+   "coverage_end_s": 23399.999840762,
+   "grid_points": 2148,
+   "valid_prediction_share": 0.9855679702048417,
+   "book_valid_at_entry_share": 0.999534450651769,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.2844506517690875,
+    "share_1": 0.7197392923649907,
+    "share_ge3": 0.000931098696461825
+   },
+   "depth_D_median": 4.075448382382361,
+   "f2_events": 103,
+   "f2_events_valid": 100,
+   "status": "OK"
+  },
+  "2019-08-13": {
+   "file": "NQ_mbp-1_2019-08-13.dbn.zst",
+   "sha256": "f122bc767b103e94eaea17dd04d4bc439f338b46894b5f325f1bbabfa70e2608",
+   "records": 2940039,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    36742
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 2659230,
+   "valid_state_share": 1.0,
+   "trades": 280809,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.202886,
+    "p99": 4.323541480000029,
+    "p999": 10.356908700000103,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2019-08-13 13:30:00.000397247+00:00",
+   "last_record_utc": "2019-08-13 19:59:59.998255515+00:00",
+   "coverage_start_s": 0.000397247,
+   "coverage_end_s": 23399.998255515,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.3640595903165735,
+    "share_1": 0.6391992551210428,
+    "share_ge3": 0.002793296089385475
+   },
+   "depth_D_median": 4.235638602506111,
+   "f2_events": 96,
+   "f2_events_valid": 96,
+   "status": "OK"
+  },
+  "2019-01-16": {
+   "file": "NQ_mbp-1_2019-01-16.dbn.zst",
+   "sha256": "c0c291c1ea5550fc1bfbc3fce7e970234d99fa02e00454cd321c0ccac59bfa1d",
+   "records": 2577350,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    15657
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 2390693,
+   "valid_state_share": 1.0,
+   "trades": 186657,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.141345,
+    "p99": 2.1328743799999916,
+    "p999": 7.99496953600001,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2019-01-16 14:30:00.001312606+00:00",
+   "last_record_utc": "2019-01-16 20:59:59.999915033+00:00",
+   "coverage_start_s": 0.001312606,
+   "coverage_end_s": 23399.999915033,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.3570763500931098,
+    "share_1": 0.6429236499068901,
+    "share_ge3": 0.0
+   },
+   "depth_D_median": 6.0024329567963886,
+   "f2_events": 74,
+   "f2_events_valid": 74,
+   "status": "OK"
+  },
+  "2020-12-22": {
+   "file": "NQ_mbp-1_2020-12-22.dbn.zst",
+   "sha256": "2d0b2bac49419dad81027919d4422bce8a95bb87f51fcfa960abfe2da2b19574",
+   "records": 2931180,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    4378
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 2693826,
+   "valid_state_share": 1.0,
+   "trades": 237354,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.133451,
+    "p99": 2.071114,
+    "p999": 6.505275930000152,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2020-12-22 14:30:00.002401977+00:00",
+   "last_record_utc": "2020-12-22 20:59:59.997930478+00:00",
+   "coverage_start_s": 0.002401977,
+   "coverage_end_s": 23399.997930478,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.803072625698324,
+    "share_1": 0.19925512104283055,
+    "share_ge3": 0.0023277467411545625
+   },
+   "depth_D_median": 3.0177979125466665,
+   "f2_events": 117,
+   "f2_events_valid": 117,
+   "status": "OK"
+  },
+  "2020-07-21": {
+   "file": "NQ_mbp-1_2020-07-21.dbn.zst",
+   "sha256": "1f30f204cd733299508c303d76d5c04f9575a30bbe7dd729491a1f8f398ef43c",
+   "records": 2756312,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    14028
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 2462139,
+   "valid_state_share": 1.0,
+   "trades": 294173,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.146063,
+    "p99": 2.150735150000005,
+    "p999": 8.160243767000074,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2020-07-21 13:30:00.001235889+00:00",
+   "last_record_utc": "2020-07-21 19:59:59.998935707+00:00",
+   "coverage_start_s": 0.001235889,
+   "coverage_end_s": 23399.998935707,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.8054003724394785,
+    "share_1": 0.21554934823091249,
+    "share_ge3": 0.020484171322160148
+   },
+   "depth_D_median": 2.567708807432361,
+   "f2_events": 122,
+   "f2_events_valid": 122,
+   "status": "OK"
+  },
+  "2020-11-20": {
+   "file": "NQ_mbp-1_2020-11-20.dbn.zst",
+   "sha256": "35950ca78100c3ab9195cd690c0a53e860e3be758c5c5f017c47650235aec9b6",
+   "records": 1799267,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    16337
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 1642073,
+   "valid_state_share": 1.0,
+   "trades": 157194,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.13642,
+    "p99": 2.4551686800000088,
+    "p999": 7.04230502200004,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2020-11-20 14:30:00.002390683+00:00",
+   "last_record_utc": "2020-11-20 20:59:59.996623293+00:00",
+   "coverage_start_s": 0.002390683,
+   "coverage_end_s": 23399.996623293,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.8230912476722532,
+    "share_1": 0.18202979515828677,
+    "share_ge3": 0.005121042830540037
+   },
+   "depth_D_median": 3.551282573239722,
+   "f2_events": 102,
+   "f2_events_valid": 102,
+   "status": "OK"
+  },
+  "2020-04-20": {
+   "file": "NQ_mbp-1_2020-04-20.dbn.zst",
+   "sha256": "0449489dbcefe7fce7c2b8f29f4dcbe3b9f384755814a9dd5e40310102e5cb09",
+   "records": 2010216,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    16908
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 1815993,
+   "valid_state_share": 1.0,
+   "trades": 194223,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.166223,
+    "p99": 2.5384581500000016,
+    "p999": 9.05211722000094,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2020-04-20 13:30:00.001935188+00:00",
+   "last_record_utc": "2020-04-20 19:59:59.999775717+00:00",
+   "coverage_start_s": 0.001935188,
+   "coverage_end_s": 23399.999775717,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.867783985102421,
+    "share_1": 0.1610800744878957,
+    "share_ge3": 0.028864059590316574
+   },
+   "depth_D_median": 2.4605039771658332,
+   "f2_events": 130,
+   "f2_events_valid": 130,
+   "status": "OK"
+  },
+  "2021-06-24": {
+   "file": "NQ_mbp-1_2021-06-24.dbn.zst",
+   "sha256": "f5c81121ee0f10833708675a62a38a03c5e3c5d0784aad84cd8437cee8d961a2",
+   "records": 2635155,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    828
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 2443290,
+   "valid_state_share": 1.0,
+   "trades": 191865,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.125174,
+    "p99": 1.95572692,
+    "p999": 8.143652528000208,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2021-06-24 13:30:00.002775394+00:00",
+   "last_record_utc": "2021-06-24 19:59:59.997875567+00:00",
+   "coverage_start_s": 0.002775394,
+   "coverage_end_s": 23399.997875567,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.5465549348230911,
+    "share_1": 0.4548417132216015,
+    "share_ge3": 0.0013966480446927375
+   },
+   "depth_D_median": 4.431059560313611,
+   "f2_events": 104,
+   "f2_events_valid": 104,
+   "status": "OK"
+  },
+  "2021-09-29": {
+   "file": "NQ_mbp-1_2021-09-29.dbn.zst",
+   "sha256": "15d1c3c1b93f8be3b8209dbc77469277611deb1a584ed9e1ab4de23e3fa11135",
+   "records": 4108538,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    2770
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 3822318,
+   "valid_state_share": 1.0,
+   "trades": 286220,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.116067,
+    "p99": 1.912215009999997,
+    "p999": 5.3027385900004225,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2021-09-29 13:30:00.000047102+00:00",
+   "last_record_utc": "2021-09-29 19:59:59.999667249+00:00",
+   "coverage_start_s": 4.7102e-05,
+   "coverage_end_s": 23399.999667249,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.989292364990689,
+    "share_1": 0.07774674115456238,
+    "share_ge3": 0.06238361266294227
+   },
+   "depth_D_median": 2.5765902420025,
+   "f2_events": 132,
+   "f2_events_valid": 132,
+   "status": "OK"
+  },
+  "2021-10-25": {
+   "file": "NQ_mbp-1_2021-10-25.dbn.zst",
+   "sha256": "b8fb322e863e5a7e6e11103a451ab598120421eb39aacc09b869db34fa8a5c3a",
+   "records": 3643584,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    2770
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 3434886,
+   "valid_state_share": 1.0,
+   "trades": 208698,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.105513,
+    "p99": 1.4377707399999984,
+    "p999": 3.930842251000001,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2021-10-25 13:30:00.005202442+00:00",
+   "last_record_utc": "2021-10-25 19:59:59.999947383+00:00",
+   "coverage_start_s": 0.005202442,
+   "coverage_end_s": 23399.999947383,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 1.5502793296089385,
+    "share_1": 0.45018621973929235,
+    "share_ge3": 0.0004655493482309125
+   },
+   "depth_D_median": 4.865736805833194,
+   "f2_events": 102,
+   "f2_events_valid": 102,
+   "status": "OK"
+  },
+  "2021-02-01": {
+   "file": "NQ_mbp-1_2021-02-01.dbn.zst",
+   "sha256": "5946b833ae6ea74bddf2d576e33137f64ef2b845194b1f5059eaaf3deece43bc",
+   "records": 3493285,
+   "bad_ts_recv_dropped": 0,
+   "instrument_ids": [
+    4378
+   ],
+   "records_before_0930_dropped": 0,
+   "states": 3240659,
+   "valid_state_share": 1.0,
+   "trades": 252626,
+   "unsigned_trade_volume_share": 0.0,
+   "maybe_bad_or_clear_records": 0,
+   "gaps_over_5s": 0,
+   "gap_seconds_total": 0.0,
+   "recv_minus_event_ms": {
+    "p50": 0.1239,
+    "p99": 1.911983,
+    "p999": 7.765855192000054,
+    "negative_share": 0.0
+   },
+   "first_record_utc": "2021-02-01 14:30:00.002662270+00:00",
+   "last_record_utc": "2021-02-01 20:59:59.997076071+00:00",
+   "coverage_start_s": 0.00266227,
+   "coverage_end_s": 23399.997076071,
+   "grid_points": 2148,
+   "valid_prediction_share": 1.0,
+   "book_valid_at_entry_share": 1.0,
+   "book_valid_at_exit_share": 1.0,
+   "spread_ticks_at_decision": {
+    "mean": 2.0065176908752327,
+    "share_1": 0.07728119180633147,
+    "share_ge3": 0.07728119180633147
+   },
+   "depth_D_median": 2.429752462453889,
+   "f2_events": 135,
+   "f2_events_valid": 135,
+   "status": "OK"
+  }
+ },
+ "sessions_ok": 20,
+ "PC1": {
+  "slope": 0.01233165341410414,
+  "R2": 0.4469387165581516,
+  "R2_min_session": 0.3155564427457413,
+  "R2_median_session": 0.719054317808341,
+  "rule": "slope>0 and pooled R2>=0.20",
+  "passed": true
+ },
+ "PC2": {
+  "slope": 0.9945910508945854,
+  "t": 9.3742988985619,
+  "G": 20,
+  "n": 400000,
+  "accuracy": 0.582235,
+  "rule": "clustered logistic t > 5",
+  "passed": true
+ },
+ "blinded_nuisance": {
+  "deff_hat": 4.301773981014617,
+  "acf_target_lag1_6": [
+   0.8297,
+   0.6634,
+   0.4971,
+   0.3314,
+   0.1663,
+   -0.0004
+  ],
+  "acf_ofi_lag1_6": [
+   0.8544,
+   0.7135,
+   0.5638,
+   0.4124,
+   0.2639,
+   0.1164
+  ],
+  "note": "separate ACFs; predictor-target cross-product never computed"
+ },
+ "s60_median_by_year_pts": {
+  "2017": 0.954,
+  "2018": 1.727,
+  "2019": 2.428,
+  "2020": 4.662,
+  "2021": 4.215
+ },
+ "s60_between_session_sd_log": 0.6362295178524564,
+ "f2_events_per_session": {
+  "mean": 81.4,
+  "min": 11,
+  "max": 135,
+  "by_year": {
+   "2017": 33.0,
+   "2018": 67.0,
+   "2019": 63.4,
+   "2020": 117.8,
+   "2021": 118.2
+  }
+ },
+ "f2_RR_median": 1.0,
+ "f2_spread_tc_mean": 1.4553078735889382,
+ "sample_size_rule": {
+  "deff_ratio": 1.0621664150653376,
+  "power_F1": {
+   "40": 0.583177645850146,
+   "60": 0.8608365281426533,
+   "80": 0.9559532937550438
+  },
+  "power_F2b": {
+   "40": 0.43642000000000003,
+   "60": 0.647,
+   "80": 0.75304
+  },
+  "power_F2a": {
+   "40": 0.37512,
+   "60": 0.68082,
+   "80": 0.83768
+  },
+  "recommended_total_sessions": 80,
+  "adequate": false,
+  "events_per_session_used": 81.4
+ }
+}

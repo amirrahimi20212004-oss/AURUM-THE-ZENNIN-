@@ -1,0 +1,1053 @@
+{
+ "generated": "2026-11-12",
+ "structural_only": true,
+ "registry_rows": 75,
+ "registry_rows_unclassified": [],
+ "experiments_by_class": {
+  "TRADE_LEVEL_STORED": 27,
+  "NOT_RUN": 14,
+  "REGENERABLE": 27,
+  "AGGREGATE_ONLY": 6,
+  "FORECAST_LEVEL_STORED": 1
+ },
+ "families": [
+  {
+   "family": "FA (Model A: sweep-and-reclaim)",
+   "experiments": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "cls": "TRADE_LEVEL_STORED",
+   "artifacts": [
+    {
+     "path": "research/two_model/results/trades_dev_val.pkl",
+     "exists": true,
+     "bytes": 635651,
+     "sha256": "eeedc566970a8355fba110c94e8867d251c5a00a66e4ba36be314b0b963b8957",
+     "tables": {
+      "DEV/A1": 344,
+      "DEV/A2": 491,
+      "DEV/A3": 400,
+      "DEV/A4": 1126,
+      "DEV/B-A": 2723,
+      "DEV/B-B": 713,
+      "DEV/B-Bt": 760,
+      "DEV/B-E": 292,
+      "DEV/B-F": 137,
+      "VAL/A1": 165,
+      "VAL/A2": 241,
+      "VAL/A3": 204,
+      "VAL/A4": 562,
+      "VAL/B-A": 1265,
+      "VAL/B-B": 171,
+      "VAL/B-Bt": 175,
+      "VAL/B-E": 136,
+      "VAL/B-F": 30
+     },
+     "columns": [
+      "s",
+      "k",
+      "dir",
+      "r",
+      "exit_k",
+      "reason",
+      "event"
+     ]
+    }
+   ],
+   "source": "LSE vendor 1m tape (NASDAQ100 futures)",
+   "outcomes_seen": [
+    "DEV",
+    "VAL (aggregate)"
+   ],
+   "notes": "rows: session index s, bar index k, dir, R, exit bar, reason; timestamps via the LSE market grid; LSE tape differs from CME (E1-D0: 69% of CME prints; >1 tick on 9.5% of minutes)",
+   "registry_status": {
+    "A1": "COMPLETED",
+    "A2": "COMPLETED",
+    "A3": "COMPLETED",
+    "A4": "COMPLETED"
+   }
+  },
+  {
+   "family": "FA blocked",
+   "experiments": [
+    "A5"
+   ],
+   "cls": "NOT_RUN",
+   "artifacts": [],
+   "source": "options OI (not held)",
+   "outcomes_seen": [],
+   "notes": "",
+   "registry_status": {
+    "A5": "BLOCKED"
+   }
+  },
+  {
+   "family": "FB (Model B: value area / levels)",
+   "experiments": [
+    "B-A",
+    "B-B",
+    "B-Bt",
+    "B-E",
+    "B-F"
+   ],
+   "cls": "TRADE_LEVEL_STORED",
+   "artifacts": [
+    {
+     "path": "research/two_model/results/trades_dev_val.pkl",
+     "exists": true,
+     "bytes": 635651,
+     "sha256": "eeedc566970a8355fba110c94e8867d251c5a00a66e4ba36be314b0b963b8957",
+     "tables": {
+      "DEV/A1": 344,
+      "DEV/A2": 491,
+      "DEV/A3": 400,
+      "DEV/A4": 1126,
+      "DEV/B-A": 2723,
+      "DEV/B-B": 713,
+      "DEV/B-Bt": 760,
+      "DEV/B-E": 292,
+      "DEV/B-F": 137,
+      "VAL/A1": 165,
+      "VAL/A2": 241,
+      "VAL/A3": 204,
+      "VAL/A4": 562,
+      "VAL/B-A": 1265,
+      "VAL/B-B": 171,
+      "VAL/B-Bt": 175,
+      "VAL/B-E": 136,
+      "VAL/B-F": 30
+     },
+     "columns": [
+      "s",
+      "k",
+      "dir",
+      "r",
+      "exit_k",
+      "reason",
+      "event"
+     ]
+    },
+    {
+     "path": "research/two_model/e1/cme_dev_bv2va_signals.csv",
+     "exists": true,
+     "bytes": 70352,
+     "sha256": "b52b0d0ef5c43267ed705c36409d144ad2d81df5acdbf646ff3c4474e9e1683f",
+     "columns": [
+      "s",
+      "k",
+      "dir",
+      "date"
+     ],
+     "rows": 3311,
+     "coverage": [
+      "2017-04-18",
+      "2021-12-30"
+     ]
+    }
+   ],
+   "source": "LSE vendor 1m tape; BV2-VA signals rebuilt on CME DEV bars (no CME outcomes computed)",
+   "outcomes_seen": [
+    "DEV",
+    "VAL (aggregate)"
+   ],
+   "notes": "largest trade sets in the programme",
+   "registry_status": {
+    "B-A": "COMPLETED",
+    "B-B": "COMPLETED",
+    "B-Bt": "COMPLETED",
+    "B-E": "COMPLETED",
+    "B-F": "COMPLETED"
+   }
+  },
+  {
+   "family": "Interview reconstruction",
+   "experiments": [
+    "A-INT",
+    "B-INT"
+   ],
+   "cls": "NOT_RUN",
+   "artifacts": [],
+   "source": "interview transcript (absent)",
+   "outcomes_seen": [],
+   "notes": "blocked: data + specification",
+   "registry_status": {
+    "A-INT": "BLOCKED",
+    "B-INT": "BLOCKED"
+   }
+  },
+  {
+   "family": "FB blocked",
+   "experiments": [
+    "B-C",
+    "B-D"
+   ],
+   "cls": "NOT_RUN",
+   "artifacts": [],
+   "source": "OI / L3 (not held)",
+   "outcomes_seen": [],
+   "notes": "",
+   "registry_status": {
+    "B-C": "BLOCKED",
+    "B-D": "BLOCKED"
+   }
+  },
+  {
+   "family": "N1 (A/B re-runs, revised execution)",
+   "experiments": [
+    "N1-A1",
+    "N1-A2",
+    "N1-A3",
+    "N1-A4",
+    "N1-B-A",
+    "N1-B-B",
+    "N1-B-Bt",
+    "N1-B-E",
+    "N1-B-F"
+   ],
+   "cls": "REGENERABLE",
+   "artifacts": [
+    {
+     "path": "research/two_model/results/n1_results.json",
+     "exists": true,
+     "bytes": 21667,
+     "sha256": "2c0ca84229835329f9fe058d5cf5f8f552a17d0664c39eab9d853223eb2fd48b"
+    },
+    {
+     "path": "research/two_model/src/n1.py",
+     "exists": true,
+     "bytes": 2464,
+     "sha256": "c72d3fb6af46098a13dd19aa4885a57784168a72c19161515bd543ca7b39eed4"
+    }
+   ],
+   "source": "LSE 1m",
+   "outcomes_seen": [
+    "DEV",
+    "VAL (aggregate)"
+   ],
+   "notes": "aggregates stored; rows regenerable from src/n1.py",
+   "registry_status": {
+    "N1-A1": "COMPLETED",
+    "N1-A2": "COMPLETED",
+    "N1-A3": "COMPLETED",
+    "N1-A4": "COMPLETED",
+    "N1-B-A": "COMPLETED",
+    "N1-B-B": "COMPLETED",
+    "N1-B-Bt": "COMPLETED",
+    "N1-B-E": "COMPLETED",
+    "N1-B-F": "COMPLETED"
+   }
+  },
+  {
+   "family": "V2 (A/B skeleton variants)",
+   "experiments": [
+    "AV2-S",
+    "AV2-SD",
+    "BV2-VA-4R",
+    "BV2-VA-VW",
+    "BV2-PD-4R",
+    "BV2-PD-VW"
+   ],
+   "cls": "REGENERABLE",
+   "artifacts": [
+    {
+     "path": "research/two_model/results/v2_results.json",
+     "exists": true,
+     "bytes": 14076,
+     "sha256": "7853c5ebf966715258ecc02f8e680e85bd81727731c80533c8a2483524f17b43"
+    },
+    {
+     "path": "research/two_model/src/v2.py",
+     "exists": true,
+     "bytes": 5208,
+     "sha256": "edc042410efe4ae93743c7f823f61652031af080fd1d2793d2f2a25c8999d981"
+    }
+   ],
+   "source": "LSE 1m",
+   "outcomes_seen": [
+    "DEV",
+    "VAL (aggregate)"
+   ],
+   "notes": "aggregates stored; rows regenerable from src/v2.py",
+   "registry_status": {
+    "AV2-S": "COMPLETED",
+    "AV2-SD": "COMPLETED",
+    "BV2-VA-4R": "COMPLETED",
+    "BV2-VA-VW": "COMPLETED",
+    "BV2-PD-4R": "COMPLETED",
+    "BV2-PD-VW": "COMPLETED"
+   }
+  },
+  {
+   "family": "L1 / P2 / P1 / X1 / P8 (premise, prop, execution checks)",
+   "experiments": [
+    "L1",
+    "P2",
+    "P1",
+    "X1",
+    "P8-F1",
+    "P8-F2"
+   ],
+   "cls": "AGGREGATE_ONLY",
+   "artifacts": [
+    {
+     "path": "research/two_model/results/p2_results.json",
+     "exists": true,
+     "bytes": 13308,
+     "sha256": "9aca75a647b58fd24e516d307e7bc224e5f9181a38a5f1450665ac35b2b28a54"
+    },
+    {
+     "path": "research/two_model/results/prop_lifecycle.json",
+     "exists": true,
+     "bytes": 12199,
+     "sha256": "947a544a938fe684b1ea5402e13715cedb52da060311597681b582b1af3aad28"
+    },
+    {
+     "path": "research/two_model/results/execution_sensitivity.json",
+     "exists": true,
+     "bytes": 9406,
+     "sha256": "a656ab3a22e797b108060ce4f64d1e5946fd15291dd82f649ac2a9d7b2776a88"
+    }
+   ],
+   "source": "LSE 1m",
+   "outcomes_seen": [
+    "DEV",
+    "VAL"
+   ],
+   "notes": "not strategies with a conditional question; excluded",
+   "registry_status": {
+    "L1": "COMPLETED",
+    "P2": "COMPLETED (UNVERIFIED rules)",
+    "P1": "COMPLETED (UNVERIFIED rules)",
+    "X1": "COMPLETED",
+    "P8-F1": "COMPLETED",
+    "P8-F2": "COMPLETED"
+   }
+  },
+  {
+   "family": "EX1 (intraday S1-S4 + regime selector)",
+   "experiments": [
+    "EX1"
+   ],
+   "cls": "TRADE_LEVEL_STORED",
+   "artifacts": [
+    {
+     "path": "research/two_model/regime/ex1_daily_outcomes.csv",
+     "exists": true,
+     "bytes": 239636,
+     "sha256": "6a87272efb316eb4355753948743e3631d3ac47110764f58087447f9f821ef7a",
+     "columns": [
+      "s",
+      "S1_pts",
+      "S1_R",
+      "S1_n",
+      "S1_cost",
+      "S1_win",
+      "S2_pts",
+      "S2_R",
+      "S2_n",
+      "S2_cost",
+      "S2_win",
+      "S3_pts",
+      "S3_R",
+      "S3_n",
+      "S3_cost",
+      "S3_win",
+      "S4_pts",
+      "S4_R",
+      "S4_n",
+      "S4_cost",
+      "S4_win",
+      "S2_elig",
+      "S4_elig",
+      "S4_exit",
+      "S1p_pts",
+      "S1p_R",
+      "S1p_n",
+      "S1p_cost",
+      "S1p_win",
+      "S3p_pts",
+      "S3p_R",
+      "S3p_n",
+      "S3p_cost",
+      "S3p_win",
+      "year",
+      "date"
+     ],
+     "rows": 968,
+     "coverage": [
+      "2017-04-18",
+      "2021-12-31"
+     ]
+    },
+    {
+     "path": "research/two_model/regime/features_dev.csv",
+     "exists": true,
+     "bytes": 277029,
+     "sha256": "9689786771a8ef16421c4db4712228e8cc8acaeb877fc903f35a123c62055d6c",
+     "columns": [
+      "rv20",
+      "vol_exp",
+      "gap",
+      "on_range",
+      "open_vs_va",
+      "va_width",
+      "prev_eff",
+      "fb5",
+      "dow",
+      "or_width",
+      "or_drive",
+      "relvol30",
+      "eff30",
+      "day",
+      "split",
+      "tradeable"
+     ],
+     "rows": 1163,
+     "coverage": [
+      "2017-04-03",
+      "2021-12-31"
+     ]
+    }
+   ],
+   "source": "Databento GLBX.MDP3 NQ.c.0 ohlcv-1m DEV (CME)",
+   "outcomes_seen": [
+    "DEV (walk-forward OOS 2019-2021)"
+   ],
+   "notes": "per-session net pts / R / trade count / cost per strategy; 13 ex-ante features with decision times; VAL 2022-2023 reserved and unused for this family",
+   "registry_status": {
+    "EX1": "COMPLETED"
+   }
+  },
+  {
+   "family": "SDZ (RTH supply/demand zones)",
+   "experiments": [
+    "SDZ-PRIMARY",
+    "SDZ-LOOSE-POSTHOC"
+   ],
+   "cls": "TRADE_LEVEL_STORED",
+   "artifacts": [
+    {
+     "path": "research/two_model/sdz/out/trades_T1.csv",
+     "exists": true,
+     "bytes": 907,
+     "sha256": "38ed31e332ed0c1c861643366add3998fe93a4b0619041bc858d03ed372d1cc5",
+     "columns": [
+      "s",
+      "date",
+      "year",
+      "kind",
+      "atr",
+      "entry",
+      "exit",
+      "net_pts",
+      "exit_min",
+      "reason",
+      "risk_pts",
+      "net_R"
+     ],
+     "rows": 9,
+     "coverage": [
+      "2018-09-26",
+      "2021-11-15"
+     ]
+    },
+    {
+     "path": "research/two_model/sdz/out_loose_posthoc/trades_T1.csv",
+     "exists": true,
+     "bytes": 8393,
+     "sha256": "8045938f8fdfaeb178dc9b818b3d5d5331c0f81c3ca91ca267467122e5fdd1d3",
+     "columns": [
+      "s",
+      "date",
+      "year",
+      "kind",
+      "atr",
+      "entry",
+      "exit",
+      "net_pts",
+      "exit_min",
+      "reason",
+      "risk_pts",
+      "net_R"
+     ],
+     "rows": 91,
+     "coverage": [
+      "2017-04-26",
+      "2021-12-02"
+     ]
+    },
+    {
+     "path": "research/two_model/sdz/out_loose_posthoc/primary_breaks.csv",
+     "exists": true,
+     "bytes": 48134,
+     "sha256": "48367274e94b6269ffdb6943a9c91573037c0ca6dbf649cc61266a1eedb721c8",
+     "columns": [
+      "source",
+      "kind",
+      "s",
+      "date",
+      "year",
+      "zone_lo",
+      "zone_hi",
+      "zone_created_session",
+      "zone_created_min",
+      "carried",
+      "width_atr",
+      "age_min",
+      "prior_touches",
+      "A",
+      "B",
+      "Cv",
+      "D_wick",
+      "D_1m",
+      "D_5m",
+      "D_15m",
+      "invalid_before_A",
+      "reb_class",
+      "atr",
+      "approach_atr",
+      "prior60_ret_atr",
+      "max_exc_120_atr",
+      "direct_break",
+      "hour",
+      "next_revisit",
+      "next_break5",
+      "broke_overnight",
+      "reb_max_atr",
+      "reb_high_min",
+      "reb_duration",
+      "reb_speed",
+      "new_swing_high",
+      "entry_ref",
+      "ret15_pts",
+      "ret15_atr",
+      "ret30_pts",
+      "ret30_atr",
+      "ret60_pts",
+      "ret60_atr",
+      "ret120_pts",
+      "ret120_atr",
+      "ret_close_pts",
+      "ret_close_atr",
+      "mfe60_atr",
+      "mae60_atr",
+      "mfe_close_atr",
+      "mae_close_atr",
+      "ret_next_close_atr",
+      "return_speed",
+      "lower_high"
+     ],
+     "rows": 98,
+     "coverage": [
+      "2017-04-26",
+      "2021-12-02"
+     ]
+    }
+   ],
+   "source": "CME DEV 1m RTH",
+   "outcomes_seen": [
+    "DEV"
+   ],
+   "notes": "primary n = 7-10 trades: too small for conditional work",
+   "registry_status": {
+    "SDZ-PRIMARY": "COMPLETED (exploratory)",
+    "SDZ-LOOSE-POSTHOC": "COMPLETED (exploratory, POST-HOC)"
+   }
+  },
+  {
+   "family": "ONZ (overnight zones)",
+   "experiments": [
+    "ONZ-SEQ",
+    "ONZ-P1",
+    "ONZ-P2",
+    "ONZ-P3"
+   ],
+   "cls": "TRADE_LEVEL_STORED",
+   "artifacts": [
+    {
+     "path": "research/two_model/onz/out/signals.csv",
+     "exists": true,
+     "bytes": 553049,
+     "sha256": "2a2ec7d43e3f23f7d3cc2993e19311d4bd289cfbff1fc03416d7a9db5d7278f7",
+     "columns": [
+      "sig",
+      "zone",
+      "kind",
+      "direction",
+      "n_sig",
+      "t_sig",
+      "rth",
+      "year",
+      "week",
+      "stop_dc",
+      "seg_end",
+      "reb_class",
+      "later_session",
+      "n_entry",
+      "entry_delay",
+      "u_sig",
+      "entry_ref",
+      "ret15_u",
+      "ret30_u",
+      "ret60_u",
+      "ret120_u",
+      "ret240_u",
+      "ret1380_u",
+      "mfe60_u",
+      "mae60_u",
+      "mfe240_u",
+      "mae240_u",
+      "mfe1380_u",
+      "mae1380_u",
+      "cat_known",
+      "cat_any"
+     ],
+     "rows": 1512,
+     "coverage": [
+      "2017",
+      "2021"
+     ]
+    },
+    {
+     "path": "research/two_model/onz/out/events.csv",
+     "exists": true,
+     "bytes": 446899,
+     "sha256": "bf2c0643b29db716cfecb911e738b8a687cffbc2664f70672ee97786ebf79e62",
+     "columns": [
+      "zone",
+      "kind",
+      "lo",
+      "hi",
+      "width_u",
+      "base_n",
+      "disp_body_u",
+      "u_create",
+      "n_create",
+      "n_expire",
+      "seg_end",
+      "life_truncated",
+      "created_rth",
+      "t_create",
+      "A",
+      "B",
+      "Cv",
+      "D_wick",
+      "D_1m",
+      "D_5m",
+      "D1",
+      "F1",
+      "Rin",
+      "D2",
+      "P3",
+      "reb_class",
+      "death",
+      "u",
+      "approach_u",
+      "depart_u",
+      "prior240_ret_u",
+      "max_exc_u",
+      "reb_max_u",
+      "reb_high_min",
+      "reb_dur",
+      "a_to_b",
+      "new_high",
+      "ret_dur",
+      "lh_c",
+      "lh_c_desc",
+      "lh_d",
+      "lh_d_desc",
+      "X",
+      "t_A",
+      "A_rth",
+      "age_min",
+      "later_session",
+      "year",
+      "week"
+     ],
+     "rows": 1246,
+     "coverage": [
+      "2017.0",
+      "2021.0"
+     ]
+    },
+    {
+     "path": "research/two_model/onz/out/trades_P1_first_break__target_1.5R.csv",
+     "exists": true,
+     "bytes": 68228,
+     "sha256": "36b6dffe51a8dd2e9e4fa239ae44855f7fb02bf796047b9e9dfbeb90dbd25099",
+     "columns": [
+      "zone",
+      "kind",
+      "direction",
+      "n_sig",
+      "t_sig",
+      "year",
+      "week",
+      "rth",
+      "later_session",
+      "u_sig",
+      "hold_min",
+      "entry",
+      "exit",
+      "net_pts",
+      "n_entry",
+      "n_exit",
+      "reason",
+      "risk_pts",
+      "net_R"
+     ],
+     "rows": 466,
+     "coverage": [
+      "2017",
+      "2021"
+     ]
+    },
+    {
+     "path": "research/two_model/onz/out/matched_controls.csv",
+     "exists": true,
+     "bytes": 613115,
+     "sha256": "5c3fdea4dca5679a0ed64502e167c3e44155e4e2b913301727bbc383aa964b26",
+     "columns": [
+      "sig",
+      "zone",
+      "n_sig",
+      "week",
+      "year",
+      "rth",
+      "n_ctrl",
+      "ctrl_ret15_u",
+      "ctrl_ret30_u",
+      "ctrl_ret60_u",
+      "ctrl_ret120_u",
+      "ctrl_ret240_u",
+      "ctrl_ret1380_u",
+      "ctrl_mfe60_u",
+      "ctrl_mae60_u",
+      "ctrl_mfe240_u",
+      "ctrl_mae240_u",
+      "ctrl_mfe1380_u",
+      "ctrl_mae1380_u",
+      "ctrl_cont_ge1",
+      "ctrl_adv_ge1",
+      "ctrl_net_pts",
+      "ctrl_net_R",
+      "evt_ret15_u",
+      "evt_ret30_u",
+      "evt_ret60_u",
+      "evt_ret120_u",
+      "evt_ret240_u",
+      "evt_ret1380_u",
+      "evt_mfe60_u",
+      "evt_mae60_u",
+      "evt_mfe240_u",
+      "evt_mae240_u",
+      "evt_mfe1380_u",
+      "evt_mae1380_u",
+      "evt_net_pts",
+      "evt_net_R"
+     ],
+     "rows": 1067,
+     "coverage": [
+      "2017",
+      "2021"
+     ]
+    }
+   ],
+   "source": "CME DEV 1m full session",
+   "outcomes_seen": [
+    "DEV"
+   ],
+   "notes": "CLOSED by owner 2026-11-11: no further variants or validation spend without a new economic hypothesis",
+   "registry_status": {
+    "ONZ-SEQ": "CLOSED (COMPLETED (exploratory; single run))",
+    "ONZ-P1": "CLOSED (COMPLETED (exploratory; single run))",
+    "ONZ-P2": "CLOSED (COMPLETED (exploratory; single run))",
+    "ONZ-P3": "CLOSED (COMPLETED (exploratory; single run))"
+   }
+  },
+  {
+   "family": "MECH-OF / E1 (order-flow absorption)",
+   "experiments": [
+    "OF-F0",
+    "OF-F1",
+    "E1-P0",
+    "E1-D0",
+    "E1-R1",
+    "E1-IE",
+    "E1-S1",
+    "F1-v1.3"
+   ],
+   "cls": "TRADE_LEVEL_STORED",
+   "artifacts": [
+    {
+     "path": "research/two_model/e1/stage1_features.csv",
+     "exists": true,
+     "bytes": 31105,
+     "sha256": "0262468e3c9da0cc6a71f3dfa24ceb914bace40636bca5954012eb087f6b01d9",
+     "columns": [
+      "s",
+      "k",
+      "dir",
+      "n_trades",
+      "LASTMIN",
+      "RR",
+      "A1",
+      "A2"
+     ],
+     "rows": 681
+    },
+    {
+     "path": "research/two_model/e1/pilot_features.csv",
+     "exists": true,
+     "bytes": 10455,
+     "sha256": "5a82c6bba413219135fbbb42652f844c2c3abd1203acbfa81e05fcb1664d2e77",
+     "columns": [
+      "s",
+      "k",
+      "dir",
+      "n_trades",
+      "side_none_share",
+      "AR",
+      "PEN",
+      "LASTMIN",
+      "exec_vol_at_level",
+      "median_displayed",
+      "absorbed",
+      "replenish_events"
+     ],
+     "rows": 159
+    },
+    {
+     "path": "research/two_model/e1/stage1_results.json",
+     "exists": true,
+     "bytes": 1590,
+     "sha256": "a121abca20ed36796d392664d7886ca287b8bf9619eb8cae2bb3869e74dc4bab"
+    }
+   ],
+   "source": "Databento mbp-1 pieces + CME 1m",
+   "outcomes_seen": [
+    "DEV stage 1 (119 sessions)"
+   ],
+   "notes": "681 signals with absorption features; stage 1 interim only; held mbp-1 pieces include 2022-2023 files (protected)",
+   "registry_status": {
+    "OF-F0": "COMPLETED (pilot)",
+    "OF-F1": "STOPPED at Stage 0 (pilot): alignment stop rule triggered; AR found non-discriminative",
+    "E1-P0": "COMPLETED",
+    "E1-D0": "COMPLETED",
+    "E1-R1": "COMPLETED",
+    "E1-IE": "COMPLETED",
+    "E1-S1": "COMPLETED (interim)",
+    "F1-v1.3": "FROZEN (no data)"
+   }
+  },
+  {
+   "family": "MECH-OF designed",
+   "experiments": [
+    "OF-F2",
+    "OF-F3"
+   ],
+   "cls": "NOT_RUN",
+   "artifacts": [],
+   "source": "tbbo/trades (not bought)",
+   "outcomes_seen": [],
+   "notes": "",
+   "registry_status": {
+    "OF-F2": "DESIGNED",
+    "OF-F3": "DESIGNED"
+   }
+  },
+  {
+   "family": "MECH-INFO (OFI)",
+   "experiments": [
+    "MD-F1",
+    "MD-F2",
+    "E-ECON-0"
+   ],
+   "cls": "TRADE_LEVEL_STORED",
+   "artifacts": [
+    {
+     "path": "research/two_model/mech/econ0_trades_base_kappa0.0.csv",
+     "exists": true,
+     "bytes": 10467,
+     "sha256": "f78392b2265a775a342505a7a3e018b3f76526d2fc22385a73da02f9e0c061b4",
+     "columns": [
+      "session",
+      "year",
+      "t",
+      "dir",
+      "entry",
+      "exit",
+      "net",
+      "exit_delayed",
+      "marker"
+     ],
+     "rows": 159,
+     "coverage": [
+      "2021",
+      "2021"
+     ]
+    }
+   ],
+   "source": "20 held mbp-1 DEV sessions",
+   "outcomes_seen": [
+    "DEV (20 sessions)"
+   ],
+   "notes": "159 trades in 20 sessions; closed: economically non-viable",
+   "registry_status": {
+    "MD-F1": "CLOSED via E-ECON-0 STOP; frozen docs/lock preserved; 60-session purchase not made",
+    "MD-F2": "CLOSED via E-ECON-0 STOP; frozen docs/lock preserved; 60-session purchase not made",
+    "E-ECON-0": "COMPLETED"
+   }
+  },
+  {
+   "family": "MECH-INFO / MECH-OPT designed",
+   "experiments": [
+    "MD-F3",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "cls": "NOT_RUN",
+   "artifacts": [],
+   "source": "-",
+   "outcomes_seen": [],
+   "notes": "",
+   "registry_status": {
+    "MD-F3": "DESIGNED - optional, awaiting approval",
+    "O1": "DESIGNED/BLOCKED",
+    "O2": "DESIGNED/BLOCKED",
+    "O3": "DESIGNED/BLOCKED"
+   }
+  },
+  {
+   "family": "M-R1 replay",
+   "experiments": [
+    "MR1-DEMO"
+   ],
+   "cls": "FORECAST_LEVEL_STORED",
+   "artifacts": [
+    {
+     "path": "research/market_intelligence/mr1_output/run4_frozen_v0.3/decisions.jsonl",
+     "exists": true,
+     "bytes": 141710,
+     "sha256": "f3015312c3e9f587403fa391bfd7820d5f5c115ca563652fb2e5b4d407c7edf4"
+    }
+   ],
+   "source": "CME DEV",
+   "outcomes_seen": [
+    "DEV (21 demo decisions)"
+   ],
+   "notes": "mechanics demonstration; no predictive claim",
+   "registry_status": {
+    "MR1-DEMO": "COMPLETED"
+   }
+  },
+  {
+   "family": "M-R2",
+   "experiments": [
+    "MR2-H1",
+    "MR2-H2",
+    "MR2-H3"
+   ],
+   "cls": "NOT_RUN",
+   "artifacts": [
+    {
+     "path": "research/market_intelligence/mr2/out_synth/predictions.jsonl",
+     "exists": true,
+     "bytes": 401561,
+     "sha256": "5b5a9bc04acbe6b5962e889179eb27b1d96d90b9b347746c20c8a9fe043d3f62"
+    }
+   ],
+   "source": "2010-2016 hourly (not bought)",
+   "outcomes_seen": [],
+   "notes": "synthetic pipeline output only",
+   "registry_status": {
+    "MR2-H1": "PREREGISTERED v1.1 (amended before purchase; frozen, not run)",
+    "MR2-H2": "PREREGISTERED v1.1 (amended before purchase; frozen, not run)",
+    "MR2-H3": "PREREGISTERED v1.1 (amended before purchase; frozen, not run)"
+   }
+  },
+  {
+   "family": "Academic pilot (AP)",
+   "experiments": [
+    "AP-H02a",
+    "AP-H04",
+    "AP-H05",
+    "AP-H08a",
+    "AP-H08b",
+    "AP-H09",
+    "AP-H15a",
+    "AP-H15b",
+    "AP-H16a",
+    "AP-H16b",
+    "AP-H20",
+    "AP-H23"
+   ],
+   "cls": "REGENERABLE",
+   "artifacts": [
+    {
+     "path": "research/academic/pilot/repro.py",
+     "exists": true,
+     "bytes": 16609,
+     "sha256": "f584ed293202cab6ce59c79d6de07c47227fe9de8b5415045adb30439613a276"
+    },
+    {
+     "path": "research/academic/pilot/pilot_results.json",
+     "exists": true,
+     "bytes": 25597,
+     "sha256": "c6fd77ce218f3d2689b82e71d344630f2160fa090222868d4266ea8aadc70b7f"
+    }
+   ],
+   "source": "CME DEV 1m full session (onz grid)",
+   "outcomes_seen": [
+    "DEV"
+   ],
+   "notes": "per-day rows regenerable from frozen repro.py (frozen 474da11); by-condition summaries already printed",
+   "registry_status": {
+    "AP-H02a": "COMPLETED",
+    "AP-H04": "COMPLETED",
+    "AP-H05": "COMPLETED",
+    "AP-H08a": "COMPLETED",
+    "AP-H08b": "COMPLETED",
+    "AP-H09": "COMPLETED",
+    "AP-H15a": "COMPLETED",
+    "AP-H15b": "COMPLETED",
+    "AP-H16a": "COMPLETED",
+    "AP-H16b": "COMPLETED",
+    "AP-H20": "COMPLETED",
+    "AP-H23": "COMPLETED"
+   }
+  }
+ ],
+ "protected_data_present_locally": {
+  "files": [
+   {
+    "path": "/home/user/aurum_data/raw/NQ_1m_2022_2026.parquet",
+    "exists": true,
+    "bytes": 31488800
+   },
+   {
+    "path": "/home/user/AURUM-THE-ZENNIN-/research/two_model/e1/e1_val_exact_windows.csv",
+    "exists": true,
+    "bytes": 79255
+   }
+  ],
+  "mbp1_pieces_2022_or_later": [
+   "NQ_mbp-1_1302_20220728T1330.dbn.zst",
+   "NQ_mbp-1_1366_20221028T1342.dbn.zst",
+   "NQ_mbp-1_1419_20230118T1515.dbn.zst",
+   "NQ_mbp-1_1419_20230118T1554.dbn.zst",
+   "NQ_mbp-1_1490_20230501T1338.dbn.zst",
+   "NQ_mbp-1_1490_20230501T1423.dbn.zst",
+   "NQ_mbp-1_1490_20230501T1432.dbn.zst",
+   "NQ_mbp-1_1490_20230501T1450.dbn.zst",
+   "NQ_mbp-1_1490_20230501T1805.dbn.zst",
+   "NQ_mbp-1_1644_20231212T1430.dbn.zst"
+  ],
+  "trades_pkl_VAL_tables": "research/two_model/results/trades_dev_val.pkl keys ('VAL', *): row counts only, no values inspected",
+  "rule": "the conditional engine must refuse any row dated 2022-01-01 or later and any file in this list"
+ }
+}

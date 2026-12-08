@@ -1,0 +1,16 @@
+{
+ "created_utc": "2026-11-16T03:33:38+00:00",
+ "version": "2",
+ "statement": "Runner v2 = v1 + the single authorized S5 timestamp fix. Synthetic DST test (2017-04..2018-04, both offsets) passes for v2 and reproduces the v1 crash; structural check reproduces 239 primary events / 208 days. Frozen before the single re-execution.",
+ "previous_record": "research/crossindex/FREEZE_RECORD_XI_STAGE1_v1.json",
+ "previous_record_sha256": "c6c726322af3611eeb1d7cc2340d5711d6f8c423c9ad60f628e9f5dea97cb53d",
+ "files": {
+  "research/crossindex/run_xi_stage1_v2.py": "f5048f9b05a3e1266c08f66141a2e1aa91fb89364748a3e759488a9ca1bba3d3",
+  "research/crossindex/STAGE1_RUNNER_NOTES.md": "6d922c829ec0a0339255c09079c93f994346cf47b75ef2a12e67c7ffce04aa37",
+  "research/crossindex/FREEZE_RECORD_XI.json": "6c2ab59cbb6e6dcb7a58ce037ad48f8323bbf76442a73c53b3b5fadc67d4c8b2",
+  "research/crossindex/XI_STAGE1_DEFECT_2026-11-16.md": "133734683bfed7c4157f060b1b07ca078bc6531bf2c7982062417144648586de",
+  "research/crossindex/frozen/run_xi_stage1_v1.py": "22d460a3a8bea9fafc8d9033c22b63410ae4563a1740348a38a2b22054cad6c7",
+  "research/crossindex/FREEZE_RECORD_XI_STAGE1_v1.json": "c6c726322af3611eeb1d7cc2340d5711d6f8c423c9ad60f628e9f5dea97cb53d",
+  "research/crossindex/xi_stage1_run.log": "7544e287d218aac6b9da6ce3cc4ed5f911561a308833821fdebfa08395ac0fc0"
+ }
+}

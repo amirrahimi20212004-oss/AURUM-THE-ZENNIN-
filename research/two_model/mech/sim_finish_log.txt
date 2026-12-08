@@ -1,0 +1,10 @@
+trade 0.0 False {'net_per_trade_pts': -0.576, 'net_per_trade_sd_across_sims': 1.353, 'trades_per_day': 3.7, 'net_per_day_pts': -2.13, 'net_per_day_sd_across_sims': 4.2, 'share_sims_net_per_day_positive': 0.27}
+trade 0.0 True {'net_per_trade_pts': -1.126, 'net_per_trade_sd_across_sims': 1.353, 'trades_per_day': 3.7, 'net_per_day_pts': -4.16, 'net_per_day_sd_across_sims': 4.69, 'share_sims_net_per_day_positive': 0.2}
+trade 0.02 False {'net_per_trade_pts': -0.359, 'net_per_trade_sd_across_sims': 0.46, 'trades_per_day': 12.22, 'net_per_day_pts': -3.59, 'net_per_day_sd_across_sims': 4.24, 'share_sims_net_per_day_positive': 0.17}
+trade 0.02 True {'net_per_trade_pts': -0.909, 'net_per_trade_sd_across_sims': 0.46, 'trades_per_day': 12.22, 'net_per_day_pts': -10.31, 'net_per_day_sd_across_sims': 5.97, 'share_sims_net_per_day_positive': 0.03}
+trade 0.04 False {'net_per_trade_pts': -0.05, 'net_per_trade_sd_across_sims': 0.202, 'trades_per_day': 34.86, 'net_per_day_pts': -1.65, 'net_per_day_sd_across_sims': 6.83, 'share_sims_net_per_day_positive': 0.33}
+trade 0.04 True {'net_per_trade_pts': -0.6, 'net_per_trade_sd_across_sims': 0.202, 'trades_per_day': 34.86, 'net_per_day_pts': -20.83, 'net_per_day_sd_across_sims': 8.39, 'share_sims_net_per_day_positive': 0.0}
+trade 0.06 False {'net_per_trade_pts': 0.15, 'net_per_trade_sd_across_sims': 0.117, 'trades_per_day': 67.07, 'net_per_day_pts': 10.12, 'net_per_day_sd_across_sims': 7.93, 'share_sims_net_per_day_positive': 0.83}
+trade 0.06 True {'net_per_trade_pts': -0.4, 'net_per_trade_sd_across_sims': 0.117, 'trades_per_day': 67.07, 'net_per_day_pts': -26.77, 'net_per_day_sd_across_sims': 8.24, 'share_sims_net_per_day_positive': 0.0}
+trade 0.09 False {'net_per_trade_pts': 0.276, 'net_per_trade_sd_across_sims': 0.075, 'trades_per_day': 117.19, 'net_per_day_pts': 32.48, 'net_per_day_sd_across_sims': 9.35, 'share_sims_net_per_day_positive': 1.0}
+trade 0.09 True {'net_per_trade_pts': -0.274, 'net_per_trade_sd_across_sims': 0.075, 'trades_per_day': 117.19, 'net_per_day_pts': -31.97, 'net_per_day_sd_across_sims': 8.53, 'share_sims_net_per_day_positive': 0.0}

@@ -1,0 +1,375 @@
+{
+ "A_2010_2016": {
+  "issue1_ce": {
+   "evaluations": 21593,
+   "confirmed_vol_change_share": {
+    "insufficient_data": 0.032093734080489045,
+    "neutral": 0.6624832121520863,
+    "contracting": 0.17556615569860604,
+    "expanding": 0.1298568980688186
+   },
+   "raw_vol_change_share": {
+    "insufficient_data": 0.028759320150048628,
+    "neutral": 0.6563238086416895,
+    "contracting": 0.18075302181262445,
+    "expanding": 0.13416384939563747
+   },
+   "S_quantiles": {
+    "0.05": 0.5180921864010581,
+    "0.25": 0.7578028929642899,
+    "0.5": 0.9783143545430486,
+    "0.75": 1.271806574325097,
+    "0.95": 1.9147230285132877
+   },
+   "share_S_le_0_70": 0.18610528323478925,
+   "share_S_ge_1_50": 0.13813656303642952,
+   "rho_quantiles": {
+    "0.05": 0.43706634253495535,
+    "0.25": 0.7046249694288069,
+    "0.5": 0.9727716416428224,
+    "0.75": 1.3527750518318098,
+    "0.95": 2.255253446886279
+   },
+   "share_rho_ge_1_50": 0.18992595387445174,
+   "triggers": 4027,
+   "triggers_per_session": 2.424443106562312,
+   "dispositions": {
+    "NO_SOURCE_CONDITION": 3447,
+    "OPENED": 375,
+    "SUPPRESSED_CANDIDATE_OPEN": 205
+   },
+   "no_source_reason": {
+    "no_confirmed_contracting_in_13": 3357,
+    "contracting_then_expanding": 90
+   },
+   "confirmed_state_at_no_source_trigger": {
+    "neutral": 1857,
+    "expanding": 1532,
+    "contracting": 10,
+    "insufficient_data": 48
+   }
+  },
+  "issue2_failures": {
+   "failed_other_confirmed_state_at_decision": {
+    "C->E": {
+     "neutral": 220
+    },
+    "B->D": {
+     "intermediate": 153,
+     "directional_down": 1,
+     "directional_up": 1
+    }
+   },
+   "ce_failed_other_max_consecutive_raw_expanding": {
+    "0": 190,
+    "1": 30
+   },
+   "censored_t1_bar": {
+    "B->D": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 26,
+     "8": 36,
+     "9": 34,
+     "10": 38,
+     "11": 30,
+     "12": 30
+    },
+    "C->E": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "8": 0,
+     "9": 0,
+     "10": 29,
+     "11": 22,
+     "12": 23
+    }
+   },
+   "confirmed_directionality_share": {
+    "insufficient_data": 0.040522391515769,
+    "intermediate": 0.4915481869124253,
+    "balanced": 0.4128189691103598,
+    "directional_up": 0.021627379243273282,
+    "directional_down": 0.03348307321817256
+   }
+  },
+  "issue3_delays": {
+   "B->D": {
+    "n": 133,
+    "share_negative": 0.5864661654135338,
+    "share_0_2": 0.3533834586466165,
+    "share_gt2": 0.06015037593984962,
+    "share_abs_le2": 0.6766917293233082,
+    "share_negative_t1_le5": 0.7297297297297297,
+    "n_t1_le5": 74,
+    "share_negative_t1_ge6": 0.4067796610169492,
+    "n_t1_ge6": 59,
+    "t0_minus_t2": {
+     "-6": 9,
+     "0": 32,
+     "-1": 15,
+     "-2": 11,
+     "-7": 2,
+     "-3": 14,
+     "3": 8,
+     "1": 12,
+     "-5": 16,
+     "-4": 6,
+     "2": 5,
+     "4": 3
+    },
+    "share_t0_after_t2": 0.21052631578947367,
+    "window_valid_bars": {
+     "11": 23,
+     "10": 24,
+     "8": 24,
+     "9": 28,
+     "13": 12,
+     "12": 22
+    }
+   },
+   "C->E": {
+    "n": 65,
+    "share_negative": 0.2923076923076923,
+    "share_0_2": 0.6461538461538462,
+    "share_gt2": 0.06153846153846154,
+    "share_abs_le2": 0.7230769230769231,
+    "share_negative_t1_le5": 0.5185185185185185,
+    "n_t1_le5": 27,
+    "share_negative_t1_ge6": 0.13157894736842105,
+    "n_t1_ge6": 38,
+    "t0_minus_t2": {
+     "1": 4,
+     "-2": 13,
+     "-3": 26,
+     "2": 4,
+     "3": 3,
+     "-5": 1,
+     "-6": 3,
+     "4": 1,
+     "0": 6,
+     "-4": 4
+    },
+    "share_t0_after_t2": 0.18461538461538463,
+    "window_valid_bars": {
+     "12": 14,
+     "10": 23,
+     "8": 7,
+     "11": 7,
+     "9": 8,
+     "13": 6
+    }
+   }
+  },
+  "issue4_chains": {
+   "n_chains": 94,
+   "bars_per_chain_quantiles": {
+    "0.05": 13.0,
+    "0.25": 13.0,
+    "0.5": 169.0,
+    "0.75": 321.75,
+    "0.95": 650.0
+   },
+   "share_chains_ge_600": 0.11702127659574468,
+   "share_evaluations_with_chain_pos_ge_599": 0.04163386282591581,
+   "sessions_per_chain_median": 13.0
+  }
+ },
+ "B_2017_2021": {
+  "issue1_ce": {
+   "evaluations": 15704,
+   "confirmed_vol_change_share": {
+    "insufficient_data": 0.03330361691288843,
+    "contracting": 0.20160468670402446,
+    "neutral": 0.5777508914926134,
+    "expanding": 0.18734080489047378
+   },
+   "raw_vol_change_share": {
+    "insufficient_data": 0.02999235863474274,
+    "contracting": 0.2075267447784004,
+    "neutral": 0.5736118186449313,
+    "expanding": 0.18886907794192562
+   },
+   "S_quantiles": {
+    "0.05": 0.4896734912842096,
+    "0.25": 0.7311410853394935,
+    "0.5": 0.9627754806119295,
+    "0.75": 1.347604998473847,
+    "0.95": 2.422350340627144
+   },
+   "share_S_le_0_70": 0.21394341232849734,
+   "share_S_ge_1_50": 0.19470885577364933,
+   "rho_quantiles": {
+    "0.05": 0.41150920394950896,
+    "0.25": 0.6883448446752956,
+    "0.5": 0.9662993729438909,
+    "0.75": 1.4225173038550143,
+    "0.95": 2.7299296100182633
+   },
+   "share_rho_ge_1_50": 0.22312228630678504,
+   "triggers": 3443,
+   "triggers_per_session": 2.850165562913907,
+   "dispositions": {
+    "OPENED": 238,
+    "NO_SOURCE_CONDITION": 3040,
+    "SUPPRESSED_CANDIDATE_OPEN": 165
+   },
+   "no_source_reason": {
+    "no_confirmed_contracting_in_13": 2917,
+    "contracting_then_expanding": 123
+   },
+   "confirmed_state_at_no_source_trigger": {
+    "neutral": 1071,
+    "expanding": 1897,
+    "insufficient_data": 67,
+    "contracting": 5
+   }
+  },
+  "issue2_failures": {
+   "failed_other_confirmed_state_at_decision": {
+    "C->E": {
+     "neutral": 126
+    },
+    "B->D": {
+     "intermediate": 94,
+     "directional_down": 1
+    }
+   },
+   "ce_failed_other_max_consecutive_raw_expanding": {
+    "0": 113,
+    "1": 13
+   },
+   "censored_t1_bar": {
+    "B->D": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 10,
+     "8": 20,
+     "9": 22,
+     "10": 14,
+     "11": 23,
+     "12": 28
+    },
+    "C->E": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "8": 0,
+     "9": 0,
+     "10": 18,
+     "11": 12,
+     "12": 14
+    }
+   },
+   "confirmed_directionality_share": {
+    "insufficient_data": 0.044001528273051455,
+    "balanced": 0.4325649516046867,
+    "intermediate": 0.4610290371879776,
+    "directional_down": 0.043301069791136015,
+    "directional_up": 0.019103413143148243
+   }
+  },
+  "issue3_delays": {
+   "B->D": {
+    "n": 98,
+    "share_negative": 0.5816326530612245,
+    "share_0_2": 0.30612244897959184,
+    "share_gt2": 0.11224489795918367,
+    "share_abs_le2": 0.6122448979591837,
+    "share_negative_t1_le5": 0.7959183673469388,
+    "n_t1_le5": 49,
+    "share_negative_t1_ge6": 0.3673469387755102,
+    "n_t1_ge6": 49,
+    "t0_minus_t2": {
+     "0": 25,
+     "-6": 3,
+     "-5": 13,
+     "1": 14,
+     "-2": 10,
+     "-4": 11,
+     "2": 8,
+     "3": 4,
+     "4": 2,
+     "-1": 2,
+     "-3": 5,
+     "-8": 1
+    },
+    "share_t0_after_t2": 0.2857142857142857,
+    "window_valid_bars": {
+     "9": 17,
+     "12": 18,
+     "13": 11,
+     "8": 21,
+     "11": 16,
+     "10": 15
+    }
+   },
+   "C->E": {
+    "n": 59,
+    "share_negative": 0.1864406779661017,
+    "share_0_2": 0.7627118644067796,
+    "share_gt2": 0.05084745762711865,
+    "share_abs_le2": 0.7796610169491526,
+    "share_negative_t1_le5": 0.36363636363636365,
+    "n_t1_le5": 22,
+    "share_negative_t1_ge6": 0.08108108108108109,
+    "n_t1_ge6": 37,
+    "t0_minus_t2": {
+     "-3": 24,
+     "1": 4,
+     "-4": 4,
+     "-2": 16,
+     "2": 3,
+     "-5": 1,
+     "-1": 2,
+     "3": 2,
+     "-6": 2,
+     "0": 1
+    },
+    "share_t0_after_t2": 0.15254237288135594,
+    "window_valid_bars": {
+     "10": 17,
+     "12": 12,
+     "8": 6,
+     "9": 8,
+     "11": 8,
+     "13": 8
+    }
+   }
+  },
+  "issue4_chains": {
+   "n_chains": 66,
+   "bars_per_chain_quantiles": {
+    "0.05": 13.0,
+    "0.25": 107.25,
+    "0.5": 195.0,
+    "0.75": 292.5,
+    "0.95": 637.0
+   },
+   "share_chains_ge_600": 0.09090909090909091,
+   "share_evaluations_with_chain_pos_ge_599": 0.01617422312786551,
+   "sessions_per_chain_median": 15.0
+  }
+ }
+}

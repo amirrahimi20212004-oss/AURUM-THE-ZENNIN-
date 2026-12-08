@@ -1,0 +1,73 @@
+{
+ "note": "Descriptive figures for owner review of B4. No option is selected by this file. Candidate thresholds are upper ('<=') gate bounds computed from the derivation null.",
+ "gate_size": {
+  "replicates": 200,
+  "sessions_per_replicate": 40
+ },
+ "derivation_size": {
+  "replicates": 1000,
+  "sessions_per_replicate": 40
+ },
+ "by_transition": {
+  "C->E": {
+   "mean_rate_per_session": 0.00030000000000000003,
+   "sd_per_replicate_rate_empirical": 0.002723493605172852,
+   "sd_per_replicate_rate_binomial": 0.0027382019647936855,
+   "variance_ratio_empirical_over_binomial": 0.9892857747214056,
+   "replicates_with_zero_events": 988,
+   "max_events_in_a_replicate": 1,
+   "expected_events_in_gate_null": 2.4000000000000004,
+   "candidate_upper_threshold_B4a_sessions": 0.0028915728814756492,
+   "candidate_upper_threshold_B4b_replicates": 0.016690546055577286,
+   "candidate_upper_threshold_B4c_empirical": 0.0009328827225802112
+  },
+  "N->E": {
+   "mean_rate_per_session": 0.025025,
+   "sd_per_replicate_rate_empirical": 0.02487454759625023,
+   "sd_per_replicate_rate_binomial": 0.024697545108269367,
+   "variance_ratio_empirical_over_binomial": 1.0143849729480128,
+   "replicates_with_zero_events": 365,
+   "max_events_in_a_replicate": 7,
+   "expected_events_in_gate_null": 200.2,
+   "candidate_upper_threshold_B4a_sessions": 0.03076419085379202,
+   "candidate_upper_threshold_B4b_replicates": 0.0613228300487784,
+   "candidate_upper_threshold_B4c_empirical": 0.03080532251508325
+  },
+  "E->N": {
+   "mean_rate_per_session": 0.026875,
+   "sd_per_replicate_rate_empirical": 0.026010303937303598,
+   "sd_per_replicate_rate_binomial": 0.025569872103219447,
+   "variance_ratio_empirical_over_binomial": 1.0347459676073139,
+   "replicates_with_zero_events": 339,
+   "max_events_in_a_replicate": 5,
+   "expected_events_in_gate_null": 215.0,
+   "candidate_upper_threshold_B4a_sessions": 0.03281690132922535,
+   "candidate_upper_threshold_B4b_replicates": 0.06445488366466826,
+   "candidate_upper_threshold_B4c_empirical": 0.032919248438738204
+  },
+  "B->D": {
+   "mean_rate_per_session": 0.009849999999999998,
+   "sd_per_replicate_rate_empirical": 0.015271238021545954,
+   "sd_per_replicate_rate_binomial": 0.015614878721911354,
+   "variance_ratio_empirical_over_binomial": 0.9564697989335494,
+   "replicates_with_zero_events": 668,
+   "max_events_in_a_replicate": 3,
+   "expected_events_in_gate_null": 78.79999999999998,
+   "candidate_upper_threshold_B4a_sessions": 0.013478569914580671,
+   "candidate_upper_threshold_B4b_replicates": 0.0327990911584751,
+   "candidate_upper_threshold_B4c_empirical": 0.013398715032005017
+  },
+  "D->B": {
+   "mean_rate_per_session": 0.00895,
+   "sd_per_replicate_rate_empirical": 0.014751783455403457,
+   "sd_per_replicate_rate_binomial": 0.014891186571257509,
+   "variance_ratio_empirical_over_binomial": 0.9813647344407991,
+   "replicates_with_zero_events": 694,
+   "max_events_in_a_replicate": 4,
+   "expected_events_in_gate_null": 71.6,
+   "candidate_upper_threshold_B4a_sessions": 0.012410399055744871,
+   "candidate_upper_threshold_B4b_replicates": 0.030835485258499523,
+   "candidate_upper_threshold_B4c_empirical": 0.01237800469897814
+  }
+ }
+}

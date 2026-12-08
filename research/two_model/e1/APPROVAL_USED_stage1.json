@@ -1,0 +1,9 @@
+{
+ "request": "stage1",
+ "schema": "mbp-1",
+ "max_usd": 10.5,
+ "windows_sha256": "e0650965ec67a6f55e534c0d85cb78520ed042eb945bcdddb5a8ac3a26edd4de",
+ "approved_utc": "2026-11-08T22:37:35Z",
+ "fresh_requote_usd": 10.3104,
+ "statement": "Owner approved Stage 1 only, hard cap $10.50 promotional credit; confirmed portal shows >= $10.50 unexpired credit and monthly limit >= ~$19.20; accepted Bonferroni boundaries 5.041/3.191/2.254. No Stage 2, no VAL, holdout untouched."
+}

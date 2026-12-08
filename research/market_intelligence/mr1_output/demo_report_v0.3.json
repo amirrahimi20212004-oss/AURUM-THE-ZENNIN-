@@ -1,0 +1,182 @@
+{
+ "window": [
+  "2019-07-17",
+  "2019-08-14"
+ ],
+ "sessions": [
+  "2019-07-17",
+  "2019-07-18",
+  "2019-07-19",
+  "2019-07-22",
+  "2019-07-23",
+  "2019-07-24",
+  "2019-07-25",
+  "2019-07-26",
+  "2019-07-29",
+  "2019-07-30",
+  "2019-07-31",
+  "2019-08-01",
+  "2019-08-02",
+  "2019-08-05",
+  "2019-08-06",
+  "2019-08-07",
+  "2019-08-08",
+  "2019-08-09",
+  "2019-08-12",
+  "2019-08-13",
+  "2019-08-14"
+ ],
+ "store_hash": "decc748619b8a57ed010510f3c655d0b75f14bdceea8a2e3d22b9b2187b047c5",
+ "facts": 1401,
+ "bars": 1640351,
+ "build_seconds": 2.71,
+ "assumptions": {
+  "bars_latency": "1-min bar usable 1 s after its end (capture latency); no bid/ask in bars",
+  "calendar_lead": "CME RTH session calendar known >= 30 days ahead",
+  "bls_release_time": "BLS CPI / Employment Situation released 08:30 ET (time not in ALFRED; BLS site blocked)",
+  "alfred_publication_date": "ALFRED vintage first-appearance date = publication date",
+  "fomc_statement_time": "FOMC statement at 14:00 ET on the last meeting day (2017-2019)",
+  "fomc_schedule_lead": "FOMC schedule known by min(Jan 1 of the year, statement - 28 days)"
+ },
+ "runs": {
+  "run4_frozen_v0.3": {
+   "policy": "mr1-baseline-0.1",
+   "replay_seconds": 0.3,
+   "summary": {
+    "decisions": 21,
+    "actions": {
+     "WAIT": 21
+    },
+    "evaluations": 21,
+    "investigations": 2,
+    "proposals": 2,
+    "log_heads": {
+     "decisions": "353cd2ac0a070aa46ea3894b0cd1f0700a540aa846c5d866e45255c5742722a5",
+     "evaluations": "3f22624ccfc80dce79089823c0a09dd5d16c62d9ae984f1af4b96e3554aca89c",
+     "investigations": "6e9fc683aa2e71c1f7ebea6141d22a66fa87a430697def20e84c1f4c627534f6",
+     "proposals": "27bedc5a91263bc864b5554ebf7bfd3bbb90783e6de13086a031cde283c7466a"
+    }
+   },
+   "log_verification": {
+    "decisions": {
+     "ok": true,
+     "head": "353cd2ac0a070aa46ea3894b0cd1f0700a540aa846c5d866e45255c5742722a5"
+    },
+    "evaluations": {
+     "ok": true,
+     "head": "3f22624ccfc80dce79089823c0a09dd5d16c62d9ae984f1af4b96e3554aca89c"
+    },
+    "investigations": {
+     "ok": true,
+     "head": "6e9fc683aa2e71c1f7ebea6141d22a66fa87a430697def20e84c1f4c627534f6"
+    },
+    "proposals": {
+     "ok": true,
+     "head": "27bedc5a91263bc864b5554ebf7bfd3bbb90783e6de13086a031cde283c7466a"
+    }
+   },
+   "matches_preserved_run": {
+    "preserved": "run2_frozen_v0.2",
+    "sessions": 21,
+    "same_forecast": 21,
+    "same_decision": 21
+   },
+   "conditions_seen": {
+    "long_trend": [
+     "up"
+    ],
+    "vol_state": [
+     "high",
+     "low",
+     "normal"
+    ],
+    "governed_regime": [
+     "balanced_range",
+     "bear_expansion",
+     "bear_trend",
+     "bull_expansion",
+     "bull_trend"
+    ]
+   },
+   "knowledge": {
+    "findings_visible": [
+     0
+    ],
+    "findings_total": [
+     1
+    ],
+    "advisories": 0
+   }
+  },
+  "run5_mechanics_probe_v0.3": {
+   "policy": "mr1-mechanics-probe",
+   "replay_seconds": 0.31,
+   "summary": {
+    "decisions": 21,
+    "actions": {
+     "BUY": 20,
+     "SELL": 1
+    },
+    "evaluations": 21,
+    "investigations": 2,
+    "proposals": 2,
+    "log_heads": {
+     "decisions": "8bfb7e708a7c80dfcc8c42b19316f502f28b3376fb1093b5cdecac8a3718163c",
+     "evaluations": "7b032f660a9610b2d6f625c705a1fddae16aaa302284453b1c7da10ecd5896c3",
+     "investigations": "235416b830348ed709071e5a83f255e2e2dfd53d9cd3ab6d59d4d2055510191e",
+     "proposals": "41a1da3c827056388e60c7641db8ffb3c212492341fb11826ad35ab5351408af"
+    }
+   },
+   "log_verification": {
+    "decisions": {
+     "ok": true,
+     "head": "8bfb7e708a7c80dfcc8c42b19316f502f28b3376fb1093b5cdecac8a3718163c"
+    },
+    "evaluations": {
+     "ok": true,
+     "head": "7b032f660a9610b2d6f625c705a1fddae16aaa302284453b1c7da10ecd5896c3"
+    },
+    "investigations": {
+     "ok": true,
+     "head": "235416b830348ed709071e5a83f255e2e2dfd53d9cd3ab6d59d4d2055510191e"
+    },
+    "proposals": {
+     "ok": true,
+     "head": "41a1da3c827056388e60c7641db8ffb3c212492341fb11826ad35ab5351408af"
+    }
+   },
+   "matches_preserved_run": {
+    "preserved": "run3_mechanics_probe",
+    "sessions": 21,
+    "same_forecast": 21,
+    "same_decision": 21
+   },
+   "conditions_seen": {
+    "long_trend": [
+     "up"
+    ],
+    "vol_state": [
+     "high",
+     "low",
+     "normal"
+    ],
+    "governed_regime": [
+     "balanced_range",
+     "bear_expansion",
+     "bear_trend",
+     "bull_expansion",
+     "bull_trend"
+    ]
+   },
+   "knowledge": {
+    "findings_visible": [
+     0
+    ],
+    "findings_total": [
+     1
+    ],
+    "advisories": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "created": "2026-11-19",
+ "study": "VCOD-1 Stage 0-2 design audit (read-only)",
+ "code_and_records": {
+  "research/academic/pilot/pilot_results.json": "c6fd77ce218f3d2689b82e71d344630f2160fa090222868d4266ea8aadc70b7f",
+  "research/academic/pilot/repro.py": "f584ed293202cab6ce59c79d6de07c47227fe9de8b5415045adb30439613a276",
+  "research/academic/pilot/run_pilot.py": "64e94b1db742d07e9e7fb1b30e64708a9a4f3226775dede3d7fd0bdab60fdb49",
+  "research/forecasting/mmf_spec.py": "106f3be6a3f0d743ed63cea80491f60b025ca4c37098735901edc9d509c52b5c",
+  "research/forecasting/mmf_data.py": "54f4b589af07bdbd5f85ac832d4ea6310694f30af67ab7b654ef42eda404c443",
+  "research/forecasting/mmf_models.py": "b03687a575dc69836e12792865dbbed83c4c143932a26c611bc553581db2db61",
+  "research/forecasting/mmf_eval.py": "5510d33df0425a986ff97b097fbbbe46949fb67800242781cdee94b6278a04b0",
+  "research/forecasting/run_mmf.py": "eee3485d68cb8a553ac303d3b643773acfee4677f2cf7672e56ed3d72b9abd2b",
+  "research/forecasting/MMF_PROPOSAL.md": "da334b6889b0e6ed13ad21aac135aca8367eb76ebea31cfff9947e587ba8a65f",
+  "research/forecasting/MMF_AMENDMENT_1.md": "6b752c345d0ee10b317eaa05a4e7423b04bc611a87a3f40fdac238a37175a9c6",
+  "research/forecasting/audit/MMF_AUDIT.md": "b5223d98584eed1d4a186b9854770d1644eae31bf1fc9e2ae8817a8cd54c4ca0",
+  "research/forecasting/utility/UTILITY_DESIGN.md": "f4660ec127a321ccb5295647afc1c667f3ad874492102739eacef4715fd4a3d7",
+  "research/forecasting/out_2010_2016/forecasts_T1.csv": "9b082eb18f3b94b214fc1e2bde99d3cea37399e352866743c655a20ab6b8199d",
+  "research/forecasting/out_2010_2016/forecasts_T2.csv": "81b3fbc85b2dd0a08bb2b17ce81f001cff7293b6413771c757fdf1ac5a774d22",
+  "research/forecasting/out_2010_2016/forecasts_T3.csv": "d1fd8a4b4fb4c635b2a7ca13c5979e313de7002f0ed18c8a8cae1efef15dae73",
+  "research/forecasting/out_2010_2016/forecasts_T4.csv": "210f9a269203ee6e3b6c93575db5a22f6a3d70ea6d2aba0bd0d8afa65a12c403",
+  "research/forecasting/out_2010_2016/mmf_results.json": "dfb7605383faffc9bcd0b0f334a1c6c79f0c47a7c30b9190e6265251700fc5d3",
+  "research/forecasting/out_2010_2016/panel.csv": "0b3bae6c04711e35e34799b46137eb7fcb845d32e37d60d4ca2ce69618a5ca5a",
+  "research/joint/jdata.py": "2aa65f2daef73241c827b686c8f48c234e4da5b9449633ec205ca4fab194948b",
+  "research/joint/windows.py": "b5011326c1de70c759e8fb48eeb607c8b27e6bbcb08f025faae57325029df58e",
+  "research/joint/FREEZE_RECORD.json": "e05d9a54bc078e982cbc98dc45f941a26dfa8e09ac467d685fdfd9eb2a62b425",
+  "research/joint/JOINT_RESULTS_2010_2016.md": "9425dd0b5f8aecb04b6998e9af87b030b82d613506388bdec30d817b7762922d",
+  "research/two_model/src/prop.py": "fbb01fc9647235b799cdd5b8a75328523ef84c59ad1c5ec0d5ffb441f5713d60",
+  "research/two_model/src/engine.py": "1c3d130e551741c54d1f71670524de3e2749a024e910d258cde0fbfe8737231a",
+  "research/two_model/src/data.py": "0a00ee39dc0f171ece49c13427a338b6f8b819dc08003d37e451f333fd514e46",
+  "research/two_model/src/holdout.py": "50e8293528cd57a7b6f807a1a26aca0da983c0d94af7cf08c7683253860c4a96",
+  "research/two_model/e1/fetch.py": "b369aab934ef0ed0083d33beb118abf920c8750595b0eb04a05034b7fe6399b5",
+  "research/two_model/e1/pilot_checks.py": "d3812a2679b36509ea2131fffaa96e5c8dde9d35de07c3bbc15ebad59fbae03d",
+  "research/two_model/e1/zero_cost_diag.py": "99fc1c020213008cbd15586745deb57a4625e395966f3e01a66efd3b656ff83b",
+  "research/two_model/EXECUTION_VALIDATION.md": "81bab0bfe342a82fbae0f98ddf11e456f59954ed21aff2bd4c38fb5a965e872f",
+  "research/two_model/PROP_FIRM_LIFECYCLE_RESULTS.md": "cb8bdd778b9a92689b2aca84d33315a13aa372d254324e0cd9a15a74e1804e53",
+  "research/two_model/news/NEWS_MACRO_RESEARCH_DESIGN.md": "a585c1385626a2c01f575a8cab913055ad7d3438803f1b260f6ecaa8811db0e1",
+  "research/tpi/framework/build_catalogue.py": "308cbddf154f36126fdd91cae81f43afd69e131c5baea630413ccf4479b91ed0",
+  "research/conditional/cee/guard.py": "1bd0ebfe75b79a6c12f4acbefd9554476d84afe94b6e31c06db1b5c57e8795fb"
+ },
+ "external_data_root": "/home/user/aurum_data",
+ "external_data": {
+  "databento/ohlcv-1m/NQ_c0_ohlcv1m_DEV_20170402_20220101.dbn.zst": {
+   "sha256": "ee2435eacf66b90a765d4c0200ce65b97a15a75b737eb3e7d2151e1eedfcf8c3",
+   "bytes": 27948257,
+   "status": "held; CME DEV 2017-04..2021-12; explored"
+  },
+  "databento/ohlcv-1m/NQ_FUT_ohlcv1m_20100606_20170101.dbn.zst": {
+   "sha256": "1aa81ebb6dc0a1dd0ad40d9ce70f390a5c180fc6c7c2933cb2785e7cc23390d8",
+   "bytes": 34265811,
+   "status": "held; CME 2010-06..2016-12; partly used (MMF, M-R2, FOMC, R1/TPI structure)"
+  },
+  "market_cme_dev.pkl": {
+   "sha256": "f06d962e458bdb5781eebf635c0507aa7561a2d6d426991b9c52abdb65f85d17",
+   "bytes": 168818260,
+   "status": "derived CME DEV grid"
+  },
+  "raw/NQ_1m_2022_2026.parquet": {
+   "sha256": "1dfa55dc6a5c59fecb9dbbd69a998c285bfb0fe80b3808a84ee1b89407529b22",
+   "bytes": 31488800,
+   "status": "LSE 2022-01-01..2026-11-07; PROTECTED; provenance only; hash copied from dossier inventory, file not opened"
+  },
+  "raw/NQ_1m_2022_2026.parquet.json": {
+   "sha256": "e4ee79d55c24ecb9e4bee7db0a8bb2f7576e2a8f0707eba57bee5fd71a921d4f",
+   "bytes": 391,
+   "status": "sidecar manifest"
+  },
+  "market.pkl": {
+   "sha256": "4f29a943f25dd12d7b79a9d3173da7be70eff4f12c1c8cff9e65fa5377c0fa32",
+   "bytes": 56360119,
+   "status": "derived LSE grid 2017-2026; contains holdout-period values"
+  },
+  "bias.npy": {
+   "sha256": "a309bcafe00dcdc8f3cdfbaf3dbd08d4ae081783c03eaaf4099f1b6c02a9d3e8",
+   "bytes": 7369568,
+   "status": "derived Model A bias grid; contains holdout-period values"
+  }
+ },
+ "not_held": [
+  "CME NQ 2024-01-01..2026-11-06 (any schema)",
+  "CME NQ 2022-2023 (VAL)",
+  "CME NQ 2017-01-01..2017-04-02"
+ ],
+ "spend": "GBP 0"
+}

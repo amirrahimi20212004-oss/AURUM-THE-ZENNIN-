@@ -1,0 +1,31 @@
+{
+ "total": {
+  "fewer_than_5_two_sided_strikes": 53,
+  "usable": 107,
+  "download_failed": 1,
+  "wing_strike_missing_or_off_target": 8
+ },
+ "by_year": {
+  "2013": {
+   "fewer_than_5_two_sided_strikes": 27,
+   "usable": 5,
+   "download_failed": 1,
+   "wing_strike_missing_or_off_target": 1
+  },
+  "2014": {
+   "usable": 28,
+   "fewer_than_5_two_sided_strikes": 14,
+   "wing_strike_missing_or_off_target": 2
+  },
+  "2015": {
+   "usable": 32,
+   "fewer_than_5_two_sided_strikes": 9,
+   "wing_strike_missing_or_off_target": 5
+  },
+  "2016": {
+   "usable": 42,
+   "fewer_than_5_two_sided_strikes": 3
+  }
+ },
+ "median_strike_step": 0.5
+}

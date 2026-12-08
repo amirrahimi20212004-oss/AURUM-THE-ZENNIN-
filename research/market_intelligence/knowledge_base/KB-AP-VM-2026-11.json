@@ -1,0 +1,235 @@
+{
+ "schema": "mr1-knowledge-0.1",
+ "finding_id": "KB-AP-VM-2026-11",
+ "experiment": {
+  "experiment_id": "AP-VM",
+  "experiment_name": "Volatility-managed NQ exposure (Moreira & Muir 2017 transfer)",
+  "experiment_type": "academic_reproduction_development_stage",
+  "source_module": "research.academic.pilot",
+  "related_hypothesis": "Moreira & Muir 2017",
+  "related_relationship": null,
+  "related_strategy": null,
+  "dataset_reference": "Databento GLBX.MDP3 ohlcv-1m NQ, full Globex session, 2017-04-03..2021-12-31 (held; $0; explored DEV)",
+  "parameter_reference": "research/academic/pilot/PILOT_PREREG.md @ 474da11",
+  "lifecycle": [
+   {
+    "status": "created",
+    "at": "2026-11-11T23:25:25+00:00",
+    "ref": "commit 474da11 (rules frozen before any outcome)"
+   },
+   {
+    "status": "running",
+    "at": "2026-11-11T23:25:25+00:00",
+    "ref": "single frozen run"
+   },
+   {
+    "status": "completed",
+    "at": "2026-11-11T23:25:36+00:00",
+    "ref": "pilot_results.json; results commit"
+   }
+  ],
+  "status_meaning": "'completed' only: the owner has not reviewed this pilot. Development evidence; never validated."
+ },
+ "result": {
+  "outcome": "no_risk_adjusted_benefit_in_development_data",
+  "confidence": null,
+  "confidence_note": "not assigned; the intervals in lesson.claims carry the uncertainty",
+  "validation_status": "exploratory_not_validated",
+  "learned_at": "2026-11-11T23:25:36+00:00",
+  "summary": "Scaling monthly NQ exposure by the inverse of the previous month's realized variance lowered the Sharpe ratio from 1.86 to 1.02 at equal volatility (gain interval -1.39 to -0.30), with a deeper drawdown and a worse worst month. In 2017-2021 high-volatility months, above all March 2020, were followed by strong rebounds that the rule under-owned. 52 months, one market, one sharp V-shaped crash: this argues against assuming the published benefit on NQ in similar conditions; it does not show volatility management fails in long bear markets, which the sample lacks.",
+  "evidence_references": [
+   {
+    "kind": "experiment_registry",
+    "reference_id": "AP-H20",
+    "description": "research/two_model/EXPERIMENT_REGISTRY.csv row"
+   },
+   {
+    "kind": "preregistration",
+    "reference_id": "research/academic/pilot/PILOT_PREREG.md@474da11",
+    "description": "frozen rules"
+   },
+   {
+    "kind": "report",
+    "reference_id": "research/academic/pilot/PILOT_REPORT.md",
+    "description": "pilot report"
+   },
+   {
+    "kind": "results_file",
+    "reference_id": "research/academic/pilot/pilot_results.json",
+    "description": "every statistic of the frozen run"
+   },
+   {
+    "kind": "extraction_record",
+    "reference_id": "research/academic/pilot/hypotheses.json",
+    "description": "claims, provenance and quotes"
+   }
+  ]
+ },
+ "lesson": {
+  "types": [
+   "SCOPED_NEGATIVE_RESULT"
+  ],
+  "statements": {
+   "SCOPED_NEGATIVE_RESULT": "Scaling monthly NQ exposure by the inverse of the previous month's realized variance lowered the Sharpe ratio from 1.86 to 1.02 at equal volatility (gain interval -1.39 to -0.30), with a deeper drawdown and a worse worst month. In 2017-2021 high-volatility months, above all March 2020, were followed by strong rebounds that the rule under-owned. 52 months, one market, one sharp V-shaped crash: this argues against assuming the published benefit on NQ in similar conditions; it does not show volatility management fails in long bear markets, which the sample lacks."
+  },
+  "claims": [
+   {
+    "id": "sharpe_gain_inv_var",
+    "text": "Sharpe(managed, 1/RV) minus Sharpe(buy-and-hold)",
+    "unit": "Sharpe",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H20",
+      "inv_var",
+      "sharpe_gain"
+     ]
+    },
+    "estimate": -0.8377487333649458,
+    "n": 52
+   },
+   {
+    "id": "sharpe_gain_inv_vol",
+    "text": "Sharpe(managed, 1/vol) minus Sharpe(buy-and-hold) (sensitivity)",
+    "unit": "Sharpe",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H20",
+      "inv_vol",
+      "sharpe_gain"
+     ]
+    },
+    "estimate": -0.41820147848317824,
+    "n": 52
+   },
+   {
+    "id": "alpha_inv_var",
+    "text": "Annual alpha against buy-and-hold",
+    "unit": "return per year",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H20",
+      "inv_var",
+      "alpha_annual"
+     ]
+    },
+    "estimate": -0.019530207348200587,
+    "n": 52
+   },
+   {
+    "id": "max_dd_inv_var",
+    "text": "Maximum drawdown, managed",
+    "unit": "return",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H20",
+      "inv_var",
+      "max_dd"
+     ]
+    },
+    "estimate": -0.13043121912416866,
+    "n": 52
+   },
+   {
+    "id": "max_dd_buy_hold",
+    "text": "Maximum drawdown, buy-and-hold",
+    "unit": "return",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H20",
+      "inv_var",
+      "max_dd_buy_hold"
+     ]
+    },
+    "estimate": -0.11393547036892859,
+    "n": 52
+   }
+  ],
+  "post_hoc_observations": []
+ },
+ "scope": {
+  "instruments": [
+   "NQ"
+  ],
+  "venue": "CME Globex",
+  "sessions": "see definitions",
+  "timeframe": "monthly",
+  "evidence_window": [
+   "2017-04-03",
+   "2021-12-31"
+  ],
+  "definitions": "weight = c / previous-month sum of squared daily returns; c gives buy-and-hold volatility",
+  "pattern_tags": [
+   "volatility_managed_exposure",
+   "volatility_targeting",
+   "inverse_variance_sizing"
+  ],
+  "decision_tags": [
+   "position_sizing_rule"
+  ],
+  "regime_coverage": {
+   "long_trend": {
+    "insufficient_history": 1.0
+   },
+   "vol_state": {
+    "high": 0.2824,
+    "insufficient_history": 0.1402,
+    "low": 0.2751,
+    "normal": 0.3023
+   },
+   "n_units": 956,
+   "basis": "pilot causal labels at the previous regular-session close; governed_regime not computed"
+  }
+ },
+ "validity": {
+  "evidence_strength": "exploratory",
+  "data_previously_explored": true,
+  "permanent_rule": false,
+  "not_covered": [
+   "prolonged bear markets",
+   "daily or weekly rebalancing",
+   "diversified portfolios",
+   "any period after 2021",
+   "instruments other than NQ",
+   "falling markets: NQ's trailing one-year return was negative on almost no day of the window"
+  ],
+  "revisit_only_if": [
+   "data no earlier Aurum test of this mechanism has used (2010-2016 NQ, or another market), under a new preregistration",
+   "a sample with prolonged high-volatility declines"
+  ],
+  "review_after": "2027-11-11T00:00:00+00:00"
+ },
+ "guidance": {
+  "effect": "ADVISORY_ONLY",
+  "when_matched_in_scope": [
+   "Do not assume inverse-variance scaling improves NQ risk-adjusted returns.",
+   "Check the rebound behaviour after volatility spikes before adopting a volatility-scaled size rule."
+  ],
+  "when_matched_out_of_scope": [
+   "The evidence does not cover these conditions or this instrument. Treat it as background only.",
+   "Any test here needs its own preregistration on data this pilot did not use."
+  ],
+  "required_checks": [
+   "Report Sharpe, drawdown and worst month against buy-and-hold at equal volatility."
+  ],
+  "do_not": [
+   "treat this as evidence against volatility estimates as risk inputs",
+   "use this finding inside a replay dated before it was learned",
+   "treat development evidence as validation"
+  ]
+ }
+}

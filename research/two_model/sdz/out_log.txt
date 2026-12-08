@@ -1,0 +1,670 @@
+{
+ "prereg": "SDZ_PREREG.md",
+ "sessions": 992,
+ "frequency": {
+  "sd_interactions": 106,
+  "by_class": {
+   "small": 58,
+   "meaningful": 38,
+   "none": 10
+  },
+  "meaningful_by_kind": {
+   "supply": 27,
+   "demand": 11
+  },
+  "full_pattern_same_session": 11,
+  "swing_interactions": 3627
+ },
+ "Q1": {
+  "demand": {
+   "n": 11,
+   "p_revisit": "54.5% [27.3%, 81.8%] (n=11, sessions=11)",
+   "p_break_5m": "27.3% [0.0%, 54.5%] (n=11, sessions=11)",
+   "p_holds": "27.3% [0.0%, 54.5%] (n=11, sessions=11)",
+   "p_unresolved": "45.5% [18.2%, 72.7%] (n=11, sessions=11)",
+   "p_break_by_next_close": "45.5% [18.2%, 72.7%] (n=11, sessions=11)",
+   "break_defs": {
+    "D_wick": "27.3% [0.0%, 54.5%] (n=11, sessions=11)",
+    "D_1m": "27.3% [0.0%, 54.5%] (n=11, sessions=11)",
+    "D_5m": "27.3% [0.0%, 54.5%] (n=11, sessions=11)",
+    "D_15m": "27.3% [0.0%, 54.5%] (n=11, sessions=11)"
+   },
+   "min_B_to_revisit_median": 14.0,
+   "min_B_to_break_median": 27.0,
+   "min_B_to_break_iqr": [
+    24.5,
+    98.0
+   ]
+  },
+  "supply": {
+   "n": 27,
+   "p_revisit": "63.0% [42.8%, 81.5%] (n=27, sessions=25)",
+   "p_break_5m": "29.6% [11.5%, 48.3%] (n=27, sessions=25)",
+   "p_holds": "33.3% [15.4%, 53.1%] (n=27, sessions=25)",
+   "p_unresolved": "37.0% [18.5%, 57.2%] (n=27, sessions=25)",
+   "p_break_by_next_close": "81.5% [65.4%, 96.2%] (n=27, sessions=25)",
+   "break_defs": {
+    "D_wick": "37.0% [19.2%, 57.7%] (n=27, sessions=25)",
+    "D_1m": "37.0% [19.2%, 57.7%] (n=27, sessions=25)",
+    "D_5m": "29.6% [11.5%, 48.3%] (n=27, sessions=25)",
+    "D_15m": "18.5% [6.5%, 35.7%] (n=27, sessions=25)"
+   },
+   "min_B_to_revisit_median": 27.0,
+   "min_B_to_break_median": 79.0,
+   "min_B_to_break_iqr": [
+    48.75,
+    102.75
+   ]
+  },
+  "all": {
+   "n": 38,
+   "p_revisit": "60.5% [43.2%, 76.3%] (n=38, sessions=36)",
+   "p_break_5m": "28.9% [13.5%, 44.7%] (n=38, sessions=36)",
+   "p_holds": "31.6% [15.8%, 47.5%] (n=38, sessions=36)",
+   "p_unresolved": "39.5% [23.7%, 56.8%] (n=38, sessions=36)",
+   "p_break_by_next_close": "71.1% [55.6%, 85.0%] (n=38, sessions=36)",
+   "break_defs": {
+    "D_wick": "34.2% [17.9%, 51.3%] (n=38, sessions=36)",
+    "D_1m": "34.2% [17.9%, 51.3%] (n=38, sessions=36)",
+    "D_5m": "28.9% [13.5%, 44.7%] (n=38, sessions=36)",
+    "D_15m": "21.1% [9.3%, 35.1%] (n=38, sessions=36)"
+   },
+   "min_B_to_revisit_median": 17.0,
+   "min_B_to_break_median": 79.0,
+   "min_B_to_break_iqr": [
+    25.5,
+    104.5
+   ]
+  }
+ },
+ "rebound_size_vs_failure": {
+  "none": {
+   "n": 10,
+   "p_break5_by_close": "80.0% [50.0%, 100.0%] (n=10, sessions=9)"
+  },
+  "small": {
+   "n": 58,
+   "p_break5_by_close": "69.0% [56.9%, 81.0%] (n=58, sessions=56)"
+  },
+  "meaningful": {
+   "n": 38,
+   "p_break5_by_close": "28.9% [13.5%, 44.7%] (n=38, sessions=36)"
+  },
+  "meaningful_by_rebound_tercile": {
+   "low": {
+    "n": 13,
+    "p_break": 0.38461538461538464,
+    "reb_max_atr_median": 1.3727907932593506
+   },
+   "mid": {
+    "n": 12,
+    "p_break": 0.4166666666666667,
+    "reb_max_atr_median": 1.95026073723503
+   },
+   "high": {
+    "n": 13,
+    "p_break": 0.07692307692307693,
+    "reb_max_atr_median": 5.036714713081317
+   }
+  }
+ },
+ "lower_high": {
+  "False": {
+   "n": 9,
+   "p_break": "55.6% [12.5%, 88.9%] (n=9, sessions=8)",
+   "ret60_atr": "-0.50 [-1.41, +0.41] (n=4, sessions=3)"
+  },
+  "True": {
+   "n": 14,
+   "p_break": "42.9% [17.6%, 69.2%] (n=14, sessions=13)",
+   "ret60_atr": "+1.61 [+0.36, +3.74] (n=4, sessions=4)"
+  }
+ },
+ "continuation_primary": {
+  "demand": {
+   "ret15_atr": "+0.23 [-1.28, +1.75] (n=3, sessions=3)",
+   "ret30_atr": "+1.23 [-1.75, +4.20] (n=2, sessions=2)",
+   "ret60_atr": "+1.68 [-1.41, +4.78] (n=2, sessions=2)",
+   "ret120_atr": "+0.96 [-3.08, +5.00] (n=2, sessions=2)",
+   "ret_close_atr": "+1.18 [-3.09, +4.89] (n=3, sessions=3)",
+   "ret_next_close_atr": "-5.96 [-10.58, -3.26] (n=3, sessions=3)",
+   "mfe60_atr": "+3.37 [+0.21, +7.17] (n=3, sessions=3)",
+   "mae60_atr": "+0.79 [+0.07, +2.21] (n=3, sessions=3)",
+   "mfe_close_atr": "+3.37 [+0.21, +7.17] (n=3, sessions=3)",
+   "mae_close_atr": "+1.34 [+0.07, +3.86] (n=3, sessions=3)",
+   "share_ret60_gt_0.5atr": "33.3% [0.0%, 100.0%] (n=3, sessions=3)"
+  },
+  "supply": {
+   "ret15_atr": "+0.07 [-0.26, +0.51] (n=6, sessions=6)",
+   "ret30_atr": "-0.28 [-0.75, +0.20] (n=6, sessions=6)",
+   "ret60_atr": "+0.32 [-0.09, +0.67] (n=5, sessions=5)",
+   "ret120_atr": "-0.53 [-2.43, +0.95] (n=4, sessions=4)",
+   "ret_close_atr": "+0.06 [-1.17, +1.02] (n=7, sessions=7)",
+   "ret_next_close_atr": "+1.59 [-1.43, +4.06] (n=7, sessions=7)",
+   "mfe60_atr": "+0.66 [+0.32, +1.05] (n=7, sessions=7)",
+   "mae60_atr": "+0.60 [+0.26, +1.06] (n=7, sessions=7)",
+   "mfe_close_atr": "+0.90 [+0.42, +1.48] (n=7, sessions=7)",
+   "mae_close_atr": "+1.09 [+0.45, +2.18] (n=7, sessions=7)",
+   "share_ret60_gt_0.5atr": "28.6% [0.0%, 57.1%] (n=7, sessions=7)"
+  },
+  "all": {
+   "ret15_atr": "+0.12 [-0.37, +0.68] (n=9, sessions=9)",
+   "ret30_atr": "+0.10 [-0.90, +1.36] (n=8, sessions=8)",
+   "ret60_atr": "+0.71 [-0.39, +2.17] (n=7, sessions=7)",
+   "ret120_atr": "-0.03 [-2.15, +2.20] (n=6, sessions=6)",
+   "ret_close_atr": "+0.40 [-0.92, +1.83] (n=10, sessions=10)",
+   "ret_next_close_atr": "-0.68 [-3.88, +2.22] (n=10, sessions=10)",
+   "mfe60_atr": "+1.47 [+0.47, +2.88] (n=10, sessions=10)",
+   "mae60_atr": "+0.66 [+0.26, +1.13] (n=10, sessions=10)",
+   "mfe_close_atr": "+1.64 [+0.63, +3.08] (n=10, sessions=10)",
+   "mae_close_atr": "+1.17 [+0.37, +2.19] (n=10, sessions=10)",
+   "share_ret60_gt_0.5atr": "30.0% [0.0%, 60.0%] (n=10, sessions=10)"
+  }
+ },
+ "controls": {
+  "primary_sequence": {
+   "ret30_atr": "+0.10 [-0.90, +1.36] (n=8, sessions=8)",
+   "ret60_atr": "+0.71 [-0.39, +2.17] (n=7, sessions=7)",
+   "ret_close_atr": "+0.40 [-0.92, +1.83] (n=10, sessions=10)"
+  },
+  "ctrl1_4_no_rebound_direct_break": {
+   "ret30_atr": "-0.21 [-0.61, +0.10] (n=6, sessions=6)",
+   "ret60_atr": "-0.56 [-1.21, -0.05] (n=6, sessions=6)",
+   "ret_close_atr": "-0.62 [-2.29, +0.91] (n=6, sessions=6)"
+  },
+  "ctrl2_small_rebound": {
+   "ret30_atr": "-0.25 [-0.74, +0.24] (n=31, sessions=31)",
+   "ret60_atr": "-0.45 [-1.06, +0.17] (n=26, sessions=26)",
+   "ret_close_atr": "+0.02 [-0.65, +0.69] (n=37, sessions=37)"
+  },
+  "ctrl3_swing_level_same_sequence": {
+   "ret30_atr": "-0.15 [-0.32, +0.03] (n=133, sessions=124)",
+   "ret60_atr": "-0.17 [-0.44, +0.11] (n=111, sessions=103)",
+   "ret_close_atr": "-0.10 [-0.43, +0.21] (n=183, sessions=171)"
+  },
+  "ctrl5_matched_random_ret30_atr": "+0.16 [-0.10, +0.48] (n=7, sessions=7)",
+  "diff_vs_matched_ret30_atr": "+0.01 [-1.21, +1.54] (n=7, sessions=7)",
+  "ctrl5_matched_random_ret60_atr": "+0.18 [-0.07, +0.47] (n=7, sessions=7)",
+  "diff_vs_matched_ret60_atr": "+0.53 [-0.76, +2.18] (n=7, sessions=7)",
+  "ctrl5_matched_random_ret120_atr": "+0.20 [-0.09, +0.66] (n=6, sessions=6)",
+  "diff_vs_matched_ret120_atr": "-0.24 [-2.53, +2.16] (n=6, sessions=6)",
+  "ctrl5_matched_random_ret_close_atr": "+0.12 [-0.17, +0.38] (n=7, sessions=7)",
+  "diff_vs_matched_ret_close_atr": "+0.22 [-1.63, +2.17] (n=7, sessions=7)"
+ },
+ "Q2": {
+  "T1": {
+   "n": 9,
+   "net_pts": "+4.08 [-9.70, +18.11] (n=9, sessions=9)",
+   "net_R": "+0.29 [-0.35, +0.92] (n=9, sessions=9)",
+   "win_rate": 0.6666666666666666,
+   "avg_win": 18.066666666666666,
+   "avg_loss": -23.89166666666667,
+   "profit_factor": 1.512382281130101,
+   "max_dd_pts": -31.475,
+   "total_pts": 36.72499999999999,
+   "trades_per_year": {
+    "2018": 1,
+    "2019": 1,
+    "2020": 2,
+    "2021": 5
+   },
+   "by_year_net": {
+    "2018": 24.02,
+    "2019": 6.28,
+    "2020": 8.15,
+    "2021": -1.98
+   },
+   "exits": {
+    "time": 4,
+    "stop": 3,
+    "target": 2
+   },
+   "net_usd_per_MNQ": 8.161111111111108
+  },
+  "T1_stress": {
+   "n": 9,
+   "net_pts": "+3.73 [-10.23, +17.95] (n=9, sessions=9)",
+   "net_R": "+0.26 [-0.37, +0.90] (n=9, sessions=9)",
+   "win_rate": 0.6666666666666666,
+   "avg_win": 17.808333333333334,
+   "avg_loss": -24.441666666666663,
+   "profit_factor": 1.4572110467098536,
+   "max_dd_pts": -32.025,
+   "total_pts": 33.52500000000001,
+   "trades_per_year": {
+    "2018": 1,
+    "2019": 1,
+    "2020": 2,
+    "2021": 5
+   },
+   "by_year_net": {
+    "2018": 23.48,
+    "2019": 5.72,
+    "2020": 7.6,
+    "2021": -2.17
+   },
+   "exits": {
+    "time": 4,
+    "stop": 3,
+    "target": 2
+   },
+   "net_usd_per_MNQ": 7.450000000000003
+  },
+  "T2": {
+   "n": 9,
+   "net_pts": "+11.52 [-8.25, +37.11] (n=9, sessions=9)",
+   "net_R": null,
+   "win_rate": 0.6666666666666666,
+   "avg_win": 27.900000000000002,
+   "avg_loss": -21.225,
+   "profit_factor": 2.628975265017668,
+   "max_dd_pts": -31.225,
+   "total_pts": 103.725,
+   "trades_per_year": {
+    "2018": 1,
+    "2019": 1,
+    "2020": 2,
+    "2021": 5
+   },
+   "by_year_net": {
+    "2018": 24.02,
+    "2019": 2.02,
+    "2020": 9.02,
+    "2021": 11.92
+   },
+   "exits": {
+    "time": 9
+   },
+   "net_usd_per_MNQ": 23.049999999999997
+  },
+  "T2_stress": {
+   "n": 9,
+   "net_pts": "+10.98 [-8.80, +36.56] (n=9, sessions=9)",
+   "net_R": null,
+   "win_rate": 0.6666666666666666,
+   "avg_win": 27.349999999999998,
+   "avg_loss": -21.774999999999995,
+   "profit_factor": 2.512055109070035,
+   "max_dd_pts": -31.775,
+   "total_pts": 98.775,
+   "trades_per_year": {
+    "2018": 1,
+    "2019": 1,
+    "2020": 2,
+    "2021": 5
+   },
+   "by_year_net": {
+    "2018": 23.48,
+    "2019": 1.48,
+    "2020": 8.48,
+    "2021": 11.37
+   },
+   "exits": {
+    "time": 9
+   },
+   "net_usd_per_MNQ": 21.950000000000003
+  },
+  "T3": {
+   "n": 8,
+   "net_pts": "+14.31 [-11.41, +46.25] (n=8, sessions=8)",
+   "net_R": "+0.82 [-0.28, +2.37] (n=8, sessions=8)",
+   "win_rate": 0.625,
+   "avg_win": 36.525,
+   "avg_loss": -22.725000000000005,
+   "profit_factor": 2.678767876787678,
+   "max_dd_pts": -34.474999999999994,
+   "total_pts": 114.45,
+   "trades_per_year": {
+    "2018": 1,
+    "2019": 1,
+    "2020": 2,
+    "2021": 4
+   },
+   "by_year_net": {
+    "2018": 24.02,
+    "2019": 2.52,
+    "2020": 5.52,
+    "2021": 19.21
+   },
+   "exits": {
+    "time": 6,
+    "stop": 2
+   },
+   "net_usd_per_MNQ": 28.6125
+  },
+  "T3_stress": {
+   "n": 8,
+   "net_pts": "+13.76 [-11.96, +45.70] (n=8, sessions=8)",
+   "net_R": "+0.78 [-0.30, +2.32] (n=8, sessions=8)",
+   "win_rate": 0.625,
+   "avg_win": 35.975,
+   "avg_loss": -23.274999999999995,
+   "profit_factor": 2.5760830648048696,
+   "max_dd_pts": -35.025000000000006,
+   "total_pts": 110.05,
+   "trades_per_year": {
+    "2018": 1,
+    "2019": 1,
+    "2020": 2,
+    "2021": 4
+   },
+   "by_year_net": {
+    "2018": 23.48,
+    "2019": 1.98,
+    "2020": 4.97,
+    "2021": 18.66
+   },
+   "exits": {
+    "time": 6,
+    "stop": 2
+   },
+   "net_usd_per_MNQ": 27.5125
+  },
+  "matched_random_T2_net_pts": "+3.83 [-2.08, +10.35] (n=7, sessions=7)"
+ },
+ "conditions_Q1_break": {
+  "reb_max_atr": {
+   "n": 38,
+   "slope_per_sd": -0.15885062754577423,
+   "ci": [
+    -0.2934587281589407,
+    -0.06751879057381173
+   ],
+   "p": 0.002,
+   "tercile_means": [
+    0.38461538461538464,
+    0.4166666666666667,
+    0.07692307692307693
+   ],
+   "holm_p": 0.02
+  },
+  "reb_duration": {
+   "n": 38,
+   "slope_per_sd": -0.17158606688476444,
+   "ci": [
+    -0.3090032480785747,
+    -0.08253058852138372
+   ],
+   "p": 0.0,
+   "tercile_means": [
+    0.46153846153846156,
+    0.4166666666666667,
+    0.0
+   ],
+   "holm_p": 0.0
+  },
+  "atr": {
+   "n": 38,
+   "slope_per_sd": -0.07133967922720033,
+   "ci": [
+    -0.18321862181691706,
+    0.05342386718923141
+   ],
+   "p": 0.222,
+   "tercile_means": [
+    0.3076923076923077,
+    0.4166666666666667,
+    0.15384615384615385
+   ],
+   "holm_p": 1.0
+  },
+  "prior60_ret_atr": {
+   "n": 38,
+   "slope_per_sd": 0.07222626301237582,
+   "ci": [
+    -0.04502937634313657,
+    0.18757079329382073
+   ],
+   "p": 0.186,
+   "tercile_means": [
+    0.0,
+    0.75,
+    0.15384615384615385
+   ],
+   "holm_p": 1.0
+  },
+  "hour": {
+   "n": 38,
+   "slope_per_sd": -0.08739769339221018,
+   "ci": [
+    -0.23410063537560216,
+    0.058240057206976316
+   ],
+   "p": 0.242,
+   "tercile_means": [
+    0.3076923076923077,
+    0.3333333333333333,
+    0.23076923076923078
+   ],
+   "holm_p": 1.0
+  },
+  "age_min": {
+   "n": 38,
+   "slope_per_sd": -0.017696313906731972,
+   "ci": [
+    -0.13430526260163717,
+    0.15064646130352746
+   ],
+   "p": 0.802,
+   "tercile_means": [
+    0.23076923076923078,
+    0.3333333333333333,
+    0.3076923076923077
+   ],
+   "holm_p": 1.0
+  },
+  "prior_touches": {
+   "n": 38,
+   "slope_per_sd": 0.0055789362105598175,
+   "ci": [
+    -0.14895759682194637,
+    0.19825195794381592
+   ],
+   "p": 0.984,
+   "tercile_means": [
+    0.23076923076923078,
+    0.25,
+    0.38461538461538464
+   ],
+   "holm_p": 1.0
+  },
+  "approach_atr": {
+   "n": 38,
+   "slope_per_sd": -0.09024936266056342,
+   "ci": [
+    -0.21361390032539776,
+    0.023762305009279894
+   ],
+   "p": 0.132,
+   "tercile_means": [
+    0.38461538461538464,
+    0.4166666666666667,
+    0.07692307692307693
+   ],
+   "holm_p": 1.0
+  },
+  "width_atr": {
+   "n": 38,
+   "slope_per_sd": -0.08038922186467587,
+   "ci": [
+    -0.21166096481466742,
+    0.11183955631739026
+   ],
+   "p": 0.434,
+   "tercile_means": [
+    0.3076923076923077,
+    0.3333333333333333,
+    0.23076923076923078
+   ],
+   "holm_p": 1.0
+  },
+  "lower_high": {
+   "n": 23,
+   "slope_per_sd": -0.06197362131302595,
+   "ci": [
+    -0.28111551538152096,
+    0.17894883154136232
+   ],
+   "p": 0.638,
+   "tercile_means": [
+    0.625,
+    0.2857142857142857,
+    0.5
+   ],
+   "holm_p": 1.0
+  },
+  "return_speed": {
+   "n": 23,
+   "slope_per_sd": 0.01401603653331645,
+   "ci": [
+    -0.1521167770563064,
+    0.4323562915450556
+   ],
+   "p": 0.886,
+   "tercile_means": [
+    0.625,
+    0.0,
+    0.75
+   ],
+   "holm_p": 1.0
+  }
+ },
+ "conditions_ret60": {
+  "reb_max_atr": {
+   "n": 7,
+   "slope": NaN,
+   "p": NaN,
+   "holm_p": null
+  },
+  "reb_duration": {
+   "n": 7,
+   "slope": NaN,
+   "p": NaN,
+   "holm_p": null
+  },
+  "atr": {
+   "n": 7,
+   "slope": NaN,
+   "p": NaN,
+   "holm_p": null
+  },
+  "prior60_ret_atr": {
+   "n": 7,
+   "slope": NaN,
+   "p": NaN,
+   "holm_p": null
+  },
+  "hour": {
+   "n": 7,
+   "slope": NaN,
+   "p": NaN,
+   "holm_p": null
+  },
+  "age_min": {
+   "n": 7,
+   "slope": NaN,
+   "p": NaN,
+   "holm_p": null
+  },
+  "prior_touches": {
+   "n": 7,
+   "slope": NaN,
+   "p": NaN,
+   "holm_p": null
+  },
+  "approach_atr": {
+   "n": 7,
+   "slope": NaN,
+   "p": NaN,
+   "holm_p": null
+  },
+  "width_atr": {
+   "n": 7,
+   "slope": NaN,
+   "p": NaN,
+   "holm_p": null
+  },
+  "lower_high": {
+   "n": 7,
+   "slope": NaN,
+   "p": NaN,
+   "holm_p": null
+  },
+  "return_speed": {
+   "n": 7,
+   "slope": NaN,
+   "p": NaN,
+   "holm_p": null
+  }
+ },
+ "by_year": {
+  "2017": {
+   "rebounds": 2,
+   "p_break": 0.0,
+   "primary_breaks": 0,
+   "ret60_atr_mean": NaN,
+   "T1_net_pts_mean": null
+  },
+  "2018": {
+   "rebounds": 9,
+   "p_break": 0.2222222222222222,
+   "primary_breaks": 2,
+   "ret60_atr_mean": NaN,
+   "T1_net_pts_mean": 24.025
+  },
+  "2019": {
+   "rebounds": 6,
+   "p_break": 0.16666666666666666,
+   "primary_breaks": 1,
+   "ret60_atr_mean": 0.205761316872428,
+   "T1_net_pts_mean": 6.275
+  },
+  "2020": {
+   "rebounds": 8,
+   "p_break": 0.25,
+   "primary_breaks": 2,
+   "ret60_atr_mean": 0.5311303909246582,
+   "T1_net_pts_mean": 8.15
+  },
+  "2021": {
+   "rebounds": 13,
+   "p_break": 0.46153846153846156,
+   "primary_breaks": 5,
+   "ret60_atr_mean": 0.9235766412791926,
+   "T1_net_pts_mean": -1.9750000000000014
+  }
+ },
+ "by_atr_regime": {
+  "0": {
+   "rebounds": 18,
+   "p_break": 0.3888888888888889,
+   "ret60_atr_mean": 0.9106278695108306
+  },
+  "1": {
+   "rebounds": 9,
+   "p_break": 0.3333333333333333,
+   "ret60_atr_mean": -0.5014385532264694
+  },
+  "2": {
+   "rebounds": 11,
+   "p_break": 0.09090909090909091,
+   "ret60_atr_mean": NaN
+  }
+ },
+ "sensitivity_rebound_R": {
+  "R=0.5": {
+   "rebounds": 60,
+   "p_break": "38.3% [25.4%, 51.6%] (n=60, sessions=56)",
+   "breaks": 20,
+   "ret60_atr": "+0.02 [-0.86, +1.07] (n=14, sessions=14)",
+   "T1_net_pts": "+2.27 [-7.48, +11.95] (n=18, sessions=18)"
+  },
+  "R=1.5": {
+   "rebounds": 26,
+   "p_break": "23.1% [7.7%, 38.5%] (n=26, sessions=26)",
+   "breaks": 6,
+   "ret60_atr": "+1.37 [+0.38, +3.08] (n=5, sessions=5)",
+   "T1_net_pts": "+16.88 [+6.38, +26.82] (n=5, sessions=5)"
+  }
+ }
+}

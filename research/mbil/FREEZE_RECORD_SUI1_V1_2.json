@@ -1,0 +1,25 @@
+{
+ "created_utc": "2026-11-19T07:38:02+00:00",
+ "version": "sui1-1.2-synthetic-revision",
+ "revision_count": "1 of 2",
+ "statement": "Controlled synthetic revision v1.2 (gates SYN-3, SYN-4(a), SYN-6, SYN-7 only) frozen before any v1.2 gate run. Definitions, thresholds, confirmation rules, generator, seeds unchanged (D1 code hashes verified). v1.1 preserved.",
+ "relation": {
+  "amends": "research/mbil/SUI1_PREREGISTRATION_v1_1.md",
+  "v1_1_sha256": "dcf92f829491c41e45e172e07822d02fca14abd8dcfce6819269d25c6538c7c6",
+  "v1_1_results": "research/mbil/sui1/out_d1/d1_gate_results.json",
+  "v1_1_results_sha256": "c07f49cad6d49e496bd5c23f34383cae69b7735a8993bad55cc7f2c36866eb49",
+  "d1_code_record_sha256": "0a5235e6ed3c7ebfc579033bc34b14ec6a8d93ddf4285831662a24cfbb0f7870",
+  "prereg_v1_1_record_sha256": "3959850dc192441b82879b9d25f74eaa2122136fcb1c8424893804986497c0a6"
+ },
+ "files": {
+  "research/mbil/SUI1_PREREGISTRATION_v1_2_SYNTHETIC_REVISION.md": "f4396b653cd4e812e50008a2a38c4e47376b92dc61a178f3bb563a3e8d1cde7e",
+  "research/mbil/sui1/derive_v12.py": "f5b124de9e4cb5638924a6bc43a28e4dcdba67a985a231a484421fd759a2e96f",
+  "research/mbil/sui1/out_v12_derivations/derivations.json": "489a65377f388bb244d3f6648e8b839e8b7ff14ba8a29b4c3e2007c38c56d617",
+  "research/mbil/sui1/gates_v12.py": "17a33fec9cbd9236a5d1264c8f1dfb4525cf722033f187f6dc757739049c422f",
+  "research/mbil/sui1/run_v12.py": "6fa6832fcbdf80fac3a6a687cdde00003fd6fa3a636668443dbb289fe0308d43",
+  "research/mbil/sui1/tests/test_gates_v12_helpers.py": "70fb81187973145ce1e99b4aefde7fdfe80e617e215e06649af92e58bd661f4d",
+  "research/mbil/sui1/tests_pre_run_v12.log": "7f1a825b3c59b64c759f1e636719cdfcc1bcc19f67767347e31e9ae1eb314bf0"
+ },
+ "gate_seed": 20261119,
+ "derivation_seed": 20261120
+}

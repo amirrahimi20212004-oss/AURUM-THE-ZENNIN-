@@ -1,0 +1,38 @@
+{
+ "seed": 20261120,
+ "data_isolation_violations": [],
+ "q_low": {
+  "definition": "P(rho >= 1.5 | v = 0.5 bar, baseline = median of 20 v = 1 bars, same slot)",
+  "estimate": 0.00013296153846153845,
+  "pairs": 260000000,
+  "effective_n": 1300000,
+  "upper95": 0.00015096063297859272
+ },
+ "p_rho_below_1_5_v3": 0.009014384615384615,
+ "p_rho_below_1_5_v5": 3.230769230769231e-06,
+ "syn3": {
+  "bound_per_replicate": 0.0018115275957431127,
+  "replicates": 1000,
+  "allowance_c": 7,
+  "argument": "any C->E confirmation in the scenario session needs some v = 0.5 bar with rho >= 1.5 (trigger on a low bar, or S >= 1.5 with one spike implies the second-largest of the window >= 1.5)"
+ },
+ "syn7": {
+  "bound_per_triggered_replicate": 0.0021134488617002983,
+  "allowance_rule": "c = binom_allowance(n_triggered, bound)",
+  "expected_trigger_rate_upper": 0.9909856153846154
+ },
+ "syn4": {
+  "p_t1_in_6_8": 0.7341925,
+  "se": 0.0003123730725780873,
+  "n_sim": 2000000,
+  "t1_share": {
+   "6": 0.184607,
+   "7": 0.393917,
+   "8": 0.1556685
+  },
+  "source_lost_before_trigger": 0.018078999999999998,
+  "p_known_sigma_no_source_loss": 0.73945,
+  "conservative_direction": "ignores conditioning on a recent confirmed balanced state (which lowers early |D|), so source loss is over-, and p under-estimated"
+ },
+ "syn4_threshold_rule": "threshold = p_t1_in_6_8 - 3 * sqrt(p (1 - p) / n_conditional), n_conditional = the realised size of the conditional set in the gate run"
+}

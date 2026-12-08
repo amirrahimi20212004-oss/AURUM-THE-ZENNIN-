@@ -1,0 +1,8 @@
+{
+ "request": "pilot",
+ "schema": "mbp-1",
+ "max_usd": 2.7,
+ "windows_sha256": "34fd9cefdf23810c92f17b6a6fbe4e5680ca49e0192b86919598cfb849373e1e",
+ "approved_utc": "2026-11-08T05:44:34Z",
+ "statement": "Owner selected 'Approve pilot (Recommended)': confirmed >= $3 unexpired credit in the portal; download the pilot windows (cap $2.70), run validity checks, report back before any further spend."
+}

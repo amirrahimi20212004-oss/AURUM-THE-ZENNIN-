@@ -1,0 +1,220 @@
+{
+ "schema": "mr1-knowledge-0.1",
+ "finding_id": "KB-AP-TS-2026-11",
+ "experiment": {
+  "experiment_id": "AP-TS",
+  "experiment_name": "Time-series momentum on NQ alone (MOP 2012, Hurst et al. 2017)",
+  "experiment_type": "academic_reproduction_development_stage",
+  "source_module": "research.academic.pilot",
+  "related_hypothesis": "Moskowitz, Ooi & Pedersen 2012; Hurst, Ooi & Pedersen 2017",
+  "related_relationship": null,
+  "related_strategy": null,
+  "dataset_reference": "Databento GLBX.MDP3 ohlcv-1m NQ, full Globex session, 2017-04-03..2021-12-31 (held; $0; explored DEV)",
+  "parameter_reference": "research/academic/pilot/PILOT_PREREG.md @ 474da11",
+  "lifecycle": [
+   {
+    "status": "created",
+    "at": "2026-11-11T23:25:25+00:00",
+    "ref": "commit 474da11 (rules frozen before any outcome)"
+   },
+   {
+    "status": "running",
+    "at": "2026-11-11T23:25:25+00:00",
+    "ref": "single frozen run"
+   },
+   {
+    "status": "completed",
+    "at": "2026-11-11T23:25:36+00:00",
+    "ref": "pilot_results.json; results commit"
+   }
+  ],
+  "status_meaning": "'completed' only: the owner has not reviewed this pilot. Development evidence; never validated."
+ },
+ "result": {
+  "outcome": "exposure_not_timing",
+  "confidence": null,
+  "confidence_note": "not assigned; the intervals in lesson.claims carry the uncertainty",
+  "validation_status": "exploratory_not_validated",
+  "learned_at": "2026-11-11T23:25:36+00:00",
+  "summary": "The 12-month time-series momentum rule passed its frozen test (net monthly return above zero, Holm p < 0.05) but was long in 100% of the 41 months: it was identical to buy-and-hold (correlation 1.00) and carries no evidence of timing skill. The preregistered test compared with zero, not with passive exposure; that was a design weakness.",
+  "evidence_references": [
+   {
+    "kind": "experiment_registry",
+    "reference_id": "AP-H04",
+    "description": "research/two_model/EXPERIMENT_REGISTRY.csv row"
+   },
+   {
+    "kind": "experiment_registry",
+    "reference_id": "AP-H05",
+    "description": "research/two_model/EXPERIMENT_REGISTRY.csv row"
+   },
+   {
+    "kind": "preregistration",
+    "reference_id": "research/academic/pilot/PILOT_PREREG.md@474da11",
+    "description": "frozen rules"
+   },
+   {
+    "kind": "report",
+    "reference_id": "research/academic/pilot/PILOT_REPORT.md",
+    "description": "pilot report"
+   },
+   {
+    "kind": "results_file",
+    "reference_id": "research/academic/pilot/pilot_results.json",
+    "description": "every statistic of the frozen run"
+   },
+   {
+    "kind": "extraction_record",
+    "reference_id": "research/academic/pilot/hypotheses.json",
+    "description": "claims, provenance and quotes"
+   }
+  ]
+ },
+ "lesson": {
+  "types": [
+   "EXPOSURE_NOT_TIMING",
+   "INCONCLUSIVE_UNDERPOWERED"
+  ],
+  "statements": {
+   "EXPOSURE_NOT_TIMING": "The 12-month time-series momentum rule passed its frozen test (net monthly return above zero, Holm p < 0.05) but was long in 100% of the 41 months: it was identical to buy-and-hold (correlation 1.00) and carries no evidence of timing skill. The preregistered test compared with zero, not with passive exposure; that was a design weakness.",
+   "INCONCLUSIVE_UNDERPOWERED": "The 1-3-12-month blend had only 17 usable months after its 36-month volatility history; no inference is possible. Time-series momentum is a multi-market claim; one rising index cannot test it."
+  },
+  "claims": [
+   {
+    "id": "h04_share_long",
+    "text": "Share of months the 12-month rule was long",
+    "unit": "share",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H04",
+      "share_long"
+     ]
+    },
+    "estimate": 1.0,
+    "n": 41
+   },
+   {
+    "id": "h04_corr_bh",
+    "text": "Correlation of the rule with buy-and-hold",
+    "unit": "correlation",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H04",
+      "corr_with_buy_hold"
+     ]
+    },
+    "estimate": 0.9999997145788707,
+    "n": 41
+   },
+   {
+    "id": "h04_net_bp",
+    "text": "Net monthly return of the 12-month rule",
+    "unit": "bp per month",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H04",
+      "net_bp"
+     ]
+    },
+    "estimate": 238.06261824294694,
+    "ci95": [
+     143.1565112235937,
+     342.56371188010695
+    ],
+    "n": 41
+   },
+   {
+    "id": "h05_months",
+    "text": "Usable months of the blend",
+    "unit": "months",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H05",
+      "months"
+     ]
+    },
+    "estimate": 17
+   }
+  ],
+  "post_hoc_observations": []
+ },
+ "scope": {
+  "instruments": [
+   "NQ"
+  ],
+  "venue": "CME Globex",
+  "sessions": "see definitions",
+  "timeframe": "monthly",
+  "evidence_window": [
+   "2017-04-03",
+   "2021-12-31"
+  ],
+  "definitions": "position = sign of trailing 12-month return (H04); mean of 1/3/12-month signs scaled to 10% volatility (H05)",
+  "pattern_tags": [
+   "time_series_momentum",
+   "trend_following_monthly"
+  ],
+  "decision_tags": [
+   "directional_exposure_rule"
+  ],
+  "regime_coverage": {
+   "long_trend": {
+    "insufficient_history": 1.0
+   },
+   "vol_state": {
+    "high": 0.2824,
+    "insufficient_history": 0.1402,
+    "low": 0.2751,
+    "normal": 0.3023
+   },
+   "n_units": 956,
+   "basis": "pilot causal labels at the previous regular-session close; governed_regime not computed"
+  }
+ },
+ "validity": {
+  "evidence_strength": "exploratory",
+  "data_previously_explored": true,
+  "permanent_rule": false,
+  "not_covered": [
+   "multi-market portfolios",
+   "bear markets and trend reversals",
+   "any period after 2021",
+   "instruments other than NQ",
+   "falling markets: NQ's trailing one-year return was negative on almost no day of the window"
+  ],
+  "revisit_only_if": [
+   "a multi-market, multi-decade sample under its own preregistration"
+  ],
+  "review_after": "2027-11-11T00:00:00+00:00"
+ },
+ "guidance": {
+  "effect": "ADVISORY_ONLY",
+  "when_matched_in_scope": [
+   "A positive NQ trend-following result in 2017-2021 is indistinguishable from being long; compare with buy-and-hold."
+  ],
+  "when_matched_out_of_scope": [
+   "The evidence does not cover these conditions or this instrument. Treat it as background only.",
+   "Any test here needs its own preregistration on data this pilot did not use."
+  ],
+  "required_checks": [
+   "Test timing value against passive exposure, not against zero."
+  ],
+  "do_not": [
+   "count the H04 pass as evidence for trend following",
+   "use this finding inside a replay dated before it was learned",
+   "treat development evidence as validation"
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "authorisation": "AMEV-1 June Development Data Extraction Only",
+ "window": [
+  "D",
+  "2025-06-02",
+  "2025-06-15"
+ ],
+ "started_utc": "2026-11-19T01:39:43+00:00",
+ "jobs": {
+  "q2_candidates.sql": {
+   "sql_file": "q2_candidates.sql",
+   "approved_dryrun_bytes": 46700719026,
+   "fresh_dryrun": {
+    "ok": true,
+    "bytes": 47048680598,
+    "tib": 0.042790525729287765,
+    "usd_if_billed": 0.26744078580804853,
+    "gbp_if_billed": 0.21127822078835834,
+    "referenced_tables": [],
+    "output_schema": [
+     "transaction_hash:STRING",
+     "block_number:INTEGER",
+     "block_ts:TIMESTAMP",
+     "transaction_index:INTEGER",
+     "from_address:STRING",
+     "to_address:STRING",
+     "receipt_status:INTEGER",
+     "receipt_gas_used:INTEGER",
+     "receipt_effective_gas_price:INTEGER",
+     "base_fee_per_gas:INTEGER",
+     "fee_recipient:STRING",
+     "max_priority_fee_per_gas:INTEGER",
+     "transaction_type:INTEGER",
+     "value:NUMERIC",
+     "n_swaps:INTEGER",
+     "n_pools:INTEGER",
+     "pools:STRING",
+     "swap_logs:RECORD",
+     "transfers:RECORD",
+     "coinbase_wei:NUMERIC",
+     "prev_swap_tx:STRING",
+     "prev_swap_index:INTEGER",
+     "prev_swap_from:STRING"
+    ]
+   },
+   "maximumBytesBilled": 46700719026
+  }
+ },
+ "status": "STOPPED",
+ "stop_reason": "fresh dry-run bytes 47048680598 exceed approved 46700719026",
+ "finished_utc": "2026-11-19T01:39:45+00:00"
+}

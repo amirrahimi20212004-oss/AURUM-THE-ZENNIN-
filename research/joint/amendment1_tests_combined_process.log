@@ -1,0 +1,43 @@
+.........................................F......                         [100%]
+=================================== FAILURES ===================================
+___________ test_real_run_refuses_without_purchased_data_or_calendar ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7ae32e6570>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-51/test_real_run_refuses_without_0')
+
+    def test_real_run_refuses_without_purchased_data_or_calendar(monkeypatch, tmp_path):
+        monkeypatch.setattr(RUN, "SYNTH", False)
+        monkeypatch.setattr(RUN, "DATA", tmp_path / "absent.dbn.zst")
+>       with pytest.raises(SystemExit):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE SystemExit
+
+research/market_intelligence/mr2/test_mr2.py:134: Failed
+=============================== warnings summary ===============================
+research/joint/tests/test_integration.py::test_mmf_end_to_end
+research/forecasting/tests/test_mmf.py::test_every_model_forecasts_every_target
+research/forecasting/tests/test_mmf.py::test_null_gives_no_go
+research/forecasting/tests/test_mmf.py::test_refit_forecasts_do_not_depend_on_future
+  /home/user/AURUM-THE-ZENNIN-/research/forecasting/mmf_models.py:140: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+    ok_base = P.eligible & P.prev_ok & P[FEATS + ["rv20", "sigma_base", "rv_t2", "lr_t3", "r2_floor"]].notna().all(1)
+
+research/joint/tests/test_integration.py: 4 warnings
+research/forecasting/tests/test_mmf.py: 12 warnings
+  /home/user/AURUM-THE-ZENNIN-/research/forecasting/mmf_eval.py:136: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+    ok = need.notna().all(1)
+
+research/joint/tests/test_integration.py::test_mmf_end_to_end
+research/joint/tests/test_integration.py::test_mmf_end_to_end
+research/forecasting/tests/test_mmf.py::test_planted_opening_feature_is_detected
+research/forecasting/tests/test_mmf.py::test_planted_opening_feature_is_detected
+research/forecasting/tests/test_mmf.py::test_null_gives_no_go
+research/forecasting/tests/test_mmf.py::test_null_gives_no_go
+research/forecasting/tests/test_mmf.py::test_decision_rule_requires_every_condition
+research/forecasting/tests/test_mmf.py::test_decision_rule_requires_every_condition
+  /home/user/AURUM-THE-ZENNIN-/research/forecasting/mmf_eval.py:138: Pandas4Warning: Starting with pandas version 4.0 all arguments of all will be keyword-only.
+    ok &= (df[cols + ["y"]] > 0).all(1)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED research/market_intelligence/mr2/test_mr2.py::test_real_run_refuses_without_purchased_data_or_calendar
+1 failed, 47 passed, 28 warnings in 100.84s (0:01:40)

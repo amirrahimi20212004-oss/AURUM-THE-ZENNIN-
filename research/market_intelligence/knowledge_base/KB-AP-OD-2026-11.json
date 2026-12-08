@@ -1,0 +1,216 @@
+{
+ "schema": "mr1-knowledge-0.1",
+ "finding_id": "KB-AP-OD-2026-11",
+ "experiment": {
+  "experiment_id": "AP-OD",
+  "experiment_name": "European-open drift on NQ (Boyarchenko, Larsen & Whelan 2023 transfer)",
+  "experiment_type": "academic_reproduction_development_stage",
+  "source_module": "research.academic.pilot",
+  "related_hypothesis": "Boyarchenko, Larsen & Whelan 2023",
+  "related_relationship": null,
+  "related_strategy": null,
+  "dataset_reference": "Databento GLBX.MDP3 ohlcv-1m NQ, full Globex session, 2017-04-03..2021-12-31 (held; $0; explored DEV)",
+  "parameter_reference": "research/academic/pilot/PILOT_PREREG.md @ 474da11",
+  "lifecycle": [
+   {
+    "status": "created",
+    "at": "2026-11-11T23:25:25+00:00",
+    "ref": "commit 474da11 (rules frozen before any outcome)"
+   },
+   {
+    "status": "running",
+    "at": "2026-11-11T23:25:25+00:00",
+    "ref": "single frozen run"
+   },
+   {
+    "status": "completed",
+    "at": "2026-11-11T23:25:36+00:00",
+    "ref": "pilot_results.json; results commit"
+   }
+  ],
+  "status_meaning": "'completed' only: the owner has not reviewed this pilot. Development evidence; never validated."
+ },
+ "result": {
+  "outcome": "inconclusive_development_evidence",
+  "confidence": null,
+  "confidence_note": "not assigned; the intervals in lesson.claims carry the uncertainty",
+  "validation_status": "exploratory_not_validated",
+  "learned_at": "2026-11-11T23:25:36+00:00",
+  "summary": "The 02:00-03:00 ET hour averaged 0.89 bp on NQ (interval -0.14 to 2.03; paper 1.48 bp on ES). Gross 0.74 points per day is about one base round trip (0.725); net 0.02 at base and -0.56 at stress costs. Even if real, it does not pay one contract's costs.",
+  "evidence_references": [
+   {
+    "kind": "experiment_registry",
+    "reference_id": "AP-H16a",
+    "description": "research/two_model/EXPERIMENT_REGISTRY.csv row"
+   },
+   {
+    "kind": "experiment_registry",
+    "reference_id": "AP-H16b",
+    "description": "research/two_model/EXPERIMENT_REGISTRY.csv row"
+   },
+   {
+    "kind": "preregistration",
+    "reference_id": "research/academic/pilot/PILOT_PREREG.md@474da11",
+    "description": "frozen rules"
+   },
+   {
+    "kind": "report",
+    "reference_id": "research/academic/pilot/PILOT_REPORT.md",
+    "description": "pilot report"
+   },
+   {
+    "kind": "results_file",
+    "reference_id": "research/academic/pilot/pilot_results.json",
+    "description": "every statistic of the frozen run"
+   },
+   {
+    "kind": "extraction_record",
+    "reference_id": "research/academic/pilot/hypotheses.json",
+    "description": "claims, provenance and quotes"
+   }
+  ]
+ },
+ "lesson": {
+  "types": [
+   "EFFECT_SMALLER_THAN_COSTS",
+   "INCONCLUSIVE_UNDERPOWERED"
+  ],
+  "statements": {
+   "EFFECT_SMALLER_THAN_COSTS": "The 02:00-03:00 ET hour averaged 0.89 bp on NQ (interval -0.14 to 2.03; paper 1.48 bp on ES). Gross 0.74 points per day is about one base round trip (0.725); net 0.02 at base and -0.56 at stress costs. Even if real, it does not pay one contract's costs.",
+   "INCONCLUSIVE_UNDERPOWERED": "Not significant after Holm. The mean came from high-volatility days and drawdowns; the after-sell-off variant (proxy for negative closing order imbalance) was 0.92 bp higher, not significant. 2017-2020 lies inside the paper's own sample, so this is not independent evidence."
+  },
+  "claims": [
+   {
+    "id": "hour_bp",
+    "text": "Mean 02:00-03:00 ET return",
+    "unit": "bp per day",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H16a",
+      "hour_bp"
+     ]
+    },
+    "estimate": 0.8925121601321471,
+    "ci95": [
+     -0.14143821521604238,
+     2.0302002986759873
+    ],
+    "n": 956
+   },
+   {
+    "id": "net_base_pts",
+    "text": "Net points per day, base costs",
+    "unit": "points",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H16a",
+      "trades",
+      "net_base"
+     ]
+    },
+    "estimate": 0.015324267782427051,
+    "ci95": [
+     -0.9697764121338911,
+     1.0592703974895399
+    ],
+    "n": 956
+   },
+   {
+    "id": "selloff_minus_other_bp",
+    "text": "After a down regular session minus after an up one",
+    "unit": "bp",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H16b",
+      "selloff_minus_other_bp"
+     ]
+    },
+    "estimate": 0.9220352453828191,
+    "ci95": [
+     -1.5699325954180396,
+     3.2807272413587567
+    ],
+    "n": null
+   }
+  ],
+  "post_hoc_observations": []
+ },
+ "scope": {
+  "instruments": [
+   "NQ"
+  ],
+  "venue": "CME Globex",
+  "sessions": "see definitions",
+  "timeframe": "hourly, overnight",
+  "evidence_window": [
+   "2017-04-03",
+   "2021-12-31"
+  ],
+  "definitions": "return from the 02:00 to the 03:00 ET last trade",
+  "pattern_tags": [
+   "overnight_drift",
+   "european_open_hour",
+   "hour_of_day_seasonality"
+  ],
+  "decision_tags": [
+   "directional_entry_time_of_day"
+  ],
+  "regime_coverage": {
+   "long_trend": {
+    "insufficient_history": 1.0
+   },
+   "vol_state": {
+    "high": 0.2824,
+    "insufficient_history": 0.1402,
+    "low": 0.2751,
+    "normal": 0.3023
+   },
+   "n_units": 956,
+   "basis": "pilot causal labels at the previous regular-session close; governed_regime not computed"
+  }
+ },
+ "validity": {
+  "evidence_strength": "exploratory",
+  "data_previously_explored": true,
+  "permanent_rule": false,
+  "not_covered": [
+   "true order-imbalance conditioning",
+   "VIX conditioning",
+   "any period after 2021",
+   "instruments other than NQ",
+   "falling markets: NQ's trailing one-year return was negative on almost no day of the window"
+  ],
+  "revisit_only_if": [
+   "data no earlier Aurum test of this mechanism has used (2010-2016 NQ, or another market), under a new preregistration",
+   "signed-volume order imbalance data"
+  ],
+  "review_after": "2027-11-11T00:00:00+00:00"
+ },
+ "guidance": {
+  "effect": "ADVISORY_ONLY",
+  "when_matched_in_scope": [
+   "Treat the European-open hour as at most a small tilt, never a standalone NQ trade at retail costs."
+  ],
+  "when_matched_out_of_scope": [
+   "The evidence does not cover these conditions or this instrument. Treat it as background only.",
+   "Any test here needs its own preregistration on data this pilot did not use."
+  ],
+  "required_checks": [
+   "Compare the gross effect with the round-trip cost before any trading use."
+  ],
+  "do_not": [
+   "trade the hour on this evidence",
+   "use this finding inside a replay dated before it was learned",
+   "treat development evidence as validation"
+  ]
+ }
+}

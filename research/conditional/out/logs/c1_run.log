@@ -1,0 +1,9 @@
+/home/user/AURUM-THE-ZENNIN-/research/conditional/cee/evaluate.py:135: RuntimeWarning: All-NaN axis encountered
+  leave_one_year_out_min=float(np.nanmin(list(loyo.values()))) if loyo else np.nan,
+/home/user/AURUM-THE-ZENNIN-/research/conditional/cee/evaluate.py:135: RuntimeWarning: All-NaN axis encountered
+  leave_one_year_out_min=float(np.nanmin(list(loyo.values()))) if loyo else np.nan,
+/home/user/AURUM-THE-ZENNIN-/research/conditional/cee/evaluate.py:135: RuntimeWarning: All-NaN axis encountered
+  leave_one_year_out_min=float(np.nanmin(list(loyo.values()))) if loyo else np.nan,
+/home/user/AURUM-THE-ZENNIN-/research/conditional/cee/evaluate.py:135: RuntimeWarning: All-NaN axis encountered
+  leave_one_year_out_min=float(np.nanmin(list(loyo.values()))) if loyo else np.nan,
+exit=0

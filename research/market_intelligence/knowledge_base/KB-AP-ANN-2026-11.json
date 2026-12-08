@@ -1,0 +1,166 @@
+{
+ "schema": "mr1-knowledge-0.1",
+ "finding_id": "KB-AP-ANN-2026-11",
+ "experiment": {
+  "experiment_id": "AP-ANN",
+  "experiment_name": "Announcement-day premium on NQ (Savor & Wilson 2013 transfer)",
+  "experiment_type": "academic_reproduction_development_stage",
+  "source_module": "research.academic.pilot",
+  "related_hypothesis": "Savor & Wilson 2013",
+  "related_relationship": null,
+  "related_strategy": null,
+  "dataset_reference": "Databento GLBX.MDP3 ohlcv-1m NQ, full Globex session, 2017-04-03..2021-12-31 (held; $0; explored DEV)",
+  "parameter_reference": "research/academic/pilot/PILOT_PREREG.md @ 474da11",
+  "lifecycle": [
+   {
+    "status": "created",
+    "at": "2026-11-11T23:25:25+00:00",
+    "ref": "commit 474da11 (rules frozen before any outcome)"
+   },
+   {
+    "status": "running",
+    "at": "2026-11-11T23:25:25+00:00",
+    "ref": "single frozen run"
+   },
+   {
+    "status": "completed",
+    "at": "2026-11-11T23:25:36+00:00",
+    "ref": "pilot_results.json; results commit"
+   }
+  ],
+  "status_meaning": "'completed' only: the owner has not reviewed this pilot. Development evidence; never validated."
+ },
+ "result": {
+  "outcome": "inconclusive_development_evidence",
+  "confidence": null,
+  "confidence_note": "not assigned; the intervals in lesson.claims carry the uncertainty",
+  "validation_status": "exploratory_not_validated",
+  "learned_at": "2026-11-11T23:25:36+00:00",
+  "summary": "Close-to-close NQ returns on FOMC, NFP and CPI days exceeded other days by 7.7 bp (interval -16.2 to 31.6; 112 days): not significant. The long-on-event-days trade was positive mainly because NQ rose on most days. PPI was not in the held calendar.",
+  "evidence_references": [
+   {
+    "kind": "experiment_registry",
+    "reference_id": "AP-H09",
+    "description": "research/two_model/EXPERIMENT_REGISTRY.csv row"
+   },
+   {
+    "kind": "preregistration",
+    "reference_id": "research/academic/pilot/PILOT_PREREG.md@474da11",
+    "description": "frozen rules"
+   },
+   {
+    "kind": "report",
+    "reference_id": "research/academic/pilot/PILOT_REPORT.md",
+    "description": "pilot report"
+   },
+   {
+    "kind": "results_file",
+    "reference_id": "research/academic/pilot/pilot_results.json",
+    "description": "every statistic of the frozen run"
+   },
+   {
+    "kind": "extraction_record",
+    "reference_id": "research/academic/pilot/hypotheses.json",
+    "description": "claims, provenance and quotes"
+   }
+  ]
+ },
+ "lesson": {
+  "types": [
+   "INCONCLUSIVE_UNDERPOWERED"
+  ],
+  "statements": {
+   "INCONCLUSIVE_UNDERPOWERED": "Close-to-close NQ returns on FOMC, NFP and CPI days exceeded other days by 7.7 bp (interval -16.2 to 31.6; 112 days): not significant. The long-on-event-days trade was positive mainly because NQ rose on most days. PPI was not in the held calendar."
+  },
+  "claims": [
+   {
+    "id": "event_minus_other_bp",
+    "text": "Announcement days minus other days",
+    "unit": "bp",
+    "post_hoc": false,
+    "source": {
+     "file": "research/academic/pilot/pilot_results.json",
+     "path": [
+      "results",
+      "H09",
+      "event_minus_other_bp"
+     ]
+    },
+    "estimate": 7.737494808780763,
+    "ci95": [
+     -16.208402339043875,
+     31.629386722940243
+    ],
+    "n": null
+   }
+  ],
+  "post_hoc_observations": []
+ },
+ "scope": {
+  "instruments": [
+   "NQ"
+  ],
+  "venue": "CME Globex",
+  "sessions": "see definitions",
+  "timeframe": "daily",
+  "evidence_window": [
+   "2017-04-03",
+   "2021-12-31"
+  ],
+  "definitions": "16:00 to 16:00 ET on FOMC, NFP or CPI days",
+  "pattern_tags": [
+   "announcement_day_premium",
+   "macro_release_day"
+  ],
+  "decision_tags": [
+   "event_day_exposure"
+  ],
+  "regime_coverage": {
+   "long_trend": {
+    "insufficient_history": 1.0
+   },
+   "vol_state": {
+    "high": 0.2632,
+    "insufficient_history": 0.1404,
+    "low": 0.307,
+    "normal": 0.2895
+   },
+   "n_units": 114,
+   "basis": "pilot causal labels at the previous regular-session close; governed_regime not computed"
+  }
+ },
+ "validity": {
+  "evidence_strength": "exploratory",
+  "data_previously_explored": true,
+  "permanent_rule": false,
+  "not_covered": [
+   "PPI days",
+   "announcement days in roll weeks",
+   "any period after 2021",
+   "instruments other than NQ",
+   "falling markets: NQ's trailing one-year return was negative on almost no day of the window"
+  ],
+  "revisit_only_if": [
+   "data no earlier Aurum test of this mechanism has used (2010-2016 NQ, or another market), under a new preregistration"
+  ],
+  "review_after": "2027-11-11T00:00:00+00:00"
+ },
+ "guidance": {
+  "effect": "ADVISORY_ONLY",
+  "when_matched_in_scope": [
+   "Do not assume announcement days carry a premium on NQ."
+  ],
+  "when_matched_out_of_scope": [
+   "The evidence does not cover these conditions or this instrument. Treat it as background only.",
+   "Any test here needs its own preregistration on data this pilot did not use."
+  ],
+  "required_checks": [
+   "Compare with non-announcement days, not with zero."
+  ],
+  "do_not": [
+   "count market drift as an announcement premium",
+   "use this finding inside a replay dated before it was learned",
+   "treat development evidence as validation"
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "decided_utc": "2026-11-19",
+ "decision": "Owner answer 'Fresh estimate + 5%' after Q3/Q4 estimates drifted between dry runs",
+ "policy": "cap = ceil(fresh_dryrun_bytes * 1.05) computed immediately before each job; stop if that exceeds the hard ceiling",
+ "ceilings_bytes": {"q3_reverted.sql": 2500000000, "q4_ethusd.sql": 21000000000},
+ "runs": "each query once",
+ "spending_authorisation_gbp": 0
+}

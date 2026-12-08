@@ -1,0 +1,526 @@
+{
+ "note": "Crossref metadata lookups, 2026-11-11. 'working_paper_pass' = first match (often SSRN/NBER versions); 'journal_pass' = journal-article filter. Four journal DOIs were confirmed in a third targeted pass: Lucca & Moench 10.1111/jofi.12196; Moreira & Muir 10.1111/jofi.12513; Bailey & Lopez de Prado 10.3905/jpm.2014.40.5.094; Bollerslev, Tauchen & Zhou 10.1093/rfs/hhp008. The first pass mismatched 'Time series momentum' to a 2025 working paper.",
+ "working_paper_pass": [
+  {
+   "query": "Market intraday momentum",
+   "doi": "10.2139/ssrn.2440866",
+   "title": "Market Intraday Momentum",
+   "first_author": "Gao",
+   "journal": "",
+   "year": 2014,
+   "type": "posted-content",
+   "title_match": true
+  },
+  {
+   "query": "Hedging demand and market intraday momentum",
+   "doi": "10.2139/ssrn.3760365",
+   "title": "Hedging Demand and Market Intraday Momentum",
+   "first_author": "Baltussen",
+   "journal": "",
+   "year": 2021,
+   "type": "posted-content",
+   "title_match": true
+  },
+  {
+   "query": "Intraday momentum in FX markets",
+   "doi": "10.2139/ssrn.2694985",
+   "title": "Intraday Momentum in FX Markets: Disentangling Informed Trading from Liquidity Provision",
+   "first_author": "Elaut",
+   "journal": "",
+   "year": 2015,
+   "type": "posted-content",
+   "title_match": true
+  },
+  {
+   "query": "Time series momentum",
+   "doi": "10.2139/ssrn.5933974",
+   "title": "Nonlinear Time Series Momentum",
+   "first_author": "Moskowitz",
+   "journal": "",
+   "year": 2025,
+   "type": "posted-content",
+   "title_match": true
+  },
+  {
+   "query": "A century of evidence on trend-following investing",
+   "doi": "10.2139/ssrn.2993026",
+   "title": "A Century of Evidence on Trend-Following Investing",
+   "first_author": "Hurst",
+   "journal": "SSRN Electronic Journal",
+   "year": 2017,
+   "type": "journal-article",
+   "title_match": true
+  },
+  {
+   "query": "Simple technical trading rules and the stochastic properties of stock returns",
+   "doi": "10.1111/j.1540-6261.1992.tb04681.x",
+   "title": "Simple Technical Trading Rules and the Stochastic Properties of Stock Returns",
+   "first_author": "BROCK",
+   "journal": "The Journal of Finance",
+   "year": 1992,
+   "type": "journal-article",
+   "title_match": true
+  },
+  {
+   "query": "Foundations of technical analysis: computational algorithms, statistical inference, and empirical implementation",
+   "doi": "10.3386/w7613",
+   "title": "Foundations of Technical Analysis: Computational Algorithms, Statistical Inference, and Empirical Implementation",
+   "first_author": "Lo",
+   "journal": "",
+   "year": 2000,
+   "type": "report",
+   "title_match": true
+  },
+  {
+   "query": "The pre-FOMC announcement drift",
+   "doi": "10.2139/ssrn.2024459",
+   "title": "The Pre-FOMC Announcement Drift",
+   "first_author": "Moench",
+   "journal": "",
+   "year": 2012,
+   "type": "posted-content",
+   "title_match": true
+  },
+  {
+   "query": "How much do investors care about macroeconomic risk? Evidence from scheduled economic announcements",
+   "doi": "10.2139/ssrn.1441229",
+   "title": "How Much Do Investors Care About Macroeconomic Risk? Evidence from Scheduled Economic Announcements",
+   "first_author": "Savor",
+   "journal": "",
+   "year": 2009,
+   "type": "posted-content",
+   "title_match": true
+  },
+  {
+   "query": "Can information be locked up? Informed trading ahead of macro-news announcements",
+   "doi": "10.2139/ssrn.2436272",
+   "title": "Can Information Be Locked-Up? Informed Trading Ahead of Macro-News Announcements",
+   "first_author": "Bernile",
+   "journal": "",
+   "year": 2014,
+   "type": "posted-content",
+   "title_match": false
+  },
+  {
+   "query": "Risk preferences and the macroeconomic announcement premium",
+   "doi": "10.3982/ecta14607",
+   "title": "Risk Preferences and the Macroeconomic Announcement Premium",
+   "first_author": "Ai",
+   "journal": "Econometrica",
+   "year": 2018,
+   "type": "journal-article",
+   "title_match": true
+  },
+  {
+   "query": "A tug of war: overnight versus intraday expected returns",
+   "doi": "10.1016/j.jfineco.2019.03.011",
+   "title": "A tug of war: Overnight versus intraday expected returns",
+   "first_author": "Lou",
+   "journal": "Journal of Financial Economics",
+   "year": 2019,
+   "type": "journal-article",
+   "title_match": true
+  },
+  {
+   "query": "Asset pricing: a tale of night and day",
+   "doi": "10.2139/ssrn.3117663",
+   "title": "Asset Pricing: A Tale of Night and Day",
+   "first_author": "Hendershott",
+   "journal": "SSRN Electronic Journal",
+   "year": 2018,
+   "type": "journal-article",
+   "title_match": true
+  },
+  {
+   "query": "Return differences between trading and non-trading hours: like night and day",
+   "doi": "10.2139/ssrn.1004081",
+   "title": "Return Differences between Trading and Non-Trading Hours: Like Night and Day",
+   "first_author": "Cooper",
+   "journal": "",
+   "year": 2008,
+   "type": "posted-content",
+   "title_match": true
+  },
+  {
+   "query": "The overnight drift",
+   "doi": "10.2139/ssrn.3546173",
+   "title": "The Overnight Drift",
+   "first_author": "Boyarchenko",
+   "journal": "SSRN Electronic Journal",
+   "year": 2020,
+   "type": "journal-article",
+   "title_match": true
+  },
+  {
+   "query": "Dash for cash: monthly market impact of institutional liquidity needs",
+   "doi": "10.2139/ssrn.2528692",
+   "title": "Dash for Cash: Monthly Market Impact of Institutional Liquidity Needs",
+   "first_author": "Etula",
+   "journal": "",
+   "year": 2014,
+   "type": "posted-content",
+   "title_match": true
+  },
+  {
+   "query": "Are seasonal anomalies real? A ninety-year perspective",
+   "doi": "10.1093/rfs/1.4.403",
+   "title": "Are Seasonal Anomalies Real? A Ninety-Year Perspective",
+   "first_author": "Lakonishok",
+   "journal": "Review of Financial Studies",
+   "year": 1988,
+   "type": "journal-article",
+   "title_match": true
+  },
+  {
+   "query": "A monthly effect in stock returns",
+   "doi": "10.1016/0304-405x(87)90066-3",
+   "title": "A monthly effect in stock returns",
+   "first_author": "Ariel",
+   "journal": "Journal of Financial Economics",
+   "year": 1987,
+   "type": "journal-article",
+   "title_match": true
+  },
+  {
+   "query": "Volatility-managed portfolios",
+   "doi": "10.2139/ssrn.2659431",
+   "title": "Volatility-Managed Portfolios",
+   "first_author": "Moreira",
+   "journal": "",
+   "year": 2015,
+   "type": "posted-content",
+   "title_match": true
+  },
+  {
+   "query": "The impact of volatility targeting",
+   "doi": "10.2139/ssrn.3175538",
+   "title": "The Impact of Volatility Targeting",
+   "first_author": "Harvey",
+   "journal": "SSRN Electronic Journal",
+   "year": 2018,
+   "type": "journal-article",
+   "title_match": true
+  },
+  {
+   "query": "A simple approximate long-memory model of realized volatility",
+   "doi": "10.1093/jjfinec/nbp001",
+   "title": "A Simple Approximate Long-Memory Model of Realized Volatility",
+   "first_author": "Corsi",
+   "journal": "Journal of Financial Econometrics",
+   "year": 2008,
+   "type": "journal-article",
+   "title_match": true
+  },
+  {
+   "query": "Modeling and forecasting realized volatility",
+   "doi": "10.3386/w8160",
+   "title": "Modeling and Forecasting Realized Volatility",
+   "first_author": "Andersen",
+   "journal": "",
+   "year": 2001,
+   "type": "report",
+   "title_match": true
+  },
+  {
+   "query": "Evaporating liquidity",
+   "doi": "10.3386/w17653",
+   "title": "Evaporating Liquidity",
+   "first_author": "Nagel",
+   "journal": "",
+   "year": 2011,
+   "type": "report",
+   "title_match": true
+  },
+  {
+   "query": "The price impact of order book events",
+   "doi": "10.2139/ssrn.1712822",
+   "title": "The Price Impact of Order Book Events",
+   "first_author": "Cont",
+   "journal": "",
+   "year": 2010,
+   "type": "posted-content",
+   "title_match": true
+  },
+  {
+   "query": "When do stop-loss rules stop losses?",
+   "doi": "10.2139/ssrn.968338",
+   "title": "When Do Stop-Loss Rules Stop Losses?",
+   "first_author": "Kaminski",
+   "journal": "",
+   "year": 2007,
+   "type": "posted-content",
+   "title_match": true
+  },
+  {
+   "query": "Monetary policy communication, policy slope, and the stock market",
+   "doi": "10.2139/ssrn.2748290",
+   "title": "Monetary Policy Communication, Policy Slope, and the Stock Market",
+   "first_author": "Neuhierl",
+   "journal": "",
+   "year": 2016,
+   "type": "posted-content",
+   "title_match": true
+  },
+  {
+   "query": "...and the cross-section of expected returns",
+   "doi": "10.3386/w20592",
+   "title": ". . . and the Cross-Section of Expected Returns",
+   "first_author": "Harvey",
+   "journal": "",
+   "year": 2014,
+   "type": "report",
+   "title_match": true
+  },
+  {
+   "query": "Does academic research destroy stock return predictability?",
+   "doi": "10.2139/ssrn.2080900",
+   "title": "Does Academic Research Destroy Stock Return Predictability?",
+   "first_author": "McLean",
+   "journal": "",
+   "year": 2012,
+   "type": "posted-content",
+   "title_match": true
+  },
+  {
+   "query": "Pseudo-mathematics and financial charlatanism: the effects of backtest overfitting on out-of-sample performance",
+   "doi": "10.1090/noti1105",
+   "title": "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance",
+   "first_author": "Bailey",
+   "journal": "Notices of the American Mathematical Society",
+   "year": 2014,
+   "type": "journal-article",
+   "title_match": true
+  },
+  {
+   "query": "The deflated Sharpe ratio: correcting for selection bias, backtest overfitting and non-normality",
+   "doi": "10.2139/ssrn.2460551",
+   "title": "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality",
+   "first_author": "Bailey",
+   "journal": "",
+   "year": 2019,
+   "type": "posted-content",
+   "title_match": true
+  },
+  {
+   "query": "Replicating anomalies",
+   "doi": "10.3386/w23394",
+   "title": "Replicating Anomalies",
+   "first_author": "Hou",
+   "journal": "",
+   "year": 2017,
+   "type": "report",
+   "title_match": true
+  },
+  {
+   "query": "Is there a replication crisis in finance?",
+   "doi": "10.3386/w28432",
+   "title": "Is There A Replication Crisis In Finance?",
+   "first_author": "Jensen",
+   "journal": "",
+   "year": 2021,
+   "type": "report",
+   "title_match": true
+  }
+ ],
+ "journal_pass": [
+  {
+   "query": "Market intraday momentum",
+   "doi": "10.1016/j.jfineco.2018.05.009",
+   "title": "Market intraday momentum",
+   "first_author": "Gao",
+   "journal": "Journal of Financial Economics",
+   "year": 2018
+  },
+  {
+   "query": "Hedging demand and market intraday momentum",
+   "doi": "10.1016/j.jfineco.2021.04.029",
+   "title": "Hedging demand and market intraday momentum",
+   "first_author": "Baltussen",
+   "journal": "Journal of Financial Economics",
+   "year": 2021
+  },
+  {
+   "query": "Intraday momentum in FX markets",
+   "doi": "10.1016/j.finmar.2016.09.002",
+   "title": "Intraday momentum in FX markets: Disentangling informed trading from liquidity provision",
+   "first_author": "Elaut",
+   "journal": "Journal of Financial Markets",
+   "year": 2018
+  },
+  {
+   "query": "Time series momentum",
+   "doi": "10.1016/j.jfineco.2011.11.003",
+   "title": "Time series momentum",
+   "first_author": "Moskowitz",
+   "journal": "Journal of Financial Economics",
+   "year": 2012
+  },
+  {
+   "query": "A century of evidence on trend-following investing",
+   "doi": "10.3905/jpm.2017.44.1.015",
+   "title": "A Century of Evidence on Trend-Following Investing",
+   "first_author": "Hurst",
+   "journal": "The Journal of Portfolio Management",
+   "year": 2017
+  },
+  {
+   "query": "Foundations of technical analysis",
+   "doi": "10.1111/0022-1082.00265",
+   "title": "Foundations of Technical Analysis: Computational Algorithms, Statistical Inference, and Empirical Implementation",
+   "first_author": "Lo",
+   "journal": "The Journal of Finance",
+   "year": 2000
+  },
+  {
+   "query": "The pre-FOMC announcement drift",
+   "doi": null,
+   "note": "no journal version matched"
+  },
+  {
+   "query": "How much do investors care about macroeconomic risk",
+   "doi": "10.1017/s002210901300015x",
+   "title": "How Much Do Investors Care About Macroeconomic Risk? Evidence from Scheduled Economic Announcements",
+   "first_author": "Savor",
+   "journal": "Journal of Financial and Quantitative Analysis",
+   "year": 2013
+  },
+  {
+   "query": "Can information be locked up",
+   "doi": "10.1016/j.jfineco.2015.09.012",
+   "title": "Can information be locked up? Informed trading ahead of macro-news announcements",
+   "first_author": "Bernile",
+   "journal": "Journal of Financial Economics",
+   "year": 2016
+  },
+  {
+   "query": "Asset pricing: a tale of night and day",
+   "doi": "10.1016/j.jfineco.2020.06.006",
+   "title": "Asset pricing: A tale of night and day",
+   "first_author": "Hendershott",
+   "journal": "Journal of Financial Economics",
+   "year": 2020
+  },
+  {
+   "query": "Return differences between trading and non-trading hours",
+   "doi": null,
+   "note": "no journal version matched"
+  },
+  {
+   "query": "The overnight drift",
+   "doi": "10.1093/rfs/hhad020",
+   "title": "The Overnight Drift",
+   "first_author": "Boyarchenko",
+   "journal": "The Review of Financial Studies",
+   "year": 2023
+  },
+  {
+   "query": "Dash for cash",
+   "doi": "10.1093/rfs/hhz054",
+   "title": "Dash for Cash: Monthly Market Impact of Institutional Liquidity Needs",
+   "first_author": "Etula",
+   "journal": "The Review of Financial Studies",
+   "year": 2019
+  },
+  {
+   "query": "Volatility-managed portfolios",
+   "doi": null,
+   "note": "no journal version matched"
+  },
+  {
+   "query": "The impact of volatility targeting",
+   "doi": "10.3905/jpm.2018.45.1.014",
+   "title": "The Impact of Volatility Targeting",
+   "first_author": "Harvey",
+   "journal": "The Journal of Portfolio Management",
+   "year": 2018
+  },
+  {
+   "query": "Modeling and forecasting realized volatility",
+   "doi": "10.1111/1468-0262.00418",
+   "title": "Modeling and Forecasting Realized Volatility",
+   "first_author": "Andersen",
+   "journal": "Econometrica",
+   "year": 2003
+  },
+  {
+   "query": "Expected stock returns and variance risk premia",
+   "doi": "10.17016/feds.2007.11",
+   "title": "Expected Stock Returns and Variance Risk Premia",
+   "first_author": "Bollerslev",
+   "journal": "Finance and Economics Discussion Series",
+   "year": 2007
+  },
+  {
+   "query": "Evaporating liquidity",
+   "doi": "10.1093/rfs/hhs066",
+   "title": "Evaporating Liquidity",
+   "first_author": "Nagel",
+   "journal": "Review of Financial Studies",
+   "year": 2012
+  },
+  {
+   "query": "The price impact of order book events",
+   "doi": "10.1093/jjfinec/nbt003",
+   "title": "The Price Impact of Order Book Events",
+   "first_author": "Cont",
+   "journal": "Journal of Financial Econometrics",
+   "year": 2013
+  },
+  {
+   "query": "When do stop-loss rules stop losses",
+   "doi": "10.1016/j.finmar.2013.07.001",
+   "title": "When do stop-loss rules stop losses?",
+   "first_author": "Kaminski",
+   "journal": "Journal of Financial Markets",
+   "year": 2014
+  },
+  {
+   "query": "Monetary policy communication, policy slope, and the stock market",
+   "doi": "10.1016/j.jmoneco.2019.08.005",
+   "title": "Monetary policy communication, policy slope, and the stock market",
+   "first_author": "Neuhierl",
+   "journal": "Journal of Monetary Economics",
+   "year": 2019
+  },
+  {
+   "query": "and the cross-section of expected returns",
+   "doi": "10.1093/rfs/hhv059",
+   "title": "\u2026 and the Cross-Section of Expected Returns",
+   "first_author": "Harvey",
+   "journal": "Review of Financial Studies",
+   "year": 2015
+  },
+  {
+   "query": "Does academic research destroy stock return predictability",
+   "doi": "10.1111/jofi.12365",
+   "title": "Does Academic Research Destroy Stock Return Predictability?",
+   "first_author": "MCLEAN",
+   "journal": "The Journal of Finance",
+   "year": 2016
+  },
+  {
+   "query": "The deflated Sharpe ratio",
+   "doi": "10.3905/pa.2015.2.3.089",
+   "title": "Practical Applications of The Deflated Sharpe Ratio: <i>Correcting for Selection Bias, Backtest Overfitting, and Non-Normality</i>",
+   "first_author": "Bailey",
+   "journal": "Practical Applications",
+   "year": 2015
+  },
+  {
+   "query": "Replicating anomalies",
+   "doi": "10.1093/rfs/hhy131",
+   "title": "Replicating Anomalies",
+   "first_author": "Hou",
+   "journal": "The Review of Financial Studies",
+   "year": 2018
+  },
+  {
+   "query": "Is there a replication crisis in finance",
+   "doi": "10.1111/jofi.13249",
+   "title": "Is There a Replication Crisis in Finance?",
+   "first_author": "JENSEN",
+   "journal": "The Journal of Finance",
+   "year": 2023
+  }
+ ]
+}
